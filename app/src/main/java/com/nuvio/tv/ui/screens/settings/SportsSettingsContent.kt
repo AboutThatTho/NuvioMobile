@@ -39,6 +39,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.mui.CardStyle
+import com.nuvio.tv.livetv.mui.labelRes
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.sports.ChannelRegions
 import com.nuvio.tv.livetv.sports.League
@@ -134,9 +136,10 @@ fun SportsSettingsContent(
             title = stringResource(R.string.sportsui_sports),
             subtitle = stringResource(R.string.sportsui_settings_scores_and_schedules_and_which_of_your_channels)
         )
+        val listState = rememberSettingsSearchListState()
         LazyColumn(
-            state = rememberSettingsSearchListState(),
-            modifier = Modifier.fillMaxWidth().weight(1f),
+            state = listState,
+            modifier = Modifier.fillMaxWidth().weight(1f).settingsScrollArrows(listState),
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
@@ -144,7 +147,7 @@ fun SportsSettingsContent(
                 SettingsGroupCard {
                     SettingsActionRow(
                         title = stringResource(R.string.sportsui_settings_sports_is_turned_off),
-                        subtitle = stringResource(R.string.sportsui_settings_the_sports_page_game_reminders_and_scores_on),
+                        subtitle = com.nuvio.tv.launcher.sportsOffNote(),
                         value = stringResource(R.string.sportsui_sx_turn_on),
                         onClick = { update { it.copy(showInSidebar = true) } }
                     )
@@ -152,7 +155,7 @@ fun SportsSettingsContent(
             }
             item(key = "teams") {
                 SettingsGroupCard(title = stringResource(R.string.sportsui_settings_your_teams)) {
-                    val names = (f.teams.map { it.name } + f.pins.mapNotNull { SportsCatalog.league(it)?.name } + f.words.map { "\"$it\"" })
+                    val names = (f.teams.map { t -> if (f.teams.count { it.name == t.name } > 1) SportsCatalog.league(t.leagueId)?.let { "${t.name} (${it.name})" } ?: t.name else t.name } + f.pins.mapNotNull { SportsCatalog.league(it)?.name } + f.words.map { "\"$it\"" })
                     SettingsActionRow(
                         title = stringResource(R.string.sportsui_settings_teams_and_leagues_i_follow),
                         subtitle = if (names.isEmpty()) stringResource(R.string.sportsui_sx_follow_nothing)
@@ -194,16 +197,19 @@ fun SportsSettingsContent(
                             onClick = { dialog = "scoreDelay" }
                         )
                     }
-                    val designs = listOf(
-                        "gradient" to stringResource(R.string.mui_sports_card_gradient),
-                        "split" to stringResource(R.string.mui_sports_card_split)
-                    )
+                    val design = CardStyle.of(s.cardDesign)
                     SettingsActionRow(
                         title = stringResource(R.string.mui_sports_card_design),
                         subtitle = stringResource(R.string.mui_sports_card_design_hint),
-                        value = designs.firstOrNull { it.first == s.cardDesign }?.second ?: stringResource(R.string.mui_sports_card_gradient),
+                        value = stringResource(design.labelRes),
                         leadingIcon = Icons.Default.Tune,
-                        onClick = { update { it.copy(cardDesign = designs[(designs.indexOfFirst { d -> d.first == it.cardDesign } + 1).mod(designs.size)].first) } }
+                        onClick = { update { it.copy(cardDesign = CardStyle.offered[(CardStyle.offered.indexOf(CardStyle.of(it.cardDesign)) + 1) % CardStyle.offered.size].id) } }
+                    )
+                    SettingsToggleRow(
+                        stringResource(R.string.iptv_sports_spread),
+                        stringResource(R.string.iptv_sports_spread_hint),
+                        s.showSpread,
+                        { update { it.copy(showSpread = !it.showSpread) } }
                     )
                     SettingsToggleRow(
                         stringResource(R.string.sportsui_sx_t_score_on_the_info_bar),

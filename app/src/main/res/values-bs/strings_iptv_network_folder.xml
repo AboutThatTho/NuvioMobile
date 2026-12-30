@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Pretraživanje Vaše kućne mreže…</string>
     <string name="iptv_network_find_pick">Odaberite računar ili NAS na koji ćete spremati snimke.</string>
     <string name="iptv_network_find_none">Ništa nije pronađeno. Provjerite je li računar ili NAS uključen, na istoj mreži i ima li uključeno dijeljenje datoteka, zatim ponovo pretražite. Ili unesite njegovu adresu.</string>
-    <string name="iptv_network_find_no_network">Ovaj TV nije na kućnoj mreži (Wi-Fi ili Ethernet), pa nema ničega za pretraživanje.</string>
+    <string name="iptv_network_find_no_network">Ovaj uređaj nije na kućnoj mreži (Wi-Fi ili Ethernet), pa nema ničega za pretraživanje.</string>
     <string name="iptv_network_find_vpn">VPN ovog uređaja je uključen, pa se neki računari možda neće prikazati. Ako Vaš nije na listi, umjesto toga unesite njegovu adresu.</string>
     <string name="iptv_network_find_again">Pretraži ponovo</string>
     <string name="iptv_network_find_back">Nazad</string>

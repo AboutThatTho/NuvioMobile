@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Darf %1$s auf diesem TV abspielen?</string>
+    <string name="tv_link_ask_text">Es kann hier Videos starten und deine Fernbedienung sein. Prüfe, ob es auch diese Zahl zeigt.</string>
+    <string name="tv_link_allow">Zulassen</string>
+    <string name="tv_link_play_on_tv">Auf dem TV abspielen</string>
+    <string name="tv_link_choose_allow">Wähle am TV „Zulassen“. Er zeigt auch diese Zahl.</string>
+    <string name="tv_link_playing_on">Läuft auf %1$s</string>
+    <string name="tv_link_connect_to">Mit %1$s verbinden</string>
+    <string name="tv_link_connected_to">Verbunden mit %1$s</string>
+    <string name="tv_link_denied">%1$s hat dieses Handy nicht zugelassen.</string>
+    <string name="tv_link_not_open">Öffne Nuvio Launcher auf %1$s und versuche es noch einmal.</string>
+    <string name="tv_link_no_answer">%1$s antwortet nicht.</string>
+    <string name="tv_link_other_app">Auf dem TV ist eine andere App offen. Start bringt Nuvio zurück.</string>
+    <string name="tv_link_up">Hoch</string>
+    <string name="tv_link_down">Runter</string>
+    <string name="tv_link_left">Links</string>
+    <string name="tv_link_right">Rechts</string>
+    <string name="tv_link_rewind">Zurückspulen</string>
+    <string name="tv_link_forward">Vorspulen</string>
+    <string name="tv_link_found_title">%1$s ist in der Nähe</string>
+    <string name="tv_link_found_text">Spiele von hier aus darauf ab oder nutze dieses Handy als Fernbedienung.</string>
+    <string name="tv_link_remote">Fernbedienung</string>
+    <string name="tv_link_add_songs">Songs hinzufügen</string>
+    <string name="tv_link_watch_on_phone">Auf dem Handy ansehen</string>
+    <string name="tv_link_open_on_phone">Öffne Nuvio auf deinem Handy und versuche es erneut.</string>
+    <string name="tv_link_party_open">Gäste dürfen Songs hinzufügen</string>
+    <string name="tv_link_party_ask">Songs zuerst freigeben</string>
+    <string name="tv_link_switch">TV wechseln</string>
+    <string name="tv_link_not_listed">Dein TV fehlt? Öffne Nuvio Launcher darauf.</string>
+    <string name="tv_link_asleep">%1$s ist im Standby. Drücke eine beliebige Taste, um es aufzuwecken.</string>
+    <string name="tv_link_box_start">Andere Apps steuern</string>
+    <string name="tv_link_box_code">Gib den Code ein, der auf dem TV steht.</string>
+    <string name="tv_link_box_wrong">Das ist nicht der Code auf dem TV. Versuche es noch einmal.</string>
+    <string name="tv_link_dont_allow">Nicht zulassen</string>
+    <string name="tv_link_not_now">Auf %1$s hat niemand geantwortet. Wähle es aus, um erneut zu fragen.</string>
+    <string name="tv_link_bar">Leiste zum Verbinden mit dem TV</string>
+    <string name="tv_link_bar_sub">Unten auf dem Bildschirm, wenn ein TV in der Nähe ist. Ist sie aus, steht „Auf dem TV abspielen“ unter Mehr.</string>
+    <string name="tv_link_bar_hidden">„Auf dem TV abspielen“ steht jetzt unter Mehr. Die Leiste holst du unter Einstellungen › Menüleiste zurück.</string>
+</resources>

@@ -69,11 +69,11 @@
     <string name="iptv_multiview_error_gone">"Bu yayın kullanılamıyor. Başka bir kanal dene."</string>
     <string name="iptv_multiview_error_provider_trouble">"Sağlayıcı sorun yaşıyor. Daha sonra yeniden dene."</string>
     <string name="iptv_multiview_error_provider_failed">"Sağlayıcı bu yayını açamadı. Yeniden dene."</string>
-    <string name="iptv_multiview_error_decode">"Bu TV, bu yayını diğerleriyle birlikte çözemiyor. Bir bölmeyi kaldır veya başka bir kanal seç."</string>
+    <string name="iptv_multiview_error_decode">"Bu cihaz, bu yayını diğerleriyle birlikte çözemiyor. Bir bölmeyi kaldır veya başka bir kanal seç."</string>
     <string name="iptv_multiview_error_drm">"Bu korumalı kanalın kilidi açılamadı. Başka bir kanal dene."</string>
     <string name="iptv_multiview_error_unreachable">"Bu yayına ulaşılamıyor. Bağlantıyı kontrol et veya yeniden dene."</string>
     <string name="iptv_multiview_error_failed">"Bu yayın oynatılamadı. Yeniden dene veya başka bir kanal seç."</string>
     <string name="iptv_multiview_error_lost">"Bu yayınla bağlantı koptu. Yeniden dene veya başka bir kanal seç."</string>
-    <string name="iptv_multiview_error_start">"Bu TV bu yayını başlatamadı. Başka bir kanal dene."</string>
+    <string name="iptv_multiview_error_start">"Bu cihaz bu yayını başlatamadı. Başka bir kanal dene."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

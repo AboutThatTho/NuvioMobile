@@ -82,7 +82,6 @@
     <string name="music_p2_download_this_track">Pobierz ten utwór</string>
     <string name="music_p2_downloaded">Pobrano</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_exit_canvas">Wyjdź z płótna</string>
     <string name="music_p2_featured">Polecane</string>
     <string name="music_p2_finding_the_tv_s_network">Znajdowanie adresu sieciowego TV\…</string>
     <string name="music_p2_google_drive_connected">Google Drive połączony</string>
@@ -127,7 +126,7 @@
     <string name="music_p2_popular">Popularne</string>
     <string name="music_p2_preparing">Przygotowanie…</string>
     <string name="music_p2_previous">Poprzedni</string>
-    <string name="music_p2_radio">Radio</string>
+    <string name="music_p2_radio">Włącz radio utworu</string>
     <string name="music_p2_refresh_youtube_music">Odśwież YouTube Music</string>
     <string name="music_p2_refreshing">Odświeżanie…</string>
     <string name="music_p2_repeat">Powtórz</string>
@@ -160,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">Ta strona nie zawierała żadnych utworów.</string>
     <string name="music_p2_tracks_you_play_will_appear">Tutaj pojawią się odtwarzane utwory.</string>
     <string name="music_p2_transfer_to_a_computer">Przenieś na komputer</string>
-    <string name="music_p2_up_next">Następny</string>
     <string name="music_p2_upload">Prześlij</string>
     <string name="music_p2_upload_local_music">Prześlij lokalną muzykę</string>
     <string name="music_p2_uploads_local_tracks_to_a">Przesyła lokalne utwory do folderu „Nuvio Music” w Twoim własnym Drive.</string>
@@ -236,7 +234,7 @@
     <string name="music_integrations_open_navidrome">"Otwórz Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otwórz WebDAV"</string>
     <string name="music_link_with_phone">"Połącz z telefonem"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, źródła muzyki i własny serwer."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, źródła muzyki i własny serwer."</string>
     <string name="music_settings_detail_radio">"Uruchamia miks radiowy po zakończeniu kolejki."</string>
     <string name="music_settings_detail_skip_silence">"Pomija długie fragmenty ciszy w utworze."</string>
     <string name="music_account_scan_or_go">"Zeskanuj kod telefonem lub przejdź do %1$s i wpisz:"</string>
@@ -299,8 +297,10 @@
     <string name="music_party_lock">"Zablokuj"</string>
     <string name="music_party_no_network">"Brak adresu sieciowego"</string>
     <string name="music_party_step_scan_help">"Skieruj aparat telefonu na telewizor."</string>
+    <string name="music_party_step_scan_help_touch">"Skieruj aparat innego telefonu na ten."</string>
     <string name="music_party_locked_status">"Dodawanie zablokowane"</string>
     <string name="music_party_start_help">"Goście skanują jeden kod QR, wyszukują katalog muzyki na telefonie i dodają utwory do kolejki tego telewizora. Aplikacja ani konto nie są potrzebne."</string>
+    <string name="music_party_start_help_touch">"Goście skanują kod na tym telefonie, przeszukują katalog muzyki na swoim i dodają utwory do kolejki. Aplikacja ani konto nie są potrzebne."</string>
     <string name="music_party_approve_decline">"Zatwierdź lub odrzuć"</string>
     <string name="music_party_scan_join">"Skanuj, aby dołączyć"</string>
     <string name="music_party_skip">"Pomiń"</string>
@@ -536,7 +536,6 @@
     <string name="music_progress_count">%1$s (%2$s z %3$s)…</string>
     <string name="music_mix_because">Bo słuchano: %1$s</string>
     <string name="music_mix_daily">Daily Mix %1$s</string>
-    <string name="music_integrations_import_failed">"Nie udało się zaimportować playlisty."</string>
     <string name="music_tab_discover">Odkrywaj</string>
     <string name="music_discover_learning">"Discover wciąż się uczy"</string>
     <string name="music_discover_subtitle">"Muzyka, która jest dla Ciebie nowa, wybrana z tego, co kochasz"</string>

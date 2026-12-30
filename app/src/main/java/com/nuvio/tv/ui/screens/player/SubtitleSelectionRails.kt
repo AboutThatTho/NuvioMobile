@@ -34,6 +34,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.Subtitle
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 
 @Composable
@@ -101,7 +102,7 @@ internal fun SubtitleLanguageRail(
             state = listState,
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
             contentPadding = PaddingValues(top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm),
-            modifier = Modifier
+            modifier = Modifier.listEdgeFade(listState)
                 .heightIn(max = 720.dp)
                 .dpadRepeatThrottle()
         ) {
@@ -197,7 +198,7 @@ internal fun SubtitleOptionsRail(
                     state = listState,
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
                     contentPadding = PaddingValues(top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm),
-                    modifier = Modifier
+                    modifier = Modifier.listEdgeFade(listState)
                         .heightIn(max = 720.dp)
                         // A held key repeats faster than a slow box moves focus here over playback, which
                         // starves frames: the list freezes, then jumps on release.

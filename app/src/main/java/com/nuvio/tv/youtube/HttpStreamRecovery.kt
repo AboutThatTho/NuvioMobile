@@ -30,9 +30,11 @@ internal fun Throwable.mediaHttpStatus(): Int? =
 internal class HttpStreamRecovery(
     private val section: String,
     private val timeoutMs: Long = 15_000L,
+    /** How many times one item gets new links. More than one only where each lookup asks YouTube as another client. */
+    private val tries: Int = 1,
     private val report: (String) -> Unit = { LiveTvLoadReport.add(it) }
 ) {
-    private var used = false
+    private var used = 0
     private var job: Job? = null
 
     fun cancel() {
@@ -53,11 +55,11 @@ internal class HttpStreamRecovery(
         val position = positionMs.coerceAtLeast(0L)
         // HTTP 403/410 can mean stale playback URLs. A new manifest may also fix a stale byte range.
         // Never retry login errors, throttling, or failures before playback has progressed.
-        val retry = eligible && !used && position > 0 && status in setOf(403, 410, 416)
+        val retry = eligible && used < tries && position > 0 && status in setOf(403, 410, 416)
         val prefix = "$section: HTTP $status at ${position}ms"
-        report(if (retry) "$prefix, refreshing stream once" else "$prefix, no automatic refresh")
+        report(if (retry) "$prefix, refreshing stream" else "$prefix, no automatic refresh")
         if (!retry) return false
-        used = true
+        used++
         job = scope.launch {
             // Leave the Media3 error callback before touching the player, even on a cache hit.
             yield()

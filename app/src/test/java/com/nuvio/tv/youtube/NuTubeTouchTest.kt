@@ -85,4 +85,22 @@ class NuTubeTouchTest {
         advanceTimeBy(1_000)
         assertNull(touch.skipped)
     }
+
+    @Test fun `a live video skips back only where the stream keeps enough, and on only when behind`() = runTest {
+        fun live(windowMs: Long, behindMs: Long) = (windowMs - 15_000L).let { edge ->
+            every { player.playbackTimeline } returns MutableStateFlow(PlaybackTimelineState(edge - behindMs, windowMs, isLive = true, liveEdgeMs = edge))
+        }
+        val touch = touch()
+        live(windowMs = 30_000, behindMs = 0)
+        touch.skip(false)
+        assertNull(touch.skipped)
+        live(windowMs = 3_600_000, behindMs = 0)
+        touch.skip(true)
+        assertNull(touch.skipped)
+        touch.skip(false)
+        assertEquals(-10, touch.skipped)
+        live(windowMs = 3_600_000, behindMs = 60_000)
+        touch.skip(true)
+        assertEquals(10, touch.skipped)
+    }
 }

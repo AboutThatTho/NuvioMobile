@@ -31,7 +31,8 @@ class DiscoverStoreSyncTest {
     private val memory = MemoryStore()
     private val store = DiscoverStore(
         mockk<ProfileDataStoreFactory>().also { every { it.get(1, "discover") } returns memory },
-        mockk<ProfileManager>().also { every { it.activeProfileId } returns MutableStateFlow(1) }
+        mockk<ProfileManager>().also { every { it.activeProfileId } returns MutableStateFlow(1) },
+        mockk(relaxed = true)
     )
     private val arrival = DiscoverTitle("tt1", "movie", "Arrival")
 
@@ -64,6 +65,18 @@ class DiscoverStoreSyncTest {
         assertEquals(setOf("trakt"), store.outbox(1).getValue("tt1").done)
         assertEquals(mapOf("tt1" to 10.0), store.sent(1, "trakt"))
         store.finishOut(1, "tt1", 3L, "simkl", null, setOf("trakt", "simkl"))
+        assertTrue(store.outbox(1).isEmpty())
+    }
+
+    @Test
+    fun `a score a tracker already took is only queued for the others`() = runBlocking {
+        store.update { it.copy(sendToTrackers = true) }
+        store.setRating(arrival, DiscoverRating.LIKE, now = 5L, scoredOn = "trakt", score = 6)
+        assertEquals(setOf("trakt"), store.outbox(1).getValue("tt1").done)
+        assertEquals(6, store.outbox(1).getValue("tt1").action.score)
+        assertEquals(6, store.current().ratings.getValue("tt1").score)
+        assertEquals(DiscoverRating.LIKE, store.current().rating("tt1"))
+        store.finishOut(1, "tt1", 5L, "simkl", 7.0, setOf("trakt", "simkl"))
         assertTrue(store.outbox(1).isEmpty())
     }
 

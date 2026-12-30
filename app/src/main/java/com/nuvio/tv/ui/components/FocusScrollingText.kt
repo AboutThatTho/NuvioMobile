@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.tv.material3.Text
@@ -121,6 +122,9 @@ fun FocusScrollingText(
             text = text,
             style = style,
             color = color,
+            // At rest it says there is more: a touchscreen never scrolls it.
+            maxLines = if (focused) Int.MAX_VALUE else maxLines,
+            overflow = TextOverflow.Ellipsis,
             // Unbounded so the layout reports the height of the whole description rather than the height of the clipping box.
             modifier = Modifier
                 .wrapContentHeight(align = Alignment.Top, unbounded = true)

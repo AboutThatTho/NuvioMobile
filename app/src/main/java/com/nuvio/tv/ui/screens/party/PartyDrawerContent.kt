@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.nuvio.tv.ui.components.listEdgeFade
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.runtime.Composable
@@ -17,13 +18,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -40,9 +39,9 @@ import com.nuvio.tv.core.party.PartyPreview
 import com.nuvio.tv.core.party.PartyRepository
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 /**
  * Watch Party inside the gear panel: everything [PartyScreen] does, in the panel's width. Entering a code joins the
@@ -101,7 +100,8 @@ private fun DrawerJoin(repository: PartyRepository, busy: Boolean, onJoined: (Ac
         FocusHolder { PartyNote(stringResource(blocked.messageRes)) }
         return
     }
-    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    val scroll = rememberScrollState()
+    Column(Modifier.listEdgeFade(scroll).verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         val preview = join.preview
         val media = preview?.media
         if (media != null) {
@@ -169,12 +169,11 @@ private fun DrawerMediaTitle(media: PartyMedia) {
 @Composable
 private fun DrawerParty(repository: PartyRepository, party: ActiveParty, onWatch: (ActiveParty) -> Unit) {
     val watchFocus = remember { FocusRequester() }
-    val scope = rememberCoroutineScope()
     val scroll = rememberScrollState()
     LaunchedEffect(Unit) { watchFocus.requestFocusAfterFrames() }
 
     DrawerMediaTitle(party.media)
-    CodeSection(code = party.code, connected = party.connected, slotHeight = 40.dp)
+    if (rememberIsPhoneDevice()) CodeSection(code = party.code, connected = party.connected, slotHeight = 40.dp) else ScanToChat(party, rememberPartyChatAddress(repository, party), codeSize = 96.dp)
     Column(Modifier.fillMaxWidth().verticalScroll(scroll), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         SettingsActionRow(
             title = stringResource(R.string.party_watch_with_party),
@@ -193,9 +192,6 @@ private fun DrawerParty(repository: PartyRepository, party: ActiveParty, onWatch
         } else if (party.hostOnly) {
             HostOnlyNote()
         }
-        // The note under the last row can't take the highlight: scroll it into view with the rows above it.
-        Box(Modifier.onFocusChanged { if (it.hasFocus) scope.launch { scroll.animateScrollTo(scroll.maxValue) } }) {
-            PartyActions(party = party, onLeave = repository::leave, onEnd = repository::end)
-        }
+        PartyActions(party = party, onTv = !rememberIsPhoneDevice(), onLeave = repository::leave, onEnd = repository::end)
     }
 }

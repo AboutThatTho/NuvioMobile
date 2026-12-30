@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_vault_about">Mantém sua configuração do Nuvio igual em todos os seus dispositivos. Ela é criptografada antes de ser salva, e só a sua conta Nuvio pode abri-la.</string>
+    <string name="setup_sync_use_saved_note">Substitui o que está neste dispositivo.</string>
+    <string name="setup_sync_combine_note">Junta as duas. Se houver diferença, vale a salva.</string>
+    <string name="setup_sync_later_note">Nada muda. Ative depois em Ajustes.</string>
+    <string name="setup_sync_on_note">Salva ajustes, favoritos, playlists e logins.</string>
+    <string name="setup_vault_needs_nuvio">Entre no Nuvio primeiro. É assim que sua configuração salva é encontrada.</string>
+    <string name="setup_vault_join_title">Aprovar este dispositivo</string>
+    <string name="setup_vault_join_body">Abra o Nuvio Launcher mais recente no primeiro dispositivo que você configurou e sua configuração salva chega aqui sozinha.</string>
+    <string name="setup_vault_wait_title">Sua configuração salva ainda não abre</string>
+    <string name="setup_vault_use_drive">Usar backup do Google Drive</string>
+    <string name="setup_vault_use_drive_note">Não tem acesso a esse dispositivo? Entre no Google para usar um backup mais antigo.</string>
+    <string name="setup_vault_drive_none">Não há backup do Nuvio neste Google Drive.</string>
+    <string name="setup_vault_later_note">Este dispositivo continua verificando e entra sozinho assim que puder.</string>
+    <string name="setup_vault_compare">Confira se os dois dispositivos mostram este número e confirme nos dois.</string>
+    <string name="setup_vault_match">São iguais</string>
+    <string name="setup_vault_no_match">Não são iguais</string>
+    <string name="setup_vault_confirm_there">Agora confirme no outro dispositivo.</string>
+    <string name="setup_vault_start_over">Começar do zero</string>
+    <string name="setup_vault_start_over_body">Só se você não tiver outro dispositivo. A configuração deste dispositivo passa a ser a salva, e a cópia antiga é excluída após 7 dias.</string>
+    <string name="setup_vault_refused">O dispositivo não foi aprovado. Tente de novo.</string>
+    <string name="setup_vault_add">Adicionar um dispositivo</string>
+    <string name="setup_vault_add_note">Permite que outro dispositivo seu abra a configuração salva</string>
+    <string name="setup_vault_looking">Ative a sincronização no novo dispositivo. Um número para comparar aparecerá aqui.</string>
+    <string name="setup_vault_added">Seu novo dispositivo já pode abrir sua configuração.</string>
+    <string name="setup_vault_turn_off">Desativar a sincronização</string>
+    <string name="setup_vault_turn_off_note">Este dispositivo para de sincronizar. Sua configuração salva continua disponível para os outros dispositivos.</string>
+    <string name="setup_vault_removed">A sincronização está desativada neste dispositivo porque ele foi removido ou a configuração salva foi excluída. Este dispositivo mantém sua configuração.</string>
+    <string name="setup_vault_replaced">Alguém conectado à sua conta Nuvio recomeçou a sincronização do zero. Esta cópia salva será excluída em %1$s.</string>
+    <string name="setup_vault_keep">Manter esta cópia</string>
+    <string name="setup_vault_delete_body">A cópia salva é excluída, e a sincronização é desativada em todos os seus dispositivos. Cada dispositivo mantém sua configuração.</string>
+    <string name="setup_vault_account">A conta Nuvio com a qual sua configuração é salva</string>
+    <string name="setup_vault_moved_title">Sua configuração agora é criptografada</string>
+    <string name="setup_vault_moved_body">Sua configuração é salva em um novo lugar, criptografada para que só a sua conta Nuvio possa abri-la.</string>
+    <string name="setup_vault_devices">Seus dispositivos</string>
+    <string name="setup_vault_devices_note">Veja quais dispositivos sincronizam e remova um que você perdeu</string>
+    <string name="setup_vault_devices_body">Este dispositivo é %1$s. Escolha outro para removê-lo.</string>
+    <string name="setup_vault_devices_alone">Nenhum outro dispositivo sincroniza com sua configuração salva ainda.</string>
+    <string name="setup_vault_devices_added">%1$s, adicionado em %2$s</string>
+    <string name="setup_vault_remove">Remover dispositivo</string>
+    <string name="setup_vault_remove_title">Remover %1$s?</string>
+    <string name="setup_vault_remove_body">Ele não poderá mais abrir sua configuração salva. O que já está nele continua lá, então troque os logins que preocupam você. Se você o perdeu, mude também a senha do Nuvio.</string>
+    <string name="setup_vault_remove_done">%1$s não pode mais abrir sua configuração salva.</string>
+    <string name="setup_vault_approve_again">Este dispositivo precisa ser aprovado de novo. Ative a sincronização e aprove-o em um dispositivo que já sincroniza.</string>
+</resources>

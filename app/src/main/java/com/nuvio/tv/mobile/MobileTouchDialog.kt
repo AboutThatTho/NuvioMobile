@@ -23,7 +23,11 @@ fun MobileTouchDialog(
     properties: DialogProperties = DialogProperties(),
     content: @Composable () -> Unit,
 ) {
-    Dialog(onDismissRequest = onDismissRequest, properties = properties) { MobileTouchArea(content) }
+    val barShown = rememberStatusBarShown()
+    Dialog(onDismissRequest = onDismissRequest, properties = properties) {
+        KeepStatusBar(barShown)
+        MobileTouchArea(content)
+    }
 }
 
 /** Touch for the TV buttons in [content], for a window of its own (a popup). Just [content] on a TV. */

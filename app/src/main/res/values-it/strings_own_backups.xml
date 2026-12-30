@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Canali di riserva</string>
+    <string name="own_backups_hint">Aggiungi i tuoi o togli una corrispondenza errata</string>
+    <string name="own_backups_add">Aggiungi canale di riserva</string>
+    <string name="own_backups_added">Aggiunti da te</string>
+    <string name="own_backups_automatic">Trovati per nome</string>
+    <string name="own_backups_not_same">Non è lo stesso canale</string>
+    <string name="own_backups_remove">Seleziona per rimuoverlo</string>
+    <string name="own_backups_wrong">Seleziona se non è lo stesso canale</string>
+    <string name="own_backups_restore">Seleziona per usarlo di nuovo</string>
+    <string name="own_backups_search_hint">Nome canale, gruppo o playlist</string>
+    <string name="own_backups_looking">Ricerca dei nomi più simili…</string>
+    <string name="own_backups_none">Nessun canale trovato</string>
+</resources>

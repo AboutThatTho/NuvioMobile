@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Tvoji sačuvani miksovi i praznični miks u sezoni</string>
     <string name="discover_ratings_enabled">Ocjenjuj naslove</string>
     <string name="discover_ratings_enabled_sub">Prikazuje dugme Ocijeni, palčeve u meniju dugog pritiska i pitanje nakon filma</string>
-    <string name="discover_ratings_off_note">Skriva dugme Ocijeni s palčevima, palčeve u meniju i pitanje nakon filma. Tvoje ocjene se i dalje računaju.</string>
+    <string name="discover_ratings_off_note">Skriva palčeve u meniju, pitanje poslije filma i, osim ako neki servis čuva vaše ocjene, dugme Ocijeni. Vaše ocjene se i dalje računaju.</string>
     <string name="discover_ask_enabled">Pitaj kako je bilo nakon filma</string>
     <string name="discover_ask_enabled_sub">Nije za mene, sviđa mi se ili obožavam pri izlasku iz playera</string>
     <string name="discover_send_ratings">Šalji moje ocjene servisima za praćenje</string>
-    <string name="discover_send_ratings_sub">Nije za mene, Sviđa mi se i Obožavam šalju se na Trakt, Simkl i MDBList kao 3, 7 i 10 od 10. Tvoja ocjena data direktno na servisu za praćenje nikad se ne mijenja. Simkl dobija samo pogledane naslove.</string>
+    <string name="discover_send_ratings_sub">Nije za mene, Sviđa mi se i Obožavam šalju se na Trakt, Simkl i MDBList kao 3, 7 i 10 od 10. Tvoja ocjena data direktno na servisu za praćenje nikad se ne mijenja. Simkl dobija samo pogledane naslove. Ocjena koju date zvjezdicama šalje se takva kakva je.</string>
     <string name="discover_send_ratings_none">Na ovom profilu nije prijavljen nijedan servis za praćenje, pa se još ništa ne šalje.</string>
     <string name="discover_use_ratings">Koristi moje ocjene sa servisa za praćenje</string>
-    <string name="discover_use_ratings_sub">Ocjene sa tvojih servisa za praćenje ovdje postaju palčevi: 9 ili 10 je Obožavam, 6 do 8 Sviđa mi se, 1 do 4 Nije za mene. Palac koji pritisneš u aplikaciji Nuvio uvijek ima prednost.</string>
+    <string name="discover_use_ratings_sub">Ocjene sa tvojih servisa za praćenje ovdje postaju palčevi: 8 do 10 je Obožavam, 4 do 7 Sviđa mi se, 1 do 3 Nije za mene. Palac koji pritisneš u aplikaciji Nuvio uvijek ima prednost.</string>
     <string name="discover_thumb_from">Izvor: %1$s</string>
     <string name="discover_your_thumbs">Tvoji palčevi</string>
     <plurals name="discover_your_thumbs_sub">

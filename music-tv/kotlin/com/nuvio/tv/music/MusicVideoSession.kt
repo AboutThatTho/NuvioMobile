@@ -6,6 +6,7 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.youtube.NuTubeBackground
+import com.nuvio.tv.youtube.NuTubeScreenOff
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -135,6 +136,31 @@ internal object MusicVideoSession {
             show(found, 0L)
             onVideo(found)
         }
+    }
+
+    /** A phone's screen turned off over the video: its song plays on from where the video is. */
+    fun soundOnly() {
+        val shown = video ?: return
+        val music = player ?: return
+        music.jumpTo(music.state.value.index, music.audioPositionForVideo(shown.videoId, positionMs))
+        soundOf = music.state.value.queue.getOrNull(music.state.value.index)?.videoId
+    }
+    private var soundOf: String? = null
+
+    /** The video is on screen again: where it goes on and whether it plays, or null when Music has moved on to another song. */
+    fun pictureBack(): NuTubeScreenOff.Place? {
+        val shown = video ?: return null
+        val music = player ?: return null
+        val now = music.state.value
+        val song = now.song
+        if (song == null || song.videoId != soundOf) {
+            songPlays = true
+            return null
+        }
+        val heard = music.currentPositionMs()
+        positionMs = YtMusicRepository.versionTimeMap(song.videoId, shown.videoId)?.map(heard) ?: heard
+        music.pause()
+        return NuTubeScreenOff.Place(positionMs, plays = now.isPlaying || now.isBuffering)
     }
 
     /** The video carries on elsewhere, or something else was opened: the song stays paused where it was. */

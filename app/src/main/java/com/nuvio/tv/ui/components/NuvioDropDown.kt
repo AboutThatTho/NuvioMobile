@@ -10,9 +10,12 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -72,6 +75,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.mobile.KeepStatusBar
+import com.nuvio.tv.mobile.mobileSemanticTap
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.rememberStatusBarShown
 import com.nuvio.tv.sidebarLabelInline
 import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
@@ -87,7 +94,7 @@ import kotlin.math.roundToInt
  * extends from it. A page wraps its button in MenuButton; the menus below drop down from it by themselves.
  */
 
-/** One line of a [NuvioChoiceMenu]; [note] is a short line under it. */
+/** One line of a [NuvioChoiceMenu]; [note] is a short line under it, or at its end when the menu has notesAtEnd. */
 internal class NuvioChoice<T>(val value: T, val label: String, val note: String? = null, val enabled: Boolean = true)
 
 /** A list to pick one thing from (a sort order, a filter): the one in use has the tick, and the highlight when it opens. */
@@ -99,6 +106,10 @@ internal fun <T> NuvioChoiceMenu(
     onPick: (T) -> Unit,
     onDismiss: () -> Unit,
     subtitle: String? = null,
+    /** Keeps every row one line tall, so a menu low on a TV's screen shows more of them without scrolling. */
+    notesAtEnd: Boolean = false,
+    /** Rows of their own under the choices (the settings). */
+    more: (@Composable () -> Unit)? = null,
 ) {
     val start = remember { choices.indexOfFirst { it.value == selected }.coerceAtLeast(0) }
     val first = remember { FocusRequester() }
@@ -117,11 +128,13 @@ internal fun <T> NuvioChoiceMenu(
         NuvioMenuRow(
             choice.label, onClick = { onPick(choice.value) },
             modifier = (if (i == start) Modifier.focusRequester(first).bringIntoViewRequester(inSight) else Modifier).semantics { this.selected = on },
-            value = "✓".takeIf { on }, description = choice.note, enabled = choice.enabled,
+            value = listOfNotNull(choice.note.takeIf { notesAtEnd }, "✓".takeIf { on }).joinToString("   ").ifEmpty { null },
+            description = choice.note.takeUnless { notesAtEnd }, enabled = choice.enabled,
         )
     }
     if (choices.size <= LONG_MENU) NuvioMenuDialog(title = title, subtitle = subtitle, onDismiss = onDismiss) {
         choices.forEachIndexed { i, choice -> row(i, choice) }
+        more?.invoke()
     } else NuvioLongMenu(title, onDismiss, rememberLazyListState((start - 2).coerceAtLeast(0)), subtitle) {
         itemsIndexed(choices) { i, choice -> row(i, choice) }
     }
@@ -148,7 +161,7 @@ internal fun NuvioLongMenu(
     val list: @Composable ColumnScope.(Dp) -> Unit = { sides ->
         LazyColumn(
             state = state,
-            modifier = Modifier.weight(1f, fill = false).then(modifier),
+            modifier = Modifier.weight(1f, fill = false).listEdgeFade(state).then(modifier),
             // Room for the highlighted row, which grows a little.
             contentPadding = PaddingValues(horizontal = sides, vertical = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
@@ -183,20 +196,24 @@ internal fun DropDownFrom(
 
 /** The rows of a menu, as wide as the panel; they scroll when there are more than fit. */
 @Composable
-internal fun ColumnScope.DropDownRows(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier
-        .weight(1f, fill = false)
-        .verticalScroll(rememberScrollState())
-        .padding(horizontal = NuvioTheme.skin.parts.panelRoom, vertical = NuvioTheme.spacing.sm)
-        .then(modifier),
-    verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
-    content = content,
-)
+internal fun ColumnScope.DropDownRows(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    Column(
+        Modifier
+            .weight(1f, fill = false)
+            .listEdgeFade(scroll)
+            .verticalScroll(scroll)
+            .padding(horizontal = NuvioTheme.skin.parts.panelRoom, vertical = NuvioTheme.spacing.sm)
+            .then(modifier),
+        verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
+        content = content,
+    )
+}
 
 /**
  * The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels). It extends to the
  * side with the most room, and down, or up from a button in the lower part of the screen. The [title] goes beside the
- * button, or under it when there is no room.
+ * button, or under it when there is no room or [titleUnder].
  */
 @Composable
 internal fun DropDownPanel(
@@ -205,6 +222,7 @@ internal fun DropDownPanel(
     onDismiss: () -> Unit,
     button: @Composable (close: () -> Unit) -> Unit,
     subtitle: String? = null,
+    titleUnder: Boolean = false,
     width: Dp? = null,
     /** The corner of the button, when it isn't round. */
     corner: Dp? = null,
@@ -212,16 +230,19 @@ internal fun DropDownPanel(
 ) = AppColors {
     val page = LocalView.current
     val barHidden = remember(page) { ViewCompat.getRootWindowInsets(page)?.isVisible(WindowInsetsCompat.Type.statusBars()) == false }
+    val barShown = rememberStatusBarShown()
     // Back, or a tap on the button or beside the panel: it shrinks back into the button first.
     var closing by remember { mutableStateOf(false) }
     val close = remember { { closing = true } }
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         StillWindow(barHidden)
+        KeepStatusBar(barShown)
         AmbientDialogEffect(onDismiss)
         // The dialog's own place on the screen, to line the panel up with the page under it.
         var window by remember { mutableStateOf<Rect?>(null) }
         Box(
             Modifier.fillMaxSize()
+                .mobileSemanticTap() // A window of its own: by touch nothing in it is highlighted either
                 .onGloballyPositioned { window = Rect(it.positionOnScreen(), it.size.toSize()) }
                 .pointerInput(Unit) { detectTapGestures { close() } } // Beside the panel
         ) {
@@ -230,7 +251,13 @@ internal fun DropDownPanel(
             val density = LocalDensity.current
             val gap = with(density) { NuvioTheme.spacing.md.roundToPx() }
             val bar = WindowInsets.navigationBars.getBottom(density)
-            val place = remember(screen, anchor, gap, bar) { DropDownPlace(anchor.translate(-screen.topLeft), screen.width.roundToInt(), screen.height.roundToInt() - bar, gap) }
+            // A phone has room to keep rows that scroll away from being cut off right against the button and the name; on a TV the longest menus just fit.
+            val phone = rememberIsPhoneDevice()
+            // A phone's clock and camera: a menu that drops up stays under them.
+            val clock = WindowInsets.statusBars.union(WindowInsets.displayCutout).getTop(density)
+            val place = remember(screen, anchor, gap, bar, clock, phone) {
+                DropDownPlace(anchor.translate(-screen.topLeft), screen.width.roundToInt(), screen.height.roundToInt() - bar, gap, clock, if (phone) gap * 2 / 3 else gap / 3)
+            }
             val shape = RoundedCornerShape(with(density) { (corner?.toPx() ?: (anchor.height / 2)).toDp() + gap.toDp() }.coerceAtMost(MOST_CORNER))
             // Stays as wide as it has been: a row whose value gets shorter ("No Sound" to "Off") must not pull the panel in.
             var widest by remember { mutableIntStateOf(0) }
@@ -277,12 +304,12 @@ internal fun DropDownPanel(
                     )
                 }
                 if (place.up) {
-                    Box(Modifier.padding(start = NuvioTheme.skin.parts.panelRoom, end = NuvioTheme.skin.parts.panelRoom, top = NuvioTheme.spacing.lg)) { name() }
+                    Box(Modifier.padding(horizontal = NuvioTheme.skin.parts.panelRoom).padding(top = NuvioTheme.spacing.lg, bottom = if (phone && title.isNotBlank()) NuvioTheme.spacing.md else NuvioTheme.spacing.none)) { name() }
                     more()
                     content()
                     DropDownHead(place, false, { button(close) }, {})
                 } else {
-                    DropDownHead(place, true, { button(close) }, name)
+                    DropDownHead(place, !titleUnder, { button(close) }, name)
                     more()
                     content()
                     Box(Modifier.padding(bottom = NuvioTheme.spacing.sm))
@@ -327,8 +354,8 @@ private fun DropDownHead(place: DropDownPlace, beside: Boolean, button: @Composa
     }
 }
 
-/** Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it. */
-internal class DropDownPlace(val button: Rect, val screenWidth: Int, val screenHeight: Int, val gap: Int) {
+/** Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it, [clock] the height of a phone's clock and camera, [inside] the room between the button and the rows. */
+internal class DropDownPlace(val button: Rect, val screenWidth: Int, val screenHeight: Int, val gap: Int, clock: Int = 0, inside: Int = gap / 3) {
     /** The button is in the right half: the panel's right side is at the button, and it extends to the left. */
     val atRight = button.center.x > screenWidth / 2f
     private val below = screenHeight - button.bottom
@@ -337,12 +364,16 @@ internal class DropDownPlace(val button: Rect, val screenWidth: Int, val screenH
     private val edgeBottom = (button.bottom.roundToInt() + gap).coerceAtMost(screenHeight)
 
     /** The room over and under the button in its part of the panel; with the rows' own, they are as far from it as from each other. */
-    val headTop = if (up) gap / 3 else button.top.roundToInt() - edgeTop
-    val headBottom = if (up) edgeBottom - button.bottom.roundToInt() else gap / 3
-    val tallest = (if (up) edgeBottom - gap else screenHeight - edgeTop - gap).coerceAtLeast(0)
+    val headTop = if (up) inside else button.top.roundToInt() - edgeTop
+    val headBottom = if (up) edgeBottom - button.bottom.roundToInt() else inside
+    val tallest = (if (up) edgeBottom - clock - gap else screenHeight - edgeTop - gap).coerceAtLeast(0)
 
-    fun left(width: Int): Int =
-        (if (atRight) button.right.roundToInt() + gap - width else button.left.roundToInt() - gap).coerceIn(0, (screenWidth - width).coerceAtLeast(0))
+    /** Round the button, and off the screen's edge on the side it extends to. */
+    fun left(width: Int): Int {
+        val room = (screenWidth - width).coerceAtLeast(0)
+        val edge = minOf(gap, room / 2)
+        return (if (atRight) (button.right.roundToInt() + gap - width).coerceAtLeast(edge) else (button.left.roundToInt() - gap).coerceAtMost(room - edge)).coerceIn(0, room)
+    }
 
     fun top(height: Int): Int = if (up) edgeBottom - height else edgeTop
 

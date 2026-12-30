@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Αναπαραγωγή πρώτα από On Demand"</string>
+    <string name="on_demand_first_sub">"Η αναπαραγωγή ξεκινά το αντίγραφο του παρόχου σου όταν έχει τον τίτλο, με τις άλλες πηγές ως εφεδρικές. Αν η αυτόματη επιλογή ροής είναι στο Χειροκίνητα, αλλάζει σε Καλύτερη ποιότητα."</string>
+</resources>

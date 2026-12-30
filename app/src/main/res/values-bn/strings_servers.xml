@@ -67,7 +67,7 @@
     <string name="silo_profile_kids">"কিডস"</string>
     <string name="servers_failure_remote_playback">"Plex Pass বা Remote Watch Pass ছাড়া হোম নেটওয়ার্কের বাইরে থেকে Plex এই সার্ভারের প্লেব্যাক অনুমতি দেয় না।"</string>
     <string name="plex_add_description">"plex.tv/link-এ কোড দিয়ে সাইন ইন করুন।"</string>
-    <string name="plex_sign_in_subtitle">"এই টিভি আপনার Plex অ্যাকাউন্টে লিংক করুন। আপনার Plex পাসওয়ার্ড এখানে কখনও দিতে হয় না।"</string>
+    <string name="plex_sign_in_subtitle">"এই ডিভাইস আপনার Plex অ্যাকাউন্টে লিংক করুন। আপনার Plex পাসওয়ার্ড এখানে কখনও দিতে হয় না।"</string>
     <string name="servers_code_starting">"কোড আনা হচ্ছে…"</string>
     <string name="plex_code_instructions">"আপনার ফোন বা কম্পিউটারে %1$s খুলে Plex-এ সাইন ইন করুন এবং এই কোডটি লিখুন।"</string>
     <string name="plex_code_waiting">"কোড লেখার অপেক্ষা…"</string>
@@ -84,7 +84,7 @@
     <string name="plex_reach_remote">"ইন্টারনেট"</string>
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_relay_detail">"Plex Relay ভিডিও কোয়ালিটি সীমিত করে"</string>
-    <string name="plex_reach_offline_detail">"এই টিভি থেকে পৌঁছানো যায় না"</string>
+    <string name="plex_reach_offline_detail">"এই ডিভাইস থেকে পৌঁছানো যায় না"</string>
     <string name="plex_users_title">"একজন Plex Home ইউজার বাছুন"</string>
     <string name="plex_users_subtitle">"%1$s-এ কে দেখছেন?"</string>
     <string name="plex_user_admin">"অ্যাডমিন"</string>
@@ -95,7 +95,7 @@
     <string name="silo_address_subtitle">"ব্রাউজারে যে ঠিকানায় Silo খোলেন সেটি লিখুন।"</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Silo খোঁজা হচ্ছে…"</string>
-    <string name="silo_code_subtitle">"ফোন বা কম্পিউটার থেকে %1$s-এ এই টিভিকে অনুমোদন দিন।"</string>
+    <string name="silo_code_subtitle">"ফোন বা কম্পিউটার থেকে %1$s-এ এই ডিভাইসকে অনুমোদন দিন।"</string>
     <string name="silo_code_instructions">"কোডটি স্ক্যান করুন, অথবা সাইন ইন করা ডিভাইসে এই ঠিকানা খুলে কোডটি লিখুন।"</string>
     <string name="silo_code_denied">"এই সাইন ইন প্রত্যাখ্যাত।"</string>
     <string name="silo_code_unavailable">"এই সার্ভারে কোড দিয়ে সাইন ইন নেই।"</string>

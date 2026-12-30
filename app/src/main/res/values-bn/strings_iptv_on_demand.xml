@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">%1$s-এ সংরক্ষণ হচ্ছে</string>
     <string name="iptv_od_saving_to_free">%1$s-এ সংরক্ষণ হচ্ছে · %2$s খালি</string>
     <string name="iptv_od_choose_dl_folder">ডাউনলোড ফোল্ডার বেছে নিন</string>
-    <string name="iptv_od_no_downloads">এখনও কোনো ডাউনলোড নেই</string>
     <string name="iptv_od_no_downloads_folder">একটি ডাউনলোড ফোল্ডার বেছে নিন, তারপর On Demand থেকে সিনেমা ও পর্ব ডাউনলোড করুন।</string>
     <string name="iptv_od_no_downloads_hint">On Demand থেকে ডাউনলোড করা সিনেমা ও পর্ব এখানে দেখা যাবে।</string>
     <string name="iptv_od_more_waiting">সারিতে: %1$d</string>
@@ -103,11 +102,11 @@
     <string name="iptv_od_dl_folder">ডাউনলোড ফোল্ডার</string>
     <string name="iptv_od_dl_folder_hint">নতুন সিনেমা ও পর্ব কোথায় সংরক্ষণ হবে তা বেছে নিন।</string>
     <string name="iptv_od_choose_folder">ফোল্ডার বেছে নিন</string>
-    <string name="iptv_od_use_browse">এই টিভিতে ড্রাইভ ব্রাউজ করুন ব্যবহার করুন।</string>
-    <string name="iptv_od_no_picker">এই টিভিতে ফোল্ডার বাছাই করার সুবিধা নেই।</string>
+    <string name="iptv_od_use_browse">এই ডিভাইসে ড্রাইভ ব্রাউজ করুন ব্যবহার করুন।</string>
+    <string name="iptv_od_no_picker">এই ডিভাইসে ফোল্ডার বাছাই করার সুবিধা নেই।</string>
     <string name="iptv_od_browse_drives">ড্রাইভ ব্রাউজ করুন</string>
     <string name="iptv_od_browse_drives_hint">অভ্যন্তরীণ স্টোরেজ, SD কার্ড বা USB ড্রাইভ</string>
-    <string name="iptv_od_no_file_settings">এই টিভি ফাইল অ্যাক্সেস সেটিংস খোলেনি।</string>
+    <string name="iptv_od_no_file_settings">এই ডিভাইস ফাইল অ্যাক্সেস সেটিংস খোলেনি।</string>
     <string name="iptv_od_err_choose_episode">ডাউনলোড করার জন্য একটি পর্ব বেছে নিন।</string>
     <string name="iptv_od_err_episode_playlist">এই প্লেলিস্ট থেকে একটি পর্ব বেছে নিন।</string>
     <string name="iptv_od_err_choose_folder">আগে একটি ডাউনলোড ফোল্ডার বেছে নিন।</string>

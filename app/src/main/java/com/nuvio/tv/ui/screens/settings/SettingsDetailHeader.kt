@@ -30,7 +30,7 @@ internal fun SettingsDetailHeader(
                 .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
-            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
+            // Fork: on a phone, the title is in the bar above the page (MobileSettingsList.kt)
             com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
                 Text(
                     text = sidebarLabelText(title), // the nuTube page's "nu" as in the side menu
@@ -42,6 +42,7 @@ internal fun SettingsDetailHeader(
             }
             Text(
                 text = subtitle,
+                modifier = introStart(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextTertiary
             )
@@ -52,7 +53,7 @@ internal fun SettingsDetailHeader(
                 .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
         ) {
-            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
+            // Fork: on a phone, the title is in the bar above the page (MobileSettingsList.kt)
             com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
                 Text(
                     text = sidebarLabelText(title), // the nuTube page's "nu" as in the side menu
@@ -64,6 +65,7 @@ internal fun SettingsDetailHeader(
             }
             Text(
                 text = subtitle,
+                modifier = introStart(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary
             )
@@ -72,7 +74,7 @@ internal fun SettingsDetailHeader(
             modifier = modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
+            // Fork: on a phone, the title is in the bar above the page (MobileSettingsList.kt)
             com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
                 Text(
                     text = sidebarLabelText(title), // the nuTube page's "nu" as in the side menu
@@ -84,9 +86,16 @@ internal fun SettingsDetailHeader(
             }
             Text(
                 text = subtitle,
+                modifier = introStart(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary
             )
         }
     }
 }
+
+/** On a phone the intro starts under the title, which stands beside Back (MobileSettingsList.kt), not under the arrow. */
+@Composable
+private fun introStart(): Modifier = Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.none, INTRO_START - settingsHeaderInset()))
+
+private val INTRO_START = 36.dp

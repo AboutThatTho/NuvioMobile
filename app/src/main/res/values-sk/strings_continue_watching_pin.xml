@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Pripnúť na prvé miesto"</string>
+    <string name="cw_action_unpin">"Odopnúť"</string>
+    <string name="cw_pinned">"Pripnuté"</string>
+</resources>

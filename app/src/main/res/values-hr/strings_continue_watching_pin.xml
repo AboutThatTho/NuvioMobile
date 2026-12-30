@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Prikvači na prvo mjesto"</string>
+    <string name="cw_action_unpin">"Otkvači"</string>
+    <string name="cw_pinned">"Prikvačeno"</string>
+</resources>

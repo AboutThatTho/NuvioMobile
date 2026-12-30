@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.multiview
 
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.player.PlaylistAnswered
 import com.nuvio.tv.livetv.player.continueFromPane
 import com.nuvio.tv.livetv.player.buildPanePlayer
 import com.nuvio.tv.livetv.player.withAudioSync
@@ -590,8 +591,18 @@ private class AndroidMultiviewPanePlayer(
         val ch = channel ?: return false
         if (ch.stalkerRef != null || com.nuvio.tv.livetv.data.AddonChannels.isRef(ch.url)) return false
         val url = streamUrl ?: ch.url
-        val alternate = hlsFallback?.afterFailure(LiveStreamFormats.isMalformedManifest(error), url)
-        if (alternate != null) {
+        val formatError = LiveStreamFormats.isMalformedManifest(error) || LiveStreamFormats.isUnrecognizedFormat(error)
+        // A ".ts" link that answered with a playlist: no need to guess.
+        val playlist = PlaylistAnswered.causes(error) && hlsFallback?.takePlaylistAnswer(url) == true
+        val forgotten = !playlist && formatError && hlsFallback?.dropRemembered(url, streamMime) == true
+        val alternate = if (playlist || forgotten) null
+            else hlsFallback?.afterFailure(LiveStreamFormats.isMalformedManifest(error), url)
+        if (playlist) {
+            streamMime = MimeTypes.APPLICATION_M3U8
+            LiveTvLoadReport.add("Multiview: ${ch.name}: the link answered with a playlist; reading it as HLS")
+        } else if (forgotten) {
+            streamMime = null
+        } else if (alternate != null) {
             streamUrl = alternate.url
             streamMime = alternate.mimeType
             LiveTvLoadReport.add("Multiview: ${ch.name}: trying another live format (${error.errorCodeName})")
@@ -840,7 +851,8 @@ private class AndroidMultiviewPanePlayer(
             LiveStreamFormats.HlsFallback(channel.key, channel.url)
         } else null
         streamUrl = hlsFallback?.source?.url ?: channel.url
-        streamMime = hlsFallback?.source?.mimeType
+        // What an earlier start learned about this link, in either player.
+        streamMime = hlsFallback?.source?.mimeType ?: hlsFallback?.rememberedMime()
         formatGuess = 0
         // Panes that start together (opening Multiview, a layout, the VPN coming back) open their
         // streams a moment apart instead of all rushing to load at once.
@@ -947,6 +959,7 @@ private class AndroidMultiviewPanePlayer(
             stalkerPolicy = policy,
             continuousTs = channel.sourceId != com.nuvio.tv.livetv.sports.SportsVideos.SOURCE_ID &&
                 channel.sourceId != com.nuvio.tv.livetv.sports.SportsAddonSource.SOURCE_ID,
+            detectPlaylistAnswer = policy == null && hlsFallback?.mayBePlaylist(channel.url) == true,
         ).build(channel.url, channel.headers, isLive = true)
         player.setMediaSource(live.withAudioSync(media, channel.key))
         player.prepare()

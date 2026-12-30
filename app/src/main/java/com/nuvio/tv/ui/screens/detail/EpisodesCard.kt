@@ -78,6 +78,7 @@ import com.nuvio.tv.ui.components.RewatchMarker
 import com.nuvio.tv.ui.components.WatchedMarker
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.domain.model.CardDepthSurface
+import com.nuvio.tv.domain.model.listEpisode
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import android.text.format.DateFormat
@@ -91,6 +92,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
+
+private val episodeRuntimeLabels = java.util.concurrent.ConcurrentHashMap<Pair<Locale, Int>, String>()
+private val episodeDateFormatters = java.util.concurrent.ConcurrentHashMap<Locale, java.time.format.DateTimeFormatter>()
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -269,9 +273,9 @@ internal fun EpisodeCard(
     }
     val strEpisode = stringResource(R.string.episodes_episode)
     val strUnavailable = stringResource(R.string.episodes_unavailable)
-    val episodeCode = remember(episode.episode, strEpisode) {
+    val episodeCode = remember(episode.listEpisode, strEpisode) {
         val prefix = strEpisode.uppercase(Locale.getDefault())
-        episode.episode?.let { number -> "$prefix $number" } ?: prefix
+        episode.listEpisode?.let { number -> "$prefix $number" } ?: prefix
     }
 
     val primaryColor = NuvioTheme.colors.Secondary
@@ -602,7 +606,6 @@ internal fun EpisodeCard(
 }
 
 internal data class EpisodeCardMetrics(
-    val rowHorizontalPadding: Dp,
     val rowVerticalPadding: Dp,
     val itemSpacing: Dp,
     val cardWidth: Dp,
@@ -634,7 +637,6 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
     return remember(screenWidthDp, userCornerRadius) {
         when {
             screenWidthDp >= 1300 -> EpisodeCardMetrics(
-                rowHorizontalPadding = NuvioTheme.spacing.huge,
                 rowVerticalPadding = 18.dp,
                 itemSpacing = 20.dp,
                 cardWidth = 400.dp,
@@ -660,7 +662,6 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
             )
 
             screenWidthDp >= 1000 -> EpisodeCardMetrics(
-                rowHorizontalPadding = 52.dp,
                 rowVerticalPadding = 18.dp,
                 itemSpacing = 18.dp,
                 cardWidth = 360.dp,
@@ -686,7 +687,6 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
             )
 
             screenWidthDp >= 760 -> EpisodeCardMetrics(
-                rowHorizontalPadding = NuvioTheme.spacing.xxxl,
                 rowVerticalPadding = NuvioTheme.spacing.lg,
                 itemSpacing = NuvioTheme.spacing.lg,
                 cardWidth = 320.dp,
@@ -712,7 +712,6 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
             )
 
             else -> EpisodeCardMetrics(
-                rowHorizontalPadding = NuvioTheme.spacing.xxl,
                 rowVerticalPadding = 14.dp,
                 itemSpacing = 14.dp,
                 cardWidth = 280.dp,
@@ -741,13 +740,17 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
 }
 
 private fun formatEpisodeRuntime(runtimeMinutes: Int): String {
-    return formatRuntimeMinutes(runtimeMinutes).orEmpty()
+    return episodeRuntimeLabels.getOrPut(Locale.getDefault() to runtimeMinutes) {
+        formatRuntimeMinutes(runtimeMinutes).orEmpty()
+    }
 }
 
 private fun formatEpisodeCardDate(isoDate: String): String {
-    val locale = Locale.getDefault()
-    val bestPattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy")
-    val formatter = java.time.format.DateTimeFormatter.ofPattern(bestPattern, locale)
+    val formatter = episodeDateFormatters.getOrPut(Locale.getDefault()) {
+        val locale = Locale.getDefault()
+        val bestPattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy")
+        java.time.format.DateTimeFormatter.ofPattern(bestPattern, locale)
+    }
     val localDate = parseEpisodeReleaseLocalDate(isoDate) ?: return ""
     // Episodes not out yet say when they air (instead of looking like they're missing).
     if (localDate.isAfter(java.time.LocalDate.now())) return "Airs " + formatter.format(localDate)

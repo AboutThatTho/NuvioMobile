@@ -104,8 +104,9 @@ internal suspend fun LiveTvRepository.loadSavedChannels(): Boolean = withContext
             // switched off): left out, and the saved copy is put right.
             val liveIds = livePlaylists.mapTo(HashSet()) { it.id }
             var strayFound = false
+            val shared = ChannelValueSharing()
             repeat(count) {
-                val channel = readSavedChannel(input, table, storedVersion)
+                val channel = readSavedChannel(input, table, storedVersion, shared)
                 if (channel.sourceId !in liveIds) strayFound = true else list += channel
             }
             embeddedEpgUrls.clear()
@@ -200,10 +201,14 @@ internal fun LiveTvRepository.loadSkipped(): Set<String>? = guideSkipped ?: runC
 internal fun LiveTvRepository.watchHidden() {
     if (hiddenWatch != null) return
     hiddenWatch = scope.launch {
+        // The first value is how things already were, not something just hidden or shown.
+        var changed = false
         prefs.hiddenEverywhere.collectLatest {
+            val byHand = changed
+            changed = true
             delay(2_000) // a few changes in a row are handled together
             // Once started, finished (a newer change waits its turn instead of cutting it short).
-            withContext(kotlinx.coroutines.NonCancellable) { mutex.withLock { syncHidden() } }
+            withContext(kotlinx.coroutines.NonCancellable) { if (byHand) withManualLock { syncHidden() } else mutex.withLock { syncHidden() } }
         }
     }
 }

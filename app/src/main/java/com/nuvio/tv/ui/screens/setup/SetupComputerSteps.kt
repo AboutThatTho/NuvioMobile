@@ -19,6 +19,8 @@ import com.nuvio.tv.core.launcher.LauncherSetupCommands
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.PROMO_EDGE
+import com.nuvio.tv.ui.components.PROMO_PANEL
 
 /**
  * A TV-route step the remote couldn't do: how to connect a computer to this TV with ADB, then the one [command] that
@@ -35,7 +37,7 @@ internal fun SetupComputerStepsDialog(command: String, onDismiss: () -> Unit) {
         onDismiss = onDismiss,
         title = stringResource(R.string.setup_computer_title),
         width = 640.dp,
-        usePlatformDefaultWidth = false
+        usePlatformDefaultWidth = false, containerBrush = PROMO_PANEL, containerBorderColor = PROMO_EDGE, contentPadding = 28.dp
     ) {
         Text(stringResource(R.string.setup_computer_intro), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary)
         Text(stringResource(R.string.setup_adb_connect_intro), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)

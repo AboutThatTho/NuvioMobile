@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Show or Hide Camera</string>
+    <string name="button_mapper_camera_subtitle">Open your camera in a small window, and close it with the next press</string>
+    <string name="button_mapper_camera_none">Add a camera first: Quick Settings, then Cameras.</string>
+</resources>

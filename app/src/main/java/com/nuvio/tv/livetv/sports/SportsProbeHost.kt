@@ -154,7 +154,7 @@ class SportsProbeHost @Inject constructor(
         var automatic = repository.settings.value.autoCheckChannels
         watch(repository.settings.distinctUntilChanged { a, b ->
             a.autoCheckChannels == b.autoCheckChannels && a.checkChannelsDuringPlayback == b.checkChannelsDuringPlayback &&
-                a.showInSidebar == b.showInSidebar && a.hiddenLeagues == b.hiddenLeagues && a.blocked == b.blocked && a.includeHiddenGroups == b.includeHiddenGroups &&
+                a.inUse == b.inUse && a.hiddenLeagues == b.hiddenLeagues && a.blocked == b.blocked && a.includeHiddenGroups == b.includeHiddenGroups &&
                 a.eventChannels == b.eventChannels && a.networkChannels == b.networkChannels &&
                 a.teamChannels == b.teamChannels && a.leagueChannels == b.leagueChannels
         }) {
@@ -383,14 +383,14 @@ class SportsProbeHost @Inject constructor(
 
     private fun replayAllowed(candidate: LiveChannel, replayGameId: String?): Boolean {
         val sports = repository.settings.value
-        if (!sports.showInSidebar) return false
+        if (!sports.inUse) return false
         // Standalone Highlights and UFC trailers have no game. A video from a game page
         // must still be published for that same game when the asynchronous lookup finishes.
         if (replayGameId == null) {
             if (candidate.sourceId != SportsVideos.SOURCE_ID) return false
         } else {
             val game = event(replayGameId) ?: return false
-            if (game.leagueId in sports.hiddenLeagues) return false
+            if (SportsCatalog.takenOff(game.leagueId, sports)) return false
             val matches = SportsVideos.merge(
                 repository.vodMatches.value[replayGameId].orEmpty(),
                 repository.videoMatches.value[replayGameId].orEmpty(),
@@ -422,7 +422,7 @@ class SportsProbeHost @Inject constructor(
         }
         val event = event(id) ?: return false
         val sports = repository.settings.value
-        if (event.state == GameState.POST || !sports.showInSidebar || event.leagueId in sports.hiddenLeagues) return false
+        if (event.state == GameState.POST || !sports.inUse || SportsCatalog.takenOff(event.leagueId, sports)) return false
         val rules = currentRules() ?: return false
         val fresh = if (candidate.sourceId == SportsAddonSource.SOURCE_ID) {
             repository.matches.value[id].orEmpty().firstOrNull { it.channel.key == candidate.key }?.channel
@@ -442,7 +442,7 @@ class SportsProbeHost @Inject constructor(
         val fresh = if (candidate.sourceId == SportsAddonSource.SOURCE_ID) {
             repository.matches.value.entries.firstNotNullOfOrNull { (id, matches) ->
                 matches.firstOrNull { sameTransport(it.channel, candidate) }?.channel
-                    ?.takeIf { event(id)?.let { game -> game.leagueId !in repository.settings.value.hiddenLeagues } == true && rules.permitsAddon(it) }
+                    ?.takeIf { event(id)?.let { game -> !SportsCatalog.takenOff(game.leagueId, repository.settings.value) } == true && rules.permitsAddon(it) }
             }
         } else {
             val source = sources.value?.firstOrNull { it.id == candidate.sourceId && it.enabled && it.liveEnabled }
@@ -460,7 +460,7 @@ class SportsProbeHost @Inject constructor(
         val currentUser = user.value ?: return null
         val currentLive = live.value ?: return null
         val sports = repository.settings.value
-        if (!sports.showInSidebar) return null
+        if (!sports.inUse) return null
         val addons = enabledAddons.value.orEmpty()
         val unlocked = ParentalControls.unlocked.value
         val old = ruleCache

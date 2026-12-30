@@ -120,8 +120,12 @@ class LiveTvSettingsViewModel @Inject constructor(
     /** Saves a backup on this TV; [onDone] gets where it went (null if it couldn't be saved). */
     fun saveBackupOnTv(onDone: (String?) -> Unit) = viewModelScope.launch {
         val where = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val (name, bytes) = backupFile()
-            com.nuvio.tv.livetv.sync.LiveTvBackupFile.saveOnTv(context, bytes, name)
+            try {
+                val (name, bytes) = backupFile()
+                com.nuvio.tv.livetv.sync.LiveTvBackupFile.saveOnTv(context, bytes, name)
+            } catch (_: com.nuvio.tv.settings.sharing.SettingsBusyException) {
+                null
+            }
         }
         onDone(where)
     }
@@ -209,12 +213,12 @@ class LiveTvSettingsViewModel @Inject constructor(
         viewModelScope.launch { repository.setXtreamLineup(id, url) }
     }
 
-    fun addPlaylist(name: String, url: String, userAgent: String, epgUrl: String = "", importVod: Boolean = true, sportsOnly: Boolean = false) =
-        viewModelScope.launch { repository.addPlaylist(name, url, userAgent, epgUrl, importVod, sportsOnly) }
+    fun addPlaylist(name: String, url: String, userAgent: String, epgUrl: String = "", importVod: Boolean = true, sportsOnly: Boolean = false, useEmbeddedEpg: Boolean = true) =
+        viewModelScope.launch { repository.addPlaylist(name, url, userAgent, epgUrl, importVod, sportsOnly, useEmbeddedEpg) }
 
-    fun addXtream(name: String, server: String, user: String, pass: String, importVod: Boolean = true, importLive: Boolean = true, epgUrl: String = "", backupHosts: List<String> = emptyList(), sportsOnly: Boolean = false) =
+    fun addXtream(name: String, server: String, user: String, pass: String, importVod: Boolean = true, importLive: Boolean = true, epgUrl: String = "", backupHosts: List<String> = emptyList(), sportsOnly: Boolean = false, userAgent: String = "", useEmbeddedEpg: Boolean = true) =
         viewModelScope.launch {
-            repository.addXtream(name, server, user, pass, importVod, importLive, epgUrl, backupHosts, sportsOnly)
+            repository.addXtream(name, server, user, pass, importVod, importLive, epgUrl, backupHosts, sportsOnly, userAgent, useEmbeddedEpg)
             onDemand.refreshSoon()
         }
 
@@ -239,14 +243,17 @@ class LiveTvSettingsViewModel @Inject constructor(
         if (source.hasVod && source.importVod && source.enabled && (before?.importVod == false || before?.stalkerConfig != source.stalkerConfig)) onDemand.refreshNow(source.id)
         else onDemand.refreshSoon()
     }
-    /**
-     * "Update now" on a playlist. A login with TV channels off only has On Demand to update, so
-     * its movies and series are re-imported straight away (and Live TV isn't touched).
-     */
+    /** "Update now" on a playlist: its channels, and its movies and series when they're on. */
     fun updatePlaylistNow(source: PlaylistSource) = viewModelScope.launch {
         repository.updatePlaylist(source)
-        if (source.hasCatalog && source.importVod && !source.liveEnabled) onDemand.refreshNow(source.id)
-        else onDemand.refreshSoon()
+        if (!source.enabled || !source.hasVod || !source.importVod) { onDemand.refreshSoon(); return@launch }
+        // Movies listed in the playlist itself are read from its saved file, so the new one has to be there first.
+        if (!source.hasCatalog && source.vodInPlaylist) kotlinx.coroutines.withTimeoutOrNull(120_000) {
+            prefs.playlists.first { list ->
+                list.firstOrNull { it.id == source.id }.let { it == null || it.lastUpdatedMs != source.lastUpdatedMs || it.lastError != source.lastError }
+            }
+        }
+        onDemand.refreshNow(source.id)
     }
     fun removePlaylist(id: String) = viewModelScope.launch {
         repository.removePlaylist(id)

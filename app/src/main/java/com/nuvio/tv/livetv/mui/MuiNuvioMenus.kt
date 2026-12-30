@@ -66,6 +66,7 @@ private fun DesignBody(content: @Composable () -> Unit) {
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalDensity provides Density(density.density * designScale(), density.fontScale),
+        com.nuvio.tv.mobile.touchSizeAt(Density(density.density * designScale())),
         LocalMuiScaled provides true,
         LocalInNuvioDialog provides true,
         LocalDialogDensity provides density,
@@ -78,7 +79,8 @@ private val LocalDialogDensity = compositionLocalOf<Density?> { null }
 
 @Composable
 internal fun NuvioSize(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalDensity provides (LocalDialogDensity.current ?: LocalDensity.current), content = content)
+    val own = LocalDialogDensity.current ?: LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides own, com.nuvio.tv.mobile.touchSizeAt(own), content = content)
 }
 
 /** A line of a [MuiMenu]. */
@@ -163,7 +165,7 @@ internal fun MuiMenu(
             description = item.hint,
             leading = when {
                 item.flag != null -> { { if (item.flag.isEmpty()) MuiGlobe(24.dp) else MuiFlag(item.flag, 24.dp) } }
-                item.logo != null -> { { MuiLogo(item.logo, 32.dp, name = item.label) } }
+                item.logo != null -> { { MuiLogo(item.logo, 32.dp, name = item.label, letters = androidx.tv.material3.LocalContentColor.current) } }
                 else -> null
             },
         )
@@ -281,8 +283,11 @@ internal fun MuiTextPrompt(
     hint: String? = null,
     numeric: Boolean = false,
     secret: Boolean = false,
+    /** What is typed is looked for, not kept: the button says Search. */
+    search: Boolean = false,
 ) = MuiNameDialog(
-    title = title, initial = initial, confirmLabel = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_gx_save),
+    title = title, initial = initial,
+    confirmLabel = androidx.compose.ui.res.stringResource(if (search) com.nuvio.tv.R.string.iptv_gx_search else com.nuvio.tv.R.string.iptv_gx_save),
     onDone = onDone, onClose = onClose, hint = hint, numeric = numeric, secret = secret,
 )
 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">לאפשר ל-%1$s לנגן בטלוויזיה הזו?</string>
+    <string name="tv_link_ask_text">הוא יכול להפעיל כאן סרטונים ולשמש כשלט. ודאו שגם הוא מציג את המספר הזה.</string>
+    <string name="tv_link_allow">אישור</string>
+    <string name="tv_link_play_on_tv">הפעלה בטלוויזיה</string>
+    <string name="tv_link_choose_allow">בחרו \"אישור\" בטלוויזיה. גם היא מציגה את המספר הזה.</string>
+    <string name="tv_link_playing_on">מתנגן ב-%1$s</string>
+    <string name="tv_link_connect_to">התחברות אל %1$s</string>
+    <string name="tv_link_connected_to">מחובר אל %1$s</string>
+    <string name="tv_link_denied">%1$s לא אישרה את הטלפון הזה.</string>
+    <string name="tv_link_not_open">פתחו את Nuvio Launcher ב-%1$s ונסו שוב.</string>
+    <string name="tv_link_no_answer">%1$s לא מגיבה.</string>
+    <string name="tv_link_other_app">אפליקציה אחרת פתוחה בטלוויזיה. לחצן הבית מחזיר את Nuvio.</string>
+    <string name="tv_link_up">למעלה</string>
+    <string name="tv_link_down">למטה</string>
+    <string name="tv_link_left">שמאלה</string>
+    <string name="tv_link_right">ימינה</string>
+    <string name="tv_link_rewind">הרצה אחורה</string>
+    <string name="tv_link_forward">הרצה קדימה</string>
+    <string name="tv_link_found_title">%1$s בקרבת מקום</string>
+    <string name="tv_link_found_text">אפשר להפעיל עליו מכאן, או להשתמש בטלפון הזה כשלט.</string>
+    <string name="tv_link_remote">שלט</string>
+    <string name="tv_link_add_songs">הוספת שירים</string>
+    <string name="tv_link_watch_on_phone">צפייה בטלפון</string>
+    <string name="tv_link_open_on_phone">פתחו את Nuvio בטלפון ונסו שוב.</string>
+    <string name="tv_link_party_open">אורחים יכולים להוסיף שירים</string>
+    <string name="tv_link_party_ask">אישור שירים מראש</string>
+    <string name="tv_link_switch">החלפת טלוויזיה</string>
+    <string name="tv_link_not_listed">לא רואים את הטלוויזיה שלכם? פתחו בה את Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s במצב המתנה. לחצו על לחצן כלשהו כדי להעיר אותה.</string>
+    <string name="tv_link_box_start">שליטה באפליקציות אחרות</string>
+    <string name="tv_link_box_code">הקלידו את הקוד שמופיע בטלוויזיה.</string>
+    <string name="tv_link_box_wrong">זה לא הקוד שבטלוויזיה. נסו שוב.</string>
+    <string name="tv_link_dont_allow">לא לאשר</string>
+    <string name="tv_link_not_now">אף אחד לא ענה ב-%1$s. בחרו בה כדי לשאול שוב.</string>
+    <string name="tv_link_bar">סרגל חיבור לטלוויזיה</string>
+    <string name="tv_link_bar_sub">בתחתית המסך כשיש טלוויזיה בקרבת מקום. כשהוא כבוי, „הפעלה בטלוויזיה” נמצא תחת עוד.</string>
+    <string name="tv_link_bar_hidden">„הפעלה בטלוויזיה” נמצא עכשיו תחת עוד. כדי להחזיר את הסרגל, עברו אל הגדרות › סרגל תפריט.</string>
+</resources>

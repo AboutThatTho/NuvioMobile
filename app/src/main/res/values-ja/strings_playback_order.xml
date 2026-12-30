@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"再生順"</string>
+    <string name="playback_order_short">"順番"</string>
+    <string name="playback_order_setting_sub">"DVD順やストーリー順など、別のエピソード順で番組を視聴できます。順番が複数ある番組では、番組ページの「再生順」ボタンで選べます。"</string>
+    <string name="playback_order_original">"元の順番"</string>
+    <string name="playback_order_air_date">"初回放送日順"</string>
+    <string name="playback_order_absolute">"通し番号順"</string>
+    <string name="playback_order_dvd">"DVD順"</string>
+    <string name="playback_order_digital">"デジタル配信順"</string>
+    <string name="playback_order_story">"ストーリー順"</string>
+    <string name="playback_order_production">"制作順"</string>
+    <string name="playback_order_tv">"テレビ放送順"</string>
+    <string name="playback_order_original_note">"番組の通常のシーズン"</string>
+    <string name="playback_order_air_date_note">"最初に放送された順"</string>
+    <string name="playback_order_absolute_note">"シーズン分けのない1つのリスト"</string>
+    <string name="playback_order_dvd_note">"DVDの収録どおり"</string>
+    <string name="playback_order_digital_note">"配信サービスの並びどおり"</string>
+    <string name="playback_order_story_note">"ストーリーの流れごとにまとめた順"</string>
+    <string name="playback_order_production_note">"制作された順"</string>
+    <string name="playback_order_tv_note">"テレビで放送されたとおり"</string>
+    <string name="playback_order_shuffle_note">"エピソードをランダムに再生"</string>
+</resources>

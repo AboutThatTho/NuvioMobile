@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_vault_about">আপনার সব ডিভাইসে Nuvio সেটআপ একই রাখে। সেভ হওয়ার আগে এটি এনক্রিপ্ট করা হয় এবং শুধু আপনার Nuvio অ্যাকাউন্টই এটি খুলতে পারে।</string>
+    <string name="setup_sync_use_saved_note">এই ডিভাইসে যা আছে তা বদলে দেয়।</string>
+    <string name="setup_sync_combine_note">দুটি একত্র করে। আলাদা হলে সেভ করাটি থাকে।</string>
+    <string name="setup_sync_later_note">কিছু বদলায় না। পরে সেটিংসে সিঙ্ক চালু করুন।</string>
+    <string name="setup_sync_on_note">সেটিংস, পছন্দ, প্লেলিস্ট ও লগইন সেভ করে।</string>
+    <string name="setup_vault_needs_nuvio">আগে Nuvio-তে সাইন ইন করুন। এভাবেই আপনার সেভ করা সেটআপ খুঁজে পাওয়া যায়।</string>
+    <string name="setup_vault_join_title">এই ডিভাইস অনুমোদন করুন</string>
+    <string name="setup_vault_join_body">যে ডিভাইসটি প্রথমে সেট আপ করেছিলেন, তাতে সর্বশেষ Nuvio Launcher খুলুন, সেভ করা সেটআপ নিজে থেকেই এখানে চলে আসবে।</string>
+    <string name="setup_vault_wait_title">আপনার সেভ করা সেটআপ এখনও খুলছে না</string>
+    <string name="setup_vault_use_drive">Google Drive ব্যাকআপ ব্যবহার করুন</string>
+    <string name="setup_vault_use_drive_note">ওই ডিভাইসটি হাতে নেই? পুরোনো ব্যাকআপের জন্য Google-এ সাইন ইন করুন।</string>
+    <string name="setup_vault_drive_none">এই Google Drive-এ কোনো Nuvio ব্যাকআপ নেই।</string>
+    <string name="setup_vault_later_note">এই ডিভাইস দেখতে থাকে এবং সম্ভব হলেই নিজে থেকে যোগ দেয়।</string>
+    <string name="setup_vault_compare">দুটি ডিভাইসেই এই নম্বর দেখাচ্ছে কি না দেখুন, তারপর দুটিতেই নিশ্চিত করুন।</string>
+    <string name="setup_vault_match">মিলেছে</string>
+    <string name="setup_vault_no_match">মেলেনি</string>
+    <string name="setup_vault_confirm_there">এখন আপনার অন্য ডিভাইসে নিশ্চিত করুন।</string>
+    <string name="setup_vault_start_over">নতুন করে শুরু করুন</string>
+    <string name="setup_vault_start_over_body">শুধু তখনই, যখন আপনার অন্য ডিভাইস নেই। এই ডিভাইসের সেটআপ সেভ হবে এবং পুরোনো কপি ৭ দিন পরে মুছে যাবে।</string>
+    <string name="setup_vault_refused">ডিভাইসটি অনুমোদন পায়নি। আবার চেষ্টা করুন।</string>
+    <string name="setup_vault_add">ডিভাইস যোগ করুন</string>
+    <string name="setup_vault_add_note">আপনার অন্য একটি ডিভাইসকে সেভ করা সেটআপ খুলতে দেয়</string>
+    <string name="setup_vault_looking">নতুন ডিভাইসে সেটআপ সিঙ্ক চালু করুন। মেলানোর নম্বরটি এখানে দেখাবে।</string>
+    <string name="setup_vault_added">আপনার নতুন ডিভাইস এখন আপনার সেটআপ খুলতে পারে।</string>
+    <string name="setup_vault_turn_off">সেটআপ সিঙ্ক বন্ধ করুন</string>
+    <string name="setup_vault_turn_off_note">এই ডিভাইস সিঙ্ক করা বন্ধ করে। সেভ করা সেটআপ আপনার অন্য ডিভাইসগুলোর জন্য থেকে যায়।</string>
+    <string name="setup_vault_removed">এই ডিভাইসে সিঙ্ক বন্ধ, কারণ ডিভাইসটি সরানো হয়েছে বা সেভ করা সেটআপ মুছে ফেলা হয়েছে। এই ডিভাইসের সেটআপ থেকে যায়।</string>
+    <string name="setup_vault_replaced">আপনার Nuvio অ্যাকাউন্টে সাইন ইন করা কেউ নতুন করে সিঙ্ক শুরু করেছেন। এই সেভ করা কপি %1$s তারিখে মুছে যাবে।</string>
+    <string name="setup_vault_keep">এই কপি রাখুন</string>
+    <string name="setup_vault_delete_body">সেভ করা কপি মুছে যায় এবং আপনার সব ডিভাইসে সিঙ্ক বন্ধ হয়। প্রতিটি ডিভাইসের সেটআপ থেকে যায়।</string>
+    <string name="setup_vault_account">যে Nuvio অ্যাকাউন্টে আপনার সেটআপ সেভ হয়</string>
+    <string name="setup_vault_moved_title">আপনার সেটআপ এখন এনক্রিপ্ট করা</string>
+    <string name="setup_vault_moved_body">আপনার সেটআপ নতুন জায়গায় এনক্রিপ্ট করে সেভ করা হয়, যাতে শুধু আপনার Nuvio অ্যাকাউন্টই এটি খুলতে পারে।</string>
+    <string name="setup_vault_devices">আপনার ডিভাইস</string>
+    <string name="setup_vault_devices_note">কোন কোন ডিভাইস সিঙ্ক হয় দেখুন এবং হারানো ডিভাইস সরান</string>
+    <string name="setup_vault_devices_body">এই ডিভাইসটি %1$s। সরাতে অন্য একটি বেছে নিন।</string>
+    <string name="setup_vault_devices_alone">আপনার সেভ করা সেটআপের সাথে এখনও অন্য কোনো ডিভাইস সিঙ্ক হয় না।</string>
+    <string name="setup_vault_devices_added">%1$s, যোগ করা হয়েছে %2$s</string>
+    <string name="setup_vault_remove">ডিভাইস সরান</string>
+    <string name="setup_vault_remove_title">%1$s সরাবেন?</string>
+    <string name="setup_vault_remove_body">এটি আর আপনার সেভ করা সেটআপ খুলতে পারবে না। এতে যা আছে তা থেকে যাবে, তাই যে লগইন নিয়ে চিন্তা আছে তা বদলে নিন। এটি হারিয়ে গেলে আপনার Nuvio পাসওয়ার্ডও বদলান।</string>
+    <string name="setup_vault_remove_done">%1$s আর আপনার সেভ করা সেটআপ খুলতে পারবে না।</string>
+    <string name="setup_vault_approve_again">এই ডিভাইসটি আবার অনুমোদন করতে হবে। সিঙ্ক চালু করুন, তারপর আগে থেকেই সিঙ্ক হয় এমন ডিভাইস থেকে অনুমোদন করুন।</string>
+</resources>

@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.openLinkLabel
+import com.nuvio.tv.ui.components.openLink
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -56,6 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.darkGlassPanel
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -214,7 +217,9 @@ internal fun LogoSidePanel(
             .width(if (classic) 460.dp else 500.dp)
             .then(if (classic) Modifier else Modifier.padding(top = 24.dp, bottom = 16.dp, end = 20.dp))
             .then(
-                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO) else Modifier
+                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO)
+                else if (style == LiveMenuStyle.MODERN_BLUR && !com.nuvio.tv.mobile.MobileMode.blursLive) Modifier.darkGlassPanel(panelShape, blurs = true)
+                else Modifier
                     .clip(panelShape)
                     .then(
                         if (style == LiveMenuStyle.MODERN_BLUR) {
@@ -517,6 +522,7 @@ internal fun LogoFromPhoneDialog(channelName: String, onDismiss: () -> Unit, onU
             }
         }
         Spacer(Modifier.height(12.dp))
+        handle?.url?.let { link -> MenuItem(openLinkLabel(link)) { context.openLink(link) } }
         MenuItem(stringResource(R.string.iptv_menu_close), onClick = onDismiss)
     }
 }

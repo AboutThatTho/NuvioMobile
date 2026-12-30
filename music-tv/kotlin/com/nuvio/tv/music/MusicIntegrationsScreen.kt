@@ -47,9 +47,10 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import kotlinx.coroutines.launch
 
-/** Last.fm, music sources, Navidrome and WebDAV in one place. */
+/** Spotify, Last.fm, music sources, Navidrome and WebDAV in one place. */
 @Composable
 internal fun MusicIntegrationsScreen(
     onClose: () -> Unit,
@@ -89,7 +90,7 @@ internal fun MusicIntegrationsScreen(
     BackHandler(onBack = onClose)
 
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 8.dp)) {
+        Column(Modifier.fillMaxSize().padding(horizontal = musicEdge(), vertical = 8.dp)) {
             MusicPageHeader(
                 title = stringResource(R.string.music_integrations_title),
                 subtitle = stringResource(R.string.music_integrations_subtitle),
@@ -107,6 +108,8 @@ internal fun MusicIntegrationsScreen(
                     .padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
+                MusicSpotifyCard()
+
                 MusicServiceCard(
                     icon = Icons.Default.Album,
                     tint = MusicPalette.accent,
@@ -245,7 +248,7 @@ internal fun MusicIntegrationsScreen(
                                     }
                                 }
                             )
-                            MusicButton(
+                            if (!rememberIsPhoneDevice()) MusicButton( // This is the phone: you type here
                                 icon = Icons.Default.QrCode2,
                                 label = stringResource(R.string.music_link_with_phone),
                                 onClick = { phoneTarget = MusicPhoneTarget.LASTFM }
@@ -283,8 +286,6 @@ internal fun MusicIntegrationsScreen(
                 }
 
                 MusicGeminiCard()
-
-                MusicSpotifyCard(onLinkWithPhone = { phoneTarget = MusicPhoneTarget.SPOTIFY })
 
                 MusicServiceCard(
                     icon = Icons.Default.Cloud,

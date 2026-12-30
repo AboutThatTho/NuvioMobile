@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">İzleme geçmişini ve oynatma ilerlemesini cihazlar arasında eşitler</string>
+    <string name="wetrakr_connected_as">%1$s olarak bağlı</string>
+    <string name="wetrakr_account_fallback">WeTrakr kullanıcısı</string>
+    <string name="wetrakr_awaiting_instruction">QR kodu tarayın veya aşağıdaki adreste bu kodu girin.</string>
+    <string name="wetrakr_qr_description">WeTrakr hesabınızı bağlamak için QR kodu</string>
+    <string name="wetrakr_disconnect_title">WeTrakr bağlantısı kesilsin mi?</string>
+    <string name="wetrakr_disconnect_subtitle">Bu profilden izleme güncellemelerini göndermeyi durdurur. WeTrakr geçmişiniz korunur.</string>
+    <string name="wetrakr_missing_client">WeTrakr bağlantısı bu derlemede kullanılamıyor.</string>
+    <string name="wetrakr_access_denied">Bağlantı reddedildi. Hesabınızı bağlamak için tekrar deneyin.</string>
+    <string name="wetrakr_rate_limited">WeTrakr istek limitine ulaşıldı. Limit sıfırlandığında eşitleme devam edecek.</string>
+    <string name="wetrakr_error_code_expired">WeTrakr kodunun süresi doldu. Yeniden başlat.</string>
+    <string name="wetrakr_error_authorization_revoked">WeTrakr yetkisi iptal edildi. Tekrar bağlan.</string>
+    <string name="wetrakr_error_network">WeTrakr\'a ulaşılamıyor. Tekrar dene.</string>
+</resources>

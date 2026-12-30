@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.player.openings.OpeningSound
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.data.local.AutoSkipSegmentType
 import com.nuvio.tv.data.repository.SkipInterval
@@ -8,6 +9,8 @@ import com.nuvio.tv.data.repository.segmentCategory
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Stream
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.domain.model.resolveContentLanguage
 import com.nuvio.tv.domain.model.normalizeLanguageCode
 import com.nuvio.tv.data.local.AudioLanguageOption
@@ -115,6 +118,9 @@ internal fun PlayerRuntimeController.updateEpisodeDescription() {
 
 private suspend fun PlayerRuntimeController.enrichDescriptionFromTmdb(id: String?, type: String?) {
     if (id.isNullOrBlank() || type.isNullOrBlank()) return
+    val videoId = currentVideoId
+    val season = currentSeason
+    val episode = currentEpisode
     val settings = tmdbSettingsDataStore.settings.first()
     if (!settings.enabled || !settings.useBasicInfo) return
 
@@ -132,8 +138,6 @@ private suspend fun PlayerRuntimeController.enrichDescriptionFromTmdb(id: String
     }.getOrNull() ?: return
 
     val isSeries = type.lowercase() in listOf("series", "tv")
-    val season = currentSeason
-    val episode = currentEpisode
 
     // For series, try to get episode-level overview and title from TMDB.
     val episodeEnrichment = if (isSeries && season != null && episode != null) {
@@ -145,6 +149,9 @@ private suspend fun PlayerRuntimeController.enrichDescriptionFromTmdb(id: String
             )[season to episode]
         }.getOrNull()
     } else null
+
+    // A slow season lookup can finish after playback has switched to a different episode.
+    if (videoId != currentVideoId || season != currentSeason || episode != currentEpisode) return
 
     val tmdbDescription = episodeEnrichment?.overview ?: enrichment.description
     if (settings.useBasicInfo && !tmdbDescription.isNullOrBlank()) {
@@ -225,6 +232,7 @@ internal fun PlayerRuntimeController.recomputeNextEpisode(resetVisibility: Boole
         recomputeMixNextEpisode(resetVisibility)
         return
     }
+    if (!resetVisibility && _uiState.value.run { nextEpisode?.mixName != null && postPlayMode != null }) return // The queue's card is up
     val normalizedType = contentType?.lowercase()
     if (normalizedType !in listOf("series", "tv", "other", "cloud")) {
         nextEpisodeVideo = null
@@ -294,7 +302,9 @@ internal fun PlayerRuntimeController.recomputeNextEpisode(resetVisibility: Boole
             null
         } else {
             context.getString(com.nuvio.tv.R.string.next_episode_not_aired_yet)
-        }
+        },
+        listSeason = resolvedNext.listSeason ?: return,
+        listEpisode = resolvedNext.listEpisode ?: return
     )
     applyRecomputedNextEpisode(nextInfo, resetVisibility)
 }
@@ -381,8 +391,8 @@ private fun PlayerRuntimeController.sampleThroughput() {
 internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionMs: Long, durationMs: Long) {
     if (_playbackTimeline.value.isLive) return
     // A link far shorter than its title is a placeholder: it's marked so Best quality skips it next time,
-    // and the card offers the next best source.
-    if (com.nuvio.tv.core.player.PlaybackLinkCheck.onDuration(durationMs)) showDeadLinkCard()
+    // and the card offers the next best source. A nuTube video is as long as it is.
+    if (nuTubeVideoId() == null && com.nuvio.tv.core.player.PlaybackLinkCheck.onDuration(durationMs)) showDeadLinkCard()
     sampleThroughput()
     if (!hasRenderedFirstFrame) return
     // Short debrid/error clips must never arm next-episode auto-play (see #2819).
@@ -400,15 +410,13 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
                 thresholdMinutesBeforeEnd = nextEpisodeThresholdMinutesBeforeEndSetting
             )
         ) return
+        nextEpisodeOfferArmed = false
         endDetectionArmed = true
     }
     if (!_uiState.value.error.isNullOrBlank()) return
     // The end of a disc extra is not the episode's.
     if (isPlayingDiscExtra()) return
-    if (isInMix()) {
-        evaluateMixNextCard(positionMs, effectiveDurationEarly)
-        return
-    }
+    if (evaluateMixNextCard(positionMs, effectiveDurationEarly)) return
 
     val state = _uiState.value
     if (state.nextEpisode == null || nextEpisodeVideo == null) {
@@ -417,22 +425,15 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
         }
         return
     }
-    if (state.postPlayMode != null || state.postPlayDismissedForCurrentEpisode) return
+    if (state.postPlayDismissedForCurrentEpisode) return
+    if (state.postPlayMode != null && !isNextEpisodeButtonOnly(state)) return
 
     val effectiveDuration = effectiveDurationEarly
 
     // Preload: start fetching sources for next episode before the button appears.
     if (preloadNextEpisodeSourcesSetting && !nextEpisodePreloadTriggered && state.nextEpisode != null) {
-        val preloadLeadMs = maxOf(streamAutoPlayTimeoutSecondsSetting.toLong() * 1_000L, 10_000L)
-            .coerceAtMost(30_000L)
-        val shouldPreloadByCard = PlayerNextEpisodeRules.shouldShowNextEpisodeCard(
-            positionMs = positionMs + preloadLeadMs,
-            durationMs = effectiveDuration,
-            skipIntervals = skipIntervals,
-            thresholdMode = nextEpisodeThresholdModeSetting,
-            thresholdPercent = nextEpisodeThresholdPercentSetting,
-            thresholdMinutesBeforeEnd = nextEpisodeThresholdMinutesBeforeEndSetting
-        )
+        val preloadLeadMs = NEXT_EPISODE_LEAD_MS
+        val shouldPreloadByCard = isNextEpisodeOffered(positionMs + preloadLeadMs, effectiveDuration)
         val shouldPreloadByEnd = effectiveDuration > 0L &&
             (effectiveDuration - positionMs) <= preloadLeadMs
         val postCreditsSkipStartMs = PlayerNextEpisodeRules.postCreditsSkipStartMs(
@@ -455,7 +456,11 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
         thresholdMinutesBeforeEnd = nextEpisodeThresholdMinutesBeforeEndSetting
     )
 
-    if (!shouldShow) return
+    if (!shouldShow) {
+        offerNextEpisode(positionMs, effectiveDuration, state)
+        return
+    }
+    nextEpisodeButtonOnly = false
 
     if (_uiState.value.postPlayDismissedForCurrentEpisode) return
 
@@ -535,9 +540,11 @@ internal fun PlayerRuntimeController.updateActiveSkipInterval(positionMs: Long) 
             segmentType != null &&
             segmentType in autoSkipSegmentTypes &&
             activeKey !in autoSkippedIntervalKeys &&
+            OpeningSound.isSkippable(active, positionMs / 1000.0) &&
             !isPartyControlLocked
         ) {
-            autoSkippedIntervalKeys.add(activeKey)
+            // Skipped only as far as it was heard, it goes on once more of it was.
+            if (OpeningSound.skippableEnd(active) >= active.endTime) autoSkippedIntervalKeys.add(activeKey)
             skipInterval(active)
         }
     } else if (currentActive != null) {

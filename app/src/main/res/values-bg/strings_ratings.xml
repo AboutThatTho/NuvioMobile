@@ -13,8 +13,8 @@
     <string name="rating_failed">"Оценката ви в %1$s не можа да се обнови"</string>
     <string name="tracking_ratings_subtitle">"Къде се запазват и откъде се показват оценките ви"</string>
     <string name="tracking_ratings_dialog_subtitle">"Оценявайте заглавията от страницата им с подробности. Оценките ви се запазват и показват от избраната услуга."</string>
-    <string name="tracking_ratings_off_description">"Скриване на бутона за оценяване."</string>
     <string name="tracking_ratings_simkl_description">"Оценявайте филми и предавания. Оценяването на заглавие, което не е в списъците ви в Simkl, го добавя в тях."</string>
     <string name="tracking_ratings_mdblist_description">"Оценявайте филми, предавания и епизоди."</string>
     <string name="tracking_ratings_trakt_description">"Оценявайте филми, предавания и епизоди."</string>
+    <string name="tracking_ratings_off_kept">Пазете оценките си в Nuvio.</string>
 </resources>

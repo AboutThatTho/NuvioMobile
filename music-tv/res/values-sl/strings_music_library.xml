@@ -35,4 +35,5 @@
     <string name="music_stat_artists">"Poslušani izvajalci"</string>
     <string name="music_stat_top_artist">"Najbolj poslušan izvajalec"</string>
     <string name="music_stat_top_song">"Najbolj poslušana skladba"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + ta naprava</string>
 </resources>

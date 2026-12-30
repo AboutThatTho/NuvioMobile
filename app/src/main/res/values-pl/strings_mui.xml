@@ -81,6 +81,9 @@
     <string name="mui_leagues">Ligi</string>
     <string name="mui_follow_more">Obserwuj więcej</string>
     <string name="mui_sports_card_design">Wygląd kart meczów</string>
+    <string name="mui_sports_card_fade">Zanikanie</string>
+    <string name="mui_sports_card_stacked">Jedna pod drugą</string>
+    <string name="mui_sports_card_tiles">Kafelki</string>
     <string name="mui_sports_card_design_hint">Wygląd kart meczów na stronie Sport</string>
     <string name="mui_sports_card_gradient">Gradient</string>
     <string name="mui_sports_card_split">Podzielony</string>

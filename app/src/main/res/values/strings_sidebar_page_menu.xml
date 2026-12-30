@@ -7,7 +7,7 @@
     <string name="sidebar_page_hide_discover">Discover moves inside Search. Bring it back in Settings › Sidebar</string>
     <string name="sidebar_page_hide_calendar">Comes back by itself when your shows have episodes coming. Turn it off fully in Settings › Sidebar</string>
     <string name="sidebar_page_hide_live_tv">Also turns off the Live TV row on Home and channels in Search. Bring it back in Settings › Sidebar</string>
-    <string name="sidebar_page_hide_sports">Also turns off game reminders and scores. Bring it back in Settings › Sidebar</string>
+    <string name="sidebar_sports_stays_on">Teams you follow, game reminders and scores in Live TV stay on.</string>
     <string name="sidebar_page_hide_on_demand">Movies and series still show in Search. Bring it back in Settings › Sidebar</string>
     <string name="sidebar_page_hide_recordings">Recordings stays in Live TV. Bring it back in Settings › Sidebar</string>
     <string name="sidebar_page_hide_downloads">Downloads stays in On Demand and Library. Bring it back in Settings › Sidebar</string>

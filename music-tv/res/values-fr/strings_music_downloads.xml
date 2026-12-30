@@ -12,4 +12,6 @@
         <item quantity="one">%d titre</item>
         <item quantity="other">%d titres</item>
     </plurals>
+    <string name="music_dl_on_this_device">Sur cet appareil</string>
+    <string name="music_dl_local_subtitle_device">Titres téléchargés et musique de cet appareil</string>
 </resources>

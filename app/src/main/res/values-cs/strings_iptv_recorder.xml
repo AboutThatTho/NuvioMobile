@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">Název se uložil do síťové složky, ale zde ho nešlo aktualizovat. Otevřete znovu Nahrávky</string>
     <string name="iptv_drive_folder_save_downloads">Stahované ukládat sem</string>
     <string name="iptv_drive_folder_pick_for_downloads">Vyberte disk a složku pro stahované soubory.</string>
+    <string name="iptv_rec_schedule_save_failed">Plán nahrávání se nepodařilo uložit. Zkontrolujte úložiště a zkuste to znovu.</string>
+    <string name="iptv_rec_schedule_saving">Ukládání plánu nahrávání…</string>
 </resources>

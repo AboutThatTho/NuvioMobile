@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -38,14 +40,14 @@ import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.OutlinedButtonDefaults
 import androidx.tv.material3.OutlinedIconButton
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.components.LauncherLogo
+import com.nuvio.tv.ui.components.PROMO_TEXT
 import com.nuvio.tv.ui.components.promoGlowBackground
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
-
-internal enum class PhoneSetupTone { BUSY, DONE, FAILED }
 
 /**
  * How the setup's first screen looks, in the style of the launcher's promo art: logo and slogan on the left, the QR code
@@ -56,7 +58,6 @@ internal fun PhoneSetupPage(
     phoneUrl: String?,
     body: String,
     status: String,
-    tone: PhoneSetupTone,
     helpFocus: FocusRequester,
     onSkip: () -> Unit,
     onHelp: () -> Unit
@@ -67,21 +68,31 @@ internal fun PhoneSetupPage(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            LauncherLogo(modifier = Modifier.height(72.dp))
+            LauncherLogo(modifier = Modifier.height(72.dp).then(rememberSetupLogoSlide(onFirstPage = true).logo))
             Spacer(Modifier.height(28.dp))
             PromoSlogan(MaterialTheme.typography.displayLarge)
         }
         Column(Modifier.width(360.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            ScanCard(phoneUrl, body, status, tone)
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
-                    Text(stringResource(R.string.setup_skip_launcher), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                }
-                val help = stringResource(R.string.setup_help_title)
-                OutlinedIconButton(onClick = onHelp, modifier = Modifier.focusRequester(helpFocus).semantics { contentDescription = help }) {
-                    Text("?", style = MaterialTheme.typography.titleLarge)
-                }
-            }
+            // Long texts make the QR code smaller, never the buttons.
+            ScanCard(phoneUrl, body, status, Modifier.weight(1f, fill = false))
+            SetupSkipAndHelp(stringResource(R.string.setup_skip_launcher), helpFocus, onSkip, onHelp)
+        }
+    }
+}
+
+/** The setup's last two buttons: leaving something for later, and the "?". */
+@Composable
+internal fun SetupSkipAndHelp(skip: String, helpFocus: FocusRequester?, onSkip: () -> Unit, onHelp: () -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
+            Text(skip, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        }
+        val help = stringResource(R.string.setup_help_title)
+        OutlinedIconButton(
+            onClick = onHelp,
+            modifier = (if (helpFocus != null) Modifier.focusRequester(helpFocus) else Modifier).semantics { contentDescription = help }
+        ) {
+            Text("?", style = MaterialTheme.typography.titleLarge)
         }
     }
 }
@@ -100,9 +111,9 @@ internal fun Modifier.promoCard(): Modifier =
     fillMaxWidth().background(CARD_FILL, CARD_SHAPE).border(1.dp, CARD_BORDER, CARD_SHAPE).padding(horizontal = 24.dp, vertical = 20.dp)
 
 @Composable
-private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: PhoneSetupTone) {
+private fun ScanCard(phoneUrl: String?, body: String, status: String, modifier: Modifier) {
     Column(
-        Modifier.promoCard(),
+        modifier.promoCard(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -117,17 +128,15 @@ private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: Phon
             Image(
                 bitmap = qr.asImageBitmap(),
                 contentDescription = stringResource(R.string.self_setup_scan_phone),
-                modifier = Modifier.size(184.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp) // theme-check: ok: a QR code's white
+                modifier = Modifier.weight(1f, fill = false).heightIn(max = 184.dp).aspectRatio(1f, matchHeightConstraintsFirst = true)
+                    .clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp) // theme-check: ok: a QR code's white
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
+            OpenLinkButton(phoneUrl.orEmpty(), page = phoneUrl)
+            Spacer(Modifier.height(12.dp))
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            val dot = when (tone) {
-                PhoneSetupTone.BUSY -> NuvioTheme.colors.FocusRing
-                PhoneSetupTone.DONE -> NuvioTheme.colors.Success
-                PhoneSetupTone.FAILED -> NuvioTheme.colors.Error
-            }
-            Box(Modifier.size(8.dp).background(dot, CircleShape))
+            Box(Modifier.size(8.dp).background(NuvioTheme.colors.FocusRing, CircleShape))
             Text(status, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.weight(1f, fill = false))
         }
     }
@@ -136,4 +145,3 @@ private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: Phon
 private val CARD_SHAPE = RoundedCornerShape(24.dp)
 private val CARD_FILL = Color(0x0FFFFFFF) // theme-check: ok: the promo art's cards
 private val CARD_BORDER = Color(0x1FFFFFFF) // theme-check: ok: the promo art's cards
-internal val PROMO_TEXT = listOf(Color(0xFFB39DFF), Color(0xFF7FB0FF), Color(0xFF5CD0EE)) // theme-check: ok: the promo art's slogan

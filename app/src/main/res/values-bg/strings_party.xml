@@ -75,5 +75,4 @@
     <string name="party_invite_scan">"Сканирайте с телефон, за да се включите"</string>
     <string name="party_invite_share">"Или споделете кода. Приятелите могат да го въведат в „Гледане заедно“ във всяко приложение Nuvio."</string>
     <string name="party_invite_qr">"QR код с покана за гледане заедно"</string>
-    <string name="party_phone_chat_note">"Отворете „Гледане заедно“ на телефона с този профил, за да пишете в чата."</string>
 </resources>

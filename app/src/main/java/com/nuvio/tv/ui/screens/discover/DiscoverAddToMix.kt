@@ -121,7 +121,7 @@ internal fun HideDialogWindowWhile(hidden: Boolean) {
 /** The long-press menu's line, for movies and shows. */
 @Composable
 fun DiscoverAddToMixLine(item: MetaPreview, onDone: () -> Unit) {
-    if (!DiscoverMixes.available || !DiscoverMixes.canHold(item.apiType)) return
+    if (!DiscoverMixes.available || !DiscoverMixes.canHold(item.apiType) || !rememberDiscoverOn()) return
     var choosing by remember { mutableStateOf(false) }
     NuvioMenuRow(stringResource(R.string.discover_mixes_add), onClick = { choosing = true })
     HideDialogWindowWhile(choosing)

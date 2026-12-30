@@ -1,7 +1,12 @@
 package com.nuvio.tv.data.remote.dto
 
 import com.squareup.moshi.Json
+import com.squareup.moshi.JsonAdapter
 import com.squareup.moshi.JsonClass
+import com.squareup.moshi.JsonReader
+import com.squareup.moshi.JsonWriter
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 
 @JsonClass(generateAdapter = true)
 data class AllDebridEnvelopeDto<T>(
@@ -31,10 +36,29 @@ data class AllDebridPinCheckDto(
     @Json(name = "apikey") val apiKey: String? = null
 )
 
-@JsonClass(generateAdapter = true)
-data class AllDebridMagnetsDto(
-    @Json(name = "magnets") val magnets: List<AllDebridMagnetDto>? = null
-)
+/** Read by [AllDebridMagnetsAdapter]. */
+data class AllDebridMagnetsDto(val magnets: List<AllDebridMagnetDto>? = null)
+
+/** AllDebrid sends "magnets" as a list, but for some accounts as an object: magnets under keys, or one magnet by itself. */
+private class AllDebridMagnetsAdapter(private val magnet: JsonAdapter<AllDebridMagnetDto>) : JsonAdapter<AllDebridMagnetsDto>() {
+    override fun fromJson(reader: JsonReader): AllDebridMagnetsDto? {
+        val data = reader.readJsonValue() as? Map<*, *> ?: return null
+        val magnets = when (val sent = data["magnets"]) {
+            is List<*> -> sent
+            is Map<*, *> -> if ("id" in sent) listOf(sent) else sent.values.filterIsInstance<Map<*, *>>()
+            else -> return AllDebridMagnetsDto()
+        }
+        return AllDebridMagnetsDto(magnets.mapNotNull(magnet::fromJsonValue))
+    }
+
+    override fun toJson(writer: JsonWriter, value: AllDebridMagnetsDto?) = throw UnsupportedOperationException("Only read")
+}
+
+/** A reader for every shape of AllDebrid's magnets. Built anew: added to this Moshi, its general Kotlin rule would come first and win. */
+internal fun Moshi.withAllDebridMagnets(): Moshi = Moshi.Builder()
+    .add(AllDebridMagnetsDto::class.java, AllDebridMagnetsAdapter(adapter(AllDebridMagnetDto::class.java)))
+    .add(KotlinJsonAdapterFactory())
+    .build()
 
 @JsonClass(generateAdapter = true)
 data class AllDebridMagnetDto(

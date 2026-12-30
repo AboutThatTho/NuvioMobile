@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhooks de lecture</string>
     <string name="webhook_summary">Envoyer les événements de lecture à Home Assistant ou à un autre service d\'automatisation.</string>
-    <string name="webhook_local">Uniquement sur cette TV. S\'applique à tous les profils. Utilisez un serveur de confiance.</string>
+    <string name="webhook_local">Uniquement sur cet appareil. S\'applique à tous les profils. Utilisez un serveur de confiance.</string>
     <string name="webhook_enable">Envoyer les événements de lecture</string>
     <string name="webhook_privacy">Partage les titres, les temps de lecture et les détails de certains chapitres. Effacez l\'URL pour déconnecter.</string>
     <string name="webhook_url">URL du webhook</string>
     <string name="webhook_prompt">Saisissez l\'URL privée de votre webhook</string>
-    <string name="webhook_configured">Enregistrée sur cette TV. Sélectionnez pour remplacer ou effacer.</string>
+    <string name="webhook_configured">Enregistrée sur cet appareil. Sélectionnez pour remplacer ou effacer.</string>
     <string name="webhook_invalid">Utilisez HTTPS ou une adresse HTTP locale comme http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Films</string>
     <string name="webhook_episodes">Épisodes de séries</string>

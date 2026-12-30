@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Zobraziť alebo skryť kameru</string>
+    <string name="button_mapper_camera_subtitle">Otvorí kameru v malom okne a ďalším stlačením ju zavrie</string>
+    <string name="button_mapper_camera_none">Najprv pridajte kameru: Rýchle nastavenia, potom Kamery.</string>
+</resources>

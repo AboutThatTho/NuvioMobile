@@ -104,6 +104,16 @@ class HttpStreamRecoveryTest {
         }
     }
 
+    @Test fun aSongMayGetNewLinksMoreThanOnce() = runBlocking {
+        val recovery = HttpStreamRecovery("Music", tries = 3) {}
+        repeat(3) {
+            val result = CompletableDeferred<String>()
+            assertTrue(recovery.start(this, resume = { stream, _ -> result.complete(stream) }))
+            assertEquals("new", withTimeout(5_000) { result.await() })
+        }
+        assertFalse(recovery.start(this))
+    }
+
     @Test fun logsOtherCodesWithoutRetryingOrGuessing() = runBlocking {
         val lines = mutableListOf<String>()
         val recovery = HttpStreamRecovery("Music") { lines.add(it) }

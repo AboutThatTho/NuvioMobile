@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">Текст: %1$s</string>
+    <string name="music_lyrics_try_another">Спробувати інше джерело</string>
+    <string name="music_lyrics_captions">Субтитри YouTube</string>
+    <string name="music_clean_view">Чистий вигляд</string>
+</resources>

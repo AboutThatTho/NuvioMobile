@@ -74,7 +74,7 @@ fun CatalogPickerContent(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(top = NuvioTheme.spacing.xxxl, start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl)
+            .padding(top = collectionTop(), start = collectionEdge(), end = collectionEdge())
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -102,7 +102,7 @@ fun CatalogPickerContent(
         Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = pickerListState,
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(pickerListState),
+            modifier = Modifier.settingsArrowRoom(pickerListState).fillMaxSize(),
             contentPadding = PaddingValues(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxxl),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {

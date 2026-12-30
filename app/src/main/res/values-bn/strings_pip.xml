@@ -10,4 +10,7 @@
     <string name="pip_size_small">ছোট</string>
     <string name="pip_size_medium">মাঝারি</string>
     <string name="pip_size_large">বড়</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">ভিডিও ছেড়ে গেলে চলমান ভিডিও ছোট উইন্ডোতে যায়, অথবা শুধু এর বোতামে।</string>
+    <string name="pip_mode_button">শুধু বোতামে</string>
 </resources>

@@ -414,6 +414,7 @@ private fun OverlayModeContent(
         if (onNow != null && !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(onNow.title)) add(labelFind to { onFindInNuvio(onNow, c) })
     }
     if (actionIndex > actions.lastIndex) actionIndex = actions.lastIndex.coerceAtLeast(0)
+    val backHeld = (androidx.compose.ui.platform.LocalContext.current as? com.nuvio.tv.MainActivity)?.longPressBackHeld
     // Phone: the same choices by a tap or a long press on a row.
     val touch = OverlayTouch(
         onTap = { part, i ->
@@ -482,7 +483,12 @@ private fun OverlayModeContent(
                         e.key == Key.DirectionRight -> if (modern && focusedChannel != null) { actionIndex = 0; level = OverlayLevel.ACTIONS }
                             else focusedChannel?.let { scheduleFromActions = false; openSchedule(it) }
                         isOk -> if (e.nativeKeyEvent.repeatCount == 0) armOk()
-                        e.key == Key.Back -> onClose()
+                        e.key == Key.Back -> {
+                            // The rest of this Back press is swallowed: held a moment too long, its
+                            // repeats reached the player under the list and left full screen as well.
+                            backHeld?.value = true
+                            onClose()
+                        }
                     }
                     OverlayLevel.ACTIONS -> when {
                         e.key == Key.DirectionLeft -> if (actionIndex > 0) actionIndex-- else level = OverlayLevel.CHANNELS

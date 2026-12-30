@@ -45,6 +45,7 @@ private enum class SharingView { MAIN, COPY, REVIEW }
 private sealed interface SyncDialog {
     data class Confirm(val title: String, val message: String, val label: String, val action: () -> Unit) : SyncDialog
     data class LoginPin(val then: () -> Unit) : SyncDialog
+    data class ParentalPin(val then: () -> Unit) : SyncDialog
     data object BackupPhone : SyncDialog
     data object BackupsOnTv : SyncDialog
     data class RestoreBackup(val backup: com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup) : SyncDialog
@@ -70,7 +71,11 @@ internal fun SharingSettingsContent(
     val rules by vm.rules.collectAsState(); val profiles by vm.profileList.collectAsState()
     val active by vm.profileManager.activeProfileId.collectAsState(); val busy by vm.busy.collectAsState(); val message by vm.message.collectAsState()
     val cloud by live.cloudSync.state.collectAsStateWithLifecycle(); val parts by live.cloudSync.enabledParts.collectAsStateWithLifecycle()
-    val drive by live.driveSync.state.collectAsStateWithLifecycle()
+    val drive by live.cloudSync.connection.collectAsStateWithLifecycle()
+    val vault = live.cloudSync.vault
+    val vaultErasedAt = vault?.erasedAt?.collectAsStateWithLifecycle()?.value
+    val vaultWaits = vault?.waits?.collectAsStateWithLifecycle(false)?.value == true
+    var vaultPage by remember { mutableStateOf<String?>(null) }
     val liveSettings by live.settings.collectAsStateWithLifecycle()
     val primary = active == 1
     val jump = LocalSettingsSearchJump.current
@@ -92,6 +97,7 @@ internal fun SharingSettingsContent(
     val viewFirst = remember { FocusRequester() }
     val sectionRows = remember { mutableMapOf<String, FocusRequester>() }
     val phone = com.nuvio.tv.mobile.rememberIsMobileView()
+    val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     fun sectionRequester(key: String) = sectionRows.getOrPut(key) { FocusRequester() }
 
     fun startCopy(target: Int?) {
@@ -145,6 +151,10 @@ internal fun SharingSettingsContent(
     fun withLogins(go: () -> Unit) {
         if (com.nuvio.tv.livetv.parental.ParentalControls.loginsLocked(liveSettings)) { pinWrong = false; dialog = SyncDialog.LoginPin(go) } else go()
     }
+    /** A restore can replace the PIN and the locks, so it asks for the PIN each time. */
+    fun withPin(go: () -> Unit) {
+        if (com.nuvio.tv.livetv.parental.ParentalControls.enabled(liveSettings)) { pinWrong = false; dialog = SyncDialog.ParentalPin(go) } else go()
+    }
     fun toggle(key: String) { open = if (key in open) open - key else open + key }
     fun lastSynced(ms: Long) = context.getString(R.string.iptv_settings_last_synced_at, DateFormat.getTimeInstance(DateFormat.SHORT, context.settingsLocale).format(Date(ms)))
     fun mixedOr(values: Set<String>, empty: String) = when (values.size) {
@@ -180,7 +190,7 @@ internal fun SharingSettingsContent(
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(title = title, subtitle = stringResource(if (view == SharingView.MAIN) R.string.sharing_page_subtitle else R.string.sharing_copy_subtitle))
         val listState = rememberSettingsSearchListState()
-        LazyColumn(Modifier.weight(1f), state = listState, contentPadding = PaddingValues(bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+        SettingsGroupCard(Modifier.weight(1f)) { LazyColumn(Modifier.settingsScrollArrows(listState), state = listState, contentPadding = PaddingValues(bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
             message?.let { m -> item(key = "message") {
                 SettingsActionRow(context.getString(SharingMessages.of(m)), context.getString(R.string.sharing_dismiss), onClick = vm::clearMessage)
             } }
@@ -193,7 +203,7 @@ internal fun SharingSettingsContent(
                     items(p.fields, key = { "review_" + it.id }) { f -> SettingsActionRow(label(f), categoryTitle(f.category), onClick = {}, modifier = indent) }
                     item(key = "apply") {
                         SettingsActionRow(context.getString(R.string.sharing_apply_copy), null,
-                            onClick = { vm.run { apply(p); preview = null; selected = emptySet() }; view = SharingView.MAIN }, enabled = !busy)
+                            onClick = { vm.run(onSuccess = { preview = null; selected = emptySet(); view = SharingView.MAIN }) { apply(p) } }, enabled = !busy)
                     }
                 }
                 SharingView.COPY -> {
@@ -219,7 +229,7 @@ internal fun SharingSettingsContent(
                     }
                     item(key = "review") {
                         SettingsActionRow(context.getString(R.string.sharing_review_title), count(selected.size),
-                            onClick = { vm.run(mutates = false) { preview = copier.preview(source, targets, selected.mapNotNull(SharingCatalog.byId::get), SharingPolicy.current); view = SharingView.REVIEW } },
+                            onClick = { vm.run(mutates = false, onSuccess = { view = SharingView.REVIEW }) { preview = copier.preview(source, targets, selected.mapNotNull(SharingCatalog.byId::get), SharingPolicy.current) } },
                             enabled = !busy && selected.isNotEmpty() && targets.isNotEmpty())
                     }
                 }
@@ -239,6 +249,7 @@ internal fun SharingSettingsContent(
                         if (!phone) {
                             item(key = "picker_after") { ProfilePickerAfterRow(indent) }
                             item(key = "picker_standby") { ProfilePickerStandbyRow(indent) }
+                            item(key = "private_pin") { com.nuvio.tv.ui.screens.profile.PrivatePinRow(indent) }
                         }
                     }
                     // ------------------------------------------------ Sync to your other devices
@@ -247,9 +258,15 @@ internal fun SharingSettingsContent(
                         if (cloud.available) {
                             when {
                                 !drive.connected -> {
-                                    item(key = "drive_about") { SettingsNote(context.getString(R.string.iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live), indent) }
+                                    item(key = "drive_about") { SettingsNote(context.getString(if (vaultWaits) R.string.setup_vault_join_body else if (vault != null) R.string.setup_vault_about else R.string.iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live), indent) }
                                     item(key = "drive_connect") {
-                                        SettingsActionRow(context.getString(R.string.iptv_settings_connect_google_drive), context.getString(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on), onClick = { live.cloudSync.connect() }, modifier = indent)
+                                        if (vault != null) SettingsActionRow(context.getString(R.string.iptv_settings_turn_on), context.getString(R.string.iptv_settings_save_this_tv_s_setup_and_keep_every), onClick = { live.cloudSync.connect() }, enabled = !drive.busy, modifier = indent)
+                                        else SettingsActionRow(context.getString(R.string.iptv_settings_connect_google_drive), context.getString(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on), onClick = { live.cloudSync.connect() }, modifier = indent)
+                                    }
+                                    if (vault != null && vaultWaits) item(key = "vault_start_over") {
+                                        SettingsActionRow(context.getString(R.string.setup_vault_start_over), null, modifier = indent, enabled = !drive.busy, onClick = {
+                                            confirm(context.getString(R.string.setup_vault_start_over), context.getString(R.string.setup_vault_start_over_body), context.getString(R.string.setup_vault_start_over)) { vault.startOver() }
+                                        })
                                     }
                                 }
                                 !cloud.enabled -> {
@@ -260,8 +277,22 @@ internal fun SharingSettingsContent(
                                 }
                                 else -> {
                                     item(key = "cloud_account") {
-                                        SettingsActionRow(context.getString(R.string.iptv_settings_account_2), context.getString(R.string.iptv_settings_the_google_account_your_live_tv_setup_is),
+                                        SettingsActionRow(context.getString(R.string.iptv_settings_account_2), context.getString(if (vault != null) R.string.setup_vault_account else R.string.iptv_settings_the_google_account_your_live_tv_setup_is),
                                             cloud.email ?: context.getString(R.string.iptv_settings_connected), onClick = {}, modifier = indent)
+                                    }
+                                    if (vaultErasedAt != null) {
+                                        item(key = "vault_replaced") {
+                                            SettingsNote(context.getString(R.string.setup_vault_replaced, DateFormat.getDateInstance(DateFormat.MEDIUM, context.settingsLocale).format(Date(vaultErasedAt))), indent)
+                                        }
+                                        item(key = "vault_keep") { SettingsActionRow(context.getString(R.string.setup_vault_keep), null, onClick = { vault.keep() }, modifier = indent) }
+                                    }
+                                    if (vault != null) {
+                                        item(key = "vault_add") {
+                                            SettingsActionRow(context.getString(R.string.setup_vault_add), context.getString(R.string.setup_vault_add_note), onClick = { vaultPage = "add" }, modifier = indent)
+                                        }
+                                        item(key = "vault_devices") {
+                                            SettingsActionRow(context.getString(R.string.setup_vault_devices), context.getString(R.string.setup_vault_devices_note), onClick = { vaultPage = "devices" }, modifier = indent)
+                                        }
                                     }
                                     item(key = "parts_label") { SettingsSectionLabel(context.getString(R.string.iptv_settings_what_to_sync), indent) }
                                     items(SyncPart.values().toList(), key = { "part_" + it.name }) { p ->
@@ -274,16 +305,18 @@ internal fun SharingSettingsContent(
                                     }
                                     item(key = "restore_prev") {
                                         SettingsActionRow(context.getString(R.string.iptv_settings_restore_earlier_copy), context.getString(R.string.iptv_settings_go_back_to_the_copy_saved_before_the), modifier = indent, onClick = {
-                                            confirm(context.getString(R.string.iptv_settings_restore_the_earlier_copy), context.getString(R.string.iptv_settings_this_tv_s_setup_is_replaced_with_the), context.getString(R.string.iptv_settings_restore)) { live.cloudSync.restorePrevious() }
+                                            withPin { confirm(context.getString(R.string.iptv_settings_restore_the_earlier_copy), context.getString(R.string.iptv_settings_this_tv_s_setup_is_replaced_with_the), context.getString(R.string.iptv_settings_restore)) { live.cloudSync.restorePrevious() } }
                                         })
                                     }
                                 }
                             }
                             if (drive.connected) {
-                                item(key = "drive_disconnect") { DriveDisconnectRow(indent) { confirm(context.getString(R.string.iptv_settings_disconnect_google_drive), context.getString(R.string.iptv_settings_this_tv_stops_syncing_your_backup_stays_in), context.getString(R.string.iptv_settings_disconnect)) { live.driveSync.disconnect() } } }
+                                if (vault != null) item(key = "vault_off") {
+                                    SettingsActionRow(context.getString(R.string.setup_vault_turn_off), context.getString(R.string.setup_vault_turn_off_note), onClick = { vault.disconnect() }, modifier = indent)
+                                } else item(key = "drive_disconnect") { DriveDisconnectRow(indent) { confirm(context.getString(R.string.iptv_settings_disconnect_google_drive), context.getString(R.string.iptv_settings_this_tv_stops_syncing_your_backup_stays_in), context.getString(R.string.iptv_settings_disconnect)) { live.driveSync.disconnect() } } }
                                 if (cloud.enabled) item(key = "cloud_delete") {
                                     SettingsActionRow(context.getString(R.string.iptv_settings_delete_saved_setup), context.getString(R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing), modifier = indent, onClick = {
-                                        confirm(context.getString(R.string.iptv_settings_delete_the_saved_setup), context.getString(R.string.iptv_settings_the_saved_copy_is_deleted_and_this_tv), context.getString(R.string.action_delete)) { live.cloudSync.deleteCloudCopy() }
+                                        confirm(context.getString(R.string.iptv_settings_delete_the_saved_setup), context.getString(if (vault != null) R.string.setup_vault_delete_body else R.string.iptv_settings_the_saved_copy_is_deleted_and_this_tv), context.getString(R.string.action_delete)) { live.cloudSync.deleteCloudCopy() }
                                     })
                                 }
                             }
@@ -302,16 +335,16 @@ internal fun SharingSettingsContent(
                                 withLogins {
                                     backupMessage = context.getString(R.string.iptv_backup_saving)
                                     live.saveBackupOnTv { where ->
-                                        backupMessage = if (where != null) context.getString(R.string.iptv_backup_saved_to, where) else context.getString(R.string.iptv_backup_save_failed)
+                                        backupMessage = if (where != null) context.getString(R.string.iptv_backup_saved_to, where) else com.nuvio.tv.mobile.touchDescription(context.getString(R.string.iptv_backup_save_failed))
                                     }
                                 }
                             })
                         }
                         item(key = "backup_restore") {
-                            SettingsActionRow(context.getString(R.string.iptv_backup_restore_on_tv), context.getString(R.string.iptv_backup_restore_on_tv_description), onClick = { dialog = SyncDialog.BackupsOnTv }, modifier = indent)
+                            SettingsActionRow(context.getString(R.string.iptv_backup_restore_on_tv), context.getString(R.string.iptv_backup_restore_on_tv_description), onClick = { withPin { dialog = SyncDialog.BackupsOnTv } }, modifier = indent)
                         }
-                        item(key = "backup_phone") {
-                            SettingsActionRow(context.getString(R.string.iptv_backup_with_phone), context.getString(R.string.iptv_backup_with_phone_description), onClick = { withLogins { dialog = SyncDialog.BackupPhone } }, modifier = indent)
+                        if (!onPhone) item(key = "backup_phone") {
+                            SettingsActionRow(context.getString(R.string.iptv_backup_with_phone), context.getString(R.string.iptv_backup_with_phone_description), onClick = { withPin { withLogins { dialog = SyncDialog.BackupPhone } } }, modifier = indent)
                         }
                     }
                     // ------------------------------------------------ Choices for each setting
@@ -351,7 +384,7 @@ internal fun SharingSettingsContent(
                     }
                 }
             }
-        }
+        } }
     }
 
     // ---------------------------------------------------------------- one setting's choices
@@ -397,19 +430,20 @@ internal fun SharingSettingsContent(
 
     // ---------------------------------------------------------------- sync and backup dialogs
     drive.signIn?.let { prompt -> DriveSignInDialog(prompt = prompt, onCancel = { live.driveSync.cancelSignIn() }) }
+    if (vault != null) when (vaultPage) {
+        "add" -> com.nuvio.tv.livetv.sync.SetupApproveDialog(vault) { vaultPage = null }
+        "devices" -> com.nuvio.tv.livetv.sync.SetupDevicesDialog(vault) { vaultPage = null }
+    }
     val close = { dialog = null }
     when (val d = dialog) {
         null -> Unit
         is SyncDialog.Confirm -> ConfirmDeleteDialog(title = d.title, message = d.message, onDismiss = close, onConfirm = { d.action(); close() }, confirmLabel = d.label)
-        is SyncDialog.LoginPin -> com.nuvio.tv.livetv.ui.TextInputDialog(
-            title = if (pinWrong) context.getString(R.string.iptv_settings_wrong_pin_try_again) else context.getString(R.string.iptv_settings_enter_pin_for_logins),
-            initial = "", hint = "PIN", confirmLabel = context.getString(R.string.iptv_settings_next), numeric = true,
-            onDismiss = close,
-            onConfirm = {
-                if (com.nuvio.tv.livetv.parental.ParentalControls.unlockLogins(it, liveSettings)) { pinWrong = false; close(); d.then() }
-                else pinWrong = true
-            }
-        )
+        is SyncDialog.LoginPin -> ParentalPinDialog(R.string.iptv_settings_enter_pin_for_logins, R.string.iptv_settings_next, liveSettings, pinWrong, close) {
+            if (com.nuvio.tv.livetv.parental.ParentalControls.unlockLogins(it, liveSettings)) { pinWrong = false; close(); d.then() } else pinWrong = true
+        }
+        is SyncDialog.ParentalPin -> ParentalPinDialog(R.string.iptv_settings_enter_your_current_pin, R.string.iptv_settings_next, liveSettings, pinWrong, close) {
+            if (com.nuvio.tv.livetv.parental.ParentalControls.checkPin(it, liveSettings)) { pinWrong = false; close(); d.then() } else pinWrong = true
+        }
         SyncDialog.BackupPhone -> BackupPhoneDialog(viewModel = live, onBackup = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         SyncDialog.BackupsOnTv -> BackupsOnTvDialog(viewModel = live, onPick = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         is SyncDialog.RestoreBackup -> {

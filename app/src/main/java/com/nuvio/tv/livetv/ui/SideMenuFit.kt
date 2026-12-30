@@ -2,12 +2,16 @@ package com.nuvio.tv.livetv.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.abs
 import kotlin.math.ceil
 
 /** Settings → Sidebar → Shrink the Menu to Fit (provided around the side menus). */
@@ -36,6 +40,37 @@ fun sideMenuArrangement(pinned: Int): Arrangement.Vertical = object : Arrangemen
     }
 }
 
+/** The size the menu's pages are drawn at, for the entries kept under them (Settings): those stood out at full size. */
+class SideMenuSize {
+    var scale by mutableFloatStateOf(1f)
+        private set
+    /** Where across the menu they shrink towards. */
+    var originX by mutableFloatStateOf(0.5f)
+        private set
+
+    /** Smaller entries below leave the pages more room, so the two settle on a size: a change too small to see is left alone. */
+    internal fun drawnAt(new: Float, towards: Float) {
+        originX = towards
+        if (abs(new - scale) > SAME_SIZE || (new == 1f && scale != 1f)) scale = new
+    }
+}
+
+private const val SAME_SIZE = 0.01f
+
+/** The entries kept at the menu's bottom, at the size of the pages above them. */
+fun Modifier.sizedAsPages(enabled: Boolean, size: SideMenuSize): Modifier =
+    if (!enabled) this else layout { measurable, constraints ->
+        val p = measurable.measure(constraints)
+        val scale = size.scale
+        layout(p.width, ceil(p.height * scale).toInt()) {
+            p.placeWithLayer(0, 0) {
+                scaleX = scale
+                scaleY = scale
+                transformOrigin = TransformOrigin(size.originX, 0f)
+            }
+        }
+    }
+
 /** Smallest size the menu shrinks to; below this it scrolls as before so items stay readable. */
 private const val MIN_MENU_SCALE = 0.65f
 
@@ -44,12 +79,13 @@ private const val MIN_MENU_SCALE = 0.65f
  * (down to [MIN_MENU_SCALE]) instead of scrolling. Used inside the menu's scrolling column, so
  * if even the smallest size doesn't fit it still scrolls. [originX] 0 = left edge, 0.5 = centre.
  */
-fun Modifier.shrinkToFit(enabled: Boolean, available: Dp, originX: Float): Modifier =
+fun Modifier.shrinkToFit(enabled: Boolean, available: Dp, originX: Float, size: SideMenuSize? = null): Modifier =
     if (!enabled) this else layout { measurable, constraints ->
         val p = measurable.measure(constraints)
         val room = available.roundToPx()
         val scale = if (p.height <= room || p.height == 0) 1f
             else (room.toFloat() / p.height).coerceIn(MIN_MENU_SCALE, 1f)
+        size?.drawnAt(scale, originX)
         val h = ceil(p.height * scale).toInt()
         layout(p.width, h) {
             if (scale == 1f) p.place(0, 0)

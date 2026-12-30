@@ -77,6 +77,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
+import com.nuvio.tv.ui.components.NuvioPageTop
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -212,17 +213,7 @@ fun CollectionManagementScreen(
     }
 
     val collectionsHeader: @Composable () -> Unit = {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = stringResource(R.string.collections_header),
-                style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Content),
-                color = NuvioTheme.colors.TextPrimary,
-                modifier = Modifier.spokenHeading(),
-            )
+        NuvioPageTop(stringResource(R.string.collections_header), actions = {
             val headerActionsEnabled = uiState.movingCollectionKey == null
             Row(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
@@ -299,7 +290,7 @@ fun CollectionManagementScreen(
                     Text(stringResource(R.string.collections_new))
                 }
             }
-        }
+        })
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -307,7 +298,7 @@ fun CollectionManagementScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(top = NuvioTheme.spacing.xxxl, start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl)
+                    .padding(top = collectionTop(), start = collectionEdge(), end = collectionEdge())
             ) {
                 collectionsHeader()
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
@@ -335,14 +326,14 @@ fun CollectionManagementScreen(
                 onMoveBy = viewModel::moveCollectionDuringDrag,
                 onConfirmMove = { viewModel.confirmCollectionMove() },
                 onCancelMove = viewModel::cancelCollectionMove,
-                modifier = Modifier.fillMaxSize().settingsArrowRoom(collectionsScrollState),
+                modifier = Modifier.settingsArrowRoom(collectionsScrollState).fillMaxSize(),
                 scrollState = collectionsScrollState,
                 ensureComposedKey = ensureComposedCollectionId,
                 rowHeightCache = collectionRowHeightCache,
                 contentPadding = PaddingValues(
-                    top = NuvioTheme.spacing.xxxl,
-                    start = NuvioTheme.spacing.xxxl,
-                    end = NuvioTheme.spacing.xxxl,
+                    top = collectionTop(),
+                    start = collectionEdge(),
+                    end = collectionEdge(),
                     bottom = NuvioTheme.spacing.xxxl
                 ),
                 header = {
@@ -457,9 +448,9 @@ internal fun ImportContent(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            top = NuvioTheme.spacing.xxxl,
-            start = NuvioTheme.spacing.xxxl,
-            end = NuvioTheme.spacing.xxxl,
+            top = collectionTop(),
+            start = collectionEdge(),
+            end = collectionEdge(),
             bottom = NuvioTheme.spacing.xxxl
         ),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.none)

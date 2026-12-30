@@ -364,7 +364,7 @@
     <string name="appearance_launcher_artwork">Başlatıcı Görseli</string>
     <string name="appearance_launcher_artwork_subtitle">Nuvio\'nun TV ana ekranında nasıl görüneceğini seçin</string>
     <string name="ambient_mode_title">Ortam Modu</string>
-    <string name="ambient_mode_subtitle">TV boştayken kataloglarınızdan görselleri veya kendi fotoğraflarınızı gösterin</string>
+    <string name="ambient_mode_subtitle">TV boşta kaldığında film ve dizi görsellerini veya kendi fotoğraflarınızı gösterin</string>
     <string name="ambient_mode_enabled_subtitle">Kumanda girişi olmadan geçen bir sürenin ardından ekranı arka plan görselleriyle doldurun</string>
     <string name="ambient_mode_timeout">Şu Süreden Sonra Başlat</string>
     <string name="ambient_mode_timeout_subtitle">Ortam Modu başlamadan önce ne kadar bekleneceği</string>
@@ -377,6 +377,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">En fazla 3 katalog seçin</string>
     <string name="ambient_mode_catalogs_default">Hero ile aynı</string>
     <string name="ambient_mode_catalogs_count">%1$d / %2$d</string>
+    <string name="ambient_allow_tv_sleep">TV\'nin Uyku Moduna Geçmesine İzin Ver</string>
+    <string name="ambient_allow_tv_sleep_subtitle">TV\'nin normal ekran koruyucu ve bekleme zamanlayıcılarını kullanın</string>
+    <string name="ambient_slide_duration">Her Arka Planın Gösterim Süresi</string>
+    <string name="ambient_slide_duration_subtitle">Her arka planın solmadan önce ekranda kalacağı süre</string>
+    <string name="ambient_slide_seconds">"%1$d sn"</string>
+    <string name="ambient_artwork_from">Görsellerin Kaynakları</string>
+    <string name="ambient_artwork_from_subtitle">Film ve dizi görsellerinin nereden geldiği. Birden fazla seçebilirsiniz.</string>
+    <string name="ambient_include_catalogs">Katalog Görselleri</string>
+    <string name="ambient_continue_watching">İzlemeye Devam Et Görselleri</string>
+    <string name="ambient_watchlist">İzleme Listesi Görselleri</string>
+    <string name="ambient_tmdb_movies">TMDB Trend Filmleri</string>
+    <string name="ambient_tmdb_tv">TMDB Trend Dizileri</string>
     <string name="appearance_app_icon_and_banner">Uygulama Simgesi ve Afiş</string>
     <string name="appearance_app_icon_and_banner_subtitle">Uygulama simgesini ve afişi değiştirin</string>
     <string name="appearance_app_icon_picker_title">Uygulama Simgesi ve Afiş Seçin</string>
@@ -920,7 +932,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Sabit Genişlik</string>
     <string name="sub_font_import">Telefondan İçe Aktar</string>
-    <string name="sub_font_import_desc">10 MB\'a kadar .ttf veya .otf yazı tipi ekle. İçe aktarılan yazı tipleri bu TV\'de kalır.</string>
+    <string name="sub_font_import_desc">10 MB\'a kadar .ttf veya .otf yazı tipi ekle. İçe aktarılan yazı tipleri bu cihazda kalır.</string>
     <string name="sub_font_import_qr">Telefonunuzla tarayarak .ttf veya .otf yazı tipi ekleyin</string>
     <string name="sub_font_missing">Bu cihazda yazı tipi kullanılamıyor. Varsayılan yazı tipi kullanılıyor.</string>
     <string name="sub_font_remove">%1$s yazı tipini kaldır</string>
@@ -1030,7 +1042,6 @@
     <string name="layout_modern_sidebar">Modern Yan Menü</string>
     <string name="layout_modern_sidebar_sub">Yüzen yan menü gezinmesini etkinleştir.</string>
     <string name="layout_modern_sidebar_blur">Modern Yan Menü Bulanıklığı</string>
-    <string name="layout_modern_sidebar_blur_sub">Modern yan menü yüzeyleri için bulanıklaştırma efektini değiştirin.</string>
     <string name="layout_fullscreen_hero_backdrop">Tam Ekran Hero Arka Planı</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Hero arka planını tüm ekrana yayacak şekilde genişlet.</string>
     <string name="layout_classic_focus_gradient">Odaklanılan Öğe Gradyanı</string>
@@ -1051,6 +1062,8 @@
     <string name="layout_addon_name_sub">Katalog başlıklarının altında kaynağın (eklenti) adını göster.</string>
     <string name="layout_catalog_type">Katalog Türünü Göster</string>
     <string name="layout_catalog_type_sub">Katalog adının yanında tür sonekini (Film/Dizi) göster.</string>
+    <string name="layout_collection_item_preview">Koleksiyon Öğesi Önizlemesi</string>
+    <string name="layout_collection_item_preview_sub">Koleksiyon sekmeleri kullanırken vurgulanan içeriğin bilgilerini ızgaranın yanında gösterin.</string>
     <string name="layout_hide_unreleased">Yayınlanmamış İçerikleri Gizle</string>
     <string name="layout_hide_unreleased_sub">Henüz yayınlanmamış film ve dizileri gizler.</string>
     <string name="layout_section_detail">Detay Sayfası</string>
@@ -1447,7 +1460,7 @@
     <!-- TraktScreen -->
     <string name="trakt_description">İzleme listenizi, oynatma ilerlemenizi, izlemeye devam ettiklerinizi ve kişisel listelerinizi Trakt ile eşitleyin.</string>
     <string name="trakt_connected_as">%1$s olarak bağlı</string>
-    <string name="trakt_awaiting_instruction">trakt.tv/activate adresine gidin ve bu kodu girin:</string>
+    <string name="trakt_awaiting_instruction">auth.trakt.tv/activate adresine gidin ve bu kodu girin:</string>
     <string name="trakt_waiting_approval">Onay bekleniyor…</string>
     <string name="qr_login_approved">Giriş onaylandı. Oturum açılıyor…</string>
     <string name="qr_login_pending">Telefonunuzdan onay vermeniz bekleniyor…</string>
@@ -1513,13 +1526,6 @@
     <string name="debug_member_tier_two">Destekçi+</string>
     <string name="debug_buffer_logs_title">BUFFER Günlüklerini Etkinleştir</string>
     <string name="debug_buffer_logs_subtitle">Oynatıcı arabellek tanılamalarını düzenli olarak logcat\'e yazar (varsayılan olarak kapalıdır)</string>
-    <string name="debug_section_account">Hesap</string>
-    <string name="debug_manual_signin_title">Manuel Giriş Yap</string>
-    <string name="debug_manual_signin_subtitle">E-posta ve parola ile giriş yapın (Supabase yetkilendirmesi)</string>
-    <string name="debug_email_placeholder">E-Posta</string>
-    <string name="debug_password_placeholder">Şifre</string>
-    <string name="debug_signing_in">Giriş yapılıyor\u2026</string>
-    <string name="debug_sign_in">Giriş Yap</string>
     <string name="debug_error_dialog_title">Oynatma Hatası</string>
     <string name="debug_error_dialog_subtitle">Oynatma sırasında bir hata oluştu.\n\nHata: Test simülasyon hatası - bu gerçek bir hata değil. Kaynak HTTP 503 döndürdü (Hizmet Kullanılamıyor).</string>
     <string name="debug_dismiss">Kapat</string>
@@ -2029,7 +2035,6 @@
     <string name="library_syncing_library">Kütüphane senkronize ediliyor\u2026</string>
     <string name="library_type_all">Tümü</string>
     <string name="library_empty_trakt_not_auth_title">Trakt bağlı değil</string>
-    <string name="library_empty_title">Görüntülenecek öğe yok</string>
     <string name="library_empty_local_hint">Filtrelerinizi değiştirin veya buradakileri görmek için favorilerinizi kaydetmeye başlayın</string>
     <string name="library_empty_trakt_hint">Filtrelerinizi değiştirin veya ayrıntılarda + kullanarak öğeleri izlenecekler listesine veya listelere ekleyin</string>
     <string name="library_empty_simkl_hint">Filtrelerinizi değiştirin veya ayrıntılarda + kullanarak öğeleri bir Simkl durumuna ekleyin</string>
@@ -2137,7 +2142,7 @@
     <string name="auth_qr_manual_instruction">Veya %1$s adresine gidin ve şunu girin</string>
     <string name="auth_qr_refresh">QR Kodunu Yenile</string>
     <string name="auth_qr_continue_without_account">Hesapsız devam et</string>
-    <string name="auth_qr_connected">Hesabınız bu TV\'ye bağlandı.</string>
+    <string name="auth_qr_connected">Hesabınız bu cihaza bağlandı.</string>
     <string name="auth_qr_synced_data">Senkronize edilmiş verileriniz</string>
     <string name="auth_qr_generating">QR oluşturuluyor\u2026</string>
     <string name="auth_qr_unavailable">QR kodu kullanılamıyor. Yeniden denemek için yenileyin.</string>
@@ -2542,7 +2547,7 @@
     <string name="trakt_error_public_request_failed">Trakt isteği başarısız</string>
     <string name="trakt_error_list_not_found_or_private">Trakt listesi bulunamadı veya herkese açık değil</string>
     <string name="trakt_error_rate_limit_reached">Trakt limitine ulaşıldı</string>
-    <string name="trakt_status_enter_activation_code">trakt.tv/activate adresine kodu girin</string>
+    <string name="trakt_status_enter_activation_code">auth.trakt.tv/activate adresine kodu girin</string>
     <string name="trakt_status_syncing">Senkronize ediliyor...</string>
     <string name="trakt_status_sync_completed">Senkronizasyon tamamlandı</string>
     <string name="trakt_status_disconnected">Trakt bağlantısı kesildi</string>
@@ -2645,7 +2650,6 @@
     <string name="cd_qr_login">QR giriş kodu</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Giriş başarılı</string>
     <string name="debug_generate_description">Hata ayıklama için %1$s öğesi oluşturuldu #%2$d</string>
     <string name="debug_generate_result_failed">Başarısız: %1$s</string>
     <string name="debug_generate_library_result_added">Kütüphaneye %1$d öğe eklendi</string>
@@ -3385,14 +3389,14 @@
     <string name="debrid_stream_min_quality_title">"En Düşük Kalite"</string>
     <string name="player_mark_link_not_working">"Ölü Bağlantı Olarak İşaretle"</string>
     <string name="player_mark_dead_title">"Ölü bağlantı olarak işaretlensin mi?"</string>
-    <string name="player_mark_dead_message">"Bu bağlantı bu TV\'de ölü olarak işaretlenecek. Kaynak listesinden çıkar ve en iyi kalite otomatik oynatma bundan sonra onu atlar. Bu TV\'de geri alınamaz."</string>
+    <string name="player_mark_dead_message">"Bu bağlantı bu cihazda ölü olarak işaretlenecek. Kaynak listesinden çıkar ve en iyi kalite otomatik oynatma bundan sonra onu atlar. Bu cihazda geri alınamaz."</string>
     <string name="player_mark_dead_confirm">"Ölü İşaretle"</string>
     <string name="dead_link_title">"Bu Bağlantı Çalışmıyor"</string>
     <string name="dead_link_body">"Bu video, yapımın olması gerekenden çok daha kısa; bu yüzden bir yer tutucu gibi görünüyor. Bir daha seçilmeyecek."</string>
     <string name="dead_link_play_next_best">"Sıradaki En İyiyi Oynat"</string>
     <string name="dead_link_keep_watching">"İzlemeye Devam Et"</string>
     <string name="stream_play_best">En İyisini Oynat  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Bu TV için seçildi: %1$s oynatır</string>
+    <string name="stream_picked_for_tv">Bu cihaz için seçildi: %1$s oynatır</string>
     <string name="stream_picked_speed">%1$s · internet yaklaşık %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">en fazla 1080p</string>
     <string name="stream_picked_and">%1$s ve %2$s</string>
@@ -3404,8 +3408,6 @@
     <string name="cw_dialog_not_today_desc">Yarın Ana Sayfa\'ya döner.</string>
     <string name="search_still_searching">Hâlâ aranıyor…</string>
     <string name="search_looking_on_demand">On Demand film ve dizilerinize bakılıyor</string>
-    <string name="auth_qr_or">veya</string>
-    <string name="auth_qr_sign_in_link">Bağlantıyla oturum aç</string>
     <string name="player_no_previous_video">Önceki video yok</string>
     <string name="player_no_next_video">Sonraki video yok</string>
     <string name="setup_adb_connect_intro">Geliştirici seçenekleri → Kablosuz hata ayıklama → Cihazı eşleme koduyla eşle bölümündeki eşleme adresini ve kodunu kullanın, ardından Kablosuz hata ayıklama ana ekranındaki adresle bağlanın (bağlantı noktası farklıdır). Aşağıda PORT yerine o bağlantı noktasını yazın.</string>
@@ -3419,4 +3421,8 @@
     <string name="subtitle_on">Açık</string>
     <string name="livetv_guide_filter_unknown_help">Dil etiketi olmayan yayınları görmek için kanal filtrelerinde Bilinmeyen dilleri dahil et\'i açın.</string>
     <string name="settings_integrations_subtitle">Takip hesaplarınız ve Nuvio\'nun birlikte çalıştığı hizmetler</string>
+    <string name="playback_recognize_openings">Jenerikleri Sesinden Tanı</string>
+    <string name="playback_recognize_openings_sub">Oynattığınız dosyada jeneriği müziğinden bulur; sezonun bölümlerini birbiriyle ve GitHub\'daki açık nuvio-openings veritabanıyla karşılaştırır. Ses bu cihazdan asla çıkmaz.</string>
+    <string name="playback_share_openings">Bulunan Jenerikleri Paylaş</string>
+    <string name="playback_share_openings_sub">Süreleri ve jeneriğin parmak izini, bölümle ve dosyanın boyutu, uzunluğu ve karma adıyla birlikte o herkese açık veritabanına gönderir. Siz veya eklentileriniz hakkında hiçbir şey göndermez.</string>
 </resources>

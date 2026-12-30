@@ -10,4 +10,7 @@
     <string name="pip_size_small">小</string>
     <string name="pip_size_medium">中</string>
     <string name="pip_size_large">大</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">離開影片時，正在播放的影片會進入小視窗，或僅在按下按鈕時進入。</string>
+    <string name="pip_mode_button">僅用按鈕</string>
 </resources>

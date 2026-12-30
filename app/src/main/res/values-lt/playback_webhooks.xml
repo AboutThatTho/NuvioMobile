@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Atkūrimo „webhook“</string>
     <string name="webhook_summary">Siųsti atkūrimo įvykius į „Home Assistant“ ar kitą automatizavimo paslaugą.</string>
-    <string name="webhook_local">Tik šiame televizoriuje. Galioja visiems profiliams. Naudokite patikimą adresą.</string>
+    <string name="webhook_local">Tik šiame įrenginyje. Galioja visiems profiliams. Naudokite patikimą adresą.</string>
     <string name="webhook_enable">Siųsti atkūrimo įvykius</string>
     <string name="webhook_privacy">Bendrinami pavadinimai, atkūrimo laikai ir pasirinktų skyrių informacija. Norėdami atjungti, išvalykite URL.</string>
     <string name="webhook_url">„Webhook“ URL</string>
     <string name="webhook_prompt">Įveskite privatų „webhook“ URL</string>
-    <string name="webhook_configured">Išsaugota šiame televizoriuje. Pasirinkite, kad pakeistumėte ar išvalytumėte.</string>
+    <string name="webhook_configured">Išsaugota šiame įrenginyje. Pasirinkite, kad pakeistumėte ar išvalytumėte.</string>
     <string name="webhook_invalid">Naudokite HTTPS arba vietinį HTTP adresą, pvz., http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Filmai</string>
     <string name="webhook_episodes">Serialų serijos</string>

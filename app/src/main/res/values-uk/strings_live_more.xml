@@ -21,5 +21,5 @@
     <string name="live_showing_it">ПОКАЗУЄ</string>
     <string name="live_maybe_showing">МОЖЛИВО</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_no_picker">На цьому телевізорі немає системного вибору файлів. Спробуйте «На цьому телевізорі».</string>
+    <string name="music_source_no_picker">На цьому пристрої немає системного вибору файлів. Спробуйте «На цьому пристрої».</string>
 </resources>

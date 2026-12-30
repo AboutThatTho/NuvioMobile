@@ -45,13 +45,17 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreInterceptKeyBeforeSoftKeyboard
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -82,6 +86,12 @@ internal class NuTubeSearchState {
     val iconFocus = FocusRequester()
     val firstSuggestion = FocusRequester()
 
+    /** Opens the box, ready to type. */
+    fun open() {
+        expanded = true
+        editing = true
+    }
+
     /** Puts the magnifier back, so no text box is left in the header of the next page. */
     fun collapse() {
         suggestionsOpen = false
@@ -95,6 +105,9 @@ internal class NuTubeSearchState {
         if (suggestionsOpen && suggestions.isNotEmpty()) firstSuggestion else page
 }
 
+/** How wide the search box opens. */
+internal val SEARCH_WIDTH = 420.dp
+
 /** The magnifier at the start of a header, which opens into a text box with a microphone beside it. */
 @Composable
 internal fun NuTubeSearchBox(
@@ -105,8 +118,10 @@ internal fun NuTubeSearchBox(
     onSuggest: (String) -> Unit,
     onSearch: (String) -> Unit,
     @StringRes label: Int = R.string.nutube_search,
-    openWidth: Dp = 420.dp,
-    iconModifier: Modifier = Modifier
+    openWidth: Dp = SEARCH_WIDTH,
+    iconModifier: Modifier = Modifier,
+    /** False where the magnifier is elsewhere (a phone's bar): closed, nothing shows. */
+    iconShown: Boolean = true
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
@@ -144,19 +159,19 @@ internal fun NuTubeSearchBox(
         state.toIcon = true
     }
     if (!state.shown) {
-        IconChip(
+        if (iconShown) IconChip(
             Icons.Default.Search,
             stringResource(label),
             state.iconFocus,
             downFocusRequester = state.downFocus(suggestions, downFocus),
             modifier = iconModifier
         ) {
-            state.expanded = true
             // Open straight into typing: the field takes focus and the
             // keyboard comes up without an extra OK press.
-            state.editing = true
+            state.open()
         }
     } else {
+        com.nuvio.tv.core.tvlink.SuggestOnPhone(suggestions)
         // The box is selected like any other item on the page (it's just something the arrows land on),
         // and only starts taking text, with the keyboard, once OK is pressed on it.
         var boxFocused by remember { mutableStateOf(false) }
@@ -193,6 +208,20 @@ internal fun NuTubeSearchBox(
         var hadTextFocus by remember { mutableStateOf(false) }
         val textFocus = remember { FocusRequester() }
         val clearFocus = remember { FocusRequester() }
+        val inputMode = LocalInputModeManager.current
+        // Done typing without a search: the highlight stays on the open box, so the recent searches are one Down away.
+        fun stopTyping() {
+            state.editing = false
+            keyboard?.hide()
+            state.iconFocus.tryRequestFocus()
+        }
+        // Back while typing only puts the keyboard away. Left to the system, a TV keyboard that passes Back on to us (Fire
+        // TV) also moved focus off the field, which took it back and opened the keyboard again. A finger keeps the system's way.
+        fun backStopsTyping(event: KeyEvent): Boolean {
+            if (event.key != Key.Back || !state.editing || inputMode.inputMode == InputMode.Touch) return false
+            if (event.type == KeyEventType.KeyUp) stopTyping()
+            return true
+        }
         LaunchedEffect(reclaimTick) {
             if (reclaimTick > 0 && state.editing) {
                 delay(40)
@@ -220,7 +249,7 @@ internal fun NuTubeSearchBox(
                 .width(width)
                 .focusRequester(state.iconFocus)
                 .clip(RoundedCornerShape(NuvioTheme.radii.full))
-                .background(CardBg)
+                .background(NuvioTheme.colors.Background.copy(alpha = if (state.expanded) 0.6f else 0f)).background(CardBg) // Open over Music's picture, the words stay readable
                 .border(if (boxFocused || state.editing) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(NuvioTheme.radii.full))
                 // Down from the box goes into the suggestions when they're showing.
                 .focusProperties {
@@ -262,6 +291,15 @@ internal fun NuTubeSearchBox(
                     cursorBrush = SolidColor(NuvioTheme.colors.TextPrimary),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                     keyboardActions = KeyboardActions(onSearch = {
+                        if (state.query.isBlank()) {
+                            // Nothing to search for: on to the recent searches.
+                            if (inputMode.inputMode == InputMode.Touch) keyboard?.hide()
+                            else {
+                                stopTyping()
+                                if (state.suggestionsOpen && suggestions.isNotEmpty()) state.firstSuggestion.tryRequestFocus()
+                            }
+                            return@KeyboardActions
+                        }
                         // Close the keyboard and move on to the results.
                         keyboard?.hide()
                         state.suggestionsOpen = false
@@ -274,11 +312,12 @@ internal fun NuTubeSearchBox(
                         .weight(1f)
                         .onPlaced { textPlaced = true }
                         .focusRequester(textFocus)
+                        .onPreInterceptKeyBeforeSoftKeyboard(::backStopsTyping) // From a remote, before the keyboard has it
                         .onPreviewKeyEvent { e ->
                             if (e.type == KeyEventType.KeyDown && (e.key == Key.DirectionDown || e.key == Key.DirectionUp ||
                                     e.key == Key.DirectionLeft || e.key == Key.DirectionRight)
                             ) lastArrowAt = android.os.SystemClock.uptimeMillis()
-                            false
+                            backStopsTyping(e) // From a phone, or passed on by the keyboard
                         }
                         // Only while typing: the arrows never land inside the text field by themselves.
                         .focusProperties {

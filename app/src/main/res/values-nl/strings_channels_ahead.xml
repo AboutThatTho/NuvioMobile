@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Snel zappen</string>
+    <string name="live_tv_channels_ahead_sub">Als je van zender wisselt, wordt de volgende een halve minuut op de achtergrond geopend, zodat de volgende wissel sneller gaat: 1 in de richting waarin je zapt, of 2, die erboven en die eronder. Gebruikt alleen streams die in je abonnement vrij zijn (minstens 2 nodig) en meer data. Werkt niet als %1$s aanstaat. Kan de playlist niet nagaan hoeveel er vrij zijn, dan geldt je keuze.</string>
+</resources>

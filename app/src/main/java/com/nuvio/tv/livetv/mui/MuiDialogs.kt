@@ -70,7 +70,13 @@ internal fun MuiPinDialog(
     onDone: (String) -> Unit,
     onClose: () -> Unit,
     subtitle: String? = null,
+    /** How many digits the PIN has, for the private keypad (Settings › Account & Profiles). */
+    length: Int = 4,
 ) {
+    if (com.nuvio.tv.ui.screens.profile.rememberPrivatePin()) {
+        com.nuvio.tv.ui.screens.profile.PrivatePinDialog(title, subtitle, length, wrongCount, onDone, onClose)
+        return
+    }
     var pin by remember { mutableStateOf("") }
     var clearedAt by remember { mutableStateOf(0) }
     val field = remember { FocusRequester() }
@@ -89,6 +95,8 @@ internal fun MuiPinDialog(
                 // The digits are never drawn: the dots below stand for them.
                 textStyle = TextStyle(color = Color.Transparent, fontSize = 1.sp),
                 cursorBrush = SolidColor(Color.Transparent),
+                // Marks the field as a password, so screen readers don't speak the digits either.
+                visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { onDone(pin) }),
                 modifier = Modifier.fillMaxWidth().focusRequester(field).textBoxKeys(),

@@ -11,4 +11,6 @@
         <item quantity="one">%d dal</item>
         <item quantity="other">%d dal</item>
     </plurals>
+    <string name="music_dl_on_this_device">Ezen az eszközön</string>
+    <string name="music_dl_local_subtitle_device">Letöltött dalok és zene ezen az eszközön</string>
 </resources>

@@ -123,6 +123,7 @@ internal fun ModernHomeRowsList(
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
     onContinueWatchingOptions: (ContinueWatchingItem) -> Unit,
     onRequestLazyCatalogLoad: (String) -> Unit,
+    onRowsShown: ((first: String, last: String) -> Unit)? = null,
     onBackdropInteraction: () -> Unit,
     onExpandedCatalogFocusKeyChange: (String?) -> Unit,
     isCatalogItemWatched: (MetaPreview) -> Boolean,
@@ -173,6 +174,7 @@ internal fun ModernHomeRowsList(
     onExpansionInteractionNonceChange: (Int) -> Unit,
     blockLeftOnFirstExpandedItem: Boolean = false,
     onTopRowUp: (() -> Boolean)? = null,
+    rowHeightsPx: StableRef<MutableMap<String, Float>>? = null,
     modifier: Modifier = Modifier
 ) {
     // The Live TV row is a drawer over the row it belongs to: Continue Watching, or the first row without it.
@@ -216,6 +218,7 @@ internal fun ModernHomeRowsList(
             .debounce(240L) // VERTICAL_PREFETCH_DEBOUNCE_MS
             .collectLatest { lastVisibleRowIndex ->
                 val constrained = MemoryBudget.isLowRamTier
+                com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
                 withContext(Dispatchers.IO) {
                     for (rowOffset in 1..prefetchAheadRows) {
                         val row = latestCarouselRowsForImagePrefetch.value.list
@@ -254,6 +257,11 @@ internal fun ModernHomeRowsList(
             }
     }
 
+    if (onRowsShown != null) {
+        val catalogIds = remember(carouselRows) { carouselRows.list.withIndex().mapNotNull { (index, row) -> row.catalogId?.let { "${row.key}_$index" to it } }.toMap() }
+        ReportRowsShown({ verticalRowListState.layoutInfo.visibleItemsInfo.map { it.key } }, catalogIds, onRowsShown)
+    }
+
     val latestOnRequestLazyCatalogLoad = rememberUpdatedState(onRequestLazyCatalogLoad)
     val latestCarouselRowsForLazy = rememberUpdatedState(carouselRows)
     LaunchedEffect(verticalRowListState) {
@@ -268,6 +276,7 @@ internal fun ModernHomeRowsList(
             // Debounce: restarts on every new emission during rapid scroll.
             // Only fires when visible indices stabilize for 240ms.
             delay(240)
+            com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
             val rows = latestCarouselRowsForLazy.value
             for (idx in firstVisible.coerceAtLeast(0)..(lastVisible + prefetchAheadForLazy)) {
                 val row = rows.list.getOrNull(idx) ?: continue
@@ -361,7 +370,6 @@ internal fun ModernHomeRowsList(
                 .recompositionHighlighter()
                 .padding(bottom = catalogBottomPadding)
                 .focusRequester(contentFocusRequester)
-                .downFromHomeTopBar()
                 .focusProperties {
                     onEnter = {
                         focusRestorerRequester().takeIf { it != FocusRequester.Default }?.tryRequestFocus()
@@ -371,13 +379,13 @@ internal fun ModernHomeRowsList(
                     val firstRowKey = carouselRows.list.firstOrNull()?.key
                     val lastRowKey = carouselRows.list.lastOrNull()?.key
                     if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionUp) {
-                        // One way up: the Live TV row, then the full-screen hero, then the top bar.
+                        // One way up: the Live TV row, then the channel playing on Home, the full-screen hero and the top bar.
                         if (liveTvRowOn && activeRowKey.value == liveTvAnchorKey && LiveTvHomeDrawer.openFromBelow()) {
                             return@onPreviewKeyEvent true
                         }
                         if (activeRowKey.value == firstRowKey) {
                             if (onTopRowUp?.invoke() == true) return@onPreviewKeyEvent true
-                            if (HeroLanding.focusHero()) return@onPreviewKeyEvent true
+                            if (com.nuvio.tv.livetv.home.HomePreviewFocus.focus() || HeroLanding.focusHero()) return@onPreviewKeyEvent true
                             // An open card (its trailer playing) would swallow Up, leaving the top bar out of reach.
                             if (effectiveExpandEnabled && expandedCatalogFocusKey.value != null) {
                                 if (HomeTopBarFocus.attached) HomeTopBarFocus.requester.tryRequestFocus()
@@ -455,7 +463,7 @@ internal fun ModernHomeRowsList(
                     },
                 ),
             contentPadding = PaddingValues(top = mobileHeroSpace, bottom = if (byTouch) 40.dp else rowsViewportHeight), // No blank scroll past the last row on a phone
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
+            verticalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.homeRowGap(NuvioTheme.spacing.xl))
         ) {
             itemsIndexed(
                 items = carouselRows.list,
@@ -539,6 +547,7 @@ internal fun ModernHomeRowsList(
                         .onPlaced {
                             rowBottomPx.floatValue = it.positionInParent().y + it.size.height
                             rowHeightPx.floatValue = it.size.height.toFloat()
+                            rowHeightsPx?.value?.set(row.key, rowHeightPx.floatValue)
                             if (rowIndex == 0) heroPeek?.measured(it.size.height, rowsViewportPx)
                         }
                         .graphicsLayer {

@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"Keşfet, Ara\'nın içine taşınır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
     <string name="sidebar_page_hide_calendar">"Dizilerinin yaklaşan bölümleri olunca kendiliğinden geri gelir. Ayarlar › Kenar Çubuğu\'den tamamen kapat"</string>
     <string name="sidebar_page_hide_live_tv">"Ana sayfadaki Canlı TV satırını ve Ara\'daki kanalları da kapatır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
-    <string name="sidebar_page_hide_sports">"Maç hatırlatmalarını ve skorları da kapatır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
+    <string name="sidebar_sports_stays_on">"Takip ettiğin takımlar, maç hatırlatmaları ve Canlı TV\'deki skorlar açık kalır."</string>
     <string name="sidebar_page_hide_on_demand">"Filmler ve diziler Ara\'da görünmeye devam eder. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
     <string name="sidebar_page_hide_recordings">"Kayıtlar Canlı TV\'de kalır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>
     <string name="sidebar_page_hide_downloads">"İndirilenler, İsteğe Bağlı\'da ve Kütüphane\'de kalır. Ayarlar › Kenar Çubuğu\'den geri getir"</string>

@@ -36,7 +36,7 @@ internal object SportsPlaybackPolicy {
         // Per-game alerts are independent of the global followed-team alert setting.
         out += follows.alertGames.filter { it.startMs > now - 12 * 60 * 60_000L }.map { it.leagueId }
         val eventIds = follows.reminders.mapTo(HashSet()) { it.eventId }
-        if (settings.showInSidebar && settings.pinnedScores && !settings.hideScores) eventIds += pinnedGames
+        if (settings.inUse && settings.pinnedScores && !settings.hideScores) eventIds += pinnedGames
         out += events.filter { it.id in eventIds }.map { it.leagueId }
         return out
     }

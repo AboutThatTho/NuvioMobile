@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Wiedergabereihenfolge"</string>
+    <string name="playback_order_short">"Reihenfolge"</string>
+    <string name="playback_order_setting_sub">"Sieh eine Serie in einer anderen Folgenreihenfolge, etwa nach DVD oder Handlung. Wähle sie mit der Taste Wiedergabereihenfolge auf der Seite der Serie, wenn es mehr als eine gibt."</string>
+    <string name="playback_order_original">"Originalreihenfolge"</string>
+    <string name="playback_order_air_date">"Erstausstrahlung"</string>
+    <string name="playback_order_absolute">"Absolute Reihenfolge"</string>
+    <string name="playback_order_dvd">"DVD-Reihenfolge"</string>
+    <string name="playback_order_digital">"Digitale Reihenfolge"</string>
+    <string name="playback_order_story">"Handlungsreihenfolge"</string>
+    <string name="playback_order_production">"Produktionsreihenfolge"</string>
+    <string name="playback_order_tv">"TV-Reihenfolge"</string>
+    <string name="playback_order_original_note">"Die üblichen Staffeln der Serie"</string>
+    <string name="playback_order_air_date_note">"Wie zuerst ausgestrahlt"</string>
+    <string name="playback_order_absolute_note">"Eine lange Liste ohne Staffeln"</string>
+    <string name="playback_order_dvd_note">"Wie auf den DVDs"</string>
+    <string name="playback_order_digital_note">"Wie bei Streamingdiensten"</string>
+    <string name="playback_order_story_note">"Nach Handlung gruppiert"</string>
+    <string name="playback_order_production_note">"Wie sie gedreht wurden"</string>
+    <string name="playback_order_tv_note">"Wie im Fernsehen gezeigt"</string>
+    <string name="playback_order_shuffle_note">"Folgen in zufälliger Reihenfolge"</string>
+</resources>

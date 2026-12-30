@@ -379,7 +379,7 @@
     <string name="appearance_launcher_artwork">ランチャーアートワーク</string>
     <string name="appearance_launcher_artwork_subtitle">TVのホーム画面にNuvioを表示する方法を選択</string>
     <string name="ambient_mode_title">アンビエントモード</string>
-    <string name="ambient_mode_subtitle">テレビを操作していない間、カタログのアートワークや自分の写真を表示</string>
+    <string name="ambient_mode_subtitle">テレビの操作がないときに映画やテレビ番組の画像、または自分の写真を表示します</string>
     <string name="ambient_mode_enabled_subtitle">リモコン入力がない状態が続くとバックドロップで画面を埋める</string>
     <string name="ambient_mode_timeout">開始まで</string>
     <string name="ambient_mode_timeout_subtitle">アンビエントモード開始までの待ち時間</string>
@@ -392,6 +392,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">カタログを最大3つ選択</string>
     <string name="ambient_mode_catalogs_default">ヒーローと同じ</string>
     <string name="ambient_mode_catalogs_count">%2$d中%1$d</string>
+    <string name="ambient_allow_tv_sleep">テレビのスリープを許可</string>
+    <string name="ambient_allow_tv_sleep_subtitle">テレビの通常のスクリーンセーバーと待機タイマーを使用します</string>
+    <string name="ambient_slide_duration">各背景の表示時間</string>
+    <string name="ambient_slide_duration_subtitle">フェードアウトするまで各背景を表示する時間</string>
+    <string name="ambient_slide_seconds">"%1$d秒"</string>
+    <string name="ambient_artwork_from">作品画像の取得元</string>
+    <string name="ambient_artwork_from_subtitle">映画・テレビ番組の画像の取得元です。複数選べます。</string>
+    <string name="ambient_include_catalogs">カタログの画像</string>
+    <string name="ambient_continue_watching">視聴を続ける作品の画像</string>
+    <string name="ambient_watchlist">ウォッチリストの画像</string>
+    <string name="ambient_tmdb_movies">TMDBのトレンド映画</string>
+    <string name="ambient_tmdb_tv">TMDBのトレンド番組</string>
     <string name="appearance_app_icon_and_banner">アプリアイコンとバナー</string>
     <string name="appearance_app_icon_and_banner_subtitle">アプリアイコンとバナーを変更</string>
     <string name="appearance_app_icon_picker_title">アプリアイコンとバナーを選択</string>
@@ -953,7 +965,7 @@
     <string name="sub_font_serif">セリフ</string>
     <string name="sub_font_mono">等幅</string>
     <string name="sub_font_import">スマートフォンからインポート</string>
-    <string name="sub_font_import_desc">10 MB までの .ttf または .otf フォントを追加します。インポートしたフォントはこの TV に保存されます。</string>
+    <string name="sub_font_import_desc">10 MB までの .ttf または .otf フォントを追加します。インポートしたフォントはこのデバイス に保存されます。</string>
     <string name="sub_font_import_qr">スマートフォンでスキャンして .ttf または .otf フォントを追加</string>
     <string name="sub_font_missing">このデバイスではフォントを使用できません。デフォルトのフォントを使用します。</string>
     <string name="sub_font_remove">%1$s を削除</string>
@@ -1065,7 +1077,6 @@
     <string name="layout_modern_sidebar">モダンサイドバー</string>
     <string name="layout_modern_sidebar_sub">フローティングサイドバーナビゲーションを有効にする</string>
     <string name="layout_modern_sidebar_blur">モダンサイドバーのぼかし</string>
-    <string name="layout_modern_sidebar_blur_sub">モダンサイドバーのぼかしエフェクトを切り替え</string>
     <string name="layout_fullscreen_hero_backdrop">フルスクリーンヒーローバックドロップ</string>
     <string name="layout_fullscreen_hero_backdrop_sub">ヒーローの背景画像を画面全体に広げます</string>
     <string name="layout_classic_focus_gradient">フォーカスアイテムのグラデーション</string>
@@ -1087,6 +1098,8 @@
     <string name="layout_addon_name_sub">カタログタイトルの下にソース名を表示</string>
     <string name="layout_catalog_type">カタログタイプを表示</string>
     <string name="layout_catalog_type_sub">カタログ名の横にタイプを表示(映画/シリーズ)</string>
+    <string name="layout_collection_item_preview">コレクション項目のプレビュー</string>
+    <string name="layout_collection_item_preview_sub">コレクションでタブを使用する場合、グリッドの横に選択中の作品の情報を表示します。</string>
     <string name="layout_hide_unreleased">未公開コンテンツを非表示</string>
     <string name="layout_hide_unreleased_sub">まだ公開されていない映画や番組を非表示にする</string>
     <string name="layout_section_detail">詳細ページ</string>
@@ -1505,7 +1518,7 @@
 
     <string name="trakt_description">ウォッチリスト、視聴進行状況、視聴を続ける、スクロブル、個人リストをTraktで同期</string>
     <string name="trakt_connected_as">%1$s としてログイン中</string>
-    <string name="trakt_awaiting_instruction">trakt.tv/activate にアクセスしてこのコードを入力してください:</string>
+    <string name="trakt_awaiting_instruction">auth.trakt.tv/activate にアクセスしてこのコードを入力してください:</string>
     <string name="trakt_waiting_approval">承認待ち…</string>
     <string name="qr_login_approved">ログイン承認済み。サインインを完了中…</string>
     <string name="qr_login_pending">スマートフォンで承認待ち…</string>
@@ -1577,13 +1590,6 @@
     <string name="debug_member_tier_two">サポーター+</string>
     <string name="debug_buffer_logs_title">BUFFERログを有効にする</string>
     <string name="debug_buffer_logs_subtitle">プレーヤーバッファ診断をlogcatに定期的に出力します(デフォルト無効)</string>
-    <string name="debug_section_account">アカウント</string>
-    <string name="debug_manual_signin_title">手動サインイン</string>
-    <string name="debug_manual_signin_subtitle">メールとパスワードでサインイン(Supabase認証)</string>
-    <string name="debug_email_placeholder">メール</string>
-    <string name="debug_password_placeholder">パスワード</string>
-    <string name="debug_signing_in">サインイン中\u2026</string>
-    <string name="debug_sign_in">サインイン</string>
     <string name="debug_error_dialog_title">再生エラー</string>
     <string name="debug_error_dialog_subtitle">再生中にエラーが発生しました。\n\nエラー: テストシミュレーションエラー - 実際の障害ではありません。ソースがHTTP 503(サービス利用不可)を返しました</string>
     <string name="debug_dismiss">閉じる</string>
@@ -2115,7 +2121,6 @@
     <string name="library_status_dropped">中断</string>
     <string name="library_syncing_library">ライブラリを同期中\u2026</string>
     <string name="library_type_all">すべて</string>
-    <string name="library_empty_title">表示するアイテムがありません</string>
     <string name="library_empty_local_hint">フィルターを変更するか、お気に入りを保存するとここに表示されます</string>
     <string name="library_empty_trakt_hint">フィルターを変更するか、詳細画面の + でウォッチリストやリストに追加してください</string>
     <string name="library_empty_simkl_hint">フィルターを変更するか、詳細画面の + で Simkl のステータスに追加してください</string>
@@ -2227,7 +2232,7 @@
     <string name="auth_qr_manual_instruction">または%1$sにアクセスして入力してください</string>
     <string name="auth_qr_refresh">QRを更新</string>
     <string name="auth_qr_continue_without_account">アカウントなしで続ける</string>
-    <string name="auth_qr_connected">このTVにアカウントが接続されています。</string>
+    <string name="auth_qr_connected">このデバイスにアカウントが接続されています。</string>
     <string name="auth_qr_synced_data">同期されたデータ</string>
     <string name="auth_qr_generating">QRを生成中\u2026</string>
     <string name="auth_qr_unavailable">QRが利用できません。更新して再試行してください。</string>
@@ -2414,7 +2419,7 @@
     <string name="trakt_error_public_request_failed">Traktリクエストに失敗しました</string>
     <string name="trakt_error_list_not_found_or_private">Traktリストが見つからないか非公開です</string>
     <string name="trakt_error_rate_limit_reached">Traktのレート制限に達しました</string>
-    <string name="trakt_status_enter_activation_code">trakt.tv/activate でコードを入力してください</string>
+    <string name="trakt_status_enter_activation_code">auth.trakt.tv/activate でコードを入力してください</string>
     <string name="trakt_status_syncing">同期中...</string>
     <string name="trakt_status_sync_completed">同期完了</string>
     <string name="trakt_status_disconnected">Traktから切断されました</string>
@@ -2492,7 +2497,6 @@
     <string name="cd_collapse">%1$sを折りたたむ</string>
     <string name="cd_qr_login">QRログインコード</string>
 
-    <string name="debug_signin_success">サインイン成功</string>
     <string name="debug_generate_description">デバッグ生成 %1$s アイテム #%2$d</string>
     <string name="debug_generate_result_failed">失敗: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d個のアイテムをライブラリに追加しました</string>
@@ -3369,14 +3373,14 @@
     <string name="debrid_stream_min_quality_title">"最低画質"</string>
     <string name="player_mark_link_not_working">"無効なリンクにする"</string>
     <string name="player_mark_dead_title">"無効なリンクにしますか？"</string>
-    <string name="player_mark_dead_message">"このリンクはこのTVで無効として記録されます。ソース一覧から消え、今後は最高画質の自動再生でもスキップされます。このTVでは元に戻せません。"</string>
+    <string name="player_mark_dead_message">"このリンクはこのデバイスで無効として記録されます。ソース一覧から消え、今後は最高画質の自動再生でもスキップされます。このデバイスでは元に戻せません。"</string>
     <string name="player_mark_dead_confirm">"無効にする"</string>
     <string name="dead_link_title">"このリンクは機能していません"</string>
     <string name="dead_link_body">"この動画は本来の長さよりかなり短いため、仮の動画と思われます。今後は選ばれません。"</string>
     <string name="dead_link_play_next_best">"次の候補を再生"</string>
     <string name="dead_link_keep_watching">"このまま視聴"</string>
     <string name="stream_play_best">最適なソースを再生  ·  %1$s</string>
-    <string name="stream_picked_for_tv">このテレビ向けに選択: %1$sを再生</string>
+    <string name="stream_picked_for_tv">このデバイス向けに選択: %1$sを再生</string>
     <string name="stream_picked_speed">%1$s · インターネット約%2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">最大1080p</string>
     <string name="stream_picked_and">%1$sと%2$s</string>
@@ -3388,8 +3392,6 @@
     <string name="cw_dialog_not_today_desc">明日またホームに表示されます。</string>
     <string name="search_still_searching">まだ検索中…</string>
     <string name="search_looking_on_demand">オンデマンドの映画とシリーズを確認しています</string>
-    <string name="auth_qr_or">または</string>
-    <string name="auth_qr_sign_in_link">リンクでサインイン</string>
     <string name="player_no_previous_video">前の動画はありません</string>
     <string name="player_no_next_video">次の動画はありません</string>
     <string name="setup_adb_connect_intro">開発者向けオプション → ワイヤレスデバッグ → ペア設定コードによるデバイスのペア設定 に表示されるアドレスとコードを使い、その後ワイヤレスデバッグのメイン画面のアドレスで接続してください（ポートが異なります）。下のPORTはその接続ポートに置き換えてください。</string>
@@ -3403,4 +3405,8 @@
     <string name="subtitle_on">オン</string>
     <string name="livetv_guide_filter_unknown_help">言語ラベルのない配信を表示するには、チャンネルフィルターで「不明な言語を含める」をオンにしてください。</string>
     <string name="settings_integrations_subtitle">視聴記録アカウントと、Nuvioが連携するサービス</string>
+    <string name="playback_recognize_openings">音でオープニングを認識</string>
+    <string name="playback_recognize_openings_sub">再生中のファイルのオープニングを音楽で見つけます。同じシーズンのエピソード同士と、GitHub の公開データベース nuvio-openings を照合します。音声がこのデバイスの外に出ることはありません。</string>
+    <string name="playback_share_openings">見つけたオープニングを共有</string>
+    <string name="playback_share_openings_sub">時間とオープニングのフィンガープリントを、エピソードと、ファイルのサイズ・長さ・ハッシュ化した名前とともに、その公開データベースに送信します。あなたやアドオンに関する情報は送りません。</string>
 </resources>

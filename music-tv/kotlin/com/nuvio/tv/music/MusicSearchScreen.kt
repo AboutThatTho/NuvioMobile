@@ -6,6 +6,9 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.input.key.Key
 import com.nuvio.tv.ui.components.listTopFade
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -59,6 +62,7 @@ import com.nuvio.tv.radio.RADIO_SEARCH_SHOWN_ALL
 import com.nuvio.tv.radio.RadioStationRow
 import com.nuvio.tv.radio.rememberRadioSearch
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
 
 @Composable
 internal fun MusicSearchScreen(
@@ -84,6 +88,7 @@ internal fun MusicSearchScreen(
 
     // Radio Stations is a filter of its own: Music's others are YouTube Music's.
     var stationsOnly by remember { mutableStateOf(false) }
+    val showAll = remember { List(6) { FocusRequester() } } // One for each group of results
     val stations = rememberRadioSearch(
         state.query, active = (stationsOnly || state.filter == SearchFilter.ALL),
         limit = if (stationsOnly) RADIO_SEARCH_SHOWN_ALL else RADIO_SEARCH_SHOWN
@@ -103,7 +108,7 @@ internal fun MusicSearchScreen(
     Column(modifier.fillMaxSize()) {
         Row(
             // Up from the filters goes back to the magnifier.
-            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp).focusProperties { if (searchFocus != null) up = searchFocus }.mobileScrollX(),
+            Modifier.padding(start = musicEdge(), end = musicEdge(), top = 12.dp).focusProperties { if (searchFocus != null) up = searchFocus }.mobileScrollX(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -126,7 +131,7 @@ internal fun MusicSearchScreen(
             // Stations come from Radio's own search, so they show whatever YouTube Music says.
             stations.isNotEmpty() && (stationsOnly || (state.rows.isEmpty() && !state.loading)) -> LazyColumn(
                 modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(horizontal = musicEdge(), vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 itemsIndexed(stations, key = { _, station -> "r:${station.id}" }) { index, _ -> RadioStationRow(stations, index, onStationPlayed) }
@@ -152,7 +157,7 @@ internal fun MusicSearchScreen(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .padding(start = 26.dp, end = 26.dp, top = 6.dp, bottom = 4.dp),
+                            .padding(start = musicEdge(), end = musicEdge(), top = 6.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -173,7 +178,7 @@ internal fun MusicSearchScreen(
                     LazyColumn(
                         state = listState,
                         modifier = Modifier.weight(1f).listTopFade(listState),
-                        contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
+                        contentPadding = PaddingValues(horizontal = musicEdge(), vertical = 4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         if (state.filter == SearchFilter.ALL) {
@@ -188,108 +193,118 @@ internal fun MusicSearchScreen(
                             }
                             if (state.songResults.isNotEmpty()) {
                                 item(key = "search-songs-header") {
-                                    SearchGroupHeader(stringResource(R.string.music_search_songs)) {
+                                    SearchGroupHeader(stringResource(R.string.music_search_songs), showAll[0]) {
                                         onFilterChange(SearchFilter.SONGS)
                                     }
                                 }
                                 itemsIndexed(
                                     items = state.songResults.take(5),
                                     key = { index, row -> searchKey(row, index) }
-                                ) { _, row ->
-                                    TrackResult(
-                                        song = row.song,
-                                        state = state,
-                                        playingSongId = playback.song?.videoId,
-                                        playing = playback.isPlaying,
-                                        onTrackClick = onTrackClick
-                                    )
+                                ) { index, row ->
+                                    UnderShowAll(index, showAll[0]) {
+                                        TrackResult(
+                                            song = row.song,
+                                            state = state,
+                                            playingSongId = playback.song?.videoId,
+                                            playing = playback.isPlaying,
+                                            onTrackClick = onTrackClick
+                                        )
+                                    }
                                 }
                             }
                             if (state.videoResults.isNotEmpty()) {
                                 item(key = "search-videos-header") {
-                                    SearchGroupHeader(stringResource(R.string.music_search_videos)) {
+                                    SearchGroupHeader(stringResource(R.string.music_search_videos), showAll[1]) {
                                         onFilterChange(SearchFilter.VIDEOS)
                                     }
                                 }
                                 itemsIndexed(
                                     items = state.videoResults.take(5),
                                     key = { index, row -> searchKey(row, index) }
-                                ) { _, row ->
-                                    TrackResult(
-                                        song = row.song,
-                                        state = state,
-                                        playingSongId = playback.song?.videoId,
-                                        playing = playback.isPlaying,
-                                        onTrackClick = onTrackClick
-                                    )
+                                ) { index, row ->
+                                    UnderShowAll(index, showAll[1]) {
+                                        TrackResult(
+                                            song = row.song,
+                                            state = state,
+                                            playingSongId = playback.song?.videoId,
+                                            playing = playback.isPlaying,
+                                            onTrackClick = onTrackClick
+                                        )
+                                    }
                                 }
                             }
                             if (state.albumResults.isNotEmpty()) {
                                 item(key = "search-albums-header") {
-                                    SearchGroupHeader(stringResource(R.string.music_navidrome_albums)) {
+                                    SearchGroupHeader(stringResource(R.string.music_navidrome_albums), showAll[2]) {
                                         onFilterChange(SearchFilter.ALBUMS)
                                     }
                                 }
                                 itemsIndexed(
                                     items = state.albumResults.take(5),
                                     key = { index, row -> searchKey(row, index) }
-                                ) { _, row ->
-                                    MusicBrowseRow(
-                                        title = row.item.title,
-                                        subtitle = row.item.subtitle,
-                                        thumbnailUrl = row.item.thumbnailUrl,
-                                        type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) },
-                                        browseId = row.item.browseId
-                                    )
+                                ) { index, row ->
+                                    UnderShowAll(index, showAll[2]) {
+                                        MusicBrowseRow(
+                                            title = row.item.title,
+                                            subtitle = row.item.subtitle,
+                                            thumbnailUrl = row.item.thumbnailUrl,
+                                            type = row.item.type,
+                                            onClick = { onBrowseClick(row.item) },
+                                            browseId = row.item.browseId
+                                        )
+                                    }
                                 }
                             }
                             if (state.artistResults.isNotEmpty()) {
                                 item(key = "search-artists-header") {
-                                    SearchGroupHeader(stringResource(R.string.music_search_artists)) {
+                                    SearchGroupHeader(stringResource(R.string.music_search_artists), showAll[3]) {
                                         onFilterChange(SearchFilter.ARTISTS)
                                     }
                                 }
                                 itemsIndexed(
                                     items = state.artistResults.take(5),
                                     key = { index, row -> searchKey(row, index) }
-                                ) { _, row ->
-                                    MusicBrowseRow(
-                                        title = row.item.title,
-                                        subtitle = row.item.subtitle,
-                                        thumbnailUrl = row.item.thumbnailUrl,
-                                        type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) },
-                                        browseId = row.item.browseId
-                                    )
+                                ) { index, row ->
+                                    UnderShowAll(index, showAll[3]) {
+                                        MusicBrowseRow(
+                                            title = row.item.title,
+                                            subtitle = row.item.subtitle,
+                                            thumbnailUrl = row.item.thumbnailUrl,
+                                            type = row.item.type,
+                                            onClick = { onBrowseClick(row.item) },
+                                            browseId = row.item.browseId
+                                        )
+                                    }
                                 }
                             }
                             if (state.playlistResults.isNotEmpty()) {
                                 item(key = "search-playlists-header") {
-                                    SearchGroupHeader(stringResource(R.string.music_section_playlists)) {
+                                    SearchGroupHeader(stringResource(R.string.music_section_playlists), showAll[4]) {
                                         onFilterChange(SearchFilter.PLAYLISTS)
                                     }
                                 }
                                 itemsIndexed(
                                     items = state.playlistResults.take(5),
                                     key = { index, row -> searchKey(row, index) }
-                                ) { _, row ->
-                                    MusicBrowseRow(
-                                        title = row.item.title,
-                                        subtitle = row.item.subtitle,
-                                        thumbnailUrl = row.item.thumbnailUrl,
-                                        type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) },
-                                        browseId = row.item.browseId
-                                    )
+                                ) { index, row ->
+                                    UnderShowAll(index, showAll[4]) {
+                                        MusicBrowseRow(
+                                            title = row.item.title,
+                                            subtitle = row.item.subtitle,
+                                            thumbnailUrl = row.item.thumbnailUrl,
+                                            type = row.item.type,
+                                            onClick = { onBrowseClick(row.item) },
+                                            browseId = row.item.browseId
+                                        )
+                                    }
                                 }
                             }
                             if (stations.isNotEmpty()) {
                                 item(key = "search-stations-header") {
-                                    SearchGroupHeader(stringResource(R.string.radio_stations)) { stationsOnly = true }
+                                    SearchGroupHeader(stringResource(R.string.radio_stations), showAll[5]) { stationsOnly = true }
                                 }
                                 itemsIndexed(stations, key = { _, station -> "r:${station.id}" }) { index, _ ->
-                                    RadioStationRow(stations, index, onStationPlayed)
+                                    UnderShowAll(index, showAll[5]) { RadioStationRow(stations, index, onStationPlayed) }
                                 }
                             }
                         } else {
@@ -442,9 +457,18 @@ private fun SearchTopResult(
     }
 }
 
+/** A group's row, [place] from its top: Up from the first goes to the group's Show All, which the remote would pass by at the far end of its line. */
+@Composable
+private fun UnderShowAll(place: Int, showAll: FocusRequester, row: @Composable () -> Unit) = Box(
+    if (place > 0) Modifier else Modifier.focusProperties {
+        onExit = { if (requestedFocusDirection == FocusDirection.Up) showAll.tryRequestFocus() }
+    }.focusGroup()
+) { row() }
+
 @Composable
 private fun SearchGroupHeader(
     title: String,
+    button: FocusRequester,
     onShowAll: () -> Unit
 ) {
     Row(
@@ -464,6 +488,7 @@ private fun SearchGroupHeader(
         Spacer(Modifier.weight(1f))
         MusicButton(
             label = stringResource(R.string.music_search_show_all),
+            modifier = Modifier.focusRequester(button).remoteStep(Key.DirectionLeft) { true }.remoteStep(Key.DirectionRight) { true }, // Alone on its line
             onClick = onShowAll
         )
     }

@@ -22,4 +22,6 @@
     <string name="dls_backup">Sicherung</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Heruntergeladene Songs aus Musik › Lokal hochladen</string>
+    <string name="dls_show_download_buttons">Download-Schaltflächen anzeigen</string>
+    <string name="dls_show_download_buttons_hint">Zeigt Download-Optionen auf Film- und Serienseiten sowie in den Startseiten-Menüs.</string>
 </resources>

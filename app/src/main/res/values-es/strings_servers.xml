@@ -59,7 +59,7 @@
     <string name="library_servers_empty_message">Elige qué bibliotecas mostrar en Ajustes > Contenido y exploración > Servidores multimedia.</string>
     <string name="library_server_load_failed">No se ha podido cargar %1$s</string>
     <string name="plex_add_description">Inicia sesión con un código en plex.tv/link.</string>
-    <string name="plex_sign_in_subtitle">Vincula este televisor a tu cuenta de Plex. Tu contraseña de Plex nunca se introduce aquí.</string>
+    <string name="plex_sign_in_subtitle">Vincula este dispositivo a tu cuenta de Plex. Tu contraseña de Plex nunca se introduce aquí.</string>
     <string name="servers_code_starting">Obteniendo un código…</string>
     <string name="plex_code_instructions">En tu teléfono u ordenador, abre %1$s, inicia sesión en Plex e introduce este código.</string>
     <string name="plex_code_waiting">Esperando a que se introduzca el código…</string>
@@ -77,7 +77,7 @@
     <string name="plex_reach_relay">Plex Relay</string>
     <string name="plex_reach_offline">Sin conexión</string>
     <string name="plex_reach_relay_detail">Plex Relay limita la calidad del vídeo</string>
-    <string name="plex_reach_offline_detail">No accesible desde este televisor</string>
+    <string name="plex_reach_offline_detail">No accesible desde este dispositivo</string>
     <string name="plex_users_title">Elige un usuario de Plex Home</string>
     <string name="plex_users_subtitle">¿Quién está viendo en %1$s?</string>
     <string name="plex_user_admin">Administrador</string>
@@ -91,7 +91,7 @@
     <string name="silo_address_subtitle">Introduce la dirección con la que abres Silo en un navegador.</string>
     <string name="silo_address_hint">https://silo.example.com</string>
     <string name="silo_finding">Buscando Silo…</string>
-    <string name="silo_code_subtitle">Aprueba este televisor en %1$s desde tu teléfono u ordenador.</string>
+    <string name="silo_code_subtitle">Aprueba este dispositivo en %1$s desde tu teléfono u ordenador.</string>
     <string name="silo_code_instructions">Escanea el código, o abre esta dirección en un dispositivo con la sesión iniciada e introduce el código.</string>
     <string name="silo_code_waiting">Esperando la aprobación…</string>
     <string name="silo_code_denied">Se rechazó este inicio de sesión.</string>

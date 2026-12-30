@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_name" translatable="false">WeTrakr</string>
+    <string name="wetrakr_tracking_description">Sync watched history and playback progress across devices</string>
+    <string name="wetrakr_connected_as">Connected as %1$s</string>
+    <string name="wetrakr_account_fallback">WeTrakr user</string>
+    <string name="wetrakr_awaiting_instruction">Scan the QR code, or enter this code at the address below.</string>
+    <string name="wetrakr_qr_description">QR code to connect your WeTrakr account</string>
+    <string name="wetrakr_disconnect_title">Disconnect WeTrakr?</string>
+    <string name="wetrakr_disconnect_subtitle">Stop sending watch updates from this profile. Your WeTrakr history is kept.</string>
+    <string name="wetrakr_missing_client">WeTrakr connection is unavailable in this build.</string>
+    <string name="wetrakr_access_denied">Connection was declined. Try again to connect your account.</string>
+    <string name="wetrakr_rate_limited">WeTrakr’s request limit has been reached. Syncing will resume after the limit resets.</string>
+    <string name="wetrakr_error_code_expired">WeTrakr code expired. Start again.</string>
+    <string name="wetrakr_error_authorization_revoked">WeTrakr authorization was revoked. Connect again.</string>
+    <string name="wetrakr_error_network">Unable to reach WeTrakr. Try again.</string>
+</resources>

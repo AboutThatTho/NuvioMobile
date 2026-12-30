@@ -63,6 +63,7 @@ import com.nuvio.tv.data.local.setBufferTargetSizeMb
 import com.nuvio.tv.data.local.setChapterTitleEnabled
 import com.nuvio.tv.data.local.setDecoderPriority
 import com.nuvio.tv.data.local.setDownmixEnabled
+import com.nuvio.tv.data.local.setShowDownloadButtons
 import com.nuvio.tv.data.local.setDownmixLfeLevel
 import com.nuvio.tv.data.local.setDv5ToDv81Enabled
 import com.nuvio.tv.data.local.setDv7HandlingMode
@@ -71,7 +72,12 @@ import com.nuvio.tv.data.local.setDv7ToDv81PreserveMappingEnabled
 import com.nuvio.tv.data.local.setExoChaptersEnabled
 import com.nuvio.tv.data.local.setExternalPlayerForwardSubtitles
 import com.nuvio.tv.data.local.setExternalPlayerSendSkipSegments
+import com.nuvio.tv.data.local.AudioTranscodeCodec
+import com.nuvio.tv.data.local.AudioTranscodingMode
+import com.nuvio.tv.data.local.setAudioTranscodeCodecEnabled
+import com.nuvio.tv.data.local.setAudioTranscodingMode
 import com.nuvio.tv.data.local.setForceOpticalPassthrough
+import com.nuvio.tv.data.local.setLimitEac3ToFiveOne
 import com.nuvio.tv.data.local.setFrameRateMatchingMode
 import com.nuvio.tv.data.local.setInternalPlayerEngine
 import com.nuvio.tv.data.local.setLibassRenderMode
@@ -90,6 +96,8 @@ import com.nuvio.tv.data.local.setOsdClockEnabled
 import com.nuvio.tv.data.local.setParallelChunkSizeKb
 import com.nuvio.tv.data.local.setParallelConnectionCount
 import com.nuvio.tv.data.local.setParallelNetworkEnabled
+import com.nuvio.tv.data.local.setRecognizeOpenings
+import com.nuvio.tv.data.local.setShareOpenings
 import com.nuvio.tv.data.local.setParentalGuideEnabled
 import com.nuvio.tv.data.local.setPauseOverlayEnabled
 import com.nuvio.tv.data.local.setPlayerPreference
@@ -101,12 +109,15 @@ import com.nuvio.tv.data.local.setRememberAudioDelayPerDevice
 import com.nuvio.tv.data.local.setRememberVideoZoom
 import com.nuvio.tv.data.local.setResolutionMatchingEnabled
 import com.nuvio.tv.data.local.setBestMatch
+import com.nuvio.tv.data.local.setLoadBeforePlay
 import com.nuvio.tv.data.local.setSecondaryPreferredAudioLanguage
 import com.nuvio.tv.data.local.setShowPlayerLoadingStatus
 import com.nuvio.tv.data.local.setSkipIntroEnabled
 import com.nuvio.tv.data.local.setSkipSilence
 import com.nuvio.tv.data.local.setStillWatchingEnabled
 import com.nuvio.tv.data.local.setStillWatchingEpisodeThreshold
+import com.nuvio.tv.data.local.setPlaybackOrders
+import com.nuvio.tv.data.local.setSwitchSourcesThatStop
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackMaxSources
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackOnFailure
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackStartupTimeoutSeconds
@@ -268,6 +279,22 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setForceOpticalPassthrough(enabled)
     }
 
+    suspend fun setAudioTranscodingMode(mode: AudioTranscodingMode) {
+        playerSettingsDataStore.setAudioTranscodingMode(mode)
+    }
+
+    suspend fun setAudioTranscodeCodecEnabled(
+        targetMode: AudioTranscodingMode,
+        codec: AudioTranscodeCodec,
+        enabled: Boolean
+    ) {
+        playerSettingsDataStore.setAudioTranscodeCodecEnabled(targetMode, codec, enabled)
+    }
+
+    suspend fun setLimitEac3ToFiveOne(enabled: Boolean) {
+        playerSettingsDataStore.setLimitEac3ToFiveOne(enabled)
+    }
+
     suspend fun setSkipSilence(enabled: Boolean) {
         playerSettingsDataStore.setSkipSilence(enabled)
     }
@@ -318,6 +345,14 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setSkipIntroEnabled(enabled: Boolean) {
         playerSettingsDataStore.setSkipIntroEnabled(enabled)
+    }
+
+    suspend fun setRecognizeOpenings(enabled: Boolean) {
+        playerSettingsDataStore.setRecognizeOpenings(enabled)
+    }
+
+    suspend fun setShareOpenings(enabled: Boolean) {
+        playerSettingsDataStore.setShareOpenings(enabled)
     }
 
     suspend fun setParentalGuideEnabled(enabled: Boolean) {
@@ -747,6 +782,18 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setPreloadNextEpisodeSources(enabled)
     }
 
+    suspend fun setPlaybackOrders(enabled: Boolean) {
+        playerSettingsDataStore.setPlaybackOrders(enabled)
+    }
+
+    suspend fun setSwitchSourcesThatStop(enabled: Boolean) {
+        playerSettingsDataStore.setSwitchSourcesThatStop(enabled)
+    }
+
+    suspend fun setLoadBeforePlay(enabled: Boolean) {
+        playerSettingsDataStore.setLoadBeforePlay(enabled)
+    }
+
     suspend fun setBestMatch(enabled: Boolean) {
         playerSettingsDataStore.setBestMatch(enabled)
     }
@@ -789,5 +836,9 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setNuvioPerformanceModeEnabled(enabled: Boolean) {
         playerSettingsDataStore.setNuvioPerformanceModeEnabled(enabled)
+    }
+
+    suspend fun setShowDownloadButtons(enabled: Boolean) {
+        playerSettingsDataStore.setShowDownloadButtons(enabled)
     }
 }

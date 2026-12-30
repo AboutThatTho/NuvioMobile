@@ -13,8 +13,8 @@
     <string name="rating_failed">"无法更新你在 %1$s 上的评分"</string>
     <string name="tracking_ratings_subtitle">"评分的保存和显示来源"</string>
     <string name="tracking_ratings_dialog_subtitle">"在影片详情页评分。评分会保存到你选择的服务并从中显示。"</string>
-    <string name="tracking_ratings_off_description">"隐藏评分按钮。"</string>
     <string name="tracking_ratings_simkl_description">"为电影和节目评分。为不在 Simkl 列表中的影片评分会将其加入列表。"</string>
     <string name="tracking_ratings_mdblist_description">"为电影、节目和单集评分。"</string>
     <string name="tracking_ratings_trakt_description">"为电影、节目和单集评分。"</string>
+    <string name="tracking_ratings_off_kept">将你的评分保存在 Nuvio 中。</string>
 </resources>

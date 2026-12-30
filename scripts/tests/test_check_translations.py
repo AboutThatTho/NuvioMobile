@@ -19,6 +19,9 @@ class LeftBehindTest(unittest.TestCase):
                          ct.left_behind(before, res({"a": "Sidebar", "b": "Same"}, {"a": "Menü", "b": "Gleich"})))
         self.assertEqual([], ct.left_behind(before, res({"a": "Sidebar", "b": "Same"}, {"a": "Seitenleiste", "b": "Gleich"})))
 
+    def test_capitals_alone_need_no_new_translation(self):
+        self.assertEqual([], ct.left_behind(res({"a": "Pick a day"}, {"a": "Tag"}), res({"a": "Pick a Day"}, {"a": "Tag"})))
+
     def test_new_text_and_regional_fallback(self):
         before = res({}, {}, {}, {})
         now = res({"a": "Hide"}, {}, {"a": "Ocultar"}, {})

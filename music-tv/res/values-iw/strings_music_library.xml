@@ -35,4 +35,5 @@
     <string name="music_stat_artists">"אמנים שהושמעו"</string>
     <string name="music_stat_top_artist">"האמן המוביל"</string>
     <string name="music_stat_top_song">"השיר המוביל"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + המכשיר הזה</string>
 </resources>

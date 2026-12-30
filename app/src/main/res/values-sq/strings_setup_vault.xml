@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_vault_about">Mban konfigurimin tënd të Nuvio njësoj në të gjitha pajisjet. Enkriptohet para se të ruhet dhe vetëm llogaria jote Nuvio mund ta hapë.</string>
+    <string name="setup_sync_use_saved_note">Zëvendëson çfarë është në këtë pajisje.</string>
+    <string name="setup_sync_combine_note">I bashkon të dyja. Nëse ndryshojnë, vlen i ruajturi.</string>
+    <string name="setup_sync_later_note">Asgjë nuk ndryshon. Aktivizojeni më vonë te Cilësimet.</string>
+    <string name="setup_sync_on_note">Ruan cilësimet, të preferuarat, listat dhe hyrjet.</string>
+    <string name="setup_vault_needs_nuvio">Hyr së pari në Nuvio. Kështu gjendet konfigurimi yt i ruajtur.</string>
+    <string name="setup_vault_join_title">Mirato këtë pajisje</string>
+    <string name="setup_vault_join_body">Hap Nuvio Launcher-in më të ri në pajisjen që konfigurove e para dhe konfigurimi i ruajtur vjen këtu vetë.</string>
+    <string name="setup_vault_wait_title">Konfigurimi i ruajtur nuk hapet ende</string>
+    <string name="setup_vault_use_drive">Përdor kopjen nga Google Drive</string>
+    <string name="setup_vault_use_drive_note">Nuk e ke atë pajisje? Hyr në Google për një kopje rezervë më të vjetër.</string>
+    <string name="setup_vault_drive_none">Nuk ka kopje të Nuvio në këtë Google Drive.</string>
+    <string name="setup_vault_later_note">Kjo pajisje vazhdon të kontrollojë dhe bashkohet vetë sapo të mundet.</string>
+    <string name="setup_vault_compare">Kontrollo që të dyja pajisjet tregojnë këtë numër, pastaj konfirmo në të dyja.</string>
+    <string name="setup_vault_match">Përputhen</string>
+    <string name="setup_vault_no_match">Nuk përputhen</string>
+    <string name="setup_vault_confirm_there">Tani konfirmo në pajisjen tjetër.</string>
+    <string name="setup_vault_start_over">Fillo nga e para</string>
+    <string name="setup_vault_start_over_body">Vetëm nëse nuk ke pajisje tjetër. Konfigurimi i kësaj pajisjeje bëhet ai i ruajturi dhe kopja e vjetër fshihet pas 7 ditësh.</string>
+    <string name="setup_vault_refused">Pajisja nuk u miratua. Provo përsëri.</string>
+    <string name="setup_vault_add">Shto një pajisje</string>
+    <string name="setup_vault_add_note">Lejon një pajisje tjetër tënden të hapë konfigurimin e ruajtur</string>
+    <string name="setup_vault_looking">Aktivizo sinkronizimin në pajisjen e re. Këtu do të shfaqet një numër për krahasim.</string>
+    <string name="setup_vault_added">Pajisja jote e re tani mund ta hapë konfigurimin.</string>
+    <string name="setup_vault_turn_off">Çaktivizo sinkronizimin</string>
+    <string name="setup_vault_turn_off_note">Kjo pajisje ndalon sinkronizimin. Konfigurimi i ruajtur mbetet për pajisjet e tjera.</string>
+    <string name="setup_vault_removed">Sinkronizimi është çaktivizuar në këtë pajisje, sepse pajisja u hoq ose konfigurimi i ruajtur u fshi. Kjo pajisje e mban konfigurimin e vet.</string>
+    <string name="setup_vault_replaced">Dikush i kyçur në llogarinë tënde Nuvio e filloi sinkronizimin nga e para. Kjo kopje e ruajtur do të fshihet më %1$s.</string>
+    <string name="setup_vault_keep">Mbaje këtë kopje</string>
+    <string name="setup_vault_delete_body">Kopja e ruajtur fshihet dhe sinkronizimi çaktivizohet në të gjitha pajisjet e tua. Çdo pajisje e mban konfigurimin e vet.</string>
+    <string name="setup_vault_account">Llogaria Nuvio me të cilën ruhet konfigurimi yt</string>
+    <string name="setup_vault_moved_title">Konfigurimi yt tani është i enkriptuar</string>
+    <string name="setup_vault_moved_body">Konfigurimi ruhet në një vend të ri, i enkriptuar që ta hapë vetëm llogaria jote Nuvio.</string>
+    <string name="setup_vault_devices">Pajisjet e tua</string>
+    <string name="setup_vault_devices_note">Shiko cilat pajisje sinkronizohen dhe hiq një që ke humbur</string>
+    <string name="setup_vault_devices_body">Kjo pajisje është %1$s. Zgjidh një tjetër për ta hequr.</string>
+    <string name="setup_vault_devices_alone">Asnjë pajisje tjetër nuk sinkronizohet ende me konfigurimin tënd të ruajtur.</string>
+    <string name="setup_vault_devices_added">%1$s, shtuar më %2$s</string>
+    <string name="setup_vault_remove">Hiq pajisjen</string>
+    <string name="setup_vault_remove_title">Të hiqet %1$s?</string>
+    <string name="setup_vault_remove_body">Nuk mund ta hapë më konfigurimin tënd të ruajtur. Ajo që ka tashmë mbetet aty, prandaj ndrysho hyrjet që të shqetësojnë. Nëse e ke humbur, ndrysho edhe fjalëkalimin e Nuvio.</string>
+    <string name="setup_vault_remove_done">%1$s nuk mund ta hapë më konfigurimin tënd të ruajtur.</string>
+    <string name="setup_vault_approve_again">Kjo pajisje duhet miratuar sërish. Aktivizo sinkronizimin, pastaj miratoje nga një pajisje që sinkronizohet tashmë.</string>
+</resources>

@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"ערבוב"</string>
     <string name="music_p2_stop">"עצירה"</string>
     <string name="music_p2_this_device">"המכשיר הזה"</string>
-    <string name="music_p2_up_next">"הבא בתור"</string>
     <string name="music_p2_waiting_for_approval">"ממתין לאישור…"</string>
     <string name="music_p2_downloading_pct">"מוריד · %1$d%%"</string>
     <string name="music_p2_connected_as">"מחוברים בתור %1$s"</string>
@@ -40,10 +39,8 @@
     <string name="music_gemini_cancel">"ביטול"</string>
     <string name="music_gemini_playlists">"רשימות השמעה"</string>
     <string name="music_integrations_connected_to">"מחובר אל %1$s"</string>
-    <string name="music_integrations_playlist_link">"קישור לרשימת ההשמעה"</string>
     <string name="music_integrations_username">"שם משתמש"</string>
     <string name="music_integrations_password">"סיסמה"</string>
-    <string name="music_integrations_importing">"מייבא…"</string>
     <string name="music_server">"שרת"</string>
     <string name="music_connecting">"מתחבר…"</string>
     <string name="music_webdav_connect_button">"התחברות"</string>
@@ -114,7 +111,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"מקורות מוזיקה"</string>
-    <string name="music_integrations_spotify">"רשימות השמעה מ-Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"התחברות"</string>
     <string name="music_account_sign_out">"התנתקות"</string>
@@ -153,7 +149,6 @@
     <string name="music_p2_download_this_track">"הורדת הרצועה"</string>
     <string name="music_p2_downloaded">"הורד"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_exit_canvas">"יציאה מ-Canvas"</string>
     <string name="music_p2_featured">"מומלצים"</string>
     <string name="music_p2_finding_the_tv_s_network">"מאתר את כתובת הרשת של הטלוויזיה…"</string>
     <string name="music_p2_google_drive_connected">"Google Drive מחובר"</string>
@@ -192,7 +187,7 @@
     <string name="music_p2_popular">"פופולרי"</string>
     <string name="music_p2_preparing">"בהכנה…"</string>
     <string name="music_p2_previous">"הקודם"</string>
-    <string name="music_p2_radio">"רדיו"</string>
+    <string name="music_p2_radio">"הפעלת רדיו לפי השיר"</string>
     <string name="music_p2_refresh_youtube_music">"רענון YouTube Music"</string>
     <string name="music_p2_refreshing">"מרענן..."</string>
     <string name="music_p2_repeat_all">"חזרה על הכול"</string>
@@ -273,18 +268,16 @@
     <string name="music_integrations_setup_webdav">"הגדרת WebDAV"</string>
     <string name="music_integrations_add_source">"הוספת מקור"</string>
     <string name="music_integrations_lastfm_username">"שם משתמש ב-Last.fm"</string>
-    <string name="music_integrations_or_import">"או ייבוא רשימת השמעה ציבורית"</string>
     <string name="music_integrations_close">"סגירת שילובים"</string>
     <string name="music_integrations_addons_help">"הוסיפו תוספים בסגנון BitChord כדי לחפש בקטלוגים שלהם."</string>
-    <string name="music_integrations_spotify_sign_in_help">"הטלוויזיה פותחת את עמוד ההתחברות האמיתי של Spotify. קובץ ה-cookie של ההפעלה נשאר מוצפן בטלוויזיה הזו."</string>
+    <string name="music_integrations_spotify_sign_in_help">"ההתחברות היא בדף של Spotify עצמה. Nuvio אף פעם לא רואה את הסיסמה שלך."</string>
+    <string name="music_spotify_synced">"פלייליסטים: %1$d · שירים שאהבתי: %2$d"</string>
+    <string name="music_spotify_both_ways">"שירים שמסמנים כאהובים או מסירים ב-Nuvio משתנים גם ב-Spotify, ולהפך."</string>
     <string name="music_integrations_link_navidrome">"קישור Navidrome"</string>
     <string name="music_integrations_lastfm_help">"התחברו עם חשבון Last.fm כדי לתעד האזנות (scrobble)."</string>
     <string name="music_integrations_relink">"קישור מחדש"</string>
-    <string name="music_integrations_import_playlist">"ייבוא רשימת השמעה"</string>
-    <string name="music_integrations_paste_spotify_link">"הדביקו תחילה קישור לרשימת השמעה של Spotify."</string>
     <string name="music_integrations_lastfm_password">"סיסמה ל-Last.fm"</string>
     <string name="music_integrations_webdav_help">"הזרמת תיקיית מוזיקה מהשרת שלך."</string>
-    <string name="music_integrations_import_failed">"לא ניתן היה לייבא את רשימת ההשמעה."</string>
     <string name="music_integrations_navidrome_help">"קישור שרת מוזיקה של Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"התחברות"</string>
     <string name="music_integrations_turn_scrobbling_on">"הפעלת scrobbling"</string>
@@ -295,7 +288,7 @@
     <string name="music_integrations_open_navidrome">"פתיחת Navidrome"</string>
     <string name="music_integrations_open_webdav">"פתיחת WebDAV"</string>
     <string name="music_link_with_phone">"קישור עם הטלפון"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, ייבוא רשימות השמעה והשרת שלך."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, ייבוא רשימות השמעה והשרת שלך."</string>
     <string name="music_settings_detail_radio">"מתחיל מיקס רדיו כשהתור מסתיים."</string>
     <string name="music_settings_detail_skip_silence">"מדלג על קטעי שקט ארוכים בתוך רצועה."</string>
     <string name="music_account_scan_or_go">"סרקו את הקוד בטלפון, או היכנסו אל %1$s והזינו:"</string>
@@ -414,6 +407,7 @@
     <string name="music_spotify_cursor_off_hint">"הסמן כבוי. לחצו חזרה או ביטול."</string>
     <string name="music_spotify_dpad_hint">"החצים מזיזים את הסמן · OK לוחץ · חזרה מסתיר"</string>
     <string name="music_spotify_waiting">"ממתין להתחברות ל-Spotify."</string>
+    <string name="music_spotify_not_google">"הכניסה עם Google לא עובדת כאן. השתמשו באימייל של Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"הורדת הכול (.zip)"</string>
     <string name="music_share_footer">"רק מכשירים ברשת הזו יכולים לפתוח את העמוד. הפסיקו את השיתוף מהטלוויזיה כדי לסגור אותו."</string>
@@ -444,9 +438,6 @@
     <string name="music_integrations_signed_out">"התנתקתם מ-Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"מחובר בתור %1$s. ה-scrobbling פועל."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm דחה את ההתחברות."</string>
-    <string name="music_integrations_reading_playlist">"קורא את רשימת ההשמעה…"</string>
-    <string name="music_integrations_matched_tracks">"הותאמו %1$d מתוך %2$d רצועות…"</string>
-    <string name="music_integrations_imported_tracks">"יובאו %1$d מתוך %2$d רצועות אל “%3$s”."</string>
     <string name="music_search_no_match">"אין התאמה ל-\"%1$s\". נסו איות אחר."</string>
     <string name="music_search_top_result">"התוצאה המובילה"</string>
     <string name="music_local_open_phone">"בטלפון, פתחו את %1$s"</string>
@@ -497,7 +488,6 @@
     <string name="music_navidrome_playlist_failed">"לא ניתן היה לטעון את רשימת ההשמעה."</string>
     <string name="music_navidrome_connect_failed">"לא ניתן היה להתחבר."</string>
     <string name="music_youtube_music_busy">"YouTube Music עמוס; ממתין 20 שניות."</string>
-    <string name="music_youtube_music_limited">"YouTube Music מגביל זמנית את הבקשות. המתינו כמה דקות וסנכרנו שוב. הרצועות שכבר נוספו שמורות."</string>
     <string name="music_optional">"לא חובה"</string>
     <string name="music_err_addon_manifest">לא ניתן היה לקרוא את המניפסט של התוסף.</string>
     <string name="music_err_addon_url">זו אינה כתובת URL תקינה של תוסף.</string>

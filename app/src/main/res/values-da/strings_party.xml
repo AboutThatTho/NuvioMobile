@@ -75,5 +75,4 @@
     <string name="party_invite_scan">"Scan med en telefon for at være med"</string>
     <string name="party_invite_share">"Eller del koden. Venner kan indtaste den under Se sammen i enhver Nuvio-app."</string>
     <string name="party_invite_qr">"QR-kode med invitation til Se sammen"</string>
-    <string name="party_phone_chat_note">"Åbn Se sammen på din telefon med denne profil for at chatte."</string>
 </resources>

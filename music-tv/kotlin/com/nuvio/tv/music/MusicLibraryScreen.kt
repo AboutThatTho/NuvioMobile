@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.ui.focus.focusRequester
 import com.nuvio.tv.youtube.focusSoon
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,6 +29,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.listTopFade
 
 /** A playlist kept on this TV. */
@@ -42,19 +44,21 @@ internal fun MusicLocalPlaylistScreen(
     pageArt: MusicPageArt = remember { MusicPageArt() }
 ) {
     val playing by rememberPlayingSong()
+    val upright = rememberIsMobileView()
     val songs = remember(playlist.songs) { playlist.songs.map { it.toSong() } }
     val columns = rememberTrackColumns(songs)
     val playFocus = remember { FocusRequester() }
     val backFocus = remember { FocusRequester() }
+    val firstSong = remember { FocusRequester() }
     val (tint, onArt) = rememberArtTint(songs.firstNotNullOfOrNull { it.thumbnailUrl })
     val listState = rememberLazyListState()
-    pageArt.Show(photo = null, tint = tint, list = listState)
+    pageArt.Show(photo = null, tint = tint, list = listState, onBack = onBack)
 
     LaunchedEffect(playlist.id) {
         focusSoon(if (songs.isEmpty()) backFocus else playFocus)
     }
 
-    LazyColumn(
+    MusicHeaderScroll(listState, pageArt) { LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
@@ -66,16 +70,18 @@ internal fun MusicLocalPlaylistScreen(
                 title = playlist.name,
                 line = pluralStringResource(R.plurals.music_track_count, songs.size, songs.size),
                 description = "",
-                glow = tint,
+                pageArt = pageArt,
                 onBack = onBack,
                 backFocus = backFocus,
+                playFocus = playFocus,
+                firstSong = firstSong,
                 cover = { size -> MusicCollectionCover(size, playlist.name, url = null, mixed = songs, onArtColor = onArt) }
             ) {
                 if (songs.isNotEmpty()) {
                     MusicPlayButtons(playFocus, onPlay = { onPlay(0) }, onShuffle = onShuffle)
                     MusicDownloadAllButton(songs)
                 }
-                MusicRoundButton(Icons.Default.Delete, stringResource(R.string.music_p2_delete_playlist), named = true, onClick = onDelete)
+                MusicRoundButton(Icons.Default.Delete, stringResource(R.string.music_p2_delete_playlist), onClick = onDelete)
             }
         }
         if (songs.isEmpty()) {
@@ -87,7 +93,7 @@ internal fun MusicLocalPlaylistScreen(
                 )
             }
         } else {
-            if (columns != null) item(key = "local-playlist-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = 26.dp)) }
+            if (columns != null) item(key = "local-playlist-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = musicEdge())) }
             itemsIndexed(
                 items = songs,
                 key = { index, song -> "${song.videoId}#$index" }
@@ -99,9 +105,11 @@ internal fun MusicLocalPlaylistScreen(
                     isPlaying = playing.running && playing.videoId == song.videoId,
                     onClick = { onPlay(index) },
                     columns = columns,
-                    modifier = Modifier.padding(horizontal = 26.dp)
+                    modifier = musicSongRow().then(if (index == 0) Modifier.focusRequester(firstSong) else Modifier),
+                    numbered = !upright,
+                    cover = if (upright) 52.dp else 44.dp
                 )
             }
         }
-    }
+    } }
 }

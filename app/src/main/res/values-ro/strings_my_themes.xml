@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Alege un fișier</string>
     <string name="my_themes_web_wrong">Acesta nu este un fișier de temă.</string>
     <string name="my_themes_web_make">Creează propria temă</string>
-    <string name="my_themes_web_make_about">Televizorul se schimbă când apeși Adaugă. Apasă din nou cu același nume ca să o mai schimbi.</string>
+    <string name="my_themes_web_make_about">Televizorul arată fiecare schimbare pe loc. Apasă Adaugă ca să păstrezi tema. Apasă din nou cu același nume ca să o mai schimbi.</string>
     <string name="my_themes_web_start">Pornește de la</string>
     <string name="my_themes_web_name">Numele temei</string>
     <string name="my_themes_web_maker">Creată de</string>

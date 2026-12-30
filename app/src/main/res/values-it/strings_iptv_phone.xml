@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"Server"</string>
     <string name="iptv_phone_username_label">"Nome utente"</string>
     <string name="iptv_phone_password_label">"Password"</string>
-    <string name="iptv_phone_include_live">"Includi i canali TV"</string>
-    <string name="iptv_phone_include_vod">"Includi film e serie (On Demand)"</string>
     <string name="iptv_phone_epg_label">"Link EPG"</string>
     <string name="iptv_phone_send">"Invia alla TV"</string>
     <string name="iptv_phone_network_note">"Funziona solo sulla stessa rete Wi‑Fi della TV. Questa pagina smette di funzionare quando chiudi la schermata sulla TV."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"Incolla il link EPG."</string>
     <string name="iptv_phone_kind_missing">"Scegli cosa aggiungere."</string>
     <string name="iptv_phone_sent">Inviato. Guarda la TV.</string>
+    <string name="iptv_phone_mode_add">Aggiungi nuovo</string>
+    <string name="iptv_phone_mode_edit">Modifica esistente</string>
+    <string name="iptv_phone_edit_pick">Tocca quello che vuoi cambiare.</string>
+    <string name="iptv_phone_edit_locked">Gli accessi alle playlist sono bloccati. Sulla TV apri una playlist per modificarla e inserisci il PIN, poi scansiona di nuovo il codice.</string>
+    <string name="iptv_phone_edit_gone">Non è più sulla tua TV.</string>
+    <string name="iptv_phone_keep_saved">Lascia vuoto per mantenere quello salvato</string>
+    <string name="iptv_phone_edit_saved">%1$s salvato. La TV lo sta aggiornando.</string>
 </resources>

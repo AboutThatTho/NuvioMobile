@@ -59,7 +59,6 @@ import androidx.media3.extractor.TrueHdSampleRechunker;
 import androidx.media3.extractor.text.SubtitleParser;
 import androidx.media3.extractor.text.SubtitleTranscodingExtractorOutput;
 import com.google.common.collect.ImmutableList;
-import java.io.ByteArrayOutputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.lang.annotation.Documented;
@@ -125,6 +124,11 @@ public class MatroskaExtractor implements Extractor {
    * existing behavior unless this hook is provided.
    */
   public interface DolbyVisionSampleTransformer {
+
+    /** Opt in to retaining an unmodified IDR for this track's decoder, including on resume. */
+    default boolean needsDolbyVisionIdr() {
+      return false;
+    }
 
     /**
      * Returns whether this transformer actually wants to process samples for the given track.
@@ -279,10 +283,6 @@ public class MatroskaExtractor implements Extractor {
   private static final int BLOCK_STATE_HEADER = 1;
   private static final int BLOCK_STATE_DATA = 2;
 
-  // Bounds for the early DTS mime scan that peeks ahead right after the Tracks element.
-  private static final int MAX_EARLY_DTS_SCAN_BYTES = 8 * 1024 * 1024;
-  private static final int MAX_EARLY_DTS_FRAME_BYTES = 256 * 1024;
-  private static final int MAX_EBML_HEADER_SIZE = 12; // 4-byte id + 8-byte data size.
   private static final int MAX_SEEK_HEAD_FOLLOWS = 4;
   // Cues up to this size are read in one go and walked in memory (see readWholeCues), which holds
   // them twice for a moment (the peek buffer and the copy). Remuxes carry 1-2 MB of them; larger
@@ -635,13 +635,11 @@ public class MatroskaExtractor implements Extractor {
 
   /**
    * Set when the Tracks master element has been parsed but its publish/finish step is
-   * deferred until {@link #read} regains control, so the early DTS scan can refine DTS mime
-   * types from the upcoming cluster data before formats reach the track selector.
+   * deferred until {@link #read} regains control, so the early audio scan can refine DTS,
+   * E-AC-3 JOC (Atmos), and TrueHD Atmos track formats from the upcoming cluster data before
+   * formats reach the track selector.
    */
   private boolean pendingFinishTracks;
-
-  // Reused scratch for the early DTS peek scan; grows on demand up to the scan budget.
-  private byte[] earlyDtsScanBuffer = new byte[64 * 1024];
 
   // The track corresponding to the current TrackEntry element, or null.
   @Nullable private Track currentTrack;
@@ -892,8 +890,8 @@ public class MatroskaExtractor implements Extractor {
       if (pendingFinishTracks) {
         pendingFinishTracks = false;
         // Input is positioned right after the Tracks element (typically the first cluster),
-        // so the early scan can peek the first DTS block before formats are published.
-        analyzePendingDtsTracksEarly(input);
+        // so the early scan can peek the first audio blocks before formats are published.
+        MatroskaEarlyAudioAnalyzer.analyzeEarly(input, tracks);
         finishTracksElement();
       }
       if (continueReading && maybeSeekForCues(seekPosition, input.getPosition())) {
@@ -2168,22 +2166,42 @@ public class MatroskaExtractor implements Extractor {
       return finishWriteSampleData();
     }
 
-    if (track.waitingForDtsAnalysis) {
+    if (track.waitingForAudioAnalysis && !track.hasContentEncryption) {
       checkNotNull(track.format);
-      byte[] peekedData = new byte[size];
+      int peekSize = Math.min(size, 256 * 1024);
+      byte[] peekedData = new byte[peekSize];
       boolean hasPeekData =
           zlibSampleSource != null
-              ? peekSampleBytesFromBuffer(zlibSampleSource, peekedData, size)
-              : input.peekFully(peekedData, 0, size, true);
+              ? peekSampleBytesFromBuffer(zlibSampleSource, peekedData, peekSize)
+              : input.peekFully(peekedData, 0, peekSize, true);
       if (hasPeekData) {
         if (zlibSampleSource == null) {
           input.resetPeekPosition();
         }
-        String mimeType = com.nuvio.tv.core.player.dvmkv.DtsUtil.getDtsAudioMimeType(peekedData);
-        track.format = track.format.buildUpon().setSampleMimeType(mimeType).build();
+        MatroskaEarlyAudioAnalyzer.RefinementResult result =
+            MatroskaEarlyAudioAnalyzer.refineSample(
+                track.codecId,
+                track.format,
+                peekedData,
+                0,
+                peekSize,
+                track.sampleStrippedBytes);
+        if (result.format != track.format) {
+          track.format = result.format;
+          track.output.format(track.format);
+        }
+        if (result.resolved) {
+          track.waitingForAudioAnalysis = false;
+          track.audioAnalysisRemainingSamples = 0;
+        } else if (track.audioAnalysisRemainingSamples > 0) {
+          track.audioAnalysisRemainingSamples--;
+          if (track.audioAnalysisRemainingSamples == 0) {
+            track.waitingForAudioAnalysis = false;
+          }
+        }
+      } else {
+        track.waitingForAudioAnalysis = false;
       }
-      track.output.format(track.format);
-      track.waitingForDtsAnalysis = false;
       maybeEndTracks();
     }
 
@@ -2599,37 +2617,6 @@ public class MatroskaExtractor implements Extractor {
     return annexBSize;
   }
 
-  private byte[] convertLengthDelimitedSampleToAnnexB(
-      byte[] sampleLengthDelimitedData, int dataLength, int nalUnitLengthFieldLength, String codecId)
-      throws ParserException {
-    if (nalUnitLengthFieldLength <= 0 || nalUnitLengthFieldLength > 4) {
-      throw ParserException.createForMalformedContainer(
-          "Invalid NAL length field size for " + codecId + ": " + nalUnitLengthFieldLength,
-          /* cause= */ null);
-    }
-
-    ParsableByteArray source = new ParsableByteArray(sampleLengthDelimitedData, dataLength);
-    ByteArrayOutputStream output = new ByteArrayOutputStream(dataLength + 64);
-    while (source.bytesLeft() > 0) {
-      if (source.bytesLeft() < nalUnitLengthFieldLength) {
-        throw ParserException.createForMalformedContainer(
-            "Truncated NAL length for " + codecId, /* cause= */ null);
-      }
-      int nalLength = 0;
-      for (int i = 0; i < nalUnitLengthFieldLength; i++) {
-        nalLength = (nalLength << 8) | source.readUnsignedByte();
-      }
-      if (nalLength < 0 || source.bytesLeft() < nalLength) {
-        throw ParserException.createForMalformedContainer(
-            "Invalid NAL length for " + codecId + ": " + nalLength, /* cause= */ null);
-      }
-      output.write(NalUnitUtil.NAL_START_CODE, 0, NalUnitUtil.NAL_START_CODE.length);
-      output.write(source.getData(), source.getPosition(), nalLength);
-      source.skipBytes(nalLength);
-    }
-    return output.toByteArray();
-  }
-
   private void writeSupplementalMainSampleSizePrefix(TrackOutput output, int sampleSize) {
     scratch.reset(/* limit= */ 4);
     scratch.getData()[0] = (byte) ((sampleSize >> 24) & 0xFF);
@@ -2989,208 +2976,15 @@ public class MatroskaExtractor implements Extractor {
     if (!pendingEndTracks) {
       return;
     }
-    // Never gate endTracks() on waitingForDtsAnalysis: refining the DTS mime requires
+    // Never gate endTracks() on waitingForAudioAnalysis: refining audio formats requires
     // reading media samples, but the loader is allowed to stop before the first sample
     // when the LoadControl target fills with an unprepared period. Gating here deadlocks
     // startup (observed as "Playback stuck buffering and not loading"). Instead, the early
-    // peek scan in analyzePendingDtsTracksEarly() usually refines the mime before formats
-    // are published; tracks that escape it publish provisional audio/dts and get a late
-    // format update from writeSampleData().
+    // peek scan in MatroskaEarlyAudioAnalyzer usually refines formats before they are
+    // published; tracks that escape it publish provisional formats and get a late format
+    // update from writeSampleData().
     checkNotNull(extractorOutput).endTracks();
     pendingEndTracks = false;
-  }
-
-  /**
-   * Best-effort refinement of DTS mime types before track formats are published. The input
-   * must be positioned right after the Tracks element (typically at the first cluster).
-   * Peeks forward up to {@link #MAX_EARLY_DTS_SCAN_BYTES} looking for the first block of
-   * each DTS track that is still awaiting analysis, and refines its format mime in place.
-   * Any failure leaves tracks provisional; the late refinement in writeSampleData() still
-   * applies in that case. Never consumes input; always resets the peek position.
-   */
-  private void analyzePendingDtsTracksEarly(ExtractorInput input) {
-    if (!hasWaitingDtsTrack()) {
-      return;
-    }
-    try {
-      scanElementSequence(input, 0, MAX_EARLY_DTS_SCAN_BYTES);
-    } catch (IOException | RuntimeException e) {
-      Log.w(TAG, "Early DTS analysis aborted, keeping provisional mime: " + e.getMessage());
-    } finally {
-      try {
-        input.resetPeekPosition();
-      } catch (RuntimeException ignored) {
-        // Nothing to reset.
-      }
-    }
-  }
-
-  private boolean hasWaitingDtsTrack() {
-    for (int i = 0; i < tracks.size(); i++) {
-      if (tracks.valueAt(i).waitingForDtsAnalysis) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  private boolean ensureScanBytes(ExtractorInput input, int length) throws IOException {
-    if (earlyDtsScanBuffer.length < length) {
-      int newSize = earlyDtsScanBuffer.length;
-      while (newSize < length) {
-        newSize *= 2;
-      }
-      earlyDtsScanBuffer = Arrays.copyOf(earlyDtsScanBuffer, newSize);
-    }
-    return input.peekFully(earlyDtsScanBuffer, 0, length, true);
-  }
-
-  /**
-   * Walks a sequence of EBML elements starting at {@code cursor} (a peek offset), descending
-   * into clusters and block groups and analyzing blocks of DTS tracks. Stops at {@code
-   * sequenceEnd}, at the scan budget, or once every DTS track has been analyzed.
-   */
-  private void scanElementSequence(ExtractorInput input, int cursor, int sequenceEnd)
-      throws IOException {
-    while (cursor < sequenceEnd && hasWaitingDtsTrack()) {
-      if (!ensureScanBytes(input, cursor + MAX_EBML_HEADER_SIZE)) {
-        return;
-      }
-      int idLength = ebmlVintLength(earlyDtsScanBuffer[cursor] & 0xFF);
-      if (idLength == 0 || idLength > 4) {
-        return;
-      }
-      long id = readEbmlElementId(cursor, idLength);
-      int sizeOffset = cursor + idLength;
-      int sizeLength = ebmlVintLength(earlyDtsScanBuffer[sizeOffset] & 0xFF);
-      if (sizeLength == 0) {
-        return;
-      }
-      long dataSize = readEbmlVintValue(sizeOffset, sizeLength);
-      boolean unknownSize = dataSize == (1L << (7 * sizeLength)) - 1;
-      int dataStart = sizeOffset + sizeLength;
-      long dataEndLong = unknownSize ? Long.MAX_VALUE : (long) dataStart + dataSize;
-      int dataEnd = dataEndLong > sequenceEnd ? sequenceEnd : (int) dataEndLong;
-
-      if (id == ID_CLUSTER || id == ID_BLOCK_GROUP) {
-        scanElementSequence(input, dataStart, dataEnd);
-        cursor = unknownSize ? sequenceEnd : dataEnd;
-      } else if (id == ID_SIMPLE_BLOCK || id == ID_BLOCK) {
-        analyzeDtsBlock(input, dataStart, dataEnd);
-        if (unknownSize) {
-          return;
-        }
-        cursor = dataEnd;
-      } else {
-        if (unknownSize) {
-          return;
-        }
-        cursor = dataEnd;
-      }
-    }
-  }
-
-  /**
-   * Parses the header of one SimpleBlock/Block at the given peek range and, if it belongs to
-   * a DTS track awaiting analysis, refines that track's mime type from the frame data.
-   */
-  private void analyzeDtsBlock(ExtractorInput input, int dataStart, int dataEnd)
-      throws IOException {
-    if (dataEnd <= dataStart || !ensureScanBytes(input, dataStart + 8)) {
-      return;
-    }
-    int trackNumberLength = ebmlVintLength(earlyDtsScanBuffer[dataStart] & 0xFF);
-    if (trackNumberLength == 0) {
-      return;
-    }
-    int trackNumber = (int) readEbmlVintValue(dataStart, trackNumberLength);
-    Track track = tracks.get(trackNumber);
-    if (track == null || !track.waitingForDtsAnalysis) {
-      return;
-    }
-    int pos = dataStart + trackNumberLength;
-    if (pos + 3 > dataEnd) {
-      return;
-    }
-    int flags = earlyDtsScanBuffer[pos + 2] & 0xFF;
-    pos += 3; // Skip the 2-byte timecode and the flags byte.
-    switch ((flags & 0x06) >> 1) {
-      case 1: { // Xiph lacing.
-        if (pos >= dataEnd) {
-          return;
-        }
-        int laces = earlyDtsScanBuffer[pos++] & 0xFF;
-        for (int i = 0; i < laces && pos < dataEnd; i++) {
-          while (pos < dataEnd && (earlyDtsScanBuffer[pos] & 0xFF) == 0xFF) {
-            pos++;
-          }
-          pos++;
-        }
-        break;
-      }
-      case 2: { // EBML lacing.
-        if (pos >= dataEnd) {
-          return;
-        }
-        pos++; // Lace count.
-        if (pos >= dataEnd) {
-          return;
-        }
-        int firstSizeLength = ebmlVintLength(earlyDtsScanBuffer[pos] & 0xFF);
-        if (firstSizeLength == 0) {
-          return;
-        }
-        pos += firstSizeLength; // First frame's signed size; frame data follows.
-        break;
-      }
-      case 3: { // Fixed-size lacing.
-        if (pos >= dataEnd) {
-          return;
-        }
-        pos++; // Lace count.
-        break;
-      }
-      default:
-        break; // No lacing.
-    }
-    int frameLength = Math.min(dataEnd - pos, MAX_EARLY_DTS_FRAME_BYTES);
-    if (frameLength < 16 || !ensureScanBytes(input, pos + frameLength)) {
-      return;
-    }
-    String mimeType =
-        DtsUtil.getDtsAudioMimeType(Arrays.copyOfRange(earlyDtsScanBuffer, pos, pos + frameLength));
-    if (mimeType != null && !mimeType.equals(track.format.sampleMimeType)) {
-      track.format = track.format.buildUpon().setSampleMimeType(mimeType).build();
-    }
-    track.waitingForDtsAnalysis = false;
-  }
-
-  private static int ebmlVintLength(int firstByte) {
-    int mask = 0x80;
-    for (int length = 1; length <= 8; length++) {
-      if ((firstByte & mask) != 0) {
-        return length;
-      }
-      mask >>= 1;
-    }
-    return 0;
-  }
-
-  private long readEbmlElementId(int offset, int length) {
-    long value = 0;
-    for (int i = 0; i < length; i++) {
-      value = (value << 8) | (earlyDtsScanBuffer[offset + i] & 0xFF);
-    }
-    return value;
-  }
-
-  /** Reads an EBML variable-size integer value with the marker bit stripped. */
-  private long readEbmlVintValue(int offset, int length) {
-    long value = earlyDtsScanBuffer[offset] & (0xFF >>> length);
-    for (int i = 1; i < length; i++) {
-      value = (value << 8) | (earlyDtsScanBuffer[offset + i] & 0xFF);
-    }
-    return value;
   }
 
   /** Passes events through to the outer {@link MatroskaExtractor}. */
@@ -3474,7 +3268,8 @@ public class MatroskaExtractor implements Extractor {
     public long codecDelayNs = 0;
     public long seekPreRollNs = 0;
     public @MonotonicNonNull TrueHdSampleRechunker trueHdSampleRechunker;
-    public boolean waitingForDtsAnalysis = false;
+    public boolean waitingForAudioAnalysis = false;
+    public int audioAnalysisRemainingSamples = 0;
 
     // Text elements.
     public boolean flagForced;
@@ -3488,6 +3283,7 @@ public class MatroskaExtractor implements Extractor {
     public @MonotonicNonNull Format format;
     public int nalUnitLengthFieldLength;
     public boolean requiresDolbyVisionTransform;
+    @Nullable DolbyVisionPrimer primer;
     public boolean isHevc;
     // Leading HEVC samples still to scan for an alternative transfer SEI.
     public int hevcAlternativeTransferSamplesToCheck = MAX_HEVC_ALTERNATIVE_TRANSFER_SAMPLES;
@@ -3589,18 +3385,25 @@ public class MatroskaExtractor implements Extractor {
           break;
         case CODEC_ID_E_AC3:
           mimeType = MimeTypes.AUDIO_E_AC3;
+          waitingForAudioAnalysis = true;
+          audioAnalysisRemainingSamples = 1;
           break;
         case CODEC_ID_TRUEHD:
           mimeType = MimeTypes.AUDIO_TRUEHD;
           trueHdSampleRechunker = new TrueHdSampleRechunker();
+          waitingForAudioAnalysis = true;
+          audioAnalysisRemainingSamples = 128;
           break;
         case CODEC_ID_DTS:
         case CODEC_ID_DTS_EXPRESS:
           mimeType = MimeTypes.AUDIO_DTS; // temporary
-          waitingForDtsAnalysis = true;
+          waitingForAudioAnalysis = true;
+          audioAnalysisRemainingSamples = 8;
           break;
         case CODEC_ID_DTS_LOSSLESS:
           mimeType = MimeTypes.AUDIO_DTS_HD;
+          waitingForAudioAnalysis = true;
+          audioAnalysisRemainingSamples = 1;
           break;
         case CODEC_ID_FLAC:
           mimeType = MimeTypes.AUDIO_FLAC;
@@ -3837,6 +3640,14 @@ public class MatroskaExtractor implements Extractor {
             rotationDegrees = 270;
           }
         }
+        // DefaultDuration is in nanoseconds per frame. Keep the declared rate for the
+        // decoder even when display matching uses the interlaced field rate.
+        if (defaultSampleDurationNs > 0) {
+          float declaredFrameRate = 1_000_000_000f / defaultSampleDurationNs;
+          if (declaredFrameRate >= 5f && declaredFrameRate <= 121f) {
+            formatBuilder.setFrameRate(declaredFrameRate);
+          }
+        }
         formatBuilder
             .setWidth(width)
             .setHeight(height)
@@ -3876,6 +3687,14 @@ public class MatroskaExtractor implements Extractor {
           dolbyVisionSampleTransformer != null
               && dolbyVisionSampleTransformer.shouldTransform(codecs, dolbyVisionConfigBytes);
       isHevc = CODEC_ID_H265.equals(codecId);
+      if (isHevc && !isWebm && !hasContentEncryption && drmInitData == null
+          && contentCompressionAlgorithm == CONTENT_COMPRESSION_NONE
+          && !requiresDolbyVisionTransform && "dvhe.08.03".equals(codecs)
+          && MimeTypes.VIDEO_DOLBY_VISION.equals(mimeType)
+          && dolbyVisionSampleTransformer != null && dolbyVisionSampleTransformer.needsDolbyVisionIdr()) {
+        primer = new DolbyVisionPrimer();
+        format = format.buildUpon().setCustomData(primer).build();
+      }
       dolbyVisionRpuSamplesToInspect =
           (isHevc && isDolbyVisionTrack && dolbyVisionSampleTransformer != null)
               ? MAX_DOVI_RPU_INSPECT_SAMPLES

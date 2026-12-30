@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_multiview_search_channels">"Search channels"</string>
+    <string name="iptv_multiview_search_channels">"Search Channels"</string>
     <string name="iptv_multiview_no_streams_available_for_this_game">"No streams available for this game."</string>
     <string name="iptv_multiview_loading_games">"Loading games…"</string>
     <string name="iptv_multiview_fetching_today_s_games_and_finding_their_channels">"Fetching today's games and finding their channels. The first time can take a moment."</string>
@@ -13,14 +13,14 @@
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">"Playback paused. Select a pane to retry sound."</string>
     <string name="iptv_multiview_reconnecting">"Reconnecting…"</string>
     <string name="iptv_multiview_sound">"SOUND"</string>
-    <string name="iptv_multiview_all_channels">"All channels"</string>
+    <string name="iptv_multiview_all_channels">"All Channels"</string>
     <string name="iptv_multiview_playlist">"Playlist"</string>
     <string name="iptv_multiview_no_matched_channel">"No matched channel for this game. Choose a broadcast on the Sports page first."</string>
     <string name="iptv_multiview_no_available_stream">"No available stream for this game right now. Choose another game or check its broadcasts on the Sports page."</string>
     <string name="iptv_multiview_no_other_streams">"No other streams for this game right now."</string>
     <string name="iptv_multiview_title_search">"Search"</string>
     <string name="iptv_multiview_title_game">"Game"</string>
-    <string name="iptv_multiview_title_other_streams">"Other streams"</string>
+    <string name="iptv_multiview_title_other_streams">"Other Streams"</string>
     <string name="iptv_multiview_title_games">"Games"</string>
     <string name="iptv_multiview_title_channels">"Channels"</string>
     <string name="iptv_multiview_tab_sports">"Sports"</string>
@@ -41,7 +41,7 @@
     <string name="iptv_multiview_layout_2_screens">"2 screens"</string>
     <string name="iptv_multiview_layout_3_screens">"3 screens"</string>
     <string name="iptv_multiview_layout_4_screens">"4 screens"</string>
-    <string name="iptv_multiview_layout_one_hint">"Full screen"</string>
+    <string name="iptv_multiview_layout_one_hint">"Full Screen"</string>
     <string name="iptv_multiview_layout_two_hint">"Side by side"</string>
     <string name="iptv_multiview_layout_two_stacked_hint">"Stacked"</string>
     <string name="iptv_multiview_layout_three_hint">"2 on top, 1 wide below"</string>
@@ -51,7 +51,7 @@
     <string name="iptv_multiview_layout_four_wide_top_hint">"1 wide on top, 3 below"</string>
     <string name="iptv_multiview_stream_unavailable">"Stream unavailable"</string>
     <string name="iptv_multiview_loading">"Loading…"</string>
-    <string name="iptv_multiview_add_a_channel">"Add a channel"</string>
+    <string name="iptv_multiview_add_a_channel">"Add a Channel"</string>
     <string name="iptv_multiview_replace_or_retry">"OK to replace or retry this pane"</string>
     <string name="iptv_multiview_channel">"Channel"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"This stream is unavailable. Try another channel."</string>
     <string name="iptv_multiview_error_provider_trouble">"The provider is having trouble. Try again later."</string>
     <string name="iptv_multiview_error_provider_failed">"The provider couldn\'t open this stream. Try again."</string>
-    <string name="iptv_multiview_error_decode">"This TV can\'t decode this stream alongside the others. Remove a pane or choose another channel."</string>
+    <string name="iptv_multiview_error_decode">"This device can\'t decode this stream alongside the others. Remove a pane or choose another channel."</string>
     <string name="iptv_multiview_error_drm">"This protected channel couldn\'t be unlocked. Try another channel."</string>
     <string name="iptv_multiview_error_unreachable">"Can\'t reach this stream. Check the connection or try again."</string>
     <string name="iptv_multiview_error_failed">"This stream couldn\'t play. Retry or choose another channel."</string>
     <string name="iptv_multiview_error_lost">"Lost the connection to this stream. Retry or choose another channel."</string>
-    <string name="iptv_multiview_error_start">"This TV couldn\'t start this stream. Try another channel."</string>
+    <string name="iptv_multiview_error_start">"This device couldn\'t start this stream. Try another channel."</string>
     <string name="iptv_multiview_queue_full">"Multiview already has %1$d channels. Open Multiview to change them."</string>
     <string name="iptv_multiview_queue_already">"Already in Multiview (%1$d of %2$d)."</string>
     <string name="iptv_multiview_queue_added">"Added to Multiview (%1$d of %2$d). Open Multiview from the guide\'s top row."</string>

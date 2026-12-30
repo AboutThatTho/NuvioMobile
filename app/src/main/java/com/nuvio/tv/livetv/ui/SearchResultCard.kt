@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.NuvioTile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -39,11 +40,14 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.CardDepthSurface
+import com.nuvio.tv.sidebarLabelInline
+import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.components.FocusMarqueeText
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -61,19 +65,23 @@ internal fun SearchResultsRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md),
+                .padding(start = com.nuvio.tv.mobile.LocalRowStart.current, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = title,
+                text = sidebarLabelText(title), // nuTube's "nu" as in the side menu
+                inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
                 style = MaterialTheme.typography.headlineMedium,
                 color = NuvioTheme.colors.TextPrimary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.spokenHeading()
             )
         }
+        val row = rememberLazyListState()
         LazyRow(
-            contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = 200.dp),
+            modifier = Modifier.pageRowFade(row),
+            state = row,
+            contentPadding = PaddingValues(start = com.nuvio.tv.mobile.LocalRowStart.current, end = 200.dp),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
             content = content
         )

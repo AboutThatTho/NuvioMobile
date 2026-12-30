@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">Besedilo: %1$s</string>
+    <string name="music_lyrics_try_another">Poskusi drug vir</string>
+    <string name="music_lyrics_captions">Podnapisi YouTube</string>
+    <string name="music_clean_view">Čisti pogled</string>
+</resources>

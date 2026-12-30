@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhookuri de redare</string>
     <string name="webhook_summary">Trimite evenimentele de redare către Home Assistant sau alt serviciu de automatizare.</string>
-    <string name="webhook_local">Doar pe acest TV. Se aplică tuturor profilurilor. Folosește o adresă de încredere.</string>
+    <string name="webhook_local">Doar pe acest dispozitiv. Se aplică tuturor profilurilor. Folosește o adresă de încredere.</string>
     <string name="webhook_enable">Trimite evenimente de redare</string>
     <string name="webhook_privacy">Partajează titluri, timpi de redare și detalii despre anumite capitole. Șterge URL-ul pentru deconectare.</string>
     <string name="webhook_url">URL webhook</string>
     <string name="webhook_prompt">Introdu URL-ul privat al webhookului</string>
-    <string name="webhook_configured">Salvat pe acest TV. Selectează pentru a înlocui sau șterge.</string>
+    <string name="webhook_configured">Salvat pe acest dispozitiv. Selectează pentru a înlocui sau șterge.</string>
     <string name="webhook_invalid">Folosește HTTPS sau o adresă HTTP locală, de ex. http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Filme</string>
     <string name="webhook_episodes">Episoade de serial</string>

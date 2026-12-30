@@ -57,6 +57,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.LocalOpenSidebar
+import com.nuvio.tv.core.player.LocalBackgroundTrailerController
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.mobile.mobileHeroSwipe
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
@@ -104,6 +105,18 @@ internal class HeroPeek {
 
     /** How much of the rows' own hero shows. */
     fun rowsHeroAlpha(): Float = if (touchScroll != null) 0f else rowsHeroAlphaAt(scrolled()) * (1f - drawerShown())
+
+    /** The rows' own hero shows alone, all of it: only then does it play trailers. */
+    fun rowsHeroWhole(): Boolean = touchScroll == null && pastHero()
+
+    /** The Full Hero Carousel is on and has titles (set by [HeroLandingHost]). */
+    var carouselOn by mutableStateOf(false)
+
+    /** The highlight is on a first row with no hero of its own (Apps, Live TV): the carousel stays (set by ModernHomeContent). */
+    var firstRowKeepsCarousel by mutableStateOf<() -> Boolean>({ false })
+
+    /** Down from the hero is about to go to the rows: to the one showing under it (set by ModernHomeContent). */
+    var beforeDown: () -> Unit = {}
 
     /** Settings › Layout › Center a Short First Row. */
     var centresShortRow by mutableStateOf(false)
@@ -209,6 +222,7 @@ internal fun HeroLandingHost(
     androidx.compose.runtime.SideEffect {
         viewModel.landing = landing
         viewModel.slideIndex = slideIndex
+        peek.carouselOn = active
     }
     // The last page change was the remote's: the carousel then waits longer before it moves on by itself.
     var pagedByHand by remember { mutableStateOf(false) }
@@ -299,6 +313,7 @@ internal fun HeroLandingHost(
     BackHandler(enabled = active && !landing && rowsFocused) { HeroLanding.focusHero() }
 
     val showLanding = active && landing
+    val rowKeepsCarousel by remember { derivedStateOf { peek.firstRowKeepsCarousel() } }
     val overDrawer = active && !landing && peek.heroOverDrawer && LiveTvHomeDrawer.open
     var pageHeightPx by remember { mutableIntStateOf(0) }
     val margin = with(LocalDensity.current) { PEEK_BOTTOM_MARGIN.toPx() }
@@ -307,6 +322,7 @@ internal fun HeroLandingHost(
             showLanding -> 0f
             // By the Live TV row's height, so it sits where the first row did under the hero.
             overDrawer -> (LiveTvHomeDrawer.heightPx / peek.shiftPx(pageHeightPx.toFloat(), margin).coerceAtLeast(1f)).coerceAtMost(1f)
+            active && rowKeepsCarousel -> 0f // Only the highlight moves: the carousel and the row are both on screen
             else -> 1f
         },
         animationSpec = tween(HERO_SLIDE_MS),
@@ -334,7 +350,6 @@ internal fun HeroLandingHost(
                 slideIndex = Math.floorMod(slideIndex + if (forward) 1 else -1, slides.size)
                 pagedByHand = true
             }
-            .then(if (active) Modifier.pageBackground(SolidColor(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)) else Modifier)
             .onPreviewKeyEvent { event ->
                 // Keys before the hero has loaded are the person using the rows: don't take Home over later.
                 if (event.type == KeyEventType.KeyDown && !active) landing = false
@@ -342,6 +357,14 @@ internal fun HeroLandingHost(
             }
     ) {
         if (active) {
+            val trailers = LocalBackgroundTrailerController.current
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    // The rows' hero plays its trailer behind the whole page (BackgroundTrailerLayer): nothing solid over it.
+                    .graphicsLayer { alpha = if (peek.rowsHeroWhole() && trailers?.isRenderingFor(HOME_HERO_TRAILER_OWNER) == true) 0f else 1f }
+                    .pageBackground(SolidColor(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background))
+            )
             Box(
                 modifier = Modifier
                     .align(Alignment.TopStart)
@@ -385,6 +408,7 @@ internal fun HeroLandingHost(
                             event.key == Key.DirectionDown -> {
                                 buttons.closeChoices()
                                 downIntent = true
+                                peek.beforeDown()
                                 if (!rowsRequester.tryRequestFocus() && !focusManager.moveFocus(FocusDirection.Down)) downIntent = false
                                 true
                             }
@@ -474,4 +498,12 @@ internal fun Modifier.hiddenUnderHeroLanding(peek: HeroPeek?): Modifier = if (pe
     alpha = peek.rowsHeroAlpha()
     translationY = -peek.rowsOffsetPx(size.height, PEEK_BOTTOM_MARGIN.toPx())
     compositingStrategy = CompositingStrategy.ModulateAlpha // each part by itself: saves a full-screen buffer
+}
+
+/**
+ * Around the rows' hero picture and the shade that blends its edges into the page: while [hiddenUnderHeroLanding] fades
+ * them they are drawn as one picture. Faded each by itself, the shade is too weak halfway and the picture's edges show.
+ */
+internal fun Modifier.fadesWithItsShade(peek: HeroPeek?): Modifier = if (peek == null) this else graphicsLayer {
+    compositingStrategy = if (peek.rowsHeroAlpha() > 0f && !peek.rowsHeroWhole()) CompositingStrategy.Offscreen else CompositingStrategy.Auto
 }

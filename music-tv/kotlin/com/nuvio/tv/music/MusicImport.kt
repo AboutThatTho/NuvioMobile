@@ -45,10 +45,14 @@ internal object MusicImport {
             }
         }
         for (name in NOW_SECURE.filter(::has)) attempt(name) {
-            plain(app, name).copyInto(runtime.musicSecurePreferences.open(app, name))
+            val target = runtime.musicSecurePreferences.open(app, name)
+            if (name == MusicLibraryStore.PREFS_NAME) MusicLibrarySync.keepingSynced(target) { plain(app, name).copyInto(target) }
+            else plain(app, name).copyInto(target)
         }
         for (name in ALREADY_SECURE.filter(::has)) attempt(name) {
-            MusicSecurePreferencesStore.create(app, name).copyInto(runtime.musicSecurePreferences.open(app, name))
+            val target = runtime.musicSecurePreferences.open(app, name)
+            // A sync may have brought the Spotify sign-in already.
+            if (target.all.isEmpty()) MusicSecurePreferencesStore.create(app, name).copyInto(target)
         }
         // The saved songs are one folder, so they go to the first profile that opens Music.
         if (!done.getBoolean(DOWNLOADS_DONE, false)) {

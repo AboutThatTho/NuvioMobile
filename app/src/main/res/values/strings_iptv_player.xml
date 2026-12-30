@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_gear_add_multiview">"Add to Multiview"</string>
-    <string name="iptv_gear_hide_channel">"Hide channel"</string>
+    <string name="iptv_gear_hide_channel">"Hide Channel"</string>
     <string name="iptv_gear_previous_channel">"Previous channel"</string>
-    <string name="iptv_gear_reload_stream">"Reload stream"</string>
-    <string name="iptv_gear_screen_size">"Screen size"</string>
-    <string name="iptv_gear_sleep_timer">"Sleep timer"</string>
-    <string name="iptv_gear_stream_info">"Stream info"</string>
+    <string name="iptv_gear_reload_stream">"Reload Stream"</string>
+    <string name="iptv_gear_screen_size">"Screen Size"</string>
+    <string name="iptv_gear_sleep_timer">"Sleep Timer"</string>
+    <string name="iptv_gear_stream_info">"Stream Info"</string>
     <string name="iptv_player_ok_to_play_now_back_to_stop">"OK to play now · Back to stop"</string>
     <string name="iptv_player_rec">"● REC"</string>
     <string name="iptv_player_audio">"Audio"</string>

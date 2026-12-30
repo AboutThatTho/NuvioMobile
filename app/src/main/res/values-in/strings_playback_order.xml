@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Urutan Pemutaran"</string>
+    <string name="playback_order_short">"Urutan"</string>
+    <string name="playback_order_setting_sub">"Tonton serial dengan urutan episode lain, seperti urutan DVD atau cerita. Pilih dengan tombol Urutan Pemutaran di halaman serial, jika urutannya lebih dari satu."</string>
+    <string name="playback_order_original">"Urutan Asli"</string>
+    <string name="playback_order_air_date">"Tanggal Tayang Asli"</string>
+    <string name="playback_order_absolute">"Urutan Absolut"</string>
+    <string name="playback_order_dvd">"Urutan DVD"</string>
+    <string name="playback_order_digital">"Urutan Digital"</string>
+    <string name="playback_order_story">"Urutan Cerita"</string>
+    <string name="playback_order_production">"Urutan Produksi"</string>
+    <string name="playback_order_tv">"Urutan TV"</string>
+    <string name="playback_order_original_note">"Musim serial seperti biasa"</string>
+    <string name="playback_order_air_date_note">"Seperti tayang perdana"</string>
+    <string name="playback_order_absolute_note">"Satu daftar panjang, tanpa musim"</string>
+    <string name="playback_order_dvd_note">"Seperti di DVD"</string>
+    <string name="playback_order_digital_note">"Seperti di layanan streaming"</string>
+    <string name="playback_order_story_note">"Dikelompokkan per alur cerita"</string>
+    <string name="playback_order_production_note">"Sesuai urutan pembuatan episode"</string>
+    <string name="playback_order_tv_note">"Seperti yang tayang di TV"</string>
+    <string name="playback_order_shuffle_note">"Episode dalam urutan acak"</string>
+</resources>

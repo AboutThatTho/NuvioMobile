@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.player
 
+import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.RENEW_WAIT_MS
 import com.nuvio.tv.livetv.model.ChannelPlacement
 import androidx.media3.common.C
 import androidx.media3.common.PlaybackException
@@ -92,6 +93,34 @@ internal fun LiveTvPlaybackController.canTryBackup(channel: LiveChannel): Boolea
 internal fun LiveTvPlaybackController.directBackupUrl(channel: LiveChannel): String? = channel.url.takeIf {
     channel.stalkerRef == null && (it.startsWith("https://", true) || it.startsWith("http://", true))
 }
+/**
+ * A channel that played well and whose connection the provider then closed (some do every minute) is opened again at
+ * once, without a message. False when it should go the usual way: it hadn't played for long, or its link has to be
+ * asked for again.
+ */
+internal fun LiveTvPlaybackController.reconnectQuietly(): Boolean {
+    if (!autoReconnect || activeStalkerRef != null || activeAddonChannel != null) return false
+    if (!playedSteadily(android.os.SystemClock.elapsedRealtime())) return false
+    com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${currentChannel?.name}: the provider closed the stream; opened again at once")
+    reconnectJob?.cancel()
+    reconnectJob = scope.launch { reopen() }
+    return true
+}
+/** Opens the link that was playing again. */
+private fun LiveTvPlaybackController.reopen() {
+    val ch = currentChannel ?: return
+    val url = currentUrl ?: return
+    val p = _player ?: return
+    val resumeAt = ownReplayResumeAt(p)
+    // The previous error is useful during the backoff. Once the retry starts, its own
+    // buffering must be subject to the same stall timeout as the first attempt.
+    startStallWatch()
+    _state.value = _state.value.copy(error = null, isBuffering = true)
+    p.setMediaSource(buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
+    p.prepare()
+    if (resumeAt > 0) p.seekTo(resumeAt)
+    p.playWhenReady = true
+}
 internal fun LiveTvPlaybackController.scheduleReconnect(reason: String, error: PlaybackException? = null) {
     val attempt = _state.value.reconnectAttempt + 1
     // Live channels that won't play: what failed and why, for the Start-Up Report (only
@@ -109,6 +138,7 @@ internal fun LiveTvPlaybackController.scheduleReconnect(reason: String, error: P
                 (currentUrl?.let { " · ${redact(it)}" } ?: "")
         )
     }
+    if (switchListLink(reason, isDeadLink(error))) return
     _state.value = _state.value.copy(error = reason, isBuffering = false, reconnectAttempt = attempt)
     if (_state.value.catchupTitle == null && attempt == 2) {
         currentChannel?.let { if (tryChannelBackup(it, "failed")) return }
@@ -117,6 +147,7 @@ internal fun LiveTvPlaybackController.scheduleReconnect(reason: String, error: P
     reconnectJob?.cancel()
     reconnectJob = scope.launch {
         delay((attempt * 2_000L).coerceAtMost(10_000L))
+        awaitForeground()
         val ch = currentChannel ?: return@launch
         if (activeStalkerRef != null) {
             restartStalker(if (_state.value.catchupTitle != null) _player?.currentPosition ?: 0L else 0L)
@@ -127,17 +158,22 @@ internal fun LiveTvPlaybackController.scheduleReconnect(reason: String, error: P
             play(original, reconnectAttempt = attempt)
             return@launch
         }
-        val url = currentUrl ?: return@launch
-        val p = _player ?: return@launch
-        val resumeAt = ownReplayResumeAt(p)
-        // The previous error is useful during the backoff. Once the retry starts, its own
-        // buffering must be subject to the same stall timeout as the first attempt.
-        startStallWatch()
-        _state.value = _state.value.copy(error = null, isBuffering = true)
-        p.setMediaSource(buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
-        p.prepare()
-        if (resumeAt > 0) p.seekTo(resumeAt)
-        p.playWhenReady = true
+        // A game's stream from a sports add-on: its link may have run out, so the add-on is
+        // asked once for a new one before another channel takes over.
+        if (attempt == 1 && _state.value.catchupTitle == null && _recordingPlayback.value == null && !replayLocal &&
+            ch.sourceId == com.nuvio.tv.livetv.sports.SportsAddonSource.SOURCE_ID
+        ) {
+            val fresh = kotlinx.coroutines.withTimeoutOrNull(RENEW_WAIT_MS) { renewGameStream?.invoke(ch) }
+            awaitForeground()
+            if (currentChannel?.key != ch.key) return@launch
+            if (fresh != null && fresh.url != currentUrl) {
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${ch.name}: trying a new link from its add-on")
+                stopShift()
+                playResolved(fresh, reconnectAttempt = attempt)
+                return@launch
+            }
+        }
+        reopen()
     }
 }
 internal fun LiveTvPlaybackController.nowPlayingMetadata(): androidx.media3.common.MediaMetadata? {

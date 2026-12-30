@@ -8,7 +8,6 @@ import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import androidx.compose.ui.semantics.selected
 import com.nuvio.tv.ui.components.NuvioTile
-import com.nuvio.tv.youtube.tabStripEdgeFade
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,6 +44,10 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -89,6 +93,9 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.nuvio.tv.R
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
+import com.nuvio.tv.mobile.MobileDiscoverBackdrop
+import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
 import com.nuvio.tv.livetv.mui.MUI_BUTTON_LIFT
@@ -101,9 +108,18 @@ internal const val DISCOVER_BACKDROP_WIDTH = 1920
 internal const val DISCOVER_TILE_IMAGE_WIDTH = 780
 private const val DISCOVER_POSTER_IMAGE_WIDTH = 342
 
-/** The picture behind the whole page, darkened where words sit on it. Wide darkens further across, for charts. */
+/**
+ * The picture behind the whole page, darkened where words sit on it. Wide darkens further across, for charts.
+ * With [phoneShare] an upright phone has it across that part of the page's top only, framed on its subject.
+ */
 @Composable
-internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false) {
+internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false, phoneShare: Float? = null) {
+    val upright = rememberIsMobileView()
+    if (upright && phoneShare != null) {
+        MobileDiscoverBackdrop(picture?.let { sizedHomeArtworkUrl(it, DISCOVER_BACKDROP_WIDTH) }, phoneShare)
+        return
+    }
+    val room = if (upright) Modifier.behindStatusBar() else Modifier
     val context = LocalContext.current
     val page = NuvioTheme.colors.Background
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -115,7 +131,7 @@ internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false) 
         contentDescription = null,
         contentScale = ContentScale.Crop,
         alignment = BiasAlignment(0f, -.4f),
-        modifier = Modifier.matchParentSize()
+        modifier = Modifier.matchParentSize().then(room)
     )
     val across = if (wide) {
         listOf(0f to page.copy(alpha = .98f), .56f to page.copy(alpha = .93f), .74f to page.copy(alpha = .55f), .92f to page.copy(alpha = .08f), 1f to page.copy(alpha = .08f))
@@ -126,6 +142,7 @@ internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false) 
     Box(
         Modifier
             .matchParentSize()
+            .then(room)
             .background(Brush.horizontalGradient(*stops.toTypedArray()))
             .background(Brush.verticalGradient(0f to page.copy(alpha = .86f), .09f to page.copy(alpha = .5f), .19f to Color.Transparent))
             .background(Brush.verticalGradient(.5f to Color.Transparent, .78f to page.copy(alpha = .88f), 1f to page))
@@ -142,11 +159,17 @@ internal fun DiscoverWord(
     onFocused: () -> Unit = {},
     icon: ImageVector? = null
 ) {
+    // The open section can be past the end of the row as the page opens.
+    val inView = remember { BringIntoViewRequester() }
+    if (on) LaunchedEffect(Unit) {
+        withFrameNanos { }
+        inView.bringIntoView()
+    }
     NuvioTab(
         text = label,
         selected = on,
         onClick = onClick,
-        modifier = modifier.onFocusChanged { if (it.isFocused) onFocused() },
+        modifier = modifier.bringIntoViewRequester(inView).onFocusChanged { if (it.isFocused) onFocused() },
         leading = icon?.let { { Icon(it, null, Modifier.size(NuvioTheme.spacing.lg)) } }
     )
 }
@@ -189,6 +212,7 @@ internal fun DiscoverCircle(
     icon: @Composable () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
+    val low = com.nuvio.tv.mobile.rememberSidewaysPhone() // No room for a second line there
     Column(
         modifier = place.alpha(if (enabled) 1f else .45f),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -219,12 +243,16 @@ internal fun DiscoverCircle(
             style = MaterialTheme.typography.labelSmall,
             color = if (focused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
             textAlign = TextAlign.Center,
-            maxLines = 2,
+            maxLines = if (low) 1 else 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .width(size)
                 .wrapContentWidth(Alignment.CenterHorizontally, unbounded = true)
-                .widthIn(max = size + NuvioTheme.spacing.lg)
+                .then(
+                    if (low) Modifier.widthIn(max = size + NuvioTheme.spacing.xxxl)
+                    // A little wider for one long word, which would otherwise break in the middle.
+                    else Modifier.widthIn(max = size + NuvioTheme.spacing.xxl).width(IntrinsicSize.Min).widthIn(min = size + NuvioTheme.spacing.lg)
+                )
                 .clearAndSetSemantics { }
         )
     }
@@ -235,7 +263,7 @@ internal val CIRCLE = 44.dp
 internal data class DiscoverTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null, /** Opens a menu, which drops down from it. */ val menu: Boolean = false)
 
 /**
- * The second row of tabs, under the page's main ones.
+ * The second row of tabs, right above the row of tiles it changes. Up goes to [up] when it is given and on screen.
  * [room]: what is left above and below for the focused tab to grow into.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -248,8 +276,8 @@ internal fun DiscoverTabs(
     selected: FocusRequester = FocusRequester.Default,
     entry: (DiscoverTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
-    down: FocusRequester? = null,
-    room: Dp = NuvioTheme.spacing.sm
+    up: FocusRequester? = null,
+    room: Dp = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) NuvioTheme.spacing.md else NuvioTheme.spacing.sm // A finger's 48 dp round the tabs
 ) {
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -257,7 +285,7 @@ internal fun DiscoverTabs(
     CompositionLocalProvider(LocalBringIntoViewSpec provides if (whole) DiscoverNoBringIntoView else NuvioScrollDefaults.smoothScrollSpec) {
         LazyRow(
             state = list,
-            modifier = Modifier.fillMaxWidth().tabStripEdgeFade(list).discoverRowBounds(down = down).focusRestorer(landing),
+            modifier = Modifier.fillMaxWidth().rowEdgeFade(list).discoverRowBounds(up = up).focusRestorer(landing),
             contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = room, bottom = room),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {

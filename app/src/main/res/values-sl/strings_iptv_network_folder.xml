@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Iskanje v domačem omrežju…</string>
     <string name="iptv_network_find_pick">Izberite računalnik ali NAS, na katerega se shranjujejo posnetki.</string>
     <string name="iptv_network_find_none">Nič ni bilo najdeno. Preverite, ali je računalnik ali NAS vklopljen, v istem omrežju in ima vklopljeno deljenje datotek, nato poiščite znova. Ali pa vnesite njegov naslov.</string>
-    <string name="iptv_network_find_no_network">Ta televizor ni v domačem omrežju (Wi-Fi ali Ethernet), zato ni ničesar za iskanje.</string>
+    <string name="iptv_network_find_no_network">Ta naprava ni v domačem omrežju (Wi-Fi ali Ethernet), zato ni ničesar za iskanje.</string>
     <string name="iptv_network_find_vpn">VPN te naprave je vklopljen, zato se nekateri računalniki morda ne bodo prikazali. Če vašega ni na seznamu, namesto tega vnesite njegov naslov.</string>
     <string name="iptv_network_find_again">Poišči znova</string>
     <string name="iptv_network_find_back">Nazaj</string>

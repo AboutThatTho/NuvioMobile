@@ -170,6 +170,9 @@ internal class AudioSubtitleSyncController(
 
     @Volatile
     private var sourceKey: String = ""
+
+    @Volatile
+    private var persistenceKey: String = ""
     private val preferences by lazy { appContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE) }
 
     @Volatile
@@ -342,8 +345,9 @@ internal class AudioSubtitleSyncController(
         }
     }
 
-    fun onSourceChanged(newSourceKey: String) {
+    fun onSourceChanged(newSourceKey: String, newPersistenceKey: String = newSourceKey) {
         sourceKey = newSourceKey
+        persistenceKey = newPersistenceKey.ifBlank { newSourceKey }
         timeline.clear()
         decoder?.discontinuity()
         asr?.clear()
@@ -1122,7 +1126,8 @@ internal class AudioSubtitleSyncController(
     }
 
     /** Versioned: syncs saved by earlier builds could hold a 0.1% stretch found on too little audio. */
-    private fun rememberKey(subtitleKey: String): String = "$REMEMBER_PREFIX${sourceKey.hashCode()}:${subtitleKey.hashCode()}"
+    private fun rememberKey(subtitleKey: String): String =
+        "$REMEMBER_PREFIX${persistenceKey.hashCode()}:${subtitleKey.hashCode()}"
 
     /**
      * Stored as "savedAtMs;" followed by "fromMs,scale,shiftMs" per segment, separated by "|".
@@ -1463,29 +1468,6 @@ internal class AudioSubtitleSyncController(
             return a.language == b.language && a.channelCount == b.channelCount && a.sampleRate == b.sampleRate
         }
     }
-}
-
-/** Progress worth showing to the user. */
-internal sealed interface AudioSyncStatus {
-    data object Failed : AudioSyncStatus
-
-    /** A subtitle was picked and the audio is being analysed. */
-    data object Listening : AudioSyncStatus
-
-    /** No second decoder for this codec: syncing uses the playing audio only, without look-ahead. */
-    data class LiveOnly(val mimeType: String) : AudioSyncStatus
-
-    /** The early estimate could not be confirmed; subtitles are back on the file's own timing. */
-    data object Withdrawn : AudioSyncStatus
-
-    /** An early, unconfirmed estimate was applied; it keeps adjusting until confirmed. */
-    data class Estimated(val offsetMs: Long) : AudioSyncStatus
-
-    /** Subtitles now follow the audio; [offsetMs] is the applied delay at the playhead. */
-    data class Synced(val offsetMs: Long, val rateCorrected: Boolean) : AudioSyncStatus
-
-    /** The subtitle timing changed partway through (a different cut). */
-    data class Adjusted(val offsetMs: Long) : AudioSyncStatus
 }
 
 /** Format of the audio track the player currently has selected, if any. */

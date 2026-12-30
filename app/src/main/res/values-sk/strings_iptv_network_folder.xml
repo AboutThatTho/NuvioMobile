@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Prehľadáva sa vaša domáca sieť…</string>
     <string name="iptv_network_find_pick">Vyberte počítač alebo NAS, na ktorý sa majú ukladať nahrávky.</string>
     <string name="iptv_network_find_none">Nič sa nenašlo. Skontrolujte, či je počítač alebo NAS zapnutý, v rovnakej sieti a má zapnuté zdieľanie súborov, a potom vyhľadajte znova. Alebo zadajte jeho adresu.</string>
-    <string name="iptv_network_find_no_network">Tento televízor nie je v domácej sieti (Wi-Fi alebo Ethernet), takže nie je čo prehľadávať.</string>
+    <string name="iptv_network_find_no_network">Toto zariadenie nie je v domácej sieti (Wi-Fi alebo Ethernet), takže nie je čo prehľadávať.</string>
     <string name="iptv_network_find_vpn">VPN tohto zariadenia je zapnutá, takže niektoré počítače sa nemusia zobraziť. Ak váš nie je v zozname, zadajte namiesto toho jeho adresu.</string>
     <string name="iptv_network_find_again">Vyhľadať znova</string>
     <string name="iptv_network_find_back">Späť</string>

@@ -1,7 +1,9 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.crash.editedFromPhone
 import com.nuvio.tv.core.util.readAppLogoBytes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,6 +36,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
+import com.nuvio.tv.ui.components.AutoResizeText
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
@@ -46,7 +49,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 @Composable
 internal fun LoadingLine(message: String) {
     androidx.compose.foundation.layout.Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         com.nuvio.tv.livetv.ui.LoadingSpinner()
@@ -89,7 +92,8 @@ internal fun DriveSignInDialog(prompt: com.nuvio.tv.livetv.sync.SignInPrompt, on
                 contentScale = androidx.compose.ui.layout.ContentScale.Fit
             )
         }
-        Text(
+        // One line at any width: a phone broke the code in two.
+        AutoResizeText(
             text = prompt.userCode,
             style = MaterialTheme.typography.displaySmall,
             color = NuvioTheme.colors.Secondary,
@@ -111,19 +115,7 @@ internal fun DriveSignInDialog(prompt: com.nuvio.tv.livetv.sync.SignInPrompt, on
             modifier = Modifier.fillMaxWidth()
         )
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
-            // On a phone there is no second screen to scan it with: open Google's page here, with the code ready to paste.
-            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
-                SettingsDialogActionButton(text = context.getString(R.string.app_action_open), onClick = {
-                    runCatching {
-                        context.getSystemService(android.content.ClipboardManager::class.java)
-                            ?.setPrimaryClip(android.content.ClipData.newPlainText(prompt.userCode, prompt.userCode))
-                        context.startActivity(
-                            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(prompt.qrUrl))
-                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                        )
-                    }
-                })
-            }
+            OpenLinkButton(prompt.qrUrl, copy = prompt.userCode)
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(cancelFocus)) {
                 SettingsDialogActionButton(text = context.getString(R.string.action_cancel), onClick = onCancel)
             }
@@ -228,6 +220,7 @@ internal fun BackupPhoneDialog(
             )
         }
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            handle?.url?.let { OpenLinkButton(it) }
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(closeFocus)) {
                 SettingsDialogActionButton(text = context.getString(R.string.action_close), onClick = onDismiss)
             }
@@ -261,7 +254,7 @@ internal fun BackupsOnTvDialog(
         val list = saved
         if (list != null && list.isEmpty()) {
             Text(
-                text = context.getString(R.string.iptv_backup_none_on_tv),
+                text = com.nuvio.tv.mobile.touchDescription(context.getString(R.string.iptv_backup_none_on_tv)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.fillMaxWidth()
@@ -269,7 +262,7 @@ internal fun BackupsOnTvDialog(
         }
         if (!list.isNullOrEmpty()) {
             LazyColumn(
-                modifier = Modifier.heightIn(max = 360.dp),
+                modifier = Modifier.weight(1f, fill = false).heightIn(max = 360.dp), // Close keeps its room under a full list
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
             ) {
                 itemsIndexed(list, key = { _, s -> s.ref }) { i, s ->
@@ -337,7 +330,8 @@ internal fun AddFromAddonDialog(viewModel: LiveTvSettingsViewModel, playlists: L
 
 /**
  * "Add from your phone": a QR code opens a page on the home network where a playlist link, an
- * Xtream login or an EPG link can be pasted on the phone. Whatever is sent is added right away
+ * Xtream login or an EPG link can be pasted on the phone. Whatever is sent is added right away,
+ * and the ones already here can be changed there, with the same options as this TV's own forms
  * (the code in the address means only someone who can see this screen can use it).
  */
 @Composable
@@ -347,6 +341,8 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
     var handle by remember { mutableStateOf<com.nuvio.tv.livetv.crash.AddFromPhoneServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
     var added by remember { mutableStateOf(listOf<String>()) }
+    /** The last one changed from the phone, until something else is added. */
+    var saved by remember { mutableStateOf<String?>(null) }
     val accentArgb = NuvioTheme.colors.Secondary.toArgb()
     val phoneLocale = context.settingsLocale
     val tvName = remember(context) {
@@ -370,7 +366,8 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
             R.string.iptv_settings_xtream_login_1_s,
             R.string.iptv_settings_stalker_portal,
             R.string.iptv_settings_stalker_portal_1_s,
-            R.string.iptv_settings_1_s_and_its_guide
+            R.string.iptv_settings_1_s_and_its_guide,
+            R.string.iptv_phone_edit_saved
         ).associateWith { context.getString(it) }
     }
     androidx.compose.runtime.DisposableEffect(phoneTexts, phoneLocale, logoBytes, accentArgb, viewModel) {
@@ -380,12 +377,25 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
         val h = com.nuvio.tv.livetv.crash.AddFromPhoneServer.start(
             texts = phoneTexts,
             accent = String.format(java.util.Locale.US, "#%06X", accentArgb and 0xFFFFFF),
-            logo = { logoBytes.value }
+            logo = { logoBytes.value },
+            saved = {
+                val list = com.nuvio.tv.livetv.crash.savedOnTv(viewModel.playlists.value, viewModel.epgSources.value)
+                if (list.isNotEmpty() && com.nuvio.tv.livetv.parental.ParentalControls.loginsLocked(viewModel.settings.value)) null else list
+            }
         ) { e ->
+            if (e.id.isNotEmpty()) {
+                val name = if (e.kind == "epg") {
+                    viewModel.epgSources.value.first { it.id == e.id }.editedFromPhone(e).also { viewModel.saveEpg(it) }.name
+                } else {
+                    viewModel.playlists.value.first { it.id == e.id }.editedFromPhone(e).also { viewModel.savePlaylist(it) }.name
+                }
+                return@start receipt(R.string.iptv_phone_edit_saved, name).also { saved = it }
+            }
             val line = when (e.kind) {
                 "xtream" -> {
                     val name = e.name.ifBlank { "Xtream" }
-                    viewModel.addXtream(name, e.server, e.username, e.password, importVod = e.includeVod, importLive = e.includeLive, epgUrl = e.epgUrl)
+                    viewModel.addXtream(name, e.server, e.username, e.password, importVod = e.includeVod, importLive = e.includeLive, epgUrl = e.epgUrl,
+                        backupHosts = e.backupHosts, sportsOnly = e.sportsOnly, userAgent = e.userAgent, useEmbeddedEpg = e.useGuide)
                     receipt(R.string.iptv_settings_xtream_login_1_s, name).let {
                         if (e.epgUrl.isNotBlank()) receipt(R.string.iptv_settings_1_s_and_its_guide, it) else it
                     }
@@ -393,7 +403,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
                 "stalker" -> {
                     val name = e.name.ifBlank { receipt(R.string.iptv_settings_stalker_portal) }
                     val config = e.stalker ?: error("no portal")
-                    viewModel.addStalker(name, config, importVod = e.includeVod, importLive = e.includeLive, epgUrl = e.epgUrl)
+                    viewModel.addStalker(name, config, importVod = e.includeVod, importLive = e.includeLive, useEmbeddedEpg = e.useGuide, epgUrl = e.epgUrl, sportsOnly = e.sportsOnly)
                     receipt(R.string.iptv_settings_stalker_portal_1_s, name).let {
                         if (e.epgUrl.isNotBlank()) receipt(R.string.iptv_settings_1_s_and_its_guide, it) else it
                     }
@@ -415,11 +425,13 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
                 else -> {
                     val name = e.name.ifBlank { receipt(R.string.iptv_settings_playlist) }
                     // The guide link goes with the playlist (switched on for it only), like the TV's own form.
-                    viewModel.addPlaylist(name, e.url, e.userAgent, epgUrl = e.epgUrl, importVod = e.includeVod)
+                    viewModel.addPlaylist(name, e.url, e.userAgent, epgUrl = e.epgUrl, importVod = e.includeVod,
+                        sportsOnly = e.sportsOnly, useEmbeddedEpg = e.useGuide)
                     if (e.epgUrl.isNotBlank()) receipt(R.string.iptv_settings_added_playlist_guide, name) else receipt(R.string.iptv_settings_playlist_1_s, name)
                 }
             }
             added = added + line
+            saved = null
             receipt(R.string.iptv_settings_added_1_s_it_s_loading_on_your, line)
         }
         handle = h
@@ -473,16 +485,17 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
                 }
             }
             Text(
-                text = if (added.isEmpty()) context.getString(R.string.iptv_settings_waiting_for_your_phone_you_can_add_more)
+                text = saved ?: if (added.isEmpty()) context.getString(R.string.iptv_settings_waiting_for_your_phone_you_can_add_more)
                 else context.getString(R.string.iptv_settings_added_items, added.joinToString(" · ")),
                 style = MaterialTheme.typography.bodySmall,
-                color = if (added.isEmpty()) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Secondary,
+                color = if (added.isEmpty() && saved == null) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Secondary,
                 modifier = Modifier.fillMaxWidth()
             )
         }
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            handle?.url?.let { OpenLinkButton(it) }
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(closeFocus)) {
-                SettingsDialogActionButton(text = if (added.isEmpty()) context.getString(R.string.action_close) else context.getString(R.string.iptv_settings_done), onClick = onDismiss)
+                SettingsDialogActionButton(text = if (added.isEmpty() && saved == null) context.getString(R.string.action_close) else context.getString(R.string.iptv_settings_done), onClick = onDismiss)
             }
         }
     }

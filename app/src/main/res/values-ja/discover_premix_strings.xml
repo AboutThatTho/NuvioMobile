@@ -3,7 +3,6 @@
     <string name="discover_premix_word">ミックス</string>
     <string name="discover_premix_kind">おまかせミックス</string>
     <string name="discover_premix_own">自分でミックスを作る</string>
-    <string name="discover_premix_save">マイミックスに保存</string>
     <string name="discover_premix_saved">マイミックスに保存しました</string>
     <string name="discover_premix_adjust">このミックスを調整</string>
     <string name="discover_premix_and_more">%1$s ほか</string>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Afișează sau ascunde camera</string>
+    <string name="button_mapper_camera_subtitle">Deschide camera într-o fereastră mică și o închide la următoarea apăsare</string>
+    <string name="button_mapper_camera_none">Adaugă mai întâi o cameră: Setări rapide, apoi Camere.</string>
+</resources>

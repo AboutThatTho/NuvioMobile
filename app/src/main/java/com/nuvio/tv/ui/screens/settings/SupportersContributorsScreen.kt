@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinPanel
@@ -383,9 +384,9 @@ private fun SupportersTabContent(
 
                 LazyColumn(
                     state = supportersListState,
-                    modifier = Modifier
+                    modifier = Modifier.settingsArrowRoom(supportersListState)
                         .fillMaxSize()
-                        .padding(14.dp).settingsArrowRoom(supportersListState)
+                        .padding(14.dp)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
@@ -454,9 +455,9 @@ private fun SponsorsTabContent(
 
                 LazyColumn(
                     state = sponsorsListState,
-                    modifier = Modifier
+                    modifier = Modifier.settingsArrowRoom(sponsorsListState)
                         .fillMaxSize()
-                        .padding(14.dp).settingsArrowRoom(sponsorsListState)
+                        .padding(14.dp)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
@@ -525,9 +526,9 @@ private fun ContributorsTabContent(
 
                 LazyColumn(
                     state = contributorsListState,
-                    modifier = Modifier
+                    modifier = Modifier.settingsArrowRoom(contributorsListState)
                         .fillMaxSize()
-                        .padding(14.dp).settingsArrowRoom(contributorsListState)
+                        .padding(14.dp)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
@@ -1153,6 +1154,7 @@ private fun ContributorDetailsDialog(
                         .clip(RoundedCornerShape(NuvioTheme.radii.xxl))
                 )
             }
+            supportLink?.kofiUrl?.let { OpenLinkButton(it, page = it) }
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {

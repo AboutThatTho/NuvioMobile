@@ -90,7 +90,7 @@ internal class VodFindCopyViewModel @Inject constructor(
     suspend fun offered(title: FindCopyTitle): Boolean {
         if (title.kind == null || title.videoId.isBlank() || VodHomeIds.uidOf(title.videoId) != null) return false
         val settings = prefs.settings.first()
-        return settings.onDemandEnabled && settings.onDemandInStreams && repository.contentReady()
+        return settings.offersOnDemand && repository.contentReady()
     }
 
     private suspend fun ids(title: FindCopyTitle) = VodTitleIds.of(title.videoId, tmdb.tmdbIdFor(title.videoId, title.type))

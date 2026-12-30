@@ -30,7 +30,6 @@
     <string name="music_p2_shuffle">"Разбъркване"</string>
     <string name="music_p2_stop">"Стоп"</string>
     <string name="music_p2_this_device">"Това устройство"</string>
-    <string name="music_p2_up_next">"Следва"</string>
     <string name="music_p2_waiting_for_approval">"Изчаква се одобрение…"</string>
     <string name="music_p2_downloading_pct">"Изтегляне · %1$d%%"</string>
     <string name="music_p2_connected_as">"Свързан като %1$s"</string>
@@ -39,10 +38,8 @@
     <string name="music_gemini_cancel">"Отказ"</string>
     <string name="music_gemini_playlists">"Плейлисти"</string>
     <string name="music_integrations_connected_to">"Свързано към %1$s"</string>
-    <string name="music_integrations_playlist_link">"Връзка към плейлист"</string>
     <string name="music_integrations_username">"Потребителско име"</string>
     <string name="music_integrations_password">"Парола"</string>
-    <string name="music_integrations_importing">"Импортиране…"</string>
     <string name="music_refresh">"Обновяване"</string>
     <string name="music_party_step_add">"Добавяне"</string>
     <string name="music_party_skip">"Пропускане"</string>
@@ -107,7 +104,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Музикални източници"</string>
-    <string name="music_integrations_spotify">"Плейлисти от Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Вход"</string>
     <string name="music_account_sign_out">"Изход"</string>
@@ -145,7 +141,6 @@
     <string name="music_p2_download_rest">"Изтегляне на останалите"</string>
     <string name="music_p2_download_this_track">"Изтегляне на песента"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_exit_canvas">"Изход от Canvas"</string>
     <string name="music_p2_featured">"Препоръчани"</string>
     <string name="music_p2_finding_the_tv_s_network">"Търсене на мрежовия адрес на телевизора…"</string>
     <string name="music_p2_google_drive_connected">"Google Drive е свързан"</string>
@@ -185,7 +180,7 @@
     <string name="music_p2_popular">"Популярни"</string>
     <string name="music_p2_preparing">"Подготовка…"</string>
     <string name="music_p2_previous">"Предишна"</string>
-    <string name="music_p2_radio">"Радио"</string>
+    <string name="music_p2_radio">"Пусни радио по песента"</string>
     <string name="music_p2_refresh_youtube_music">"Опресняване на YouTube Music"</string>
     <string name="music_p2_refreshing">"Опресняване..."</string>
     <string name="music_p2_repeat_all">"Повтаряне на всички"</string>
@@ -266,18 +261,16 @@
     <string name="music_integrations_setup_webdav">"Настройка на WebDAV"</string>
     <string name="music_integrations_add_source">"Добавяне на източник"</string>
     <string name="music_integrations_lastfm_username">"Потребителско име в Last.fm"</string>
-    <string name="music_integrations_or_import">"Или импортирайте публичен плейлист"</string>
     <string name="music_integrations_close">"Затваряне на интеграциите"</string>
     <string name="music_integrations_addons_help">"Добавете добавки от типа на BitChord, за да търсите в каталозите им."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Телевизорът отваря истинската страница за вход на Spotify. Бисквитката на сесията остава шифрована на този телевизор."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Влизаш през страницата на Spotify. Nuvio никога не вижда паролата ти."</string>
+    <string name="music_spotify_synced">"Плейлисти: %1$d · Харесани песни: %2$d"</string>
+    <string name="music_spotify_both_ways">"Песните, които харесаш или премахнеш от харесаните в Nuvio, се променят и в Spotify, и обратното."</string>
     <string name="music_integrations_link_navidrome">"Свързване на Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Влезте с профила си в Last.fm, за да скробълвате."</string>
     <string name="music_integrations_relink">"Свържи пак"</string>
-    <string name="music_integrations_import_playlist">"Импортиране на плейлист"</string>
-    <string name="music_integrations_paste_spotify_link">"Първо поставете връзка към плейлист от Spotify."</string>
     <string name="music_integrations_lastfm_password">"Парола за Last.fm"</string>
     <string name="music_integrations_webdav_help">"Слушайте музикална папка от собствен сървър."</string>
-    <string name="music_integrations_import_failed">"Плейлистът не можа да се импортира."</string>
     <string name="music_integrations_navidrome_help">"Свържете музикален сървър Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Вход"</string>
     <string name="music_integrations_turn_scrobbling_on">"Включване на скробълването"</string>
@@ -288,7 +281,7 @@
     <string name="music_integrations_open_navidrome">"Отваряне на Navidrome"</string>
     <string name="music_integrations_open_webdav">"Отваряне на WebDAV"</string>
     <string name="music_link_with_phone">"Свързване с телефон"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, импортиране на плейлисти и ваш собствен сървър."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, импортиране на плейлисти и ваш собствен сървър."</string>
     <string name="music_settings_detail_radio">"Пуска радио микс, когато опашката свърши."</string>
     <string name="music_settings_detail_skip_silence">"Прескача дългите тихи пасажи в песента."</string>
     <string name="music_account_scan_or_go">"Сканирайте кода с телефона или отворете %1$s и въведете:"</string>
@@ -410,6 +403,7 @@
     <string name="music_spotify_cursor_off_hint">"Курсорът е изключен. Натиснете „Назад“ или „Отказ“."</string>
     <string name="music_spotify_dpad_hint">"Стрелките движат курсора · OK щраква · „Назад“ го скрива"</string>
     <string name="music_spotify_waiting">"Чака се вход в Spotify."</string>
+    <string name="music_spotify_not_google">"Входът с Google не работи тук. Използвай имейла си за Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Изтегляне на всички (.zip)"</string>
     <string name="music_share_footer">"Само устройства в тази мрежа могат да отворят страницата. Спрете споделянето от телевизора, за да я затворите."</string>
@@ -440,9 +434,6 @@
     <string name="music_integrations_signed_out">"Излязохте от Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Влезли сте като %1$s. Скробълването е включено."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm отхвърли входа."</string>
-    <string name="music_integrations_reading_playlist">"Четене на плейлиста…"</string>
-    <string name="music_integrations_matched_tracks">"Съпоставени %1$d от %2$d песни…"</string>
-    <string name="music_integrations_imported_tracks">"Импортирани %1$d от %2$d песни в „%3$s“."</string>
     <string name="music_search_no_match">"Няма съвпадения за \"%1$s\". Опитайте друг правопис."</string>
     <string name="music_search_top_result">"НАЙ-ДОБЪР РЕЗУЛТАТ"</string>
     <string name="music_local_open_phone">"На телефона отворете %1$s"</string>
@@ -493,7 +484,6 @@
     <string name="music_navidrome_playlist_failed">"Плейлистът не можа да се зареди."</string>
     <string name="music_navidrome_connect_failed">"Неуспешно свързване."</string>
     <string name="music_youtube_music_busy">"YouTube Music е зает; изчакване 20 секунди."</string>
-    <string name="music_youtube_music_limited">"YouTube Music временно ограничава заявките. Изчакайте няколко минути и синхронизирайте отново. Вече добавените песни са запазени."</string>
     <string name="music_optional">"по избор"</string>
     <string name="music_err_addon_manifest">Манифестът на добавката не можа да бъде прочетен.</string>
     <string name="music_err_addon_url">Това не е валиден URL адрес на добавка.</string>

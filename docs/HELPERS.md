@@ -9,7 +9,8 @@ to change a line, change the KDoc.
 - `AppBackgroundDialog.kt`
   - `AppBackgroundDialog()`: "Change background" for one app (long-press menu): pick a picture from the picture browser that fills Home while this app is highlighted on the Apps row, or...
 - `AppIconChoiceDialog.kt`
-  - `AppIconChoiceDialog()`: "Change icon" for one app: follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pick any icon from an installed ic...
+  - `AppIconChoiceDialog()`: "Change icon" for one app: pick from Nuvio Launcher Icons, follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pi...
+  - `ownPackDownloadText()`: What the button of Nuvio Launcher Icons says while the pack isn't installed: Download, how far it is, or that it failed.
 - `AppMoveMode.kt`
   - `AppMoveState`: Moving an app the way Projectivy does: "Move" in the app's menu picks it up, the D-pad carries it along the row (or grid), and OK or Back puts it down where...
   - `rememberAppMoveState()`
@@ -31,6 +32,16 @@ to change a line, change the KDoc.
   - `promoGlowBackground()`: The launcher's promo art behind the setup's first screen: near-black violet, lit purple top left and teal bottom right.
 - `BrandWordmark.kt`
   - `BrandWordmark()`: [LauncherLogo] in the colours picked under App Icon & Banner.
+- `ButtonNames.kt`
+  - `ButtonName()`: The highlighted icon button's name in a small pill, as under the players' buttons.
+  - `ButtonNames`: Which button of a row is highlighted, for the row's [ButtonNameLine]; its buttons say so with [showsName].
+  - `LocalButtonNames`
+  - `showsName()`: Shows [name] in the row's [ButtonNameLine] while this button is highlighted.
+  - `ButtonNameLine()`: The line under a row of icon buttons that names the highlighted one, right under it.
+- `CardDeal.kt`
+  - `dealtShare()`: How far (0 to 1) the card that leaves the pile [order]th is on its way when the whole deal is at [progress].
+  - `CardDeal`: The cards of a grid whose sort order or filter the user changes: see [rememberCardDeal].
+  - `rememberCardDeal()`: Deals a grid's cards out from a pile when the user changes the [arrangement] (sort order, filters): the old cards go back to the pile, the new ones fan out t...
 - `CardDepthEffect.kt`
   - `LocalCardDepthStyle`
   - `nuvioCardDepth()`
@@ -67,6 +78,8 @@ to change a line, change the KDoc.
   - `continueWatchingImageCacheKey()`
   - `ContinueWatchingCard()`
   - `formatRemainingTime()`
+- `DarkLogos.kt`
+  - `DarkLogos`: Title logos that are nearly black (or navy).
 - `EmptyScreenState.kt`
   - `EmptyScreenState()`
 - `EpisodeShuffleBadge.kt`
@@ -75,6 +88,11 @@ to change a line, change the KDoc.
   - `ErrorState()`
   - `formatErrorStateMessage()`
   - `buildErrorStateAnnotatedMessage()`
+- `FadeIntoPage.kt`
+  - `fadeIntoPage()`: A picture runs out into whatever is behind it where [away] is opaque; its colour doesn't matter.
+- `FocusFromStart.kt`
+  - `FocusFromStart`: For a button that can get the highlight in the moment it appears, as when it takes the place of the button just pressed.
+  - `rememberFocusFromStart()`
 - `FocusMarqueeText.kt`
   - `MarqueeIterations`
   - `FocusMarqueeText()`: The same for a text with pictures in it, [inlineContent].
@@ -176,20 +194,21 @@ to change a line, change the KDoc.
 - `NuvioDialog.kt`
   - `NuvioDialog()`
 - `NuvioDropDown.kt`
-  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it.
+  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it, or at its end when the menu has notesAtEnd.
   - `NuvioChoiceMenu()`: A list to pick one thing from (a sort order, a filter): the one in use has the tick, and the highlight when it opens.
   - `LONG_MENU`: A menu with more rows than this builds them only as they scroll into view ([NuvioLongMenu]).
   - `NuvioLongMenu()`: [NuvioMenuDialog] for a long list.
   - `DropDownFrom()`: The menu of a [MenuButton].
   - `DropDownRows()`: The rows of a menu, as wide as the panel; they scroll when there are more than fit.
   - `DropDownPanel()`: The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels).
-  - `DropDownPlace`: Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it.
+  - `DropDownPlace`: Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it, [clock] the height of a phone's clock and camera, [insi...
 - `NuvioMenu.kt`
   - `NuvioMenuDialog()`: A menu of actions: over the page, or dropping down from the [MenuButton] that opened it.
   - `NuvioMenuWidth`: How wide every menu and pick list is, so going from one into the next never makes the window jump.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
+  - `MenuBar`: The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them ([anchor], its place on the screen in pixels).
 - `NuvioOverlay.kt`
   - `NUVIO_OVERLAY_HEIGHT`: How tall they all are.
@@ -197,7 +216,7 @@ to change a line, change the KDoc.
   - `overlayEdge()`: The line round them.
   - `NuvioOverlayButton()`: One button.
 - `NuvioPageTop.kt`
-  - `NuvioPageTop()`: The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the page's icon), the name with [subtitle] un...
+  - `NuvioPageTop()`: The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the page's icon; a phone puts its Back button...
 - `NuvioParts.kt`
   - `NuvioSwitch()`: An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch).
   - `NuvioGroupHeading()`: The small heading over a group of rows in a panel, a dialog or Settings.
@@ -205,6 +224,7 @@ to change a line, change the KDoc.
   - `nuvioFieldLook()`: How a text box looks: its fill, corner and edge, and the theme's highlight while [focused].
   - `nuvioRowLook()`: How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused].
   - `LocalNuvioDensity`: The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there.
+  - `AtNuvioSize()`: [content] at Nuvio's own size, on a page that is laid out at another ([LocalNuvioDensity]): the same button on both kinds of page.
   - `NuvioSectionHeading()`: The heading over a row or a section of a page, with an optional line under it.
 - `NuvioPlayerParts.kt`
   - `PlayerCardRing`: What a highlighted card has round it in Classic.
@@ -229,11 +249,12 @@ to change a line, change the KDoc.
   - `NuvioTabLook()`: A [NuvioTab] that is only drawn, for a strip whose focus is moved by its page (the Sports game panel): the same colours, shape, size and lift as the TV butto...
   - `NUVIO_TAB_LIFT_ROOM`: Room a strip of tabs leaves at its ends so a focused tab (10% bigger) isn't cut off by a scrolling row: put it in the row's content padding, not outside the...
   - `NUVIO_TAB_ROUND`: How tall a page's main tabs and round buttons are, on every page (the redesigned ones' `MuiTopBarHeight` comes from it): the TV button's own height.
+  - `NUVIO_ROUND_PICTURE`: A profile's picture in a round button, the same on every page; the highlight shows round it.
   - `nuvioLift()`: How much a focused button [width] wide grows: [most] (the theme's, 10%), less for a long one ([NUVIO_LIFT_MOST]).
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's; [compact] sets them closer, for compact tabs.
   - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...
   - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
-  - `skinTabFill()`: Fill of the tab you are on.
+  - `skinTabFill()`: Fill of the tab you are on: the side menu's for the page you are on, where the theme has one (Material).
   - `skinTabInk()`: Text and icon of the tab you are on.
   - `skinTabBorder()`: Edge of a tab at rest: the accent's round the one you are on where the theme outlines it.
   - `NuvioTabDefaults`
@@ -247,6 +268,12 @@ to change a line, change the KDoc.
   - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
   - `NuvioRowCard()`: A row of a list, or a card of text, drawn as a card: a line round it at rest, and the theme's highlight and ring.
   - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.
+- `OpenLink.kt`
+  - `openLink()`: Opens [link] in this device's browser, with [copy] (a sign-in code) ready to paste; says so when it can't, as on a TV without a browser.
+  - `OpenLinkButton()`: Beside every QR code, on a TV, tablet or phone: the same page opened here, without a second device to scan it with.
+  - `openLinkLabel()`
+  - `googleCodeLink()`: Google's page for approving a device's [code].
+  - `shownLink()`: An address as people read it: no "https://", and none of the code that follows a "?".
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
 - `PageCards.kt`
@@ -284,6 +311,12 @@ to change a line, change the KDoc.
 - `ProfileEditorTabs.kt`
   - `ProfileEditorTab`
   - `ProfileEditorTabs()`
+- `PromoTile.kt`
+  - `PromoTile()`: A see-through tile of the promo art, for the setup's pages and pop-ups; highlighted it is lit and edged in the slogan's colours.
+  - `PromoChoice()`: One answer as a wide [PromoTile]: a plain [icon], the answer in bold and, under it, [note]: what it does.
+  - `PROMO_PANEL`: The promo art's panel, for the windows of the setup and Setup Sync.
+  - `PROMO_EDGE`
+  - `PROMO_TEXT`
 - `RefreshFilterChip.kt`
   - `RefreshFilterChip()`
 - `RewatchMarker.kt`
@@ -292,10 +325,14 @@ to change a line, change the KDoc.
   - `RewatchPromptOverlay()`: The rewatch question, drawn above whatever is on screen.
 - `ScrollEdgeFade.kt`
   - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
-  - `rowEdgeFade()`: A row's cards fade out where they run past its edges instead of being cut off, on each side that has more.
+  - `rowEdgeFade()`: The same for a row that is not lazy: put it before the row's `horizontalScroll`.
+  - `pageRowFade()`: [rowEdgeFade] for a page's cards, which run to the edge of the screen: none on an upright phone, whose rows run off it, as phone apps' do.
+  - `textEndFade()`: A single line of text that runs past its room fades out at its end, while [runsOn].
   - `listTopFade()`: The same fade for a grid.
-  - `listEdgeFade()`: The same for a long text or list with nothing else at its foot (lyrics): its last line fades out instead of being cut in half.
+  - `listEdgeFade()`: [listEdgeFade] for a short grid that a finger scrolls.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
+  - `scrollArrowRoomDown()`
+  - `clearOfFades()`: The items in full view and out of the fades ([fade], in pixels) at the edges with more behind them: where a highlight that the code moves may rest.
   - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
   - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.
 - `SelectedTabFocus.kt`
@@ -325,6 +362,7 @@ to change a line, change the KDoc.
 - `SkinSurfaces.kt`
   - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
   - `skinPanel()`: The body of a panel: clipped to [shape], filled and edged as the theme draws panels.
+  - `darkGlassPanel()`: A pop-up as dark, see-through glass over the blurred page, like the side menu with its blur on.
   - `skinCard()`: A card or tile in a page: clipped to [shape] and filled with [fill], with the theme's light edge.
   - `skinPanelAround()`: The [skinPanel] of a list in its page (the guide's), drawn [out] around it: the list itself keeps its place and size.
   - `drawFocusGlow()`: The glow round a highlighted card, as rings that fade outwards: nothing is blurred.
@@ -343,6 +381,9 @@ to change a line, change the KDoc.
   - `SourceChipStatus`
   - `SourceChipItem`
   - `SourceStatusFilterChip()`
+- `StartScrim.kt`
+  - `startScrim()`: Shades a picture sideways for the words on it: 0 is the page's start, 1 its end.
+  - `fadeSide()`: Fades what is drawn away over [length] pixels at the page's start or [end]; the caller draws on its own layer.
 - `StartupLoadingPolicy.kt`
   - `StartupDestination`
   - `startupDestinationForRoute()`
@@ -359,7 +400,7 @@ to change a line, change the KDoc.
   - `StreamImportedBadgeChip()`
 - `Synopsis.kt`
   - `SynopsisDescription()`
-  - `SynopsisOverlay()`
+  - `SynopsisOverlay()`: The whole of a description, over the page.
 - `ThemeGlow.kt`
   - `dimGlow()`: Home's Apps-row glow: a dim version of the Live TV guide's glow in colours [a] and [b].
   - `ProfileGlowBackground()`: The profile picker's background: the Apps-row glow in [color] (a profile's colour), fading between colours.
@@ -376,8 +417,55 @@ to change a line, change the KDoc.
   - `computeSlotTops()`
   - `visibleSlotRangeFromTops()`
   - `tvReorderDisabledFocusBorder()`
+- `VisibleFocusIndices.kt`
+  - `rememberVisibleFocusIndices()`: Which items are on screen, for a row's focus restorer.
+- `WatchQueueLine.kt`
+  - `rememberWatchQueue()`: The queue of films and shows: this device's, or on a phone connected to a TV, the TV's.
+  - `rememberQueueAction()`: "Add to Queue" for [title], or "Remove from Queue" while it (or, for a show, an episode of it) waits there; and what it does.
+  - `WatchQueueLine()`: The queue's row in a film's or show's menu; none for what the queue can't hold (null).
 - `WatchedMarker.kt`
   - `WatchedMarker()`
+- `ArtworkBackgroundPainter.kt`
+  - `ArtworkBackgroundPainter`
+  - `shaderOver()`
+  - `createEdgeTexture()`
+- `ArtworkBackgroundSpec.kt`
+  - `ArtworkBackgroundSpec`
+- `ArtworkControlColor.kt`
+  - `CONTROL_ALPHA`
+  - `artworkControlColor()`
+  - `artworkContainerColor()`
+  - `artworkTabColor()`
+- `ArtworkGlass.kt`
+  - `LocalArtworkGlass`
+  - `ArtworkGlass`
+  - `artworkGlass()`
+- `ArtworkGlassRenderer.kt`
+  - `renderGlass()`
+- `ArtworkGrid.kt`
+  - `ArtworkPicture`
+  - `ArtworkGrid`
+  - `sample()`
+  - `linearChannel()`
+  - `luminance()`
+  - `toLinear()`
+  - `toSrgb()`
+- `ArtworkPalette.kt`
+  - `GRID_WIDTH`
+  - `GRID_HEIGHT`
+  - `EDGE_WIDTH`
+  - `EDGE_HEIGHT`
+  - `OPAQUE`
+  - `ArtworkPalette`
+  - `ArtworkOpening`
+  - `renderEdge()`
+  - `toByte()`
+  - `packColor()`
+  - `smoothStep()`
+- `ArtworkPaletteLoader.kt`
+  - `ArtworkPaletteLoader`
+- `ArtworkPaletteRenderer.kt`
+  - `ArtworkPaletteRenderer`
 - `PosterListPickerDialog.kt`
   - `PosterListPickerDialog()`
 - `PosterOptionsController.kt`
@@ -450,6 +538,8 @@ to change a line, change the KDoc.
 - `LongPressKeyTracker.kt`
   - `rememberLongPressKeyTracker()`
   - `LongPressKeyTracker`
+- `PageStartTextAlign.kt`
+  - `pageStartTextAlign()`: Keeps a line that is wider than its words at the page's own start: an English title on an Arabic page stands at the right, like the rest of the page.
 - `RawSvgPainter.kt`
   - `rememberRawSvgPainter()`: Loads a raw resource (typically an SVG) as a [Painter], rasterised at [targetSize].
 - `RecompositionHighlighter.kt`
@@ -577,6 +667,8 @@ to change a line, change the KDoc.
   - `SkinToneMixer`: Works out a theme's [SkinTone]s for one accent.
   - `readable()`
   - `hue()`: 0 to 360.
+  - `seenHue()`: The hue as the eye sees it (Oklab's), 0 to 360: evenly spread, where [hue] bunches the blues and greens.
+  - `pastelOf()`: This colour's hue at a Material [chroma] and [tone]; a colour with little hue of its own gets less of it.
   - `isGrey()`: White, black, or too grey to have a hue worth using.
 - `SpacingTokens.kt`
   - `NuvioScreenSpacing`
@@ -615,7 +707,7 @@ to change a line, change the KDoc.
   - `UserTheme`: A theme someone made.
   - `ReadTheme`: What reading a file gave: the [theme], and the settings in it that were left out or pulled into range.
   - `ThemeFile`
-  - `ToneWords`: Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`.
+  - `ToneWords`: Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `pastel(36, 80)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`.
 - `Type.kt`
   - `DMSansFamily`
   - `InterFamily`
@@ -665,6 +757,8 @@ to change a line, change the KDoc.
   - `realtimeUrl()`
 - `SafeApiCall.kt`
   - `safeApiCall()`
+- `SharedHttp.kt`
+  - `SharedHttp`: The one client every ordinary request is built from: features share its connections, threads and security set-up instead of each keeping their own, and keep...
 - `SourceNetworkRecovery.kt`
   - `SourceNetworkRecovery`: App-scoped recovery signal for metadata; ordinary VPN traffic polls are deliberately ignored.
   - `SourceNetworkRecoveryState`: Keep initial/duplicate callbacks and unverified Android VPN interfaces from triggering retries.
@@ -675,8 +769,12 @@ to change a line, change the KDoc.
 
 - `AppLocaleContext.kt`
   - `withAppLocale()`: Resolves this context against the app's own language setting.
+  - `useAppLocaleForFormats()`: Dates and numbers in the app's own language too.
+  - `languageOnly()`: [locale] and nothing else: what isn't set keeps following the system.
 - `AppLogo.kt`
   - `readAppLogoBytes()`: The launcher logo as a PNG for the web-config pages, or null when it can't be drawn.
+- `BoundedCache.kt`
+  - `boundedCache()`: A map for keeping answers in memory, safe from any thread: past [most] entries the one used longest ago goes.
 - `EpisodeReleaseDateParser.kt`
   - `parseEpisodeReleaseLocalDate()`: Converts timestamped episode releases into the viewer's local calendar date.
   - `isEpisodeReleaseAired()`: Returns whether a known release has been reached.

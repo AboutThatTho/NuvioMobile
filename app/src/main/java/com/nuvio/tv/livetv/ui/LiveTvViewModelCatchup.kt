@@ -32,12 +32,22 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.buffer
 
+/** Whether a past show is still waiting to start (see [playCatchup]). */
+val LiveTvViewModel.replayWaiting: Boolean get() = waitingReplay?.isActive == true
+
+/** Something else was picked, or the player was left, before the past show could start. */
+fun LiveTvViewModel.cancelWaitingReplay() {
+    waitingReplay?.cancel()
+    waitingReplay = null
+}
+
 /** Plays [program] from the archive, starting [offsetMs] into it. */
 fun LiveTvViewModel.playCatchup(channel: LiveChannel, program: EpgProgram, offsetMs: Long = 0L): Boolean {
     if (program.channelNameSchedule != null) return false
     val catchup = channel.catchup ?: return false
     val now = System.currentTimeMillis()
     if (!CatchupUrlBuilder.isAvailable(catchup, program.startMs, now)) return false
+    cancelWaitingReplay()
     channel.stalkerRef?.let { live ->
         // Portal archive identifiers refer to whole programmes, not Xtream timestamps.
         val programmeId = program.providerProgramId?.takeIf { it.isNotBlank() } ?: return false
@@ -62,8 +72,11 @@ fun LiveTvViewModel.playCatchup(channel: LiveChannel, program: EpgProgram, offse
         return startCatchup(channel, catchup, program, offsetMs, knownZone)
     }
     if (Regex("""/(?:live/)?[^/]+/[^/]+/\d+(\.[a-z0-9]+)?(\?.*)?$""", RegexOption.IGNORE_CASE).containsMatchIn(channel.url)) {
-        viewModelScope.launch {
+        val playingBefore = playback.playingChannel?.key
+        waitingReplay = viewModelScope.launch {
             val tz = kotlinx.coroutines.withTimeoutOrNull(ZONE_WAIT_MS) { repository.learnServerZone(channel) }
+            // Another channel was started meanwhile (from Sports, say), or playback was stopped: that wins.
+            if (playback.playingChannel?.key != playingBefore) return@launch
             startCatchup(channel, catchup, program, offsetMs, tz ?: playlistZones.value[channel.sourceId]?.takeIf { it.isNotBlank() })
         }
         return true
@@ -224,6 +237,7 @@ fun LiveTvViewModel.watchFromStart(channel: LiveChannel): Boolean {
         return currentProgram(channel.key)?.let { playCatchup(channel, it, 0L) } ?: false
     }
     val rec = recorder.activeFor(channel.key) ?: return false
+    cancelWaitingReplay()
     if (playback.playingChannel?.key != channel.key) preview(channel)
     playback.playFromRecording(recorder.playlistFile(rec), fromStart = true)
     return true
@@ -286,6 +300,7 @@ fun LiveTvViewModel.seekCatchupTo(offsetMs: Long) {
     }
 }
 fun LiveTvViewModel.backToLive(channel: LiveChannel) {
+    cancelWaitingReplay()
     _catchup.value = null
     playback.play(channel)
 }

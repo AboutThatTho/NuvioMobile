@@ -1,5 +1,9 @@
 package com.nuvio.tv.youtube
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.openLinkLabel
+import com.nuvio.tv.ui.components.openLink
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -33,15 +37,16 @@ import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
-internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
+internal fun SignInPanel(account: YouTubeAccountState, onReturn: () -> Unit, onCancel: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val qr = remember(account.activateLink) {
         account.activateLink?.let { link ->
             runCatching { QrCodeGenerator.generate(link, 480, margin = 1).asImageBitmap() }.getOrNull()
         }
     }
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Code boxes and a tappable link on a phone, no QR
+    if (com.nuvio.tv.mobile.rememberIsMobileView() || com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // YouTube's page opens by itself on a phone, no QR
         Box(Modifier.fillMaxSize(), Alignment.Center) {
-            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.nutube_sign_in_title), stringResource(R.string.nutube_phone_code_hint, account.url), account.url, account.activateLink, account.code.orEmpty(), stringResource(R.string.nutube_waiting_approval), stringResource(R.string.action_cancel), onCancel)
+            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.nutube_sign_in_title), "YouTube", account.activateLink, account.code.orEmpty(), account.approved, onReturn, onCancel)
         }
         return
     }
@@ -59,8 +64,11 @@ internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
                     color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary
                 )
                 Text(account.code.orEmpty(), style = androidx.tv.material3.MaterialTheme.typography.displaySmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary)
-                Text(stringResource(R.string.nutube_waiting_approval), style = androidx.tv.material3.MaterialTheme.typography.bodyMedium, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary)
-                TabChip(stringResource(R.string.action_cancel), selected = false, onClick = onCancel)
+                Text(stringResource(if (account.approved) R.string.qr_login_signing_in else R.string.nutube_waiting_approval), style = androidx.tv.material3.MaterialTheme.typography.bodyMedium, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary)
+                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                    TabChip(stringResource(R.string.action_cancel), selected = false, onClick = onCancel)
+                    account.activateLink?.let { link -> TabChip(openLinkLabel(account.url), selected = false, onClick = { context.openLink(link, account.code) }) }
+                }
             }
         }
     }
@@ -88,7 +96,10 @@ internal fun SuggestionRow(
             color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary,
             modifier = Modifier.padding(start = CARD_EDGE)
         )
+        val wordRow = rememberLazyListState()
         androidx.compose.foundation.lazy.LazyRow(
+            modifier = Modifier.rowEdgeFade(wordRow),
+            state = wordRow,
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = CARD_EDGE),
             horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
         ) {

@@ -28,7 +28,6 @@
     <string name="music_p2_shuffle">"Bland"</string>
     <string name="music_p2_stop">"Stopp"</string>
     <string name="music_p2_this_device">"Denne enheten"</string>
-    <string name="music_p2_up_next">"Neste"</string>
     <string name="music_p2_waiting_for_approval">"Venter på godkjenning…"</string>
     <string name="music_p2_downloading_pct">"Laster ned · %1$d%%"</string>
     <string name="music_p2_connected_as">"Tilkoblet som %1$s"</string>
@@ -37,7 +36,6 @@
     <string name="music_gemini_cancel">"Avbryt"</string>
     <string name="music_gemini_playlists">"Spillelister"</string>
     <string name="music_integrations_connected_to">"Koblet til %1$s"</string>
-    <string name="music_integrations_playlist_link">"Spillelistelenke"</string>
     <string name="music_integrations_username">"Brukernavn"</string>
     <string name="music_integrations_password">"Passord"</string>
     <string name="music_server">"Server"</string>
@@ -114,7 +112,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Musikkilder"</string>
-    <string name="music_integrations_spotify">"Spotify-spillelister"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Logg inn"</string>
     <string name="music_account_sign_out">"Logg ut"</string>
@@ -152,7 +149,6 @@
     <string name="music_p2_download_rest">"Last ned resten"</string>
     <string name="music_p2_download_this_track">"Last ned sporet"</string>
     <string name="music_p2_drive">"Disk"</string>
-    <string name="music_p2_exit_canvas">"Lukk video"</string>
     <string name="music_p2_featured">"Utvalgt"</string>
     <string name="music_p2_finding_the_tv_s_network">"Finner TV-ens nettverksadresse…"</string>
     <string name="music_p2_google_drive_connected">"Google Disk er tilkoblet"</string>
@@ -191,7 +187,7 @@
     <string name="music_p2_popular">"Populært"</string>
     <string name="music_p2_preparing">"Klargjør…"</string>
     <string name="music_p2_previous">"Forrige"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Start sangradio"</string>
     <string name="music_p2_refresh_youtube_music">"Oppdater YouTube Music"</string>
     <string name="music_p2_refreshing">"Oppdaterer..."</string>
     <string name="music_p2_repeat_all">"Gjenta alle"</string>
@@ -272,19 +268,16 @@
     <string name="music_integrations_setup_webdav">"Sett opp WebDAV"</string>
     <string name="music_integrations_add_source">"Legg til en kilde"</string>
     <string name="music_integrations_lastfm_username">"Last.fm-brukernavn"</string>
-    <string name="music_integrations_or_import">"Eller importer en offentlig spilleliste"</string>
     <string name="music_integrations_close">"Lukk integrasjoner"</string>
     <string name="music_integrations_addons_help">"Legg til tillegg i BitChord-stil for å søke i katalogene deres."</string>
-    <string name="music_integrations_spotify_sign_in_help">"TV-en åpner Spotifys ekte innloggingsside. Øktkapselen lagres kryptert på denne TV-en."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Du logger inn på Spotifys egen side. Nuvio ser aldri passordet ditt."</string>
+    <string name="music_spotify_synced">"Spillelister: %1$d · Sanger du liker: %2$d"</string>
+    <string name="music_spotify_both_ways">"Sanger du liker eller slutter å like i Nuvio, endres også på Spotify, og omvendt."</string>
     <string name="music_integrations_link_navidrome">"Koble til Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Logg inn med Last.fm-kontoen for å scrobble."</string>
     <string name="music_integrations_relink">"Koble på nytt"</string>
-    <string name="music_integrations_import_playlist">"Importer spilleliste"</string>
-    <string name="music_integrations_paste_spotify_link">"Lim inn en lenke til en Spotify-spilleliste først."</string>
     <string name="music_integrations_lastfm_password">"Last.fm-passord"</string>
     <string name="music_integrations_webdav_help">"Strøm en musikkmappe fra egen server."</string>
-    <string name="music_integrations_importing">"Importerer…"</string>
-    <string name="music_integrations_import_failed">"Kunne ikke importere spillelisten."</string>
     <string name="music_integrations_navidrome_help">"Koble til en Navidrome-/Subsonic-musikkserver."</string>
     <string name="music_integrations_log_in">"Logg inn"</string>
     <string name="music_integrations_turn_scrobbling_on">"Slå på scrobbling"</string>
@@ -295,7 +288,7 @@
     <string name="music_integrations_open_navidrome">"Åpne Navidrome"</string>
     <string name="music_integrations_open_webdav">"Åpne WebDAV"</string>
     <string name="music_link_with_phone">"Koble til med telefonen"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import av spillelister og egen server."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, import av spillelister og egen server."</string>
     <string name="music_settings_detail_radio">"Starter en radiomiks når køen er slutt."</string>
     <string name="music_settings_detail_skip_silence">"Hopper over lange stille partier i et spor."</string>
     <string name="music_account_scan_or_go">"Skann koden med telefonen, eller gå til %1$s og skriv inn:"</string>
@@ -417,6 +410,7 @@
     <string name="music_spotify_cursor_off_hint">"Pekeren er av. Trykk Tilbake eller Avbryt."</string>
     <string name="music_spotify_dpad_hint">"Styrekrysset flytter pekeren · OK klikker · Tilbake skjuler den"</string>
     <string name="music_spotify_waiting">"Venter på Spotify-innlogging."</string>
+    <string name="music_spotify_not_google">"Google-innlogging virker ikke her. Bruk Spotify-e-posten din."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Last ned alle (.zip)"</string>
     <string name="music_share_footer">"Bare enheter på dette nettverket kan åpne siden. Stopp delingen fra TV-en for å lukke den."</string>
@@ -440,9 +434,6 @@
     <string name="music_integrations_signed_out">"Logget ut av Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Innlogget som %1$s. Scrobbling er på."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm avviste innloggingen."</string>
-    <string name="music_integrations_reading_playlist">"Leser spillelisten…"</string>
-    <string name="music_integrations_matched_tracks">"Fant %1$d av %2$d spor…"</string>
-    <string name="music_integrations_imported_tracks">"Importerte %1$d av %2$d spor til «%3$s»."</string>
     <string name="music_search_no_match">"Ingen treff på \"%1$s\". Prøv en annen skrivemåte."</string>
     <string name="music_search_top_result">"BESTE TREFF"</string>
     <string name="music_local_open_phone">"Åpne %1$s på telefonen"</string>
@@ -493,7 +484,6 @@
     <string name="music_navidrome_playlist_failed">"Kunne ikke laste inn spillelisten."</string>
     <string name="music_navidrome_connect_failed">"Kunne ikke koble til."</string>
     <string name="music_youtube_music_busy">"YouTube Music er opptatt; venter 20 sekunder."</string>
-    <string name="music_youtube_music_limited">"YouTube Music begrenser forespørsler midlertidig. Vent noen minutter og synkroniser igjen. Sporene som allerede er lagt til, er trygge."</string>
     <string name="music_optional">"valgfritt"</string>
     <string name="music_err_addon_manifest">Kunne ikke lese manifestet til tillegget.</string>
     <string name="music_err_addon_url">Det er ikke en gyldig tilleggs-URL.</string>

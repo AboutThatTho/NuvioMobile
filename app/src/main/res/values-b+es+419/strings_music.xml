@@ -27,7 +27,6 @@
     <string name="music_p2_retry_download">"Reintentar descarga"</string>
     <string name="music_p2_shuffle">"Aleatorio"</string>
     <string name="music_p2_stop">"Detener"</string>
-    <string name="music_p2_up_next">"A continuación"</string>
     <string name="music_p2_waiting_for_approval">"Esperando aprobación…"</string>
     <string name="music_p2_downloading_pct">"Descargando · %1$d%%"</string>
     <string name="music_p2_connected_as">"Conectado como %1$s"</string>
@@ -36,7 +35,6 @@
     <string name="music_gemini_cancel">"Cancelar"</string>
     <string name="music_integrations_username">"Nombre de usuario"</string>
     <string name="music_integrations_password">"Contraseña"</string>
-    <string name="music_integrations_importing">"Importando…"</string>
     <string name="music_server">"Servidor"</string>
     <string name="music_connecting">"Conectando…"</string>
     <string name="music_webdav_connect_button">"Conectar"</string>
@@ -103,7 +101,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Fuentes de música"</string>
-    <string name="music_integrations_spotify">"Playlists de Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Iniciar sesión"</string>
     <string name="music_account_sign_out">"Cerrar sesión"</string>
@@ -140,7 +137,6 @@
     <string name="music_p2_download_rest">"Descargar el resto"</string>
     <string name="music_p2_download_this_track">"Descargar esta pista"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_exit_canvas">"Salir del lienzo"</string>
     <string name="music_p2_featured">"Destacado"</string>
     <string name="music_p2_finding_the_tv_s_network">"Buscando la dirección de red del televisor…"</string>
     <string name="music_p2_google_drive_connected">"Google Drive conectado"</string>
@@ -173,7 +169,7 @@
     <string name="music_p2_play_a_track_to_see">"Reproduce una pista para ver su letra."</string>
     <string name="music_p2_preparing">"Preparando…"</string>
     <string name="music_p2_previous">"Anterior"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Iniciar radio de la canción"</string>
     <string name="music_p2_refresh_youtube_music">"Actualizar YouTube Music"</string>
     <string name="music_p2_refreshing">"Actualizando…"</string>
     <string name="music_p2_repeat">"Repetir"</string>
@@ -239,15 +235,10 @@
     <string name="music_integrations_add_source">"Agregar una fuente"</string>
     <string name="music_integrations_lastfm_username">"Usuario de Last.fm"</string>
     <string name="music_integrations_connected_to">"Conectado a %1$s"</string>
-    <string name="music_integrations_or_import">"O importa una playlist pública"</string>
-    <string name="music_integrations_playlist_link">"Enlace de la playlist"</string>
     <string name="music_integrations_close">"Cerrar integraciones"</string>
     <string name="music_integrations_link_navidrome">"Conectar Navidrome"</string>
     <string name="music_integrations_relink">"Volver a vincular"</string>
-    <string name="music_integrations_import_playlist">"Importar playlist"</string>
-    <string name="music_integrations_paste_spotify_link">"Pega primero un enlace de playlist de Spotify."</string>
     <string name="music_integrations_lastfm_password">"Contraseña de Last.fm"</string>
-    <string name="music_integrations_import_failed">"No se pudo importar la playlist."</string>
     <string name="music_integrations_navidrome_help">"Conecta un servidor de música Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Iniciar sesión"</string>
     <string name="music_integrations_turn_scrobbling_on">"Activar scrobbling"</string>
@@ -345,6 +336,7 @@
     <string name="music_spotify_loading">"Cargando Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Cursor apagado. Presiona Atrás o Cancelar."</string>
     <string name="music_spotify_waiting">"Esperando el inicio de sesión en Spotify."</string>
+    <string name="music_spotify_not_google">"El acceso con Google no funciona aquí. Usa tu correo de Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Descargar todo (.zip)"</string>
     <string name="music_share_track_count_on_device">"%1$s en %2$s"</string>
@@ -366,9 +358,6 @@
     <string name="music_integrations_signed_out">"Se cerró la sesión de Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Sesión iniciada como %1$s. El scrobbling está activado."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm rechazó el inicio de sesión."</string>
-    <string name="music_integrations_reading_playlist">"Leyendo playlist…"</string>
-    <string name="music_integrations_matched_tracks">"%1$d de %2$d pistas encontradas…"</string>
-    <string name="music_integrations_imported_tracks">"Se importaron %1$d de %2$d pistas a “%3$s”."</string>
     <string name="music_search_top_result">"RESULTADO SUPERIOR"</string>
     <string name="music_search_show_all">"Mostrar todo"</string>
     <string name="music_local_open_phone">"En tu teléfono, abre %1$s"</string>
@@ -443,12 +432,14 @@
     <string name="music_sources_lossless_only">"Esta fuente solo se usa en una salida compatible con audio sin pérdidas."</string>
     <string name="music_sources_skipped">"Esta fuente se omite en la búsqueda y la reproducción."</string>
     <string name="music_integrations_addons_help">"Agrega addons estilo BitChord para buscar en sus catálogos."</string>
-    <string name="music_integrations_spotify_sign_in_help">"El televisor abre la página real de inicio de sesión de Spotify. La cookie de sesión queda cifrada en este televisor."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Inicias sesión en la página de Spotify. Nuvio nunca ve tu contraseña."</string>
+    <string name="music_spotify_synced">"Playlists: %1$d · Canciones que te gustan: %2$d"</string>
+    <string name="music_spotify_both_ways">"Las canciones a las que les das o quitas me gusta en Nuvio también cambian en Spotify, y viceversa."</string>
     <string name="music_integrations_lastfm_help">"Inicia sesión con tu cuenta de Last.fm para hacer scrobbling."</string>
     <string name="music_integrations_webdav_help">"Reproduce una carpeta de música desde tu propio servidor."</string>
     <string name="music_integrations_lastfm_privacy">"Tu contraseña se envía una vez a Last.fm y nunca se guarda. Solo la clave de sesión queda en este televisor."</string>
     <string name="music_integrations_lastfm_unavailable">"El inicio de sesión de Last.fm no está configurado en esta versión."</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, importación de playlists y tu propio servidor."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, importación de playlists y tu propio servidor."</string>
     <string name="music_account_scan_or_go">"Escanea el código con tu teléfono o ve a %1$s e ingresa:"</string>
     <string name="music_settings_unsupported">"No compatible con este dispositivo; se recuerda la elección."</string>
     <string name="music_account_follow_google">"Tus Me gusta, playlists e Inicio personalizado seguirán la misma cuenta de Google que usas para YouTube en este televisor."</string>
@@ -496,7 +487,6 @@
     <string name="music_drive_no_refresh">"Google no devolvió un token de actualización. Intenta conectarlo de nuevo."</string>
     <string name="music_drive_removed">"Se quitó el acceso a Google Drive. Conéctalo de nuevo."</string>
     <string name="music_phone_lastfm_signed_in">"Sesión iniciada en Last.fm como %1$s. El scrobbling está activado."</string>
-    <string name="music_youtube_music_limited">"YouTube Music está limitando las solicitudes temporalmente. Espera unos minutos y sincroniza de nuevo. Las pistas ya agregadas están a salvo."</string>
     <string name="music_err_addon_manifest">No se pudo leer el manifiesto del addon.</string>
     <string name="music_err_addon_url">Esa no es una URL de addon válida.</string>
     <string name="music_err_addon_bitchord">Este addon exige la verificación de la app BitChord, que Nuvio no puede ofrecer.</string>

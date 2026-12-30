@@ -10,4 +10,7 @@
     <string name="pip_size_small">Malé</string>
     <string name="pip_size_medium">Střední</string>
     <string name="pip_size_large">Velké</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Přehrávané video přejde do malého okna, když ho opustíte, nebo jen svým tlačítkem.</string>
+    <string name="pip_mode_button">Jen tlačítkem</string>
 </resources>

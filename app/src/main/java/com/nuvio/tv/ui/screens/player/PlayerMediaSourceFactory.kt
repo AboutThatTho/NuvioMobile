@@ -57,6 +57,7 @@ import java.net.SocketTimeoutException
 import java.net.URLDecoder
 import java.util.Base64
 import java.util.Locale
+import com.nuvio.tv.youtube.NuTubeSabr
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 
@@ -242,7 +243,8 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
                     useLongReadTimeout = isLoopbackUrl(url),
                 ),
             )
-            if (isHls) HlsParameterSetInitDataSource.Factory(adaptiveFactory) else adaptiveFactory
+            // Fork: the playlists and first pieces read already (EarlyVideo.kt).
+            if (isHls) HlsParameterSetInitDataSource.Factory(com.nuvio.tv.core.player.EarlyVideo.inFrontOf(adaptiveFactory, url, sanitizedHeaders)) else adaptiveFactory
         } else {
             PlayerPlaybackNetworking.createDataSourceFactory(context, sanitizedHeaders)
         }
@@ -314,7 +316,7 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         } else if (stalkerMediaPolicy == null && directLoopback) {
             PlayerPlaybackNetworking.createHttpDataSourceFactory(sanitizedHeaders, useLongReadTimeout = true)
         } else if (!isHls && !isDash && RedirectPinningDataSource.isHttpUrl(url)) {
-            RedirectPinningDataSource.Factory(
+            com.nuvio.tv.core.player.EarlyVideo.networkFor(url, sanitizedHeaders) ?: RedirectPinningDataSource.Factory(
                 upstream = httpDataSourceFactory,
                 requestedUrl = url,
                 requestHeaders = sanitizedHeaders
@@ -324,7 +326,9 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         }
         val progressiveUpstreamFactory: DataSource.Factory =
             RedirectReportingDataSource.Factory(
-                networkProgressiveFactory, url,
+                // Fork: the first seconds the title page read already (EarlyVideo.kt).
+                if (isHls || isDash || stalkerMediaPolicy != null) networkProgressiveFactory
+                else com.nuvio.tv.core.player.EarlyVideo.inFrontOf(networkProgressiveFactory, url, sanitizedHeaders), url,
                 startupTrace = if (isHls || isDash) null else startupTrace
             ) { resolvedUrl ->
                 onStreamRedirected?.invoke(url, resolvedUrl)
@@ -396,10 +400,16 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
         }
         val forceDefaultFactory = customExtractorsFactory != null || customSubtitleParserFactory != null
 
+        // A nuTube video that streams by SABR has only its captions at its address.
+        fun withSabr(source: () -> MediaSource) = NuTubeSabr.source(
+            url, mediaItem, PlayerPlaybackNetworking.createHttpDataSourceFactory(sanitizedHeaders, readTimeoutMs = NuTubeSabr.READ_TIMEOUT_MS),
+            addedSubtitles = subtitleConfigurations.isNotEmpty(), others = { com.nuvio.tv.youtube.NuTubeStartSource.of(url, source()) }
+        )
+
         // Sidecar subtitles are more reliable through DefaultMediaSourceFactory.
         if (subtitleConfigurations.isNotEmpty()) {
             return wrapAudioDelay(
-                mediaSource = defaultFactory.createMediaSource(mediaItem),
+                mediaSource = withSabr { defaultFactory.createMediaSource(mediaItem) },
                 audioDelayUsProvider = audioDelayUsProvider
             )
         }
@@ -410,11 +420,11 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
                 .setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
                 .apply { drmSessionManager?.let { manager -> setDrmSessionManagerProvider { manager } } }
                 .createMediaSource(mediaItem)
-            isDash && !forceDefaultFactory -> DashMediaSource.Factory(httpDataSourceFactory)
+            isDash && !forceDefaultFactory -> withSabr { DashMediaSource.Factory(httpDataSourceFactory)
                 .setLoadErrorHandlingPolicy(loadErrorHandlingPolicy)
                 .apply { drmSessionManager?.let { manager -> setDrmSessionManagerProvider { manager } } }
-                .createMediaSource(mediaItem)
-            else -> defaultFactory.createMediaSource(mediaItem)
+                .createMediaSource(mediaItem) }
+            else -> withSabr { defaultFactory.createMediaSource(mediaItem) }
         }
         return wrapAudioDelay(mediaSource = mediaSource, audioDelayUsProvider = audioDelayUsProvider)
     }
@@ -1129,6 +1139,7 @@ internal class PlayerMediaSourceFactory(private val context: Context) {
             if (!url.startsWith("http://", ignoreCase = true) && !url.startsWith("https://", ignoreCase = true)) {
                 return@withContext null
             }
+            HlsParameterSetInitDataSource.videoFiles[url]?.let { return@withContext it }
             val sanitizedHeaders = sanitizeHeaders(headers)
             val probeClient = PlayerPlaybackNetworking.createHttpClient(defaultHeaders = sanitizedHeaders)
             val methods = listOf("HEAD", "GET")

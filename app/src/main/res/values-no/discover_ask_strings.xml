@@ -96,7 +96,7 @@
     <string name="discover_ai_groq_line">Veldig rask, gratis i starten, mindre presise forslag</string>
     <string name="discover_ai_chatgpt_line">GPT. Betaling etter bruk, veldig billig, de beste forslagene</string>
     <string name="discover_ai_claude_line">Anthropic. Betaling etter bruk</string>
-    <string name="discover_ai_stored_lead">«Oppdagelse» bruker din egen nøkkel. Den lagres kryptert på denne boksen og synkroniseres ikke til kontoen din.</string>
+    <string name="discover_ai_stored_lead">«Oppdagelse» bruker din egen nøkkel. Den lagres kryptert på denne enheten og synkroniseres ikke til kontoen din.</string>
     <string name="discover_ai_add_title">Legg til eller endre %1$s-nøkkelen din</string>
     <string name="discover_ai_step_1">Skann dette med telefonen</string>
     <string name="discover_ai_step_2">Følg lenken for å få en nøkkel</string>

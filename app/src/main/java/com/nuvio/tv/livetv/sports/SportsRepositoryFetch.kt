@@ -84,25 +84,26 @@ internal fun SportsRepository.applyTsdbIndex(raw: String): Boolean {
     _listingSourceLeagues.value = SportsCatalog.all.filter(SportsEventListings::hasSourceChoice)
         .mapTo(HashSet()) { it.id }.apply { addAll(tsdbAlias.keys) }
     SportsCatalog.setExtra(list.filterNot { it.alias }.map { it.league })
+    _extraVersion.update { it + 1 }
     return true
 }
 /**
  * A league's games for the three days around today: one request for the whole range; if the
  * feed won't take that, one request per day; failing that, whatever day the feed picks.
  */
-internal suspend fun SportsRepository.fetchScoreboard(l: League, @Suppress("UNUSED_PARAMETER") from: String, @Suppress("UNUSED_PARAMETER") to: String, days: List<String>): List<String> {
+internal suspend fun SportsRepository.fetchScoreboard(l: League, @Suppress("UNUSED_PARAMETER") from: String, @Suppress("UNUSED_PARAMETER") to: String, days: List<String>, answered: MutableSet<String>): List<String> {
     // ESPN turns down a range of days ("20261019-20261021": HTTP 400, in every league), so
     // a day at a time (the ESPN check in nuvio-data showed it). The days are independent
     // requests, so they go out together: the wait is one round trip, not three.
     val firstError = java.util.concurrent.atomic.AtomicReference<Throwable?>(null)
     val singles = if (smallMemory || days.size < 2) days.mapNotNull { d ->
         scoreCheckpoint(l.id)
-        sportsCatching { feeds.scoreboardDayRaw(l, d) }.onFailure { firstError.compareAndSet(null, it) }.getOrNull()
+        sportsCatching { feeds.scoreboardDayRaw(l, d) }.onSuccess { answered += d }.onFailure { firstError.compareAndSet(null, it) }.getOrNull()
     } else kotlinx.coroutines.coroutineScope {
         days.map { d ->
             async(Dispatchers.IO) {
                 scoreCheckpoint(l.id)
-                sportsCatching { feeds.scoreboardDayRaw(l, d) }.onFailure { firstError.compareAndSet(null, it) }.getOrNull()
+                sportsCatching { feeds.scoreboardDayRaw(l, d) }.onSuccess { answered += d }.onFailure { firstError.compareAndSet(null, it) }.getOrNull()
             }
         }.awaitAll().filterNotNull()
     }
@@ -120,7 +121,7 @@ internal suspend fun SportsRepository.fetchScoreboard(l: League, @Suppress("UNUS
  * job being a few minutes behind, doesn't turn into a direct ESPN call for every one of the
  * ~150 leagues this covers, every few minutes.
  */
-internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>, now: Long, directProblem: String? = null): List<String>? {
+internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>, now: Long, directProblem: String? = null, answered: MutableSet<String>): List<String>? {
     scoreCheckpoint(l.id)
     // days = [yesterday, today, tomorrow]; today can go a little longer between shared
     // refreshes than the app would ask for it itself, edge days much longer still.
@@ -129,11 +130,12 @@ internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>,
     if (read?.unchanged == true) {
         if (leagueData.value[l.id] != null) return null
         feeds.forgetShared(l.id, "day")
-        return fetchViaSharedCache(l, days, now, directProblem)
+        return fetchViaSharedCache(l, days, now, directProblem, answered)
     }
     val found = read?.raws.orEmpty()
     val byDay = days.map { d -> d to found[d] }
     val have = byDay.mapNotNull { it.second }
+    byDay.forEach { (d, reply) -> if (reply != null) answered += d }
     val missing = byDay.filter { it.second == null }.map { it.first }
     if (missing.isEmpty()) return have
     val longStale = now - lastChecked(l.id, leagueData.value[l.id]) > 90 * MINUTE
@@ -141,7 +143,7 @@ internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>,
     var directWhy = directProblem
     val direct = if (directProblem == null && feeds.scoreboardRefusal(l, now) == null && (longStale || have.isEmpty())) missing.mapNotNull { d ->
         scoreCheckpoint(l.id)
-        sportsCatching { feeds.scoreboardDayRaw(l, d) }.onFailure { if (directWhy == null) directWhy = describe(it) }.getOrNull()
+        sportsCatching { feeds.scoreboardDayRaw(l, d) }.onSuccess { answered += d }.onFailure { if (directWhy == null) directWhy = describe(it) }.getOrNull()
     } else emptyList()
     val all = (have + direct).ifEmpty { feeds.spare.scoreboards(l.id, days, now, feeds::get) }
     if (all.isEmpty()) {
@@ -158,23 +160,24 @@ internal fun SportsRepository.fetchViaSharedCache(l: League, days: List<String>,
  * a schedule, not a live score), falling back to a direct day-at-a-time ESPN call only for a
  * day the cache hasn't reached yet, once this league's own week data has gone stale.
  */
-internal suspend fun SportsRepository.fetchWeekViaSharedCache(l: League, singleDays: List<String>, now: Long): List<String>? {
+internal suspend fun SportsRepository.fetchWeekViaSharedCache(l: League, singleDays: List<String>, now: Long, answered: MutableSet<String>): List<String>? {
     com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
     val read = feeds.espnSharedRead(l.id, "week", singleDays, now) { 6 * HOUR }
     if (read?.unchanged == true) {
         if (weekData.value[l.id] != null) return null
         feeds.forgetShared(l.id, "week")
-        return fetchWeekViaSharedCache(l, singleDays, now)
+        return fetchWeekViaSharedCache(l, singleDays, now, answered)
     }
     val found = read?.raws.orEmpty()
     val byDay = singleDays.map { d -> d to found[d] }
     val have = byDay.mapNotNull { it.second }
+    byDay.forEach { (d, reply) -> if (reply != null) answered += d }
     val missing = byDay.filter { it.second == null }.map { it.first }
     if (missing.isEmpty()) return have
     val longStale = now - lastChecked("wk|" + l.id, weekData.value[l.id]) > 8 * HOUR
     val direct = if (feeds.scoreboardRefusal(l, now) == null && (longStale || have.isEmpty())) missing.mapNotNull { d ->
         com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle()
-        sportsCatching { feeds.scoreboardDayRaw(l, d) }.getOrNull()
+        sportsCatching { feeds.scoreboardDayRaw(l, d) }.onSuccess { answered += d }.getOrNull()
     } else emptyList()
     return have + direct
 }

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_tv_list_channels_title">List channels</string>
+    <string name="live_tv_list_channels_title">List Channels</string>
     <string name="live_tv_list_channels_description">A list channel plays the titles of the lists you tick, one after another, like live TV. Shows play their next episode.</string>
     <string name="live_tv_list_channel_new">New List Channel</string>
-    <string name="live_tv_list_channel_edit">Edit list channel</string>
+    <string name="live_tv_list_channel_edit">Edit List Channel</string>
     <string name="live_tv_list_channel_name_hint">Channel name (optional)</string>
     <string name="live_tv_list_channel_lists_heading">Lists in this channel</string>
     <string name="live_tv_list_channel_loading_lists">Finding your lists…</string>
     <string name="live_tv_list_channel_no_lists">No lists found. Install an addon with catalogs, or make a collection.</string>
     <string name="live_tv_list_channel_save">Save</string>
-    <string name="live_tv_list_channel_delete">Delete channel</string>
+    <string name="live_tv_list_channel_delete">Delete Channel</string>
     <string name="live_tv_list_channel_none">No list channels yet</string>
     <string name="live_tv_list_channel_summary">%1$d lists</string>
     <string name="live_tv_list_finding">Finding a stream for %1$s…</string>

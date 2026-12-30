@@ -130,7 +130,9 @@ internal fun EpgDatabase.emptyOutNow() {
         if (i > 0) Thread.sleep(PURGE_PAUSE_MS)
         db.beginTransaction()
         try {
-            db.execSQL("DELETE FROM listings WHERE gid IN (${part.joinToString(",")})")
+            // Asked again here: one of them may have been picked in Assign EPG, and its
+            // listings stored, since the list above was made.
+            db.execSQL("DELETE FROM listings WHERE gid IN (SELECT gid FROM guide_ch WHERE gid IN (${part.joinToString(",")}) AND state = $EMPTIED)")
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()
@@ -170,6 +172,12 @@ internal fun EpgDatabase.clearUpLater() {
         }
     }.onFailure { clearUpQueued.set(false) }
 }
+/** A guide update is over: what its last read replaced is deleted in the background. */
+fun EpgDatabase.clearUpSoon() = clearUpLater()
+
+/** The clear-up [clearUpSoon] leaves for later, done now. For tests. */
+internal fun EpgDatabase.clearUpNow() = purgeDead()
+
 /**
  * Finishes any clearing up an earlier run was interrupted in. Only the quick part (marking
  * what an abandoned read left) happens now; the deleting happens in the background.

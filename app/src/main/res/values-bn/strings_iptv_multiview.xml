@@ -69,11 +69,11 @@
     <string name="iptv_multiview_error_gone">"এই স্ট্রিম পাওয়া যাচ্ছে না। অন্য চ্যানেল চেষ্টা করুন।"</string>
     <string name="iptv_multiview_error_provider_trouble">"প্রোভাইডারের সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।"</string>
     <string name="iptv_multiview_error_provider_failed">"প্রোভাইডার এই স্ট্রিম খুলতে পারেনি। আবার চেষ্টা করুন।"</string>
-    <string name="iptv_multiview_error_decode">"এই টিভি অন্যগুলোর সঙ্গে এই স্ট্রিম ডিকোড করতে পারে না। একটি প্যান সরান বা অন্য চ্যানেল বাছুন।"</string>
+    <string name="iptv_multiview_error_decode">"এই ডিভাইস অন্যগুলোর সঙ্গে এই স্ট্রিম ডিকোড করতে পারে না। একটি প্যান সরান বা অন্য চ্যানেল বাছুন।"</string>
     <string name="iptv_multiview_error_drm">"এই সুরক্ষিত চ্যানেল আনলক করা যায়নি। অন্য চ্যানেল চেষ্টা করুন।"</string>
     <string name="iptv_multiview_error_unreachable">"এই স্ট্রিমে পৌঁছানো যাচ্ছে না। সংযোগ দেখুন বা আবার চেষ্টা করুন।"</string>
     <string name="iptv_multiview_error_failed">"এই স্ট্রিম চালানো যায়নি। আবার চেষ্টা করুন বা অন্য চ্যানেল বাছুন।"</string>
     <string name="iptv_multiview_error_lost">"এই স্ট্রিমের সংযোগ বিচ্ছিন্ন হয়েছে। আবার চেষ্টা করুন বা অন্য চ্যানেল বাছুন।"</string>
-    <string name="iptv_multiview_error_start">"এই টিভি স্ট্রিমটি চালু করতে পারেনি। অন্য চ্যানেল চেষ্টা করুন।"</string>
+    <string name="iptv_multiview_error_start">"এই ডিভাইস স্ট্রিমটি চালু করতে পারেনি। অন্য চ্যানেল চেষ্টা করুন।"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
 </resources>

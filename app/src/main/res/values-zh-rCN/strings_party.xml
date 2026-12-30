@@ -75,5 +75,4 @@
     <string name="party_invite_scan">"用手机扫码加入"</string>
     <string name="party_invite_share">"或分享代码。好友可在任意 Nuvio 应用的“一起看”中输入。"</string>
     <string name="party_invite_qr">"一起看邀请二维码"</string>
-    <string name="party_phone_chat_note">"在手机上用此个人资料打开“一起看”即可聊天。"</string>
 </resources>

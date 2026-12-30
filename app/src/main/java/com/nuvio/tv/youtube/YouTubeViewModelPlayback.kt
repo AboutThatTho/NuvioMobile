@@ -37,7 +37,7 @@ fun YouTubeViewModel.prefetchFirstFeedVideo() {
     val first = (current.rows.asSequence().flatMap { it.items.asSequence() } + current.grid.asSequence())
         .firstOrNull { it.kind == YtKind.VIDEO && !it.isLive && it.videoId != null } ?: return
     val id = first.videoId ?: return
-    if (resolved[id]?.isFresh == true) return
+    if (hasLinks(id)) return
     lookupById(id, first.title, first.thumbnail)
 }
 /**
@@ -62,7 +62,7 @@ fun YouTubeViewModel.playById(
     } else if (startFromBeginning && durationMs > 0) {
         com.nuvio.tv.livetv.record.RecordingResume.save(context, contentId, 0L, durationMs)
     }
-    val lookup = lookupById(videoId, title, thumbnail)
+    val lookup = lookupById(videoId, title, thumbnail, wanted = true)
     NuTubeStart.hand(videoId, lookup)
     viewModelScope.launch { if (lookup.await().isSuccess) lastPlayedVideoId = videoId }
     try {
@@ -78,7 +78,7 @@ fun YouTubeViewModel.playById(
  */
 fun YouTubeViewModel.prefetch(item: YtItem) {
     val id = item.videoId ?: return
-    if (item.kind != YtKind.VIDEO || resolved[id]?.isFresh == true) return
+    if (item.kind != YtKind.VIDEO || hasLinks(item.lookupKey(id))) return
     cancelPrefetchLookup()
     prefetchJob?.cancel()
     prefetchJob = viewModelScope.launch {
@@ -101,8 +101,8 @@ internal fun YouTubeViewModel.cancelPrefetchLookup() {
 fun YouTubeViewModel.cancelPreview(item: YtItem) {
     val id = item.videoId ?: return
     if (item.kind != YtKind.VIDEO) return
-    if (_resolving.value == id || prefetchLookupId == id || resolved[id]?.isFresh == true) return
-    inflight.remove(id)?.cancel()
+    if (_resolving.value == id || prefetchLookupId == id || resolved[item.lookupKey(id)]?.isFresh == true) return
+    inflight.remove(item.lookupKey(id))?.result?.cancel()
 }
 /**
  * Picks what plays after [currentVideoId] ahead of time, and starts looking up its stream, so the
@@ -164,7 +164,7 @@ fun YouTubeViewModel.playNext(currentVideoId: String, onReady: (YtPlayable) -> U
             onNone()
             return@launch
         }
-        lookup(next).await().fold(
+        lookup(next, wanted = true).await().fold(
             onSuccess = {
                 rememberPlayed(next)
                 onReady(asOpened(next, it))
@@ -188,13 +188,14 @@ internal fun YouTubeViewModel.rememberPlayed(item: YtItem) {
  * from the history, so repeated presses keep walking back instead of bouncing between two.
  */
 fun YouTubeViewModel.playPrevious(currentVideoId: String, onReady: (YtPlayable) -> Unit, onNone: () -> Unit): Job {
-    val target = if (playsFromPlaylist(currentVideoId)) inPlaylist(currentVideoId, -1) else lastPlayedBefore(currentVideoId)
+    val target = if (playsFromPlaylist(currentVideoId)) inPlaylist(currentVideoId, -1)
+        else if (currentVideoId in shortIds) shortBefore(currentVideoId) else lastPlayedBefore(currentVideoId)
     if (target == null) {
         onNone()
         return Job().apply { complete() }
     }
     return viewModelScope.launch {
-        lookup(target).await().fold(
+        lookup(target, wanted = true).await().fold(
             onSuccess = {
                 rememberPlayed(target)
                 onReady(asOpened(target, it))
@@ -202,6 +203,12 @@ fun YouTubeViewModel.playPrevious(currentVideoId: String, onReady: (YtPlayable) 
             onFailure = { onNone() }
         )
     }
+}
+/** Before a Short: the Short played before it, else the one before it in its list; never an ordinary video from earlier. */
+private fun YouTubeViewModel.shortBefore(currentVideoId: String): YtItem? {
+    history.removeAll { it.videoId == currentVideoId }
+    return history.lastOrNull { it.isShorts }?.also { history.remove(it) }
+        ?: queue.takeWhile { it.videoId != currentVideoId }.lastOrNull { it.kind == YtKind.VIDEO && it.isShorts && !it.isLive }
 }
 private fun YouTubeViewModel.lastPlayedBefore(currentVideoId: String): YtItem? {
     history.removeAll { it.videoId == currentVideoId }
@@ -250,7 +257,7 @@ fun YouTubeViewModel.start(item: YtItem, from: List<YtItem>, onOpen: (YtItem) ->
     prefetchJob?.cancel()
     // Marked as being opened, so moving focus or a new card's lookahead doesn't cancel it.
     _resolving.value = id
-    val lookup = lookup(item)
+    val lookup = lookup(item, wanted = true)
     NuTubeStart.hand(id, lookup)
     viewModelScope.launch {
         try {
@@ -299,7 +306,7 @@ fun YouTubeViewModel.openShort(item: YtItem, from: List<YtItem>) {
     _resolving.value = id
     viewModelScope.launch {
         try {
-            val result = lookup(item).await()
+            val result = lookup(item, wanted = true).await()
             if (_resolving.value != id) return@launch // another card was picked meanwhile
             result.fold(
                 onSuccess = { showShort(item, it) },
@@ -324,9 +331,10 @@ fun YouTubeViewModel.switchShort(next: YtPlayable) {
 fun YouTubeViewModel.closeShorts() { _short.value = null }
 /** New links for the Short on screen, after YouTube refused the old ones. Slow: off the main thread. */
 internal fun YouTubeViewModel.refreshShort(video: YtPlayable): YtPlayable {
-    resolved.remove(video.videoId)
-    runCatching { service.invalidatePlaybackCache() }
-    return resolveBlocking(video.videoId, video.title, video.poster).copy(isShorts = true).also { resolved[video.videoId] = it }
+    val key = lookupKey(video.videoId, plain = true)
+    resolved.remove(key)
+    runCatching { service.invalidateFormatCache() }
+    return resolveBlocking(video.videoId, video.title, video.poster, plain = true).copy(isShorts = true).also { resolved[key] = it }
 }
 private fun YouTubeViewModel.nextShortInQueue(currentVideoId: String): YtItem? =
     queue.dropWhile { it.videoId != currentVideoId }.drop(1).firstOrNull { isFreshShort(it) }
@@ -383,7 +391,10 @@ internal fun YouTubeViewModel.friendlyReason(reason: String?): String {
         else -> reason
     }
 }
-internal fun YouTubeViewModel.playable(info: MediaItemFormatInfo): Boolean {
+/** Whether [info] has streams to play: for a player that can't play SABR, [plain] ones. */
+internal fun YouTubeViewModel.playable(info: MediaItemFormatInfo, plain: Boolean): Boolean =
+    plainPlayable(info) || !plain && !info.isLive && NuTubeSabr.supports(info)
+internal fun plainPlayable(info: MediaItemFormatInfo): Boolean {
     if (info.isUnplayable) return false
     // Live HLS works from these clients; their URLs for finished videos usually give a 403.
     if (!info.isLive && info.clientInfo?.clientName in BROKEN_CLIENTS) return false
@@ -397,6 +408,8 @@ internal fun YouTubeViewModel.playable(info: MediaItemFormatInfo): Boolean {
     }
     return info.containsDashFormats()
 }
+internal fun YouTubeViewModel.sabrUrl(videoId: String, info: MediaItemFormatInfo): String? =
+    if (NuTubeSabr.supports(info)) NuTubeSabr.publish(videoId, info, captionKeepLanguages.value) { service } else null
 internal fun YouTubeViewModel.dashUrl(videoId: String, info: MediaItemFormatInfo): String? {
     if (!info.containsDashFormats()) return null
     val mpd = runCatching { info.createMpdStream()?.use { it.readBytes() } }.getOrNull()

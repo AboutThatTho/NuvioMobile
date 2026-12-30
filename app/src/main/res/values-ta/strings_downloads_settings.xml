@@ -22,4 +22,6 @@
     <string name="dls_backup">காப்புப்பிரதி</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">இசை › உள்ளூர் இலிருந்து பதிவிறக்கிய பாடல்களைப் பதிவேற்று</string>
+    <string name="dls_show_download_buttons">பதிவிறக்க பொத்தான்களைக் காட்டு</string>
+    <string name="dls_show_download_buttons_hint">திரைப்படம் மற்றும் தொடர் பக்கங்களிலும் முகப்பு மெனுக்களிலும் பதிவிறக்க விருப்பங்களைக் காட்டும்.</string>
 </resources>

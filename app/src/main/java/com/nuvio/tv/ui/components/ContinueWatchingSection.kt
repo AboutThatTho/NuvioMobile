@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.core.image.pictureIsMissing
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.ui.screens.home.continueWatchingItemKey
@@ -96,7 +98,7 @@ private val CwNewEpisodeBadgeColor = Color(0xFF1D4ED8)
 internal val CwNewSeasonBadgeColor = Color(0xFFB45309)
 internal val CwPremiereBadgeColor = Color(0xFF7C3AED)
 
-/** URLs that failed to load — skip them immediately on next recomposition. */
+/** Pictures their server says don't exist: skipped from then on. A failed connection doesn't count, or one bad moment would blank them until a restart. */
 internal val brokenImageUrls = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
 // How long a focused card waits before its title starts scrolling, so briefly passing focus stays still.
@@ -239,14 +241,14 @@ fun ContinueWatchingSection(
         }
 
         CompositionLocalProvider(LocalBringIntoViewSpec provides horizontalBringIntoViewSpec) {
+        val focusIndices = rememberVisibleFocusIndices(listState)
         LazyRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .rowEdgeFade(listState, NuvioTheme.spacing.xxxl)
                 .focusRequester(rowFocusRequester)
                 .focusRestorer {
-                    val visibleIndices = listState.layoutInfo.visibleItemsInfo
-                        .map { it.index }
+                    val visibleIndices = focusIndices.value
                         .filter { it in items.indices }
                     val idx = lastFocusedIndex.takeIf { it in visibleIndices }
                         ?: visibleIndices.firstOrNull()
@@ -492,8 +494,9 @@ fun ContinueWatchingCard(
     val nextUp = remember(item) { (item as? ContinueWatchingItem.NextUp)?.info }
     val cardContext = LocalContext.current
     val episodeStr = remember(progress, nextUp, cardContext) {
-        val season = progress?.season ?: nextUp?.season
-        val episode = progress?.episode ?: nextUp?.episode
+        val (season, episode) = EpisodeOrders.shown(
+            progress?.contentId ?: nextUp?.contentId, progress?.season ?: nextUp?.season, progress?.episode ?: nextUp?.episode
+        )
         if (season != null && episode != null) {
             cardContext.getString(R.string.season_episode_format, season, episode)
         } else {
@@ -568,6 +571,7 @@ fun ContinueWatchingCard(
     }
     val hideAiredBadge = !showAiredBadge && nextUp != null && nextUp.hasAired &&
         !nextUp.isReleaseAlert && !nextUp.isPremiere
+    val pinned = com.nuvio.tv.ui.screens.home.isPinned(item, com.nuvio.tv.ui.screens.home.LocalContinueWatchingPin.current?.contentId)
     val progressFraction = remember(progress) { progress?.progressPercentage ?: 0f }
     val imageModel = remember(item, effectiveEpisodeThumbnails, usePosterArtwork) {
         continueWatchingImageModel(item, effectiveEpisodeThumbnails, usePosterArtwork)
@@ -732,11 +736,12 @@ fun ContinueWatchingCard(
                 badgeBackground = badgeBackground,
                 showBadge = progress == null && !hideAiredBadge,
                 shufflePlayback = item.shufflePlayback,
+                pinned = pinned,
                 progressFraction = progressFraction,
                 hasProgress = progress != null,
-                onImageError = {
+                onImageError = { error ->
                     if (!usesFallbackImage && effectiveImageModel != null) {
-                        brokenImageUrls.add(effectiveImageModel)
+                        if (pictureIsMissing(error)) brokenImageUrls.add(effectiveImageModel)
                         if (fallbackImageModel != null && fallbackImageModel != effectiveImageModel) {
                             usesFallbackImage = true
                         }
@@ -827,7 +832,7 @@ fun ContinueWatchingCard(
                         onError = {
                             // Primary image failed (e.g. broken thumbnail URL) — remember and try fallback.
                             if (!usesFallbackImage && effectiveImageModel != null) {
-                                brokenImageUrls.add(effectiveImageModel)
+                                if (pictureIsMissing(it.result.throwable)) brokenImageUrls.add(effectiveImageModel)
                                 if (fallbackImageModel != null && fallbackImageModel != effectiveImageModel) {
                                     usesFallbackImage = true
                                 }
@@ -836,7 +841,10 @@ fun ContinueWatchingCard(
                     )
                 }
 
-                if (item.shufflePlayback) EpisodeShuffleBadge(Modifier.align(Alignment.TopStart))
+                Row(Modifier.align(Alignment.TopStart)) {
+                    if (item.shufflePlayback) EpisodeShuffleBadge()
+                    if (pinned) com.nuvio.tv.ui.screens.home.ContinueWatchingPinBadge()
+                }
 
                 // Content info at bottom
                 if (!textBelowArtwork) {
@@ -978,9 +986,10 @@ private fun WideCardContent(
     badgeBackground: Color,
     showBadge: Boolean,
     shufflePlayback: Boolean,
+    pinned: Boolean,
     progressFraction: Float,
     hasProgress: Boolean,
-    onImageError: () -> Unit
+    onImageError: (Throwable) -> Unit
 ) {
     // The card takes its height from this row, so pin it here or a taller text column would stretch the card.
     Row(
@@ -1012,10 +1021,13 @@ private fun WideCardContent(
                     error = backgroundPainter,
                     fallback = backgroundPainter,
                     contentScale = ContentScale.Crop,
-                    onError = { onImageError() }
+                    onError = { onImageError(it.result.throwable) }
                 )
             }
-            if (shufflePlayback) EpisodeShuffleBadge(Modifier.align(Alignment.TopStart))
+            Row(Modifier.align(Alignment.TopStart)) {
+                if (shufflePlayback) EpisodeShuffleBadge()
+                if (pinned) com.nuvio.tv.ui.screens.home.ContinueWatchingPinBadge()
+            }
         }
 
         Column(

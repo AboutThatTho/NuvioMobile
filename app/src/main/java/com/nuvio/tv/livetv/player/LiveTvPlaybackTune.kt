@@ -9,7 +9,6 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.nuvio.tv.livetv.model.ChannelPlacement
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.stalker.StalkerMimeProbe
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.WRONG_SHOW_SLACK_MS
 
@@ -17,73 +16,6 @@ fun LiveTvPlaybackController.frameRateDiagnostics(): String = frameRateEstimator
 /** A new channel: measure its frame rate afresh. */
 internal fun LiveTvPlaybackController.resetFrameRate() {
     frameRateEstimator.reset()
-}
-/**
- * Plays what is on now on a list channel (made from the viewer's lists): its link is resolved to a
- * stream through their addons and debrid service, joined part-way through the programme, and when
- * the programme ends the channel carries on with the next one ([listChannelEnded]).
- */
-internal fun LiveTvPlaybackController.playListChannel(channel: LiveChannel) {
-    listJob?.cancel()
-    listChannelUrl = channel.url
-    listJob = scope.launch {
-        // Moving over channels in the guide plays each one for a moment: wait until one is settled on.
-        delay(400)
-        val playable = try {
-            com.nuvio.tv.livetv.lists.ListChannels.resolve(channel)
-        } catch (cancel: kotlinx.coroutines.CancellationException) {
-            throw cancel
-        } catch (error: Exception) {
-            com.nuvio.tv.livetv.record.LiveTvNotice.show(
-                text(R.string.live_tv_list_unavailable_reason, com.nuvio.tv.core.util.KnownText.of(context, com.nuvio.tv.livetv.lists.ListChannels.lastFailure.orEmpty()))
-            )
-            return@launch
-        }
-        if (listChannelUrl != channel.url) return@launch
-        if (playable.url.startsWith("torrent://")) {
-            com.nuvio.tv.livetv.record.LiveTvNotice.show(text(R.string.iptv_player_notice_torrent_only))
-            return@launch
-        }
-        play(channel.copy(headers = playable.headers), overrideUrl = playable.url)
-        com.nuvio.tv.livetv.lists.ListChannels.setWatching(channel.url)
-        val p = _player ?: return@launch
-        // Join the programme where the schedule has got to, once the file is ready.
-        var waited = 0
-        while (waited < 20_000 && p.playbackState != Player.STATE_READY && listChannelUrl == channel.url) { delay(150); waited += 150 }
-        if (listChannelUrl != channel.url) return@launch
-        val duration = p.duration.takeIf { it != C.TIME_UNSET && it > 0 }
-        if (duration != null) com.nuvio.tv.livetv.lists.ListChannels.reconcileDuration(channel.url, duration)
-        val offset = com.nuvio.tv.livetv.lists.ListChannels.startOffsetMs(channel.url)
-        if (offset > 0) p.seekTo(offset)
-    }
-}
-/**
- * Switches the list channel being watched to another source for the same programme, keeping
- * the position: [playable] is from [com.nuvio.tv.livetv.lists.ListChannels.resolveSource].
- */
-fun LiveTvPlaybackController.playListSource(channel: LiveChannel, playable: LiveChannel) {
-    val resume = _player?.currentPosition ?: 0L
-    listJob?.cancel()
-    listChannelUrl = channel.url
-    listJob = scope.launch {
-        play(channel.copy(headers = playable.headers), overrideUrl = playable.url)
-        val p = _player ?: return@launch
-        var waited = 0
-        while (waited < 20_000 && p.playbackState != Player.STATE_READY && listChannelUrl == channel.url) { delay(150); waited += 150 }
-        if (listChannelUrl == channel.url && resume > 0) p.seekTo(resume)
-    }
-}
-/** The list channel's programme ended: on to the next one. */
-internal fun LiveTvPlaybackController.listChannelEnded() {
-    val url = listChannelUrl ?: return
-    val channel = currentChannel ?: return
-    com.nuvio.tv.livetv.lists.ListChannels.finishOpenedNow(url)
-    playListChannel(channel)
-}
-internal fun LiveTvPlaybackController.stopListChannel() {
-    listJob?.cancel()
-    listChannelUrl?.let { com.nuvio.tv.livetv.lists.ListChannels.stopWatching(it) }
-    listChannelUrl = null
 }
 internal fun LiveTvPlaybackController.playAddon(
     channel: LiveChannel,
@@ -113,6 +45,7 @@ internal fun LiveTvPlaybackController.playAddon(
             // Every link tried once: ask the add-on again (links from some add-ons expire).
             if (reconnectAttempt > 0 && reconnectAttempt % 3 == 0) com.nuvio.tv.livetv.data.AddonChannels.forget(channel)
             val link = com.nuvio.tv.livetv.data.AddonChannels.pick(channel, reconnectAttempt)
+            awaitForeground()
             if (generation != stalkerGeneration) return@launch
             playResolved(channel.copy(url = link.url, headers = link.headers), fallback = fallback, fallbacks = fallbacks,
                 previousChannelKey = previousChannelKey, reconnectAttempt = reconnectAttempt,
@@ -152,7 +85,9 @@ internal fun LiveTvPlaybackController.playResolved(
         hlsFallback?.takeIf {
             it.matches(channel.key, originalUrl) && currentUrl == it.source.url && _state.value.error == null &&
                 _player?.playbackState?.let { state -> state == Player.STATE_READY || state == Player.STATE_BUFFERING } == true
-        } ?: LiveStreamFormats.HlsFallback(channel.key, originalUrl, useRemembered = overrideUrl == null)
+        } ?: LiveStreamFormats.HlsFallback(channel.key, originalUrl, useRemembered = overrideUrl == null,
+            // A portal or add-on names the format itself, or hands out a new link each time.
+            playlist = channel.sourceId.takeIf { stalkerMediaPolicy == null && activeAddonChannel == null })
     } else null
     val requestedUrl = nextHlsFallback?.source?.url ?: originalUrl
     // Fullscreen can claim the active preview without replacing its decoder or its upstream response.
@@ -161,16 +96,29 @@ internal fun LiveTvPlaybackController.playResolved(
         _player?.playbackState?.let { it != Player.STATE_IDLE && it != Player.STATE_ENDED } == true
     ) return
     val sameSource = currentChannel?.key == channel.key && currentUrl == requestedUrl
+    // A ".ts" link that played as HLS before. Known before the fast TS start and the rewind
+    // buffer are chosen: neither can read HLS from such a link.
+    val knownTsMime = nextHlsFallback?.takeIf {
+        !sameSource && stalkerMediaPolicy == null && LiveStreamFormats.isTsLink(requestedUrl)
+    }?.rememberedMime()
     val nextMime = when {
         nextHlsFallback?.source?.forceTs == true -> MimeTypes.VIDEO_MP2T
         sameSource -> forcedMime ?: stalkerMimeType
-        else -> stalkerMimeType
+        else -> stalkerMimeType ?: knownTsMime
     }
     val fastTs = com.nuvio.tv.BuildConfig.FAST_TS_REWIND && !sourceLater &&
         catchupTitle == null && fastTsCandidate(channel, requestedUrl, nextMime)
-    val trackedHandoff = fastTs && rewindAlways && timeshiftEnabled && channel.key != bufferFailedKey && directResponse != null
+    // Opening another stream before the last one has closed counts as two with the provider, one too many on a
+    // one-stream plan ("Stream limit reached"): the old one is always closed first. The same stream playing on stays open,
+    // unless it moves over to the rewind buffer.
+    val playsOn = sameSource && catchupTitle == null && reconnectAttempt == 0 && _state.value.error == null &&
+        _player?.playbackState?.let { it == Player.STATE_READY || it == Player.STATE_BUFFERING } == true
+    val toBuffer = fastTs && rewindAlways && timeshiftEnabled && channel.key != bufferFailedKey
+    val trackedHandoff = directResponse != null && !sourceLater && (toBuffer || !playsOn)
     val directHandoff = retainUntrackedGrace || (!trackedHandoff && currentChannel?.sourceId == channel.sourceId &&
         _shiftStartedAt.value == null && _recordingPlayback.value == null && _player?.playbackState?.let { it != Player.STATE_IDLE } == true)
+    // Opened ahead (Fast channel changes): the player goes on with that stream, with nothing to wait for.
+    val ahead = !playsOn && ChannelAhead.tuned(requestedUrl)
     if (trackedHandoff) {
         retireDirectResponse()
         _player?.stop()
@@ -179,14 +127,14 @@ internal fun LiveTvPlaybackController.playResolved(
         _player?.stop()
         stopShift()
     }
-    val retiring = timeshift.pendingLiveRelease()?.takeIf { it.isActive } ?: directRelease
+    val retiring = ChannelAhead.closingWith(timeshift.pendingLiveRelease()?.takeIf { it.isActive } ?: directRelease)
     // A promoted pane already has its own response. Waiting for P1 to disconnect would
     // stop this player before the same-source check below, then reopen its stream.
     val continuing = sameSource && catchupTitle == null && reconnectAttempt == 0 &&
         _state.value.error == null && _player?.playbackState?.let {
             it == Player.STATE_READY || it == Player.STATE_BUFFERING
         } == true
-    if (!sourceLater && !continuing && retiring?.isActive == true) {
+    if (!sourceLater && !continuing && !ahead && retiring?.isActive == true) {
         // An HTTP disconnect can block. The player stays responsive while its previous
         // provider socket closes. The next tune, Stop or release cancels this request.
         _state.value = LivePlaybackState(channelKey = channel.key, isBuffering = true, catchupTitle = catchupTitle)
@@ -234,7 +182,8 @@ internal fun LiveTvPlaybackController.playResolved(
     hlsFallback = nextHlsFallback
     val url = requestedUrl
     if (previousChannelKey != channel.key || currentUrl != url) {
-        forcedMime = stalkerMimeType
+        forcedMime = stalkerMimeType ?: knownTsMime
+        if (knownTsMime != null) com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${channel.name}: reading it as HLS, as before")
         formatGuess = 0
         // A new stream (catch-up, another link): ask for the saved audio language again.
         audioPrefPending = true
@@ -287,10 +236,13 @@ internal fun LiveTvPlaybackController.playResolved(
     currentUrl = url
     _state.value = LivePlaybackState(channelKey = channel.key, isBuffering = true, catchupTitle = catchupTitle)
         .copy(reconnectAttempt = reconnectAttempt)
+    applyReplaySpeed(replay = catchupTitle != null)
     if (catchupTitle == null) markStarting(channel.key)
     if (bufferFailedKey != null && bufferFailedKey != channel.key) bufferFailedKey = null
     // Rewind anytime (full screen): play through the rolling buffer instead.
-    val buffer = shouldBuffer(channel, catchupTitle, fastTs, startFullscreen)
+    // The buffer records a ".ts" link as TS, so one that answers as HLS plays directly.
+    val buffer = shouldBuffer(channel, catchupTitle, fastTs, startFullscreen) &&
+        !(forcedMime == MimeTypes.APPLICATION_M3U8 && LiveStreamFormats.isTsLink(url))
     tuneReport.clear()
     tuneMediaId = if (fastTs) tuneReport.start(if (buffer) "shared" else "direct") else null
     if (buffer) {
@@ -307,7 +259,13 @@ internal fun LiveTvPlaybackController.playResolved(
     // file first could fail on a recording joined into one file (its pieces aren't there).
     if (sourceLater) return
     archiveStartPending = catchupTitle != null
-    p.setMediaSource(buildMediaSource(url, channel.headers, isLive = catchupTitle == null))
+    // A link with no ending that played as HLS before is read that way at once. Only when
+    // opened directly: the rewind buffer above makes its own choice.
+    if (forcedMime == null && stalkerMediaPolicy == null) {
+        forcedMime = nextHlsFallback?.rememberedMime()
+        if (forcedMime != null) com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${channel.name}: reading it as HLS, as before")
+    }
+    openSource(p, buildMediaSource(url, channel.headers, isLive = catchupTitle == null))
     p.prepare()
     p.playWhenReady = true
 }

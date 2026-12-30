@@ -76,7 +76,7 @@ internal fun StreamBestPickCard(
     }
     Card(
         onClick = { onPlay(stream) },
-        modifier = modifier.fillMaxWidth().padding(bottom = 8.dp),
+        modifier = modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
         shape = CardDefaults.shape(RoundedCornerShape(14.dp)),
         // Like the source cards below: the theme's focus ring, not a white fill.
         colors = CardDefaults.colors(

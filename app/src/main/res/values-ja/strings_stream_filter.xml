@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">絞り込みと並べ替え</string>
+    <string name="stream_filter_clear">絞り込みを解除</string>
+    <string name="stream_filter_words">キーワード</string>
+    <string name="stream_filter_add_word">キーワードを追加</string>
+    <string name="stream_filter_words_hint">ソース名に含まれる語（Extended、Upscaled など）。</string>
+    <string name="stream_filter_words_remove">キーワードを長押しすると削除します。</string>
+    <string name="stream_filter_no_match">条件に合うソースがありません。</string>
+    <string name="stream_filter_words_shared">ソース一覧のキーワード</string>
+</resources>

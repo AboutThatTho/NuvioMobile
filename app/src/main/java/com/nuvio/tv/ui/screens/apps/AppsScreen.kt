@@ -40,6 +40,7 @@ import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.fittedCardWidth
 import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.mobile.underMenuPill
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -114,8 +115,9 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     Column(
         Modifier
             .fillMaxSize()
+            .pageBackground()
             .menuReturn()
-            .padding(top = 28.dp, start = 48.dp, end = 48.dp)
+            .padding(com.nuvio.tv.mobile.appsPageEdges(PaddingValues(top = 28.dp, start = 48.dp, end = 48.dp)))
     ) {
         if (hiddenCount > 0) {
             Text(
@@ -136,14 +138,14 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             }
         } else {
             BoxWithConstraints {
-            // A pill stays as wide as the longest name needs.
-            val cellWidth = if (pills) pillWidth else fittedCardWidth(maxWidth, gridCellWidth, TILE_GAP)
+            // A pill stays as wide as the longest name needs; on a phone they fill the line, and a long name takes two lines.
+            val cellWidth = if (pills) com.nuvio.tv.mobile.appPillWidth(maxWidth, pillWidth, TILE_GAP) else com.nuvio.tv.mobile.appTileWidth(maxWidth, fittedCardWidth(maxWidth, gridCellWidth, TILE_GAP), TILE_GAP)
             LazyVerticalGrid(
                 // Fixed-size cells: Adaptive stretches its columns to fill the row, so the tiles never came out the Home size.
                 columns = GridCells.FixedSize(cellWidth),
-                contentPadding = PaddingValues(top = if (hiddenCount > 0) 18.dp else underMenuPill(46.dp) - 28.dp, bottom = 40.dp),
+                contentPadding = PaddingValues(top = if (hiddenCount > 0) 18.dp else com.nuvio.tv.mobile.appsPageTop(underMenuPill(46.dp) - 28.dp), bottom = 40.dp),
                 horizontalArrangement = Arrangement.spacedBy(TILE_GAP),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.appsLineGap(14.dp)),
                 state = gridState,
                 modifier = Modifier
                     .fillMaxSize()
@@ -170,7 +172,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                         modifier = Modifier.focusRequester(requesterFor(app.packageName)),
                         // Hidden from the Home row: still here so it can be shown again.
                         dimmed = app.hidden,
-                        width = if (pills) pillWidth else tileWidth * (cellWidth / gridCellWidth),
+                        width = if (pills) cellWidth else tileWidth * (cellWidth / gridCellWidth),
                         menu = true,
                         bannerAspect = tileAspect,
                         pillHeight = if (pills) PILL_HEIGHT else null

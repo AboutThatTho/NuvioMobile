@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -27,6 +28,7 @@ import androidx.navigation.NavDeepLink
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.nuvio.tv.LocalOpenSidebar
+import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
  * Pages without the bottom bar: those that fill the screen, lead straight into a video, or come before the app.
@@ -47,9 +49,9 @@ internal fun hasBottomBar(route: String?): Boolean = route != null && baseOf(rou
 
 /**
  * The room the phone's bottom bar takes on the pages that have it ([hasBottomBar]). Also the status bar's room
- * ([top]), and whether Live TV fills the screen ([fullScreen]: no room for either).
+ * ([top]), and whether Live TV fills the screen ([fullScreen]: no room for either). [floating]: the bar is a pill over the page.
  */
-class MobileBarRoom(val height: Dp, val top: Dp = 0.dp, val fullScreen: Boolean = false)
+class MobileBarRoom internal constructor(val height: Dp, val top: Dp = 0.dp, val fullScreen: Boolean = false, internal val floating: BarLook? = null)
 
 /** Set by [MobileScaffold]; null on a TV and on a sideways phone, which have no bottom bar. */
 val LocalMobileBarRoom = compositionLocalOf<MobileBarRoom?> { null }
@@ -76,14 +78,20 @@ internal fun NavGraphBuilder.mobilePage(
     val inner = remember { MobileInnerPages() }
     val nav = LocalPhoneNav.current
     val opened = rememberOpenedFromPage(route, entry)
-    // Not over a video, which has its own.
-    val back = nav != null && (opened || inner.open > 0) && inner.filling == 0 && !MobileMode.hold && bar?.fullScreen != true
+    // Not over a video, which has its own, nor on a page left with the phone's back gesture.
+    val back = nav != null && (bar == null || baseOf(route) !in routesWithoutBackRow) && (opened || inner.open > 0) && inner.filling == 0 && !MobileMode.hold && bar?.fullScreen != true
     // Where the menu's pill shows, the Back button stands beside it, in the page's own top row.
     val pillAlways = rememberMenuPillAlways()
     val pillPage = rememberPillShows(route, entry)
     val beside = pillAlways && pillPage
     val backEnd = remember { mutableIntStateOf(0) }
-    val top = status + if (back && !beside) MOBILE_BACK_ROW else 0.dp
+    val inLine = back && !beside && inner.beside
+    // Upright the page's own title has it beside it, when it has one ([backInTitle]): no line above the page for it alone.
+    inner.wanted = back && !beside && !inLine
+    val above = inner.wanted && inner.titles == 0
+    val top = status + if (above) MOBILE_BACK_ROW else 0.dp
+    val under = room?.floating?.takeIf { runsUnderBar(route) }
+    val foot = if (under == null) room?.height ?: 0.dp else 0.dp
     // Back from a page opened over another returns to that one; some menu pages opened the side menu instead.
     val menu = LocalOpenSidebar.current
     val leave: () -> Unit = if (opened && nav != null) { { nav.popBackStack() } } else menu
@@ -92,19 +100,20 @@ internal fun NavGraphBuilder.mobilePage(
     // One Box either way: with the page in an if and an else, turning the phone (no bar sideways) made it again
     // from nothing, on its first tab. Without the bar it changes nothing about the page's size.
     Box(
-        (if (room != null) Modifier.fillMaxSize().padding(top = status, bottom = room.height) else Modifier.padding(top = status))
+        (if (room != null) Modifier.fillMaxSize().then(if (under != null) Modifier.pageBackground() else Modifier).padding(top = status, bottom = foot) else Modifier.padding(top = status))
             // Pages that keep clear by themselves (statusBarsPadding) don't do it twice.
             .then(if (clear && bar?.fullScreen == false) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)
-            .then(if (room != null) Modifier.consumeWindowInsets(PaddingValues(bottom = room.height)) else Modifier),
+            .then(if (room != null) Modifier.consumeWindowInsets(PaddingValues(bottom = room.height)) else Modifier)
+            .then(if (under != null && room != null) Modifier.liftsOverBar(under, with(LocalDensity.current) { room.height.toPx() }) else Modifier),
         propagateMinConstraints = room == null
     ) {
         Box(Modifier.padding(top = top - status), propagateMinConstraints = room == null) {
             CompositionLocalProvider(
                 LocalStatusBarRoom provides statusBarRoom, LocalMobileInnerPages provides inner, LocalOpenSidebar provides leave,
-                LocalBackBesidePill provides backEnd,
+                LocalBackBesidePill provides backEnd, LocalBackInTopLine provides inLine,
                 LocalPageHasPill provides (pillPage && (pillAlways || route != "search")) // A TV has none on Search
             ) { page.content(entry) }
         }
-        if (back) Box { MobileBackButton(if (beside) Modifier.backBesidePill(backEnd) else Modifier) } // Its own size, whatever the page's
+        if (back && (beside || inLine || above)) Box { MobileBackButton(if (beside) Modifier.backBesidePill(backEnd) else if (inLine) Modifier.padding(top = NuvioTheme.spacing.sm) else Modifier, onPicture = inLine) } // Its own size, whatever the page's
     }
 }

@@ -2,6 +2,7 @@ package com.nuvio.tv.core.image
 
 import android.os.SystemClock
 import android.view.KeyEvent
+import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Semaphore
 
@@ -17,8 +18,18 @@ object RemoteScroll {
     fun onKeyDown(keyCode: Int) {
         if (keyCode !in KeyEvent.KEYCODE_DPAD_UP..KeyEvent.KEYCODE_DPAD_RIGHT) return
         val now = SystemClock.uptimeMillis()
+        if (!MemoryBudget.isLowRamTier) GpuWake.onPress(now)
         if (now - lastArrowAt <= FAST_MS) movingUntil = now + STOPPED_AFTER_MS
         lastArrowAt = now
+    }
+
+    /** Returns at once unless the page is moving fast; otherwise when it stops. For work that can wait (previews, tables, artwork ahead). */
+    suspend fun awaitIdle() {
+        while (true) {
+            val left = movingUntil - SystemClock.uptimeMillis()
+            if (left <= 0L) return
+            delay(left)
+        }
     }
 }
 

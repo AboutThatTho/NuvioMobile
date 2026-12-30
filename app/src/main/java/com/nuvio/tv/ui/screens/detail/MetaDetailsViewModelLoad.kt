@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.domain.model.EpisodeOrders
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.filterNotNull
 import android.util.Log
@@ -10,9 +11,11 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.isSeriesLikeType
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.core.util.selectEpisodeReleaseValue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.coroutineScope
@@ -230,25 +233,8 @@ internal fun MetaDetailsViewModel.applyMeta(
     // less canonical one (e.g. tmdb:) — Trakt stores progress under IMDB.
     syncEffectiveContentId(meta)
 
-    val seasons = if (meta.apiType.equals("tv", ignoreCase = true)) {
-        meta.videos
-            .filter { it.season != null || it.episode != null }
-            .map { it.season ?: 0 }
-            .distinct()
-            .sorted()
-    } else {
-        meta.videos
-            .mapNotNull { it.season }
-            .distinct()
-            .sorted()
-            .ifEmpty {
-                // For "other" type content videos lack season/episode numbers.
-                // Treat them as a single virtual season so the episodes UI can display them.
-                if (meta.videos.isNotEmpty()) listOf(1) else emptyList()
-            }
-    }
-
-    val defaultEpisodeSeason = findPreferredDefaultEpisode(meta)?.season
+    val seasons = seasonsOf(meta)
+    val defaultEpisodeSeason = findPreferredDefaultEpisode(meta)?.listSeason
     // Prefer addon-specified default episode season, otherwise first regular season (> 0), fallback to season 0 (specials)
     val selectedSeason = defaultEpisodeSeason
         ?.takeIf { it in seasons }
@@ -261,7 +247,7 @@ internal fun MetaDetailsViewModel.applyMeta(
         // If nextToWatch already set a season (from pre-computed remap), prefer it
         // over the default season selection.
         val effectiveNextToWatch = initialNextToWatch ?: it.nextToWatch
-        val effectiveSeason = effectiveNextToWatch?.nextSeason
+        val effectiveSeason = effectiveNextToWatch?.listSeason(meta)
             ?.takeIf { s -> s in seasons }
             ?: selectedSeason
         val effectiveEpisodes = if (effectiveSeason != selectedSeason) {
@@ -315,8 +301,12 @@ internal suspend fun MetaDetailsViewModel.applyMetaWithEnrichment(meta: Meta) {
     // Home rows usually fetched this title's ratings already. Showing them with the meta avoids a second
     // layout and draw of the hero when they would land a moment later, which froze a playing trailer.
     val cachedMdbListRatings = if (isServerItem) null else cachedMdbListRatings(enriched)
+    // The order may have been changed while the page loaded.
+    val detailMeta = EpisodeOrders.fill(withHandoffTrailer(enriched))
+    // Reads every episode's date, too slow for the main thread while the trailer grows into the page.
+    if (trailerHandoffActive) withContext(Dispatchers.Default) { detailMeta.watchableEpisodes() }
     applyMeta(
-        meta = withHandoffTrailer(enriched),
+        meta = detailMeta,
         initialNextToWatch = cachedNextToWatch,
         cachedMdbListRatings = cachedMdbListRatings
     )

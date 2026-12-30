@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">Szerver</string>
     <string name="iptv_phone_username_label">Felhasználónév</string>
     <string name="iptv_phone_password_label">Jelszó</string>
-    <string name="iptv_phone_include_live">TV-csatornák bevonása</string>
-    <string name="iptv_phone_include_vod">Filmek és sorozatok bevonása (On Demand)</string>
     <string name="iptv_phone_epg_label">EPG-hivatkozás</string>
     <string name="iptv_phone_send">Küldés a TV-re</string>
     <string name="iptv_phone_network_note">Csak ugyanazon a Wi-Fi-n működik, mint a TV-d. Ez az oldal nem működik tovább, ha bezárod a képernyőt a TV-den.</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">Illeszd be az EPG-hivatkozást.</string>
     <string name="iptv_phone_kind_missing">Válaszd ki, mit adj hozzá.</string>
     <string name="iptv_phone_sent">Elküldve. Nézd a tévédet.</string>
+    <string name="iptv_phone_mode_add">Új hozzáadása</string>
+    <string name="iptv_phone_mode_edit">Meglévő szerkesztése</string>
+    <string name="iptv_phone_edit_pick">Koppints arra, amelyiket módosítani szeretnéd.</string>
+    <string name="iptv_phone_edit_locked">A lejátszási listák belépési adatai zárolva vannak. A tévén nyiss meg egy listát szerkesztésre, add meg a PIN-kódot, majd olvasd be újra a kódot.</string>
+    <string name="iptv_phone_edit_gone">Ez már nincs a tévéden.</string>
+    <string name="iptv_phone_keep_saved">Hagyd üresen a mentett megtartásához</string>
+    <string name="iptv_phone_edit_saved">%1$s mentve. A tévé most frissíti.</string>
 </resources>

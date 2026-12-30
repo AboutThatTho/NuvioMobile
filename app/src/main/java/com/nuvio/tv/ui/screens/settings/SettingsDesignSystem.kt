@@ -6,6 +6,7 @@ import com.nuvio.tv.sidebarLabelInline
 import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
@@ -573,6 +574,7 @@ internal fun SettingsGroupCard(
     subtitle: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val phone = com.nuvio.tv.mobile.rememberIsMobileView() // There the names start where the rows' own do
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN, SettingsUiStyle.HORIZON -> Column(
             modifier = modifier
@@ -586,7 +588,7 @@ internal fun SettingsGroupCard(
                     style = MaterialTheme.typography.labelMedium,
                     letterSpacing = 1.2.sp,
                     color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg)
+                    modifier = Modifier.spokenHeading().padding(start = if (phone) NuvioTheme.spacing.sm + ROW_TEXT_START else NuvioTheme.spacing.lg)
                 )
             }
             if (!subtitle.isNullOrBlank()) {
@@ -594,7 +596,7 @@ internal fun SettingsGroupCard(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.padding(start = NuvioTheme.spacing.lg)
+                    modifier = Modifier.padding(start = if (phone) NuvioTheme.spacing.sm + ROW_TEXT_START else NuvioTheme.spacing.lg)
                 )
             }
             Column(
@@ -623,22 +625,26 @@ internal fun SettingsGroupCard(
             if (!title.isNullOrBlank()) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), // Set as the rows under it, only heavier
                     color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.spokenHeading()
+                    modifier = Modifier.spokenHeading().padding(horizontal = if (phone) ROW_TEXT_START else 0.dp)
                 )
             }
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextSecondary
+                    color = NuvioTheme.colors.TextSecondary,
+                    modifier = Modifier.padding(horizontal = if (phone) ROW_TEXT_START else 0.dp)
                 )
             }
             content()
         }
     }
 }
+
+/** Where a row's text starts inside it. */
+private val ROW_TEXT_START = 18.dp
 
 /** Room for the longest descriptions, which run longer still in other languages; three lines cut some off. */
 private const val SETTINGS_SUBTITLE_LINES = 8
@@ -737,6 +743,9 @@ internal fun SettingsToggleRow(
     }
 }
 
+/** The longest value that still fits beside a row's text on an upright phone. */
+private const val PHONE_VALUE_BESIDE = 9
+
 @Composable
 internal fun SettingsActionRow(
     title: String,
@@ -754,9 +763,13 @@ internal fun SettingsActionRow(
     leadingIcon: ImageVector? = null,
     @RawRes leadingRawIconRes: Int? = null,
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
-    valueColor: Color = NuvioTheme.colors.TextSecondary
+    valueColor: Color = NuvioTheme.colors.TextSecondary,
+    /** A logo that isn't an SVG. */
+    leadingPainter: androidx.compose.ui.graphics.painter.Painter? = null
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
+    // Beside the text on a narrow phone, a long value would squeeze it into a column of single words
+    val valueUnder = com.nuvio.tv.mobile.rememberIsMobileView() && !value.isNullOrBlank() && value.length > PHONE_VALUE_BESIDE
     var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
 
@@ -791,9 +804,10 @@ internal fun SettingsActionRow(
                 .padding(horizontal = 18.dp, vertical = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (leadingRawIconRes != null) {
+            val artwork = leadingPainter ?: leadingRawIconRes?.let { rememberRawSvgPainter(it, leadingArtworkSize) }
+            if (artwork != null) {
                 Image(
-                    painter = rememberRawSvgPainter(leadingRawIconRes, leadingArtworkSize),
+                    painter = artwork,
                     contentDescription = null,
                     modifier = Modifier
                         .size(leadingArtworkSize)
@@ -836,9 +850,17 @@ internal fun SettingsActionRow(
                         onTextLayout = { tall = it.lineCount > 2 }
                     )
                 }
+                if (valueUnder) {
+                    Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
+                    Text(
+                        text = value.orEmpty(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = valueColor.copy(alpha = contentAlpha)
+                    )
+                }
             }
 
-            if (!value.isNullOrBlank()) {
+            if (!value.isNullOrBlank() && !valueUnder) {
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
                     text = value,
@@ -870,7 +892,9 @@ internal fun <T> SettingsSingleChoiceDialog(
     onDismiss: () -> Unit,
     subtitle: String? = null,
     width: Dp = NuvioMenuWidth,
-    maxHeight: Dp = 320.dp
+    maxHeight: Dp = 320.dp,
+    /** Under the choices: a switch that goes with them. */
+    below: (@Composable () -> Unit)? = null
 ) {
     val focusRequester = remember { FocusRequester() }
     val focusedIndex = options.indexOfFirst { it.value == selectedValue }
@@ -894,6 +918,7 @@ internal fun <T> SettingsSingleChoiceDialog(
                 .heightIn(max = maxHeight)
         ) {
             LazyColumn(
+                modifier = Modifier.listEdgeFade(listState),
                 state = listState,
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs)
@@ -924,7 +949,7 @@ internal fun <T> SettingsSingleChoiceDialog(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = option.title,
-                                    color = if (isSelected) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,
+                                    color = NuvioTheme.colors.TextPrimary,
                                     style = MaterialTheme.typography.bodyLarge,
                                     fontFamily = option.titleFontFamily // theme-check: ok: each choice in its own font
                                 )
@@ -959,6 +984,7 @@ internal fun <T> SettingsSingleChoiceDialog(
                 }
             }
         }
+        below?.invoke()
     }
 }
 

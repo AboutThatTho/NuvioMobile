@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">مزيجاتك المحفوظة ومزيج العطلة في موسمه</string>
     <string name="discover_ratings_enabled">تقييم العناوين</string>
     <string name="discover_ratings_enabled_sub">يعرض زر التقييم والإبهام في قائمة الضغط المطول والسؤال بعد الفيلم</string>
-    <string name="discover_ratings_off_note">يخفي زر التقييم بالإبهام، والإبهام في القائمة والسؤال بعد الفيلم. تبقى تقييماتك محسوبة.</string>
+    <string name="discover_ratings_off_note">يخفي الإبهامين في القائمة، والسؤال بعد الفيلم، وكذلك زر التقييم ما لم يحفظ متتبّع تقييماتك. تظل تقييماتك محتسبة.</string>
     <string name="discover_ask_enabled">السؤال عن رأيك بعد الفيلم</string>
     <string name="discover_ask_enabled_sub">ليس لي أو أعجبني أو أحببته كثيرًا عند مغادرة المشغل</string>
     <string name="discover_send_ratings">إرسال تقييماتي إلى خدمات التتبع</string>
-    <string name="discover_send_ratings_sub">تُرسَل ليس لي وأعجبني وأحببته كثيرًا إلى Trakt وSimkl وMDBList بقيمة 3 و7 و10 من 10. التقييم الذي وضعته بنفسك في خدمة تتبع لا يتغير أبدًا. يتلقى Simkl فقط العناوين التي شاهدتها.</string>
+    <string name="discover_send_ratings_sub">تُرسَل ليس لي وأعجبني وأحببته كثيرًا إلى Trakt وSimkl وMDBList بقيمة 3 و7 و10 من 10. التقييم الذي وضعته بنفسك في خدمة تتبع لا يتغير أبدًا. يتلقى Simkl فقط العناوين التي شاهدتها. والدرجة التي تعطيها بالنجوم تُرسل كما هي.</string>
     <string name="discover_send_ratings_none">لا توجد خدمة تتبع مسجّل الدخول إليها في هذا الملف الشخصي، لذا لا يُرسَل شيء بعد.</string>
     <string name="discover_use_ratings">استخدام تقييماتي من خدمات التتبع</string>
-    <string name="discover_use_ratings_sub">تُنقل تقييماتك من خدمات التتبع إلى هنا: 9 أو 10 تعني أحببته كثيرًا، ومن 6 إلى 8 أعجبني، ومن 1 إلى 4 ليس لي. التقييم الذي تختاره في Nuvio له الأولوية دائمًا.</string>
+    <string name="discover_use_ratings_sub">تُنقل تقييماتك من خدمات التتبع إلى هنا: من 8 إلى 10 تعني أحببته كثيرًا، ومن 4 إلى 7 أعجبني، ومن 1 إلى 3 ليس لي. التقييم الذي تختاره في Nuvio له الأولوية دائمًا.</string>
     <string name="discover_thumb_from">من %1$s</string>
     <string name="discover_your_thumbs">تقييماتك</string>
     <plurals name="discover_your_thumbs_sub">

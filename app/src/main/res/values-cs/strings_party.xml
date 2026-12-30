@@ -75,5 +75,4 @@
     <string name="party_invite_scan">"Naskenujte telefonem a připojte se"</string>
     <string name="party_invite_share">"Nebo sdílejte kód. Přátelé ho zadají ve Společném sledování v kterékoli aplikaci Nuvio."</string>
     <string name="party_invite_qr">"QR kód pozvánky ke společnému sledování"</string>
-    <string name="party_phone_chat_note">"Pro chat otevřete v telefonu s tímto profilem Společné sledování."</string>
 </resources>

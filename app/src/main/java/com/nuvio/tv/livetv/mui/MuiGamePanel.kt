@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.startScrim
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -55,13 +56,14 @@ internal fun BoxScope.MuiGamePanelCard(
     channelName: String,
     onTab: (Int) -> Unit = {}, // A finger (phone)
     onFullPage: () -> Unit = {},
+    spread: SpreadText? = null,
     body: @Composable () -> Unit,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val sides = if (sport != null) game.ordered(sport) else game.sides
     val c1 = sides.getOrNull(0)?.team?.let { rememberTeamPaint(it) } ?: Mui.Card
     val c2 = sides.getOrNull(1)?.team?.let { rememberTeamPaint(it) } ?: Mui.Card
-    Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.45f to Color.Transparent, 1f to Mui.Scrim)))
+    Box(Modifier.fillMaxSize().startScrim(0.45f to Color.Transparent, 1f to Mui.Scrim))
     Column(
         Modifier.align(Alignment.CenterEnd).padding(24.dp).width(470.dp).fillMaxHeight()
             .skinPanel(RoundedCornerShape(20.dp), fill = Mui.Panel.copy(alpha = 0.94f), border = null, kind = SkinPanelKind.OVER_VIDEO)
@@ -90,6 +92,7 @@ internal fun BoxScope.MuiGamePanelCard(
                     if (!hideScores && game.hasScore && sides.size > 1) "${sides[0].score} – ${sides[1].score}" else stringResource(R.string.iptv_panel_versus),
                     size = 26, strong = true,
                 )
+                if (spread != null) MuiText(spread.short, size = 12, strong = true, color = spread.color, maxLines = 1)
             }
             sides.getOrNull(1)?.let { s ->
                 MuiText(s.team.name, size = 15, strong = true, modifier = Modifier.widthIn(max = 100.dp))

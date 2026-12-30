@@ -41,7 +41,7 @@
     <string name="sportsui_sx_groups_sub">Каналите в тези групи отиват най-отгоре в списъка на всеки мач (например спортните ви канали от Великобритания). Без такива най-напред са каналите от вашия регион</string>
     <string name="sportsui_sx_none">Няма</string>
     <string name="sportsui_sx_about">Резултатите, програмите, логата и цветовете на отборите идват от безплатната публична емисия на ESPN. Някои дати на събития идват от sporting-events.org, а програмата за кеч и логата — от TheSportsDB. Дартс, снукър, ръгби и други спортове, които те не покриват, се намират в собствената ви телевизионна програма.</string>
-    <string name="sportsui_sx_same_as_tv">Същият като този телевизор (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Същият като това устройство (%1$s)</string>
     <string name="sportsui_sx_forget_them">Забрави ги</string>
     <string name="sportsui_sx_cancel">Отказ</string>
     <string name="sportsui_sx_from_guide">От вашата програма</string>

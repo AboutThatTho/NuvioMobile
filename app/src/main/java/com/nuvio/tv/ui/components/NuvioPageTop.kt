@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.mobile.backInTitle
+import com.nuvio.tv.mobile.MobileTitleBack
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,7 +24,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the
- * page's icon), the name with [subtitle] under it, what belongs to the name [beside] it (Sort, a choice of days), and the
+ * page's icon; a phone puts its Back button there by itself, [backInTitle]), the name with [subtitle] under it, what belongs to the name [beside] it (Sort, a choice of days), and the
  * page's buttons at the end. Upright, a phone has no room beside the name: they go on a line of their own under it.
  */
 @Composable
@@ -33,12 +35,16 @@ fun NuvioPageTop(
     leading: (@Composable () -> Unit)? = null,
     beside: (@Composable RowScope.() -> Unit)? = null,
     actions: (@Composable RowScope.() -> Unit)? = null
-) = CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current)) {
+) = CompositionLocalProvider(
+    LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current),
+    com.nuvio.tv.mobile.touchSizeAt(LocalNuvioDensity.current ?: LocalDensity.current),
+) {
     val upright = rememberIsMobileView()
+    val back = backInTitle()
     val gap = Arrangement.spacedBy(NuvioTheme.spacing.md)
     Column(modifier.fillMaxWidth(), verticalArrangement = gap) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
-            leading?.invoke()
+            if (back) MobileTitleBack() else leading?.invoke()
             // The title and what is beside it share the room the buttons leave, so the buttons stay at the edge.
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
                 Column(Modifier.weight(1f, fill = upright || beside == null)) {

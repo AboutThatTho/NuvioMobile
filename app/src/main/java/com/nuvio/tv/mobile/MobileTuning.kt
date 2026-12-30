@@ -1,6 +1,5 @@
 package com.nuvio.tv.mobile
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -18,21 +17,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.spokenButton
 
 /** Home on a phone: the side margin (the TV's is wide for the overscan and the side menu). */
 @Composable
 fun mobileHomeRowPadding(tv: Dp): Dp = if (rememberIsMobileView()) 16.dp else tv
 
-/** Home's title logo: big on the upright phone, small on one held sideways, where the TV's ran off the top. */
+/** Between two of Home's rows: a little closer on a phone, so more of the next one shows. */
 @Composable
-fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsMobileView()) 130.dp else if (rememberIsCompact()) 64.dp else tv
+internal fun homeRowGap(tv: Dp): Dp = if (rememberIsMobileView()) tv * 0.7f else tv
 
-/** Home on a phone: the share of the screen height the rows get (two rows show under the hero picture). */
+/** Home's title logo: small on a phone held sideways, where the TV's ran off the top. Upright it is [MobileHomeHero]'s. */
 @Composable
-fun mobileHomeRowsFraction(tv: Float): Float = if (rememberIsMobileView()) 0.475f else tv
+fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsCompact()) 64.dp else tv
+
+/** Home on a phone: the share of the screen height the rows get. Two rows show under the hero, one on a short phone, where the hero needs the room. */
+@Composable
+fun mobileHomeRowsFraction(tv: Float): Float =
+    if (rememberIsMobileView()) minOf(0.475f, 1f - MIN_HERO_DP / LocalConfiguration.current.screenHeightDp).coerceAtLeast(0.3f) else tv
+
+/** [MobileHomeHero]'s text and button take about 270 dp; the rest is picture. */
+private const val MIN_HERO_DP = 420f
 
 /**
  * A finger tap on a TV card. The TV cards act on D-pad select and accessibility clicks only, so on a phone a tap did
@@ -49,25 +58,20 @@ fun Modifier.mobileTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): 
     }
 }
 
-/** A row that does not fit the narrow screen scrolls sideways (the TV row just runs off the edge). */
+/** A row that does not fit the narrow screen scrolls sideways (the TV row just runs off the edge). It fades out at an end there is more beyond. */
 @Composable
-fun Modifier.mobileScrollX(): Modifier =
-    if (rememberIsMobileView()) horizontalScroll(rememberScrollState()) else this
+fun Modifier.mobileScrollX(): Modifier {
+    if (!rememberIsMobileView()) return this
+    val scroll = rememberScrollState()
+    return rowEdgeFade(scroll).horizontalScroll(scroll) // clip-check: ok: upright phones only, where a tapped button keeps its size
+}
 
 /** [mobileScrollX] for a phone held either way: a player's row of buttons is wider than the phone sideways too. */
 @Composable
-fun Modifier.mobileRowScroll(): Modifier =
-    if (rememberIsPhoneDevice()) horizontalScroll(rememberScrollState()) else this
-
-/** On a phone, a tap opens [url] in the browser (the phone cannot scan its own QR code). No-op elsewhere. */
-@androidx.compose.runtime.Composable
-fun Modifier.mobileOpenLink(url: String): Modifier {
+fun Modifier.mobileRowScroll(): Modifier {
     if (!rememberIsPhoneDevice()) return this
-    val context = androidx.compose.ui.platform.LocalContext.current
-    return this.clickable(role = androidx.compose.ui.semantics.Role.Button) {
-        val target = if (url.startsWith("http")) url else "https://$url"
-        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(target))) }
-    }
+    val scroll = rememberScrollState()
+    return rowEdgeFade(scroll).horizontalScroll(scroll) // clip-check: ok: phones only, where a tapped button keeps its size
 }
 
 /**
@@ -144,24 +148,41 @@ fun MobileWrapRow(
     }
 }
 
-/** The detail page's buttons: a Row on a TV; on a phone they wrap, so Play can take a whole line and the rest sit below. */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/**
+ * A page's buttons: a Row on a TV. On a phone they share one line from the start; only when they don't fit does the first
+ * take a line of its own, with the rest centred below on lines of about as many each. A lone button is centred.
+ */
 @Composable
 fun MobileActionRow(
     horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
     verticalAlignment: androidx.compose.ui.Alignment.Vertical,
-    tvModifier: Modifier = Modifier,
+    /** Every line starts at the page's edge, for buttons under text that does; otherwise they are centred. */
+    fromStart: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     if (rememberIsMobileView()) {
-        androidx.compose.foundation.layout.FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-        ) { content() }
+        androidx.compose.ui.layout.Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
+            val placed = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+            val rest = placed.drop(1)
+            // A little closer together when that keeps them on one line.
+            val gap = listOf(10.dp, 6.dp).map { it.roundToPx() }.let { gaps -> gaps.firstOrNull { gap -> placed.sumOf { it.width } + gap * (placed.size - 1) <= constraints.maxWidth } ?: gaps.first() }
+            fun width(line: List<androidx.compose.ui.layout.Placeable>) = line.sumOf { it.width } + gap * (line.size - 1)
+            val oneLine = placed.size > 1 && width(placed) <= constraints.maxWidth
+            val lines = if (oneLine) listOf(placed) else placed.take(1).map { listOf(it) } + (1..rest.size).map { count -> rest.chunked((rest.size + count - 1) / count) }
+                .firstOrNull { split -> split.all { width(it) <= constraints.maxWidth } }.orEmpty()
+            val height = lines.sumOf { line -> line.maxOf { it.height } } + gap * (lines.size - 1).coerceAtLeast(0)
+            layout(constraints.maxWidth, height) {
+                var y = 0
+                lines.forEach { line ->
+                    val tall = line.maxOf { it.height }
+                    var x = if (oneLine || fromStart) 0 else (constraints.maxWidth - width(line)) / 2
+                    line.forEach { it.placeRelative(x, y + (tall - it.height) / 2); x += it.width + gap }
+                    y += tall + gap
+                }
+            }
+        }
     } else {
         androidx.compose.foundation.layout.Row(
-            modifier = tvModifier,
             horizontalArrangement = horizontalArrangement,
             verticalAlignment = verticalAlignment,
         ) { content() }
@@ -302,3 +323,6 @@ fun Modifier.mobilePlayerTap(onTap: () -> Unit, onSkip: (forward: Boolean) -> Un
         )
     }
 }
+
+/** The narrowest poster in a phone's grids: three across, or two when posters are wide (Landscape Poster Mode). */
+internal fun phonePosterCell(landscape: Boolean) = if (landscape) 150.dp else 100.dp

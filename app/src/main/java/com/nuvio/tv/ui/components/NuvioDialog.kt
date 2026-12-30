@@ -3,7 +3,9 @@ package com.nuvio.tv.ui.components
 import com.nuvio.tv.mobile.mobileDialogMargin
 import com.nuvio.tv.mobile.mobileDialogScroll
 import com.nuvio.tv.ui.theme.AppColors
+import com.nuvio.tv.mobile.KeepStatusBar
 import com.nuvio.tv.mobile.mobileSemanticTapFork
+import com.nuvio.tv.mobile.rememberStatusBarShown
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
 
@@ -56,6 +58,8 @@ fun NuvioDialog(
     suppressFirstKeyUp: Boolean = true,
     usePlatformDefaultWidth: Boolean = true,
     containerBrush: Brush? = null,
+    /** Dark, see-through and blurred like the side menu ([darkGlassPanel]), instead of the usual panel. */
+    darkGlass: Boolean = false,
     containerBorderColor: Color? = null,
     containerBorderWidth: Dp = NuvioTheme.spacing.hairline,
     containerCornerRadius: Dp = NuvioTheme.skin.parts.dialogCorner,
@@ -67,10 +71,12 @@ fun NuvioDialog(
     var isReady by remember { mutableStateOf(!suppressFirstKeyUp) }
     val maxDialogHeight = (LocalConfiguration.current.screenHeightDp.dp - NuvioTheme.spacing.xxxl).coerceAtLeast(320.dp)
     val containerShape = RoundedCornerShape(containerCornerRadius)
+    val barShown = rememberStatusBarShown()
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = usePlatformDefaultWidth)
     ) {
+        KeepStatusBar(barShown)
         AmbientDialogEffect(onDismiss)
         Box(
             modifier = Modifier
@@ -83,7 +89,8 @@ fun NuvioDialog(
                 )
                 .heightIn(max = maxDialogHeight)
                 .then(
-                    if (containerBrush == null && containerBorderColor == null) {
+                    if (darkGlass) Modifier.darkGlassPanel(containerShape)
+                    else if (containerBrush == null && containerBorderColor == null) {
                         Modifier.skinPanel(containerShape, fill = NuvioTheme.colors.BackgroundElevated, borderWidth = containerBorderWidth)
                     } else {
                         Modifier

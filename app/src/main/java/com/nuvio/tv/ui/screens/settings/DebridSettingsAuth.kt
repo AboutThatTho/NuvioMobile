@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.livetv.ui.isPlainSentence
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -113,6 +114,7 @@ internal fun DebridDeviceAuthDialog(
         }
     }
 
+    val context = LocalContext.current
     LaunchedEffect(session?.deviceCode, restartNonce, isConnected) {
         if (isConnected) return@LaunchedEffect
         val activeSession = session ?: return@LaunchedEffect
@@ -130,6 +132,7 @@ internal fun DebridDeviceAuthDialog(
                 }
             }
             isPolling = false
+            if (result != DebridDeviceAuthorizationTokenResult.Pending) com.nuvio.tv.mobile.SignInPage.comeBack(context)
             when (result) {
                 is DebridDeviceAuthorizationTokenResult.Authorized -> {
                     onConnected(result.accessToken)
@@ -238,6 +241,7 @@ internal fun DebridDeviceAuthDialog(
         }
 
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            if (!isConnected && !isStarting) session?.let { OpenLinkButton(it.friendlyVerificationUrl, copy = it.userCode) }
             SettingsDialogActionButton(
                 text = stringResource(R.string.action_cancel),
                 onClick = onDismiss

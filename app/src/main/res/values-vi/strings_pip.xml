@@ -10,4 +10,7 @@
     <string name="pip_size_small">Nhỏ</string>
     <string name="pip_size_medium">Vừa</string>
     <string name="pip_size_large">Lớn</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Video đang phát chuyển vào cửa sổ nhỏ khi bạn rời khỏi nó, hoặc chỉ khi bấm nút.</string>
+    <string name="pip_mode_button">Chỉ bằng nút</string>
 </resources>

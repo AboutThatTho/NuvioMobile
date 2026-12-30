@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Εικονίδια ομάδων</string>
     <string name="mui_set_group_icons">Εικονίδια ομάδων</string>
     <string name="mui_set_group_icons_summary">Η σημαία ή το εικονίδιο μπροστά από κάθε ομάδα στη νέα εμφάνιση.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Καρτέλα κατά το άνοιγμα της ζωντανής TV</string>
-    <string name="mui_set_open_tab">Άνοιγμα ζωντανής TV στην καρτέλα</string>
+    <string name="mui_set_open_tab">Αρχική σελίδα</string>
     <string name="mui_set_open_tab_summary">Η καρτέλα στην οποία ανοίγει η νέα εμφάνιση: ο Οδηγός, η λίστα Καναλιών ή η τελευταία που χρησιμοποιήσατε.</string>
     <string name="mui_set_open_tab_last">Τελευταία χρήση</string>
     <string name="mui_groups">Ομάδες</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Ομάδες, κανάλια, οδηγός και εμφάνιση</string>
     <string name="mui_disp_tab_groups">Ομάδες &amp; κανάλια</string>
     <string name="mui_disp_tab_look">Εμφάνιση &amp; φίλτρα</string>
-    <string name="mui_disp_open_group">Άνοιγμα σε ομάδα</string>
+    <string name="mui_disp_open_group">Αρχική ομάδα</string>
     <string name="mui_disp_group_list">Λίστα ομάδων</string>
     <string name="mui_disp_both_tabs">και οι δύο καρτέλες</string>
     <string name="mui_disp_group_icons_note">Σημαίες και εικονίδια αριστερά</string>

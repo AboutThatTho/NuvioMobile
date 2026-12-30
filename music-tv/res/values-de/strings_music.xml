@@ -82,7 +82,6 @@
     <string name="music_p2_download_this_track">Diesen Titel herunterladen</string>
     <string name="music_p2_downloaded">Heruntergeladen</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_exit_canvas">Leinwand verlassen</string>
     <string name="music_p2_featured">Empfohlen</string>
     <string name="music_p2_finding_the_tv_s_network">Die Netzwerkadresse des TV wird ermittelt…</string>
     <string name="music_p2_google_drive_connected">Google Drive verbunden</string>
@@ -127,7 +126,7 @@
     <string name="music_p2_popular">Beliebt</string>
     <string name="music_p2_preparing">Wird vorbereitet…</string>
     <string name="music_p2_previous">Zurück</string>
-    <string name="music_p2_radio">Radio</string>
+    <string name="music_p2_radio">Songradio starten</string>
     <string name="music_p2_refresh_youtube_music">Aktualisieren YouTube Music</string>
     <string name="music_p2_refreshing">Aktualisieren…</string>
     <string name="music_p2_repeat">Wiederholen</string>
@@ -160,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">Auf dieser Seite wurden keine Titel aufgelistet.</string>
     <string name="music_p2_tracks_you_play_will_appear">Die von Ihnen abgespielten Titel werden hier angezeigt.</string>
     <string name="music_p2_transfer_to_a_computer">Auf einen Computer übertragen</string>
-    <string name="music_p2_up_next">Als nächstes</string>
     <string name="music_p2_upload">Hochladen</string>
     <string name="music_p2_upload_local_music">Lokale Musik hochladen</string>
     <string name="music_p2_uploads_local_tracks_to_a">Lädt lokale Titel in einen Ordner „Nuvio Music“ in Ihrem eigenen Drive hoch.</string>
@@ -236,7 +234,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome öffnen"</string>
     <string name="music_integrations_open_webdav">"WebDAV öffnen"</string>
     <string name="music_link_with_phone">"Mit Telefon verbinden"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, Musikquellen und dein eigener Server."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, Musikquellen und dein eigener Server."</string>
     <string name="music_settings_detail_radio">"Startet einen Radio-Mix, wenn die Warteschlange endet."</string>
     <string name="music_settings_detail_skip_silence">"Überspringt lange stille Passagen in einem Titel."</string>
     <string name="music_account_scan_or_go">"Scanne den Code mit deinem Telefon oder gehe zu %1$s und gib ein:"</string>
@@ -299,8 +297,10 @@
     <string name="music_party_lock">"Sperren"</string>
     <string name="music_party_no_network">"Keine Netzwerkadresse"</string>
     <string name="music_party_step_scan_help">"Richte eine Handykamera auf den Fernseher."</string>
+    <string name="music_party_step_scan_help_touch">"Richte die Kamera eines anderen Handys auf dieses."</string>
     <string name="music_party_locked_status">"Hinzufügen gesperrt"</string>
     <string name="music_party_start_help">"Gäste scannen einen QR-Code, suchen den Musikkatalog auf ihrem Telefon und fügen Songs zur Warteschlange dieses Fernsehers hinzu. Keine App oder Anmeldung nötig."</string>
+    <string name="music_party_start_help_touch">"Gäste scannen den Code auf diesem Handy, suchen auf ihrem eigenen im Musikkatalog und fügen Songs zur Warteschlange hinzu. Keine App oder Anmeldung nötig."</string>
     <string name="music_party_approve_decline">"Genehmigen oder ablehnen"</string>
     <string name="music_party_scan_join">"Zum Beitreten scannen"</string>
     <string name="music_party_skip">"Überspringen"</string>
@@ -532,7 +532,6 @@
     <string name="music_progress_count">%1$s (%2$s von %3$s)…</string>
     <string name="music_mix_because">Weil du %1$s gehört hast</string>
     <string name="music_mix_daily">Daily Mix %1$s</string>
-    <string name="music_integrations_import_failed">"Die Playlist konnte nicht importiert werden."</string>
     <string name="music_tab_discover">Entdecken</string>
     <string name="music_discover_learning">"Discover lernt noch"</string>
     <string name="music_discover_subtitle">"Für Sie neue Musik, ausgewählt aus dem, was Sie lieben"</string>

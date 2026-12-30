@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Yedek Kanallar</string>
+    <string name="own_backups_hint">Kendi kanalını ekle veya yanlış eşleşmeyi çıkar</string>
+    <string name="own_backups_add">Yedek Kanal Ekle</string>
+    <string name="own_backups_added">Senin Eklediklerin</string>
+    <string name="own_backups_automatic">Ada Göre Bulunanlar</string>
+    <string name="own_backups_not_same">Aynı Kanal Değil</string>
+    <string name="own_backups_remove">Kaldırmak için seç</string>
+    <string name="own_backups_wrong">Aynı kanal değilse seç</string>
+    <string name="own_backups_restore">Yeniden kullanmak için seç</string>
+    <string name="own_backups_search_hint">Kanal adı, grup veya oynatma listesi</string>
+    <string name="own_backups_looking">En yakın adlar aranıyor…</string>
+    <string name="own_backups_none">Kanal bulunamadı</string>
+</resources>

@@ -734,7 +734,6 @@
     <string name="layout_modern_sidebar">Moderne sidebjælke</string>
     <string name="layout_modern_sidebar_sub">Aktivér flydende sidebjælkenavigation.</string>
     <string name="layout_modern_sidebar_blur">Sløring af moderne sidebjælke</string>
-    <string name="layout_modern_sidebar_blur_sub">Slå sløreeffekt til/fra for den moderne sidebjælke.</string>
     <string name="layout_fullscreen_hero_backdrop">Fuldskærms hero-baggrund</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Udvid hero-baggrunden til at fylde hele skærmen.</string>
     <string name="layout_classic_focus_gradient">Gradient for fokuseret element</string>
@@ -755,6 +754,8 @@
     <string name="layout_addon_name_sub">Vis kildenavn under katalogtitler.</string>
     <string name="layout_catalog_type">Vis katalogtype</string>
     <string name="layout_catalog_type_sub">Vis typesuffiks ved siden af katalognavnet (film/serie).</string>
+    <string name="layout_collection_item_preview">Forhåndsvisning af Samlingsindhold</string>
+    <string name="layout_collection_item_preview_sub">Vis oplysninger om den fremhævede titel ved siden af gitteret, når en samling bruger faner.</string>
     <string name="layout_hide_unreleased">Skjul uudgivet indhold</string>
     <string name="layout_hide_unreleased_sub">Skjul film og serier, der endnu ikke er udgivet.</string>
     <string name="layout_section_detail">Detaljeside</string>
@@ -1000,7 +1001,7 @@
 
     <string name="trakt_description">Synkronisér din watchlist, se-fremdrift, fortsæt med at se, scrobbles og personlige lister med Trakt.</string>
     <string name="trakt_connected_as">Tilknyttet som %1$s</string>
-    <string name="trakt_awaiting_instruction">Gå til trakt.tv/activate og indtast denne kode:</string>
+    <string name="trakt_awaiting_instruction">Gå til auth.trakt.tv/activate og indtast denne kode:</string>
     <string name="trakt_waiting_approval">Venter på godkendelse…</string>
     <string name="qr_login_approved">Login godkendt. Afslutter login…</string>
     <string name="qr_login_pending">Venter på godkendelse på din telefon…</string>
@@ -1060,13 +1061,6 @@
     <string name="debug_sync_code_subtitle">Vis knapper til at generere/indtaste sync-kode i kontoindstillinger</string>
     <string name="debug_buffer_logs_title">Aktivér BUFFER-logs</string>
     <string name="debug_buffer_logs_subtitle">Udsend periodiske buffer-diagnostik til logcat (deaktiveret som standard)</string>
-    <string name="debug_section_account">Konto</string>
-    <string name="debug_manual_signin_title">Manuel log ind</string>
-    <string name="debug_manual_signin_subtitle">Log ind med e-mail og adgangskode (Supabase-godkendelse)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Adgangskode</string>
-    <string name="debug_signing_in">Logger ind\u2026</string>
-    <string name="debug_sign_in">Log ind</string>
     <string name="debug_error_dialog_title">Afspilningsfejl</string>
     <string name="debug_error_dialog_subtitle">Der opstod en fejl under afspilning.\n\nFejl: Test-simuleret fejl – dette er ikke en reel fejl. Kilden returnerede HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Luk</string>
@@ -1492,7 +1486,7 @@
     <string name="auth_qr_scan_instruction">Scan QR, godkend i browseren, og vend tilbage hertil.</string>
     <string name="auth_qr_refresh">Opdater QR</string>
     <string name="auth_qr_continue_without_account">Fortsæt uden konto</string>
-    <string name="auth_qr_connected">Din konto er forbundet på dette TV.</string>
+    <string name="auth_qr_connected">Din konto er forbundet på denne enhed.</string>
     <string name="auth_qr_synced_data">Dine synkroniserede data</string>
     <string name="auth_qr_generating">Genererer QR\u2026</string>
     <string name="auth_qr_unavailable">QR utilgængelig. Opdater for at prøve igen.</string>
@@ -1653,7 +1647,7 @@
     <string name="trakt_error_public_request_failed">Trakt-anmodning mislykkedes</string>
     <string name="trakt_error_list_not_found_or_private">Trakt-liste ikke fundet eller ikke offentlig</string>
     <string name="trakt_error_rate_limit_reached">Trakt-hastighedsgrænse nået</string>
-    <string name="trakt_status_enter_activation_code">Indtast kode på trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Indtast kode på auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Synkroniserer...</string>
     <string name="trakt_status_sync_completed">Synkronisering fuldført</string>
     <string name="trakt_status_disconnected">Afbrudt fra Trakt</string>
@@ -1719,7 +1713,6 @@
     <string name="cd_collapse">Skjul %1$s</string>
     <string name="cd_qr_login">QR-loginkode</string>
 
-    <string name="debug_signin_success">Logget ind</string>
     <string name="debug_generate_description">Debug-genereret %1$s element nr. %2$d</string>
     <string name="debug_generate_result_failed">Mislykkedes: %1$s</string>
     <string name="debug_generate_library_result_added">Tilføjede %1$d elementer til bibliotek</string>
@@ -2464,7 +2457,7 @@
     <string name="appearance_launcher_artwork">"Launcher-grafik"</string>
     <string name="appearance_launcher_artwork_subtitle">"Vælg, hvordan Nuvio vises på tv\'ets startskærm"</string>
     <string name="ambient_mode_title">"Stemningstilstand"</string>
-    <string name="ambient_mode_subtitle">Vis grafik fra dine kataloger eller dine egne fotos, når tv\'et står ubrugt</string>
+    <string name="ambient_mode_subtitle">Vis billeder fra film og serier eller dine egne fotos, når tv\'et er inaktivt</string>
     <string name="ambient_mode_enabled_subtitle">"Fyld skærmen med baggrundsbilleder efter en periode uden input fra fjernbetjeningen"</string>
     <string name="ambient_mode_timeout">"Start efter"</string>
     <string name="ambient_mode_timeout_subtitle">"Ventetid, før Stemningstilstand starter"</string>
@@ -2477,6 +2470,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Vælg op til 3 kataloger"</string>
     <string name="ambient_mode_catalogs_default">"Samme som hero"</string>
     <string name="ambient_mode_catalogs_count">"%1$d af %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Tillad tv\'et at gå i dvale</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Lad tv\'et bruge sine normale timere til pauseskærm og standby</string>
+    <string name="ambient_slide_duration">Varighed pr. baggrund</string>
+    <string name="ambient_slide_duration_subtitle">Hvor længe hver baggrund vises, før den tones ud</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Kilder til billeder</string>
+    <string name="ambient_artwork_from_subtitle">Hvor billederne fra film og serier kommer fra. Du kan vælge flere.</string>
+    <string name="ambient_include_catalogs">Katalogbilleder</string>
+    <string name="ambient_continue_watching">Billeder fra Fortsæt med at se</string>
+    <string name="ambient_watchlist">Billeder fra seerlisten</string>
+    <string name="ambient_tmdb_movies">Populære film på TMDB</string>
+    <string name="ambient_tmdb_tv">Populære serier på TMDB</string>
     <string name="appearance_app_icon_and_banner">"Appikon og banner"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Skift appens ikon og banner"</string>
     <string name="appearance_app_icon_picker_title">"Vælg appikon og banner"</string>
@@ -2714,7 +2719,7 @@
     <string name="sub_font_serif">"Serif"</string>
     <string name="sub_font_mono">"Fast bredde"</string>
     <string name="sub_font_import">"Importer fra telefon"</string>
-    <string name="sub_font_import_desc">"Tilføj en .ttf- eller .otf-skrifttype på op til 10 MB. Importerede skrifttyper bliver på dette tv."</string>
+    <string name="sub_font_import_desc">"Tilføj en .ttf- eller .otf-skrifttype på op til 10 MB. Importerede skrifttyper bliver på denne enhed."</string>
     <string name="sub_font_import_qr">"Scan med din telefon for at tilføje en .ttf- eller .otf-skrifttype"</string>
     <string name="sub_font_missing">"Skrifttypen findes ikke på denne enhed. Standardskrifttypen bruges."</string>
     <string name="sub_font_remove">"Fjern %1$s"</string>
@@ -3086,7 +3091,6 @@
     <string name="library_status_on_hold">"På pause"</string>
     <string name="library_status_completed">"Færdig"</string>
     <string name="library_status_dropped">"Droppet"</string>
-    <string name="library_empty_title">"Ingen elementer at vise"</string>
     <string name="library_empty_local_hint">"Skift filtre, eller begynd at gemme favoritter for at se dem her"</string>
     <string name="library_empty_trakt_hint">"Skift filtre, eller brug + på detaljesiden til at føje til seerlisten eller lister"</string>
     <string name="library_empty_simkl_hint">"Skift filtre, eller brug + på detaljesiden til at føje til en Simkl-status"</string>
@@ -3357,14 +3361,14 @@
     <string name="debrid_stream_min_quality_title">"Minimumskvalitet"</string>
     <string name="player_mark_link_not_working">"Markér som dødt link"</string>
     <string name="player_mark_dead_title">"Markér som dødt link?"</string>
-    <string name="player_mark_dead_message">"Linket markeres som dødt på dette tv. Det forsvinder fra kildelisten, og automatisk afspilning i bedste kvalitet springer det over fremover. Det kan ikke fortrydes på dette tv."</string>
+    <string name="player_mark_dead_message">"Linket markeres som dødt på denne enhed. Det forsvinder fra kildelisten, og automatisk afspilning i bedste kvalitet springer det over fremover. Det kan ikke fortrydes på denne enhed."</string>
     <string name="player_mark_dead_confirm">"Markér som dødt"</string>
     <string name="dead_link_title">"Linket virker ikke"</string>
     <string name="dead_link_body">"Videoen er meget kortere, end titlen burde være, så den ligner en pladsholder. Den vælges ikke igen."</string>
     <string name="dead_link_play_next_best">"Afspil næstbedste match"</string>
     <string name="dead_link_keep_watching">"Se videre"</string>
     <string name="stream_play_best">Bedste kilde  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Valgt til dette tv: afspiller %1$s</string>
+    <string name="stream_picked_for_tv">Valgt til denne enhed: afspiller %1$s</string>
     <string name="stream_picked_speed">%1$s · internet cirka %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">op til 1080p</string>
     <string name="stream_picked_and">%1$s og %2$s</string>
@@ -3376,8 +3380,6 @@
     <string name="cw_dialog_not_today_desc">Tilbage på startsiden i morgen.</string>
     <string name="search_still_searching">Søger stadig…</string>
     <string name="search_looking_on_demand">Gennemgår dine On Demand-film og -serier</string>
-    <string name="auth_qr_or">eller</string>
-    <string name="auth_qr_sign_in_link">Log ind med link</string>
     <string name="player_no_previous_video">Ingen forrige video</string>
     <string name="player_no_next_video">Ingen næste video</string>
     <string name="setup_adb_connect_intro">Brug parringsadressen og koden under Udviklerindstillinger → Trådløs fejlretning → Par enhed med parringskode, og opret derefter forbindelse med adressen på hovedskærmen for Trådløs fejlretning (porten er en anden). Erstat PORT nedenfor med den forbindelsesport.</string>
@@ -3391,4 +3393,8 @@
     <string name="subtitle_on">Til</string>
     <string name="livetv_guide_filter_unknown_help">Slå Medtag ukendte sprog til i kanalfiltrene for at vise streams uden sprogmærke.</string>
     <string name="settings_integrations_subtitle">Dine trackingkonti og de tjenester, Nuvio arbejder med</string>
+    <string name="playback_recognize_openings">Genkend introer på lyden</string>
+    <string name="playback_recognize_openings_sub">Finder introen på dens musik i den fil, du afspiller, ved at sammenligne sæsonens afsnit med hinanden og med den åbne database nuvio-openings på GitHub. Lyden forlader aldrig denne enhed.</string>
+    <string name="playback_share_openings">Del fundne introer</string>
+    <string name="playback_share_openings_sub">Sender tiderne og introens fingeraftryk til den offentlige database sammen med afsnittet og filens størrelse, længde og hashede navn. Intet om dig eller dine tilføjelser.</string>
 </resources>

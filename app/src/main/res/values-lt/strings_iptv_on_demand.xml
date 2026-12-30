@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Išsaugoma į %1$s</string>
     <string name="iptv_od_saving_to_free">Išsaugoma į %1$s · laisva %2$s</string>
     <string name="iptv_od_choose_dl_folder">Pasirinkti atsisiuntimų aplanką</string>
-    <string name="iptv_od_no_downloads">Atsisiuntimų dar nėra</string>
     <string name="iptv_od_no_downloads_folder">Pasirinkite atsisiuntimų aplanką, tada atsisiųskite filmus ir serijas iš On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Čia rodomi filmai ir serijos, atsisiųsti iš On Demand.</string>
     <string name="iptv_od_more_waiting">Eilėje: %1$d</string>
@@ -103,11 +102,11 @@
     <string name="iptv_od_dl_folder">Atsisiuntimų aplankas</string>
     <string name="iptv_od_dl_folder_hint">Pasirinkite, kur saugoti naujus filmus ir serijas.</string>
     <string name="iptv_od_choose_folder">Pasirinkti aplanką</string>
-    <string name="iptv_od_use_browse">Šiame televizoriuje naudokite Naršyti diskus.</string>
-    <string name="iptv_od_no_picker">Šis televizorius neturi aplanko pasirinkimo.</string>
+    <string name="iptv_od_use_browse">Šiame įrenginyje naudokite Naršyti diskus.</string>
+    <string name="iptv_od_no_picker">Šis įrenginys neturi aplanko pasirinkimo.</string>
     <string name="iptv_od_browse_drives">Naršyti diskus</string>
     <string name="iptv_od_browse_drives_hint">Vidinė atmintis, SD kortelė arba USB diskas</string>
-    <string name="iptv_od_no_file_settings">Šis televizorius neatidarė failų prieigos nustatymų.</string>
+    <string name="iptv_od_no_file_settings">Šis įrenginys neatidarė failų prieigos nustatymų.</string>
     <string name="iptv_od_err_choose_episode">Pasirinkite seriją atsisiuntimui.</string>
     <string name="iptv_od_err_episode_playlist">Pasirinkite seriją iš šio grojaraščio.</string>
     <string name="iptv_od_err_choose_folder">Pirmiausia pasirinkite atsisiuntimų aplanką.</string>

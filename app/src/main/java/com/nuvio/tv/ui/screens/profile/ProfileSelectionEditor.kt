@@ -119,7 +119,9 @@ internal fun CreateProfileOverlay(
     val avatarFocusRequester = remember { FocusRequester() }
     var leftPanelFocusRequester by remember { mutableStateOf(nameFocusRequester) }
 
+    val phoneEditor = com.nuvio.tv.mobile.rememberIsMobileView() // No auto-opened keyboard on a phone
     LaunchedEffect(Unit) {
+        if (phoneEditor) return@LaunchedEffect
         repeat(2) { withFrameNanos { } }
         runCatching { nameFocusRequester.requestFocus() }
     }
@@ -146,16 +148,17 @@ internal fun CreateProfileOverlay(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .widthIn(max = ProfileSelectionSpacing.EditorPanelMaxWidth)
+                .padding(vertical = NuvioTheme.spacing.md)
                 .skinPanel(RoundedCornerShape(20.dp))
                 .tapBehind()
-                .padding(NuvioTheme.spacing.xxl),
+                .profileEditorPanel(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Header row: title left, create button right
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = NuvioTheme.spacing.xl),
+                    .padding(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 4.dp)),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -167,7 +170,7 @@ internal fun CreateProfileOverlay(
                     modifier = Modifier.spokenHeading()
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                    OverlayButton(
+                    if (!phoneEditor) OverlayButton( // Upright it is under the name, as on Edit Profile
                         text = stringResource(R.string.profile_cancel),
                         isPrimary = false,
                         enabled = !isCreating,
@@ -192,30 +195,13 @@ internal fun CreateProfileOverlay(
                 }
             }
 
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+            Spacer(modifier = Modifier.height(profileEditorGap()))
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 360.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                Column(
-                    modifier = Modifier
-                        .width(ProfileSelectionSpacing.EditorPreviewWidth)
-                        .padding(
-                            start = NuvioTheme.spacing.xl,
-                            top = NuvioTheme.spacing.md,
-                            end = NuvioTheme.spacing.xl,
-                            bottom = NuvioTheme.spacing.md
-                        ),
-                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+            ProfileEditorSides(top = NuvioTheme.spacing.md, gap = NuvioTheme.spacing.md, left = {
                     ProfileAvatarCircle(
                         name = profileName.ifEmpty { "?" },
                         colorHex = selectedColorHex,
-                        size = ProfileSelectionSpacing.EditorPreviewAvatarSize,
+                        size = profileEditorPictureSize(),
                         avatarImageUrl = selectedAvatar?.imageUrl
                     )
 
@@ -263,17 +249,13 @@ internal fun CreateProfileOverlay(
                         enabled = !isCreating,
                         onClick = { showSettingsSourceDialog = true }
                     )
-
-                }
-
-                Spacer(modifier = Modifier.width(ProfileSelectionSpacing.EditorDividerSpacing))
-                EditorSectionDivider()
-                Spacer(modifier = Modifier.width(ProfileSelectionSpacing.EditorDividerSpacing))
-
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-                ) {
+                    if (phoneEditor) OverlayButton(
+                        text = stringResource(R.string.profile_cancel),
+                        isPrimary = false,
+                        enabled = !isCreating,
+                        onClick = onDismiss
+                    )
+            }, right = {
                     Text(
                         text = stringResource(R.string.profile_choose_avatar),
                         modifier = Modifier.fillMaxWidth(),
@@ -310,10 +292,10 @@ internal fun CreateProfileOverlay(
                             },
                             entryFocusRequester = avatarFocusRequester,
                             leftFocusRequester = if (isCreating) nameFocusRequester else leftPanelFocusRequester,
-                            modifier = Modifier.heightIn(max = 320.dp)
+                            modifier = profileAvatarsRoom(320.dp)
                         )
 
-                        Text(
+                        if (com.nuvio.tv.mobile.keyHintsShown || focusedAvatarName != null) Text(
                             text = focusedAvatarName ?: stringResource(R.string.profile_avatar_focus_hint),
                             modifier = Modifier.fillMaxWidth(),
                             color = if (focusedAvatarName != null) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary,
@@ -337,10 +319,9 @@ internal fun CreateProfileOverlay(
                             )
                         }
                     }
-                }
-            }
+            })
 
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+            Spacer(modifier = Modifier.height(profileEditorGap()))
         }
     }
 
@@ -472,10 +453,10 @@ internal fun EditProfileOverlay(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .widthIn(max = ProfileSelectionSpacing.EditorPanelMaxWidth)
+                .padding(vertical = NuvioTheme.spacing.md)
                 .skinPanel(RoundedCornerShape(20.dp))
                 .tapBehind()
-                .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.statusBarsPadding().padding(vertical = 16.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier) // Scrolls on a phone
-                .padding(com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 16.dp)),
+                .profileEditorPanel(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Header row: title left, save button right
@@ -523,13 +504,13 @@ internal fun EditProfileOverlay(
                 )
             }
 
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+            Spacer(modifier = Modifier.height(profileEditorGap()))
 
             val editorLeft: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
                     ProfileAvatarCircle(
                         name = profileName.ifEmpty { "?" },
                         colorHex = selectedColorHex,
-                        size = ProfileSelectionSpacing.EditorPreviewAvatarSize,
+                        size = profileEditorPictureSize(),
                         avatarImageUrl = previewAvatarImageUrl
                     )
 
@@ -558,9 +539,8 @@ internal fun EditProfileOverlay(
 
                     OverlayButton(
                         text = stringResource(R.string.profile_cancel),
-                        isPrimary = true,
+                        isPrimary = false,
                         modifier = Modifier
-                            .fillMaxWidth()
                             .focusRequester(cancelFocusRequester)
                             .focusProperties {
                                 if (selectedEditorTab == ProfileEditorTab.Avatar && avatarCatalog.isNotEmpty()) {
@@ -619,10 +599,11 @@ internal fun EditProfileOverlay(
                                     },
                                     entryFocusRequester = avatarFocusRequester,
                                     leftFocusRequester = leftPanelFocusRequester,
-                                    modifier = Modifier.heightIn(max = 280.dp)
+                                    modifier = profileAvatarsRoom(280.dp)
                                 )
 
-                                Text(
+                                // A finger highlights nothing, so there is no name to show.
+                                if (com.nuvio.tv.mobile.keyHintsShown || focusedAvatarName != null) Text(
                                     text = focusedAvatarName ?: stringResource(R.string.profile_avatar_focus_hint),
                                     modifier = Modifier.fillMaxWidth(),
                                     color = if (focusedAvatarName != null) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary,
@@ -709,59 +690,18 @@ internal fun EditProfileOverlay(
                         }
                     }
             }
-            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Stacked and scrollable on a phone
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.md),
-                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(18.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        content = editorLeft
-                    )
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                        content = editorRight
-                    )
-                }
-            } else {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 360.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                Column(
-                    modifier = Modifier
-                        .width(ProfileSelectionSpacing.EditorPreviewWidth)
-                        .padding(start = NuvioTheme.spacing.xl, top = NuvioTheme.spacing.xl + ProfileSelectionSpacing.EditorPreviewTopOffset, end = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xl),
-                    verticalArrangement = Arrangement.spacedBy(18.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    content = editorLeft
-                )
+            ProfileEditorSides(
+                top = NuvioTheme.spacing.xl + ProfileSelectionSpacing.EditorPreviewTopOffset, gap = 18.dp,
+                left = editorLeft, right = editorRight
+            )
 
-                Spacer(modifier = Modifier.width(ProfileSelectionSpacing.EditorDividerSpacing))
-                EditorSectionDivider()
-                Spacer(modifier = Modifier.width(ProfileSelectionSpacing.EditorDividerSpacing))
-
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                    content = editorRight
-                )
-            }
-            }
-
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+            Spacer(modifier = Modifier.height(profileEditorGap()))
         }
     }
 }
 
 @Composable
-private fun EditorSectionDivider() {
+internal fun EditorSectionDivider() {
     Box(
         modifier = Modifier
             .padding(top = ProfileSelectionSpacing.EditorPreviewTopOffset)
@@ -808,15 +748,7 @@ private fun ProfileNameField(
                 },
                 shape = RoundedCornerShape(ProfileSelectionSpacing.EditorFieldRadius)
             )
-            .padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp)
     ) {
-        if (value.isEmpty()) {
-            Text(
-                text = stringResource(R.string.profile_name_placeholder),
-                color = NuvioTheme.colors.TextTertiary,
-                fontSize = 16.sp
-            )
-        }
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
@@ -855,7 +787,19 @@ private fun ProfileNameField(
                     focusManager.moveFocus(FocusDirection.Down)
                 }
             ),
-            cursorBrush = NuvioTheme.focusRing.brush()
+            cursorBrush = NuvioTheme.focusRing.brush(),
+            decorationBox = { name -> // The whole box takes a tap, not only its line of text
+                Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp)) {
+                    if (value.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.profile_name_placeholder),
+                            color = NuvioTheme.colors.TextTertiary,
+                            fontSize = 16.sp
+                        )
+                    }
+                    name()
+                }
+            }
         )
     }
 }

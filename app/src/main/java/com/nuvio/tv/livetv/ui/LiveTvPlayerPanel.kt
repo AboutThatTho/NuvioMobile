@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.clearOfFades
+import com.nuvio.tv.ui.components.ROW_FADE
 import androidx.compose.ui.draw.alpha
 import com.nuvio.tv.ui.components.nuvioTileLook
 import androidx.compose.foundation.background
@@ -40,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -310,11 +313,8 @@ internal fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFoc
     val colors = NuvioTheme.colors
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
     val sel = lists.indexOf(selected).coerceAtLeast(0)
-    LaunchedEffect(sel) {
-        val info = state.layoutInfo
-        val visible = info.visibleItemsInfo.filter { it.offset >= info.viewportStartOffset && it.offset + it.size <= info.viewportEndOffset }
-        if (visible.none { it.index == sel }) state.animateScrollToItem(sel)
-    }
+    val fade = with(androidx.compose.ui.platform.LocalDensity.current) { ROW_FADE.roundToPx() }
+    LaunchedEffect(sel) { if (sel !in state.clearOfFades(fade)) state.animateScrollToItem(sel, -fade) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (lists.size == 1) {
             Icon(rowIcon(selected.kind), contentDescription = null, tint = colors.TextSecondary, modifier = Modifier.size(12.dp))
@@ -323,7 +323,7 @@ internal fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFoc
         } else {
             androidx.compose.foundation.lazy.LazyRow(
                 state = state,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.rowEdgeFade(state).weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 2.dp, vertical = 2.dp),
                 userScrollEnabled = false

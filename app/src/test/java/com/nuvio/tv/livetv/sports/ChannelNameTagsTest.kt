@@ -18,6 +18,7 @@ class ChannelNameTagsTest {
     @Test
     fun `names without tags stay as they are`() {
         assertEquals(emptyList<String>() to "EVERTON", ChannelNameTags.split("EVERTON"))
+        assertEquals(emptyList<String>() to "ESPN (United States)", ChannelNameTags.split("ESPN (United States) HD"))
         assertEquals(emptyList<String>() to "ESPN: Live", ChannelNameTags.split("ESPN: Live"))
         assertEquals(emptyList<String>() to "BT Sport 1", ChannelNameTags.split("BT Sport 1"))
         // Never leaves the name empty or a single letter.

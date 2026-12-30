@@ -18,9 +18,9 @@ fun fittedCardWidth(available: Dp, card: Dp, gap: Dp): Dp {
     return if (smaller < card && smaller >= card * (1f - MOST_SMALLER)) smaller else card
 }
 
-/** These cards at the size that fills a grid line best ([fittedCardWidth]). A grid of [landscape] cards is as wide as the posters are tall. */
+/** These cards at the size that fills a grid line best ([fittedCardWidth]). [landscape]: a grid of wide cards. */
 fun PosterCardStyle.fittedTo(available: Dp, gap: Dp, landscape: Boolean): PosterCardStyle {
-    val usual = if (landscape) height else width
+    val usual = if (landscape) landscapeWidth else width
     val scale = fittedCardWidth(available, usual, gap) / usual
-    return if (scale == 1f) this else copy(width = width * scale, height = height * scale)
+    return if (scale == 1f) this else copy(width = width * scale, height = height * scale, wide = wide?.times(scale))
 }

@@ -58,4 +58,23 @@ public final class VpnHttpRefreshTest {
         assertEquals(baseline.readTimeoutMillis(), routed.readTimeoutMillis());
         assertEquals(baseline.callTimeoutMillis(), routed.callTimeoutMillis());
     }
+
+    /** The 33rd client retires the first. On the main thread its goodbye threw, and the video opening then failed (Dec 29). */
+    @Test public void retiredConnectionsNeverCloseOnTheMainThread() throws Exception {
+        assertSame(android.os.Looper.getMainLooper(), android.os.Looper.myLooper()); // As where players are built
+        java.util.concurrent.SynchronousQueue<Thread> closed = new java.util.concurrent.SynchronousQueue<>();
+        VpnHttpClient.offMainThread(() -> {
+            try { closed.offer(Thread.currentThread(), 5, TimeUnit.SECONDS); } catch (InterruptedException ignored) { }
+        });
+        Thread used = closed.poll(5, TimeUnit.SECONDS);
+        assertNotNull(used);
+        assertNotSame(Thread.currentThread(), used);
+
+        // Elsewhere it is done at once, so nothing sent after it can use an old connection.
+        Thread[] direct = new Thread[1];
+        Thread worker = new Thread(() -> VpnHttpClient.offMainThread(() -> direct[0] = Thread.currentThread()));
+        worker.start();
+        worker.join(5_000);
+        assertSame(worker, direct[0]);
+    }
 }

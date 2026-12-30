@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.detail
 
+import androidx.compose.runtime.CompositionLocalProvider
+import com.nuvio.tv.ui.components.artwork.LocalArtworkGlass
+import com.nuvio.tv.domain.model.BackgroundMode
 import com.nuvio.tv.ui.components.skinShape
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.animation.core.Animatable
@@ -125,6 +128,7 @@ fun MetaDetailsScreen(
     onBackPress: () -> Unit,
     onReturnFocusConsumed: () -> Unit = {},
     onNavigateToCastDetail: (personId: Int, personName: String, preferCrew: Boolean) -> Unit = { _, _, _ -> },
+    onSearchPerson: (name: String) -> Unit = {}, // Fork: someone TMDB has no page for
     onNavigateToTmdbEntityBrowse: (entityKind: String, entityId: Int, entityName: String, sourceType: String) -> Unit = { _, _, _, _ -> },
     onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit = { _, _, _ -> },
     onPlayClick: (
@@ -182,9 +186,13 @@ fun MetaDetailsScreen(
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(
         initialValue = false
     )
+    val showDownloadButtons by viewModel.showDownloadButtons.collectAsStateWithLifecycle(
+        initialValue = true
+    )
     val selectedComment = uiState.selectedComment
     var commentOverlayDirection by remember { mutableIntStateOf(0) }
     var restorePlayFocusAfterTrailerBackToken by rememberSaveable { mutableIntStateOf(0) }
+    var scrolledPastHero by remember { mutableStateOf(false) }
     var restoreSharedTrailerFocusToken by rememberSaveable { mutableIntStateOf(0) }
     var isTrailerPaused by remember { mutableStateOf(false) }
     val playOnLoadConsumed = rememberSaveable { mutableStateOf(false) }
@@ -295,14 +303,21 @@ fun MetaDetailsScreen(
     }
 
     val rootBackgroundTrailerController = LocalBackgroundTrailerController.current
-    val rootBackgroundColor = NuvioTheme.colors.Background
+    val detailBackground = rememberDetailBackground(
+        mode = if (com.nuvio.tv.mobile.rememberIsMobileView()) BackgroundMode.NORMAL else uiState.backgroundMode, // Upright the picture is a block of its own
+        artworkUrl = uiState.meta?.let { it.backdropUrl ?: it.poster } ?: heroBackdropUrl
+    )
+    val trailerGrowing = !playOnLoad &&
+        (uiState.isTrailerPlaying || uiState.isBackgroundTrailerPlaying) &&
+        rootBackgroundTrailerController?.isGrowing == true &&
+        rootBackgroundTrailerController.isRendering(uiState.trailerUrl)
     Box(
         modifier = Modifier
             .fillMaxSize()
             .drawBehind {
                 val ownTrailerRendering = (uiState.isTrailerPlaying || uiState.isBackgroundTrailerPlaying) &&
                     rootBackgroundTrailerController?.isRendering(uiState.trailerUrl) == true
-                if (!ownTrailerRendering) drawRect(rootBackgroundColor)
+                if (!ownTrailerRendering) detailBackground.drawBase(this)
             }
             .onPreviewKeyEvent { keyEvent ->
                 if (currentIsTrailerPlaying) {
@@ -387,7 +402,7 @@ fun MetaDetailsScreen(
             }
     ) {
         when {
-            uiState.isLoading -> {
+            uiState.isLoading || (trailerGrowing && uiState.meta != null) -> { // The page is built once the trailer has grown
                 val loadingTrailerUrl = uiState.trailerUrl?.takeIf {
                     uiState.isTrailerPlaying || uiState.isBackgroundTrailerPlaying
                 }
@@ -409,7 +424,8 @@ fun MetaDetailsScreen(
                     )
                 }
                 var showLoadingSkeleton by remember { mutableStateOf(false) }
-                LaunchedEffect(Unit) {
+                LaunchedEffect(trailerGrowing) {
+                    if (trailerGrowing) return@LaunchedEffect
                     delay(LOADING_SKELETON_DELAY_MS)
                     showLoadingSkeleton = true
                 }
@@ -418,12 +434,21 @@ fun MetaDetailsScreen(
                 val loadingBackdropAlpha by animateFloatAsState(
                     targetValue = when {
                         loadingTrailerRendering -> 0f
-                        entryEpisodeFocus != null || returnFocusEpisode != null -> 0.15f
+                        entryEpisodeFocus != null || returnFocusEpisode != null -> detailBackground.scrolledArtworkAlpha
                         else -> 1f
                     },
                     animationSpec = tween(durationMillis = 800),
                     label = "loadingBackdropFade"
                 )
+                val loadingGradientAlpha by animateFloatAsState(
+                    targetValue = if (
+                        (uiState.isTrailerPlaying && loadingTrailerRendering) ||
+                        entryEpisodeFocus != null || returnFocusEpisode != null
+                    ) 0f else 1f,
+                    animationSpec = tween(durationMillis = 800),
+                    label = "loadingGradientFade"
+                )
+                val hasLoadingBackdrop = !heroBackdropUrl.isNullOrBlank() || loadingTrailerUrl != null
                 if (playOnLoad && !playOnLoadReturnContentRevealed) {
                     PlaybackHandoffBackdrop(backdropUrl = heroBackdropUrl)
                 } else {
@@ -444,16 +469,19 @@ fun MetaDetailsScreen(
                                 .size(width = loadingBackdropWidthPx, height = loadingBackdropHeightPx)
                                 .build()
                         }
-                        AsyncImage(
+                        if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+                            com.nuvio.tv.mobile.MobileDetailPicture(loadingBackdropRequest, visible = { loadingBackdropAlpha })
+                            com.nuvio.tv.mobile.MobileDetailShade()
+                        } else AsyncImage(
                             model = loadingBackdropRequest,
                             contentDescription = null,
+                            onSuccess = { detailBackground.onArtworkLoaded(loadingBackdropRequest) },
                             modifier = Modifier
                                 .fillMaxSize()
                                 .graphicsLayer { alpha = loadingBackdropAlpha },
                             contentScale = ContentScale.Crop,
                             alignment = Alignment.TopEnd
                         )
-                        com.nuvio.tv.mobile.MobileDetailLoadingShade()
                     } else if (loadingTrailerUrl != null) {
                         Box(
                             modifier = Modifier
@@ -461,6 +489,10 @@ fun MetaDetailsScreen(
                                 .graphicsLayer { alpha = loadingBackdropAlpha }
                                 .background(NuvioTheme.colors.Background)
                         )
+                    }
+                    // The page's own shade, there from the start: it used to come only with the page, a visible jump.
+                    if (hasLoadingBackdrop && !com.nuvio.tv.mobile.rememberIsMobileView()) {
+                        DetailBackdropFade(detailBackground) { loadingGradientAlpha }
                     }
                     if (showLoadingSkeleton && !(uiState.isTrailerPlaying && loadingTrailerRendering)) {
                         val skeletonAlpha = remember { Animatable(0f) }
@@ -474,7 +506,7 @@ fun MetaDetailsScreen(
                             }
                         ) {
                             MetaDetailsSkeleton(
-                                backdropAware = !heroBackdropUrl.isNullOrBlank() || loadingTrailerUrl != null
+                                backdropAware = hasLoadingBackdrop
                             )
                         }
                     }
@@ -636,6 +668,7 @@ fun MetaDetailsScreen(
                 if (playOnLoad && !playOnLoadReturnContentRevealed) {
                     PlaybackHandoffBackdrop(backdropUrl = heroBackdropUrl ?: meta.backdropUrl)
                 }
+                CompositionLocalProvider(LocalDetailBackground provides detailBackground, LocalArtworkGlass provides detailBackground.glass) {
                 MetaDetailsContent(
                     modifier = Modifier.graphicsLayer {
                         alpha = playOnLoadReturnContentAlpha
@@ -667,6 +700,8 @@ fun MetaDetailsScreen(
                     seasonPostersEnabled = uiState.seasonPostersEnabled,
                     episodeShuffle = uiState.episodeShuffle,
                     onEpisodeShuffleChange = viewModel::setEpisodeShuffle,
+                    playbackOrders = uiState.playbackOrders,
+                    onPlaybackOrder = viewModel::choosePlaybackOrder,
                     episodeOptionsOverlayStyle = uiState.episodeOptionsOverlayStyle,
                     showFullReleaseDate = uiState.showFullReleaseDate,
                     overallRatingsVisibility = uiState.overallRatingsVisibility,
@@ -702,7 +737,8 @@ fun MetaDetailsScreen(
                     onEpisodeManualPlayClick = playEpisodeManually,
                     onPlayClick = playTitle,
                     onDownload = onDownload?.takeIf {
-                        meta.apiType.equals("movie", ignoreCase = true) || isSeriesLikeType(meta.apiType)
+                        showDownloadButtons &&
+                            (meta.apiType.equals("movie", ignoreCase = true) || isSeriesLikeType(meta.apiType))
                     }?.let { download -> { video -> download(meta, video) } },
                     onPlayManuallyClick = playTitleManually,
                     onEpisodeStartFromBeginningClick = onEpisodeStartFromBeginningClick@{ video ->
@@ -886,10 +922,13 @@ fun MetaDetailsScreen(
                     restoreSharedTrailerFocusToken = restoreSharedTrailerFocusToken,
                     onSharedTrailerFocusRestored = { restoreSharedTrailerFocusToken = 0 },
                     onNavigateToCastDetail = onNavigateToCastDetail,
+                    onSearchPerson = onSearchPerson,
                     onNavigateToTmdbEntityBrowse = onNavigateToTmdbEntityBrowse,
                     onNavigateToDetail = onNavigateToDetail,
-                    onPosterLongPress = { item -> viewModel.posterOptions.show(item, null) }
+                    onPosterLongPress = { item -> viewModel.posterOptions.show(item, null) },
+                    onScrolledPastHero = { scrolledPastHero = it }
                 )
+                }
             }
         }
 
@@ -972,7 +1011,7 @@ fun MetaDetailsScreen(
             )
         }
 
-        com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Back arrow on the phone
+        if (!scrolledPastHero) com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Back arrow on the phone, over the picture only: further down it would cover text
 
         TrailerSeekOverlayHost(
             visible = uiState.isTrailerPlaying && uiState.showTrailerControls && trailerSeekOverlayVisible,

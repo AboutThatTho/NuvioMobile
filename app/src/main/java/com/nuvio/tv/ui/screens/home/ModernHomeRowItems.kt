@@ -172,6 +172,7 @@ internal fun ModernCatalogRowItem(
             focusJobRef[0]?.cancel()
             focusJobRef[0] = cardCoroutineScope.launch {
                 delay(MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS)
+                com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
                 if (!isCardFocusedRef[0]) return@launch
                 latestItem.value.metaPreview?.let { latestOnItemFocus.value(it) }
                 latestOnPreloadAdjacentItem.value()

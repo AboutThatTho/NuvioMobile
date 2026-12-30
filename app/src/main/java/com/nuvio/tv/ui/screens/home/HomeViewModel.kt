@@ -13,6 +13,7 @@ import com.nuvio.tv.core.tracking.RewatchRunPosition
 import com.nuvio.tv.core.tmdb.MetaPreviewEnricher
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
+import com.nuvio.tv.core.util.boundedCache
 import com.nuvio.tv.data.local.AuthSessionNoticeDataStore
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -29,6 +30,7 @@ import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.domain.model.MetaPreview
@@ -58,6 +60,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -112,7 +115,8 @@ class HomeViewModel @Inject constructor(
         mdbListRepository
     ),
     // Discover's rows.
-    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None
+    internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None,
+    internal val sourceNetworkRecovery: com.nuvio.tv.core.network.SourceNetworkRecovery? = null
 ) : ViewModel() {
     companion object {
         internal const val TAG = "HomeViewModel"
@@ -129,14 +133,8 @@ class HomeViewModel @Inject constructor(
         private const val MAX_ENRICHMENT_CACHE_SIZE = 64
         private const val MAX_PREFETCH_CACHE_SIZE = 64
         private const val MAX_CW_CACHE_SIZE = 64
-
-        private fun <K, V> createLruMap(maxSize: Int): MutableMap<K, V> {
-            val lru = object : LinkedHashMap<K, V>(maxSize + 4, 0.75f, true) {
-                override fun removeEldestEntry(eldest: MutableMap.MutableEntry<K, V>?): Boolean =
-                    size > maxSize
-            }
-            return java.util.Collections.synchronizedMap(lru)
-        }
+        private const val MAX_BADGE_CACHE_SIZE = 256
+        internal const val CW_BADGE_NEGATIVE_TTL_MS = 2L * 60_000L
     }
 
     internal val _uiState = MutableStateFlow(HomeUiState())
@@ -168,6 +166,10 @@ class HomeViewModel @Inject constructor(
         .map(StreamAutoPlayPolicy::isEffectivelyEnabled)
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    val showDownloadButtons: StateFlow<Boolean> = playerSettingsDataStore.playerSettings
+        .map { it.showDownloadButtons }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
     internal val _fullCatalogRows = MutableStateFlow<List<CatalogRow>>(emptyList())
     val fullCatalogRows: StateFlow<List<CatalogRow>> = _fullCatalogRows.asStateFlow()
 
@@ -315,33 +317,31 @@ class HomeViewModel @Inject constructor(
     internal var lastHeroEnrichedItems: List<MetaPreview> = emptyList()
     internal var heroItemOrder: List<String> = emptyList()
     internal val modernCarouselRowBuildCache = ModernCarouselRowBuildCache()
-    internal val prefetchedExternalMetaIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
-    internal val backgroundMetaPrefetchedIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
+    internal val prefetchedExternalMetaIds: MutableSet<String> = Collections.newSetFromMap(boundedCache(MAX_PREFETCH_CACHE_SIZE))
+    internal val backgroundMetaPrefetchedIds: MutableSet<String> = Collections.newSetFromMap(boundedCache(MAX_PREFETCH_CACHE_SIZE))
     internal val externalMetaPrefetchInFlightIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
     internal var externalMetaPrefetchJob: Job? = null
     internal var pendingExternalMetaPrefetchItemId: String? = null
-    internal val prefetchedTmdbIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
+    internal val prefetchedTmdbIds: MutableSet<String> = Collections.newSetFromMap(boundedCache(MAX_PREFETCH_CACHE_SIZE))
 
     /** Items an enrichment merge was applied for. */
-    internal val enrichmentMergedIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
+    internal val enrichmentMergedIds: MutableSet<String> = Collections.newSetFromMap(boundedCache(MAX_PREFETCH_CACHE_SIZE))
 
     internal val mdbBatchNegativeIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
     internal val mdbBatchInFlightOwners = ConcurrentHashMap<String, Any>()
     internal var mdbBatchRowFocusJob: Job? = null
     @Volatile internal var mdbBatchHasFired: Boolean = false
-    internal val cwMetaCache: MutableMap<String, CwMetaSummary?> = createLruMap(MAX_CW_CACHE_SIZE)
-    internal val cwMetaNegativeCacheTimestamps: MutableMap<String, Long> = createLruMap(MAX_CW_CACHE_SIZE)
-    /** Ultra-light cache for badge evaluation: contentId → set of aired (season, episode) pairs. */
-    internal val cwBadgeEpisodeCache: MutableMap<String, Set<Pair<Int, Int>>?> = createLruMap(MAX_CW_CACHE_SIZE)
-    /** Per-series earliest upcoming season release date (epochMs) for smart TTL scheduling. */
-    internal val cwBadgeNextSeasonMs: MutableMap<String, Long> = createLruMap(MAX_CW_CACHE_SIZE)
-    /** Snapshot of watchedShowEpisodes keys from the last badge evaluation cycle. */
+    internal val cwMetaCache: MutableMap<String, CwMetaSummary?> = boundedCache(MAX_CW_CACHE_SIZE)
+    internal val cwMetaNegativeCacheTimestamps: MutableMap<String, Long> = boundedCache(MAX_CW_CACHE_SIZE)
+    internal val cwBadgeEpisodeCache: MutableMap<String, Set<Pair<Int, Int>>?> = boundedCache(MAX_BADGE_CACHE_SIZE)
+    internal val cwBadgeNegativeCacheTimestamps: MutableMap<String, Long> = boundedCache(MAX_BADGE_CACHE_SIZE)
+    internal val cwBadgeNextSeasonMs: MutableMap<String, Long> = boundedCache(MAX_BADGE_CACHE_SIZE)
     @Volatile
-    internal var cwLastBadgeEpisodeKeys: Set<String> = emptySet()
+    internal var cwLastCompletedBadgeSignature: Map<String, String> = emptyMap()
     /** Cached show ID siblings from the last badge evaluation cycle (for anime ID expansion). */
     @Volatile
     internal var cwLastShowIdSiblings: Map<String, Set<String>> = emptyMap()
-    internal val cwTmdbIdCache: MutableMap<String, String?> = createLruMap(MAX_CW_CACHE_SIZE)
+    internal val cwTmdbIdCache: MutableMap<String, String?> = boundedCache(MAX_CW_CACHE_SIZE)
     internal val cwNextUpResolutionCache = Collections.synchronizedMap(mutableMapOf<String, NextUpResolution?>())
     internal val cwNextUpNegativeCacheTimestamps = ConcurrentHashMap<String, Long>()
     internal val discoveredOlderNextUpItems = Collections.synchronizedList(mutableListOf<ContinueWatchingItem.NextUp>())
@@ -359,8 +359,8 @@ class HomeViewModel @Inject constructor(
     internal val cwEnrichedNextUpOverlay = ConcurrentHashMap<String, NextUpInfo>()
     /** Next-up overlay entries restored from the disk snapshot and not enriched yet in this session. */
     internal val cwDiskSeededNextUpOverlayIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
-    /** Next-up seed keys an earlier launch found without a next episode, with their recheck time. */
-    internal val cwNoNextUpSeeds = ConcurrentHashMap<String, Long>()
+    /** Hidden episodes can change the next recheck time without changing any visible cards. */
+    internal val cwNoNextUpSeeds = MutableStateFlow<Map<String, Long>>(emptyMap())
     /** Profile whose [cwNoNextUpSeeds] are loaded; null loads them again from disk. */
     @Volatile internal var cwNoNextUpSeedsProfileId: Int? = null
     /** Wall clock time the last Continue Watching cycle started, to spot releases passed since. */
@@ -400,6 +400,7 @@ class HomeViewModel @Inject constructor(
     internal var pendingPosterLibraryToggle: LibraryEntryInput? = null
     @Volatile
     internal var externalMetaPrefetchEnabled: Boolean = false
+    @Volatile internal var cwPinnedContentId: String? = null
     @Volatile
     internal var continueWatchingSortMode: ContinueWatchingSortMode = ContinueWatchingSortMode.DEFAULT
     internal val startupStartedAtMs: Long = SystemClock.elapsedRealtime()
@@ -498,6 +499,7 @@ class HomeViewModel @Inject constructor(
             loadCustomCatalogTitles()
             observeInstalledAppsRowPipeline()
             observeBuiltInRowChangesPipeline()
+            observeWatchQueueRow()
             observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()
@@ -531,11 +533,12 @@ class HomeViewModel @Inject constructor(
                     libraryPremiereEnrichmentLoaded = false
                     cwMetaNegativeCacheTimestamps.clear()
                     cwBadgeEpisodeCache.clear()
+                    cwBadgeNegativeCacheTimestamps.clear()
                     cwBadgeNextSeasonMs.clear()
                     cwTmdbIdCache.clear()
                     cwNextUpResolutionCache.clear()
                     cwNextUpNegativeCacheTimestamps.clear()
-                    cwNoNextUpSeeds.clear()
+                    cwNoNextUpSeeds.value = emptyMap()
                     cwNoNextUpSeedsProfileId = null
                     discoveredOlderNextUpItems.clear()
                     cwLastProcessedNextUpContentIds.clear()
@@ -543,7 +546,7 @@ class HomeViewModel @Inject constructor(
                     cwEnrichedNextUpOverlay.clear()
                     cwDiskSeededNextUpOverlayIds.clear()
                     cwEnrichedInProgressOverlay.clear()
-                    cwLastBadgeEpisodeKeys = emptySet()
+                    cwLastCompletedBadgeSignature = emptyMap()
                     cwLastShowIdSiblings = emptyMap()
                     cwPendingRewatchCloseContentIds.clear()
                     cwOptimisticRewatchRuns.value = emptyMap()
@@ -625,6 +628,7 @@ class HomeViewModel @Inject constructor(
                 }
             }
         }
+        observeBadgeNetworkRecovery()
     }
 
     private fun clearAllCwInMemoryCaches() {
@@ -633,11 +637,12 @@ class HomeViewModel @Inject constructor(
         libraryPremiereEnrichmentLoaded = false
         cwMetaNegativeCacheTimestamps.clear()
         cwBadgeEpisodeCache.clear()
+        cwBadgeNegativeCacheTimestamps.clear()
         cwBadgeNextSeasonMs.clear()
         cwTmdbIdCache.clear()
         cwNextUpResolutionCache.clear()
         cwNextUpNegativeCacheTimestamps.clear()
-        cwNoNextUpSeeds.clear()
+        cwNoNextUpSeeds.value = emptyMap()
         cwNoNextUpSeedsProfileId = null
         discoveredOlderNextUpItems.clear()
         cwLastProcessedNextUpContentIds.clear()
@@ -645,7 +650,7 @@ class HomeViewModel @Inject constructor(
         cwEnrichedNextUpOverlay.clear()
         cwDiskSeededNextUpOverlayIds.clear()
         cwEnrichedInProgressOverlay.clear()
-        cwLastBadgeEpisodeKeys = emptySet()
+        cwLastCompletedBadgeSignature = emptyMap()
         cwLastShowIdSiblings = emptyMap()
         watchedSeriesStateHolder.clearValidationState()
         _uiState.update { it.copy(continueWatchingItems = emptyList(), youtubeContinueWatchingItems = emptyList(), upcomingItems = emptyList()) }
@@ -802,10 +807,10 @@ class HomeViewModel @Inject constructor(
                     }
                 }
         }
-        // When "next up from furthest episode" changes, clear CW caches and retrigger pipeline
+        // When "next up from furthest episode" or a show's playback order changes, clear CW caches and retrigger pipeline
         viewModelScope.launch {
             var initial = true
-            layoutPreferenceDataStore.nextUpFromFurthestEpisode
+            combine(layoutPreferenceDataStore.nextUpFromFurthestEpisode, EpisodeOrders.active, ::Pair).distinctUntilChanged()
                 .collect {
                     if (initial) {
                         initial = false
@@ -837,12 +842,13 @@ class HomeViewModel @Inject constructor(
         val audioUrl = trailerPreviewAudioUrlsState[itemId]
         val youtubeKey = trailerPreviewYoutubeKeys[itemId]
         if (backgroundTrailerController.beginTransfer(itemId, videoUrl, audioUrl, youtubeKey)) return
-        trailerPlayerPool.beginHandoff(
+        val handedOff = trailerPlayerPool.beginHandoff(
             itemId = itemId,
             videoUrl = videoUrl,
             audioUrl = audioUrl,
             youtubeKey = youtubeKey
         )
+        if (handedOff) trailerPlayerPool.peekHandoff(itemId)?.let(backgroundTrailerController::beginCardTransfer)
     }
 
     fun requestTrailerPreview(
@@ -1023,8 +1029,9 @@ class HomeViewModel @Inject constructor(
                     )
                 }
             val showUnaired = layoutPreferenceDataStore.showUnairedNextUp.first()
+            val clock = java.time.Clock.systemDefaultZone()
             val nextUpItems = cachedNextUp
-                .filter { showUnaired || it.hasAired }
+                .filter { showUnaired || !isNextUpEpisodeUnaired(it.released, clock) }
                 .filter { !watchProgressRepository.isDroppedShow(it.contentId) }
                 .filter { nextUpDismissKey(it.contentId, it.seedSeason, it.seedEpisode) !in dismissedNextUp }
                 .map { cached ->

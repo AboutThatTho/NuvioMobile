@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.R
 import androidx.compose.ui.res.pluralStringResource
@@ -32,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import com.nuvio.tv.ui.components.pageRowFade
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -184,7 +186,9 @@ private fun rememberLiveTvSearchResultsEnabled(
     }
     val searchLive = true
     val generation by viewModel.guideGeneration.collectAsStateWithLifecycle()
-    val hits by produceState(initialValue = emptyList<LiveSearchHit>(), generation, settled, ui.allVisibleChannels, programs, now, searchLive, preferredRegion) {
+    var searchRevision by remember(settled) { androidx.compose.runtime.mutableIntStateOf(0) }
+    val candidates by produceState(initialValue = emptyList<LiveSearchHit>(), generation, settled, ui.allVisibleChannels, searchLive, preferredRegion, searchRevision) {
+        val searchNow = System.currentTimeMillis()
         val q = settled
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             if (!searchLive || q.length < 2) return@withContext emptyList()
@@ -209,13 +213,12 @@ private fun rememberLiveTvSearchResultsEnabled(
             viewModel.requestSearchChannels(ranked.take(MAX_HITS).map { it.key })
             for (c in ranked) {
                 if (out.size >= MAX_HITS) break
-                val current = programs[c.key]?.firstOrNull { now >= it.startMs && now < it.stopMs }
-                out += LiveSearchHit(c, current, matchedProgram = false)
+                out += LiveSearchHit(c, null, matchedProgram = false)
                 seen += c.key
             }
             if (out.size < MAX_HITS) {
                 val matches = viewModel.searchUpcomingGuide(q,
-                    ui.allVisibleChannels.asSequence().filter { it.key !in seen }.map { it.key }.toList(), now, UPCOMING_WINDOW_MS)
+                    ui.allVisibleChannels.asSequence().filter { it.key !in seen }.map { it.key }.toList(), searchNow, UPCOMING_WINDOW_MS)
                 for (c in ui.allVisibleChannels) {
                     if (out.size >= MAX_HITS) break
                     if (c.key in seen) continue
@@ -227,6 +230,21 @@ private fun rememberLiveTvSearchResultsEnabled(
         }
     }
 
+    LaunchedEffect(candidates) {
+        val nextEnd = candidates.asSequence().filter { it.matchedProgram }
+            .mapNotNull { it.program?.stopMs }.filter { it > System.currentTimeMillis() }.minOrNull()
+        if (nextEnd != null) {
+            delay((nextEnd - System.currentTimeMillis()).coerceAtLeast(1L))
+            searchRevision++
+        }
+    }
+    val hits = remember(candidates, programs, now) {
+        candidates.map { hit ->
+            if (hit.matchedProgram) hit else hit.copy(program = programs[hit.channel.key]?.firstOrNull {
+                now >= it.startMs && now < it.stopMs
+            })
+        }
+    }
     return LiveTvSearchResults(
         hits = hits,
         use24h = settings.use24HourClock,
@@ -336,7 +354,10 @@ fun LiveTvSearchRow(
             )
         }
         if (view == "posters") {
+            val row = rememberLazyListState()
             LazyRow(
+                modifier = Modifier.pageRowFade(row),
+                state = row,
                 contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = 200.dp),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
             ) {
@@ -466,17 +487,18 @@ private fun LiveSearchCard(
             else -> null
         }
         tag?.let {
-            LiveText(
+            // A long word ("UPCOMING") shrinks to fit the small picture of a wide card.
+            com.nuvio.tv.ui.components.AutoResizeText(
                 it,
+                color = LiveLook.OnImage,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(6.dp)
+                    .padding(4.dp)
                     .clip(RoundedCornerShape(4.dp))
                     .background(if (live || playing) NuvioTheme.colors.Error else LiveLook.Shade.copy(alpha = 0.75f))
-                    .padding(horizontal = 5.dp, vertical = 1.dp),
-                color = LiveLook.OnImage,
-                size = LiveType.Tiny,
-                weight = FontWeight.Bold
+                    .padding(horizontal = 4.dp, vertical = 1.dp),
+                style = androidx.tv.material3.MaterialTheme.typography.labelSmall.copy(fontSize = LiveType.Tiny, fontWeight = FontWeight.Bold),
+                minFontSize = LiveType.Tiny * 0.7f
             )
         }
         if (live) {

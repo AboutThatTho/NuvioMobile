@@ -84,6 +84,25 @@ class PartyApi @Inject constructor(
             put("p_member_id", memberId)
         })
 
+    internal suspend fun sendMessage(partyId: String, deviceId: String, body: String, clientId: String): PartyChatSendResult {
+        val answer = postgrest.rpc("watch_party_send_message", buildJsonObject {
+            put("p_party_id", partyId)
+            put("p_device_id", deviceId)
+            put("p_body", body)
+            put("p_client_id", clientId)
+        }).data
+        return json.decodeFromString(PartyChatSendResult.serializer(), answer)
+    }
+
+    internal suspend fun listMessages(partyId: String, deviceId: String, after: Long?): PartyChatHistory {
+        val answer = postgrest.rpc("watch_party_list_messages", buildJsonObject {
+            put("p_party_id", partyId)
+            put("p_device_id", deviceId)
+            after?.let { put("p_after", it) }
+        }).data
+        return json.decodeFromString(PartyChatHistory.serializer(), answer)
+    }
+
     internal suspend fun clock(): Long =
         postgrest.rpc("watch_party_clock").data.trim().toLong()
 

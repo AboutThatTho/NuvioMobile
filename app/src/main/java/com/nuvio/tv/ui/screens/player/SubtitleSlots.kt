@@ -27,6 +27,7 @@ import com.nuvio.tv.data.local.SubtitleStyleSettings
 import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.NuvioTabRow
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -160,7 +161,7 @@ private fun SecondSubtitleStyleRail(
             state = listState,
             verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
-            modifier = Modifier.heightIn(max = 720.dp)
+            modifier = Modifier.listEdgeFade(listState).heightIn(max = 720.dp)
         ) {
             item {
                 OverlaySectionCard(title = stringResource(R.string.subtitle_style_font_size)) {

@@ -128,6 +128,8 @@ class ProfileManager internal constructor(
     val canCreateProfile: Boolean
         get() = profiles.value.size < MAX_PROFILES
 
+    suspend fun currentPersistedProfiles(): List<UserProfile> = profileDataStore.profilesList.first()
+
     suspend fun currentPersistedActiveProfileId(): Int = profileDataStore.activeProfileId.first()
 
     /**
@@ -259,6 +261,7 @@ class ProfileManager internal constructor(
     /** Runs on [dispatcher], from [removeLocalProfileData]. */
     private suspend fun deleteProfileDataAsync(profileId: Int) {
         com.nuvio.tv.core.apps.RecentApps.forget(context, profileId)
+        com.nuvio.tv.core.player.WatchQueue.forget(context, profileId)
         if (profileId == 1) return
 
         VpnPlaybackProtection.removeUserProfile(profileId)

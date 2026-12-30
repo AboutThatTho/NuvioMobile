@@ -367,7 +367,7 @@
     <string name="appearance_launcher_artwork">Launcher-illustratie</string>
     <string name="appearance_launcher_artwork_subtitle">Kies hoe Nuvio op je tv-startscherm verschijnt</string>
     <string name="ambient_mode_title">Ambient-modus</string>
-    <string name="ambient_mode_subtitle">Toon artwork uit je catalogi of je eigen foto\'s terwijl de tv niets doet</string>
+    <string name="ambient_mode_subtitle">Toont film- en seriebeelden of je eigen foto’s terwijl de tv inactief is</string>
     <string name="ambient_mode_enabled_subtitle">Vul het scherm met achtergronden als de afstandsbediening een tijd niet is gebruikt</string>
     <string name="ambient_mode_timeout">Starten na</string>
     <string name="ambient_mode_timeout_subtitle">Hoe lang er gewacht wordt voordat de Ambient-modus start</string>
@@ -380,6 +380,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Kies maximaal 3 catalogi</string>
     <string name="ambient_mode_catalogs_default">Gelijk aan hero</string>
     <string name="ambient_mode_catalogs_count">%1$d van %2$d</string>
+    <string name="ambient_allow_tv_sleep">Tv in slaapstand toestaan</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Laat de tv de normale schermbeveiligings- en stand-bytimers gebruiken</string>
+    <string name="ambient_slide_duration">Duur per achtergrond</string>
+    <string name="ambient_slide_duration_subtitle">Hoelang elke achtergrond zichtbaar blijft voordat deze vervaagt</string>
+    <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Beelden van</string>
+    <string name="ambient_artwork_from_subtitle">Waar de film- en seriebeelden vandaan komen. Je kunt er meer dan één kiezen.</string>
+    <string name="ambient_include_catalogs">Catalogusbeelden</string>
+    <string name="ambient_continue_watching">Beelden van Verder kijken</string>
+    <string name="ambient_watchlist">Kijklijstbeelden</string>
+    <string name="ambient_tmdb_movies">Populaire films op TMDB</string>
+    <string name="ambient_tmdb_tv">Populaire series op TMDB</string>
     <string name="appearance_app_icon_and_banner">App-icoon &amp; banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">App-icoon en banner wijzigen</string>
     <string name="appearance_app_icon_picker_title">Kies app-icoon &amp; banner</string>
@@ -919,7 +931,7 @@
     <string name="sub_font_serif">Schreef</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Importeren vanaf telefoon</string>
-    <string name="sub_font_import_desc">Voeg een .ttf- of .otf-lettertype van maximaal 10 MB toe. Geïmporteerde lettertypen blijven op deze tv.</string>
+    <string name="sub_font_import_desc">Voeg een .ttf- of .otf-lettertype van maximaal 10 MB toe. Geïmporteerde lettertypen blijven op dit apparaat.</string>
     <string name="sub_font_import_qr">Scan met je telefoon om een .ttf- of .otf-lettertype toe te voegen</string>
     <string name="sub_font_missing">Lettertype niet beschikbaar op dit apparaat. Het standaardlettertype wordt gebruikt.</string>
     <string name="sub_font_remove">%1$s verwijderen</string>
@@ -1028,7 +1040,6 @@
     <string name="layout_modern_sidebar">Moderne zijbalk</string>
     <string name="layout_modern_sidebar_sub">Schakel zwevende zijbalknavigatie in.</string>
     <string name="layout_modern_sidebar_blur">Vervaging moderne zijbalk</string>
-    <string name="layout_modern_sidebar_blur_sub">Schakel vervagingseffect in voor moderne zijbalk.</string>
     <string name="layout_fullscreen_hero_backdrop">Hero-achtergrond op volledig scherm</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Vergroot de hero-achtergrond zodat die het hele scherm vult.</string>
     <string name="layout_classic_focus_gradient">Kleurverloop bij item met focus</string>
@@ -1050,6 +1061,8 @@
     <string name="layout_addon_name_sub">Toon bronnaam onder catalogustitels.</string>
     <string name="layout_catalog_type">Catalogustype tonen</string>
     <string name="layout_catalog_type_sub">Toon type achter catalogusnaam (Film/Serie).</string>
+    <string name="layout_collection_item_preview">Voorvertoning van Collectie-items</string>
+    <string name="layout_collection_item_preview_sub">Toon informatie over de gemarkeerde titel naast het raster wanneer een collectie tabbladen gebruikt.</string>
     <string name="layout_hide_unreleased">Niet-uitgebrachte inhoud verbergen</string>
     <string name="layout_hide_unreleased_sub">Verberg films en series die nog niet zijn uitgebracht.</string>
     <string name="layout_section_detail">Detailpagina</string>
@@ -1453,7 +1466,7 @@
     <string name="tmdb_language_dialog_title">TMDB-taal</string>
     <string name="trakt_description">Synchroniseer je kijklijst, kijkvoortgang, Verder kijken, scrobbelen en persoonlijke lijsten met Trakt.</string>
     <string name="trakt_connected_as">Verbonden als %1$s</string>
-    <string name="trakt_awaiting_instruction">Ga naar trakt.tv/activate en voer deze code in:</string>
+    <string name="trakt_awaiting_instruction">Ga naar auth.trakt.tv/activate en voer deze code in:</string>
     <string name="trakt_waiting_approval">Wachten op goedkeuring…</string>
     <string name="qr_login_approved">Aanmelding goedgekeurd. Aanmelden wordt voltooid…</string>
     <string name="qr_login_pending">Wachten op goedkeuring op je telefoon…</string>
@@ -1524,13 +1537,6 @@
     <string name="debug_member_tier_two">Ondersteuner+</string>
     <string name="debug_buffer_logs_title">BUFFER-logs inschakelen</string>
     <string name="debug_buffer_logs_subtitle">Stuur periodiek bufferdiagnostiek van de speler naar logcat (standaard uitgeschakeld)</string>
-    <string name="debug_section_account">Account</string>
-    <string name="debug_manual_signin_title">Handmatig aanmelden</string>
-    <string name="debug_manual_signin_subtitle">Aanmelden met e-mailadres en wachtwoord (Supabase-auth)</string>
-    <string name="debug_email_placeholder">E-mailadres</string>
-    <string name="debug_password_placeholder">Wachtwoord</string>
-    <string name="debug_signing_in">Aanmelden\u2026</string>
-    <string name="debug_sign_in">Aanmelden</string>
     <string name="debug_error_dialog_title">Afspeelfout</string>
     <string name="debug_error_dialog_subtitle">Er is een fout opgetreden tijdens het afspelen.\n\nFout: Gesimuleerde testfout - dit is geen echte storing. Bron gaf HTTP 503 (Service Unavailable) terug.</string>
     <string name="debug_dismiss">Sluiten</string>
@@ -2043,7 +2049,6 @@
     <string name="library_status_dropped">Gestopt</string>
     <string name="library_syncing_library">Bibliotheek synchroniseren\u2026</string>
     <string name="library_type_all">Alles</string>
-    <string name="library_empty_title">Geen items om weer te geven</string>
     <string name="library_empty_local_hint">Wijzig je filters of sla je favorieten op om ze hier te zien</string>
     <string name="library_empty_trakt_hint">Wijzig je filters of gebruik + bij de details om items aan je kijklijst of lijsten toe te voegen</string>
     <string name="library_empty_simkl_hint">Wijzig je filters of gebruik + bij de details om items een Simkl-status te geven</string>
@@ -2151,7 +2156,7 @@
     <string name="auth_qr_manual_instruction">Of ga naar %1$s en voer in</string>
     <string name="auth_qr_refresh">QR vernieuwen</string>
     <string name="auth_qr_continue_without_account">Doorgaan zonder account</string>
-    <string name="auth_qr_connected">Je account is verbonden op deze tv.</string>
+    <string name="auth_qr_connected">Je account is verbonden op dit apparaat.</string>
     <string name="auth_qr_synced_data">Je gesynchroniseerde gegevens</string>
     <string name="auth_qr_generating">QR genereren\u2026</string>
     <string name="auth_qr_unavailable">QR niet beschikbaar. Vernieuw om opnieuw te proberen.</string>
@@ -2313,7 +2318,7 @@
     <string name="trakt_error_public_request_failed">Trakt-verzoek mislukt</string>
     <string name="trakt_error_list_not_found_or_private">Trakt-lijst niet gevonden of niet openbaar</string>
     <string name="trakt_error_rate_limit_reached">Trakt-verzoeklimiet bereikt</string>
-    <string name="trakt_status_enter_activation_code">Voer de code in op trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Voer de code in op auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Synchroniseren...</string>
     <string name="trakt_status_sync_completed">Synchronisatie voltooid</string>
     <string name="trakt_status_disconnected">Losgekoppeld van Trakt</string>
@@ -2385,7 +2390,6 @@
     <string name="cd_expand">%1$s uitvouwen</string>
     <string name="cd_collapse">%1$s samenvouwen</string>
     <string name="cd_qr_login">QR-aanmeldcode</string>
-    <string name="debug_signin_success">Aanmelden gelukt</string>
     <string name="debug_generate_description">Door debug gegenereerd %1$s-item #%2$d</string>
     <string name="debug_generate_result_failed">Mislukt: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d items toegevoegd aan de bibliotheek</string>
@@ -3222,14 +3226,14 @@
     <string name="debrid_stream_min_quality_title">"Minimale kwaliteit"</string>
     <string name="player_mark_link_not_working">"Als dode link markeren"</string>
     <string name="player_mark_dead_title">"Markeren als dode link?"</string>
-    <string name="player_mark_dead_message">"Deze link wordt op deze tv als dood gemarkeerd. Hij verdwijnt uit de bronnenlijst en automatisch afspelen in beste kwaliteit slaat hem voortaan over. Dit kan op deze tv niet ongedaan worden gemaakt."</string>
+    <string name="player_mark_dead_message">"Deze link wordt op dit apparaat als dood gemarkeerd. Hij verdwijnt uit de bronnenlijst en automatisch afspelen in beste kwaliteit slaat hem voortaan over. Dit kan op dit apparaat niet ongedaan worden gemaakt."</string>
     <string name="player_mark_dead_confirm">"Als dood markeren"</string>
     <string name="dead_link_title">"Deze link werkt niet"</string>
     <string name="dead_link_body">"Deze video is veel korter dan de titel zou moeten zijn, dus het lijkt een vervangvideo. Hij wordt niet meer gekozen."</string>
     <string name="dead_link_play_next_best">"Volgende beste afspelen"</string>
     <string name="dead_link_keep_watching">"Blijven kijken"</string>
     <string name="stream_play_best">Beste bron  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Gekozen voor deze tv: speelt %1$s af</string>
+    <string name="stream_picked_for_tv">Gekozen voor dit apparaat: speelt %1$s af</string>
     <string name="stream_picked_speed">%1$s · internet ongeveer %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">tot 1080p</string>
     <string name="stream_picked_and">%1$s en %2$s</string>
@@ -3241,8 +3245,6 @@
     <string name="cw_dialog_not_today_desc">Morgen weer op Home.</string>
     <string name="search_still_searching">Nog aan het zoeken…</string>
     <string name="search_looking_on_demand">Je On Demand-films en -series doorzoeken</string>
-    <string name="auth_qr_or">of</string>
-    <string name="auth_qr_sign_in_link">Aanmelden met link</string>
     <string name="player_no_previous_video">Geen vorige video</string>
     <string name="player_no_next_video">Geen volgende video</string>
     <string name="setup_adb_connect_intro">Gebruik het koppelingsadres en de code via Ontwikkelaarsopties → Foutopsporing via wifi → Apparaat koppelen met koppelingscode en maak daarna verbinding met het adres op het hoofdscherm van Foutopsporing via wifi (de poort is anders). Vervang PORT hieronder door die verbindingspoort.</string>
@@ -3256,4 +3258,8 @@
     <string name="subtitle_on">Aan</string>
     <string name="livetv_guide_filter_unknown_help">Zet Onbekende talen opnemen aan bij de zenderfilters om feeds zonder taallabel te tonen.</string>
     <string name="settings_integrations_subtitle">Je trackingaccounts en de diensten waarmee Nuvio werkt</string>
+    <string name="playback_recognize_openings">Intro\'s herkennen aan het geluid</string>
+    <string name="playback_recognize_openings_sub">Vindt de intro aan de muziek in het bestand dat je afspeelt, door afleveringen van een seizoen met elkaar en met de open database nuvio-openings op GitHub te vergelijken. Het geluid verlaat dit apparaat nooit.</string>
+    <string name="playback_share_openings">Gevonden intro\'s delen</string>
+    <string name="playback_share_openings_sub">Stuurt de tijden en de vingerafdruk van de intro naar die openbare database, met de aflevering en de grootte, lengte en gehashte naam van het bestand. Niets over jou of je add-ons.</string>
 </resources>

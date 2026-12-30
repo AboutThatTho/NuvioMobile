@@ -12,13 +12,13 @@ import com.lagradost.cloudstream3.plugins.CloudstreamPlugin
 import com.lagradost.cloudstream3.utils.ExtractorApi
 import com.lagradost.cloudstream3.utils.extractorApis
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.tv.core.plugin.TestDiagnostics
 import dalvik.system.DexClassLoader
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.nuvio.tv.core.network.IPv4FirstDns
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
@@ -173,7 +173,7 @@ class ExternalExtensionLoader @Inject constructor(
     @ApplicationContext private val context: Context,
     private val extractorRegistry: ExternalExtractorRegistry
 ) {
-    private val httpClient = OkHttpClient.Builder()
+    private val httpClient = SharedHttp.builder()
         .dns(IPv4FirstDns())
         .connectTimeout(60, TimeUnit.SECONDS)
         .readTimeout(60, TimeUnit.SECONDS)

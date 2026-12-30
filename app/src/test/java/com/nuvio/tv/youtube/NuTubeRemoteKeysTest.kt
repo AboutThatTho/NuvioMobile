@@ -132,7 +132,7 @@ class NuTubeRemoteKeysTest {
                         } else false
                     }
                     Box(Modifier.fillMaxSize().then(sideMenu).background(NuvioTheme.colors.Background)) {
-                        val page = @androidx.compose.runtime.Composable { YouTubeScreen(onPlay = {}, onPlayId = { _, _, _ -> }, viewModel = viewModel) }
+                        val page = @androidx.compose.runtime.Composable { YouTubeScreen(onPlay = {}, onPlayId = { _, _, _ -> }, onDownloads = {}, viewModel = viewModel) }
                         if (onTablet) tablet.Page(page) else page()
                     }
                 }
@@ -202,6 +202,16 @@ class NuTubeRemoteKeysTest {
         assertEquals("A 0", focused())
         press(Key.DirectionDown)
         assertEquals("B 0", focused())
+    }
+
+    @Test
+    fun `down from the tabs works when the first row is part-way along`() {
+        show(YtUiState(rows = listOf(row("A"), row("B"))))
+        press(Key.DirectionRight, times = 5)
+        assertEquals("A 5", focused())
+        press(Key.DirectionUp)
+        press(Key.DirectionDown)
+        assertEquals("A 0", focused())
     }
 
     @Test
@@ -400,7 +410,6 @@ class NuTubeRemoteKeysTest {
         settle(1500)
         assertEquals("Relevant 0", focused())
         assertFalse(listOpen())
-        fun right(name: String) = compose.onAllNodesWithText(name).fetchSemanticsNodes().maxOf { it.boundsInRoot.right }
         val edge = screen().right
         assertTrue("a card runs off under the row's fade", compose.onAllNodesWithText("Relevant 3").fetchSemanticsNodes().isNotEmpty())
         press(Key.DirectionDown)
@@ -409,6 +418,7 @@ class NuTubeRemoteKeysTest {
         press(Key.DirectionRight, times = 3)
         assertEquals("New 3", focused())
         assertEquals("one line", first.top, focusedBounds().top, 1f)
-        assertTrue("${focusedBounds()} $edge ${right("New 3")}", edge - focusedBounds().right <= 60f)
+        assertEquals("every card in the grid is as wide as Home's", first.width, focusedBounds().width, 1f)
+        assertTrue("room for one more: ${focusedBounds()} $edge", edge - focusedBounds().right < first.width)
     }
 }

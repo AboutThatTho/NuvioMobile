@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Lejátszási sorrend"</string>
+    <string name="playback_order_short">"Sorrend"</string>
+    <string name="playback_order_setting_sub">"Nézz egy sorozatot más epizódsorrendben, például DVD vagy történet szerint. A sorozat oldalán a Lejátszási sorrend gombbal választhatsz, ha több is van."</string>
+    <string name="playback_order_original">"Eredeti sorrend"</string>
+    <string name="playback_order_air_date">"Eredeti vetítési dátum"</string>
+    <string name="playback_order_absolute">"Abszolút sorrend"</string>
+    <string name="playback_order_dvd">"DVD-sorrend"</string>
+    <string name="playback_order_digital">"Digitális sorrend"</string>
+    <string name="playback_order_story">"Történet szerinti sorrend"</string>
+    <string name="playback_order_production">"Gyártási sorrend"</string>
+    <string name="playback_order_tv">"Tévés sorrend"</string>
+    <string name="playback_order_original_note">"A sorozat szokásos évadai"</string>
+    <string name="playback_order_air_date_note">"Az első vetítés sorrendjében"</string>
+    <string name="playback_order_absolute_note">"Egyetlen hosszú lista, évadok nélkül"</string>
+    <string name="playback_order_dvd_note">"Ahogy a DVD-ken van"</string>
+    <string name="playback_order_digital_note">"Ahogy a streamingszolgáltatóknál van"</string>
+    <string name="playback_order_story_note">"Történetszálanként"</string>
+    <string name="playback_order_production_note">"Ahogy készültek"</string>
+    <string name="playback_order_tv_note">"Ahogy a tévében ment"</string>
+    <string name="playback_order_shuffle_note">"Epizódok véletlenszerű sorrendben"</string>
+</resources>

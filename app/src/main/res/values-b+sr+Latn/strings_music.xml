@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"Nasumično"</string>
     <string name="music_p2_stop">"Zaustavi"</string>
     <string name="music_p2_this_device">"Ovaj uređaj"</string>
-    <string name="music_p2_up_next">"Sledeće"</string>
     <string name="music_p2_waiting_for_approval">"Čeka se odobrenje…"</string>
     <string name="music_p2_downloading_pct">"Preuzimanje · %1$d%%"</string>
     <string name="music_p2_connected_as">"Povezan kao %1$s"</string>
@@ -40,10 +39,8 @@
     <string name="music_gemini_cancel">"Otkaži"</string>
     <string name="music_gemini_playlists">"Plejliste"</string>
     <string name="music_integrations_connected_to">"Povezano na %1$s"</string>
-    <string name="music_integrations_playlist_link">"Veza plejliste"</string>
     <string name="music_integrations_username">"Korisničko ime"</string>
     <string name="music_integrations_password">"Lozinka"</string>
-    <string name="music_integrations_importing">"Uvoz…"</string>
     <string name="music_server">"Server"</string>
     <string name="music_connecting">"Povezivanje…"</string>
     <string name="music_webdav_connect_button">"Poveži"</string>
@@ -114,7 +111,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Izvori muzike"</string>
-    <string name="music_integrations_spotify">"Spotify plejliste"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Prijavi se"</string>
     <string name="music_account_sign_out">"Odjavi se"</string>
@@ -152,7 +148,6 @@
     <string name="music_p2_download_rest">"Preuzmi ostatak"</string>
     <string name="music_p2_download_this_track">"Preuzmi ovu pesmu"</string>
     <string name="music_p2_drive">"Disk"</string>
-    <string name="music_p2_exit_canvas">"Izađi iz canvasa"</string>
     <string name="music_p2_featured">"Izdvojeno"</string>
     <string name="music_p2_finding_the_tv_s_network">"Traži se mrežna adresa televizora…"</string>
     <string name="music_p2_google_drive_connected">"Google Drive je povezan"</string>
@@ -191,7 +186,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Priključite USB disk sa audio datotekama, pa pritisnite Skeniraj."</string>
     <string name="music_p2_preparing">"Priprema se…"</string>
     <string name="music_p2_previous">"Prethodna"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Pokreni radio pesme"</string>
     <string name="music_p2_refresh_youtube_music">"Osveži YouTube Music"</string>
     <string name="music_p2_refreshing">"Osvežava se..."</string>
     <string name="music_p2_repeat_all">"Ponavljaj sve"</string>
@@ -272,18 +267,16 @@
     <string name="music_integrations_setup_webdav">"Podesi WebDAV"</string>
     <string name="music_integrations_add_source">"Dodaj izvor"</string>
     <string name="music_integrations_lastfm_username">"Last.fm korisničko ime"</string>
-    <string name="music_integrations_or_import">"Ili uvezite javnu plejlistu"</string>
     <string name="music_integrations_close">"Zatvori integracije"</string>
     <string name="music_integrations_addons_help">"Dodajte dodatke u BitChord stilu da biste pretraživali njihove kataloge."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Televizor otvara pravu Spotify stranicu za prijavu. Kolačić sesije ostaje šifrovan na ovom televizoru."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Prijavljuješ se na Spotify-jevoj stranici. Nuvio nikada ne vidi tvoju lozinku."</string>
+    <string name="music_spotify_synced">"Plejliste: %1$d · Omiljene pesme: %2$d"</string>
+    <string name="music_spotify_both_ways">"Pesme koje u Nuviju označiš ili ukloniš iz omiljenih menjaju se i na Spotify-ju, i obrnuto."</string>
     <string name="music_integrations_link_navidrome">"Poveži Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Prijavite se Last.fm nalogom da biste koristili scrobbling."</string>
     <string name="music_integrations_relink">"Poveži ponovo"</string>
-    <string name="music_integrations_import_playlist">"Uvezi plejlistu"</string>
-    <string name="music_integrations_paste_spotify_link">"Najpre nalepite link Spotify plejliste."</string>
     <string name="music_integrations_lastfm_password">"Last.fm lozinka"</string>
     <string name="music_integrations_webdav_help">"Strimujte muzički folder sa sopstvenog servera."</string>
-    <string name="music_integrations_import_failed">"Nije bilo moguće uvesti plejlistu."</string>
     <string name="music_integrations_navidrome_help">"Povežite Navidrome / Subsonic muzički server."</string>
     <string name="music_integrations_log_in">"Prijavi se"</string>
     <string name="music_integrations_turn_scrobbling_on">"Uključi scrobbling"</string>
@@ -294,7 +287,7 @@
     <string name="music_integrations_open_navidrome">"Otvori Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otvori WebDAV"</string>
     <string name="music_link_with_phone">"Poveži telefonom"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, uvoz plejlista i sopstveni server."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, uvoz plejlista i sopstveni server."</string>
     <string name="music_settings_detail_radio">"Pokreće radio miks kada se red čekanja završi."</string>
     <string name="music_settings_detail_skip_silence">"Preskače duge tihe delove unutar pesme."</string>
     <string name="music_account_scan_or_go">"Skenirajte kod telefonom ili otvorite %1$s i unesite:"</string>
@@ -412,6 +405,7 @@
     <string name="music_spotify_cursor_off_hint">"Kursor isključen. Pritisnite Nazad ili Otkaži."</string>
     <string name="music_spotify_dpad_hint">"Strelice pomeraju kursor · OK klikće · Nazad ga sakriva"</string>
     <string name="music_spotify_waiting">"Čeka se Spotify prijava."</string>
+    <string name="music_spotify_not_google">"Google prijava ovde ne radi. Koristi Spotify e-poštu."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Preuzmi sve (.zip)"</string>
     <string name="music_share_footer">"Ovu stranicu mogu otvoriti samo uređaji na ovoj mreži. Prekinite deljenje na televizoru da je zatvorite."</string>
@@ -441,9 +435,6 @@
     <string name="music_integrations_signed_out">"Odjavljeni ste sa Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Prijavljeni ste kao %1$s. Scrobbling je uključen."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm je odbio prijavu."</string>
-    <string name="music_integrations_reading_playlist">"Čita se plejlista…"</string>
-    <string name="music_integrations_matched_tracks">"Upareno pesama: %1$d od %2$d…"</string>
-    <string name="music_integrations_imported_tracks">"Uvezeno pesama: %1$d od %2$d u „%3$s“."</string>
     <string name="music_search_no_match">"Ništa ne odgovara upitu „%1$s“. Probajte drugačije da napišete."</string>
     <string name="music_search_top_result">"NAJBOLJI REZULTAT"</string>
     <string name="music_local_open_phone">"Na telefonu otvorite %1$s"</string>
@@ -494,7 +485,6 @@
     <string name="music_navidrome_playlist_failed">"Nije bilo moguće učitati tu plejlistu."</string>
     <string name="music_navidrome_connect_failed">"Povezivanje nije uspelo."</string>
     <string name="music_youtube_music_busy">"YouTube Music je zauzet; čeka se 20 sekundi."</string>
-    <string name="music_youtube_music_limited">"YouTube Music privremeno ograničava zahteve. Sačekajte nekoliko minuta, pa ponovo sinhronizujte. Već dodate pesme su sigurne."</string>
     <string name="music_optional">"opciono"</string>
     <string name="music_p2_popular">"Popularno"</string>
     <string name="music_err_addon_manifest">Nije bilo moguće pročitati manifest dodatka.</string>

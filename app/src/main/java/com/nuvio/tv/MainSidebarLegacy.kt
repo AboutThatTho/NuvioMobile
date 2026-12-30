@@ -1,5 +1,7 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.ui.screens.home.HeroArtworkState
+import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.verticalScroll
 import com.nuvio.tv.livetv.ui.shrinkToFit
+import com.nuvio.tv.livetv.ui.sizedAsPages
 import com.nuvio.tv.livetv.ui.sideMenuArrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -121,7 +124,9 @@ internal fun LegacySidebarScaffold(
     // grows), which is one of the menu's pages, so the menu has to step aside for it.
     val liveTvFullscreen by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
     val showSidebar = currentRoute in rootRoutes && !liveTvFullscreen &&
-        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
+        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending && !com.nuvio.tv.mobile.PhoneSmallWindow.outside
+    var sidebarRoute by remember { mutableStateOf(currentRoute) } // The page it was last on, while it slides away
+    if (showSidebar) sidebarRoute = currentRoute
     val legacySidebarPresence by animateFloatAsState(
         targetValue = if (showSidebar) 1f else 0f,
         animationSpec = tween(
@@ -250,6 +255,13 @@ internal fun LegacySidebarScaffold(
         drawerState = drawerState,
         drawerContent = { drawerValue ->
             if (showSidebar || legacySidebarPresence > 0.01f) {
+                val barColor = NuvioTheme.colors.Background
+                // Clear over Home's artwork background, which is painted under the menu too.
+                val barAlpha = animateFloatAsState(
+                    targetValue = if (drawerValue == DrawerValue.Closed && sidebarRoute == Screen.Home.route && HeroArtworkState.reachesUnderSidebar) 0f else 1f,
+                    animationSpec = tween(NuvioMotion.tokens.durations.medium),
+                    label = "legacySidebarBackground" // theme-check: ok: animation debug label
+                )
                 val drawerWidth = if (drawerValue == DrawerValue.Open) openDrawerWidth else closedDrawerWidth
                 Box(
                     modifier = Modifier
@@ -260,7 +272,7 @@ internal fun LegacySidebarScaffold(
                             translationX = -(1f - legacySidebarPresence) * 80.dp.toPx()
                         }
                         .then(
-                            if (!pill) Modifier.background(NuvioTheme.colors.Background)
+                            if (!pill) Modifier.drawBehind { drawRect(barColor, alpha = barAlpha.value) }
                             // One long pill, frosted while it is open over the page.
                             else Modifier
                                 .padding(vertical = SIDE_PILL_MARGIN)
@@ -269,7 +281,7 @@ internal fun LegacySidebarScaffold(
                                     if (drawerWidth <= SIDE_PILL_MARGIN) Modifier
                                     else Modifier.skinPanel(
                                         androidx.compose.foundation.shape.RoundedCornerShape(sidebarTokens.panelRadius),
-                                        kind = if (drawerValue == DrawerValue.Open) SkinPanelKind.FLOATING else SkinPanelKind.RESTING
+                                        kind = if (drawerValue == DrawerValue.Open) SkinPanelKind.SIDE_MENU else SkinPanelKind.RESTING
                                     )
                                 )
                         )
@@ -370,6 +382,7 @@ internal fun LegacySidebarScaffold(
                         ) { if (isExpanded) com.nuvio.tv.launcher.MenuLogo() }
                         // Shrinks a little to fit when the pages don't (Settings → Sidebar).
                         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
+                        val menuSize = remember { com.nuvio.tv.livetv.ui.SideMenuSize() }
                         androidx.compose.foundation.layout.BoxWithConstraints(
                             Modifier
                                 .weight(1f)
@@ -390,7 +403,7 @@ internal fun LegacySidebarScaffold(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .shrinkToFit(fitMenu, room, iconsAt)
+                                        .shrinkToFit(fitMenu, room, iconsAt, menuSize)
                                         .heightIn(min = room),
                                     verticalArrangement = sideMenuArrangement(drawerItems.count { it.pinnedBottom }),
                                     horizontalAlignment = Alignment.Start
@@ -400,6 +413,7 @@ internal fun LegacySidebarScaffold(
                             }
                         }
                         Column(
+                            modifier = Modifier.fillMaxWidth().sizedAsPages(fitMenu, menuSize),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                             horizontalAlignment = Alignment.Start
                         ) {

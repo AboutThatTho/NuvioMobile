@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">வடிகட்டி வரிசைப்படுத்து</string>
+    <string name="stream_filter_clear">வடிப்பான்களை அழி</string>
+    <string name="stream_filter_words">முக்கிய சொற்கள்</string>
+    <string name="stream_filter_add_word">முக்கிய சொல்லைச் சேர்</string>
+    <string name="stream_filter_words_hint">மூலத்தின் பெயரில் உள்ள சொற்கள், எ.கா. Extended அல்லது Upscaled.</string>
+    <string name="stream_filter_words_remove">முக்கிய சொல்லை நீக்க அதை அழுத்திப் பிடிக்கவும்.</string>
+    <string name="stream_filter_no_match">உங்கள் வடிப்பான்களுக்குப் பொருந்தும் மூலங்கள் இல்லை.</string>
+    <string name="stream_filter_words_shared">மூலப் பட்டியலின் முக்கிய சொற்கள்</string>
+</resources>

@@ -84,7 +84,7 @@ internal suspend fun LiveTvPreferences.sharingExport(out: JSONObject,backup:Bool
         }
         val values=sharingNative.read(profile,fields.filter { it.owner!="live" })+sharingRead(profile,fields.filter { it.owner=="live" })
         for(field in fields) {
-            val value=values[field.id]
+            val value=values[field.id].let { if(backup) it else com.nuvio.tv.settings.sharing.MediaSharing.sent(field,it) }
             out.put(com.nuvio.tv.settings.sharing.SharingTransfer.wire(field,profile),JSONObject(com.nuvio.tv.settings.sharing.SharingTransfer.entry(field,profile,value).toString()))
         }
     }
@@ -94,6 +94,8 @@ internal suspend fun LiveTvPreferences.sharingRestore(data: JSONObject,backup:Bo
     val entries=data.keys().asSequence().mapNotNull { key ->
         com.nuvio.tv.settings.sharing.SharingTransfer.incoming(key,kotlinx.serialization.json.Json.parseToJsonElement(data.get(key).toString()),backup)
     }.toList().filter { it.profile in available && sharingNative.alive(it.profile) }
+        .filterNot { !backup && com.nuvio.tv.settings.sharing.MediaSharing.owns(it.field.owner) &&
+            com.nuvio.tv.settings.sharing.MediaSharing.isOwnSlower(it.field,it.value,sharingNative.read(it.profile,listOf(it.field))[it.field.id]) }
     if(entries.isEmpty()) return
     var rules=com.nuvio.tv.settings.sharing.SharingPolicy.current
     val prior=rules

@@ -112,10 +112,20 @@ class SettingsCatalogTest {
         assertFalse(SettingsCategory.WATCH_PARTY in visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false))
     }
 
+    @Test
+    fun `notifications are for phones and tablets only`() {
+        assertFalse(SettingsCategory.NOTIFICATIONS in visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false))
+        listOf(true, false).forEach { essential ->
+            assertTrue(SettingsCategory.NOTIFICATIONS in visibleSettingsCategories(essential, isDebugBuild = false, isPhone = true))
+        }
+    }
+
     private fun allCombinations(): List<List<SettingsCategory>> =
         listOf(true, false).flatMap { essential ->
             listOf(true, false).flatMap { debug ->
-                listOf(true, false).map { watchParty -> visibleSettingsCategories(essential, debug, watchParty) }
+                listOf(true, false).flatMap { watchParty ->
+                    listOf(true, false).map { phone -> visibleSettingsCategories(essential, debug, watchParty, phone) }
+                }
             }
         }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">ফিল্টার ও সাজানো</string>
+    <string name="stream_filter_clear">ফিল্টার মুছুন</string>
+    <string name="stream_filter_words">কীওয়ার্ড</string>
+    <string name="stream_filter_add_word">কীওয়ার্ড যোগ করুন</string>
+    <string name="stream_filter_words_hint">সোর্সের নামে থাকা শব্দ, যেমন Extended বা Upscaled।</string>
+    <string name="stream_filter_words_remove">কীওয়ার্ড সরাতে সেটি চেপে ধরে রাখুন।</string>
+    <string name="stream_filter_no_match">আপনার ফিল্টারের সাথে কোনো সোর্স মেলে না।</string>
+    <string name="stream_filter_words_shared">সোর্স তালিকার কীওয়ার্ড</string>
+</resources>

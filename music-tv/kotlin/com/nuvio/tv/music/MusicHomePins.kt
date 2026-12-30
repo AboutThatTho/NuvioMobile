@@ -122,7 +122,7 @@ internal object MusicHomePins {
         }
     }
 
-    /** Starts with the first song found; the page gives the queue the rest as it finds them. */
+    /** Starts with the first songs listed; the page gives the queue the rest as it reads them. */
     private fun playSpotify(app: Context, pin: MusicHomePin) {
         scope.launch {
             val page = runCatching { InAppMusic.open(app).musicSpotify.open(app, pin.id) }.getOrNull()

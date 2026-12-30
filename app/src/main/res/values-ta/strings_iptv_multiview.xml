@@ -68,12 +68,12 @@
     <string name="iptv_multiview_error_gone">"இந்த ஸ்ட்ரீம் கிடைக்கவில்லை. வேறு சேனலை முயலவும்."</string>
     <string name="iptv_multiview_error_provider_trouble">"வழங்குநரிடம் சிக்கல் உள்ளது. பிறகு முயலவும்."</string>
     <string name="iptv_multiview_error_provider_failed">"வழங்குநரால் இந்த ஸ்ட்ரீமைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்."</string>
-    <string name="iptv_multiview_error_decode">"இந்த டிவியால் மற்றவற்றுடன் இந்த ஸ்ட்ரீமை டிகோட் செய்ய முடியாது. ஒரு பலகத்தை அகற்றவும் அல்லது வேறு சேனலைத் தேர்வுசெய்யவும்."</string>
+    <string name="iptv_multiview_error_decode">"இந்த சாதனத்தால் மற்றவற்றுடன் இந்த ஸ்ட்ரீமை டிகோட் செய்ய முடியாது. ஒரு பலகத்தை அகற்றவும் அல்லது வேறு சேனலைத் தேர்வுசெய்யவும்."</string>
     <string name="iptv_multiview_error_drm">"இந்தப் பாதுகாக்கப்பட்ட சேனலைத் திறக்க முடியவில்லை. வேறு சேனலை முயலவும்."</string>
     <string name="iptv_multiview_error_unreachable">"இந்த ஸ்ட்ரீமை அடைய முடியவில்லை. இணைப்பைச் சரிபார்க்கவும் அல்லது மீண்டும் முயலவும்."</string>
     <string name="iptv_multiview_error_failed">"இந்த ஸ்ட்ரீமை இயக்க முடியவில்லை. மீண்டும் முயலவும் அல்லது வேறு சேனலைத் தேர்வுசெய்யவும்."</string>
     <string name="iptv_multiview_error_lost">"இந்த ஸ்ட்ரீமுடனான இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் முயலவும் அல்லது வேறு சேனலைத் தேர்வுசெய்யவும்."</string>
-    <string name="iptv_multiview_error_start">"இந்த டிவியால் ஸ்ட்ரீமைத் தொடங்க முடியவில்லை. வேறு சேனலை முயலவும்."</string>
+    <string name="iptv_multiview_error_start">"இந்த சாதனத்தால் ஸ்ட்ரீமைத் தொடங்க முடியவில்லை. வேறு சேனலை முயலவும்."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
 </resources>

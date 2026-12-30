@@ -124,6 +124,8 @@ internal sealed class CatalogDownloadSource {
         val video: VideoStreamPart,
         val audio: VideoStreamPart,
         val userAgent: String = "",
+        /** The engine's client the links are from (NuTubeDownloadLinks). */
+        val client: String = "",
     ) : CatalogDownloadSource() {
         override fun toString() = "YouTube(<redacted>)"
     }

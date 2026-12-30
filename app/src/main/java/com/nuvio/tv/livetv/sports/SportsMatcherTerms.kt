@@ -11,6 +11,7 @@ import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.MATCHUP
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.NAME_NOISE
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.NAME_PREFIX
 import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.cleanTitle
+import com.nuvio.tv.livetv.sports.SportsMatcher.Companion.teamTerms
 
 /** A wrestling show's own title: starts with one of the league's names, or names the promotion. */
 internal fun SportsMatcher.wrestlingTitle(title: String, league: League): Boolean {
@@ -27,32 +28,37 @@ internal fun SportsMatcher.nameNorm(name: String): String =
     norm(name.replace(NAME_PREFIX, "")).replace(NAME_NOISE, " ").replace(Regex(" +"), " ")
 /**
  * Not a real broadcast of a game or show: a 24/7 channel, a block of 6 hours or more, or a
- * listing that's just the channel's own name ("CINE PRO NXT" on CINE PRO NXT).
+ * listing that's just the channel's own name ("CINE PRO NXT" on CINE PRO NXT). With [gameChannels], a
+ * channel named after its game ("BIG10+ 04: FDU at Indiana") may repeat that name in its guide.
  */
-internal fun SportsMatcher.fillerOrLoop(ch: LiveChannel, p: EpgProgram): Boolean {
+internal fun SportsMatcher.fillerOrLoop(ch: LiveChannel, p: EpgProgram, gameChannels: Boolean = false): Boolean {
     if (com.nuvio.tv.livetv.data.LiveTvPosterResolver.is247(ch)) return true
     if (p.stopMs - p.startMs >= 6 * HOUR) return true
     val t = nameNorm(cleanTitle(p.title)).trim()
     val c = nameNorm(ch.name).trim()
     if (t.isEmpty() || c.isEmpty()) return t.isEmpty()
-    if (t == c) return true
+    val matchup = MATCHUP.containsMatchIn(" " + norm(p.title.replace("@", " at ")).trim() + " ")
+    if (t == c) return !(gameChannels && matchup)
     // A team's own channel ("ATLANTA HAWKS") showing its game ("Atlanta Hawks @ Orlando
     // Magic"): a real game, not the channel's name repeated.
-    if (MATCHUP.containsMatchIn(" " + norm(p.title.replace("@", " at ")).trim() + " ")) return false
+    if (matchup) return false
     // The listing repeats the whole (multi-word) channel name: filler ("CINE PRO NXT").
     return c.contains(' ') && c.length >= 8 && " $t ".contains(" $c ")
+}
+/** [termsFor], with what the teams and the competition are called in the guide's other languages. */
+internal fun SportsMatcher.termsInGuideLanguages(ev: SportsEvent): Terms {
+    val terms = termsFor(ev)
+    val league = SportsCatalog.league(ev.leagueId) ?: return terms
+    val away = ev.away?.takeIf { terms.twoTeams }?.let { foreign.team(it.team, league) }
+    val home = ev.home?.takeIf { terms.twoTeams }?.let { foreign.team(it.team, league) }
+    return terms.with(away, home, foreign.league(league.id))
 }
 internal fun SportsMatcher.termsFor(ev: SportsEvent): Terms {
     val league = SportsCatalog.league(ev.leagueId)
     val leagueWords = league?.guideWords.orEmpty().map { norm(it).trim() }.filter { it.length >= 2 }
     val away = ev.away
     val home = ev.home
-    if (league != null && away != null && home != null) {
-        val (a, aw) = SportsCatalog.teamNames(away.team, league)
-        val (b, bw) = SportsCatalog.teamNames(home.team, league)
-        fun ab(t: TeamInfo) = norm(t.abbr).trim().takeIf { it.length in 2..4 }
-        return Terms(a, aw, b, bw, ab(away.team), ab(home.team), leagueWords, emptyList(), (a + b).distinct())
-    }
+    if (league != null && away != null && home != null) return teamTerms(league, away.team, home.team, leagueWords)
     // A wrestling show: its own name ("RAW #1743" -> "raw", "SmackDown", "NXT"), so a channel
     // called "LIVE EVENT 01 - WWE Monday Night RAW" is found.
     if (league?.sport == Sport.WRESTLING) {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Резервни канали</string>
+    <string name="own_backups_hint">Добавете свои или премахнете грешно съвпадение</string>
+    <string name="own_backups_add">Добавяне на резервен канал</string>
+    <string name="own_backups_added">Добавени от вас</string>
+    <string name="own_backups_automatic">Намерени по име</string>
+    <string name="own_backups_not_same">Не е същият канал</string>
+    <string name="own_backups_remove">Изберете, за да го премахнете</string>
+    <string name="own_backups_wrong">Изберете, ако не е същият канал</string>
+    <string name="own_backups_restore">Изберете, за да го използвате отново</string>
+    <string name="own_backups_search_hint">Име на канал, група или плейлист</string>
+    <string name="own_backups_looking">Търсене на най-близките имена…</string>
+    <string name="own_backups_none">Няма намерени канали</string>
+</resources>

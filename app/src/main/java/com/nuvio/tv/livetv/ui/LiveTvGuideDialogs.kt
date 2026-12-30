@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.ui.components.nuvioFieldLook
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import androidx.compose.runtime.getValue
@@ -48,6 +49,7 @@ import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.descriptionText
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
@@ -78,6 +80,8 @@ internal fun ChannelContextMenu(
     onRename: () -> Unit,
     onChangeEpg: () -> Unit,
     onChangeLogo: () -> Unit,
+    /** Draws Backup Channels over the menu's place; its argument closes it. */
+    ownBackups: @Composable (onClose: () -> Unit) -> Unit = {},
     onRenumber: () -> Unit,
     onHide: () -> Unit,
     canReorder: Boolean,
@@ -119,6 +123,11 @@ internal fun ChannelContextMenu(
     onGuideDisplay: () -> Unit,
     onSettings: () -> Unit
 ) {
+    var backupsOpen by remember { mutableStateOf(false) }
+    if (backupsOpen) {
+        ownBackups(onDismiss)
+        return
+    }
     val first = remember { FocusRequester() }
     val infoItem = remember { FocusRequester() }
     val menuContext = androidx.compose.ui.platform.LocalContext.current
@@ -184,6 +193,7 @@ internal fun ChannelContextMenu(
         MenuItem(stringResource(R.string.iptv_menu_rename_channel), onClick = onRename)
         MenuItem(stringResource(R.string.iptv_menu_change_channel_number), onClick = onRenumber)
         MenuItem(stringResource(R.string.iptv_menu_assign_epg), onClick = onChangeEpg)
+        MenuItem(stringResource(R.string.own_backups_title), onClick = { backupsOpen = true })
         MenuItem(stringResource(R.string.iptv_menu_change_logo), onClick = onChangeLogo)
         MenuHeader(stringResource(R.string.iptv_gx_h_hide_arrange))
         MenuItem(stringResource(R.string.iptv_menu_hide_channel), onClick = onHide)
@@ -307,10 +317,11 @@ internal fun ProgramInfoDialog(
         ReadableDescription(p?.descriptionText?.takeIf { it.isNotBlank() } ?: stringResource(R.string.iptv_gx_no_description), scroll, size = LiveType.Title, maxLines = 12)
         Spacer(Modifier.height(18.dp))
         // Scrolls sideways if the buttons don't all fit.
+        val buttons = rememberScrollState()
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             // clip-check: ok: its buttons keep their size when highlighted
-            modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())
+            modifier = Modifier.rowEdgeFade(buttons).horizontalScroll(buttons)
         ) {
             val live = schedule == null && block != null && now >= block.startMs && now < block.stopMs
             val archive = p != null && p.stopMs <= now && CatchupUrlBuilder.isAvailable(target.channel, p, now)
@@ -464,17 +475,21 @@ internal fun TextInputDialog(
     confirmLabel: String,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
-    numeric: Boolean = false
+    numeric: Boolean = false,
+    maxLength: Int = Int.MAX_VALUE,
+    /** A PIN being checked: the digits are hidden, and a wrong one is cleared for the next try. */
+    secret: Boolean = false
 ) {
     var text by remember { mutableStateOf(initial) }
+    val confirm = { val typed = text; if (secret) text = ""; onConfirm(typed) }
     val fieldFocus = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss) {
         LiveText(title, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
-        LiveTextField(value = text, onValueChange = { text = it }, hint = hint, focusRequester = fieldFocus, numeric = numeric, onDone = { onConfirm(text) })
+        LiveTextField(value = text, onValueChange = { text = it.take(maxLength) }, hint = hint, focusRequester = fieldFocus, password = secret, numeric = numeric, onDone = { confirm() })
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            LiveFocusRow(onClick = { onConfirm(text) }) { f -> LiveText(confirmLabel, color = focusedTextColor(f)) }
+            LiveFocusRow(onClick = { confirm() }) { f -> LiveText(confirmLabel, color = focusedTextColor(f)) }
             LiveFocusRow(onClick = onDismiss) { f -> LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_cancel), color = focusedTextColor(f)) }
         }
     }

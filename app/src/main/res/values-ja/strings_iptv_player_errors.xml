@@ -8,7 +8,7 @@
     <string name="iptv_player_err_unreachable">現在、プロバイダーに接続できません</string>
     <string name="iptv_player_err_no_stream">現在、プロバイダーにこのチャンネルのストリームがありません</string>
     <string name="iptv_player_err_protected">このチャンネルは保護されており、解除できませんでした</string>
-    <string name="iptv_player_err_cant_play">このテレビではこのチャンネルの映像または音声を再生できませんでした</string>
+    <string name="iptv_player_err_cant_play">このデバイスではこのチャンネルの映像または音声を再生できませんでした</string>
     <string name="iptv_player_err_not_playing">このチャンネルは現在再生できません</string>
     <string name="iptv_player_err_ended">ストリームが終了しました</string>
     <string name="iptv_player_err_catchup_nothing">キャッチアップを開始できませんでした：この番組のデータがプロバイダーから届きませんでした</string>
@@ -16,8 +16,8 @@
     <string name="iptv_player_err_recording_stopped">この録画の再生が停止しました</string>
     <string name="iptv_player_err_addon_damaged">このチャンネルのアドオン情報が壊れています。プレイリストを更新してください。</string>
     <string name="iptv_player_err_addon_no_link">%1$sには現在リンクがありません。後でもう一度試すか、別のチャンネルを選んでください。</string>
-    <string name="iptv_player_err_addon_unreachable">%1$sのアドオンに接続できませんでした。このテレビのアプリ（CNCVerse Bridgeなど）の場合は、開いてからもう一度お試しください。</string>
-    <string name="iptv_player_err_addon_no_answer">%1$sのアドオンが応答しませんでした。このテレビのアプリ（CNCVerse Bridgeなど）の場合は、起動していることを確認してからもう一度お試しください。</string>
+    <string name="iptv_player_err_addon_unreachable">%1$sのアドオンに接続できませんでした。このデバイスのアプリ（CNCVerse Bridgeなど）の場合は、開いてからもう一度お試しください。</string>
+    <string name="iptv_player_err_addon_no_answer">%1$sのアドオンが応答しませんでした。このデバイスのアプリ（CNCVerse Bridgeなど）の場合は、起動していることを確認してからもう一度お試しください。</string>
     <string name="iptv_player_err_list_gone">このチャンネルはもう存在しません</string>
     <string name="iptv_player_err_list_empty">リストから作品を読み込めませんでした</string>
     <string name="iptv_player_err_list_no_stream">%1$sの再生可能なストリームが見つかりませんでした</string>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Да се разреши ли на %1$s да пуска на този телевизор?</string>
+    <string name="tv_link_ask_text">Може да пуска видео тук и да ви служи за дистанционно. Проверете дали и той показва това число.</string>
+    <string name="tv_link_allow">Разрешаване</string>
+    <string name="tv_link_play_on_tv">Пускане на телевизора</string>
+    <string name="tv_link_choose_allow">Изберете „Разрешаване“ на телевизора. И той показва това число.</string>
+    <string name="tv_link_playing_on">Възпроизвежда се на %1$s</string>
+    <string name="tv_link_connect_to">Свързване с %1$s</string>
+    <string name="tv_link_connected_to">Свързан с %1$s</string>
+    <string name="tv_link_denied">%1$s не разреши този телефон.</string>
+    <string name="tv_link_not_open">Отворете Nuvio Launcher на %1$s и опитайте отново.</string>
+    <string name="tv_link_no_answer">%1$s не отговаря.</string>
+    <string name="tv_link_other_app">На телевизора е отворено друго приложение. „Начало“ връща Nuvio.</string>
+    <string name="tv_link_up">Нагоре</string>
+    <string name="tv_link_down">Надолу</string>
+    <string name="tv_link_left">Наляво</string>
+    <string name="tv_link_right">Надясно</string>
+    <string name="tv_link_rewind">Превъртане назад</string>
+    <string name="tv_link_forward">Превъртане напред</string>
+    <string name="tv_link_found_title">%1$s е наблизо</string>
+    <string name="tv_link_found_text">Пускайте на него оттук или използвайте този телефон като дистанционно.</string>
+    <string name="tv_link_remote">Дистанционно</string>
+    <string name="tv_link_add_songs">Добавяне на песни</string>
+    <string name="tv_link_watch_on_phone">Гледане на телефона</string>
+    <string name="tv_link_open_on_phone">Отворете Nuvio на телефона си и опитайте отново.</string>
+    <string name="tv_link_party_open">Гостите могат да добавят песни</string>
+    <string name="tv_link_party_ask">Първо одобряване на песните</string>
+    <string name="tv_link_switch">Смяна на телевизора</string>
+    <string name="tv_link_not_listed">Не виждате телевизора си? Отворете Nuvio Launcher на него.</string>
+    <string name="tv_link_asleep">%1$s е в режим на готовност. Натиснете произволен бутон, за да го събудите.</string>
+    <string name="tv_link_box_start">Управление на други приложения</string>
+    <string name="tv_link_box_code">Въведете кода, показан на телевизора.</string>
+    <string name="tv_link_box_wrong">Това не е кодът на телевизора. Опитайте отново.</string>
+    <string name="tv_link_dont_allow">Не разрешавай</string>
+    <string name="tv_link_not_now">Никой не отговори на %1$s. Изберете го, за да попитате отново.</string>
+    <string name="tv_link_bar">Лента за свързване с телевизор</string>
+    <string name="tv_link_bar_sub">В долната част на екрана, когато наблизо има телевизор. Когато е изключена, „Пускане на телевизора“ е в Още.</string>
+    <string name="tv_link_bar_hidden">„Пускане на телевизора“ вече е в Още. За да върнете лентата, отворете Настройки › Лента с менюто.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Ordinea redării"</string>
+    <string name="playback_order_short">"Ordine"</string>
+    <string name="playback_order_setting_sub">"Urmărește un serial în altă ordine a episoadelor, cum ar fi cea de pe DVD sau a poveștii. Alege-o cu butonul Ordinea redării de pe pagina serialului, când există mai multe."</string>
+    <string name="playback_order_original">"Ordinea originală"</string>
+    <string name="playback_order_air_date">"Data difuzării originale"</string>
+    <string name="playback_order_absolute">"Ordinea absolută"</string>
+    <string name="playback_order_dvd">"Ordinea DVD"</string>
+    <string name="playback_order_digital">"Ordinea digitală"</string>
+    <string name="playback_order_story">"Ordinea poveștii"</string>
+    <string name="playback_order_production">"Ordinea producției"</string>
+    <string name="playback_order_tv">"Ordinea TV"</string>
+    <string name="playback_order_original_note">"Sezoanele obișnuite ale serialului"</string>
+    <string name="playback_order_air_date_note">"În ordinea primei difuzări"</string>
+    <string name="playback_order_absolute_note">"O singură listă lungă, fără sezoane"</string>
+    <string name="playback_order_dvd_note">"Ca pe DVD-uri"</string>
+    <string name="playback_order_digital_note">"Ca pe serviciile de streaming"</string>
+    <string name="playback_order_story_note">"Grupate după firul poveștii"</string>
+    <string name="playback_order_production_note">"În ordinea în care au fost produse"</string>
+    <string name="playback_order_tv_note">"Ca la televizor"</string>
+    <string name="playback_order_shuffle_note">"Episoade în ordine aleatorie"</string>
+</resources>

@@ -11,6 +11,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -18,11 +19,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherHost
 import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
+import com.nuvio.tv.core.launcher.PreviousChannelButton
+import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.livetv.sync.rememberCloudSync
 import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.navigation.Screen
@@ -43,12 +47,12 @@ import com.nuvio.tv.ui.screens.home.HomeViewModel
  * Draws the wizard or that page while it is needed and returns true; the caller shows nothing else then.
  */
 @Composable
-fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignInFinished: () -> Unit): Boolean {
+fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignInFinished: () -> Unit): Boolean {
     if (com.nuvio.tv.mobile.rememberIsMobileView() || com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
         // A phone or tablet has no launcher setup, either way up (no Home button to take over). Mark it done, so turning
         // it sideways later does not bring the wizard up either.
         LaunchedEffect(Unit) { LauncherSetupWizardPrefs.markDone(activity) }
-        return !needsSignIn && SetupSyncGate()
+        return !needsSignIn && SetupSyncGate(isSignedIn)
     }
     var showLauncherSetup by remember {
         mutableStateOf(!LauncherSetupWizardPrefs.isDone(activity))
@@ -62,6 +66,7 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
     if (showLauncherSetup) {
         LauncherSetupWizard(
             needsSignIn = needsSignIn,
+            isSignedIn = isSignedIn,
             onSignInFinished = onSignInFinished,
             onFinished = {
                 LauncherSetupWizardPrefs.markDone(activity)
@@ -81,17 +86,18 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
             )
         }
     }
-    return showLauncherSetup || (!needsSignIn && SetupSyncGate())
+    return showLauncherSetup || (!needsSignIn && SetupSyncGate(isSignedIn))
 }
 
 /**
- * Setup Sync's page for a device that never got it: the launcher setup was skipped, or a phone or tablet has none.
+ * Setup Sync's page for a device that never got it: the launcher setup was skipped or done before an update, or a
+ * phone or tablet has none. Whoever uses the app without a Nuvio account ([isSignedIn]) gets nothing about sync.
  * Decided once, before Home: a later sign-in from Settings must not take the pages away (CloudSyncHost asks there).
  */
 @Composable
-private fun SetupSyncGate(): Boolean {
-    val sync = rememberCloudSync() ?: return false
-    var asking by remember { mutableStateOf(sync.needsAsking()) }
+internal fun SetupSyncGate(isSignedIn: () -> Boolean, sync: LiveTvCloudSync? = rememberCloudSync()): Boolean {
+    if (sync == null) return false
+    var asking by remember { mutableStateOf(isSignedIn() && sync.needsAsking()) }
     if (!asking) return false
     LaunchedEffect(Unit) { runCatching { sync.start(duringSetup = true) } }
     Box(Modifier.fillMaxSize().background(Color.Black).brandGradientBackground()) { // theme-check: ok: the setup's own backdrop, as in LauncherSetupWizard
@@ -201,6 +207,14 @@ fun LauncherNavigationEffects(
                 restoreState = true
             }
         }
+    }
+    val lastChannel by host.pendingLastChannel.collectAsStateWithLifecycle()
+    val lastChannelScope = rememberCoroutineScope()
+    val lastChannelContext = LocalContext.current
+    LaunchedEffect(lastChannel, layoutChosen) {
+        if (!lastChannel || layoutChosen != true) return@LaunchedEffect
+        host.pendingLastChannel.value = false
+        lastChannelScope.launch { runCatching { PreviousChannelButton.openLastWatched(lastChannelContext, navController) } }
     }
     val pendingParty by host.pendingParty.collectAsStateWithLifecycle()
     LaunchedEffect(pendingParty, layoutChosen) {

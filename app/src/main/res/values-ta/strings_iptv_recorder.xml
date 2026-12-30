@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">பெயர் நெட்வொர்க் கோப்புறையில் சேமிக்கப்பட்டது, ஆனால் இங்கே புதுப்பிக்க முடியவில்லை. பதிவுகளை மீண்டும் திறக்கவும்</string>
     <string name="iptv_drive_folder_save_downloads">பதிவிறக்கங்களை இங்கே சேமி</string>
     <string name="iptv_drive_folder_pick_for_downloads">பதிவிறக்கங்களுக்கு ஒரு டிரைவையும் கோப்புறையையும் தேர்வு செய்யவும்.</string>
+    <string name="iptv_rec_schedule_save_failed">பதிவு அட்டவணையைச் சேமிக்க முடியவில்லை. சேமிப்பிடத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="iptv_rec_schedule_saving">பதிவு அட்டவணை சேமிக்கப்படுகிறது…</string>
 </resources>

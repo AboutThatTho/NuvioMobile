@@ -894,7 +894,6 @@
     <string name="layout_modern_sidebar">মডার্ন সাইডবার</string>
     <string name="layout_modern_sidebar_sub">ফ্লোটিং সাইডবার নেভিগেশন চালু করুন।</string>
     <string name="layout_modern_sidebar_blur">মডার্ন সাইডবার ব্লার</string>
-    <string name="layout_modern_sidebar_blur_sub">মডার্ন সাইডবার সারফেসের জন্য ব্লার ইফেক্ট টগল করুন।</string>
     <string name="layout_fullscreen_hero_backdrop">ফুলস্ক্রিন হিরো ব্যাকড্রপ</string>
     <string name="layout_fullscreen_hero_backdrop_sub">পুরো স্ক্রিন জুড়ে হিরো ব্যাকড্রপ প্রসারিত করুন।</string>
     <string name="layout_classic_focus_gradient">ফোকাসড আইটেম গ্রেডিয়েন্ট</string>
@@ -915,6 +914,8 @@
     <string name="layout_addon_name_sub">ক্যাটালগ টাইটেলের নিচে সোর্সের নাম দেখান।</string>
     <string name="layout_catalog_type">ক্যাটালগ টাইপ দেখান</string>
     <string name="layout_catalog_type_sub">ক্যাটালগ নামের পাশে টাইপ প্রত্যয় দেখান (মুভি/সিরিজ)।</string>
+    <string name="layout_collection_item_preview">সংগ্রহের আইটেমের পূর্বরূপ</string>
+    <string name="layout_collection_item_preview_sub">সংগ্রহে ট্যাব ব্যবহার করলে গ্রিডের পাশে হাইলাইট করা শিরোনামের তথ্য দেখান।</string>
     <string name="layout_hide_unreleased">অপ্রকাশিত কন্টেন্ট হাইড করুন</string>
     <string name="layout_hide_unreleased_sub">সিনেমা এবং শো লুকান যা এখনও মুক্তি পায়নি।</string>
     <string name="layout_section_detail">বিস্তারিত পৃষ্ঠা</string>
@@ -1255,7 +1256,7 @@
     <string name="tmdb_language_dialog_title">TMDB ভাষা</string>
     <string name="trakt_description">ওয়াচলিস্ট, দেখার অগ্রগতি, দেখা চালিয়ে যান, স্ক্রবল এবং ব্যক্তিগত তালিকা Trakt-এর সাথে সিঙ্ক করুন।</string>
     <string name="trakt_connected_as">%1$s হিসেবে সংযুক্ত</string>
-    <string name="trakt_awaiting_instruction">trakt.tv/activate-এ যান এবং এই কোডটি লিখুন:</string>
+    <string name="trakt_awaiting_instruction">auth.trakt.tv/activate-এ যান এবং এই কোডটি লিখুন:</string>
     <string name="trakt_waiting_approval">অনুমোদনের অপেক্ষায়…</string>
     <string name="qr_login_approved">লগইন অনুমোদিত হয়েছে। সাইন ইন সম্পন্ন হচ্ছে…</string>
     <string name="qr_login_pending">আপনার ফোনে অনুমোদনের জন্য অপেক্ষা করা হচ্ছে…</string>
@@ -1326,13 +1327,6 @@
     <string name="debug_member_tier_two">সাপোর্টার+</string>
     <string name="debug_buffer_logs_title">BUFFER লগ চালু করুন</string>
     <string name="debug_buffer_logs_subtitle">লগক্যাটে পিরিয়ডিক প্লেয়ার বাফার ডায়াগনস্টিকস এমিট করুন (ডিফল্টভাবে বন্ধ থাকে)</string>
-    <string name="debug_section_account">অ্যাকাউন্ট</string>
-    <string name="debug_manual_signin_title">ম্যানুয়াল সাইন ইন</string>
-    <string name="debug_manual_signin_subtitle">ইমেইল এবং পাসওয়ার্ড দিয়ে সাইন ইন করুন (Supabase অথেন্টিকেশন)</string>
-    <string name="debug_email_placeholder">ইমেইল</string>
-    <string name="debug_password_placeholder">পাসওয়ার্ড</string>
-    <string name="debug_signing_in">সাইন ইন করা হচ্ছে…</string>
-    <string name="debug_sign_in">সাইন ইন</string>
     <string name="debug_error_dialog_title">প্লেব্যাক এরর</string>
     <string name="debug_error_dialog_subtitle">প্লেব্যাক চলাকালীন একটি সমস্যা হয়েছে।\n\nএরর: টেস্ট সিমুলেটেড এরর - এটি কোনো আসল সমস্যা নয়। সোর্স HTTP 503 (Service Unavailable) রিটার্ন করেছে।</string>
     <string name="debug_dismiss">ডিসমিস</string>
@@ -1887,7 +1881,7 @@
     <string name="auth_qr_manual_instruction">অথবা %1$s-এ যান এবং লিখুন</string>
     <string name="auth_qr_refresh">QR রিফ্রেশ করুন</string>
     <string name="auth_qr_continue_without_account">অ্যাকাউন্ট ছাড়াই চালিয়ে যান</string>
-    <string name="auth_qr_connected">আপনার অ্যাকাউন্ট এই টিভিতে কানেক্ট করা হয়েছে।</string>
+    <string name="auth_qr_connected">আপনার অ্যাকাউন্ট এই ডিভাইসে কানেক্ট করা হয়েছে।</string>
     <string name="auth_qr_synced_data">আপনার সিঙ্ক করা ডেটা</string>
     <string name="auth_qr_generating">QR তৈরি হচ্ছে\u2026</string>
     <string name="auth_qr_unavailable">QR উপলব্ধ নয়। পুনরায় চেষ্টা করতে রিফ্রেশ করুন।</string>
@@ -2014,7 +2008,7 @@
     <string name="trakt_error_public_request_failed">Trakt অনুরোধ ব্যর্থ</string>
     <string name="trakt_error_list_not_found_or_private">Trakt তালিকা পাওয়া যায় না বা সর্বজনীন নয়</string>
     <string name="trakt_error_rate_limit_reached">Trakt রেট সীমা পৌঁছেছে</string>
-    <string name="trakt_status_enter_activation_code">trakt.tv/activate-এ কোড লিখুন</string>
+    <string name="trakt_status_enter_activation_code">auth.trakt.tv/activate-এ কোড লিখুন</string>
     <string name="trakt_status_syncing">সিঙ্ক হচ্ছে…</string>
     <string name="trakt_status_sync_completed">সিঙ্ক সম্পন্ন হয়েছে</string>
     <string name="trakt_status_disconnected">Trakt থেকে সংযোগ বিচ্ছিন্ন</string>
@@ -2066,7 +2060,6 @@
     <string name="cd_expand">%1$s সম্প্রসারিত করুন</string>
     <string name="cd_collapse">%1$s কোল্যাপ্স করুন</string>
     <string name="cd_qr_login">QR লগইন কোড</string>
-    <string name="debug_signin_success">সফলভাবে সাইন ইন হয়েছে</string>
     <string name="debug_generate_description">ডিবাগ-জেনারেটেড %1$s আইটেম #%2$d</string>
     <string name="debug_generate_result_failed">ব্যর্থ: %1$s</string>
     <string name="debug_generate_library_result_added">লাইব্রেরিতে %1$dটি আইটেম যোগ করা হয়েছে</string>
@@ -2764,7 +2757,7 @@
 
     <!-- NuvioTV Added Translations -->
     <string name="ambient_mode_title">অ্যাম্বিয়েন্ট মোড</string>
-    <string name="ambient_mode_subtitle">টিভি নিষ্ক্রিয় থাকলে ক্যাটালগের আর্টওয়ার্ক বা আপনার নিজের ছবি দেখান</string>
+    <string name="ambient_mode_subtitle">টিভি নিষ্ক্রিয় থাকলে সিনেমা ও টিভি শোর ছবি অথবা আপনার নিজের ছবি দেখান</string>
     <string name="ambient_mode_enabled_subtitle">রিমোটের কোনো ইনপুট ছাড়া নির্দিষ্ট সময় পার হলে স্ক্রিনে ব্যাকড্রপ প্রদর্শন করুন</string>
     <string name="ambient_mode_timeout">চালু হওয়ার সময়</string>
     <string name="ambient_mode_timeout_subtitle">অ্যাম্বিয়েন্ট মোড শুরু হওয়ার আগে কতক্ষণ অপেক্ষা করা হবে</string>
@@ -2773,6 +2766,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">সর্বোচ্চ ৩টি ক্যাটালগ বাছুন</string>
     <string name="ambient_mode_catalogs_default">হিরোর মতো একই</string>
     <string name="ambient_mode_catalogs_count">%2$dটির মধ্যে %1$dটি</string>
+    <string name="ambient_allow_tv_sleep">টিভিকে স্লিপ মোডে যেতে দিন</string>
+    <string name="ambient_allow_tv_sleep_subtitle">টিভির স্বাভাবিক স্ক্রিনসেভার ও স্ট্যান্ডবাই টাইমার ব্যবহার করুন</string>
+    <string name="ambient_slide_duration">প্রতিটি ব্যাকগ্রাউন্ড দেখান</string>
+    <string name="ambient_slide_duration_subtitle">মিলিয়ে যাওয়ার আগে প্রতিটি ব্যাকগ্রাউন্ড কতক্ষণ স্ক্রিনে থাকবে</string>
+    <string name="ambient_slide_seconds">"%1$d সে"</string>
+    <string name="ambient_artwork_from">ছবির উৎস</string>
+    <string name="ambient_artwork_from_subtitle">সিনেমা ও টিভি শোর ছবি কোথা থেকে আসবে। একাধিক বেছে নিতে পারেন।</string>
+    <string name="ambient_include_catalogs">ক্যাটালগের ছবি</string>
+    <string name="ambient_continue_watching">দেখা চালিয়ে যাওয়ার ছবি</string>
+    <string name="ambient_watchlist">ওয়াচলিস্টের ছবি</string>
+    <string name="ambient_tmdb_movies">TMDB-এর ট্রেন্ডিং সিনেমা</string>
+    <string name="ambient_tmdb_tv">TMDB-এর ট্রেন্ডিং টিভি শো</string>
     <string name="about_update_auto_install_title">স্বয়ংক্রিয়ভাবে আপডেট ইনস্টল করুন</string>
     <string name="about_update_auto_install_subtitle">ব্যাকগ্রাউন্ডে নতুন সংস্করণ ডাউনলোড করুন এবং ডিভাইসটি নিষ্ক্রিয় থাকলে ইনস্টল করুন</string>
     <string name="about_update_auto_install_notice_title">স্বয়ংক্রিয় আপডেটের পর নোটিফিকেশন দিন</string>
@@ -2946,7 +2951,7 @@
     <string name="sub_font_serif">"সেরিফ"</string>
     <string name="sub_font_mono">"মনোস্পেস"</string>
     <string name="sub_font_import">"ফোন থেকে আনুন"</string>
-    <string name="sub_font_import_desc">"10 MB পর্যন্ত .ttf বা .otf ফন্ট যোগ করুন। আনা ফন্ট এই টিভিতেই থাকে।"</string>
+    <string name="sub_font_import_desc">"10 MB পর্যন্ত .ttf বা .otf ফন্ট যোগ করুন। আনা ফন্ট এই ডিভাইসেই থাকে।"</string>
     <string name="sub_font_import_qr">".ttf বা .otf ফন্ট যোগ করতে ফোন দিয়ে স্ক্যান করুন"</string>
     <string name="sub_font_missing">"এই ডিভাইসে ফন্টটি নেই। ডিফল্ট ফন্ট ব্যবহার হচ্ছে।"</string>
     <string name="sub_font_remove">"%1$s সরান"</string>
@@ -3046,7 +3051,6 @@
         <item quantity="one">"%dটি পর্ব"</item>
         <item quantity="other">"%dটি পর্ব"</item>
     </plurals>
-    <string name="library_empty_title">"দেখানোর মতো কোনো আইটেম নেই"</string>
     <string name="library_empty_local_hint">"এখানে দেখতে ফিল্টার বদলান বা প্রিয়গুলো সেভ করা শুরু করুন"</string>
     <string name="library_empty_trakt_hint">"ফিল্টার বদলান বা বিস্তারিত পেজে + দিয়ে ওয়াচলিস্ট বা তালিকায় আইটেম যোগ করুন"</string>
     <string name="library_empty_simkl_hint">"ফিল্টার বদলান বা বিস্তারিত পেজে + দিয়ে কোনো Simkl স্ট্যাটাসে আইটেম যোগ করুন"</string>
@@ -3151,14 +3155,14 @@
     <string name="debrid_stream_min_quality_title">"ন্যূনতম কোয়ালিটি"</string>
     <string name="player_mark_link_not_working">"অচল লিংক হিসেবে চিহ্নিত করুন"</string>
     <string name="player_mark_dead_title">"অচল লিংক হিসেবে চিহ্নিত করবেন?"</string>
-    <string name="player_mark_dead_message">"এই লিংকটি এই টিভিতে অচল হিসেবে চিহ্নিত হবে। এটি সোর্স তালিকা থেকে বাদ যাবে এবং সেরা কোয়ালিটি অটো-প্লে এখন থেকে এটি এড়িয়ে যাবে। এই টিভিতে এটি ফিরিয়ে নেওয়া যাবে না।"</string>
+    <string name="player_mark_dead_message">"এই লিংকটি এই ডিভাইসে অচল হিসেবে চিহ্নিত হবে। এটি সোর্স তালিকা থেকে বাদ যাবে এবং সেরা কোয়ালিটি অটো-প্লে এখন থেকে এটি এড়িয়ে যাবে। এই ডিভাইসে এটি ফিরিয়ে নেওয়া যাবে না।"</string>
     <string name="player_mark_dead_confirm">"অচল চিহ্নিত করুন"</string>
     <string name="dead_link_title">"এই লিংকটি কাজ করছে না"</string>
     <string name="dead_link_body">"টাইটেলটির যা হওয়া উচিত তার চেয়ে ভিডিওটি অনেক ছোট, তাই এটি প্লেসহোল্ডার মনে হচ্ছে। এটি আর বাছা হবে না।"</string>
     <string name="dead_link_play_next_best">"পরের সেরাটি চালান"</string>
     <string name="dead_link_keep_watching">"দেখতে থাকুন"</string>
     <string name="stream_play_best">সেরা সোর্স  ·  %1$s</string>
-    <string name="stream_picked_for_tv">এই টিভির জন্য বাছা হয়েছে: %1$s চালায়</string>
+    <string name="stream_picked_for_tv">এই ডিভাইসের জন্য বাছা হয়েছে: %1$s চালায়</string>
     <string name="stream_picked_speed">%1$s · ইন্টারনেট প্রায় %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">1080p পর্যন্ত</string>
     <string name="stream_picked_and">%1$s ও %2$s</string>
@@ -3170,8 +3174,6 @@
     <string name="cw_dialog_not_today_desc">কাল আবার হোমে আসবে।</string>
     <string name="search_still_searching">এখনও খোঁজা হচ্ছে…</string>
     <string name="search_looking_on_demand">আপনার On Demand মুভি ও সিরিজ দেখা হচ্ছে</string>
-    <string name="auth_qr_or">অথবা</string>
-    <string name="auth_qr_sign_in_link">লিঙ্ক দিয়ে সাইন ইন</string>
     <string name="player_no_previous_video">আগের কোনো ভিডিও নেই</string>
     <string name="player_no_next_video">পরের কোনো ভিডিও নেই</string>
     <string name="setup_adb_connect_intro">ডেভেলপার অপশন → ওয়্যারলেস ডিবাগিং → পেয়ারিং কোড দিয়ে ডিভাইস পেয়ার করুন থেকে পেয়ারিং ঠিকানা ও কোড ব্যবহার করুন, তারপর ওয়্যারলেস ডিবাগিং-এর মূল স্ক্রিনের ঠিকানা দিয়ে সংযুক্ত হন (এর পোর্ট আলাদা)। নিচে PORT-এর জায়গায় সেই সংযোগ পোর্ট বসান।</string>
@@ -3185,4 +3187,8 @@
     <string name="subtitle_on">চালু</string>
     <string name="livetv_guide_filter_unknown_help">ভাষার লেবেল ছাড়া ফিড দেখতে চ্যানেল ফিল্টারে \'অজানা ভাষা অন্তর্ভুক্ত করুন\' চালু করুন।</string>
     <string name="settings_integrations_subtitle">আপনার ট্র্যাকিং অ্যাকাউন্ট এবং যেসব পরিষেবার সাথে Nuvio কাজ করে</string>
+    <string name="playback_recognize_openings">শব্দ শুনে ওপেনিং চেনা</string>
+    <string name="playback_recognize_openings_sub">আপনি যে ফাইল চালাচ্ছেন তাতে সুর শুনে ওপেনিং খুঁজে বের করে, সিজনের পর্বগুলো একে অপরের সঙ্গে এবং GitHub-এর উন্মুক্ত ডেটাবেস nuvio-openings-এর সঙ্গে মিলিয়ে। শব্দ কখনও এই ডিভাইসের বাইরে যায় না।</string>
+    <string name="playback_share_openings">পাওয়া ওপেনিং শেয়ার করুন</string>
+    <string name="playback_share_openings_sub">সময় ও ওপেনিংয়ের ফিঙ্গারপ্রিন্ট সেই পাবলিক ডেটাবেসে পাঠায়, সঙ্গে পর্ব এবং ফাইলের আকার, দৈর্ঘ্য ও হ্যাশ করা নাম। আপনার বা আপনার অ্যাড-অনের কিছুই নয়।</string>
 </resources>

@@ -16,6 +16,8 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import com.music.bitchord.data.Http
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -56,17 +58,21 @@ internal class SpotifyToken(private val context: Context, private val cookie: ()
     private var client: String? = null
     private var clientExpiresAt = 0L
 
-    suspend fun invalidate() = lock.withLock {
+    /** [refused]: the headers Spotify turned away. Nothing happens when another request already got new ones. */
+    suspend fun invalidate(refused: Map<String, String>) = lock.withLock {
+        if (access?.let(::bearer) != refused["Authorization"]) return@withLock
         access = null
         client = null
     }
+
+    private fun bearer(access: AccessToken) = "Bearer ${access.token}"
 
     /** The headers a web player request carries, or null when the sign-in no longer works. */
     suspend fun headers(): Map<String, String>? = lock.withLock {
         val token = accessToken() ?: return@withLock null
         val clientToken = withContext(Dispatchers.IO) { clientToken(token.clientId) }
         buildMap {
-            put("Authorization", "Bearer ${token.token}")
+            put("Authorization", bearer(token))
             put("Accept", "application/json")
             put("app-platform", "WebPlayer")
             put("Origin", SPOTIFY_WEB)
@@ -104,6 +110,11 @@ internal class SpotifyToken(private val context: Context, private val cookie: ()
                 settings.blockNetworkImage = true
                 cookies.setAcceptThirdPartyCookies(this, true)
                 addJavascriptInterface(TokenBridge(found), BRIDGE)
+                // Before the page's own scripts. Put in once the page is loading, it can be too late: a page the browser has
+                // kept asks for its token at once, and the sign-in then looks expired.
+                if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                    WebViewCompat.addDocumentStartJavaScript(this, HOOK, setOf(SPOTIFY_WEB))
+                }
                 webViewClient = object : WebViewClient() {
                     override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) = view.evaluateJavascript(HOOK, null)
                     override fun onPageFinished(view: WebView, url: String?) = view.evaluateJavascript(HOOK, null)

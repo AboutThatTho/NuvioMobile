@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhook phát lại</string>
     <string name="webhook_summary">Gửi sự kiện phát lại đến Home Assistant hoặc dịch vụ tự động hóa khác.</string>
-    <string name="webhook_local">Chỉ trên TV này. Áp dụng cho mọi hồ sơ. Hãy dùng địa chỉ đáng tin cậy.</string>
+    <string name="webhook_local">Chỉ trên thiết bị này. Áp dụng cho mọi hồ sơ. Hãy dùng địa chỉ đáng tin cậy.</string>
     <string name="webhook_enable">Gửi sự kiện phát lại</string>
     <string name="webhook_privacy">Chia sẻ tiêu đề, thời gian phát và một số thông tin chương. Xóa URL để ngắt kết nối.</string>
     <string name="webhook_url">URL webhook</string>
     <string name="webhook_prompt">Nhập URL webhook riêng của bạn</string>
-    <string name="webhook_configured">Đã lưu trên TV này. Chọn để thay thế hoặc xóa.</string>
+    <string name="webhook_configured">Đã lưu trên thiết bị này. Chọn để thay thế hoặc xóa.</string>
     <string name="webhook_invalid">Dùng HTTPS hoặc địa chỉ HTTP nội bộ như http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Phim lẻ</string>
     <string name="webhook_episodes">Tập phim bộ</string>

@@ -13,6 +13,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -26,15 +27,51 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.io.File
 import java.nio.file.Files
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = android.app.Application::class)
 class PlayerSettingsDiagnosticsIsolationTest {
 
     private val diagnosticsKey = stringPreferencesKey("last_playback_diagnostics_json")
     private val lastMigrationKey = booleanPreferencesKey("migration_vod_cache_back_buffer_zeroed_done")
+
+    @Test
+    fun `Play picks the best source and starts the last link again unless something else was chosen`() = runBlocking {
+        val harness = createHarness()
+        harness.awaitInitialMigration(1)
+        val untouched = harness.dataStore.playerSettings.first()
+        assertEquals(StreamAutoPlayMode.QUALITY_RANK, untouched.streamAutoPlayMode)
+        assertEquals(3, untouched.streamAutoPlayTimeoutSeconds)
+        assertEquals(true, untouched.streamReuseLastLinkEnabled)
+        assertEquals(24, untouched.streamReuseLastLinkCacheHours)
+        assertEquals(true, untouched.preloadNextEpisodeSources)
+
+        harness.dataStore.setStreamAutoPlayMode(StreamAutoPlayMode.MANUAL)
+        harness.dataStore.setStreamReuseLastLinkEnabled(false)
+        val chosen = harness.dataStore.playerSettings.first()
+        assertEquals(StreamAutoPlayMode.MANUAL, chosen.streamAutoPlayMode)
+        assertEquals(false, chosen.streamReuseLastLinkEnabled)
+    }
+
+    @Test
+    fun `showDownloadButtons defaults to true for new profiles and persists toggles`() = runBlocking {
+        val harness = createHarness()
+        harness.awaitInitialMigration(1)
+        assertTrue(harness.dataStore.playerSettings.first().showDownloadButtons)
+
+        harness.dataStore.setShowDownloadButtons(false)
+        assertEquals(false, harness.dataStore.playerSettings.first().showDownloadButtons)
+
+        harness.dataStore.setShowDownloadButtons(true)
+        assertEquals(true, harness.dataStore.playerSettings.first().showDownloadButtons)
+    }
 
     @Test
     fun `setLastPlaybackDiagnostics persists to separate playback_diagnostics store and emits via flow`() = runBlocking {
@@ -145,6 +182,9 @@ class PlayerSettingsDiagnosticsIsolationTest {
             assertEquals(2, playerSettingsEmissions.size)
             assertEquals(100, playerSettingsEmissions[0].subtitleStyle.size)
             assertEquals(135, playerSettingsEmissions[1].subtitleStyle.size)
+
+            // This collector may still be behind, and a StateFlow would then skip the subtitle size write.
+            withTimeout(5_000) { while (useLibassEmissions.size < 2) delay(5) }
 
             // Now flip useLibass and verify only initial + subtitleSize + useLibass (no diagnostics writes)
             harness.dataStore.setUseLibass(false)

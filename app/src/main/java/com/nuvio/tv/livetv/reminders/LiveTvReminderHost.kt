@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.reminders
 
+import kotlinx.coroutines.flow.first
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -36,11 +37,15 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.data.pruneReminders
 import com.nuvio.tv.livetv.data.removeReminder
 import com.nuvio.tv.ui.util.spokenHeading
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -69,25 +74,33 @@ fun LiveTvReminderHost(navController: NavController) {
     }
     var due by remember { mutableStateOf<Reminder?>(null) }
     val shown = remember { HashSet<String>() }
+    // When the reminder showing came due (see ReminderAge).
+    val dueAt = remember { longArrayOf(0L) }
 
     LaunchedEffect(Unit) {
         val prefs = entry.liveTvPreferences()
-        var loaded = false
-        while (true) {
+        // Nothing runs while there are no reminders: this page is there for as long as the launcher is.
+        prefs.userState.map { it.reminders }.distinctUntilChanged().catch { emit(emptyList()) }.collectLatest { reminders ->
+            if (reminders.isEmpty()) return@collectLatest
             // Load channels in the background once there's a reminder, so Watch can tune in.
-            if (!loaded && runCatching { prefs.userState.first().reminders.isNotEmpty() }.getOrDefault(false)) {
-                entry.liveTvRepository().ensureLoaded(updateCheckDelayMs = 20_000)
-                loaded = true
+            entry.liveTvRepository().ensureLoaded(updateCheckDelayMs = 20_000)
+            while (true) {
+                val now = System.currentTimeMillis()
+                runCatching { prefs.pruneReminders(now) }.onFailure { if (it is CancellationException) throw it }
+                // It came due while the app was in the background and was never seen: dropped, as
+                // its own two minutes would have, rather than shown on the way back.
+                val waiting = due
+                if (waiting != null && ReminderAge.expired(dueAt[0], now)) {
+                    due = null
+                    runCatching { prefs.removeReminder(waiting.channelKey, waiting.startMs) }.onFailure { if (it is CancellationException) throw it }
+                }
+                if (due == null) {
+                    due = reminders.firstOrNull { r ->
+                        "${r.channelKey}|${r.startMs}" !in shown && now >= r.startMs - 60_000 && now < r.startMs + 10 * 60_000
+                    }?.also { shown += "${it.channelKey}|${it.startMs}"; dueAt[0] = now }
+                }
+                delay(10_000)
             }
-            val now = System.currentTimeMillis()
-            runCatching { prefs.pruneReminders(now) }
-            if (due == null) {
-                val reminders = runCatching { prefs.userState.first().reminders }.getOrDefault(emptyList())
-                due = reminders.firstOrNull { r ->
-                    "${r.channelKey}|${r.startMs}" !in shown && now >= r.startMs - 60_000 && now < r.startMs + 10 * 60_000
-                }?.also { shown += "${it.channelKey}|${it.startMs}" }
-            }
-            delay(10_000)
         }
     }
 
@@ -101,7 +114,17 @@ fun LiveTvReminderHost(navController: NavController) {
     fun watch() {
         val channel = entry.liveTvRepository().channels.value.firstOrNull { it.key == r.channelKey }
         finish()
-        if (channel != null) {
+        scope.launch {
+            if (channel == null) return@launch
+            val prefs = entry.liveTvPreferences()
+            val user = prefs.userState.first()
+            // Another profile's reminder, for a playlist this profile has switched off: its channels aren't played here.
+            if (user.hidesPlaylistOf(channel)) return@launch
+            // A locked group's channel asks for its PIN in the guide.
+            if (com.nuvio.tv.livetv.ui.channelNeedsPin(channel, prefs.currentSettings(), user)) {
+                navController.navigate(Screen.LiveTv.route) { launchSingleTop = true }
+                return@launch
+            }
             entry.liveTvPlayback().play(channel)
             navController.navigate(Screen.LiveTv.route) {
                 popUpTo(navController.graph.startDestinationId) { saveState = true }

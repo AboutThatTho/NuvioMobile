@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -28,6 +31,7 @@ import com.nuvio.tv.livetv.record.ScheduledByDay
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
+import io.mockk.mockk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -118,6 +122,26 @@ class MuiCalendarPageTest {
         compose.setContent { Page() }
         settle()
         compose.assertTapsFit()
+    }
+
+    /** Many TVs crop the edge of the picture. */
+    @Test
+    fun `the month and the week end as far from the bottom as from the sides`() {
+        var week by mutableStateOf(false)
+        compose.setContent { NuvioTheme { MuiTheme { MuiScale {
+            val first = androidx.compose.runtime.remember { androidx.compose.ui.focus.FocusRequester() }
+            if (week) MuiWeek(emptyList(), false, first, 0, null, { mockk(relaxed = true) }, {}) {}
+            else MuiMonth(emptyList(), false, first, 0, null, { mockk(relaxed = true) }) { _, _ -> }
+        } } } }
+        for (page in listOf(false, true)) {
+            week = page
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+            settle()
+            assertEquals("a day to press for each of the month's", !page, compose.onAllNodes(androidx.compose.ui.test.hasClickAction()).fetchSemanticsNodes().size >= 28)
+            val whole = compose.onRoot().fetchSemanticsNode().boundsInRoot
+            val lowest = compose.onAllNodes(androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.isRoot())).fetchSemanticsNodes().maxOf { it.boundsInRoot.bottom }
+            assertTrue("the ${if (page) "week" else "month"} ends at $lowest of ${whole.bottom}", lowest <= whole.bottom - with(compose.density) { 16.dp.toPx() })
+        }
     }
 
     private fun schedule(id: String, day: Int) = RecordingSchedule(

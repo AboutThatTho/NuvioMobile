@@ -28,8 +28,8 @@ import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 /**
  * A game page opened: look for it in your sports addons (live streams, or for a finished game its
- * replays and highlights). Nothing is asked until a game is opened; while it's open and nothing
- * is found yet, it looks again every minute and a half (streams appear close to the start).
+ * replays and highlights). Nothing is asked until a game is opened; while it's open it looks
+ * again until shortly after the start (see [SportsAddonRetry]): streams appear close to then.
  */
 fun SportsRepository.openGame(ev: SportsEvent) {
     findChannelsNow(ev)
@@ -45,11 +45,11 @@ fun SportsRepository.openGame(ev: SportsEvent) {
         if (vodFresh(ev.id)) return
     }
     addonJobs[ev.id] = scope.launch {
-        var round = 0
+        var rounds = 0
+        var found = false
         while (kotlinx.coroutines.currentCoroutineContext().isActive) {
-            val got = lookInAddons(ev)
-            if (ev.state == GameState.POST || got || ++round >= 20) break
-            delay(90_000L)
+            if (sharedLook(ev)) found = true
+            delay(SportsAddonRetry.nextDelayMs(ev, ++rounds, found, System.currentTimeMillis()) ?: break)
         }
     }
 }
@@ -154,10 +154,46 @@ internal fun SportsRepository.lookForVideos(ev: SportsEvent) {
 /** A picked video ready to play (NHL's and YouTube's links are worked out now); null: it can't be. */
 suspend fun SportsRepository.playableVideo(ch: LiveChannel): LiveChannel? =
     if (SportsVideos.needsResolving(ch)) videos.playable(ch) else ch
+/** [lookInAddons], sharing one that's already running for this game (see [SportsAddonLooks]). */
+internal suspend fun SportsRepository.sharedLook(ev: SportsEvent): Boolean =
+    addonLooks.look("${prefs.currentProfile}|${ev.id}|${ev.state == GameState.POST}") { lookInAddons(ev) }
+
+/**
+ * [channel] (a game's stream from a sports add-on) stopped working: its add-on is asked for a
+ * new link, which also takes the old one's place in the game's list. Null when there isn't one.
+ */
+suspend fun SportsRepository.renewAddonStream(channel: LiveChannel): LiveChannel? {
+    val profile = prefs.currentProfile
+    val fresh = addonSource.renew(channel) ?: return null
+    savedAddonLive.update { all ->
+        val games = all[profile] ?: return@update all
+        all + (profile to games.mapValues { (_, saved) ->
+            if (saved.streams.none { it.channel.key == channel.key }) saved
+            else SportsAddonRetry.Saved(
+                saved.streams.map { if (it.channel.key == channel.key) it.copy(channel = fresh) else it }, saved.givenAt
+            )
+        })
+    }
+    return fresh
+}
+
 /** One look through your sports addons for [ev], shown add-on by add-on as each answers; true when something was found. */
 internal suspend fun SportsRepository.lookInAddons(ev: SportsEvent): Boolean {
+    val profile = prefs.currentProfile
     fun show(found: SportsAddonSource.Found, done: Boolean) {
-        if (done || found.live.isNotEmpty()) _addonLive.update { it + (ev.id to found.live) }
+        // What was found before stays until its own add-on answers (a finished game has none).
+        savedAddonLive.update { all ->
+            val games = all[profile].orEmpty()
+            val before = games[ev.id]
+            val next = when {
+                ev.state != GameState.POST -> SportsAddonRetry.update(
+                    before, found.live, found.asked, System.currentTimeMillis(), finished = done, playing = playback.state.value.channelKey
+                )
+                done -> null
+                else -> before
+            }
+            all + (profile to if (next == null || next.streams.isEmpty()) games - ev.id else games + (ev.id to next))
+        }
         if (done || found.vod.isNotEmpty()) _addonVod.update { it + (ev.id to found.vod) }
         _vodAddons.update { it + (ev.id to found.vodAddons) }
         _suggestNuvioSports.value = found.suggestNuvioSports
@@ -189,31 +225,18 @@ fun SportsRepository.closeGame(eventId: String) {
  */
 internal fun SportsRepository.nextChannelForGame(failedKey: String, canTry: (LiveChannel) -> Boolean): LiveChannel? {
     if (!backupOn.value) return null
-    val now = System.currentTimeMillis()
-    val evs = events.value.associateBy { it.id }
-    val list = matches.value.entries.firstOrNull { (id, l) ->
-        val ev = evs[id] ?: return@firstOrNull false
-        val on = ev.state == GameState.LIVE || (ev.state == GameState.PRE && ev.startMs - now < 15 * MINUTE)
-        on && l.any { it.channel.key == failedKey && (it.sure || it.score >= 150) }
-    }?.value ?: return null
-    val failed = list.first { it.channel.key == failedKey }
-    val copyKey = SportsMatcher.copyKey(failed.channel)
-    val left = list.filter { canTry(it.channel) }
-    val copies = left.filter { SportsMatcher.copyKey(it.channel) == copyKey }
-    val others = left.filter { (it.sure || it.score >= 150) && it !in copies }
-    return (copies + others).firstOrNull()?.channel
+    val all = matches.value
+    val game = backupGame(failedKey, events.value, all, SportsLaunch.pickedGame(failedKey), System.currentTimeMillis())
+        ?: return null
+    // The switched-to channel carries the game on, so a second failure stays with it.
+    return sameGameBackup(game, failedKey, all, canTry)?.also { SportsLaunch.pickGame(game.id, it.key) }
 }
-/** The live game (or one starting within 15 minutes) [channelKey] is sure to be showing, and its channel list. */
+/** The game [channelKey] is showing (see [backupGame]) and its channel list. */
 internal fun SportsRepository.liveGameOn(channelKey: String): Pair<SportsEvent, List<ChannelMatch>>? {
-    val now = System.currentTimeMillis()
-    val evs = events.value.associateBy { it.id }
-    var game: SportsEvent? = null
-    val list = matches.value.entries.firstOrNull { (id, l) ->
-        val ev = evs[id] ?: return@firstOrNull false
-        val on = ev.state == GameState.LIVE || (ev.state == GameState.PRE && ev.startMs - now < 15 * MINUTE)
-        (on && l.any { it.channel.key == channelKey && (it.sure || it.score >= 150) }).also { if (it) game = ev }
-    }?.value ?: return null
-    return (game ?: return null) to list
+    val all = matches.value
+    val game = backupGame(channelKey, events.value, all, SportsLaunch.pickedGame(channelKey), System.currentTimeMillis())
+        ?: return null
+    return game to all[game.id].orEmpty()
 }
 /**
  * The player's backup lists (Right twice, the bar's Backups button): the live game (or one
@@ -224,7 +247,7 @@ internal fun SportsRepository.liveGameOn(channelKey: String): Pair<SportsEvent, 
  * off, or there is nothing else.
  */
 fun SportsRepository.gameChannelsFor(channelKey: String, exclude: Set<String> = emptySet()): GameChannels? {
-    if (!settings.value.showInSidebar) return null
+    if (!settings.value.inUse) return null
     val (ev, list) = liveGameOn(channelKey) ?: return null
     val playing = list.first { it.channel.key == channelKey }
     val copyKey = SportsMatcher.copyKey(playing.channel)
@@ -249,7 +272,7 @@ fun SportsRepository.gameChannelsFor(channelKey: String, exclude: Set<String> = 
  * minutes at most; nothing when the game page is already looking.
  */
 fun SportsRepository.lookForLiveStreams(ev: SportsEvent) {
-    if (!settings.value.showInSidebar) return
+    if (!settings.value.inUse) return
     val now = System.currentTimeMillis()
     val on = ev.state == GameState.LIVE || (ev.state == GameState.PRE && ev.startMs - now < 30 * MINUTE)
     if (!on) return
@@ -257,7 +280,7 @@ fun SportsRepository.lookForLiveStreams(ev: SportsEvent) {
     if (now - (liveLookAt[ev.id] ?: 0L) < LIVE_LOOK_MS) return
     liveLookAt[ev.id] = now
     liveLookJobs[ev.id] = scope.launch {
-        try { lookInAddons(ev) } finally { liveLookJobs.remove(ev.id) }
+        try { sharedLook(ev) } finally { liveLookJobs.remove(ev.id) }
     }
 }
 fun SportsRepository.lookForLiveStreams(eventId: String) {
@@ -265,7 +288,7 @@ fun SportsRepository.lookForLiveStreams(eventId: String) {
 }
 /** The game [channelKey] is showing (if any): its add-on streams (see [lookForLiveStreams]). */
 fun SportsRepository.lookForStreamsOn(channelKey: String) {
-    if (!settings.value.showInSidebar) return
+    if (!settings.value.inUse) return
     liveGameOn(channelKey)?.first?.let { lookForLiveStreams(it) }
 }
 /** A Home Sports row is shown: it lists games from every league, so their saved scores are read now. */

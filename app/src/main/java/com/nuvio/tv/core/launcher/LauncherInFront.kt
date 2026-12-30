@@ -30,6 +30,9 @@ object LauncherInFront {
     /** Whether the launcher is what's on screen: it turns true when someone comes back to it or wakes the TV. */
     val onScreen: Flow<Boolean> = combine(activityStarted, screenOn) { started, on -> started && on }.distinctUntilChanged()
 
+    /** [onScreen] right now. */
+    val isOnScreen: Boolean get() = activityStarted.value && screenOn.value
+
     /** Waits while another app is in front of the launcher (and the screen is on). */
     suspend fun await() {
         if (activityStarted.value || !screenOn.value) return
@@ -46,6 +49,8 @@ object LauncherInFront {
             }
         })
         if (screenReceiver != null) return
+        // Started in standby (StandbyRestart), it is off already.
+        screenOn.value = activity.getSystemService(android.os.PowerManager::class.java)?.isInteractive != false
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 screenOn.value = intent.action != Intent.ACTION_SCREEN_OFF

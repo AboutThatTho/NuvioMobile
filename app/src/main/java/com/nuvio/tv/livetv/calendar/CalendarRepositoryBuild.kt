@@ -19,7 +19,6 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.CalendarBuildDeferred
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Candidate
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.MAX_MOVIES
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.MAX_SHOWS
-import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.readableColor
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeOf
 import androidx.annotation.StringRes
 
@@ -49,7 +48,7 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         autoShows.value = emptyList()
         baseEntries = emptyList()
         _state.value = CalendarState()
-        CalendarHomeFeed.publish(context.withAppLocale(), emptyList(), emptyList())
+        CalendarHomeFeed.publish(context.withAppLocale(), profileManager.activeProfileId.value, emptyList(), emptyList())
         return
     }
     var all = candidates()
@@ -206,7 +205,7 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
 internal fun CalendarRepository.gamesFingerprint(): Int {
     val s = settings.value
     val ss = sports.settings.value
-    if (!s.calendarSports || !ss.showInSidebar) return 0
+    if (!s.calendarSports || !ss.inUse) return 0
     val f = sports.follows.value
     val eventLeagues = followedEventLeagues(f)
     if (f.teams.isEmpty() && eventLeagues.isEmpty()) return 0
@@ -245,7 +244,7 @@ internal fun CalendarRepository.withGames(base: List<CalendarEntry>): List<Calen
 internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
     val s = settings.value
     val ss = sports.settings.value
-    if (!s.calendarSports || !ss.showInSidebar) return emptyList()
+    if (!s.calendarSports || !ss.inUse) return emptyList()
     val f = sports.follows.value
     val eventLeagues = followedEventLeagues(f)
     if (f.teams.isEmpty() && eventLeagues.isEmpty()) return emptyList()
@@ -275,7 +274,7 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
             com.nuvio.tv.livetv.sports.GameState.POST ->
                 if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_final) else text(R.string.iptv_calendar_score_final_with, sides.joinToString("–") { it.score.orEmpty() })
             com.nuvio.tv.livetv.sports.GameState.LIVE ->
-                if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_live) else text(R.string.iptv_calendar_score_live_with, sides.joinToString("–") { it.score.orEmpty() }) + (com.nuvio.tv.livetv.sports.displayStatus(context.withAppLocale(), ev)?.let { " · $it" } ?: "")
+                if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_live) else text(R.string.iptv_calendar_score_live_with, sides.joinToString("–") { it.score.orEmpty() }) + (com.nuvio.tv.livetv.sports.displayStatus(context.withAppLocale(), ev, ss.hideScores)?.let { " · $it" } ?: "")
             else -> null
         }
         val end = com.nuvio.tv.livetv.sports.endEstimate(ev)
@@ -337,15 +336,8 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
                 league = league?.name,
                 score = score.takeIf { now },
                 live = now && ev.state == com.nuvio.tv.livetv.sports.GameState.LIVE,
-                teams = if (sides.size == 2) sides.map { sd ->
-                    CalendarTeam(
-                        name = sd.team.name,
-                        abbr = sd.team.abbr.ifBlank { null },
-                        logo = sd.team.logo,
-                        color = readableColor(sd.team.color, sd.team.altColor),
-                        score = sd.score.takeIf { !ss.hideScores && ev.hasScore && ev.state != com.nuvio.tv.livetv.sports.GameState.PRE }
-                    )
-                } else emptyList()
+                leagueId = ev.leagueId,
+                teams = if (sides.size == 2) sides.map { it.team } else emptyList()
             )
         }
     }

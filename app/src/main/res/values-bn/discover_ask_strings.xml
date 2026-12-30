@@ -46,7 +46,7 @@
     <string name="discover_ai_groq_line">খুব দ্রুত, শুরু করা বিনামূল্যে, তবে বাছাই মোটামুটি</string>
     <string name="discover_ai_chatgpt_line">GPT। ব্যবহার অনুযায়ী খরচ, খুব সস্তা, সেরা বাছাই</string>
     <string name="discover_ai_claude_line">Anthropic। ব্যবহার অনুযায়ী খরচ</string>
-    <string name="discover_ai_stored_lead">Discover আপনার নিজের কী ব্যবহার করে। এটি এই বক্সে এনক্রিপ্ট অবস্থায় থাকে, অ্যাকাউন্টে সিঙ্ক হয় না।</string>
+    <string name="discover_ai_stored_lead">Discover আপনার নিজের কী ব্যবহার করে। এটি এই ডিভাইসে এনক্রিপ্ট অবস্থায় থাকে, অ্যাকাউন্টে সিঙ্ক হয় না।</string>
     <string name="discover_ai_add_title">আপনার %1$s কী যোগ বা বদল করুন</string>
     <string name="discover_ai_step_1">ফোন দিয়ে এটি স্ক্যান করুন</string>
     <string name="discover_ai_step_2">কী পেতে লিঙ্কটি অনুসরণ করুন</string>

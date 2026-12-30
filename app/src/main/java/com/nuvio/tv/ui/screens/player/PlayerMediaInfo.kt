@@ -4,6 +4,8 @@ import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
+import com.nuvio.tv.core.player.dvmkv.DolbyAtmosMetadata
+import com.nuvio.tv.core.player.dvmkv.DtsStreamType
 
 data class PlayerMediaInfo(
     val videoCodec: String? = null,
@@ -46,7 +48,7 @@ private fun exoMediaInfo(video: Format?, audio: Format?): PlayerMediaInfo =
         videoCodec = exoVideoCodec(video),
         videoWidth = video?.width?.takeIf { it > 0 },
         videoHeight = video?.height?.takeIf { it > 0 },
-        audioCodec = CustomDefaultTrackNameProvider.formatNameFromMime(audio?.sampleMimeType),
+        audioCodec = CustomDefaultTrackNameProvider.formatAudioCodecName(audio),
         audioProfiles = exoAudioProfiles(audio),
         audioChannels = audio?.channelCount?.takeIf { it > 0 },
         hdr = video?.hdrFormats().orEmpty(),
@@ -80,12 +82,16 @@ internal fun exoAudioProfiles(audio: Format?): List<String> {
     val label = audio.label.orEmpty().lowercase()
     val combined = "$codecs $label"
     return buildList {
-        if (combined.contains("atmos")) add("Atmos")
-        if (combined.contains("dts:x") || combined.contains("dtsx")
+        if (mime == MimeTypes.AUDIO_E_AC3_JOC || DolbyAtmosMetadata.isAtmos(audio) || combined.contains("atmos")) {
+            add("Atmos")
+        }
+        val dtsType = DtsStreamType.of(audio)
+        if (dtsType?.isDtsX == true || combined.contains("dts:x") || combined.contains("dtsx")
             || mime == MimeTypes.AUDIO_DTS_X) add("DTS:X")
-        val isDtsHd = combined.contains("dts-hd") || combined.contains("dtshd")
+        val isDtsHd = dtsType != null || combined.contains("dts-hd") || combined.contains("dtshd")
             || codecs.startsWith("dtsh") || codecs.startsWith("dtsl")
-        if (codecs.startsWith("dtsl") || (isDtsHd && DTS_HD_MA_LABEL.containsMatchIn(combined))) add("DTS-HD MA")
+        if (dtsType == DtsStreamType.MASTER_AUDIO || codecs.startsWith("dtsl")
+            || (isDtsHd && DTS_HD_MA_LABEL.containsMatchIn(combined))) add("DTS-HD MA")
         else if (isDtsHd) add("DTS-HD")
     }
 }

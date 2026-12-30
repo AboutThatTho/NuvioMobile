@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"用户名"</string>
     <string name="iptv_network_username_hint">"留空即使用访客访问"</string>
     <string name="iptv_network_password">"密码"</string>
-    <string name="iptv_network_tips">"请使用电脑的 IP 地址（名称常常找不到）。在 Windows 上，为该用户以读/写权限共享文件夹，并把网络设为“专用”。如果这台盒子开着 VPN，可能需要放行你的家庭网络。"</string>
+    <string name="iptv_network_tips">"请使用电脑的 IP 地址（名称常常找不到）。在 Windows 上，为该用户以读/写权限共享文件夹，并把网络设为“专用”。如果这台设备开着 VPN，可能需要放行你的家庭网络。"</string>
     <string name="iptv_network_test_save">"测试并保存"</string>
     <string name="iptv_network_save_anyway">"仍然保存"</string>
     <string name="iptv_network_remove">"移除"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"正在搜索家庭网络…"</string>
     <string name="iptv_network_find_pick">"选择用于保存录制的电脑或 NAS。"</string>
     <string name="iptv_network_find_none">"什么也没找到。请检查电脑或 NAS 已开机、在同一网络中且已开启文件共享，然后重新搜索。或者输入它的地址。"</string>
-    <string name="iptv_network_find_no_network">"这台电视不在家庭网络中（Wi-Fi 或以太网），因此没有可搜索的内容。"</string>
-    <string name="iptv_network_find_vpn">"这台盒子开着 VPN，因此有些电脑可能不会显示。如果你的电脑不在列表中，请输入它的地址。"</string>
+    <string name="iptv_network_find_no_network">"此设备不在家庭网络中（Wi-Fi 或以太网），因此没有可搜索的内容。"</string>
+    <string name="iptv_network_find_vpn">"这台设备开着 VPN，因此有些电脑可能不会显示。如果你的电脑不在列表中，请输入它的地址。"</string>
     <string name="iptv_network_find_again">"重新搜索"</string>
     <string name="iptv_network_find_back">"返回"</string>
     <string name="iptv_network_find_login_subtitle">"登录 %1$s。"</string>

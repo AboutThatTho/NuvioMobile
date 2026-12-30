@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Lejátszási webhookok</string>
     <string name="webhook_summary">Lejátszási események küldése a Home Assistantnak vagy más automatizálási szolgáltatásnak.</string>
-    <string name="webhook_local">Csak ezen a tévén. Minden profilra érvényes. Megbízható címet használj.</string>
+    <string name="webhook_local">Csak ezen az eszközön. Minden profilra érvényes. Megbízható címet használj.</string>
     <string name="webhook_enable">Lejátszási események küldése</string>
     <string name="webhook_privacy">Megosztja a címeket, a lejátszási időket és egyes fejezetek adatait. A leválasztáshoz töröld az URL-t.</string>
     <string name="webhook_url">Webhook URL</string>
     <string name="webhook_prompt">Add meg a privát webhook URL-t</string>
-    <string name="webhook_configured">Ezen a tévén mentve. Válaszd ki a cseréhez vagy törléshez.</string>
+    <string name="webhook_configured">Ezen az eszközön mentve. Válaszd ki a cseréhez vagy törléshez.</string>
     <string name="webhook_invalid">HTTPS-t vagy helyi HTTP-címet használj, például http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Filmek</string>
     <string name="webhook_episodes">Sorozatepizódok</string>

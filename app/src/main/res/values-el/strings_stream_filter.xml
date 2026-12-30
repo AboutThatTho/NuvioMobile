@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Φίλτρα και ταξινόμηση</string>
+    <string name="stream_filter_clear">Καθαρισμός φίλτρων</string>
+    <string name="stream_filter_words">Λέξεις-κλειδιά</string>
+    <string name="stream_filter_add_word">Προσθήκη λέξης-κλειδιού</string>
+    <string name="stream_filter_words_hint">Λέξεις στο όνομα μιας πηγής, όπως Extended ή Upscaled.</string>
+    <string name="stream_filter_words_remove">Κρατήστε πατημένη μια λέξη-κλειδί για να αφαιρεθεί.</string>
+    <string name="stream_filter_no_match">Καμία πηγή δεν ταιριάζει με τα φίλτρα σας.</string>
+    <string name="stream_filter_words_shared">Λέξεις-κλειδιά λίστας πηγών</string>
+</resources>

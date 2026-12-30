@@ -27,6 +27,7 @@ import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -239,6 +240,45 @@ class SyncComparisonCacheRecoveryTest {
         }
     }
 
+    @Test fun `turning VPN sync on from a device with no VPNs never empties the other list, removing the last one does`() {
+        val key = "vpn_profiles_v1"
+        val none = entry("""{"version":1,"profiles":[]}""")
+        val some = entry("""{"version":1,"profiles":[{"protocol":"WIREGUARD","id":"a"}],"selected":"a"}""")
+        fun select(rules: SharingRules) = SharingPolicy.install(rules.encode()) { true }
+        fun value(data: JSONObject) = data.getJSONObject(key).getString("v")
+        val prior = SharingPolicy.current
+        val turnedOn = AccountSwitches.choosePart(SharingRules(), "VPN", true)
+        try {
+            // Turned on here, where there are none: the saved list comes to this device.
+            var server = FakeDrive(copy(local).put(key, copy(some)))
+            select(turnedOn)
+            local.put(key, copy(none))
+            suspendInvoke<Unit>(newCloud(newDrive(server)), "reconcileAndReport", "account-a", null)
+            assertEquals(some.getString("v"), value(server.data))
+            assertEquals(some.getString("v"), value(local))
+
+            // Turned on by another device with none, which saved its empty list: this device's list stays and is saved.
+            cloudStore().edit().clear().commit()
+            server = FakeDrive(copy(local).put(key, copy(none))
+                .put(AccountSwitches.KEY, entry(AccountSwitches.encode(turnedOn))))
+            select(SharingRules())
+            local.put(key, copy(some))
+            suspendInvoke<Unit>(newCloud(newDrive(server)), "reconcileAndReport", "account-a", null)
+            assertEquals(some.getString("v"), value(server.data))
+            assertEquals(some.getString("v"), value(local))
+
+            // Both agreed on the list, then its last VPN was removed here: it goes on the others too.
+            val cloud = newCloud(newDrive(server))
+            cache(cloud).writeText(server.data.toString())
+            cloudStore().edit().putString("base_user", "account-a").commit()
+            local.put(key, copy(none))
+            suspendInvoke<Unit>(cloud, "reconcileAndReport", "account-a", null)
+            assertEquals(none.getString("v"), value(server.data))
+        } finally {
+            select(prior)
+        }
+    }
+
     @Test fun `automatic Cloud reconciliation completes merge and acknowledgments after cache failures`() {
         val server = FakeDrive(remote())
         val drive = newDrive(server)
@@ -353,6 +393,74 @@ class SyncComparisonCacheRecoveryTest {
         runBlocking { cloud.checkOnReturn(retryAfterMs = 0) }
         assertTrue(applied.isEmpty())
         assertEquals(0, server.saves)
+    }
+
+    // ------------------------------------------------------------------ moving to our own server
+
+    private fun newVault(signedIn: Boolean = true, id: String? = "vault_a") = mockk<SetupVault>(relaxed = true) {
+        every { state } returns MutableStateFlow(DriveSyncState(available = true))
+        every { this@mockk.account } returns MutableStateFlow(id?.let { DriveAccount(it, null) })
+        every { this@mockk.signedIn } returns signedIn
+    }
+
+    @Test fun `an emptied device gets the last synced copy back before it saves anything new`() {
+        val cloud = LiveTvCloudSync(context, prefs, newDrive().also { every { it.account } returns MutableStateFlow(null) }, newVault()).also { owners += it }
+        cache(cloud).writeText(setup(listOf("mine", "removed"), listOf("my-guide")).toString())
+        cloudStore().edit().putString("base_user", "nuvio-account").commit()
+        local = setup(emptyList(), emptyList())
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertEquals(setOf("mine"), ids(local, "playlists"))
+        assertEquals(1, applied.size)
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertEquals("only once", 1, applied.size)
+    }
+
+    @Test fun `a device with a setup keeps it, and an old copy brings nothing back`() {
+        val cloud = LiveTvCloudSync(context, prefs, newDrive().also { every { it.account } returns MutableStateFlow(null) }, newVault()).also { owners += it }
+        cache(cloud).writeText(setup(listOf("long-gone"), emptyList()).toString())
+        cloudStore().edit().putString("base_user", "nuvio-account").commit()
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertTrue(applied.isEmpty())
+    }
+
+    @Test fun `what other devices saved in Google Drive comes along, and Drive keeps its file`() {
+        val server = FakeDrive(remote())
+        val cloud = LiveTvCloudSync(context, prefs, newDrive(server), newVault()).also { owners += it }
+        cloudStore().edit().putBoolean("enabled_account-a", true).commit()
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertSourcesMerged(local)
+        assertEquals(0, server.saves)
+    }
+
+    @Test fun `a device that can't open the saved setup yet fills itself from Google Drive, and nothing is saved anywhere`() {
+        val server = FakeDrive(remote())
+        val vault = newVault(id = null)
+        val cloud = LiveTvCloudSync(context, prefs, newDrive(server), vault).also { owners += it }
+        local = setup(emptyList(), emptyList())
+        cloud.startFromDrive()
+        runBlocking { kotlinx.coroutines.withTimeout(10_000) { cloud.driveStart.first { it.done } } }
+        assertEquals("what was removed here stays removed", ids(remote(), "playlists") - "removed", ids(local, "playlists"))
+        assertEquals(0, server.saves)
+        io.mockk.verify(timeout = 10_000) { vault.cancelSignIn() } // On its own thread, a moment after it says it is done
+        io.mockk.verify(exactly = 0) { vault.startOver() }
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertEquals("the backup isn't brought in twice", 1, applied.size)
+    }
+
+    @Test fun `an empty Google Drive says so and changes nothing`() {
+        val cloud = LiveTvCloudSync(context, prefs, newDrive(FakeDrive(null)), newVault(id = null)).also { owners += it }
+        cloud.startFromDrive()
+        val end = runBlocking { kotlinx.coroutines.withTimeout(10_000) { cloud.driveStart.first { it.done || it.message != null } } }
+        assertEquals(context.getString(com.nuvio.tv.R.string.setup_vault_drive_none), end.message)
+        assertTrue(applied.isEmpty())
+    }
+
+    @Test fun `only someone signed in who never synced is asked`() {
+        fun asks(signedIn: Boolean = true) = LiveTvCloudSync(context, prefs, newDrive(), newVault(signedIn, id = null)).also { owners += it }.needsAsking()
+        assertTrue(asks())
+        assertFalse(asks(signedIn = false))
+        cloudStore().edit().putBoolean("enabled_0b5e-nuvio", true).commit()
+        assertFalse(asks())
     }
 
     private fun newDrive(server: FakeDrive = FakeDrive(null)): LiveTvDriveSync {

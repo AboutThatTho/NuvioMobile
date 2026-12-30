@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">الكلمات: %1$s</string>
+    <string name="music_lyrics_try_another">جرّب مصدرًا آخر</string>
+    <string name="music_lyrics_captions">ترجمات YouTube</string>
+    <string name="music_clean_view">عرض مبسّط</string>
+</resources>

@@ -69,5 +69,7 @@ class MusicLyricsPanelTest {
     fun `long lines make the lyrics smaller instead of leaving some out`() {
         assertEquals(1f, lyricFit({ s -> List(5) { 40f * s } }, gap = 20f, room = 400f))
         assertEquals(0.8f, lyricFit({ s -> List(5) { 80f * s } }, gap = 20f, room = 400f))
+        assertEquals(1f, lyricFit({ s -> List(5) { 64f * s } }, gap = 20f, room = 400f, onBottom = true))
+        assertEquals(0.8f, lyricFit({ s -> List(9) { 80f * s } }, gap = 20f, room = 400f, onBottom = true))
     }
 }

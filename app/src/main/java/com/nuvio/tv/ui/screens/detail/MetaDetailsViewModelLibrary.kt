@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.core.tracking.mergeTrackingMembershipWithTabs
 import com.nuvio.tv.domain.model.libraryToggleMessage
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.domain.model.LibraryEntryInput
@@ -7,6 +8,7 @@ import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.core.tracking.TrackingMembershipRemovalConfirmation
 import com.nuvio.tv.core.tracking.toggleTrackingMembershipSelection
 import com.nuvio.tv.livetv.ui.plainError
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.nuvio.tv.R
@@ -51,20 +53,29 @@ internal fun MetaDetailsViewModel.toggleLibrary() {
     }
 }
 internal fun MetaDetailsViewModel.openListPicker() {
-    val meta = _uiState.value.meta ?: return
-    viewModelScope.launch {
-        _uiState.update { it.copy(pickerPending = true, pickerError = null) }
+    val state = _uiState.value
+    val meta = state.meta ?: return
+    if (state.showListPicker || state.pickerPending) return
+    _uiState.update {
+        it.copy(
+            showListPicker = true,
+            pickerMembership = mergeTrackingMembershipWithTabs(it.libraryListTabs, emptyMap()),
+            pickerPending = true,
+            pickerError = null
+        )
+    }
+    listPickerLoadJob = viewModelScope.launch {
         runCatching {
             val snapshot = libraryRepository.getMembershipSnapshot(meta.toLibraryEntryInput())
             _uiState.update {
                 it.copy(
-                    showListPicker = true,
-                    pickerMembership = snapshot.listMembership,
+                    pickerMembership = mergeTrackingMembershipWithTabs(it.libraryListTabs, snapshot.listMembership),
                     pickerPending = false,
                     pickerError = null
                 )
             }
         }.onFailure { error ->
+            ensureActive()
             _uiState.update {
                 it.copy(
                     pickerPending = false,
@@ -127,6 +138,7 @@ internal fun MetaDetailsViewModel.savePickerMembership() {
     }
 }
 internal fun MetaDetailsViewModel.dismissListPicker() {
+    listPickerLoadJob?.cancel()
     pendingDefaultLibraryToggle = null
     _uiState.update {
         it.copy(

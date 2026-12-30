@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">மாற்று சேனல்கள்</string>
+    <string name="own_backups_hint">உங்களுடையதைச் சேர்க்கவும் அல்லது தவறான பொருத்தத்தை நீக்கவும்</string>
+    <string name="own_backups_add">மாற்று சேனலைச் சேர்</string>
+    <string name="own_backups_added">நீங்கள் சேர்த்தவை</string>
+    <string name="own_backups_automatic">பெயரால் கண்டறிந்தவை</string>
+    <string name="own_backups_not_same">அதே சேனல் அல்ல</string>
+    <string name="own_backups_remove">நீக்க தேர்ந்தெடுக்கவும்</string>
+    <string name="own_backups_wrong">அதே சேனல் இல்லையெனில் தேர்ந்தெடுக்கவும்</string>
+    <string name="own_backups_restore">மீண்டும் பயன்படுத்த தேர்ந்தெடுக்கவும்</string>
+    <string name="own_backups_search_hint">சேனல் பெயர், குழு அல்லது பிளேலிஸ்ட்</string>
+    <string name="own_backups_looking">மிக நெருங்கிய பெயர்களைத் தேடுகிறது…</string>
+    <string name="own_backups_none">சேனல்கள் எதுவும் இல்லை</string>
+</resources>

@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Αναζήτηση στο οικιακό σας δίκτυο…</string>
     <string name="iptv_network_find_pick">Επιλέξτε τον υπολογιστή ή το NAS για αποθήκευση εγγραφών.</string>
     <string name="iptv_network_find_none">Δεν βρέθηκε τίποτα. Ελέγξτε ότι ο υπολογιστής ή το NAS είναι ενεργοποιημένο, στο ίδιο δίκτυο και με ενεργή κοινή χρήση αρχείων, και αναζητήστε ξανά. Ή πληκτρολογήστε τη διεύθυνσή του.</string>
-    <string name="iptv_network_find_no_network">Αυτή η TV δεν είναι σε οικιακό δίκτυο (Wi-Fi ή Ethernet), οπότε δεν υπάρχει τίποτα για αναζήτηση.</string>
+    <string name="iptv_network_find_no_network">Αυτή η συσκευή δεν είναι σε οικιακό δίκτυο (Wi-Fi ή Ethernet), οπότε δεν υπάρχει τίποτα για αναζήτηση.</string>
     <string name="iptv_network_find_vpn">Το VPN αυτής της συσκευής είναι ενεργό, οπότε ορισμένοι υπολογιστές μπορεί να μην εμφανίζονται. Αν ο δικός σας δεν αναφέρεται, πληκτρολογήστε τη διεύθυνσή του.</string>
     <string name="iptv_network_find_again">Αναζήτηση ξανά</string>
     <string name="iptv_network_find_back">Πίσω</string>

@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -54,6 +55,7 @@ internal fun InputField(
     val textFieldFocusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
     var isEditing by remember { mutableStateOf(false) }
+    val byFinger = com.nuvio.tv.mobile.rememberIsPhoneDevice()
 
     LaunchedEffect(isEditing) {
         if (isEditing) {
@@ -64,7 +66,8 @@ internal fun InputField(
 
     Surface(
         onClick = { isEditing = true },
-        modifier = modifier.mobileTap(onClick = { isEditing = true }),
+        // On a phone only the text takes focus: its frame took it at the first tap, and typing needed a second one.
+        modifier = modifier.focusProperties { if (byFinger) canFocus = false }.mobileTap(onClick = { isEditing = true }),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundElevated,
             focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)

@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_settings_support">"Le impostazioni di questo profilo sono bloccate. Inserisci il PIN del profilo principale per aprirle."</string>
     <string name="profile_guard_pin_change_support">"Inserisci il PIN del profilo principale per disattivare questo blocco."</string>
     <string name="profile_guard_off">"Off"</string>
+    <string name="private_pin_title">"Tastierino PIN privato"</string>
+    <string name="private_pin_subtitle">"Inserisci i PIN con Su e Giù per la riga e poi Sinistra, OK o Destra per la cifra, così chi guarda la TV non vede quale scegli."</string>
+    <string name="private_pin_hint">"Su e Giù scelgono una riga. Sinistra, OK o Destra sceglie la cifra e Giù sull'ultima riga è 0. Indietro cancella."</string>
 </resources>

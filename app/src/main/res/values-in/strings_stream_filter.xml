@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filter &amp; Urutkan</string>
+    <string name="stream_filter_clear">Hapus Filter</string>
+    <string name="stream_filter_words">Kata Kunci</string>
+    <string name="stream_filter_add_word">Tambah Kata Kunci</string>
+    <string name="stream_filter_words_hint">Kata dalam nama sumber, misalnya Extended atau Upscaled.</string>
+    <string name="stream_filter_words_remove">Tahan kata kunci untuk menghapusnya.</string>
+    <string name="stream_filter_no_match">Tidak ada sumber yang cocok dengan filter Anda.</string>
+    <string name="stream_filter_words_shared">Kata kunci daftar sumber</string>
+</resources>

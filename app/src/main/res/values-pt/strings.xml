@@ -307,6 +307,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Escolha até 3 catálogos"</string>
     <string name="ambient_mode_catalogs_default">"Igual ao destaque principal"</string>
     <string name="ambient_mode_catalogs_count">"%1$d de %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Permitir a suspensão da TV</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Deixa a TV utilizar os temporizadores normais da proteção de ecrã e do modo de espera</string>
+    <string name="ambient_slide_duration">Duração de cada imagem</string>
+    <string name="ambient_slide_duration_subtitle">Tempo de apresentação de cada imagem de fundo antes de desaparecer gradualmente</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Origem das imagens</string>
+    <string name="ambient_artwork_from_subtitle">De onde vêm as imagens de filmes e séries. Pode escolher mais do que uma.</string>
+    <string name="ambient_include_catalogs">Imagens dos catálogos</string>
+    <string name="ambient_continue_watching">Imagens de Continuar a ver</string>
+    <string name="ambient_watchlist">Imagens da lista de interesses</string>
+    <string name="ambient_tmdb_movies">Filmes em destaque no TMDB</string>
+    <string name="ambient_tmdb_tv">Séries em destaque no TMDB</string>
     <string name="appearance_app_icon_and_banner">"Ícone e faixa da aplicação"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Alterar ícone e faixa da aplicação"</string>
     <string name="appearance_app_icon_picker_title">"Escolher ícone e faixa da aplicação"</string>
@@ -1107,7 +1119,7 @@
     <string name="tmdb_collections_subtitle">"Coleções de filmes do TMDB por ordem de lançamento"</string>
     <string name="tmdb_language_dialog_title">"Idioma do TMDB"</string>
     <string name="trakt_connected_as">"Ligado como %1$s"</string>
-    <string name="trakt_awaiting_instruction">"Vá a trakt.tv/activate e introduza este código:"</string>
+    <string name="trakt_awaiting_instruction">"Vá a auth.trakt.tv/activate e introduza este código:"</string>
     <string name="trakt_waiting_approval">"A aguardar aprovação…"</string>
     <string name="qr_login_approved">"Início de sessão aprovado. A concluir…"</string>
     <string name="qr_login_pending">"A aguardar aprovação no seu telemóvel…"</string>
@@ -1163,12 +1175,6 @@
     <string name="debug_member_tier_one">"Apoiante"</string>
     <string name="debug_member_tier_two">"Apoiante+"</string>
     <string name="debug_buffer_logs_title">"Ativar registos de BUFFER"</string>
-    <string name="debug_section_account">"Conta"</string>
-    <string name="debug_manual_signin_title">"Iniciar sessão manualmente"</string>
-    <string name="debug_email_placeholder">"E-mail"</string>
-    <string name="debug_password_placeholder">"Palavra-passe"</string>
-    <string name="debug_signing_in">"A iniciar sessão\u2026"</string>
-    <string name="debug_sign_in">"Iniciar sessão"</string>
     <string name="debug_error_dialog_title">"Erro de reprodução"</string>
     <string name="debug_dismiss">"Ignorar"</string>
     <string name="debug_section_library">"Biblioteca"</string>
@@ -1624,7 +1630,6 @@
     <string name="library_status_dropped">"Abandonado"</string>
     <string name="library_syncing_library">"A sincronizar a biblioteca\u2026"</string>
     <string name="library_type_all">"Todos"</string>
-    <string name="library_empty_title">"Nenhum item para apresentar"</string>
     <string name="library_empty_trakt_not_auth_title">"Trakt não ligado"</string>
     <string name="library_empty_simkl_not_auth_title">"Simkl não ligado"</string>
     <string name="library_list_create_dialog_title">"Criar lista"</string>
@@ -1696,7 +1701,7 @@
     <string name="auth_qr_manual_instruction">"Ou vai a %1$s e introduz"</string>
     <string name="auth_qr_refresh">"Atualizar QR"</string>
     <string name="auth_qr_continue_without_account">"Continuar sem conta"</string>
-    <string name="auth_qr_connected">"A sua conta está ligada nesta TV."</string>
+    <string name="auth_qr_connected">"A sua conta está ligada neste dispositivo."</string>
     <string name="auth_qr_synced_data">"Os seus dados sincronizados"</string>
     <string name="auth_qr_generating">"A gerar QR\u2026"</string>
     <string name="auth_qr_unavailable">"QR indisponível. Atualize para tentar novamente."</string>
@@ -1823,7 +1828,7 @@
     <string name="trakt_error_public_request_failed">"O pedido ao Trakt falhou"</string>
     <string name="trakt_error_list_not_found_or_private">"Lista do Trakt não encontrada ou não pública"</string>
     <string name="trakt_error_rate_limit_reached">"Limite de pedidos do Trakt atingido"</string>
-    <string name="trakt_status_enter_activation_code">"Introduza o código em trakt.tv/activate"</string>
+    <string name="trakt_status_enter_activation_code">"Introduza o código em auth.trakt.tv/activate"</string>
     <string name="trakt_status_syncing">"A sincronizar..."</string>
     <string name="trakt_status_sync_completed">"Sincronização concluída"</string>
     <string name="trakt_status_disconnected">"Desligado do Trakt"</string>
@@ -1886,7 +1891,6 @@
     <string name="cd_expand">"Expandir %1$s"</string>
     <string name="cd_collapse">"Recolher %1$s"</string>
     <string name="cd_qr_login">"Código de início de sessão por QR"</string>
-    <string name="debug_signin_success">"Sessão iniciada com sucesso"</string>
     <string name="debug_generate_description">"Item %1$s #%2$d gerado por depuração"</string>
     <string name="debug_generate_result_failed">"Falha: %1$s"</string>
     <string name="debug_generate_library_result_added">"Adicionados %1$d itens à biblioteca"</string>
@@ -2544,7 +2548,7 @@
     <string name="debrid_stream_min_quality_title">"Qualidade mínima"</string>
     <string name="player_mark_link_not_working">"Marcar como link morto"</string>
     <string name="player_mark_dead_title">"Marcar como link morto?"</string>
-    <string name="player_mark_dead_message">"Este link será marcado como morto nesta TV. Sai da lista de fontes e a reprodução automática Melhor qualidade passa a ignorá-lo. Não é possível anular isto nesta TV."</string>
+    <string name="player_mark_dead_message">"Este link será marcado como morto neste dispositivo. Sai da lista de fontes e a reprodução automática Melhor qualidade passa a ignorá-lo. Não é possível anular isto neste dispositivo."</string>
     <string name="player_mark_dead_confirm">"Marcar como morto"</string>
     <string name="dead_link_title">"Este link não está a funcionar"</string>
     <string name="dead_link_body">"Este vídeo é muito mais curto do que o título deveria ser, pelo que parece um marcador de posição. Não voltará a ser escolhido."</string>
@@ -2618,7 +2622,7 @@
     <string name="appearance_startup_splash_subtitle">"Mostrar logótipo e indicador de carregamento depois de selecionar um perfil"</string>
     <string name="appearance_settings_style_subtitle">"Escolha como são apresentados os ecrãs de definições"</string>
     <string name="appearance_launcher_artwork_subtitle">"Escolha como o Nuvio aparece no ecrã principal da TV"</string>
-    <string name="ambient_mode_subtitle">Mostrar artes dos seus catálogos ou suas próprias fotos enquanto a TV está ociosa</string>
+    <string name="ambient_mode_subtitle">Mostra imagens de filmes e séries ou as tuas fotografias enquanto a TV está inativa</string>
     <string name="ambient_mode_enabled_subtitle">"Preencher o ecrã com imagens de fundo após um período sem usar o comando"</string>
     <plurals name="ambient_mode_timeout_minutes">
         <item quantity="one">"%1$d minuto"</item>
@@ -2762,7 +2766,7 @@
     <string name="sub_hdr_style_sub">"Usar outra cor de texto e menos brilho nas legendas em vídeo HDR e Dolby Vision"</string>
     <string name="sub_hdr_dim_player_controls_sub">"Aplicar o brilho HDR aos controlos do leitor e aos menus mostrados sobre vídeo HDR e Dolby Vision"</string>
     <string name="sub_appearance_hint">"Aplica-se a legendas de texto. As legendas ASS com estilo e as de imagem mantêm o aspeto original."</string>
-    <string name="sub_font_import_desc">"Adicione um tipo de letra .ttf ou .otf até 10 MB. Os tipos de letra importados ficam nesta TV."</string>
+    <string name="sub_font_import_desc">"Adicione um tipo de letra .ttf ou .otf até 10 MB. Os tipos de letra importados ficam neste dispositivo."</string>
     <string name="sub_font_import_qr">"Leia o código com o telemóvel para adicionar um tipo de letra .ttf ou .otf"</string>
     <string name="sub_font_missing">"Tipo de letra indisponível neste dispositivo. A usar o predefinido."</string>
     <string name="sub_libass_sub">"Apresentação avançada de ASS/SSA (estilos, posicionamento, animações)"</string>
@@ -2792,12 +2796,13 @@
     <string name="layout_modern_desc">"Destaque fixo com uma única fila ativa para explorar mais depressa"</string>
     <string name="layout_hero_catalogs_sub">"Selecione um ou mais catálogos para o conteúdo em destaque."</string>
     <string name="layout_hide_floating_pill_sub">"Ocultar o indicador de navegação flutuante no ecrã principal."</string>
-    <string name="layout_modern_sidebar_blur_sub">"Ativar ou desativar o desfoque nas superfícies da barra lateral moderna."</string>
     <string name="layout_fullscreen_hero_backdrop_sub">"Expandir a imagem de destaque para preencher o ecrã inteiro."</string>
     <string name="layout_classic_focus_gradient_sub">"Misturar as cores das imagens no lado direito do ecrã principal Clássico."</string>
     <string name="layout_discover_location_in_sidebar_desc">"Descobrir tem o seu próprio item no painel lateral."</string>
     <string name="layout_poster_labels_sub">"Mostrar títulos por baixo dos pósteres nas filas, na grelha e em Ver tudo."</string>
     <string name="layout_catalog_type_sub">"Mostrar o tipo junto ao nome do catálogo (Filme/Série)."</string>
+    <string name="layout_collection_item_preview">Pré-visualização de Itens da Coleção</string>
+    <string name="layout_collection_item_preview_sub">Mostra informações sobre o título destacado ao lado da grelha quando uma coleção utiliza separadores.</string>
     <string name="layout_hide_unreleased_sub">"Ocultar filmes e séries que ainda não estrearam."</string>
     <string name="layout_overall_ratings_sub_off">"As classificações padrão e TMDB estão ocultas. As definições do fornecedor MDBList têm prioridade nas páginas de detalhes."</string>
     <string name="layout_section_streams_desc">"Definições de apresentação dos resultados de streams e dos painéis de fontes do leitor."</string>
@@ -2911,7 +2916,6 @@
     <string name="debug_sync_code_subtitle">"Mostrar os botões Gerar/Introduzir código de sincronização nas definições da conta"</string>
     <string name="debug_member_tier_subtitle">"Escolha o nível de apoiante verificado devolvido nesta versão de depuração"</string>
     <string name="debug_buffer_logs_subtitle">"Emitir periodicamente diagnósticos do buffer do leitor para o logcat (desativado por predefinição)"</string>
-    <string name="debug_manual_signin_subtitle">"Iniciar sessão com e-mail e palavra-passe (autenticação Supabase)"</string>
     <string name="debug_error_dialog_subtitle">"Ocorreu um erro durante a reprodução.\n\nErro: erro simulado de teste - não é uma falha real. A fonte devolveu HTTP 503 (Service Unavailable)."</string>
     <string name="debug_generate_library_subtitle">"Adicionar filmes/séries aleatórios à biblioteca para testes"</string>
     <string name="profile_manage_subtitle">"Selecione um perfil para editar, mudar ou criar um novo"</string>
@@ -3148,7 +3152,7 @@
         <item quantity="other">"%d clipes"</item>
     </plurals>
     <string name="stream_play_best">Melhor fonte  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Escolhido para este televisor: reproduz %1$s</string>
+    <string name="stream_picked_for_tv">Escolhido para este dispositivo: reproduz %1$s</string>
     <string name="stream_picked_speed">%1$s · internet a cerca de %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">até 1080p</string>
     <string name="stream_picked_and">%1$s e %2$s</string>
@@ -3160,8 +3164,6 @@
     <string name="cw_dialog_not_today_desc">Volta ao Início amanhã.</string>
     <string name="search_still_searching">Ainda a procurar…</string>
     <string name="search_looking_on_demand">A procurar nos seus filmes e séries On Demand</string>
-    <string name="auth_qr_or">ou</string>
-    <string name="auth_qr_sign_in_link">Iniciar sessão com ligação</string>
     <string name="player_no_previous_video">Não há vídeo anterior</string>
     <string name="player_no_next_video">Não há vídeo seguinte</string>
     <string name="setup_adb_connect_intro">Use o endereço e o código de emparelhamento em Opções de programador → Depuração sem fios → Emparelhar dispositivo com código de emparelhamento e depois ligue-se com o endereço do ecrã principal de Depuração sem fios (a porta é diferente). Substitua PORT abaixo por essa porta de ligação.</string>
@@ -3174,4 +3176,8 @@
     <string name="subtitle_on">Ligado</string>
     <string name="livetv_guide_filter_unknown_help">Ative Incluir idiomas desconhecidos nos filtros de canais para ver sinais sem idioma indicado.</string>
     <string name="settings_integrations_subtitle">Suas contas de rastreamento e os serviços com que o Nuvio funciona</string>
+    <string name="playback_recognize_openings">Reconhecer aberturas pelo som</string>
+    <string name="playback_recognize_openings_sub">Encontra a abertura pela música no arquivo que você reproduz, comparando os episódios da temporada entre si e com o banco de dados aberto nuvio-openings no GitHub. O som nunca sai deste dispositivo.</string>
+    <string name="playback_share_openings">Compartilhar aberturas encontradas</string>
+    <string name="playback_share_openings_sub">Envia os tempos e a impressão digital da abertura para esse banco de dados público, com o episódio e o tamanho, a duração e o nome em hash do arquivo. Nada sobre você ou seus complementos.</string>
 </resources>

@@ -13,4 +13,6 @@
         <item quantity="many">%d dainos</item>
         <item quantity="other">%d dainų</item>
     </plurals>
+    <string name="music_dl_on_this_device">Šiame įrenginyje</string>
+    <string name="music_dl_local_subtitle_device">Atsisiųstos dainos ir muzika šiame įrenginyje</string>
 </resources>

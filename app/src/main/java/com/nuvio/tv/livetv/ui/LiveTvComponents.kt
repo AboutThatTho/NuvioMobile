@@ -548,10 +548,7 @@ internal object DeadLogos {
     }
 
     fun failed(url: String, error: Throwable) {
-        // Coil's HttpException reads "HTTP 404": only answers that mean "not there" count.
-        val code = error.message?.trim()?.takeIf { error.javaClass.simpleName == "HttpException" }
-            ?.removePrefix("HTTP")?.trim()?.take(3)?.toIntOrNull() ?: return
-        if (code in 400..499 && code != 408 && code != 429) {
+        if (com.nuvio.tv.core.image.pictureIsMissing(error)) {
             if (dead.size > 5_000) dead.clear()
             dead[url] = System.currentTimeMillis()
         }
@@ -809,7 +806,9 @@ internal fun PauseLiveTvInBackground(playback: com.nuvio.tv.livetv.player.LiveTv
                 // Pause as soon as the app stops being the one in front (not only once it's fully
                 // hidden): some launchers, notably ones showing a live wallpaper, leave the app
                 // "visible behind" them, so it never got the fully-hidden signal and kept playing.
-                androidx.lifecycle.Lifecycle.Event.ON_PAUSE, androidx.lifecycle.Lifecycle.Event.ON_STOP -> playback.onAppBackground()
+                // A phone's full-screen channel plays on in Android's small window (pipReady), until that is closed.
+                androidx.lifecycle.Lifecycle.Event.ON_PAUSE -> if (!com.nuvio.tv.mobile.MobileMode.pipReady) playback.onAppBackground()
+                androidx.lifecycle.Lifecycle.Event.ON_STOP -> playback.onAppBackground()
                 androidx.lifecycle.Lifecycle.Event.ON_RESUME -> playback.onAppForeground()
                 else -> Unit
             }
@@ -833,6 +832,10 @@ private fun clockFormatter(pattern: String, locale: Locale, zone: java.util.Time
     return all.getOrPut(key) { SimpleDateFormat(pattern, locale).also { it.timeZone = zone } }
 }
 
+/** "7:00 PM" as it is written, also in the middle of Arabic or Hebrew, which would turn it round to "PM 7:00". */
+internal fun inOrder(clock: String, locale: Locale): String =
+    if (android.text.TextUtils.getLayoutDirectionFromLocale(locale) == android.view.View.LAYOUT_DIRECTION_RTL && clock.any { it in 'A'..'Z' }) "\u2066$clock\u2069" else clock
+
 internal fun formatClock(ms: Long, use24h: Boolean): String {
     val locale = Locale.getDefault()
     val zone = java.util.TimeZone.getDefault()
@@ -840,7 +843,7 @@ internal fun formatClock(ms: Long, use24h: Boolean): String {
     // Seconds never show, so one text per minute (and per language and time zone).
     val minute = Math.floorDiv(ms, 60_000L)
     return clockMemo.get("$minute|$pattern|$locale|${zone.id}") {
-        clockFormatter(pattern, locale, zone).format(Date(minute * 60_000L))
+        inOrder(clockFormatter(pattern, locale, zone).format(Date(minute * 60_000L)), locale)
     }
 }
 
@@ -860,7 +863,7 @@ internal fun formatRange(startMs: Long, stopMs: Long, use24h: Boolean): String =
 internal fun minutesLeftLabel(context: Context, stopMs: Long, now: Long): String {
     val min = ((stopMs - now) / 60_000L).coerceAtLeast(0)
     return if (min >= 60) context.getString(R.string.cw_hours_min_left, min / 60, min % 60)
-    else context.getString(R.string.cw_min_left, min)
+    else context.getString(R.string.mpb_min_left, min)
 }
 
 /**
@@ -1169,6 +1172,7 @@ internal fun LiveInterfaceSize(content: @Composable () -> Unit) {
     val k = com.nuvio.tv.livetv.modern.ModernPrefs.sizeFactor
     if (k == 1f) { content(); return }
     androidx.compose.runtime.CompositionLocalProvider(
-        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * k, d.fontScale)
+        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * k, d.fontScale),
+        com.nuvio.tv.mobile.touchSizeAt(androidx.compose.ui.unit.Density(d.density * k)),
     ) { content() }
 }

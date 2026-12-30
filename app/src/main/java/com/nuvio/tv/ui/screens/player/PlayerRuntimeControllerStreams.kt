@@ -496,6 +496,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
                     resolutionMatchingEnabled = playerSettings.resolutionMatchingEnabled,
                     mimeType = currentStreamMimeType
                 )
+                com.nuvio.tv.ui.screens.player.openings.OpeningSound.start(this@switchToSourceStream, player, playerSettings)
                 player.setMediaSource(
                     mediaSourceFactory.createMediaSource(
                         context = context,
@@ -770,6 +771,7 @@ internal fun PlayerRuntimeController.switchToEpisodeStream(
     pendingAddonSubtitleTrackId = null
     pendingAudioSelectionAfterSubtitleRefresh = null
     attachedAddonSubtitleKeys = emptySet()
+    stopSecondAddonSubtitle() // the player is kept, so the last episode's lines would go on over this one
 
     applySelectedStreamState(
         stream = stream,
@@ -935,6 +937,7 @@ private fun PlayerRuntimeController.switchToEpisodeStreamCommon(
         it.clearFrameRateDetection().copy(
             isBuffering = true,
             error = null,
+            currentVideoId = currentVideoId,
             currentSeason = currentSeason,
             currentEpisode = currentEpisode,
             currentEpisodeTitle = currentEpisodeTitle,

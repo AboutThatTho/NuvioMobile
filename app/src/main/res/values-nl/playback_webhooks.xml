@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Afspeel-webhooks</string>
     <string name="webhook_summary">Stuur afspeelgebeurtenissen naar Home Assistant of een andere automatiseringsdienst.</string>
-    <string name="webhook_local">Alleen op deze tv. Geldt voor alle profielen. Gebruik een vertrouwd adres.</string>
+    <string name="webhook_local">Alleen op dit apparaat. Geldt voor alle profielen. Gebruik een vertrouwd adres.</string>
     <string name="webhook_enable">Afspeelgebeurtenissen sturen</string>
     <string name="webhook_privacy">Deelt titels, afspeeltijden en gegevens van bepaalde hoofdstukken. Wis de URL om te ontkoppelen.</string>
     <string name="webhook_url">Webhook-URL</string>
     <string name="webhook_prompt">Voer je privé-webhook-URL in</string>
-    <string name="webhook_configured">Op deze tv opgeslagen. Selecteer om te vervangen of te wissen.</string>
+    <string name="webhook_configured">Op dit apparaat opgeslagen. Selecteer om te vervangen of te wissen.</string>
     <string name="webhook_invalid">Gebruik HTTPS of een lokaal HTTP-adres zoals http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Films</string>
     <string name="webhook_episodes">Tv-afleveringen</string>

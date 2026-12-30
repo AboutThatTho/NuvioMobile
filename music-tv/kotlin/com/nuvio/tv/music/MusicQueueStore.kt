@@ -26,11 +26,15 @@ data class RestoredMusicQueue(
  *
  * The queue lives outside ExoPlayer so a process restart would otherwise lose it. This is
  * deliberately a SharedPreferences string rather than another database: it is one row,
- * written rarely, and read once when the player is first built.
+ * written rarely, and read once when the player is first built. The playhead changes every few
+ * seconds, so it has a file of its own: a queue can be thousands of songs.
  */
 internal class MusicQueueStorage internal constructor(private val library: MusicRuntime) {
     private val PREFS = "nuvio_music_queue"
+    private val PLAYHEAD_PREFS = "nuvio_music_queue_playhead"
     private val KEY_SNAPSHOT = "snapshot"
+    /** The songs written last. Only for [MusicSaver]'s thread. */
+    private var written: List<Song>? = null
 
     fun save(context: Context, state: MusicPlayerStore.State) {
         if (library.removed) return
@@ -38,31 +42,36 @@ internal class MusicQueueStorage internal constructor(private val library: Music
             clear(context)
             return
         }
-        val json = JSONObject().apply {
-            put("index", state.index)
-            put("positionMs", state.positionMs.coerceAtLeast(0L))
-            put("durationMs", state.durationMs.coerceAtLeast(0L))
-            put("repeat", state.repeatMode.name)
-            put("shuffle", state.shuffle)
-            put(
-                "songs",
-                JSONArray().apply {
-                    state.queue.forEach { song -> put(songJson(song)) }
-                }
-            )
+        MusicSaver.save(library.name(PREFS)) {
+            if (library.removed) return@save
+            if (state.queue !== written) {
+                val songs = JSONArray().apply { state.queue.forEach { song -> put(songJson(song)) } }
+                write(context, PREFS, JSONObject().put("songs", songs))
+                written = state.queue
+            }
+            write(context, PLAYHEAD_PREFS, JSONObject().apply {
+                put("index", state.index)
+                put("positionMs", state.positionMs.coerceAtLeast(0L))
+                put("durationMs", state.durationMs.coerceAtLeast(0L))
+                put("repeat", state.repeatMode.name)
+                put("shuffle", state.shuffle)
+            })
         }
-        library.musicSecurePreferences.open(context, PREFS)
-            .edit()
-            .putString(KEY_SNAPSHOT, json.toString())
-            .apply()
     }
 
+    private fun write(context: Context, file: String, json: JSONObject) {
+        library.musicSecurePreferences.open(context, file).edit().putString(KEY_SNAPSHOT, json.toString()).apply()
+    }
+
+    private fun read(context: Context, file: String): JSONObject? =
+        library.musicSecurePreferences.open(context, file).getString(KEY_SNAPSHOT, null)?.let(::JSONObject)
+
     fun restore(context: Context): RestoredMusicQueue? = runCatching {
-        val raw = library.musicSecurePreferences.open(context, PREFS)
-            .getString(KEY_SNAPSHOT, null)
-            ?: return null
-        val json = JSONObject(raw)
-        val songsJson = json.optJSONArray("songs") ?: return null
+        MusicSaver.finish() // Of this profile's last time open.
+        val snapshot = read(context, PREFS) ?: return null
+        val songsJson = snapshot.optJSONArray("songs") ?: return null
+        // Until 1.3.0-beta.2 the playhead was saved with the songs.
+        val json = read(context, PLAYHEAD_PREFS) ?: snapshot
         val songs = buildList {
             for (index in 0 until songsJson.length()) {
                 songFromJson(songsJson.optJSONObject(index))?.let(::add)
@@ -84,11 +93,11 @@ internal class MusicQueueStorage internal constructor(private val library: Music
         )
     }.getOrNull()
 
-    fun clear(context: Context) {
-        library.musicSecurePreferences.open(context, PREFS)
-            .edit()
-            .remove(KEY_SNAPSHOT)
-            .apply()
+    fun clear(context: Context) = MusicSaver.save(library.name(PREFS)) {
+        written = null
+        if (!library.removed) for (file in listOf(PREFS, PLAYHEAD_PREFS)) {
+            library.musicSecurePreferences.open(context, file).edit().remove(KEY_SNAPSHOT).apply()
+        }
     }
 
     private fun songJson(song: Song): JSONObject = JSONObject().apply {

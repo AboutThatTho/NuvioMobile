@@ -6,6 +6,8 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.exoplayer.audio.AudioOffloadSupport
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import com.nuvio.tv.core.player.AudioTranscodingPlan
+import com.nuvio.tv.core.player.AudioTranscodingPolicy
 
 /**
  * Audio sink wrapper that forces a decode-to-PCM path when:
@@ -37,7 +39,18 @@ internal class PlaybackSpeedAwareAudioSink(
     private var currentInputFormat: Format? = null
 
     @Volatile
+    private var transcodePlan: AudioTranscodingPlan = AudioTranscodingPlan.INACTIVE
+
+    @Volatile
     private var listener: AudioSink.Listener? = null
+
+    fun setAudioTranscodingPlan(plan: AudioTranscodingPlan): Boolean {
+        val changed = transcodePlan != plan
+        transcodePlan = plan
+        return changed
+    }
+
+    fun getAudioTranscodingPlan(): AudioTranscodingPlan = transcodePlan
 
     fun setInitialPlaybackSpeed(speed: Float) {
         playbackSpeed = normalizeSpeed(speed)
@@ -114,7 +127,27 @@ internal class PlaybackSpeedAwareAudioSink(
         return shouldRejectDirectPlayback(format)
     }
 
+    /**
+     * Returns true when [PlaybackSpeedAwareAudioRenderer] should defer [format] to
+     * [androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer] for selective AC-3 / E-AC-3 transcoding.
+     */
+    fun shouldDeferToTranscodeRenderer(format: Format): Boolean {
+        if (bluetoothForcePcm || forcePcmForCurrentSession || playbackSpeed != 1f) {
+            return false
+        }
+        val outputs = AudioTranscodingPolicy.preferredOutputFormats(transcodePlan, format)
+        if (outputs.isEmpty()) {
+            return false
+        }
+        return outputs.any { output ->
+            super.getFormatSupport(output) != AudioSink.SINK_FORMAT_UNSUPPORTED
+        }
+    }
+
     private fun shouldRejectDirectPlayback(format: Format): Boolean {
+        if (shouldDeferToTranscodeRenderer(format)) {
+            return true
+        }
         if (!isEncodedPassthroughCandidate(format)) {
             return false
         }

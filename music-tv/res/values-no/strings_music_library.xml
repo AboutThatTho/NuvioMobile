@@ -35,4 +35,5 @@
     <string name="music_stat_artists">"Artister du har hørt"</string>
     <string name="music_stat_top_artist">"Toppartist"</string>
     <string name="music_stat_top_song">"Toppsang"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + denne enheten</string>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Radha e luajtjes"</string>
+    <string name="playback_order_short">"Radha"</string>
+    <string name="playback_order_setting_sub">"Shiko një serial me një radhë tjetër episodesh, si ajo e DVD-së ose e historisë. Zgjidhe me butonin Radha e luajtjes në faqen e serialit, kur ka më shumë se një."</string>
+    <string name="playback_order_original">"Radha origjinale"</string>
+    <string name="playback_order_air_date">"Data e transmetimit origjinal"</string>
+    <string name="playback_order_absolute">"Radha absolute"</string>
+    <string name="playback_order_dvd">"Radha e DVD-së"</string>
+    <string name="playback_order_digital">"Radha digjitale"</string>
+    <string name="playback_order_story">"Radha e historisë"</string>
+    <string name="playback_order_production">"Radha e prodhimit"</string>
+    <string name="playback_order_tv">"Radha televizive"</string>
+    <string name="playback_order_original_note">"Sezonet e zakonshme të serialit"</string>
+    <string name="playback_order_air_date_note">"Si u shfaqën së pari"</string>
+    <string name="playback_order_absolute_note">"Një listë e gjatë, pa sezone"</string>
+    <string name="playback_order_dvd_note">"Si në DVD"</string>
+    <string name="playback_order_digital_note">"Si në shërbimet e transmetimit"</string>
+    <string name="playback_order_story_note">"Të grupuara sipas historisë"</string>
+    <string name="playback_order_production_note">"Si u prodhuan"</string>
+    <string name="playback_order_tv_note">"Si u shfaq në TV"</string>
+    <string name="playback_order_shuffle_note">"Episode me radhë të rastësishme"</string>
+</resources>

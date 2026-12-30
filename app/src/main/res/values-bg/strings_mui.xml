@@ -81,6 +81,9 @@
     <string name="mui_leagues">Лиги</string>
     <string name="mui_follow_more">Следване на още</string>
     <string name="mui_sports_card_design">Дизайн на картите за мачове</string>
+    <string name="mui_sports_card_fade">Преливане</string>
+    <string name="mui_sports_card_stacked">Един под друг</string>
+    <string name="mui_sports_card_tiles">Плочки</string>
     <string name="mui_sports_card_design_hint">Видът на картите за мачове на страницата Спорт</string>
     <string name="mui_sports_card_gradient">Градиент</string>
     <string name="mui_sports_card_split">Разделен</string>

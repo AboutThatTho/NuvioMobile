@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtra e ordina</string>
+    <string name="stream_filter_clear">Cancella filtri</string>
+    <string name="stream_filter_words">Parole chiave</string>
+    <string name="stream_filter_add_word">Aggiungi parola chiave</string>
+    <string name="stream_filter_words_hint">Parole nel nome di una fonte, come Extended o Upscaled.</string>
+    <string name="stream_filter_words_remove">Tieni premuta una parola chiave per rimuoverla.</string>
+    <string name="stream_filter_no_match">Nessuna fonte corrisponde ai filtri.</string>
+    <string name="stream_filter_words_shared">Parole chiave dell\'elenco fonti</string>
+</resources>

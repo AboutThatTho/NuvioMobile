@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Запазените ти миксове и празничният микс в сезона</string>
     <string name="discover_ratings_enabled">Оценяване на заглавия</string>
     <string name="discover_ratings_enabled_sub">Показва бутона Оцени, палците в менюто при дълго натискане и въпроса след филм</string>
-    <string name="discover_ratings_off_note">Скрива бутона Оцени с палци, палците в менюто и въпроса след филм. Оценките ви продължават да се броят.</string>
+    <string name="discover_ratings_off_note">Скрива палците в менюто, въпроса след филм и, освен ако тракер не пази оценките ви, бутона за оценка. Оценките ви продължават да се броят.</string>
     <string name="discover_ask_enabled">Питане как е било след филм</string>
     <string name="discover_ask_enabled_sub">Не е за мен, харесва ми или обожавам го при излизане от плейъра</string>
     <string name="discover_send_ratings">Изпращане на оценките ми към тракерите</string>
-    <string name="discover_send_ratings_sub">Не е за мен, Харесва ми и Обожавам го отиват в Trakt, Simkl и MDBList като 3, 7 и 10 от 10. Оценка, която сте дали сами в тракер, никога не се променя. Simkl получава само заглавия, които сте гледали.</string>
+    <string name="discover_send_ratings_sub">Не е за мен, Харесва ми и Обожавам го отиват в Trakt, Simkl и MDBList като 3, 7 и 10 от 10. Оценка, която сте дали сами в тракер, никога не се променя. Simkl получава само заглавия, които сте гледали. Оценка, дадена със звездите, се изпраща без промяна.</string>
     <string name="discover_send_ratings_none">В този профил няма вписан тракер, затова още нищо не се изпраща.</string>
     <string name="discover_use_ratings">Използване на оценките ми от тракерите</string>
-    <string name="discover_use_ratings_sub">Оценките от вашите тракери стават палци тук: 9 или 10 е Обожавам го, от 6 до 8 Харесва ми, от 1 до 4 Не е за мен. Палец, натиснат в Nuvio, винаги има предимство.</string>
+    <string name="discover_use_ratings_sub">Оценките от вашите тракери стават палци тук: от 8 до 10 е Обожавам го, от 4 до 7 Харесва ми, от 1 до 3 Не е за мен. Палец, натиснат в Nuvio, винаги има предимство.</string>
     <string name="discover_thumb_from">От %1$s</string>
     <string name="discover_your_thumbs">Вашите палци</string>
     <plurals name="discover_your_thumbs_sub">

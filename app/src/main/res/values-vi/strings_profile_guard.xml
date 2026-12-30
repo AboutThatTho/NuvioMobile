@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Thêm hồ sơ cần mã PIN của hồ sơ chính."</string>
     <string name="profile_guard_pin_settings_support">"Cài đặt trên hồ sơ này đang khóa. Nhập mã PIN của hồ sơ chính để mở."</string>
     <string name="profile_guard_pin_change_support">"Nhập mã PIN của hồ sơ chính để tắt khóa này."</string>
+    <string name="private_pin_title">"Bàn phím PIN riêng tư"</string>
+    <string name="private_pin_subtitle">"Nhập mã PIN bằng Lên và Xuống để chọn hàng, rồi Trái, OK hoặc Phải để chọn số, để người đang xem TV không biết bạn chọn số nào."</string>
+    <string name="private_pin_hint">"Lên và Xuống chọn hàng. Trái, OK hoặc Phải chọn số, và Xuống ở hàng cuối là 0. Quay lại để xóa."</string>
 </resources>

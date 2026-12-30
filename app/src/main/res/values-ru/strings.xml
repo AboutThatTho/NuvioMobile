@@ -561,7 +561,6 @@
     <string name="layout_modern_sidebar">Современная боковая панель</string>
     <string name="layout_modern_sidebar_sub">Включить плавающую боковую панель навигации.</string>
     <string name="layout_modern_sidebar_blur">Размытие современной боковой панели</string>
-    <string name="layout_modern_sidebar_blur_sub">Переключить эффект размытия для современной боковой панели.</string>
     <string name="layout_fullscreen_hero_backdrop">Полноэкранный фон главного блока</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Растягивать фон главного блока на весь экран.</string>
     <string name="layout_show_hero">Показывать главный блок</string>
@@ -574,6 +573,8 @@
     <string name="layout_addon_name_sub">Показывать название источника под заголовками каталогов.</string>
     <string name="layout_catalog_type">Показывать тип каталога</string>
     <string name="layout_catalog_type_sub">Показывать суффикс типа рядом с названием каталога (Фильм/Сериал).</string>
+    <string name="layout_collection_item_preview">Предпросмотр элемента коллекции</string>
+    <string name="layout_collection_item_preview_sub">Показывать информацию о выделенном фильме или сериале рядом с сеткой, если коллекция использует вкладки.</string>
     <string name="layout_hide_unreleased">Скрыть невышедший контент</string>
     <string name="layout_hide_unreleased_sub">Скрыть фильмы и сериалы, которые еще не вышли.</string>
     <string name="layout_section_detail">Страница деталей</string>
@@ -728,7 +729,7 @@
     <!-- TraktScreen -->
     <string name="trakt_description">Синхронизируйте свой список просмотра, прогресс, историю просмотров (скробблинг) и личные списки с Trakt.</string>
     <string name="trakt_connected_as">Подключен как %1$s</string>
-    <string name="trakt_awaiting_instruction">Перейдите на trakt.tv/activate и введите этот код:</string>
+    <string name="trakt_awaiting_instruction">Перейдите на auth.trakt.tv/activate и введите этот код:</string>
     <string name="trakt_waiting_approval">Ожидание подтверждения…</string>
     <string name="qr_login_approved">Вход подтвержден. Завершение…</string>
     <string name="qr_login_pending">Ожидание подтверждения на вашем телефоне…</string>
@@ -782,13 +783,6 @@
     <string name="debug_member_tier_none">Нет</string>
     <string name="debug_member_tier_one">Спонсор</string>
     <string name="debug_member_tier_two">Спонсор+</string>
-    <string name="debug_section_account">Аккаунт</string>
-    <string name="debug_manual_signin_title">Ручной вход</string>
-    <string name="debug_manual_signin_subtitle">Вход с Email и паролем (Supabase auth)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Пароль</string>
-    <string name="debug_signing_in">Вход в систему\u2026</string>
-    <string name="debug_sign_in">Войти</string>
     <string name="debug_error_dialog_title">Ошибка воспроизведения</string>
     <string name="debug_error_dialog_subtitle">Произошла ошибка во время воспроизведения.\n\nОшибка: Тестовая симуляция ошибки - это не настоящий сбой. Источник вернул HTTP 503 (Сервис недоступен).</string>
     <string name="debug_dismiss">Закрыть</string>
@@ -1226,7 +1220,7 @@
     <string name="auth_qr_manual_instruction">Или перейдите на %1$s и введите</string>
     <string name="auth_qr_refresh">Обновить QR</string>
     <string name="auth_qr_continue_without_account">Продолжить без аккаунта</string>
-    <string name="auth_qr_connected">Ваш аккаунт подключен на этом ТВ.</string>
+    <string name="auth_qr_connected">Ваш аккаунт подключен на этом устройстве.</string>
     <string name="auth_qr_synced_data">Ваши синхронизированные данные</string>
     <string name="auth_qr_generating">Генерация QR\u2026</string>
     <string name="auth_qr_unavailable">QR недоступен. Обновите для повтора.</string>
@@ -1450,7 +1444,6 @@
     <string name="cd_qr_login">QR-код входа</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Вход успешно выполнен</string>
     <string name="debug_generate_description">Сгенерированный отладкой элемент %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Ошибка: %1$s</string>
 
@@ -2163,7 +2156,7 @@
     <string name="trakt_error_public_request_failed">Запрос Trakt не выполнен</string>
     <string name="trakt_error_list_not_found_or_private">Список Trakt не найден или не публичный</string>
     <string name="trakt_error_rate_limit_reached">Достигнут лимит запросов Trakt</string>
-    <string name="trakt_status_enter_activation_code">Введите код на trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Введите код на auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Синхронизация...</string>
     <string name="trakt_status_sync_completed">Синхронизация завершена</string>
     <string name="trakt_status_disconnected">Отключено от Trakt</string>
@@ -2803,7 +2796,6 @@
     <string name="addon_tracking_consent_unchecked">"Не проверено"</string>
     <string name="library_empty_local_hint">"Измените фильтры или начните сохранять избранное, чтобы увидеть их здесь."</string>
     <string name="library_empty_simkl_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в статус Simkl."</string>
-    <string name="library_empty_title">"Нет элементов для отображения"</string>
     <string name="library_empty_trakt_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в список или списки наблюдения."</string>
     <string name="sub_outline_width">"Ширина контура"</string>
     <string name="update_ready_closes">"Загрузка завершена. Приложение закрывается во время установки обновления, что может занять минуту. После этого откройте его снова."</string>
@@ -2854,7 +2846,7 @@
     <string name="appearance_startup_splash">"Заставка при запуске"</string>
     <string name="appearance_startup_splash_subtitle">"Показывать логотип и индикатор загрузки после выбора профиля"</string>
     <string name="ambient_mode_title">"Фоновый режим"</string>
-    <string name="ambient_mode_subtitle">Показывать обложки из ваших каталогов или ваши фото, пока телевизор простаивает</string>
+    <string name="ambient_mode_subtitle">Показывает изображения фильмов и сериалов или ваши фотографии, когда телевизор неактивен</string>
     <string name="ambient_mode_enabled_subtitle">"Заполнять экран фонами, если пультом некоторое время не пользуются"</string>
     <string name="ambient_mode_timeout">"Включать через"</string>
     <string name="ambient_mode_timeout_subtitle">"Сколько ждать до запуска фонового режима"</string>
@@ -2869,6 +2861,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Выберите до 3 каталогов"</string>
     <string name="ambient_mode_catalogs_default">"Как в главном блоке"</string>
     <string name="ambient_mode_catalogs_count">"%1$d из %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Разрешить переход телевизора в спящий режим</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Использовать обычные таймеры заставки и режима ожидания телевизора</string>
+    <string name="ambient_slide_duration">Длительность показа каждого фона</string>
+    <string name="ambient_slide_duration_subtitle">Как долго показывать каждый фон перед плавным исчезновением</string>
+    <string name="ambient_slide_seconds">"%1$d с"</string>
+    <string name="ambient_artwork_from">Откуда брать изображения</string>
+    <string name="ambient_artwork_from_subtitle">Откуда берутся изображения фильмов и сериалов. Можно выбрать несколько источников.</string>
+    <string name="ambient_include_catalogs">Изображения из каталогов</string>
+    <string name="ambient_continue_watching">Изображения из Продолжить просмотр</string>
+    <string name="ambient_watchlist">Изображения из списка для просмотра</string>
+    <string name="ambient_tmdb_movies">Популярные фильмы TMDB</string>
+    <string name="ambient_tmdb_tv">Популярные сериалы TMDB</string>
     <string name="appearance_app_icon_launcher_colour">"«LAUNCHER» в цвет значка"</string>
     <string name="appearance_app_icon_launcher_colour_on">"Вкл.: слово LAUNCHER в анимации запуска окрашивается в цвета значка"</string>
     <string name="appearance_app_icon_launcher_colour_off">"Выкл.: слово LAUNCHER в анимации запуска белое"</string>
@@ -2982,7 +2986,7 @@
     <string name="sub_font_serif">"С засечками"</string>
     <string name="sub_font_mono">"Моноширинный"</string>
     <string name="sub_font_import">"Импорт с телефона"</string>
-    <string name="sub_font_import_desc">"Добавьте шрифт .ttf или .otf до 10 МБ. Импортированные шрифты остаются на этом телевизоре."</string>
+    <string name="sub_font_import_desc">"Добавьте шрифт .ttf или .otf до 10 МБ. Импортированные шрифты остаются на этом устройстве."</string>
     <string name="sub_font_import_qr">"Отсканируйте телефоном, чтобы добавить шрифт .ttf или .otf"</string>
     <string name="sub_font_missing">"Шрифт недоступен на этом устройстве. Используется стандартный."</string>
     <string name="sub_font_remove">"Удалить %1$s"</string>
@@ -3345,14 +3349,14 @@
     <string name="debrid_stream_min_quality_title">"Минимальное качество"</string>
     <string name="player_mark_link_not_working">"Отметить как нерабочую"</string>
     <string name="player_mark_dead_title">"Отметить ссылку как нерабочую?"</string>
-    <string name="player_mark_dead_message">"Эта ссылка будет отмечена на этом телевизоре как нерабочая. Она исчезнет из списка источников, и автовыбор лучшего качества будет её пропускать. Отменить это на этом телевизоре нельзя."</string>
+    <string name="player_mark_dead_message">"Эта ссылка будет отмечена на этом устройстве как нерабочая. Она исчезнет из списка источников, и автовыбор лучшего качества будет её пропускать. Отменить это на этом устройстве нельзя."</string>
     <string name="player_mark_dead_confirm">"Отметить"</string>
     <string name="dead_link_title">"Эта ссылка не работает"</string>
     <string name="dead_link_body">"Это видео намного короче, чем должно быть, — похоже на заглушку. Оно больше не будет выбрано."</string>
     <string name="dead_link_play_next_best">"Следующий лучший вариант"</string>
     <string name="dead_link_keep_watching">"Смотреть дальше"</string>
     <string name="stream_play_best">Лучший источник  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Выбрано для этого телевизора: воспроизводит %1$s</string>
+    <string name="stream_picked_for_tv">Выбрано для этого устройства: воспроизводит %1$s</string>
     <string name="stream_picked_speed">%1$s · интернет около %2$s Мбит/с</string>
     <string name="stream_picked_up_to_1080p">до 1080p</string>
     <string name="stream_picked_and">%1$s и %2$s</string>
@@ -3364,8 +3368,6 @@
     <string name="cw_dialog_not_today_desc">Вернётся на главную завтра.</string>
     <string name="search_still_searching">Поиск продолжается…</string>
     <string name="search_looking_on_demand">Поиск среди ваших фильмов и сериалов On Demand</string>
-    <string name="auth_qr_or">или</string>
-    <string name="auth_qr_sign_in_link">Войти по ссылке</string>
     <string name="player_no_previous_video">Нет предыдущего видео</string>
     <string name="player_no_next_video">Нет следующего видео</string>
     <string name="setup_adb_connect_intro">Возьмите адрес и код сопряжения в разделе «Для разработчиков» → «Отладка по Wi-Fi» → «Подключить с помощью кода», затем подключитесь по адресу с главного экрана «Отладки по Wi-Fi» (порт там другой). Замените PORT ниже на этот порт подключения.</string>
@@ -3379,4 +3381,8 @@
     <string name="subtitle_on">Вкл.</string>
     <string name="livetv_guide_filter_unknown_help">Включите «Показывать неизвестные языки» в фильтрах каналов, чтобы видеть потоки без метки языка.</string>
     <string name="settings_integrations_subtitle">Ваши аккаунты отслеживания и сервисы, с которыми работает Nuvio</string>
+    <string name="playback_recognize_openings">Распознавать заставки по звуку</string>
+    <string name="playback_recognize_openings_sub">Находит заставку по музыке в воспроизводимом файле, сравнивая серии сезона между собой и с открытой базой nuvio-openings на GitHub. Звук никогда не покидает это устройство.</string>
+    <string name="playback_share_openings">Делиться найденными заставками</string>
+    <string name="playback_share_openings_sub">Отправляет время и отпечаток заставки в эту публичную базу вместе с серией, размером, длительностью и хешированным именем файла. Ничего о вас и ваших дополнениях.</string>
 </resources>

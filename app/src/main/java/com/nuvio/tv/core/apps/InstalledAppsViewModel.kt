@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.apps
 
 import android.graphics.Bitmap
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,7 +15,8 @@ import javax.inject.Inject
 @HiltViewModel
 class InstalledAppsViewModel @Inject constructor(
     private val repository: InstalledAppsRepository,
-    private val iconPackManager: IconPackManager
+    private val iconPackManager: IconPackManager,
+    private val ownPackDownload: OwnPackDownload
 ) : ViewModel() {
     // Eagerly: the Home row moves apps through this list too, but only collects [homeApps]. With WhileSubscribed this was
     // still empty on Home, so Move there did nothing at all (the row looked frozen).
@@ -30,7 +32,8 @@ class InstalledAppsViewModel @Inject constructor(
         .map { list -> list.filterNot { it.hiddenOnPage } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    suspend fun image(app: InstalledApp, shape: AppTileShape = AppTileShapeStore.shape.value): Bitmap? = repository.image(app, shape)
+    suspend fun image(app: InstalledApp, shape: AppTileShape = AppTileShapeStore.shape.value, look: AppTileLook = AppTileLook.DARK): Bitmap? =
+        repository.image(app, shape, look)
     fun launch(app: InstalledApp) = repository.launch(app)
     /** Moves [app] within the Home row: hidden apps are stepped over. */
     fun move(app: InstalledApp, delta: Int) = repository.move(apps.value, app, delta, skipHidden = true)
@@ -54,8 +57,12 @@ class InstalledAppsViewModel @Inject constructor(
     /** What the "Change icon" dialog needs for [app]. */
     fun iconChooser(app: InstalledApp) = AppIconChooser(
         currentChoice = repository.appIconChoice(app),
+        ownPackInstalled = repository.ownPackInstalled,
+        ownPackDownload = ownPackDownload.status.takeIf { ownPackDownload.available },
+        downloadOwnPack = { repository.downloadOwnPack(useForAll = false) },
         loadPacks = { iconPackManager.getInstalledIconPacks() },
-        loadIcons = { iconPackManager.loadIconsForPack(it) },
+        iconNames = { iconPackManager.iconNames(it, app) },
+        loadIcon = { pack, name -> iconPackManager.loadSpecificIcon(pack, name) },
         choose = { repository.setAppIcon(app, it) },
         chooseImage = { repository.setCustomIcon(app, it) },
         setGlobalPack = { repository.setIconPack(it) }
@@ -66,8 +73,15 @@ class InstalledAppsViewModel @Inject constructor(
 class AppIconChooser(
     /** This app's own choice ([IconChoice]), or null when it follows the icon pack. */
     val currentChoice: String?,
+    /** Nuvio Launcher Icons is offered first: its icons when installed, else its download (null where that can't be done). */
+    val ownPackInstalled: StateFlow<Boolean>,
+    val ownPackDownload: StateFlow<OwnPackDownload.Status>?,
+    val downloadOwnPack: () -> Unit,
     val loadPacks: suspend () -> List<IconPackInfo>,
-    val loadIcons: suspend (packPackage: String) -> List<IconPackEntry>,
+    /** The names of a pack's icons, this app's own first. */
+    val iconNames: suspend (packPackage: String) -> List<String>,
+    /** One of them, loaded when it comes into view: a pack can have thousands. */
+    val loadIcon: suspend (packPackage: String, name: String) -> ImageBitmap?,
     /** An [IconChoice] for this app, or null to follow the icon pack again. */
     val choose: (String?) -> Unit,
     /** Use the image at this address (picked in a file manager) as this app's icon. False when it can't be used. */

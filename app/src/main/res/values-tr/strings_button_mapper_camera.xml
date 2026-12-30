@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Kamerayı Göster veya Gizle</string>
+    <string name="button_mapper_camera_subtitle">Kameranızı küçük bir pencerede açar, sonraki basışta kapatır</string>
+    <string name="button_mapper_camera_none">Önce bir kamera ekleyin: Hızlı Ayarlar, ardından Kameralar.</string>
+</resources>

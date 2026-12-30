@@ -21,6 +21,10 @@ import com.music.bitchord.data.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -60,6 +64,16 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
 
     @Volatile
     private var cachedAt = 0L
+
+    private val _liked = MutableStateFlow<List<Song>>(emptyList())
+    /** The songs liked on the account, as last read from it, with the likes and unlikes made here since. */
+    val liked: StateFlow<List<Song>> = _liked.asStateFlow()
+
+    /** Reads the saved likes, so a heart is right before the account's library was opened. Not on the main thread. */
+    fun openLikes(context: Context) {
+        appContext = context.applicationContext
+        savedLibrary()?.let { _liked.value = it.liked }
+    }
 
     data class Library(
         val liked: List<Song>,
@@ -121,6 +135,7 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
         )
     }.getOrNull()
 
+    @Synchronized
     private fun saveLibrary(data: Library) {
         val file = savedFile() ?: return
         runCatching {
@@ -142,6 +157,7 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
     /** Drops the saved copy, after a sign-in, sign-out or account switch. */
     fun forgetSavedLibrary() {
         libraryAt = 0L
+        _liked.value = emptyList()
         savedFile()?.let { runCatching { it.delete() } }
     }
 
@@ -201,6 +217,7 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
         )
         persistSession()
         libraryAt = System.currentTimeMillis()
+        _liked.value = result.liked
         saveLibrary(result)
         result
     }
@@ -296,6 +313,7 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
     /** Best-effort sync of the heart to the account's Liked Music. The local like is immediate. */
     fun syncLike(song: Song, liked: Boolean) {
         if (song.videoId.isBlank() || song.localUri != null || !isSignedIn()) return
+        _liked.update { songs -> if (liked) (listOf(song) + songs).distinctBy { it.videoId } else songs.filterNot { it.videoId == song.videoId } }
         scope.launch {
             runCatching {
                 val item = YouTubeMediaItem.fromIds(song.videoId, song.artistId)
@@ -306,6 +324,7 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
                 }
                 call.ignoreElements().blockingAwait()
             }.onSuccess {
+                savedLibrary()?.let { saveLibrary(it.copy(liked = _liked.value)) }
                 invalidate()
             }.onFailure {
                 Log.w(TAG, "Could not sync like for ${song.videoId}", it)

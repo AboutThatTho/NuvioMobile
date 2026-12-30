@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Ieškoma jūsų namų tinkle…</string>
     <string name="iptv_network_find_pick">Pasirinkite kompiuterį arba NAS įrašams išsaugoti.</string>
     <string name="iptv_network_find_none">Nieko nerasta. Patikrinkite, ar kompiuteris arba NAS įjungtas, prijungtas prie to paties tinklo ir ar įjungtas failų bendrinimas, tada ieškokite dar kartą. Arba įveskite jo adresą.</string>
-    <string name="iptv_network_find_no_network">Šis televizorius nėra prijungtas prie namų tinklo („Wi‑Fi“ arba eterneto), todėl nėra ko ieškoti.</string>
+    <string name="iptv_network_find_no_network">Šis įrenginys nėra prijungtas prie namų tinklo („Wi‑Fi“ arba eterneto), todėl nėra ko ieškoti.</string>
     <string name="iptv_network_find_vpn">Šio įrenginio VPN įjungtas, todėl kai kurie kompiuteriai gali nerodyti. Jei jūsų nėra sąraše, vietoj to įveskite jo adresą.</string>
     <string name="iptv_network_find_again">Ieškoti dar kartą</string>
     <string name="iptv_network_find_back">Atgal</string>

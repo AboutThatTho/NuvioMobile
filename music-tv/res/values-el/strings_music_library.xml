@@ -35,4 +35,5 @@
     <string name="music_stat_artists">"Καλλιτέχνες που ακούσατε"</string>
     <string name="music_stat_top_artist">"Κορυφαίος καλλιτέχνης"</string>
     <string name="music_stat_top_song">"Κορυφαίο τραγούδι"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + αυτή η συσκευή</string>
 </resources>

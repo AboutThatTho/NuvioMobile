@@ -480,6 +480,7 @@ class TraktViewModel @Inject constructor(
                 val delaySeconds = (_uiState.value.pollIntervalSeconds).coerceAtLeast(1)
                 delay(delaySeconds * 1000L)
             }
+            com.nuvio.tv.mobile.SignInPage.comeBack(context)
         }
     }
 }

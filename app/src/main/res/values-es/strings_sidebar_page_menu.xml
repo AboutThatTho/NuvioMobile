@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"Descubrir pasa a estar dentro de Buscar. Recupérala en Ajustes › Barra lateral"</string>
     <string name="sidebar_page_hide_calendar">"Vuelve solo cuando tus series tengan episodios próximos. Desactívalo del todo en Ajustes › Barra lateral"</string>
     <string name="sidebar_page_hide_live_tv">"También desactiva la fila de TV en directo de Inicio y los canales en Buscar. Recupérala en Ajustes › Barra lateral"</string>
-    <string name="sidebar_page_hide_sports">"También desactiva los recordatorios de partidos y los marcadores. Recupérala en Ajustes › Barra lateral"</string>
+    <string name="sidebar_sports_stays_on">"Los equipos que sigues, los recordatorios de partidos y los marcadores en TV en vivo siguen activos."</string>
     <string name="sidebar_page_hide_on_demand">"Las películas y series siguen apareciendo en Buscar. Recupérala en Ajustes › Barra lateral"</string>
     <string name="sidebar_page_hide_recordings">"Grabaciones sigue en TV en directo. Recupérala en Ajustes › Barra lateral"</string>
     <string name="sidebar_page_hide_downloads">"Descargas sigue en A la carta y en la Biblioteca. Recupérala en Ajustes › Barra lateral"</string>

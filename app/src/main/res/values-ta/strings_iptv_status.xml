@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"குறியீடு காலாவதியானது. மீண்டும் முயற்சிக்கவும்."</string>
     <string name="iptv_status_google_no_sign_in">"Google உள்நுழைவைத் திருப்பவில்லை. மீண்டும் முயற்சிக்கவும்."</string>
     <string name="iptv_status_drive_disconnected">"துண்டிக்கப்பட்டது. உங்கள் காப்புப்பிரதி உங்கள் Google Drive-இல் இருக்கும்."</string>
-    <string name="iptv_status_updated_other_tv">"உங்கள் மற்ற TV-இலிருந்து புதுப்பிக்கப்பட்டது."</string>
+    <string name="iptv_status_updated_other_tv">"உங்கள் மற்ற சாதனத்திலிருந்து புதுப்பிக்கப்பட்டது."</string>
     <string name="iptv_status_timed_out">"நேரம் முடிந்தது"</string>
     <string name="iptv_status_google_lookup_failed">"Google-இன் முகவரியைத் தேட முடியவில்லை"</string>
     <string name="iptv_status_secure_connection_refused">"பாதுகாப்பான இணைப்பு மறுக்கப்பட்டது"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"மிக அதிக முயற்சிகள். ஒரு நிமிடம் காத்திருந்து மீண்டும் முயற்சிக்கவும்."</string>
     <string name="iptv_status_google_sign_in_failed">"Google உள்நுழைவு தோல்வியடைந்தது (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"புதுப்பித்த நிலையில் உள்ளது."</string>
-    <string name="iptv_status_sync_deleted">"கிளவுடிலிருந்து உங்கள் சேமித்த Live TV அமைப்பை நீக்கியது. இந்த TV அதன் சொந்த அமைப்பை வைத்திருக்கும்."</string>
+    <string name="iptv_status_sync_deleted">"கிளவுடிலிருந்து உங்கள் சேமித்த Live TV அமைப்பை நீக்கியது. இந்த சாதனம் அதன் சொந்த அமைப்பை வைத்திருக்கும்."</string>
     <string name="iptv_status_sync_no_earlier_copy">"இன்னும் முந்தைய நகல் இல்லை."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"முந்தைய நகலை மீட்டமைத்தது."</string>
     <string name="iptv_status_sync_saved_unreachable">"உங்கள் சேமித்த அமைப்பை அடைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்."</string>
@@ -42,15 +42,15 @@
     <string name="iptv_status_sync_restored">"உங்கள் Live TV அமைப்பை மீட்டமைத்தது."</string>
     <string name="iptv_status_sync_saved">"உங்கள் Live TV அமைப்பு சேமிக்கப்பட்டது."</string>
     <string name="iptv_status_sync_incomplete">"ஒத்திசைவை முடிக்க முடியவில்லை. மீண்டும் முயற்சிக்கும்."</string>
-    <string name="iptv_status_sync_conflict">"உங்கள் சேமித்த அமைப்பு வேறு TV-இல் மாறியது. மீண்டும் முயற்சிக்கவும்."</string>
+    <string name="iptv_status_sync_conflict">"உங்கள் சேமித்த அமைப்பு வேறு சாதனத்தில் மாறியது. மீண்டும் முயற்சிக்கவும்."</string>
     <string name="iptv_status_sync_too_big">"உங்கள் Live TV அமைப்பு கிளவுடில் சேமிக்க மிகப் பெரியது."</string>
     <string name="iptv_status_sync_unreachable">"ஒத்திசைவை அடைய முடியவில்லை. மீண்டும் முயற்சிக்கும்."</string>
     <string name="iptv_setup_sync_heading">"அமைப்பு ஒத்திசைவு"</string>
     <string name="iptv_setup_sync_keep_question">உங்கள் Nuvio அமைப்பை உங்கள் எல்லா சாதனங்களிலும் வைத்திருக்கவா?</string>
     <string name="iptv_setup_sync_save">என் அமைப்பைச் சேமிக்கவும்</string>
     <string name="iptv_setup_sync_not_now">இப்போது இல்லை</string>
-    <string name="iptv_setup_sync_saved_title">உங்களிடம் சேமிக்கப்பட்ட Nuvio அமைப்பு உள்ளது</string>
-    <string name="iptv_setup_sync_saved_body">இந்தச் சாதனத்திற்கும் அதன் சொந்த அமைப்பு உள்ளது. இணைப்பது இரண்டிலிருந்தும் பிளேலிஸ்ட்கள் மற்றும் வழிகாட்டிகளை வைத்திருக்கும். சேமிக்கப்பட்ட அமைப்பைப் பயன்படுத்துவது இந்தச் சாதனத்தில் உள்ளதை மாற்றும்.</string>
+    <string name="iptv_setup_sync_saved_title">சேமிக்கப்பட்ட அமைப்பு கிடைத்தது</string>
+    <string name="iptv_setup_sync_saved_body">உங்கள் அமைப்புகள், பிளேலிஸ்ட்கள் மற்றும் வழிகாட்டிகள் வேறு சாதனத்திலிருந்து அல்லது முந்தைய நிறுவலிலிருந்து சேமிக்கப்பட்டன. இந்தச் சாதனத்திற்கும் அதன் சொந்த அமைப்பு உள்ளது. எதை வைத்திருக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_setup_sync_combine">இரண்டையும் இணைக்கவும்</string>
     <string name="iptv_setup_sync_use_saved">சேமிக்கப்பட்ட அமைப்பைப் பயன்படுத்தவும்</string>
     <string name="iptv_live_notice_switched_backup">%1$s இப்போது சரியாக வேலை செய்யவில்லை. %3$s-இலிருந்து %2$s-க்கு மாற்றப்பட்டது.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Nuvio-வில் \"%1$s\"-ஐக் கண்டறிகிறது…</string>
     <string name="iptv_live_notice_not_in_group">அந்தச் சேனல் இனி இந்தக் குழுவில் இல்லை, எனவே அதை நகர்த்த முடியாது.</string>
     <string name="iptv_live_notice_not_restarted">கடைசி முறை %1$s தொடங்கும்போது Live TV மூடப்பட்டது, எனவே அது மீண்டும் தொடங்கப்படவில்லை. மீண்டும் முயற்சிக்க அதைத் தேர்ந்தெடுக்கவும்.</string>
-    <string name="iptv_setup_sync_keep_body">"உங்கள் பிளேலிஸ்ட்கள் (உள்நுழைவுகளுடன்), வழிகாட்டிகள், பிடித்தவை, விளையாட்டு மற்றும் நாட்காட்டி தேர்வுகள், Live TV அமைப்புகள் சேமிக்கப்படும்; எனவே நீங்கள் உள்நுழையும் ஒவ்வொரு டிவியிலும் ஒரே அமைப்பு இருக்கும். மொபைல் தன் தோற்றத்தையும் தளவமைப்பையும் வைத்திருக்கும். எவை சேர வேண்டும் என்பதை எப்போது வேண்டுமானாலும் அமைப்புகள் → Live TV → அமைப்பு ஒத்திசைவு பகுதியில் மாற்றலாம் அல்லது முடக்கலாம்."</string>
 </resources>

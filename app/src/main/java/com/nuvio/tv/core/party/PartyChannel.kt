@@ -74,7 +74,6 @@ internal class PartyChannel(
     }
 
     private companion object {
-        val EVENTS = listOf("state", "state_request", "status", "control", "member_joined", "member_left", "ended", "media", "stream") +
-            com.nuvio.tv.thor.chat.PartyChat.EVENT // Nuvio Launcher Thor
+        val EVENTS = listOf("state", "state_request", "status", "control", "member_joined", "member_left", "ended", "media", "stream", "chat", "reaction")
     }
 }

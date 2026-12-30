@@ -46,6 +46,10 @@ suspend fun LiveTvPreferences.editCalendarPlans(transform: (String) -> String) {
 suspend fun LiveTvPreferences.saveListChannelDefs(profileId: Int, json: String) {
     store.edit { it[my(Keys.listChannels, profileId)] = json }
 }
+/** Changes profile [profileId]'s shared schedules, from what the other devices last sent. */
+suspend fun LiveTvPreferences.editListChannelSchedules(profileId: Int, transform: (String) -> String) {
+    store.edit { it[my(Keys.listChannelSchedules, profileId)] = transform(it[my(Keys.listChannelSchedules, profileId)] ?: "") }
+}
 
 // ---------- settings ----------
 internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSettings) {
@@ -92,7 +96,8 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.epgRefresh] = s.epgRefreshHours
     p[Keys.epgPast] = s.epgPastHours
     p[Keys.epgFuture] = s.epgFutureDays
-    p[Keys.clock24] = s.use24HourClock
+    // Only a real choice: saving another setting must not tie the clock to the language of that day.
+    if (p[Keys.clock24] != null || s.use24HourClock != seenMenu.use24HourClock) p[Keys.clock24] = s.use24HourClock
     p[Keys.autoReconnect] = s.autoReconnect
     p[Keys.autoBackupChannel] = s.autoBackupChannel
     p[Keys.hideStrayEntries] = s.hideStrayEntries
@@ -158,6 +163,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.onDemandInStreams] = s.onDemandInStreams
     p[Keys.onDemandStreamsPosition] = s.onDemandStreamsPosition
     p[Keys.onDemandAutoPlay] = s.onDemandAutoPlay
+    p[Keys.onDemandFirst] = s.onDemandFirst
     p[Keys.onDemandPlayDirect] = s.onDemandPlayDirect
     p[Keys.searchOrder] = s.searchOrder
     p[Keys.searchPreview] = s.searchPreview
@@ -215,7 +221,9 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.timeshiftEnabled] = s.timeshiftEnabled
     p[Keys.timeshiftMinutes] = s.timeshiftMinutes
     p[Keys.rewindAlways] = s.rewindAlways
+    p[Keys.channelsAhead] = s.channelsAhead
     p[Keys.captionsByDefault] = s.captionsByDefault
+    p[Keys.replaySpeedPercent] = s.replaySpeedPercent
     val subtitleAppearance = s.subtitleAppearance.clamped()
     p[Keys.subtitleSizePercent] = subtitleAppearance.sizePercent
     p[Keys.subtitleVerticalOffsetPercent] = subtitleAppearance.verticalOffsetPercent

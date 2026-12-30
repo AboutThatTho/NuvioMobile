@@ -104,6 +104,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import com.nuvio.tv.ui.components.LightweightBoxCard
 import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import kotlinx.coroutines.flow.collectLatest
 
@@ -295,7 +296,7 @@ internal fun ModernCarouselCard(
             builder.build()
         }
     }
-    var landscapeLogoLoadFailed by remember(effectiveLogoUrl) { mutableStateOf(false) }
+    var landscapeLogoLoadFailed by remember(effectiveLogoUrl) { mutableStateOf(DarkLogos.known(effectiveLogoUrl)) }
     val shouldPlayTrailerInCard = playTrailerInExpandedCard && !trailerPreviewUrl.isNullOrBlank()
     var trailerFirstFrameRendered by remember(trailerPreviewUrl) { mutableStateOf(false) }
 
@@ -556,6 +557,7 @@ internal fun ModernCarouselCard(
                     model = logoModel,
                     contentDescription = item.title,
                     onError = { landscapeLogoLoadFailed = true },
+                    onSuccess = { if (DarkLogos.check(effectiveLogoUrl, it.result.image)) landscapeLogoLoadFailed = true },
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .fillMaxWidth(0.62f)
@@ -606,7 +608,8 @@ internal fun ModernCarouselCard(
                 .recompositionHighlighter()
         ) {
             renderCard()
-            if (item.title.isNotBlank()) {
+            val reservesLabelSpace = item.imageUrl.isPlaceholder()
+            if (item.title.isNotBlank() || reservesLabelSpace) {
                 val resolvedLabelTitleStyle = remember(item.title, labelTitleStyle) {
                     labelTitleStyle.copy(textDirection = item.title.contentTextDirection())
                 }
@@ -624,7 +627,7 @@ internal fun ModernCarouselCard(
                         end = labelHorizontalPadding
                     )
                 )
-                item.subtitle?.takeIf { it.isNotBlank() }?.let { subtitle ->
+                (item.subtitle?.takeIf { it.isNotBlank() } ?: "".takeIf { reservesLabelSpace })?.let { subtitle ->
                     val resolvedSubtitleStyle = remember(subtitle, labelSmallStyle) {
                         labelSmallStyle.copy(textDirection = subtitle.contentTextDirection())
                     }

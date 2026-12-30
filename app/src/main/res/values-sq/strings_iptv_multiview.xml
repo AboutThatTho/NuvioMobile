@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"Ky transmetim nuk disponohet. Provo një kanal tjetër."</string>
     <string name="iptv_multiview_error_provider_trouble">"Ofruesi ka probleme. Provo më vonë."</string>
     <string name="iptv_multiview_error_provider_failed">"Ofruesi nuk e hapi dot këtë transmetim. Provo sërish."</string>
-    <string name="iptv_multiview_error_decode">"Ky televizor nuk e dekodon dot këtë transmetim bashkë me të tjerët. Hiq një panel ose zgjidh një kanal tjetër."</string>
+    <string name="iptv_multiview_error_decode">"Kjo pajisje nuk e dekodon dot këtë transmetim bashkë me të tjerët. Hiq një panel ose zgjidh një kanal tjetër."</string>
     <string name="iptv_multiview_error_drm">"Ky kanal i mbrojtur nuk u zhbllokua dot. Provo një kanal tjetër."</string>
     <string name="iptv_multiview_error_unreachable">"Transmetimi nuk arrihet. Kontrollo lidhjen ose provo sërish."</string>
     <string name="iptv_multiview_error_failed">"Ky transmetim nuk u luajt dot. Provo sërish ose zgjidh një kanal tjetër."</string>
     <string name="iptv_multiview_error_lost">"Lidhja me këtë transmetim humbi. Provo sërish ose zgjidh një kanal tjetër."</string>
-    <string name="iptv_multiview_error_start">"Ky televizor nuk e nisi dot këtë transmetim. Provo një kanal tjetër."</string>
+    <string name="iptv_multiview_error_start">"Kjo pajisje nuk e nisi dot këtë transmetim. Provo një kanal tjetër."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>

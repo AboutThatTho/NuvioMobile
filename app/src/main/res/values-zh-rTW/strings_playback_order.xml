@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"播放順序"</string>
+    <string name="playback_order_short">"順序"</string>
+    <string name="playback_order_setting_sub">"以不同的集數順序觀看節目，例如 DVD 順序或劇情順序。當節目有多種順序時，在節目頁面上用「播放順序」按鈕選擇。"</string>
+    <string name="playback_order_original">"原始順序"</string>
+    <string name="playback_order_air_date">"首播日期"</string>
+    <string name="playback_order_absolute">"絕對順序"</string>
+    <string name="playback_order_dvd">"DVD 順序"</string>
+    <string name="playback_order_digital">"數位版順序"</string>
+    <string name="playback_order_story">"劇情順序"</string>
+    <string name="playback_order_production">"製作順序"</string>
+    <string name="playback_order_tv">"電視順序"</string>
+    <string name="playback_order_original_note">"節目平常的分季"</string>
+    <string name="playback_order_air_date_note">"依各集首播的順序"</string>
+    <string name="playback_order_absolute_note">"一份長清單，不分季"</string>
+    <string name="playback_order_dvd_note">"與 DVD 上一致"</string>
+    <string name="playback_order_digital_note">"與串流服務上一致"</string>
+    <string name="playback_order_story_note">"依故事線分組"</string>
+    <string name="playback_order_production_note">"依各集製作的順序"</string>
+    <string name="playback_order_tv_note">"與電視播出時一致"</string>
+    <string name="playback_order_shuffle_note">"隨機順序播放各集"</string>
+</resources>

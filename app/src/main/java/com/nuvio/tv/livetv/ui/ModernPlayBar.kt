@@ -1,7 +1,10 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.clearOfFades
+import com.nuvio.tv.ui.components.ROW_FADE
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.NuvioButtonLook
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.solidCardColor
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.background
@@ -181,7 +184,7 @@ internal fun ModernPlayBar(
                         // middle, and darker at the bottom; every Bar darkness level keeps its own step.
                         if (fade) Modifier.background(Brush.verticalGradient(
                             0f to glass.copy(alpha = 0f),
-                            0.5f to glass.copy(alpha = (glass.alpha - 0.14f).coerceIn(0f, 1f)),
+                            0.3f to glass.copy(alpha = (glass.alpha - 0.14f).coerceIn(0f, 1f)),
                             1f to glass.copy(alpha = (glass.alpha + 0.18f).coerceAtMost(1f))
                         ))
                         else Modifier.background(glass, barShape).border(1.dp, NuvioTheme.skin.panel?.rim ?: SolidColor(Color.White.copy(alpha = 0.10f)), barShape)
@@ -201,19 +204,19 @@ internal fun ModernPlayBar(
                     }
                     Column(Modifier.weight(1f)) {
                         val head = if (showChannel) ((if (showNumber) "${channel.number}  " else "") + channel.name) else marks.title
-                        LiveText(head, size = 15.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 1)
+                        LiveText(head, size = 15.sp, weight = FontWeight.Bold, shadow = fade, color = colors.TextPrimary, maxLines = 1)
                         val times = timeline?.takeIf { mode == PanelMode.LIVE }?.let { it.leftLabel + " – " + it.rightLabel }
                         val second = listOfNotNull(
                             marks.title.takeIf { showChannel },
                             times,
                             meta.takeIf { it.isNotBlank() },
                         ).joinToString("  ·  ")
-                        if (second.isNotEmpty()) LiveText(second, size = 12.sp, color = colors.TextSecondary, maxLines = 1, marquee = true)
+                        if (second.isNotEmpty()) LiveText(second, size = 12.sp, shadow = fade, color = colors.TextSecondary, maxLines = 1, marquee = true)
                     }
                     if (showTags) {
                         Spacer(Modifier.width(10.dp))
                         when (mode) {
-                            PanelMode.LIVE -> if (!browsing) LiveTag("● LIVE", LIVE_RED, Color.White)
+                            PanelMode.LIVE -> if (!browsing) LiveTag("● " + stringResource(R.string.home_hero_live), LIVE_RED, Color.White)
                             PanelMode.CATCHUP -> LiveTag(
                                 stringResource(if (playingRecording) R.string.mpb_recording else R.string.iptv_guide_catch_up).uppercase(),
                                 colors.Secondary, colors.OnSecondary,
@@ -221,14 +224,14 @@ internal fun ModernPlayBar(
                             PanelMode.SHIFT -> Unit // the line says how far behind live
                         }
                         if (mode == PanelMode.LIVE) com.nuvio.tv.livetv.sports.SportsScoreTag(channel.key)
-                        if (marks.isNew && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); ModernChip("NEW") }
+                        if (marks.isNew && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); ModernChip(stringResource(R.string.iptv_panel_new)) }
                         resolution?.let { Spacer(Modifier.width(6.dp)); ModernChip(qualityTag(it)) }
                         audioBadge?.let { Spacer(Modifier.width(6.dp)); ModernChip(it) }
-                        if (catchupAvailable && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); ModernChip("CATCH-UP") }
+                        if (catchupAvailable && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); ModernChip(stringResource(R.string.iptv_guide_catch_up).uppercase()) }
                     }
                     if (showClock) {
                         Spacer(Modifier.width(12.dp))
-                        LiveText(clock, size = 13.sp, weight = FontWeight.SemiBold, color = colors.TextSecondary)
+                        LiveText(clock, size = 13.sp, weight = FontWeight.SemiBold, shadow = fade, color = colors.TextSecondary)
                     }
                 }
                 if (desc != null || showNext) {
@@ -240,7 +243,7 @@ internal fun ModernPlayBar(
                             Spacer(Modifier.width(12.dp))
                             LiveText(
                                 stringResource(R.string.mpb_up_next) + (nextTime?.let { " " + it.substringBefore(" –") } ?: "") + "  " + nextTitle,
-                                size = 11.sp, color = colors.TextTertiary, maxLines = 1, modifier = Modifier.widthIn(max = 260.dp)
+                                size = 11.sp, shadow = fade, color = colors.TextTertiary, maxLines = 1, modifier = Modifier.widthIn(max = 260.dp)
                             )
                         }
                     }
@@ -253,7 +256,7 @@ internal fun ModernPlayBar(
                         elapsedTime = playingRecording && timeline.liveMs == null,
                     )
                 } else if (timeline != null) {
-                    LiveText(timeline.leftLabel + " – " + timeline.rightLabel + "  ·  " + timeline.status, size = 12.sp, color = colors.TextSecondary)
+                    LiveText(timeline.leftLabel + " – " + timeline.rightLabel + "  ·  " + timeline.status, size = 12.sp, shadow = fade, color = colors.TextSecondary)
                 }
                 // ---- the buttons (OK, Left / Right, or paused). Every button fits on the bar: when the row is
                 // wider than the bar, the buttons that aren't highlighted show just their icon (the highlighted one
@@ -309,7 +312,7 @@ internal fun ModernPlayBar(
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
                         Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = colors.TextTertiary, modifier = Modifier.size(13.dp))
                         Spacer(Modifier.width(4.dp))
-                        LiveText(stringResource(if (touch == null) R.string.mpb_down_for_quick_channels else R.string.mpb_quick_channels), size = 10.sp, color = colors.TextTertiary)
+                        LiveText(stringResource(if (touch == null) R.string.mpb_down_for_quick_channels else R.string.mpb_quick_channels), size = 10.sp, shadow = fade, color = colors.TextTertiary)
                     }
                 }
             }
@@ -552,17 +555,13 @@ private fun ModernRowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pil
     val colors = NuvioTheme.colors
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
     val sel = lists.indexOf(selected).coerceAtLeast(0)
-    androidx.compose.runtime.LaunchedEffect(sel) {
-        val info = state.layoutInfo
-        if (info.visibleItemsInfo.none { it.index == sel && it.offset >= info.viewportStartOffset && it.offset + it.size <= info.viewportEndOffset }) {
-            state.animateScrollToItem(sel)
-        }
-    }
+    val fade = with(androidx.compose.ui.platform.LocalDensity.current) { ROW_FADE.roundToPx() }
+    androidx.compose.runtime.LaunchedEffect(sel) { if (sel !in state.clearOfFades(fade)) state.animateScrollToItem(sel, -fade) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         LiveText(stringResource(R.string.mpb_quick_channels).uppercase(), size = 10.sp, weight = FontWeight.Bold, color = colors.TextTertiary)
         Spacer(Modifier.width(10.dp))
         androidx.compose.foundation.lazy.LazyRow(
-            state = state, modifier = Modifier.weight(1f),
+            state = state, modifier = Modifier.rowEdgeFade(state).weight(1f),
             horizontalArrangement = Arrangement.spacedBy(6.dp), userScrollEnabled = onPick != null,
             contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 2.dp, horizontal = 2.dp),
         ) {
@@ -607,14 +606,14 @@ private fun QuickTile(focused: Boolean, playing: Boolean, width: Dp, onTap: (() 
 @Composable
 private fun quickRowState(focus: Int?, size: Int): androidx.compose.foundation.lazy.LazyListState {
     val state = androidx.compose.foundation.lazy.rememberLazyListState()
+    val fade = with(androidx.compose.ui.platform.LocalDensity.current) { ROW_FADE.roundToPx() }
     androidx.compose.runtime.LaunchedEffect(focus, size) {
         val f = focus ?: return@LaunchedEffect
-        val info = state.layoutInfo
-        val fully = info.visibleItemsInfo.filter { it.offset >= info.viewportStartOffset && it.offset + it.size <= info.viewportEndOffset }
+        val clear = state.clearOfFades(fade)
         when {
-            fully.isEmpty() -> state.scrollToItem(f)
-            f < fully.first().index -> state.animateScrollToItem(f)
-            f > fully.last().index -> state.animateScrollToItem((f - (fully.size - 1)).coerceAtLeast(0))
+            clear.isEmpty() -> state.scrollToItem(f, -fade)
+            f < clear.first() -> state.animateScrollToItem(f, -fade)
+            f > clear.last() -> state.animateScrollToItem((f - (clear.size - 1)).coerceAtLeast(0), -fade)
         }
     }
     return state
@@ -626,6 +625,7 @@ private fun ModernRecentRow(recent: List<PanelRecent>, focus: Int?, showClear: B
     val colors = NuvioTheme.colors
     val state = quickRowState(focus, recent.size)
     androidx.compose.foundation.lazy.LazyRow(
+        modifier = Modifier.rowEdgeFade(state),
         state = state, horizontalArrangement = Arrangement.spacedBy(9.dp), userScrollEnabled = onTile != null,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 2.dp, horizontal = 2.dp),
     ) {
@@ -678,6 +678,7 @@ private fun ModernGamesRow(games: List<PanelGame>, focus: Int?, hideScores: Bool
     val colors = NuvioTheme.colors
     val state = quickRowState(focus, games.size)
     androidx.compose.foundation.lazy.LazyRow(
+        modifier = Modifier.rowEdgeFade(state),
         state = state, horizontalArrangement = Arrangement.spacedBy(9.dp), userScrollEnabled = onTile != null,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 2.dp, horizontal = 2.dp),
     ) {

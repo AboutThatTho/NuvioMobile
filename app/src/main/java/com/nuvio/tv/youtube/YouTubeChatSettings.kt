@@ -1,17 +1,18 @@
 package com.nuvio.tv.youtube
 
-import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
 
 /** How the in-player live chat looks. Kept in [YouTubeSettings], applied as the viewer changes it. */
@@ -91,14 +92,16 @@ private fun nextColor(value: Int) = COLORS[(COLORS.indexOf(value).coerceAtLeast(
 private fun nextOpacity(value: Int) = OPACITIES[(OPACITIES.indexOf(value).coerceAtLeast(0) + 1) % OPACITIES.size]
 
 /**
- * Chat appearance settings shown over the player, with the chat itself still visible so every
- * change is seen immediately. Each row cycles when pressed, which keeps it to one remote action.
+ * The chat's menu over the player: write a message, change how the chat looks, hide it. The chat itself stays
+ * visible so every change is seen immediately. A row of its look cycles when pressed, which keeps it to one remote action.
  */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun YouTubeChatSettingsPanel(
     appearance: ChatAppearance,
     onChange: (ChatAppearance) -> Unit,
+    onWrite: () -> Unit,
+    onHide: () -> Unit,
     onClose: () -> Unit
 ) {
     NuvioDialog(
@@ -110,7 +113,12 @@ fun YouTubeChatSettingsPanel(
         ),
         containerBorderColor = NuTubeColors.OnImage.copy(alpha = 0.16f)
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(
+            // Room for the highlighted row, which grows a little: the scroll clips at its edges.
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.sm),
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap)
+        ) {
+            NuvioMenuRow(stringResource(R.string.nutube_chat_write), onWrite)
             CycleRow(stringResource(R.string.nutube_position), chatPositionLabel(appearance.position)) {
                 onChange(appearance.copy(position = nextPosition(appearance.position)))
             }
@@ -126,7 +134,7 @@ fun YouTubeChatSettingsPanel(
             CycleRow(stringResource(R.string.nutube_background), "${appearance.backgroundOpacity}%") {
                 onChange(appearance.copy(backgroundOpacity = nextOpacity(appearance.backgroundOpacity)))
             }
-            NuvioActionButton(stringResource(R.string.nutube_done), onClose, Modifier.fillMaxWidth())
+            NuvioMenuRow(stringResource(R.string.nutube_label_chat_hide), onHide)
         }
     }
 }

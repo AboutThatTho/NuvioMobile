@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.record
 
 import android.content.Context
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.boundedCache
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -877,7 +878,7 @@ internal object RecordingPieces {
     }
 
     private data class Cached(val modified: Long, val size: Long, val index: JoinIndex)
-    private val cache = ConcurrentHashMap<String, Cached>()
+    private val cache = boundedCache<String, Cached>(20)
 
     private fun index(dir: File): JoinIndex? {
         val f = File(dir, JoinIndex.NAME)

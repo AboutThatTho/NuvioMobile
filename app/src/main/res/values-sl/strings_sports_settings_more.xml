@@ -41,7 +41,7 @@
     <string name="sportsui_sx_groups_sub">Kanali v teh skupinah gredo na vrh seznama vsake tekme (na primer vaši britanski športni kanali). Brez njih so najprej kanali iz vaše regije</string>
     <string name="sportsui_sx_none">Brez</string>
     <string name="sportsui_sx_about">Rezultati, razporedi, logotipi ekip in barve prihajajo iz ESPN-ovega brezplačnega javnega vira. Nekateri datumi dogodkov prihajajo s sporting-events.org, razpored rokoborbe in logotipi pa iz TheSportsDB. Pikado, snooker, ragbi in druge športe, ki jih ne pokrivajo, najdete v svojem TV-vodniku.</string>
-    <string name="sportsui_sx_same_as_tv">Enako kot ta televizor (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Enako kot ta naprava (%1$s)</string>
     <string name="sportsui_sx_forget_them">Pozabi jih</string>
     <string name="sportsui_sx_cancel">Prekliči</string>
     <string name="sportsui_sx_from_guide">Iz vašega vodnika</string>

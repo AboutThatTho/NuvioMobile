@@ -67,6 +67,13 @@ class CrashCatcherContextTest {
         }
     }
 
+    @Test fun `the report names known services and never another address`() {
+        assertEquals("TMDB", CrashCatcher.requestService("OkHttp https://api.themoviedb.org/..."))
+        assertEquals("another server", CrashCatcher.requestService("OkHttp https://my-addon.example:8443/..."))
+        assertEquals("another server", CrashCatcher.requestService("OkHttp https://nottrakt.tv/..."))
+        assertNull(CrashCatcher.requestService("OkHttp Dispatcher"))
+    }
+
     @Test fun `signal exit reports historical PSS and RSS without inventing a memory kill cause`() {
         val report = requireNotNull(exitReport())
 
@@ -93,6 +100,31 @@ class CrashCatcherContextTest {
             .putLong("self_kill_at", timestamp).commit()
 
         assertNull(exitReport())
+    }
+
+    @Test fun `a crash whose own report could not be saved is told from Android's record`() {
+        every { exit.reason } returns ApplicationExitInfo.REASON_CRASH
+        assertTrue(requireNotNull(exitReport()).contains("APP CRASHED (its own report couldn't be saved)"))
+    }
+
+    @Test fun `a second close right after does not hide the first`() {
+        val application = RuntimeEnvironment.getApplication()
+        val after = mockk<ApplicationExitInfo>(relaxed = true) {
+            every { processName } returns application.packageName
+            every { timestamp } returns this@CrashCatcherContextTest.timestamp + 20_000L
+            every { reason } returns ApplicationExitInfo.REASON_USER_REQUESTED
+        }
+        every { exit.reason } returns ApplicationExitInfo.REASON_CRASH_NATIVE
+        val manager = context.getSystemService(ActivityManager::class.java)
+        every { manager.getHistoricalProcessExitReasons(application.packageName, 0, 5) } returns listOf(after, exit)
+        assertTrue(requireNotNull(exitReport()).contains("APP CRASHED IN NATIVE CODE"))
+        assertNull(exitReport()) // Told once
+    }
+
+    @Test fun `a long freeze that went away is kept, a short one is not`() {
+        assertNull(CrashCatcher.longFreeze(4_000L, mapOf("com.nuvio.tv.A" to 3), emptyList()))
+        val kept = requireNotNull(CrashCatcher.longFreeze(15_000L, mapOf("com.nuvio.tv.A" to 3), listOf("Look 1")))
+        assertTrue(kept.contains("answered again after 15s") && kept.contains("3x  com.nuvio.tv.A") && kept.endsWith("Look 1"))
     }
 
     @Test fun `legacy CPU snapshot retains its contents and saved date beside a newer crash`() {

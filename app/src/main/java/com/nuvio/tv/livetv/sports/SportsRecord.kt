@@ -160,7 +160,7 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
                     else -> false
                 }
             }
-            .focusable()
+            // clickable is the focus target itself: a focusable() ahead of it takes the highlight, and OK does nothing.
             .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) {
                 onChange(steps[(steps.indexOf(minutes) + 1) % steps.size])
             }

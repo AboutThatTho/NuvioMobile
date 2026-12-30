@@ -11,6 +11,8 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.nuvio.tv.mobile.isPhoneStore
+import com.nuvio.tv.mobile.withoutTvPicture
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import com.nuvio.tv.core.player.SubtitleFontStore
@@ -76,6 +78,10 @@ class PlayerSettingsDataStore @Inject constructor(
         booleanPreferencesKey("downmix_normalization_enabled")
     internal val tunnelingEnabledKey = booleanPreferencesKey("tunneling_enabled")
     internal val forceOpticalPassthroughKey = booleanPreferencesKey("force_optical_passthrough")
+    internal val audioTranscodingModeKey = stringPreferencesKey("audio_transcoding_mode")
+    internal val audioTranscodingAc3CodecsKey = stringSetPreferencesKey("audio_transcoding_ac3_codecs")
+    internal val audioTranscodingEac3CodecsKey = stringSetPreferencesKey("audio_transcoding_eac3_codecs")
+    internal val limitEac3ToFiveOneKey = booleanPreferencesKey("limit_eac3_to_five_one")
     internal val skipSilenceKey = booleanPreferencesKey("skip_silence")
     internal val nightModeKey = stringPreferencesKey("night_mode")
     internal val audioAmplificationDbKey = intPreferencesKey("audio_amplification_db")
@@ -91,6 +97,8 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val pauseOverlayEnabledKey = booleanPreferencesKey("pause_overlay_enabled")
     internal val osdClockEnabledKey = booleanPreferencesKey("osd_clock_enabled")
     internal val skipIntroEnabledKey = booleanPreferencesKey("skip_intro_enabled")
+    internal val recognizeOpeningsKey = booleanPreferencesKey("recognize_openings_enabled")
+    internal val shareOpeningsKey = booleanPreferencesKey("share_openings_enabled")
     internal val parentalGuideEnabledKey = booleanPreferencesKey("parental_guide_enabled")
     internal val autoSkipSegmentTypesKey = stringSetPreferencesKey("auto_skip_segment_types")
 
@@ -119,6 +127,7 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val streamAutoPlaySelectedPluginsKey = stringSetPreferencesKey("stream_auto_play_selected_plugins")
     internal val streamAutoPlayRegexKey = stringPreferencesKey("stream_auto_play_regex")
     internal val streamListSortKey = stringPreferencesKey("stream_list_sort")
+    internal val streamListWordsKey = stringPreferencesKey("stream_list_words")
     internal val streamQualityRulesKey = stringPreferencesKey("stream_quality_rules")
     internal val streamLowQualityGroupsKey = stringPreferencesKey("stream_low_quality_groups")
     internal val postPlayRecommendationsEnabledKey = booleanPreferencesKey("post_play_recommendations_enabled")
@@ -135,8 +144,10 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val preloadNextEpisodeSourcesKey = booleanPreferencesKey("preload_next_episode_sources")
     // Best Match replaced "Search Sources Before Play"; the old key is read so an earlier "off" carries over.
     internal val bestMatchKey = booleanPreferencesKey("best_match")
+    internal val loadBeforePlayKey = booleanPreferencesKey("load_before_play")
+    internal val playbackOrdersKey = booleanPreferencesKey("playback_orders")
+    internal val switchSourcesThatStopKey = booleanPreferencesKey("switch_sources_that_stop")
     private val searchSourcesBeforePlayLegacyKey = booleanPreferencesKey("search_sources_before_play")
-    private val migrationAutoPlayBestQualityDefaultDoneKey = booleanPreferencesKey("migration_auto_play_best_quality_default_done")
     internal val stillWatchingEnabledKey = booleanPreferencesKey("still_watching_enabled")
     internal val stillWatchingEpisodeThresholdKey = intPreferencesKey("still_watching_episode_threshold")
     internal val nextEpisodeThresholdModeKey = stringPreferencesKey("next_episode_threshold_mode")
@@ -168,6 +179,7 @@ class PlayerSettingsDataStore @Inject constructor(
 
     internal val enableBufferLogsKey = booleanPreferencesKey("enable_buffer_logs")
     internal val resizeModeKey = intPreferencesKey("resize_mode")
+    internal val showDownloadButtonsKey = booleanPreferencesKey("show_download_buttons")
 
     // Subtitle style keys
     internal val subtitlePreferredLanguageKey = stringPreferencesKey("subtitle_preferred_language")
@@ -223,6 +235,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val migrationLoadControlDefaultsRetunedDoneKey = booleanPreferencesKey("migration_load_control_defaults_retuned_done")
     private val migrationLoadControlMinBufferRetunedDoneKey = booleanPreferencesKey("migration_load_control_min_buffer_retuned_done")
     private val migrationVodCacheSplitDoneKey = booleanPreferencesKey("migration_vod_cache_split_done")
+    private val migrationQuickerStartDoneKey = booleanPreferencesKey("migration_quicker_start_done")
     private val migrationBackBufferDurationBumpedDoneKey = booleanPreferencesKey("migration_back_buffer_duration_bumped_done")
     private val migrationMaxBufferBumpedDoneKey = booleanPreferencesKey("migration_max_buffer_bumped_done")
     private val migrationTargetBufferSizeBumpedDoneKey = booleanPreferencesKey("migration_target_buffer_size_bumped_done")
@@ -240,22 +253,8 @@ class PlayerSettingsDataStore @Inject constructor(
         }
     }
 
-    /** True until the app is first updated: only a fresh install has these two times equal. */
-    private fun isFreshInstall(): Boolean = runCatching {
-        val info = context.packageManager.getPackageInfo(context.packageName, 0)
-        info.firstInstallTime == info.lastUpdateTime
-    }.getOrDefault(false)
-
     internal suspend fun migrateProfile(profileId: Int) {
         factory.get(profileId, FEATURE).edit { prefs ->
-                // Best quality auto-play is the default on a new install; anyone updating keeps what they have.
-                if (prefs[migrationAutoPlayBestQualityDefaultDoneKey] != true) {
-                    if (prefs[streamAutoPlayModeKey] == null && isFreshInstall()) {
-                        prefs[streamAutoPlayModeKey] = StreamAutoPlayMode.QUALITY_RANK.name
-                    }
-                    prefs[migrationAutoPlayBestQualityDefaultDoneKey] = true
-                }
-
                 val loadControlMigrated = prefs[migrationLoadControlDefaultsAlignedDoneKey] ?: false
                 if (!loadControlMigrated) {
                     val currentMin = prefs[minBufferMsKey]
@@ -303,6 +302,12 @@ class PlayerSettingsDataStore @Inject constructor(
 
                     if (previousRetunedDefaultsDetected) prefs[minBufferMsKey] = BufferSettings.DEFAULT_MIN_BUFFER_MS
                     prefs[migrationLoadControlMinBufferRetunedDoneKey] = true
+                }
+
+                // Fork: a saved start buffer of 5 seconds is the old default, written by the steps above.
+                if (prefs[migrationQuickerStartDoneKey] != true) {
+                    if (prefs[bufferForPlaybackMsKey] == 5_000) prefs[bufferForPlaybackMsKey] = BufferSettings.DEFAULT_BUFFER_FOR_PLAYBACK_MS
+                    prefs[migrationQuickerStartDoneKey] = true
                 }
 
                 // VOD cache split: previously the disk cache was implicitly on with the
@@ -510,7 +515,11 @@ class PlayerSettingsDataStore @Inject constructor(
                         ?: !(prefs[downmixNormalizationEnabledLegacyKey] ?: false),
                 downmixLfeLevel = DownmixLfeLevel.fromSettingValue(prefs[downmixLfeLevelKey]),
                 tunnelingEnabled = prefs[tunnelingEnabledKey] ?: false,
-                forceOpticalPassthrough = prefs[forceOpticalPassthroughKey] ?: false,
+                forceOpticalPassthrough = resolveAudioTranscodingMode(prefs) == AudioTranscodingMode.AC3,
+                audioTranscodingMode = resolveAudioTranscodingMode(prefs),
+                audioTranscodingAc3Codecs = resolveAudioTranscodingAc3Codecs(prefs),
+                audioTranscodingEac3Codecs = resolveAudioTranscodingEac3Codecs(prefs),
+                limitEac3ToFiveOne = prefs[limitEac3ToFiveOneKey] ?: false,
                 skipSilence = prefs[skipSilenceKey] ?: false,
                 nightMode = NightMode.fromSettingValue(prefs[nightModeKey]),
                 audioAmplificationDb = (prefs[audioAmplificationDbKey] ?: 0).coerceIn(
@@ -535,6 +544,8 @@ class PlayerSettingsDataStore @Inject constructor(
                 pauseOverlayEnabled = prefs[pauseOverlayEnabledKey] ?: true,
                 osdClockEnabled = prefs[osdClockEnabledKey] ?: true,
                 skipIntroEnabled = prefs[skipIntroEnabledKey] ?: true,
+                recognizeOpenings = prefs[recognizeOpeningsKey] ?: false,
+                shareOpenings = prefs[shareOpeningsKey] ?: false,
                 parentalGuideEnabled = prefs[parentalGuideEnabledKey] ?: true,
                 autoSkipSegmentTypes = prefs[autoSkipSegmentTypesKey]
                     ?.mapNotNull(AutoSkipSegmentType::fromStoredValue)
@@ -560,8 +571,8 @@ class PlayerSettingsDataStore @Inject constructor(
                 } ?: if (prefs[frameRateMatchingKey] == true) FrameRateMatchingMode.START_STOP else FrameRateMatchingMode.OFF,
                 resolutionMatchingEnabled = prefs[resolutionMatchingEnabledKey] ?: false,
                 streamAutoPlayMode = prefs[streamAutoPlayModeKey]?.let {
-                    runCatching { StreamAutoPlayMode.valueOf(it) }.getOrDefault(StreamAutoPlayMode.MANUAL)
-                } ?: StreamAutoPlayMode.MANUAL,
+                    runCatching { StreamAutoPlayMode.valueOf(it) }.getOrNull()
+                } ?: PlayerSettings.DEFAULT_STREAM_AUTOPLAY_MODE,
                 streamAutoPlaySource = prefs[streamAutoPlaySourceKey]?.let {
                     runCatching { StreamAutoPlaySource.valueOf(it) }.getOrDefault(StreamAutoPlaySource.ALL_SOURCES)
                 } ?: StreamAutoPlaySource.ALL_SOURCES,
@@ -571,6 +582,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 streamListSort = prefs[streamListSortKey]?.let {
                     runCatching { StreamListSort.valueOf(it) }.getOrNull()
                 } ?: StreamListSort.SOURCE_ORDER,
+                streamListWords = prefs[streamListWordsKey].orEmpty().lines().filter { it.isNotBlank() },
                 streamQualityRules = com.nuvio.tv.core.player.QualityRulesJson.decode(prefs[streamQualityRulesKey]),
                 streamLowQualityGroups = prefs[streamLowQualityGroupsKey]?.let {
                     runCatching { com.nuvio.tv.core.player.LowQualityGroups.valueOf(it) }.getOrNull()
@@ -583,7 +595,10 @@ class PlayerSettingsDataStore @Inject constructor(
                 ),
                 streamAutoPlayNextEpisodeEnabled = prefs[streamAutoPlayNextEpisodeEnabledKey] ?: false,
                 streamAutoPlayNextEpisodeFallbackEnabled = prefs[streamAutoPlayNextEpisodeFallbackEnabledKey] ?: true,
-                streamAutoPlayFallbackOnFailure = prefs[streamAutoPlayFallbackOnFailureKey] ?: false,
+                streamAutoPlayFallbackOnFailure = prefs[streamAutoPlayFallbackOnFailureKey]
+                    ?: (prefs[autoSwitchInternalPlayerOnErrorKey] != true), // The two exclude each other.
+                playbackOrders = prefs[playbackOrdersKey] ?: true,
+                switchSourcesThatStop = prefs[switchSourcesThatStopKey] ?: true,
                 streamAutoPlayFallbackMaxSources = prefs[streamAutoPlayFallbackMaxSourcesKey]
                     ?.coerceIn(
                         PlayerSettings.MIN_SOURCE_FALLBACK_MAX_SOURCES,
@@ -603,7 +618,8 @@ class PlayerSettingsDataStore @Inject constructor(
                 streamAutoPlayTimeoutSeconds = PlayerSettings.applyLegacyTimeoutSentinelMigration(
                     prefs[streamAutoPlayTimeoutSecondsKey]
                 ),
-                preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: false,
+                preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: true,
+                loadBeforePlay = prefs[loadBeforePlayKey] ?: true,
                 bestMatch = prefs[bestMatchKey] ?: prefs[searchSourcesBeforePlayLegacyKey] ?: true,
                 stillWatchingEnabled = prefs[stillWatchingEnabledKey] ?: false,
                 stillWatchingEpisodeThreshold = prefs[stillWatchingEpisodeThresholdKey]
@@ -627,10 +643,10 @@ class PlayerSettingsDataStore @Inject constructor(
                         ?: prefs[nextEpisodeThresholdMinutesBeforeEndLegacyKey]?.toFloat()
                         ?: 2f,
                     min = 0f,
-                    max = 3.5f
+                    max = com.nuvio.tv.ui.screens.player.PlayerNextEpisodeRules.MAX_THRESHOLD_MINUTES
                 ),
-                streamReuseLastLinkEnabled = prefs[streamReuseLastLinkEnabledKey] ?: false,
-                streamReuseLastLinkCacheHours = (prefs[streamReuseLastLinkCacheHoursKey] ?: 24).coerceIn(1, 168),
+                streamReuseLastLinkEnabled = prefs[streamReuseLastLinkEnabledKey] ?: true,
+                streamReuseLastLinkCacheHours = (prefs[streamReuseLastLinkCacheHoursKey] ?: PlayerSettings.DEFAULT_REUSE_LAST_LINK_HOURS).coerceIn(1, 168),
                 externalPlayerForwardSubtitles = prefs[externalPlayerForwardSubtitlesKey] ?: false,
                 externalPlayerSendSkipSegments = prefs[externalPlayerSendSkipSegmentsKey] ?: false,
                 subtitleOrganizationMode = parseSubtitleOrganizationMode(prefs[subtitleOrganizationModeKey]),
@@ -662,6 +678,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 },
                 enableBufferLogs = prefs[enableBufferLogsKey] ?: false,
                 resizeMode = (prefs[resizeModeKey] ?: 0).coerceIn(0, 4),
+                showDownloadButtons = prefs[showDownloadButtonsKey] ?: true,
                 enableHttp2 = prefs[enableHttp2Key] ?: PlayerSettings.DEFAULT_ENABLE_HTTP2,
                 nuvioPerformanceModeEnabled = (prefs[nuvioPerformanceModeEnabledKey] ?: PlayerSettings.DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED) &&
                         android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O,
@@ -715,7 +732,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     backBufferDurationMs = prefs[backBufferDurationMsKey] ?: BufferSettings.DEFAULT_BACK_BUFFER_DURATION_MS,
                     retainBackBufferFromKeyframe = prefs[retainBackBufferFromKeyframeKey] ?: false
                 )
-            ).withAssSubtitleStyle(prefs)
+            ).withAssSubtitleStyle(prefs).withoutTvPicture(isPhoneStore(context))
         } catch (e: ClassCastException) {
             Log.w("PlayerSettingsDataStore", "Corrupt preference value, using defaults", e)
             PlayerSettings()

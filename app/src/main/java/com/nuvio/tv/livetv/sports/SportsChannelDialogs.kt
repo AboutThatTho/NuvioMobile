@@ -181,6 +181,7 @@ internal fun ChannelLine(
     modifier: Modifier = Modifier,
     /** A game's replay or highlight: the two teams' colours, split, beside its name. */
     teams: List<Color>? = null,
+    name: String = channel.name,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }

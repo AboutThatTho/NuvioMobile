@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Schimbare rapidă a canalelor</string>
+    <string name="live_tv_channels_ahead_sub">Când schimbi canalul, următorul se deschide în fundal timp de jumătate de minut, ca următoarea schimbare să fie mai rapidă: 1 în direcția în care mergi sau 2, cel de deasupra și cel de dedesubt. Folosește doar streamurile libere din abonamentul tău (sunt necesare cel puțin 2) și consumă mai multe date. Nu are efect cât timp %1$s este activat. Dacă lista nu poate afla câte sunt libere, se aplică alegerea ta.</string>
+</resources>

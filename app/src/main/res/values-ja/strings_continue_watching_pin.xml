@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"先頭に固定"</string>
+    <string name="cw_action_unpin">"固定を解除"</string>
+    <string name="cw_pinned">"固定済み"</string>
+</resources>

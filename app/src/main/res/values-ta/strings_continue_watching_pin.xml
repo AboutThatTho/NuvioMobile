@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"முதல் இடத்தில் பின் செய்"</string>
+    <string name="cw_action_unpin">"பின்னை நீக்கு"</string>
+    <string name="cw_pinned">"பின் செய்யப்பட்டது"</string>
+</resources>

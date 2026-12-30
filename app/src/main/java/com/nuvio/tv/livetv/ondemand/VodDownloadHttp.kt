@@ -53,6 +53,25 @@ internal fun openVodFile(
     throw VodDownloadError(R.string.iptv_od_err_redirects)
 }
 
+/**
+ * Bytes [from] to [to] of one of a nuTube video's files. YouTube often answers with another of its servers to ask, which
+ * wants the same user agent as the first (its links belong to the client that asked for them), so that goes along.
+ */
+internal fun openStreamPart(calls: Call.Factory, url: String, userAgent: String, from: Long, to: Long, observe: (Call) -> Unit): Response {
+    var target = url.toHttpUrlOrNull() ?: throw VodDownloadError(R.string.iptv_od_err_not_http)
+    repeat(11) {
+        val call = calls.newCall(
+            Request.Builder().url(target).header("Range", "bytes=$from-$to")
+                .apply { if (userAgent.isNotBlank()) header("User-Agent", userAgent) }.build()
+        )
+        observe(call)
+        val response = vodRead { call.execute() }
+        if (response.code !in redirectCodes) return response
+        target = response.use { vodRedirectTarget(target, it) }
+    }
+    throw VodDownloadError(R.string.iptv_od_err_redirects)
+}
+
 /** Look up the length of a direct video without reading its body or starting a download. */
 internal suspend fun probeVodFileSize(
     calls: Call.Factory, url: String, userAgent: String, defaultAgent: String,

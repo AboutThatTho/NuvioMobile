@@ -6,9 +6,11 @@
     <string name="tv_setup_res_title">Ajuste de resolução</string>
     <string name="tv_setup_dv7_hdr10">Apenas HDR10 (Camada base)</string>
     <string name="best_match_title">"Melhor resultado"</string>
-    <string name="best_match_sub">"Busca fontes assim que a página de um título abre e escolhe a melhor para esta TV, pronta quando você apertar Reproduzir. A escolha aparece sob o título e como Reproduzir a melhor no topo da lista de fontes. Desative se um addon adicionar ou baixar conteúdo quando é pesquisado."</string>
-    <string name="tv_setup_title">"Configurar para esta TV"</string>
-    <string name="tv_setup_checking">"Verificando esta TV…"</string>
+    <string name="best_match_sub">"Busca fontes assim que a página de um título abre e escolhe a melhor para este dispositivo, pronta quando você apertar Reproduzir. A escolha aparece sob o título e como Reproduzir a melhor no topo da lista de fontes. Desative se um addon adicionar ou baixar conteúdo quando é pesquisado."</string>
+    <string name="load_before_play_title">Carregar antes de reproduzir</string>
+    <string name="load_before_play_sub">Carrega os primeiros segundos do vídeo escolhido enquanto a página do título está aberta, para começar mais rápido quando você aperta Reproduzir. Usa alguns dados mesmo se você não reproduzir. Nunca com dados móveis.</string>
+    <string name="tv_setup_title">"Configurar para este dispositivo"</string>
+    <string name="tv_setup_checking">"Verificando este dispositivo…"</string>
     <string name="tv_setup_fact_memory">"Memória: %1$s GB"</string>
     <string name="tv_setup_fact_screen">"Tela: %1$s, %2$s Hz"</string>
     <string name="tv_setup_fact_hdr">"HDR: %1$s"</string>
@@ -22,7 +24,7 @@
     <string name="tv_setup_your_call">"Você decide"</string>
     <string name="tv_setup_check_yourself">"Confira você mesmo"</string>
     <string name="tv_setup_apply_title">"Aplicar todas as sugestões"</string>
-    <string name="tv_setup_apply_none">"Tudo já combina com esta TV."</string>
+    <string name="tv_setup_apply_none">"Tudo já combina com este dispositivo."</string>
     <string name="tv_setup_undo_title">"Desfazer"</string>
     <string name="tv_setup_recheck_title">"Verificar de novo"</string>
     <string name="tv_setup_row_change">"Agora: %1$s → Sugerido: %2$s"</string>
@@ -74,4 +76,7 @@
         <item quantity="many">"%d alteradas"</item>
         <item quantity="other">"%d alteradas"</item>
     </plurals>
+    <string name="switch_sources_that_stop_title">"Trocar fontes que ficam parando"</string>
+    <string name="switch_sources_that_stop_sub">"Se uma fonte travar ou ficar parando enquanto você assiste, o Nuvio testa outras e continua com uma mais rápida do mesmo ponto."</string>
+    <string name="source_stopped_switched">"A fonte anterior ficava parando. Reproduzindo outra."</string>
 </resources>

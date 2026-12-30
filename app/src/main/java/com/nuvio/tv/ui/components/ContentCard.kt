@@ -113,12 +113,12 @@ fun ContentCard(
     val effectivePosterShape = if (globalLandscape) PosterShape.LANDSCAPE else item.posterShape
     val baseCardWidth = when (effectivePosterShape) {
         PosterShape.POSTER -> posterCardStyle.width
-        PosterShape.LANDSCAPE -> posterCardStyle.height
+        PosterShape.LANDSCAPE -> posterCardStyle.landscapeWidth
         PosterShape.SQUARE -> 170.dp
     }
     val baseCardHeight = when (effectivePosterShape) {
         PosterShape.POSTER -> posterCardStyle.height
-        PosterShape.LANDSCAPE -> posterCardStyle.height / PosterShape.LANDSCAPE.aspectRatio()
+        PosterShape.LANDSCAPE -> posterCardStyle.landscapeWidth / PosterShape.LANDSCAPE.aspectRatio()
         PosterShape.SQUARE -> 170.dp
     }
     // Landscape cards are already 16:9 — expanded width equals base width (no size change).
@@ -163,6 +163,7 @@ fun ContentCard(
             // Minimum debounce so rapid D-pad scrolling doesn't expand every card.
             val backdropDelayMs = if (delaySeconds == 0) 370L else delaySeconds * 1000L
             delay(backdropDelayMs)
+            com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
             if (isFocused && effectiveExpandEnabled &&
                 lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
             ) {
@@ -304,7 +305,7 @@ fun ContentCard(
         } else {
             null
         }
-        var logoLoadFailed by remember(item.logo) { mutableStateOf(false) }
+        var logoLoadFailed by remember(item.logo) { mutableStateOf(DarkLogos.known(item.logo)) }
         val showExpandedLogo = !item.logo.isNullOrBlank() && !logoLoadFailed
 
         val bgCardColor = NuvioTheme.colors.BackgroundCard
@@ -529,7 +530,7 @@ fun ContentCard(
                             AsyncImage(
                                 model = logoModel,
                                 contentDescription = item.name,
-                                onError = { logoLoadFailed = true },
+                                onError = { logoLoadFailed = true }, onSuccess = { if (DarkLogos.check(item.logo, it.result.image)) logoLoadFailed = true },
                                 modifier = Modifier
                                     .height(NuvioTheme.spacing.xxxl)
                                     .fillMaxWidth(),
@@ -575,7 +576,7 @@ fun ContentCard(
                     AsyncImage(
                         model = logoModel,
                         contentDescription = item.name,
-                        onError = { logoLoadFailed = true },
+                        onError = { logoLoadFailed = true }, onSuccess = { if (DarkLogos.check(item.logo, it.result.image)) logoLoadFailed = true },
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .fillMaxWidth(0.62f)

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Hiện hoặc ẩn camera</string>
+    <string name="button_mapper_camera_subtitle">Mở camera trong cửa sổ nhỏ và đóng lại ở lần nhấn tiếp theo</string>
+    <string name="button_mapper_camera_none">Hãy thêm camera trước: Cài đặt nhanh, rồi Camera.</string>
+</resources>

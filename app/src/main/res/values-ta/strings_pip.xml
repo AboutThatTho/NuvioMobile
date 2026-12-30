@@ -10,4 +10,7 @@
     <string name="pip_size_small">சிறியது</string>
     <string name="pip_size_medium">நடுத்தரம்</string>
     <string name="pip_size_large">பெரியது</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">வீடியோவை விட்டு வெளியேறும்போது ஓடும் வீடியோ சிறிய சாளரத்துக்குச் செல்லும், அல்லது அதன் பொத்தானால் மட்டும்.</string>
+    <string name="pip_mode_button">பொத்தானால் மட்டும்</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.ui.components.NuvioRoundButton
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -63,6 +65,8 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     val follows by calendar.follows.collectAsStateWithLifecycle()
     val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+    val discoverStore = remember(context) { com.nuvio.tv.ui.screens.discover.discoverStoreOrNull(context) }
+    val discoverProfile by remember(discoverStore) { discoverStore?.profile ?: kotlinx.coroutines.flow.flowOf(null) }.collectAsStateWithLifecycle(initialValue = null)
     val discover by layout.discoverLocation.collectAsStateWithLifecycle(initialValue = DiscoverLocation.IN_SEARCH)
     val onDemandHas by onDemand.hasContent.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -73,15 +77,15 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
 
     val pinnedPages = com.nuvio.tv.launcher.rememberPinnedPages() // Pinned apps sit among the pages.
     val order = com.nuvio.tv.launcher.LauncherMenuOrder.orderWithApps(s.sideMenuOrder, pinnedPages.pinned)
+    // Upright, the menu bar never has the Apps page or a pinned app.
+    val rows = if (upright) order.filter { it != SideMenuPages.APPS && !com.nuvio.tv.launcher.LauncherMenuOrder.isApp(it) } else order
     val hidden = SideMenuPages.hidden(s.sideMenuHidden)
     val startRoute = com.nuvio.tv.livetv.startup.StartPage.routeFor(s, sportsSettings.showInSidebar)
     fun move(id: String, by: Int) {
         val list = order.toMutableList()
-        val i = list.indexOf(id)
-        val j = i + by
-        if (i < 0 || j !in list.indices) return
-        list.removeAt(i)
-        list.add(j, id)
+        val beside = rows.getOrNull(rows.indexOf(id) + by) ?: return // Past the ones not listed here
+        list.remove(id)
+        list.add(list.indexOf(beside) + if (by > 0) 1 else 0, id)
         update { it.copy(sideMenuOrder = list.joinToString(",")) }
     }
     fun setHidden(id: String, off: Boolean) = update {
@@ -127,7 +131,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         SideMenuPages.LIVE_TV -> PageRow(stringResource(R.string.iptv_settings_live_tv), stringResource(R.string.iptv_settings_live_tv_subtitle), s.showInSidebar) {
             update { it.copy(showInSidebar = !it.showInSidebar) }
         }
-        SideMenuPages.SPORTS -> PageRow(stringResource(R.string.iptv_settings_sports), stringResource(R.string.iptv_settings_sports_subtitle), sportsSettings.showInSidebar) {
+        SideMenuPages.SPORTS -> PageRow(stringResource(R.string.iptv_settings_sports), stringResource(if (sportsSettings.showInSidebar) R.string.sportsui_settings_scores_and_schedules_and_which_of_your_channels else R.string.sidebar_sports_stays_on), sportsSettings.showInSidebar) {
             sports.updateSettings { it.copy(showInSidebar = !it.showInSidebar) }
         }
         SideMenuPages.ON_DEMAND -> {
@@ -190,23 +194,44 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     val startLabel = if (startRoute == null) stringResource(R.string.nav_home) else startChoices.firstOrNull { it.first == s.openOn }?.second ?: stringResource(R.string.nav_home)
 
     val first = initialFocusRequester ?: remember { FocusRequester() }
+    // On a phone it stands above the pages, and is where the page opens.
+    fun androidx.compose.foundation.lazy.LazyListScope.startup() {
+        item(key = "start") {
+            SettingsGroupCard(title = stringResource(if (phone) R.string.side_menu_startup_sync else R.string.iptv_side_menu_when_the_app_starts)) {
+                SettingsActionRow(
+                    title = stringResource(R.string.iptv_settings_open_the_app_on),
+                    subtitle = stringResource(R.string.phone_menu_start_hint),
+                    value = startLabel,
+                    onClick = { dialog = "start" },
+                    modifier = if (phone) Modifier.focusRequester(first) else Modifier
+                )
+                if (phone) com.nuvio.tv.mobile.SameMenuRow(s, sportsSettings.showInSidebar, discover, pinnedPages.pinned)
+                if (phone && upright) {
+                    com.nuvio.tv.mobile.BarStyleRow()
+                    com.nuvio.tv.mobile.AppBarRow()
+                    com.nuvio.tv.mobile.TvBarRow()
+                }
+            }
+        }
+    }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
-            title = stringResource(R.string.iptv_side_menu_menu_features),
+            title = stringResource(com.nuvio.tv.mobile.menuSettingsName()),
             subtitle = stringResource(touchHint(R.string.iptv_side_menu_what_s_in_the_app_its_order_in, R.string.phone_menu_about))
         )
         val list = rememberSettingsSearchListState()
         Box(Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(
                 state = list,
-                modifier = Modifier.fillMaxSize().settingsArrowRoom(list),
+                modifier = Modifier.settingsArrowRoom(list).fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
+                if (phone) startup()
                 item(key = "pages") {
                     SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(touchHint(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the, R.string.phone_menu_pages_hint))) {
-                        order.forEachIndexed { index, id ->
-                            val start = if (index == 0) Modifier.focusRequester(first) else Modifier // Where the page opens
+                        rows.forEachIndexed { index, id ->
+                            val start = if (index == 0 && !phone) Modifier.focusRequester(first) else Modifier // Where the page opens
                             val r = rowFor(id)
                             val page: @Composable (Modifier) -> Unit = { room ->
                                 if (r.value != null) SettingsActionRow(title = r.title, subtitle = r.subtitle, value = r.value, onClick = r.onClick, modifier = room)
@@ -215,10 +240,14 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                             val arrows: @Composable () -> Unit = {
                                 if (com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) com.nuvio.tv.launcher.MenuNameButton(id, pinnedPages) // Launcher
                                 ArrowButton(up = true, enabled = index > 0) { move(id, -1) }
-                                ArrowButton(up = false, enabled = index < order.lastIndex) { move(id, 1) }
+                                ArrowButton(up = false, enabled = index < rows.lastIndex) { move(id, 1) }
                             }
                             // Upright, a phone has no room for the arrows beside the page's name: they stand under it.
-                            if (upright) Column {
+                            // One panel each, so it's plain whose arrows they are.
+                            if (upright) Column(
+                                Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.sm)
+                                    .skinCard(settingsTallRowShape(), NuvioTheme.colors.SurfaceVariant).padding(bottom = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm)
+                            ) {
                                 page(start.fillMaxWidth())
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { arrows() }
                             } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -226,7 +255,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                                 arrows()
                             }
                         }
-                        SettingsToggleRow(
+                        if (!upright) SettingsToggleRow( // Upright, More always has Settings
                             title = stringResource(R.string.iptv_gear_settings),
                             subtitle = stringResource(R.string.iptv_side_menu_off_settings_leaves_the_side_menu_the_gear),
                             checked = SideMenuPages.SETTINGS !in hidden,
@@ -242,17 +271,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                         )
                     }
                 }
-                item(key = "start") {
-                    SettingsGroupCard(title = stringResource(if (phone) R.string.side_menu_startup_sync else R.string.iptv_side_menu_when_the_app_starts)) {
-                        SettingsActionRow(
-                            title = stringResource(R.string.iptv_settings_open_the_app_on),
-                            subtitle = stringResource(R.string.phone_menu_start_hint),
-                            value = startLabel,
-                            onClick = { dialog = "start" }
-                        )
-                        if (phone) com.nuvio.tv.mobile.SameMenuRow(s, sportsSettings.showInSidebar, discover, pinnedPages.pinned)
-                    }
-                }
+                if (!phone) startup()
                 if (!upright) item(key = "look") { // A phone held upright has the bar at the bottom, not the sidebar
                     SettingsGroupCard(title = stringResource(R.string.iptv_settings_look)) {
                         if (!essentialMode) {
@@ -311,13 +330,21 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         "discover" -> SettingsSingleChoiceDialog(
             title = stringResource(R.string.iptv_side_menu_discover),
             options = listOf(
-                SettingsPickerOption(DiscoverLocation.IN_SIDEBAR, stringResource(R.string.iptv_settings_in_the_menu), stringResource(R.string.iptv_settings_discover_own_page)),
+                SettingsPickerOption(DiscoverLocation.IN_SIDEBAR, stringResource(R.string.iptv_settings_in_the_menu), stringResource(R.string.iptv_settings_discover_own_page).takeIf { !upright }),
                 SettingsPickerOption(DiscoverLocation.IN_SEARCH, stringResource(R.string.iptv_settings_inside_search), stringResource(R.string.iptv_settings_discover_search_tab)),
                 SettingsPickerOption(DiscoverLocation.OFF, stringResource(R.string.iptv_settings_off), null)
             ),
             selectedValue = discover,
             onOptionSelected = { v -> scope.launch { layout.setDiscoverLocation(v) }; dialog = null },
-            onDismiss = { dialog = null }
+            onDismiss = { dialog = null },
+            below = if (discover == DiscoverLocation.OFF) null else { {
+                val personal = discoverProfile?.settings?.personalized != false
+                SettingsToggleRow(
+                    stringResource(R.string.discover_personalized),
+                    stringResource(if (personal) R.string.discover_personalized_on else R.string.discover_personalized_off),
+                    personal, onToggle = { scope.launch { discoverStore?.update { it.copy(personalized = !personal) } } }
+                )
+            } }
         )
         "on_demand" -> SettingsSingleChoiceDialog(
             title = stringResource(R.string.iptv_settings_on_demand),
@@ -403,7 +430,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
         Box(Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(
                 state = list,
-                modifier = Modifier.fillMaxSize().settingsArrowRoom(list),
+                modifier = Modifier.settingsArrowRoom(list).fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {

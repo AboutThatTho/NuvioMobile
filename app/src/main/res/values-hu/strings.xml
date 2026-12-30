@@ -366,7 +366,7 @@
     <string name="appearance_launcher_artwork">Megjelenés a TV kezdőképernyőjén</string>
     <string name="appearance_launcher_artwork_subtitle">Válaszd ki, hogyan jelenjen meg a Nuvio a TV kezdőképernyőjén</string>
     <string name="ambient_mode_title">Ambient mód</string>
-    <string name="ambient_mode_subtitle">Borítóképek a katalógusaidból vagy saját fotók, amíg a tévé tétlen</string>
+    <string name="ambient_mode_subtitle">Filmek és sorozatok képeit vagy saját fényképeket jelenít meg, amikor a tévé inaktív</string>
     <string name="ambient_mode_enabled_subtitle">Háttérképek töltik ki a képernyőt, ha egy ideig nem használod a távirányítót</string>
     <string name="ambient_mode_timeout">Indítás ennyi idő után</string>
     <string name="ambient_mode_timeout_subtitle">Mennyi idő elteltével induljon el az Ambient mód</string>
@@ -379,6 +379,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Válassz legfeljebb 3 katalógust</string>
     <string name="ambient_mode_catalogs_default">Ugyanaz, mint a kiemelt tartalomnál</string>
     <string name="ambient_mode_catalogs_count">%1$d / %2$d</string>
+    <string name="ambient_allow_tv_sleep">A tévé alvó módjának engedélyezése</string>
+    <string name="ambient_allow_tv_sleep_subtitle">A tévé a szokásos képernyőkímélő- és készenléti időzítőit használhatja</string>
+    <string name="ambient_slide_duration">Egy háttér megjelenítési ideje</string>
+    <string name="ambient_slide_duration_subtitle">Mennyi ideig látható egy háttér, mielőtt elhalványul</string>
+    <string name="ambient_slide_seconds">%1$d mp</string>
+    <string name="ambient_artwork_from">Filmes képek forrása</string>
+    <string name="ambient_artwork_from_subtitle">Honnan származnak a filmek és sorozatok képei. Többet is választhatsz.</string>
+    <string name="ambient_include_catalogs">Katalógusok képei</string>
+    <string name="ambient_continue_watching">A Nézés folytatása képei</string>
+    <string name="ambient_watchlist">A Megnézendők képei</string>
+    <string name="ambient_tmdb_movies">Népszerű filmek a TMDB-n</string>
+    <string name="ambient_tmdb_tv">Népszerű sorozatok a TMDB-n</string>
     <string name="appearance_app_icon_and_banner">Alkalmazásikon és banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">Az alkalmazásikon és a banner módosítása</string>
     <string name="appearance_app_icon_picker_title">Alkalmazásikon és banner kiválasztása</string>
@@ -933,7 +945,7 @@
     <string name="sub_font_serif">Talpas (serif)</string>
     <string name="sub_font_mono">Fix szélességű (monospace)</string>
     <string name="sub_font_import">Importálás telefonról</string>
-    <string name="sub_font_import_desc">Adj hozzá legfeljebb 10 MB-os .ttf vagy .otf betűtípust. Az importált betűtípusok ezen a tévén maradnak.</string>
+    <string name="sub_font_import_desc">Adj hozzá legfeljebb 10 MB-os .ttf vagy .otf betűtípust. Az importált betűtípusok ezen az eszközön maradnak.</string>
     <string name="sub_font_import_qr">Olvasd be a telefonoddal .ttf vagy .otf betűtípus hozzáadásához</string>
     <string name="sub_font_missing">A betűtípus nem érhető el ezen az eszközön. Helyette az alapértelmezett betűtípus látható.</string>
     <string name="sub_font_remove">%1$s eltávolítása</string>
@@ -1042,7 +1054,6 @@
     <string name="layout_modern_sidebar">Modern oldalsáv</string>
     <string name="layout_modern_sidebar_sub">Lebegő oldalsó navigáció engedélyezése.</string>
     <string name="layout_modern_sidebar_blur">Modern oldalsáv elmosása</string>
-    <string name="layout_modern_sidebar_blur_sub">Elmosási effektus (blur) az oldalsáv felületein.</string>
     <string name="layout_fullscreen_hero_backdrop">Kiemelt háttér teljes képernyőn</string>
     <string name="layout_fullscreen_hero_backdrop_sub">A kiemelt háttérkép kiterjesztése a teljes képernyőre.</string>
     <string name="layout_classic_focus_gradient">Kijelölt elem átmenete</string>
@@ -1064,6 +1075,8 @@
     <string name="layout_addon_name_sub">Forrás nevének megjelenítése a katalóguscímek alatt.</string>
     <string name="layout_catalog_type">Katalógustípus megjelenítése</string>
     <string name="layout_catalog_type_sub">Típusjelölés megjelenítése a katalógus neve mellett (Film/Sorozat).</string>
+    <string name="layout_collection_item_preview">Gyűjteményelem Előnézete</string>
+    <string name="layout_collection_item_preview_sub">Lapfüleket használó gyűjteményben a kijelölt cím adatainak megjelenítése a rács mellett.</string>
     <string name="layout_hide_unreleased">Még meg nem jelent tartalmak elrejtése</string>
     <string name="layout_hide_unreleased_sub">A még meg nem jelent filmek és sorozatok elrejtése.</string>
     <string name="layout_section_detail">Adatlap</string>
@@ -1467,7 +1480,7 @@
     <string name="tmdb_language_dialog_title">TMDB nyelv</string>
     <string name="trakt_description">Szinkronizáld a megnézendőket, a megtekintési előrehaladást, a Nézés folytatását, a scrobble-öket és a személyes listáidat a Trakttal.</string>
     <string name="trakt_connected_as">Csatlakoztatva %1$s néven</string>
-    <string name="trakt_awaiting_instruction">Látogass el a trakt.tv/activate oldalra, és írd be ezt a kódot:</string>
+    <string name="trakt_awaiting_instruction">Látogass el a auth.trakt.tv/activate oldalra, és írd be ezt a kódot:</string>
     <string name="trakt_waiting_approval">Várakozás a jóváhagyásra...</string>
     <string name="qr_login_approved">Sikeres jóváhagyás. Bejelentkezés befejezése...</string>
     <string name="qr_login_pending">Várakozás a telefonos jóváhagyásra...</string>
@@ -1538,13 +1551,6 @@
     <string name="debug_member_tier_two">Támogató+</string>
     <string name="debug_buffer_logs_title">BUFFER naplók engedélyezése</string>
     <string name="debug_buffer_logs_subtitle">Időszakos lejátszó puffer diagnosztika küldése a logcat-be (alapértelmezés szerint kikapcsolva)</string>
-    <string name="debug_section_account">Fiók</string>
-    <string name="debug_manual_signin_title">Kézi bejelentkezés</string>
-    <string name="debug_manual_signin_subtitle">Bejelentkezés e-maillel és jelszóval (Supabase hitelesítés)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Jelszó</string>
-    <string name="debug_signing_in">Bejelentkezés...</string>
-    <string name="debug_sign_in">Bejelentkezés</string>
     <string name="debug_error_dialog_title">Lejátszási hiba</string>
     <string name="debug_error_dialog_subtitle">Hiba történt a lejátszás során.\n\nHiba: Szimulált teszthiba – ez nem valódi összeomlás. A forrás HTTP 503 (Service Unavailable) kódot küldött.</string>
     <string name="debug_dismiss">Bezárás</string>
@@ -2057,7 +2063,6 @@
     <string name="library_status_dropped">Félbehagyva</string>
     <string name="library_syncing_library">Könyvtár szinkronizálása...</string>
     <string name="library_type_all">Összes</string>
-    <string name="library_empty_title">Nincs megjeleníthető elem</string>
     <string name="library_empty_local_hint">Módosítsd a szűrőket, vagy ments el kedvenceket, hogy itt megjelenjenek</string>
     <string name="library_empty_trakt_hint">Módosítsd a szűrőket, vagy az adatlapon a + gombbal adj hozzá elemeket a megnézendőkhöz vagy a listáidhoz</string>
     <string name="library_empty_simkl_hint">Módosítsd a szűrőket, vagy az adatlapon a + gombbal sorold be az elemeket egy Simkl-állapotba</string>
@@ -2165,7 +2170,7 @@
     <string name="auth_qr_manual_instruction">Vagy nyisd meg ezt a címet: %1$s, és írd be a kódot</string>
     <string name="auth_qr_refresh">QR-kód frissítése</string>
     <string name="auth_qr_continue_without_account">Folytatás fiók nélkül</string>
-    <string name="auth_qr_connected">Fiókod csatlakoztatva van ezen a TV-n.</string>
+    <string name="auth_qr_connected">Fiókod csatlakoztatva van ezen az eszközön.</string>
     <string name="auth_qr_synced_data">Szinkronizált adataid</string>
     <string name="auth_qr_generating">QR-kód generálása...</string>
     <string name="auth_qr_unavailable">A QR-kód nem elérhető. Próbáld újra a frissítéssel.</string>
@@ -2327,7 +2332,7 @@
     <string name="trakt_error_public_request_failed">A Trakt-kérés meghiúsult</string>
     <string name="trakt_error_list_not_found_or_private">A Trakt-lista nem található vagy nem nyilvános</string>
     <string name="trakt_error_rate_limit_reached">A Trakt lekérdezési korlátja kimerült</string>
-    <string name="trakt_status_enter_activation_code">Írd be a kódot a trakt.tv/activate oldalon</string>
+    <string name="trakt_status_enter_activation_code">Írd be a kódot a auth.trakt.tv/activate oldalon</string>
     <string name="trakt_status_syncing">Szinkronizálás...</string>
     <string name="trakt_status_sync_completed">Szinkronizálás befejezve</string>
     <string name="trakt_status_disconnected">Leválasztva a Trakttól</string>
@@ -2399,7 +2404,6 @@
     <string name="cd_expand">Kibontás: %1$s</string>
     <string name="cd_collapse">Összecsukás: %1$s</string>
     <string name="cd_qr_login">QR-kódos bejelentkezés</string>
-    <string name="debug_signin_success">Sikeres bejelentkezés</string>
     <string name="debug_generate_description">Debug-generált %1$s elem #%2$d</string>
     <string name="debug_generate_result_failed">Sikertelen: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d elem hozzáadva a könyvtárhoz</string>
@@ -3227,14 +3231,14 @@
     <string name="debrid_stream_min_quality_title">"Minimális minőség"</string>
     <string name="player_mark_link_not_working">"Megjelölés halott linkként"</string>
     <string name="player_mark_dead_title">"Megjelölöd halott linkként?"</string>
-    <string name="player_mark_dead_message">"Ez a link halottként lesz megjelölve ezen a TV-n. Kikerül a forráslistából, és a Legjobb minőség automatikus lejátszás ezentúl kihagyja. Ezen a TV-n nem vonható vissza."</string>
+    <string name="player_mark_dead_message">"Ez a link halottként lesz megjelölve ezen az eszközön. Kikerül a forráslistából, és a Legjobb minőség automatikus lejátszás ezentúl kihagyja. Ezen az eszközön nem vonható vissza."</string>
     <string name="player_mark_dead_confirm">"Megjelölés"</string>
     <string name="dead_link_title">"Ez a link nem működik"</string>
     <string name="dead_link_body">"Ez a videó jóval rövidebb a vártnál, ezért helykitöltőnek tűnik. Többé nem lesz kiválasztva."</string>
     <string name="dead_link_play_next_best">"Következő legjobb lejátszása"</string>
     <string name="dead_link_keep_watching">"Tovább nézem"</string>
     <string name="stream_play_best">Legjobb forrás  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Ehhez a tévéhez választva: %1$s lejátszása</string>
+    <string name="stream_picked_for_tv">Ehhez az eszközhöz választva: %1$s lejátszása</string>
     <string name="stream_picked_speed">%1$s · internet kb. %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">legfeljebb 1080p</string>
     <string name="stream_picked_and">%1$s és %2$s</string>
@@ -3246,8 +3250,6 @@
     <string name="cw_dialog_not_today_desc">Holnap visszakerül a kezdőlapra.</string>
     <string name="search_still_searching">Még keresés folyik…</string>
     <string name="search_looking_on_demand">On Demand filmjeid és sorozataid átnézése</string>
-    <string name="auth_qr_or">vagy</string>
-    <string name="auth_qr_sign_in_link">Bejelentkezés linkkel</string>
     <string name="player_no_previous_video">Nincs előző videó</string>
     <string name="player_no_next_video">Nincs következő videó</string>
     <string name="setup_adb_connect_intro">Használd a párosítási címet és kódot a Fejlesztői beállítások → Vezeték nélküli hibakeresés → Eszköz párosítása párosítási kóddal menüből, majd csatlakozz a Vezeték nélküli hibakeresés főképernyőjén látható címmel (annak portja más). Lent a PORT helyére ezt a csatlakozási portot írd.</string>
@@ -3261,4 +3263,8 @@
     <string name="subtitle_on">Be</string>
     <string name="livetv_guide_filter_unknown_help">Kapcsold be a csatornaszűrőkben az Ismeretlen nyelvek is beállítást a nyelvjelölés nélküli adások megjelenítéséhez.</string>
     <string name="settings_integrations_subtitle">A követőfiókjaid és a Nuvióval együttműködő szolgáltatások</string>
+    <string name="playback_recognize_openings">Főcímek felismerése hang alapján</string>
+    <string name="playback_recognize_openings_sub">A főcímet a zenéje alapján találja meg a lejátszott fájlban: összeveti az évad epizódjait egymással és a GitHubon lévő nyílt nuvio-openings adatbázissal. A hang soha nem hagyja el ezt az eszközt.</string>
+    <string name="playback_share_openings">Megtalált főcímek megosztása</string>
+    <string name="playback_share_openings_sub">Elküldi az időpontokat és a főcím ujjlenyomatát ebbe a nyilvános adatbázisba, az epizóddal és a fájl méretével, hosszával és hash-elt nevével együtt. Rólad vagy a kiegészítőidről semmit.</string>
 </resources>

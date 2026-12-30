@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Prehrávať najprv z On Demand"</string>
+    <string name="on_demand_first_sub">"Prehrávanie spustí kópiu od poskytovateľa, ak titul má, ostatné zdroje sú záloha. Ak je automatický výber streamu na Ručne, prepne ho na Najlepšiu kvalitu."</string>
+</resources>

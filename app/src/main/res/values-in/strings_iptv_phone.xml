@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"Server"</string>
     <string name="iptv_phone_username_label">"Nama pengguna"</string>
     <string name="iptv_phone_password_label">"Kata sandi"</string>
-    <string name="iptv_phone_include_live">"Sertakan saluran TV"</string>
-    <string name="iptv_phone_include_vod">"Sertakan film &amp; serial (On Demand)"</string>
     <string name="iptv_phone_epg_label">"Tautan EPG"</string>
     <string name="iptv_phone_send">"Kirim ke TV"</string>
     <string name="iptv_phone_network_note">"Hanya berfungsi di Wi‑Fi yang sama dengan TV Anda. Halaman ini berhenti berfungsi saat Anda menutup layar di TV."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"Tempel tautan EPG."</string>
     <string name="iptv_phone_kind_missing">"Pilih yang ingin ditambahkan."</string>
     <string name="iptv_phone_sent">Terkirim. Lihat TV-mu.</string>
+    <string name="iptv_phone_mode_add">Tambah Baru</string>
+    <string name="iptv_phone_mode_edit">Edit yang Ada</string>
+    <string name="iptv_phone_edit_pick">Ketuk yang ingin Anda ubah.</string>
+    <string name="iptv_phone_edit_locked">Login playlist terkunci. Di TV, buka playlist untuk diedit dan masukkan PIN, lalu pindai kodenya lagi.</string>
+    <string name="iptv_phone_edit_gone">Yang itu sudah tidak ada di TV Anda.</string>
+    <string name="iptv_phone_keep_saved">Kosongkan untuk mempertahankan yang tersimpan</string>
+    <string name="iptv_phone_edit_saved">%1$s disimpan. TV Anda sedang memperbaruinya.</string>
 </resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">இந்த டிவியில் இயக்க %1$s-ஐ அனுமதிக்கவா?</string>
+    <string name="tv_link_ask_text">இது இங்கே வீடியோக்களைத் தொடங்கலாம், உங்கள் ரிமோட்டாகவும் இருக்கலாம். அதிலும் இந்த எண் உள்ளதா எனப் பாருங்கள்.</string>
+    <string name="tv_link_allow">அனுமதி</string>
+    <string name="tv_link_play_on_tv">டிவியில் இயக்கு</string>
+    <string name="tv_link_choose_allow">டிவியில் \"அனுமதி\" என்பதைத் தேர்ந்தெடுங்கள். அதிலும் இந்த எண் உள்ளது.</string>
+    <string name="tv_link_playing_on">%1$s-இல் இயங்குகிறது</string>
+    <string name="tv_link_connect_to">%1$s உடன் இணை</string>
+    <string name="tv_link_connected_to">%1$s உடன் இணைக்கப்பட்டது</string>
+    <string name="tv_link_denied">%1$s இந்த ஃபோனை அனுமதிக்கவில்லை.</string>
+    <string name="tv_link_not_open">%1$s-இல் Nuvio Launcher-ஐத் திறந்து மீண்டும் முயலுங்கள்.</string>
+    <string name="tv_link_no_answer">%1$s பதிலளிக்கவில்லை.</string>
+    <string name="tv_link_other_app">டிவியில் வேறு செயலி திறந்துள்ளது. முகப்பு Nuvio-ஐ மீண்டும் கொண்டுவரும்.</string>
+    <string name="tv_link_up">மேல்</string>
+    <string name="tv_link_down">கீழ்</string>
+    <string name="tv_link_left">இடது</string>
+    <string name="tv_link_right">வலது</string>
+    <string name="tv_link_rewind">பின்னோக்கி</string>
+    <string name="tv_link_forward">வேகமாக முன்னோக்கி</string>
+    <string name="tv_link_found_title">%1$s அருகில் உள்ளது</string>
+    <string name="tv_link_found_text">இங்கிருந்து அதில் இயக்குங்கள், அல்லது இந்த ஃபோனை அதன் ரிமோட்டாகப் பயன்படுத்துங்கள்.</string>
+    <string name="tv_link_remote">ரிமோட்</string>
+    <string name="tv_link_add_songs">பாடல்களைச் சேர்</string>
+    <string name="tv_link_watch_on_phone">மொபைலில் பார்</string>
+    <string name="tv_link_open_on_phone">உங்கள் மொபைலில் Nuvio-ஐத் திறந்து, மீண்டும் முயலவும்.</string>
+    <string name="tv_link_party_open">விருந்தினர்கள் பாடல்களைச் சேர்க்கலாம்</string>
+    <string name="tv_link_party_ask">முதலில் பாடல்களை அனுமதி</string>
+    <string name="tv_link_switch">டிவியை மாற்று</string>
+    <string name="tv_link_not_listed">உங்கள் டிவி தெரியவில்லையா? அதில் Nuvio Launcher-ஐத் திறக்கவும்.</string>
+    <string name="tv_link_asleep">%1$s காத்திருப்பில் உள்ளது. எழுப்ப ஏதேனும் ஒரு பொத்தானை அழுத்தவும்.</string>
+    <string name="tv_link_box_start">பிற செயலிகளைக் கட்டுப்படுத்து</string>
+    <string name="tv_link_box_code">டிவியில் தெரியும் குறியீட்டை உள்ளிடவும்.</string>
+    <string name="tv_link_box_wrong">இது டிவியில் உள்ள குறியீடு அல்ல. மீண்டும் முயலுங்கள்.</string>
+    <string name="tv_link_dont_allow">அனுமதிக்க வேண்டாம்</string>
+    <string name="tv_link_not_now">%1$s-இல் யாரும் பதிலளிக்கவில்லை. மீண்டும் கேட்க அதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="tv_link_bar">டிவி இணைப்புப் பட்டி</string>
+    <string name="tv_link_bar_sub">அருகில் டிவி இருக்கும்போது திரையின் கீழே தோன்றும். அணைத்திருந்தால், “டிவியில் இயக்கு” மேலும் என்பதில் இருக்கும்.</string>
+    <string name="tv_link_bar_hidden">“டிவியில் இயக்கு” இப்போது மேலும் என்பதில் உள்ளது. பட்டியைத் திரும்பப் பெற அமைப்புகள் › மெனு பட்டி செல்லவும்.</string>
+</resources>

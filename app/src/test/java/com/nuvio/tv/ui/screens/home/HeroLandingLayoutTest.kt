@@ -64,7 +64,7 @@ class HeroLandingLayoutTest(private val style: ContinueWatchingCardStyle) {
     }
     private val heroArt = art("hero", 0xFF40C020.toInt(), 0xFF208010.toInt())
 
-    private fun settle(times: Int = 12) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(60); compose.waitForIdle() }
+    private fun settle(times: Int = 12) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(10); compose.waitForIdle() }
 
     private fun row(key: String, title: String, index: Int) = HeroCarouselRow(key, title, index, StableList(List(6) {
         val hero = HeroPreview("Show $it", null, null, null, yearText = null, imdbText = null, genres = StableList(), poster = null, backdrop = null, imageUrl = null)

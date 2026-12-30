@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
@@ -34,6 +35,7 @@ import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.data.PlaybackMemory
 import com.nuvio.tv.livetv.data.PlaybackMemory.Destination
 import com.nuvio.tv.livetv.ondemand.OnDemandRepository
+import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.navigation.Screen
@@ -129,23 +131,18 @@ fun LiveTvLoadingHost(navController: NavController) {
         // refuse the movie with "too many requests" / HTTP 429).
         if (route.startsWith("player/") || route.startsWith("stream/")) entry.liveTvPlayback().releaseNow()
     }
-    // "Start in Full Screen" on: keep the automatic background work away while the last channel
-    // starts and plays full screen (otherwise the video stutters on slower boxes).
+    // Keeps the automatic background work away while a channel plays full screen, and with "Start in Full Screen"
+    // on also while the last one starts (otherwise the video stutters on slower boxes).
     val autoPlayStart by remember(entry) {
         entry.liveTvPreferences().settings.map { it.autoPlayLastChannel }.distinctUntilChanged()
     }.collectAsState(false)
     androidx.compose.runtime.LaunchedEffect(autoPlayStart) {
-        val hold = com.nuvio.tv.livetv.data.BackgroundWork.liveHold
-        if (!autoPlayStart) {
-            hold.value = false
-            return@LaunchedEffect
-        }
-        if (!com.nuvio.tv.livetv.data.BackgroundWork.launchHoldDone) {
+        if (autoPlayStart && !com.nuvio.tv.livetv.data.BackgroundWork.launchHoldDone) {
             com.nuvio.tv.livetv.data.BackgroundWork.launchHoldDone = true
-            hold.value = true
+            com.nuvio.tv.livetv.data.BackgroundWork.liveHold.value = true
             kotlinx.coroutines.withTimeoutOrNull(20_000L) { LiveTvFullscreen.active.first { it } }
         }
-        LiveTvFullscreen.active.collect { hold.value = it }
+        com.nuvio.tv.livetv.data.BackgroundWork.holdWhileWatching(LiveTvFullscreen.active)
     }
     val message = when {
         live.loading && !live.quiet && !live.silent -> live.message ?: stringResource(R.string.iptv_gt_updating)
@@ -170,11 +167,13 @@ fun LiveTvLoadingHost(navController: NavController) {
         kotlinx.coroutines.delay(if (n.retry) 10_000 else if (n.text.length > 60) 6_000 else 4_000)
         com.nuvio.tv.livetv.record.LiveTvNotice.clear(n)
     }
+    val phone = com.nuvio.tv.mobile.rememberIsMobileView() // Its buttons are at the top, so the card goes above the bar at the bottom
+    val aboveBars = 96.dp + if (phone && com.nuvio.tv.mobile.rememberTvBarShown()) com.nuvio.tv.mobile.TV_BAR_HEIGHT else 0.dp
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
         AnimatedVisibility(
             visible = notice != null,
             enter = fadeIn(), exit = fadeOut(),
-            modifier = Modifier.align(if (notice?.retry == true) Alignment.TopEnd else Alignment.BottomCenter)
+            modifier = Modifier.align(if (notice?.retry == true && !phone) Alignment.TopEnd else Alignment.BottomCenter)
         ) {
             com.nuvio.tv.livetv.mui.MuiTheme {
                 val n = notice
@@ -186,8 +185,9 @@ fun LiveTvLoadingHost(navController: NavController) {
                     }
                     Row(
                         modifier = Modifier
-                            .padding(top = 28.dp, end = 32.dp)
-                            .width(430.dp)
+                            .padding(top = 28.dp, start = mobileDp(32.dp, 16.dp), end = mobileDp(32.dp, 16.dp), bottom = if (phone) aboveBars else 0.dp)
+                            .widthIn(max = 430.dp) // A phone is narrower
+                            .background(NuvioTheme.colors.Background, RoundedCornerShape(NuvioTheme.radii.xl)) // Solid: it lies over any page
                             .skinPanel(RoundedCornerShape(16.dp), fill = com.nuvio.tv.livetv.mui.Mui.Raised, border = null, kind = SkinPanelKind.OVER_VIDEO)
                             .padding(horizontal = 16.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -213,7 +213,8 @@ fun LiveTvLoadingHost(navController: NavController) {
                 } else com.nuvio.tv.livetv.mui.MuiText(
                     notice?.text.orEmpty(),
                     modifier = Modifier
-                        .padding(bottom = 64.dp, start = 48.dp, end = 48.dp)
+                        .padding(bottom = if (phone) aboveBars else 64.dp, start = mobileDp(48.dp, 16.dp), end = mobileDp(48.dp, 16.dp))
+                        .background(NuvioTheme.colors.Background, RoundedCornerShape(NuvioTheme.radii.full))
                         .skinPanel(RoundedCornerShape(50), fill = com.nuvio.tv.livetv.mui.Mui.Raised, border = null, kind = SkinPanelKind.OVER_VIDEO)
                         .padding(horizontal = 22.dp, vertical = 12.dp),
                     size = 16,

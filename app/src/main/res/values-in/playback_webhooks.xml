@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhook pemutaran</string>
     <string name="webhook_summary">Kirim peristiwa pemutaran ke Home Assistant atau layanan otomatisasi lain.</string>
-    <string name="webhook_local">Hanya di TV ini. Berlaku untuk semua profil. Gunakan alamat tepercaya.</string>
+    <string name="webhook_local">Hanya di perangkat ini. Berlaku untuk semua profil. Gunakan alamat tepercaya.</string>
     <string name="webhook_enable">Kirim peristiwa pemutaran</string>
     <string name="webhook_privacy">Membagikan judul, waktu pemutaran, dan detail bab tertentu. Hapus URL untuk memutus.</string>
     <string name="webhook_url">URL webhook</string>
     <string name="webhook_prompt">Masukkan URL webhook pribadi Anda</string>
-    <string name="webhook_configured">Tersimpan di TV ini. Pilih untuk mengganti atau menghapus.</string>
+    <string name="webhook_configured">Tersimpan di perangkat ini. Pilih untuk mengganti atau menghapus.</string>
     <string name="webhook_invalid">Gunakan HTTPS atau alamat HTTP lokal seperti http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Film</string>
     <string name="webhook_episodes">Episode serial</string>

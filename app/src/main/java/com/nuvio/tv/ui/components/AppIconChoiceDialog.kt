@@ -22,14 +22,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -43,8 +46,9 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppIconChooser
+import com.nuvio.tv.core.apps.IconPackManager
+import com.nuvio.tv.core.apps.OwnPackDownload
 import com.nuvio.tv.core.apps.IconChoice
-import com.nuvio.tv.core.apps.IconPackEntry
 import com.nuvio.tv.core.apps.IconPackInfo
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.ui.screens.settings.PictureBrowserDialog
@@ -52,7 +56,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 
 /**
- * "Change icon" for one app: follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pick any
+ * "Change icon" for one app: pick from Nuvio Launcher Icons, follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pick any
  * icon from an installed icon pack. From a pack's icons, the whole pack can also be made the pack for every app.
  */
 @Composable
@@ -79,7 +83,8 @@ fun AppIconChoiceDialog(app: InstalledApp, chooser: AppIconChooser, onDismiss: (
             val pack = openPack
             if (pack == null) {
                 PackList(
-                    packs = packs,
+                    chooser = chooser,
+                    packs = packs?.filter { it.packageName != IconPackManager.DEFAULT_PACK },
                     onFollowPack = { chooser.choose(null); onDismiss() },
                     onSystemIcon = { chooser.choose(IconChoice.SYSTEM); onDismiss() },
                     onChooseImage = chooseImage,
@@ -111,8 +116,17 @@ fun AppIconChoiceDialog(app: InstalledApp, chooser: AppIconChooser, onDismiss: (
     }
 }
 
+/** What the button of Nuvio Launcher Icons says while the pack isn't installed: Download, how far it is, or that it failed. */
+@Composable
+fun ownPackDownloadText(status: OwnPackDownload.Status): String = when (status) {
+    OwnPackDownload.Status.Idle -> stringResource(R.string.update_download)
+    is OwnPackDownload.Status.Downloading -> stringResource(R.string.update_downloading_progress, status.percent)
+    OwnPackDownload.Status.Failed -> stringResource(R.string.update_error_download_failed)
+}
+
 @Composable
 private fun ColumnScope.PackList(
+    chooser: AppIconChooser,
     packs: List<IconPackInfo>?,
     onFollowPack: () -> Unit,
     onSystemIcon: () -> Unit,
@@ -121,9 +135,28 @@ private fun ColumnScope.PackList(
 ) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
-    NuvioMenuRow(stringResource(R.string.app_menu_icon_default), onClick = onFollowPack, modifier = Modifier.focusRequester(first))
+    val ownInstalled by chooser.ownPackInstalled.collectAsState()
+    val hasOwn = ownInstalled || chooser.ownPackDownload != null
+    if (hasOwn) {
+        val name = stringResource(R.string.own_icon_pack_name)
+        NuvioMenuRow(
+            name,
+            onClick = {
+                if (ownInstalled) onOpenPack(IconPackInfo(IconPackManager.DEFAULT_PACK, name, null)) else chooser.downloadOwnPack()
+            },
+            modifier = Modifier.focusRequester(first),
+            value = if (ownInstalled) null else chooser.ownPackDownload?.let { ownPackDownloadText(it.collectAsState().value) }
+        )
+    }
+    NuvioMenuRow(
+        stringResource(R.string.app_menu_icon_default),
+        onClick = onFollowPack,
+        modifier = if (hasOwn) Modifier else Modifier.focusRequester(first)
+    )
     NuvioMenuRow(stringResource(R.string.app_menu_icon_system), onClick = onSystemIcon)
     NuvioMenuRow(stringResource(R.string.app_menu_icon_custom), onClick = onChooseImage)
+    // With Nuvio Launcher Icons as the only pack there is nothing more to list.
+    if (hasOwn && packs?.isEmpty() == true) return
     NuvioMenuHeading(stringResource(R.string.app_menu_icon_packs))
     when {
         packs == null -> LoadingIndicator()
@@ -157,8 +190,8 @@ private fun ColumnScope.PackIcons(
     onPick: (String) -> Unit,
     onUseForAll: () -> Unit
 ) {
-    var icons by remember(pack.packageName) { mutableStateOf<List<IconPackEntry>?>(null) }
-    LaunchedEffect(pack.packageName) { icons = runCatching { chooser.loadIcons(pack.packageName) }.getOrDefault(emptyList()) }
+    var icons by remember(pack.packageName) { mutableStateOf<List<String>?>(null) }
+    LaunchedEffect(pack.packageName) { icons = runCatching { chooser.iconNames(pack.packageName) }.getOrDefault(emptyList()) }
     // Above the grid, so it is one press of Up away instead of past every icon.
     NuvioMenuRow(stringResource(R.string.app_menu_apply_pack_to_all_short), onClick = onUseForAll)
     val loaded = icons
@@ -180,10 +213,11 @@ private fun ColumnScope.PackIcons(
                 // Room for the focus ring at the edges.
                 contentPadding = PaddingValues(4.dp)
             ) {
-                items(loaded.size, key = { loaded[it].drawableName }) { index ->
-                    val entry = loaded[index]
+                items(loaded.size, key = { loaded[it] }) { index ->
+                    val name = loaded[index]
+                    val icon by produceState<ImageBitmap?>(null, name) { value = runCatching { chooser.loadIcon(pack.packageName, name) }.getOrNull() }
                     Surface(
-                        onClick = { onPick(entry.drawableName) },
+                        onClick = { onPick(name) },
                         // Nuvio's card look: card colour, the theme's focus ring.
                         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
                         colors = ClickableSurfaceDefaults.colors(
@@ -198,12 +232,14 @@ private fun ColumnScope.PackIcons(
                             .then(if (index == 0) Modifier.focusRequester(firstIcon) else Modifier)
                     ) {
                         Box(Modifier.fillMaxWidth().height(72.dp).padding(6.dp), contentAlignment = Alignment.Center) {
-                            Image(
-                                bitmap = entry.icon,
-                                contentDescription = entry.drawableName.replace('_', ' '),
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier.size(width = 100.dp, height = 60.dp)
-                            )
+                            icon?.let {
+                                Image(
+                                    bitmap = it,
+                                    contentDescription = name.replace('_', ' '),
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.size(width = 100.dp, height = 60.dp)
+                                )
+                            }
                         }
                     }
                 }

@@ -204,4 +204,22 @@ class BackupSyncCompatibilityTest {
             directory.deleteRecursively()
         }
     }
+
+    /** A test build shares the released app's saved setup: one that is new, or lost its settings, must not empty it. */
+    @Test fun `a device with nothing on it takes nothing out of the saved setup`() {
+        val drive = LiveTvDriveSync(RuntimeEnvironment.getApplication(), mockk(), mockk())
+        fun text(v: String) = JSONObject().put("t", "str").put("v", v)
+        val saved = JSONObject()
+            .put("playlists", text("""[{"id":"a","name":"One"},{"id":"b","name":"Two"}]"""))
+            .put("epg_sources", text("""[{"id":"g","name":"Guide"}]"""))
+            .put("favorites", text("""["x","y"]""")).put("favorites_p2", text("""["z"]"""))
+            .put("custom_groups", text("""[{"id":"mine","name":"Mine","keys":["x"]}]"""))
+            .put("tv_setting_v1_launcher_pins/order", text("a,b"))
+        for (empty in listOf(JSONObject(), JSONObject().put("playlists", text("[]")).put("epg_sources", text("[]")))) {
+            for (base in listOf(null, saved)) {
+                val merged = drive.merge(base, JSONObject(empty.toString()), JSONObject(saved.toString()), false, emptySet())
+                for (key in saved.keys()) assertEquals(key, saved.getJSONObject(key).getString("v"), merged.getJSONObject(key).getString("v"))
+            }
+        }
+    }
 }

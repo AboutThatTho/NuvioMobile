@@ -12,4 +12,6 @@
         <item quantity="few">%d melodii</item>
         <item quantity="other">%d de melodii</item>
     </plurals>
+    <string name="music_dl_on_this_device">Pe acest dispozitiv</string>
+    <string name="music_dl_local_subtitle_device">Melodiile descărcate și muzica de pe acest dispozitiv</string>
 </resources>

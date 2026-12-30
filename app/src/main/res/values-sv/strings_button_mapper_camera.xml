@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Visa eller dölj kameran</string>
+    <string name="button_mapper_camera_subtitle">Öppnar kameran i ett litet fönster och stänger den vid nästa tryck</string>
+    <string name="button_mapper_camera_none">Lägg till en kamera först: Snabbinställningar, sedan Kameror.</string>
+</resources>

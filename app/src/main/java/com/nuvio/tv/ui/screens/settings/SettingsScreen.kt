@@ -106,6 +106,7 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import com.nuvio.tv.ui.components.listEdgeFade
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -114,6 +115,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.roundToInt
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.OndemandVideo
 
 internal data class SettingsSectionSpec(
@@ -161,6 +163,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.WATCH_PARTY -> SettingsSectionSpec(category, stringResource(R.string.party_title), Icons.Rounded.Groups)
     SettingsCategory.APPEARANCE -> SettingsSectionSpec(category, stringResource(R.string.appearance_title), Icons.Default.Palette)
     SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_layout), Icons.Default.GridView)
+    SettingsCategory.NOTIFICATIONS -> SettingsSectionSpec(category, stringResource(R.string.notifications_title), Icons.Default.Notifications)
     SettingsCategory.CONTENT_DISCOVERY -> SettingsSectionSpec(category, stringResource(R.string.settings_content_discovery), Icons.Default.Explore)
     SettingsCategory.DISCOVER -> SettingsSectionSpec(category, stringResource(R.string.nav_discover), Icons.Default.Explore)
     SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(R.string.settings_playback), Icons.Rounded.PlayArrow)
@@ -177,7 +180,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.ON_DEMAND -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_on_demand), Icons.Default.Movie)
     SettingsCategory.SPORTS -> SettingsSectionSpec(category, "Sports", Icons.Default.EmojiEvents)
     SettingsCategory.MUSIC -> SettingsSectionSpec(category, stringResource(R.string.media_music_enabled), Icons.Default.MusicNote)
-    SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, stringResource(R.string.iptv_side_menu_menu_features), Icons.Default.Menu)
+    SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, stringResource(com.nuvio.tv.mobile.menuSettingsName()), Icons.Default.Menu)
     SettingsCategory.CALENDAR -> SettingsSectionSpec(category, "Calendar", Icons.Default.DateRange)
     SettingsCategory.NUVITAR -> SettingsSectionSpec(category, stringResource(R.string.thor_avatar_settings_title), Icons.Default.Face) // Nuvio Launcher Thor
     SettingsCategory.EXPERIENCE -> SettingsSectionSpec(category, stringResource(R.string.settings_experience), Icons.Default.Tune)
@@ -226,12 +229,14 @@ fun SettingsScreen(
     val isEssentialMode = loadedExperienceMode == ExperienceMode.ESSENTIAL
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()
-    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView) {
+    val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice) {
         visibleSettingsCategories(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             // On a TV it is in the gear panel, which the phone view does not have.
-            isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView
+            isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView,
+            isPhone = phoneDevice
         ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS } // A phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
@@ -254,6 +259,7 @@ fun SettingsScreen(
     remember(launchCategory) { if (launchCategory != null) selectedCategory = launchCategory }
     var mobileDetailOpen by rememberSaveable { mutableStateOf(false) } // Phone shows a list first, or the section it was sent to
     remember(launchCategory) { if (launchCategory != null) mobileDetailOpen = true }
+    val mobileListState = androidx.compose.foundation.lazy.rememberLazyListState() // Back from a section finds the list where it was
     // One per section for the screen's life: made again when a section appeared late (Watch Party, on the first
     // visit), a focus attempt still holding the old ones missed and the rail stepped on to the section below.
     val railFocusRequesters = remember { SettingsCategory.entries.associateWith { FocusRequester() } }
@@ -265,6 +271,7 @@ fun SettingsScreen(
             SettingsCategory.SHARING to FocusRequester(),
             SettingsCategory.WATCH_PARTY to FocusRequester(),
             SettingsCategory.LAYOUT to FocusRequester(),
+            SettingsCategory.NOTIFICATIONS to FocusRequester(),
             SettingsCategory.CONTENT_DISCOVERY to FocusRequester(),
             SettingsCategory.DISCOVER to FocusRequester(),
             SettingsCategory.INTEGRATION to FocusRequester(),
@@ -316,8 +323,11 @@ fun SettingsScreen(
     }
     val searchCategories = visibleSections.filter { it.category != SettingsCategory.SEARCH }.associate { it.category to it.title }
     val context = LocalContext.current
-    val searchCatalogue = remember(context, searchCategories, isEssentialMode) {
-        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, context::getString) }
+    val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val discoverOn = com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
+    val menuBlurs = com.nuvio.tv.mobile.rememberMenuBlurs() && !com.nuvio.tv.mobile.rememberIsMobileView() // Upright has no sidebar
+    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone, discoverOn, menuBlurs) {
+        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, discoverOn, menuBlurs, context::getString) }
     }
     val searchResults = remember(searchCatalogue, settingsQuery) {
         if (settingsQuery.isBlank()) emptyList() else findSettings(searchCatalogue.value, settingsQuery)
@@ -605,8 +615,8 @@ fun SettingsScreen(
             .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) { launchHold = null; keyPresses[0]++ }; false }
             .pageBackground()
             .padding(
-                start = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) SKIN_PAGE_START else NuvioTheme.spacing.xxl, 0.dp), // Full width on the phone
-                end = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, 0.dp),
+                start = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) SKIN_PAGE_START else NuvioTheme.spacing.xxl, com.nuvio.tv.mobile.PHONE_EDGE - NuvioTheme.spacing.md),
+                end = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, com.nuvio.tv.mobile.PHONE_EDGE - NuvioTheme.spacing.md),
                 top = com.nuvio.tv.mobile.mobileDp(if (showBuiltInHeader) NuvioTheme.spacing.xl else 68.dp, 0.dp),
                 bottom = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)
             )
@@ -678,6 +688,7 @@ fun SettingsScreen(
 
             if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // The phone's Settings list (mobile/MobileSettingsList.kt)
                 com.nuvio.tv.mobile.MobileSettingsList(
+                    state = mobileListState,
                     entries = visibleSections.mapIndexed { index, section ->
                         com.nuvio.tv.mobile.MobileSettingsEntry(
                             title = section.title, icon = section.icon, rawIconRes = section.rawIconRes,
@@ -917,6 +928,7 @@ fun SettingsScreen(
                     LazyColumn(
                         state = railListState,
                         modifier = Modifier
+                            .listEdgeFade(railListState)
                             .focusRequester(railContainerFocusRequester)
                             // Lets the rail resolve its own focus enter to the item that was on it when
                             // it last lost focus. Without this the enter is resolved by stepping on from
@@ -991,7 +1003,14 @@ fun SettingsScreen(
                                         placeholder = section.title,
                                         focusRequester = railFocusRequesters.getValue(section.category),
                                         onFocused = { onRailItemFocused(section.category) },
-                                        onEdit = { selectFocusedTab(section.category) },
+                                        onEdit = {
+                                            // A tap, without a highlight: the typing box brings focus to the list, which
+                                            // would otherwise hand it on to the section last open and scroll there.
+                                            launchHold = null
+                                            if (!railHadFocus) railFallbackAttempt = railFocusAttempt
+                                            railFocusCategoryName = section.category.name
+                                            selectFocusedTab(section.category)
+                                        },
                                         onSubmit = { if (searchResults.isNotEmpty()) onSectionClick(section) }
                                     )
                                 } else {

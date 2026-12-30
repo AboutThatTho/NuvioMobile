@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -47,6 +48,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -152,7 +154,7 @@ internal fun ColorSelectionDialog(
                 state = colorListState,
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm),
-                modifier = Modifier
+                modifier = Modifier.rowEdgeFade(colorListState)
                     .fillMaxWidth()
                     .settingsOptionRow(firstColorFocusRequester)
             ) {
@@ -204,6 +206,7 @@ internal fun ColorSelectionDialog(
                     modifier = Modifier.clearAndSetSemantics {
                         contentDescription = decreaseLabel
                         role = Role.Button
+                        onClick { alphaPercent = (alphaPercent - 10).coerceAtLeast(0); true }
                     },
                     shape = RoundedCornerShape(NuvioTheme.radii.sm),
                     fill = NuvioTheme.colors.BackgroundElevated,
@@ -241,6 +244,7 @@ internal fun ColorSelectionDialog(
                     modifier = Modifier.clearAndSetSemantics {
                         contentDescription = increaseLabel
                         role = Role.Button
+                        onClick { alphaPercent = (alphaPercent + 10).coerceAtMost(100); true }
                     },
                     shape = RoundedCornerShape(NuvioTheme.radii.sm),
                     fill = NuvioTheme.colors.BackgroundElevated,

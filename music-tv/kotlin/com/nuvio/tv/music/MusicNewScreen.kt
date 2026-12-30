@@ -37,7 +37,7 @@ internal fun MusicNewScreen(
     Column(modifier.fillMaxSize()) {
         MusicPageHeader(
             stringResource(R.string.music_tab_new), stringResource(R.string.music_new_subtitle), onBack,
-            Modifier.padding(horizontal = 26.dp, vertical = 8.dp), backFocus
+            Modifier.padding(horizontal = musicEdge(), vertical = 8.dp), backFocus
         )
         val page = Modifier.weight(1f).fillMaxWidth()
         when {

@@ -50,7 +50,10 @@ internal fun LiveTvViewModel.backupReturn(key: String?, ui: LiveTvUiState = uiSt
     session.backupReturn?.validFor(activeProfileId.value, key, ui)
 
 internal fun LiveTvViewModel.startPreview(channel: LiveChannel, watchedIn: String?, startFullscreen: Boolean, origin: BackupGuideReturn?) {
+    // A backup takes the place of the channel it stands in for: that one isn't "the channel before".
+    val replaced = uiState.value.replacedByBackup(playback.playingChannel?.key, origin, session.backupReturn)
     session.backupReturn = origin
+    cancelWaitingReplay()
     guideProbe?.stop()
     _catchup.value = null
     // Another channel from a provider that's recording: the recording holds a connection.
@@ -77,7 +80,7 @@ internal fun LiveTvViewModel.startPreview(channel: LiveChannel, watchedIn: Strin
         if (addToRecent && shown == ChannelGroup.RECENT && session.heldRecent.value == null) {
             session.heldRecent.value = prefs.userState.first().recent
         }
-        prefs.recordWatched(channel.key, addToRecent = addToRecent)
+        prefs.recordWatched(channel.key, addToRecent = addToRecent, backupOf = replaced)
         val user = prefs.userState.first()
         if (origin != null) {
             if (origin.profile == activeProfileId.value) prefs.setLastGroup(origin.group)
@@ -108,7 +111,7 @@ fun LiveTvViewModel.recentForPanel(currentKey: String?, limit: Int = 20): List<L
         .filter { it != currentKey }
         .mapNotNull { channelByKey(it) }
         .filter { ch ->
-            !isAdultChannel(ch) &&
+            shownInPanel(ch, user) && !isAdultChannel(ch) &&
                 !com.nuvio.tv.livetv.parental.ParentalControls.isLocked(ch.groupId, ch.group, s, user.lockedGroups)
         }
         .take(limit)
@@ -143,7 +146,8 @@ fun LiveTvViewModel.rowListChannels(listId: String, currentKey: String?): List<L
         com.nuvio.tv.livetv.model.PanelRowLists.FAVORITES -> user.favorites.asSequence()
             .mapNotNull { channelByKey(it) }
             .filter { ch ->
-                !com.nuvio.tv.livetv.parental.ParentalControls.isLocked(ch.groupId, ch.group, s, user.lockedGroups) &&
+                shownInPanel(ch, user) &&
+                    !com.nuvio.tv.livetv.parental.ParentalControls.isLocked(ch.groupId, ch.group, s, user.lockedGroups) &&
                     ChannelPlacement.groupOf(ch.key)?.let { it !in user.lockedGroups } != false
             }
             .take(ROW_LIST_MAX)
@@ -171,6 +175,10 @@ suspend fun LiveTvViewModel.saveGroupVisibility(inList: List<ChannelGroup>, hidd
     val ids = inList.map { it.id }.toSet()
     prefs.updateHiddenGroups(show = ids - hidden, hide = hidden intersect ids)
 }
+/** [saveGroupVisibility] for a menu that closes as it saves: the save outlives the menu. */
+fun LiveTvViewModel.applyGroupVisibility(inList: List<ChannelGroup>, hidden: Set<String>) =
+    viewModelScope.launch { saveGroupVisibility(inList, hidden) }
+
 /** Saves Manage visibility: [hidden] is the full set of hidden keys among [inList]. */
 fun LiveTvViewModel.saveVisibility(inList: List<LiveChannel>, hidden: Set<String>) = viewModelScope.launch {
     val keys = inList.map { it.key }.toSet()
@@ -231,6 +239,31 @@ fun LiveTvViewModel.openingGroupId(ui: LiveTvUiState): String =
     if (settings.value.openGroup == OpenGroup.FAVORITES &&
         ui.groups.any { it.id == ChannelGroup.FAVORITES && it.count > 0 }
     ) ChannelGroup.FAVORITES else ui.defaultGroupId
+/** Whether "Open Live TV On" is Last group, once the saved settings have been read. */
+suspend fun LiveTvViewModel.opensOnLastGroup(): Boolean {
+    val saved = prefs.currentSettings().openGroup
+    // [openingGroupId] reads the settings held here, which can be a moment behind the saved ones.
+    withTimeoutOrNull(2_000) { settings.first { it.openGroup == saved } }
+    return saved == OpenGroup.LAST
+}
+
+/**
+ * The group to open Live TV on with "Open Live TV On" set to Favorites or Default group, once the groups are in.
+ * Null when they never came, or another group was picked while they loaded (that choice stays).
+ */
+suspend fun LiveTvViewModel.openingGroup(): String? {
+    val profile = activeProfileId.value
+    val requested = session.currentGroupId.value
+    // The built-in groups are listed before any channel has loaded, all at 0: Favorites isn't empty then, just not in yet.
+    val ui = withTimeoutOrNull(10_000) { uiState.first { state -> state.groups.any { it.count > 0 } } } ?: return null
+    if (profile != activeProfileId.value) return null
+    val current = session.currentGroupId.value
+    // Right after the app starts, Favorites is filled in here by the restore above: not a choice someone made.
+    val restored = requested == null && current == ChannelGroup.FAVORITES
+    if (current != requested && !restored) return null
+    return openingGroupId(ui)
+}
+
 /** The group list, once it has loaded (for opening Live TV on the groups). */
 suspend fun LiveTvViewModel.awaitGroups(): LiveTvUiState? =
     withTimeoutOrNull(10_000) { uiState.first { it.groups.size > 1 } }

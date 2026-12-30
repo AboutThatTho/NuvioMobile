@@ -66,10 +66,12 @@ import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.text.style.TextOverflow
 import kotlin.math.abs
 import kotlinx.coroutines.flow.map
 import com.nuvio.tv.ui.components.NuvioPlayerCard
 import com.nuvio.tv.ui.components.PlayerCardRing
+import com.nuvio.tv.ui.components.listEdgeFade
 
 @Composable
 internal fun LoadingIssueReportAction(
@@ -371,8 +373,10 @@ internal fun SpeedSelectionDialog(
 
                 LazyColumn(
                     state = listState,
+                    // More speeds than fit: the list scrolls, and the panel stays clear of the screen's edges.
+                    modifier = Modifier.listEdgeFade(listState).heightIn(max = 380.dp),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-                    contentPadding = PaddingValues(top = NuvioTheme.spacing.xs)
+                    contentPadding = PaddingValues(vertical = NuvioTheme.spacing.sm)
                 ) {
                     itemsIndexed(PLAYBACK_SPEEDS) { index, speed ->
                         SpeedItem(
@@ -423,7 +427,7 @@ internal fun DiscTitlesDialog(
 
                 LazyColumn(
                     // A disc can carry many titles: the list scrolls within the screen.
-                    modifier = Modifier.heightIn(max = 380.dp),
+                    modifier = Modifier.listEdgeFade(listState).heightIn(max = 380.dp),
                     state = listState,
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                     // Room for the focused card's border at either end of the list.
@@ -491,7 +495,8 @@ private fun DiscTitleItem(
                     text = details.joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 2
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
 
@@ -534,7 +539,7 @@ private fun SpeedItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = if (speed == 1f) stringResource(R.string.player_speed_normal) else "${speed}x",
+                text = playbackSpeedLabel(speed),
                 style = MaterialTheme.typography.bodyLarge,
                 color = if (isSelected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary
             )

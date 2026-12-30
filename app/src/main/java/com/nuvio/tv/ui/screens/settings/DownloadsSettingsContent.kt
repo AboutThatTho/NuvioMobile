@@ -23,12 +23,23 @@ import com.nuvio.tv.music.MusicAudioQuality
  * opens this section.
  */
 @Composable
-internal fun DownloadsSettingsSection() {
+internal fun DownloadsSettingsSection(
+    showDownloadButtons: Boolean = true,
+    onShowDownloadButtonsChange: (Boolean) -> Unit = {},
+    showDownloadButtonsEnabled: Boolean = true
+) {
     val profile = com.nuvio.tv.livetv.ondemand.activeDownloadProfile()
     val access = LocalMediaAccess.current
     val row: DownloadRow = { title, hint, value, modifier, onClick ->
         SettingsActionRow(title = title, subtitle = hint, value = value, modifier = modifier, onClick = onClick)
     }
+    SettingsToggleRow(
+        title = stringResource(R.string.dls_show_download_buttons),
+        subtitle = stringResource(R.string.dls_show_download_buttons_hint),
+        checked = showDownloadButtons,
+        onToggle = { onShowDownloadButtonsChange(!showDownloadButtons) },
+        enabled = showDownloadButtonsEnabled
+    )
     if (profile != null) {
         SettingsSectionLabel(stringResource(R.string.dls_where))
         DownloadPlaces(profile, remember { FocusRequester() }, row)

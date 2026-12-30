@@ -93,7 +93,7 @@ class DiscoverMoodAiTest {
         val mixes = mockk<DiscoverReadyMixBuilder>()
         coEvery { mixes.moodCandidates(any(), any()) } returns (1..8).map { DiscoverPick(tmdbId = 100 + it, tv = true, name = "Show $it") }
         val profiles = mockk<ProfileManager> { every { activeProfileId } returns MutableStateFlow(2) }
-        return Parts(store, finder, service, mixes, DiscoverMoodCheck(store, dagger.Lazy { finder }, dagger.Lazy { service }, profiles, dagger.Lazy { mixes }))
+        return Parts(store, finder, service, mixes, DiscoverMoodCheck(store, dagger.Lazy { finder }, dagger.Lazy { service }, profiles, dagger.Lazy { mixes }).apply { pauseMs = 1 })
     }
 
     private val everyMood = DiscoverMood.entries.filter { it.sliceId != null }.map { it.code } + "doc" +

@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">播放 Webhook</string>
     <string name="webhook_summary">将播放事件发送到 Home Assistant 或其他自动化服务。</string>
-    <string name="webhook_local">仅在此电视上。适用于所有个人资料。请使用可信地址。</string>
+    <string name="webhook_local">仅在此设备上。适用于所有个人资料。请使用可信地址。</string>
     <string name="webhook_enable">发送播放事件</string>
     <string name="webhook_privacy">会分享标题、播放时间和部分章节信息。清除网址即可断开。</string>
     <string name="webhook_url">Webhook 网址</string>
     <string name="webhook_prompt">输入你的私有 Webhook 网址</string>
-    <string name="webhook_configured">已保存在此电视上。选择即可替换或清除。</string>
+    <string name="webhook_configured">已保存在此设备上。选择即可替换或清除。</string>
     <string name="webhook_invalid">请使用 HTTPS 或本地 HTTP 地址，例如 http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">电影</string>
     <string name="webhook_episodes">剧集单集</string>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Får %1$s spela på den här TV:n?</string>
+    <string name="tv_link_ask_text">Den kan starta videor här och vara din fjärrkontroll. Kontrollera att den också visar den här siffran.</string>
+    <string name="tv_link_allow">Tillåt</string>
+    <string name="tv_link_play_on_tv">Spela på TV</string>
+    <string name="tv_link_choose_allow">Välj Tillåt på TV:n. Den visar också den här siffran.</string>
+    <string name="tv_link_playing_on">Spelas på %1$s</string>
+    <string name="tv_link_connect_to">Anslut till %1$s</string>
+    <string name="tv_link_connected_to">Ansluten till %1$s</string>
+    <string name="tv_link_denied">%1$s tillät inte den här telefonen.</string>
+    <string name="tv_link_not_open">Öppna Nuvio Launcher på %1$s och försök igen.</string>
+    <string name="tv_link_no_answer">%1$s svarar inte.</string>
+    <string name="tv_link_other_app">En annan app är öppen på TV:n. Hem tar tillbaka Nuvio.</string>
+    <string name="tv_link_up">Upp</string>
+    <string name="tv_link_down">Ned</string>
+    <string name="tv_link_left">Vänster</string>
+    <string name="tv_link_right">Höger</string>
+    <string name="tv_link_rewind">Spola tillbaka</string>
+    <string name="tv_link_forward">Spola framåt</string>
+    <string name="tv_link_found_title">%1$s är i närheten</string>
+    <string name="tv_link_found_text">Spela på den härifrån, eller använd den här telefonen som fjärrkontroll.</string>
+    <string name="tv_link_remote">Fjärrkontroll</string>
+    <string name="tv_link_add_songs">Lägg till låtar</string>
+    <string name="tv_link_watch_on_phone">Titta på mobilen</string>
+    <string name="tv_link_open_on_phone">Öppna Nuvio på mobilen och försök igen.</string>
+    <string name="tv_link_party_open">Låt gäster lägga till låtar</string>
+    <string name="tv_link_party_ask">Godkänn låtar först</string>
+    <string name="tv_link_switch">Byt TV</string>
+    <string name="tv_link_not_listed">Ser du inte din TV? Öppna Nuvio Launcher på den.</string>
+    <string name="tv_link_asleep">%1$s är i viloläge. Tryck på valfri knapp för att väcka den.</string>
+    <string name="tv_link_box_start">Styr andra appar</string>
+    <string name="tv_link_box_code">Skriv koden som visas på TV:n.</string>
+    <string name="tv_link_box_wrong">Det är inte koden på TV:n. Försök igen.</string>
+    <string name="tv_link_dont_allow">Tillåt inte</string>
+    <string name="tv_link_not_now">Ingen svarade på %1$s. Välj den för att fråga igen.</string>
+    <string name="tv_link_bar">Rad för TV-anslutning</string>
+    <string name="tv_link_bar_sub">Längst ned på skärmen när en TV finns i närheten. När den är av finns ”Spela på TV” under Mer.</string>
+    <string name="tv_link_bar_hidden">”Spela på TV” finns nu under Mer. Du får tillbaka raden i Inställningar › Menyrad.</string>
+</resources>

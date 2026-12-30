@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Režim pozadine</string>
+    <string name="layout_background_mode_sub">Izaberi kako slika boji stranicu iza sebe.</string>
+    <string name="layout_background_mode_normal">Normalno</string>
+    <string name="layout_background_mode_normal_desc">Pozadina same teme.</string>
+    <string name="layout_background_mode_cinematic">Bioskopski</string>
+    <string name="layout_background_mode_cinematic_desc">Meka, zamućena verzija slike ispunjava stranicu.</string>
+    <string name="layout_background_mode_dominant_color">Dominantna boja</string>
+    <string name="layout_background_mode_dominant_color_desc">Stranica preuzima glavnu boju slike.</string>
+    <string name="layout_modern_sidebar_glass_sub">Izaberi kako bočna traka izgleda preko stranice.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Neprovidno, bez zamućenja.</string>
+    <string name="layout_modern_sidebar_glass_dark">Tamno staklo</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Zamućuje i zatamnjuje stranicu iza bočne trake.</string>
+    <string name="layout_modern_sidebar_glass_light">Svetlo staklo</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Svetlije staklo koje više otkriva stranicu.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Pozadina početne</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Pozadina stranice naslova</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Staklo bočne trake</string>
+</resources>

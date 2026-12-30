@@ -10,4 +10,7 @@
     <string name="pip_size_small">Küçük</string>
     <string name="pip_size_medium">Orta</string>
     <string name="pip_size_large">Büyük</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Videodan çıktığında oynayan video küçük bir pencereye geçer ya da yalnızca düğmesiyle.</string>
+    <string name="pip_mode_button">Yalnızca Düğmeyle</string>
 </resources>

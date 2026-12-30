@@ -234,7 +234,26 @@ private fun PlayerRuntimeController.findStrictMatchingTrackIndex(
     }
     if (nameContainsIndex >= 0) return nameContainsIndex
 
-    return -1
+    return sameNameOtherFormatIndex(tracks, target)
+}
+
+/** The format our own audio names end with: "English (E-AC-3 · Dolby Atmos 5.1)". Subtitles have none. */
+private val TRACK_FORMAT = Regex("\\s*\\((?:e-ac-3|truehd|dts)[^()]*\\)$")
+
+/**
+ * The audio track with [target]'s name and language in another format: one episode has Atmos and the next doesn't, or the
+ * choice was saved before the format was read from the sound itself. Of several, the one with the same id.
+ */
+internal fun sameNameOtherFormatIndex(tracks: List<TrackInfo>, target: PlayerRuntimeController.RememberedTrackSelection): Int {
+    fun clean(value: String?) = value?.trim()?.lowercase()?.replace(Regex("\\s+"), " ").orEmpty()
+    val saved = clean(target.name)
+    if (!TRACK_FORMAT.containsMatchIn(saved)) return -1
+    val same = tracks.indices.filter {
+        val name = clean(tracks[it].name)
+        TRACK_FORMAT.containsMatchIn(name) && TRACK_FORMAT.replace(name, "") == TRACK_FORMAT.replace(saved, "") &&
+            (target.language.isNullOrBlank() || clean(tracks[it].language) == clean(target.language))
+    }
+    return same.firstOrNull { target.trackId != null && tracks[it].trackId == target.trackId } ?: same.firstOrNull() ?: -1
 }
 
 private fun PlayerRuntimeController.findLanguageFallbackTrackIndex(

@@ -5,6 +5,7 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DebridStreamFormatter
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.network.SharedHttp
 import com.nuvio.tv.core.plugin.absoluteAnimeEpisodeNumber
 import com.nuvio.tv.core.streams.StreamRankingProfile
 import com.nuvio.tv.core.tmdb.TmdbService
@@ -92,7 +93,7 @@ class NewznabClient internal constructor(
 
     // API keys are in query strings: use a dedicated client without URL logging,
     // Sentry breadcrumbs or a disk response cache.
-    private val client = OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS)
+    private val client = SharedHttp.builder().connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(20, TimeUnit.SECONDS).callTimeout(UsenetIndexer.DEFAULT_TIMEOUT_SECONDS.toLong(), TimeUnit.SECONDS).build()
     /** By timeout in seconds; they share [client]'s connections. */
     private val timedClients = ConcurrentHashMap<Int, OkHttpClient>()

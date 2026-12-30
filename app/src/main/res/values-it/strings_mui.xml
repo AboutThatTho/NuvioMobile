@@ -81,6 +81,9 @@
     <string name="mui_leagues">Campionati</string>
     <string name="mui_follow_more">Segui altro</string>
     <string name="mui_sports_card_design">Design delle schede partita</string>
+    <string name="mui_sports_card_fade">Dissolvenza</string>
+    <string name="mui_sports_card_stacked">Impilata</string>
+    <string name="mui_sports_card_tiles">Riquadri</string>
     <string name="mui_sports_card_design_hint">L\'aspetto delle schede partita nella pagina Sport</string>
     <string name="mui_sports_card_gradient">Sfumatura</string>
     <string name="mui_sports_card_split">Diviso</string>

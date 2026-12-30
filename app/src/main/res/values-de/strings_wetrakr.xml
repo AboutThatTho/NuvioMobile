@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">"Verlauf und Wiedergabefortschritt geräteübergreifend synchronisieren"</string>
+    <string name="wetrakr_connected_as">"Verbunden als %1$s"</string>
+    <string name="wetrakr_account_fallback">"WeTrakr-Nutzer"</string>
+    <string name="wetrakr_awaiting_instruction">"Scanne den QR-Code oder gib diesen Code unter der Adresse unten ein."</string>
+    <string name="wetrakr_qr_description">"QR-Code zum Verbinden deines WeTrakr-Kontos"</string>
+    <string name="wetrakr_disconnect_title">"WeTrakr trennen?"</string>
+    <string name="wetrakr_disconnect_subtitle">"Keine Updates mehr aus diesem Profil senden. Dein WeTrakr-Verlauf bleibt erhalten."</string>
+    <string name="wetrakr_missing_client">"WeTrakr ist in dieser Version nicht verfügbar."</string>
+    <string name="wetrakr_access_denied">"Verbindung wurde abgelehnt. Versuch es erneut."</string>
+    <string name="wetrakr_rate_limited">"Das Anfragelimit von WeTrakr ist erreicht. Der Sync geht nach dem Zurücksetzen weiter."</string>
+    <string name="wetrakr_error_code_expired">"WeTrakr-Code abgelaufen. Starte erneut."</string>
+    <string name="wetrakr_error_authorization_revoked">"WeTrakr-Freigabe widerrufen. Verbinde erneut."</string>
+    <string name="wetrakr_error_network">"WeTrakr nicht erreichbar. Versuch es erneut."</string>
+</resources>

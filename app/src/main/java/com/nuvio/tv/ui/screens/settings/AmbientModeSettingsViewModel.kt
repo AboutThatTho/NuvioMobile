@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.data.local.AmbientModeDataStore
 import com.nuvio.tv.domain.model.AmbientModeSettings
+import com.nuvio.tv.domain.model.AmbientArtworkSource
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.ui.screens.ambient.AmbientCatalog
@@ -54,6 +55,18 @@ class AmbientModeSettingsViewModel @Inject constructor(
 
     fun setShowDuringMusic(enabled: Boolean) {
         viewModelScope.launch { dataStore.setShowDuringMusic(enabled) }
+    }
+
+    fun setArtworkFrom(sources: List<AmbientArtworkSource>) {
+        viewModelScope.launch { dataStore.setArtworkFrom(sources) }
+    }
+
+    fun setAllowTvSleep(allow: Boolean) {
+        viewModelScope.launch { dataStore.setAllowTvSleep(allow) }
+    }
+
+    fun setSlideHoldSeconds(seconds: Int) {
+        viewModelScope.launch { dataStore.setSlideHoldSeconds(seconds) }
     }
 
     fun setUsePhotos(enabled: Boolean) {

@@ -10,4 +10,7 @@
     <string name="pip_size_small">Klein</string>
     <string name="pip_size_medium">Middel</string>
     <string name="pip_size_large">Groot</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Een spelende video gaat naar een klein venster als je hem verlaat, of alleen met zijn knop.</string>
+    <string name="pip_mode_button">Alleen met de knop</string>
 </resources>

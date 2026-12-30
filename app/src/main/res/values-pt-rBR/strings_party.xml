@@ -74,5 +74,4 @@
     <string name="party_invite_scan">Escaneie com o celular para entrar</string>
     <string name="party_invite_share">Ou compartilhe o código. Seus amigos podem digitá-lo em Assistir juntos, em qualquer app do Nuvio.</string>
     <string name="party_invite_qr">QR Code de convite para a sessão</string>
-    <string name="party_phone_chat_note">Para conversar, abra Assistir juntos no celular usando este perfil.</string>
 </resources>

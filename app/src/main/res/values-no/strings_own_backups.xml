@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Reservekanaler</string>
+    <string name="own_backups_hint">Legg til dine egne, eller fjern et feil treff</string>
+    <string name="own_backups_add">Legg til reservekanal</string>
+    <string name="own_backups_added">Lagt til av deg</string>
+    <string name="own_backups_automatic">Funnet etter navn</string>
+    <string name="own_backups_not_same">Ikke samme kanal</string>
+    <string name="own_backups_remove">Velg for å fjerne den</string>
+    <string name="own_backups_wrong">Velg hvis det ikke er samme kanal</string>
+    <string name="own_backups_restore">Velg for å bruke den igjen</string>
+    <string name="own_backups_search_hint">Kanalnavn, gruppe eller spilleliste</string>
+    <string name="own_backups_looking">Finner de nærmeste navnene…</string>
+    <string name="own_backups_none">Fant ingen kanaler</string>
+</resources>

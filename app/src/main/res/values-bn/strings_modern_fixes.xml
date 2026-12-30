@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">গ্রুপের আইকন</string>
     <string name="mui_set_group_icons">গ্রুপের আইকন</string>
     <string name="mui_set_group_icons_summary">নতুন চেহারায় প্রতিটি গ্রুপের সামনে পতাকা বা আইকন।</string>
-    <string name="sharing_f_live_open_live_tv_tab">লাইভ টিভি যে ট্যাবে খোলে</string>
-    <string name="mui_set_open_tab">লাইভ টিভি এই ট্যাবে খুলুন</string>
+    <string name="mui_set_open_tab">শুরুর পৃষ্ঠা</string>
     <string name="mui_set_open_tab_summary">নতুন চেহারা যে ট্যাবে খোলে: গাইড, চ্যানেল তালিকা, বা শেষবার যেটি ব্যবহার করেছেন।</string>
     <string name="mui_set_open_tab_last">শেষবার ব্যবহৃত</string>
     <string name="mui_groups">গ্রুপ</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">গ্রুপ, চ্যানেল, গাইড ও চেহারা</string>
     <string name="mui_disp_tab_groups">গ্রুপ ও চ্যানেল</string>
     <string name="mui_disp_tab_look">চেহারা ও ফিল্টার</string>
-    <string name="mui_disp_open_group">এই গ্রুপে খুলুন</string>
+    <string name="mui_disp_open_group">শুরুর গ্রুপ</string>
     <string name="mui_disp_group_list">গ্রুপ তালিকা</string>
     <string name="mui_disp_both_tabs">দুটি ট্যাবেই</string>
     <string name="mui_disp_group_icons_note">বাঁদিকে পতাকা ও আইকন</string>

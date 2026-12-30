@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtrare și sortare</string>
+    <string name="stream_filter_clear">Șterge filtrele</string>
+    <string name="stream_filter_words">Cuvinte cheie</string>
+    <string name="stream_filter_add_word">Adaugă cuvânt cheie</string>
+    <string name="stream_filter_words_hint">Cuvinte din numele unei surse, cum ar fi Extended sau Upscaled.</string>
+    <string name="stream_filter_words_remove">Ține apăsat un cuvânt cheie pentru a-l elimina.</string>
+    <string name="stream_filter_no_match">Nicio sursă nu corespunde filtrelor.</string>
+    <string name="stream_filter_words_shared">Cuvinte cheie pentru lista de surse</string>
+</resources>

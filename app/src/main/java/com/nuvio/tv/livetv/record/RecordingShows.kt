@@ -250,7 +250,9 @@ internal fun RecordedShowPage(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 // Same height as the Episodes line across, so the thumbnail lines up with the first episode.
-                Box(Modifier.besideMenuPill(32.dp).height(HEADER_LINE), contentAlignment = Alignment.CenterStart) {
+                val back = com.nuvio.tv.mobile.backInTitle()
+                Row(Modifier.besideMenuPill(32.dp).then(if (back) Modifier else Modifier.height(HEADER_LINE)), verticalAlignment = Alignment.CenterVertically) {
+                    if (back) com.nuvio.tv.mobile.MobileTitleBack()
                     LiveText(stringResource(R.string.iptv_recordings_breadcrumb, show.title), size = LiveType.Body, color = colors.TextSecondary)
                 }
                 ArtThumb(

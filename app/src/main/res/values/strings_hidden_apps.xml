@@ -7,9 +7,9 @@
     <string name="hidden_apps_place_home">Home row</string>
     <string name="hidden_apps_place_page">Apps page</string>
     <string name="hidden_apps_place_gear">Quick Settings</string>
-    <string name="hidden_apps_show_everywhere">Show everywhere</string>
-    <string name="hidden_apps_show_home">Show on the Home row</string>
-    <string name="hidden_apps_show_page">Show on the Apps page</string>
+    <string name="hidden_apps_show_everywhere">Show Everywhere</string>
+    <string name="hidden_apps_show_home">Show on the Home Row</string>
+    <string name="hidden_apps_show_page">Show on the Apps Page</string>
     <string name="hidden_apps_show_gear">Show in Quick Settings</string>
     <string name="app_action_hide_from_gear">Hide from Quick Settings</string>
 </resources>

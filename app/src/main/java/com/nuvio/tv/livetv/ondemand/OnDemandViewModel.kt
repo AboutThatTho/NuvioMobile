@@ -223,6 +223,8 @@ class OnDemandViewModel @Inject constructor(
     internal val homeReadFailures = HashMap<String, Int>()
     internal val homeReadGate = kotlinx.coroutines.sync.Semaphore(2)
     @Volatile internal var homeFocusRow: String? = null
+    /** The last row on screen while the page is scrolled by finger ([homeFocusRow] is then the first); null with a remote. */
+    @Volatile internal var homeLastShownRow: String? = null
     @Volatile internal var homeActive = false
     internal val homeRowVersions = ConcurrentHashMap<String, Long>()
     internal val homeMetadataClock = java.util.concurrent.atomic.AtomicLong()
@@ -363,6 +365,7 @@ class OnDemandViewModel @Inject constructor(
                 // unchanged re-entry keeps every prefix and focus snapshot intact.
                 homeFocusRow = if (tidyOn) shownGroups.firstOrNull()?.uid
                     else visible.firstOrNull { it.kind == OnDemandHomeTab.last }?.uid ?: visible.firstOrNull()?.uid
+                homeLastShownRow = null
                 homeFocusResetRow = homeFocusRow?.takeIf { it in changed }
                 if (homeFocusResetRow == null) resetHomePageFocus()
             }
@@ -392,7 +395,7 @@ class OnDemandViewModel @Inject constructor(
                 tidy = tidyOn, tidyKnown = true, collections = collections, emptyFolders = emptyFolders()), labels)
             if (generation != homeGeneration) return@launch
             // Only a screenful per tab initially. Each completed row is published; more
-            // groups follow the focused row instead of loading hundreds before first paint.
+            // groups follow the focused row (or a finger's scroll) instead of loading hundreds before first paint.
             VodKind.entries.forEach { requestHomeWindow(it, homeFocusRow) }
             warmHomeWorkingSet()
             // Something new came in while this page was worked out: redraw it once now.

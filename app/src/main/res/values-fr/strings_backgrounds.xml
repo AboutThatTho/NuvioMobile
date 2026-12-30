@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Mode d\'arrière-plan</string>
+    <string name="layout_background_mode_sub">Choisissez comment l\'image colore la page derrière elle.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">L\'arrière-plan du thème.</string>
+    <string name="layout_background_mode_cinematic">Cinématographique</string>
+    <string name="layout_background_mode_cinematic_desc">Une version douce et floue de l\'image remplit la page.</string>
+    <string name="layout_background_mode_dominant_color">Couleur dominante</string>
+    <string name="layout_background_mode_dominant_color_desc">La page prend la couleur principale de l\'image.</string>
+    <string name="layout_modern_sidebar_glass_sub">Choisissez l\'aspect de la barre latérale par-dessus la page.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Opaque, sans flou.</string>
+    <string name="layout_modern_sidebar_glass_dark">Verre sombre</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Floute la page derrière la barre latérale et l\'assombrit.</string>
+    <string name="layout_modern_sidebar_glass_light">Verre clair</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Un verre plus lumineux qui laisse mieux voir la page.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Arrière-plan de l\'accueil</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Arrière-plan de la page du titre</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Verre de la barre latérale</string>
+</resources>

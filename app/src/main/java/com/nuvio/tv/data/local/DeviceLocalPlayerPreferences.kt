@@ -10,6 +10,8 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.nuvio.tv.ui.screens.player.AspectMode
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -35,7 +37,8 @@ class DeviceLocalPlayerPreferences @Inject constructor(
     internal val store: DataStore<Preferences> = PreferenceDataStoreFactory.create(
         corruptionHandler = androidx.datastore.core.handlers.ReplaceFileCorruptionHandler {
             androidx.datastore.preferences.core.emptyPreferences()
-        }
+        },
+        scope = CoroutineScope(com.nuvio.tv.core.util.settingsThreads + SupervisorJob())
     ) {
         context.preferencesDataStoreFile("device_local_player_prefs")
     }
@@ -61,7 +64,7 @@ class DeviceLocalPlayerPreferences @Inject constructor(
     }
 
     val transparentLetterbox: Flow<Boolean> = store.data.map { prefs ->
-        prefs[transparentLetterboxKey] ?: false
+        (prefs[transparentLetterboxKey] ?: false) && !com.nuvio.tv.mobile.isPhoneStore(context)
     }
 
     suspend fun setTransparentLetterbox(enabled: Boolean) {

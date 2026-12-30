@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">סינון ומיון</string>
+    <string name="stream_filter_clear">ניקוי מסננים</string>
+    <string name="stream_filter_words">מילות מפתח</string>
+    <string name="stream_filter_add_word">הוספת מילת מפתח</string>
+    <string name="stream_filter_words_hint">מילים בשם המקור, כמו Extended או Upscaled.</string>
+    <string name="stream_filter_words_remove">לחיצה ארוכה על מילת מפתח מסירה אותה.</string>
+    <string name="stream_filter_no_match">אין מקורות שמתאימים למסננים.</string>
+    <string name="stream_filter_words_shared">מילות מפתח לרשימת המקורות</string>
+</resources>

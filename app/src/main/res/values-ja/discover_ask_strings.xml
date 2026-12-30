@@ -96,7 +96,7 @@
     <string name="discover_ai_groq_line">とても高速、無料枠あり、おすすめはやや大まか</string>
     <string name="discover_ai_chatgpt_line">GPT。従量課金、とても安い、おすすめが最も的確</string>
     <string name="discover_ai_claude_line">Anthropic。従量課金</string>
-    <string name="discover_ai_stored_lead">「ディスカバー」はお持ちのキーを使います。キーはこのボックスに暗号化して保存され、アカウントとは同期されません。</string>
+    <string name="discover_ai_stored_lead">「ディスカバー」はお持ちのキーを使います。キーはこのデバイスに暗号化して保存され、アカウントとは同期されません。</string>
     <string name="discover_ai_add_title">%1$sのキーを追加または変更</string>
     <string name="discover_ai_step_1">スマホでこのコードをスキャン</string>
     <string name="discover_ai_step_2">リンクを開いてキーを取得</string>

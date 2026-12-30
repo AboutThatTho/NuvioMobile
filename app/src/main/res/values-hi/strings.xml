@@ -339,7 +339,6 @@
     <string name="layout_modern_sidebar">मॉडर्न साइडबार</string>
     <string name="layout_modern_sidebar_sub">फ्लोटिंग साइडबार नेविगेशन सक्षम करें।</string>
     <string name="layout_modern_sidebar_blur">मॉडर्न साइडबार ब्लर</string>
-    <string name="layout_modern_sidebar_blur_sub">मॉडर्न साइडबार सतहों के लिए ब्लर प्रभाव टॉगल करें।</string>
     <string name="layout_show_hero">हीरो सेक्शन दिखाएँ</string>
     <string name="layout_show_hero_sub">होम के शीर्ष पर हीरो कैरोसेल दिखाएँ।</string>
     <string name="layout_show_discover">सर्च में डिस्कवर दिखाएँ</string>
@@ -350,6 +349,8 @@
     <string name="layout_addon_name_sub">कैटलॉग टाइटल के नीचे सोर्स नाम दिखाएँ।</string>
     <string name="layout_catalog_type">कैटलॉग प्रकार दिखाएँ</string>
     <string name="layout_catalog_type_sub">कैटलॉग नाम के पास प्रकार (मूवी/सीरीज़) दिखाएँ।</string>
+    <string name="layout_collection_item_preview">कलेक्शन आइटम का पूर्वावलोकन</string>
+    <string name="layout_collection_item_preview_sub">जब कलेक्शन में टैब का उपयोग हो, तो ग्रिड के बगल में हाइलाइट किए गए शीर्षक की जानकारी दिखाएं।</string>
     <string name="layout_hide_unreleased">अनरिलीज़ कंटेंट छुपाएँ</string>
     <string name="layout_hide_unreleased_sub">जो मूवी या शो अभी रिलीज़ नहीं हुए हैं उन्हें छुपाएँ।</string>
     <string name="layout_section_detail">डिटेल पेज</string>
@@ -446,7 +447,7 @@
     <!-- TraktScreen -->
     <string name="trakt_description">अपनी वॉचलिस्ट, वॉच प्रोग्रेस, कंटिन्यू वॉचिंग, स्क्रॉबल्स और व्यक्तिगत लिस्ट्स को Trakt के साथ सिंक करें।</string>
     <string name="trakt_connected_as">%1$s के रूप में कनेक्टेड</string>
-    <string name="trakt_awaiting_instruction">trakt.tv/activate पर जाएँ और यह कोड दर्ज करें:</string>
+    <string name="trakt_awaiting_instruction">auth.trakt.tv/activate पर जाएँ और यह कोड दर्ज करें:</string>
     <string name="trakt_waiting_approval">स्वीकृति की प्रतीक्षा हो रही है…</string>
     <string name="qr_login_approved">लॉगिन स्वीकृत। साइन इन पूरा किया जा रहा है…</string>
     <string name="qr_login_pending">आपके फोन पर स्वीकृति की प्रतीक्षा हो रही है…</string>
@@ -479,13 +480,6 @@
     <string name="debug_account_tab_subtitle">सेटिंग्स नेविगेशन में अकाउंट टैब दिखाएँ</string>
     <string name="debug_sync_code_title">सिंक कोड फीचर्स</string>
     <string name="debug_sync_code_subtitle">अकाउंट सेटिंग्स में Generate/Enter Sync Code बटन दिखाएँ</string>
-    <string name="debug_section_account">अकाउंट</string>
-    <string name="debug_manual_signin_title">मैन्युअल साइन इन</string>
-    <string name="debug_manual_signin_subtitle">ईमेल और पासवर्ड से साइन इन करें (Supabase auth)</string>
-    <string name="debug_email_placeholder">ईमेल</string>
-    <string name="debug_password_placeholder">पासवर्ड</string>
-    <string name="debug_signing_in">साइन इन हो रहा है\u2026</string>
-    <string name="debug_sign_in">साइन इन</string>
     <string name="debug_error_dialog_title">प्लेबैक एरर</string>
     <string name="debug_error_dialog_subtitle">प्लेबैक के दौरान एक त्रुटि हुई.\n\nError: टेस्ट सिम्युलेटेड एरर - यह वास्तविक विफलता नहीं है. सोर्स ने HTTP 503 (Service Unavailable) लौटाया.</string>
     <string name="debug_dismiss">बंद करें</string>
@@ -679,7 +673,7 @@
     <string name="auth_qr_scan_instruction">QR स्कैन करें, ब्राउज़र में अनुमति दें, फिर यहाँ लौटें।</string>
     <string name="auth_qr_refresh">QR रीफ्रेश करें</string>
     <string name="auth_qr_continue_without_account">अकाउंट के बिना जारी रखें</string>
-    <string name="auth_qr_connected">आपका अकाउंट इस टीवी से जुड़ा है।</string>
+    <string name="auth_qr_connected">आपका अकाउंट इस डिवाइस से जुड़ा है।</string>
     <string name="auth_qr_synced_data">आपका सिंक किया हुआ डेटा</string>
     <string name="auth_qr_generating">QR बनाया जा रहा है\u2026</string>
     <string name="auth_qr_unavailable">QR उपलब्ध नहीं। फिर से कोशिश करने के लिए रीफ्रेश करें।</string>
@@ -1027,7 +1021,7 @@
     <string name="appearance_launcher_artwork">"लॉन्चर आर्टवर्क"</string>
     <string name="appearance_launcher_artwork_subtitle">"चुनें कि आपके टीवी की होम स्क्रीन पर Nuvio कैसा दिखे"</string>
     <string name="ambient_mode_title">"एंबिएंट मोड"</string>
-    <string name="ambient_mode_subtitle">टीवी खाली रहने पर अपने कैटलॉग का आर्टवर्क या अपनी फ़ोटो दिखाएँ</string>
+    <string name="ambient_mode_subtitle">टीवी निष्क्रिय होने पर फ़िल्मों और टीवी शो की तस्वीरें या अपनी फ़ोटो दिखाएं</string>
     <string name="ambient_mode_enabled_subtitle">"कुछ देर तक रिमोट न चलाने पर स्क्रीन पर बैकड्रॉप दिखाएँ"</string>
     <string name="ambient_mode_timeout">"इतनी देर बाद शुरू"</string>
     <string name="ambient_mode_timeout_subtitle">"एंबिएंट मोड शुरू होने से पहले कितनी देर रुकें"</string>
@@ -1041,6 +1035,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"अधिकतम 3 कैटलॉग चुनें"</string>
     <string name="ambient_mode_catalogs_default">"हीरो जैसा"</string>
     <string name="ambient_mode_catalogs_count">"%2$d में से %1$d"</string>
+    <string name="ambient_allow_tv_sleep">टीवी को स्लीप मोड में जाने दें</string>
+    <string name="ambient_allow_tv_sleep_subtitle">टीवी के सामान्य स्क्रीनसेवर और स्टैंडबाय टाइमर का उपयोग करें</string>
+    <string name="ambient_slide_duration">हर बैकग्राउंड दिखाने की अवधि</string>
+    <string name="ambient_slide_duration_subtitle">धीरे-धीरे गायब होने से पहले हर बैकग्राउंड कितनी देर स्क्रीन पर रहेगा</string>
+    <string name="ambient_slide_seconds">"%1$d से"</string>
+    <string name="ambient_artwork_from">तस्वीरों के स्रोत</string>
+    <string name="ambient_artwork_from_subtitle">फ़िल्मों और टीवी शो की तस्वीरें कहाँ से आएँ। आप एक से ज़्यादा चुन सकते हैं।</string>
+    <string name="ambient_include_catalogs">कैटलॉग की तस्वीरें</string>
+    <string name="ambient_continue_watching">देखना जारी रखें की तस्वीरें</string>
+    <string name="ambient_watchlist">वॉचलिस्ट की तस्वीरें</string>
+    <string name="ambient_tmdb_movies">TMDB की ट्रेंडिंग फ़िल्में</string>
+    <string name="ambient_tmdb_tv">TMDB के ट्रेंडिंग टीवी शो</string>
     <string name="appearance_app_icon_and_banner">"ऐप आइकन और बैनर"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"ऐप आइकन और बैनर बदलें"</string>
     <string name="appearance_app_icon_picker_title">"ऐप आइकन और बैनर चुनें"</string>
@@ -1496,7 +1502,7 @@
     <string name="sub_font_serif">"सेरिफ़"</string>
     <string name="sub_font_mono">"मोनोस्पेस"</string>
     <string name="sub_font_import">"फ़ोन से इंपोर्ट करें"</string>
-    <string name="sub_font_import_desc">"10 MB तक का .ttf या .otf फ़ॉन्ट जोड़ें। इंपोर्ट किए फ़ॉन्ट इसी टीवी पर रहते हैं।"</string>
+    <string name="sub_font_import_desc">"10 MB तक का .ttf या .otf फ़ॉन्ट जोड़ें। इंपोर्ट किए फ़ॉन्ट इसी डिवाइस पर रहते हैं।"</string>
     <string name="sub_font_import_qr">".ttf या .otf फ़ॉन्ट जोड़ने के लिए फ़ोन से स्कैन करें"</string>
     <string name="sub_font_missing">"इस डिवाइस पर फ़ॉन्ट उपलब्ध नहीं। डिफ़ॉल्ट फ़ॉन्ट इस्तेमाल हो रहा है।"</string>
     <string name="sub_font_remove">"%1$s हटाएँ"</string>
@@ -1863,7 +1869,6 @@
     <string name="qr_login_start_failed">"QR लॉगिन शुरू नहीं हो सका"</string>
     <string name="qr_login_signing_in">"आपको साइन इन किया जा रहा है…"</string>
     <string name="qr_login_success">"साइन इन हो गया"</string>
-    <string name="debug_signin_success">"साइन इन हो गया"</string>
     <string name="qr_login_exchange_failed">"QR साइन इन पूरा नहीं हो सका"</string>
     <string name="trakt_watch_progress_title">"देखने की प्रोग्रेस"</string>
     <string name="trakt_watch_progress_dialog_title">"देखने की प्रोग्रेस"</string>
@@ -2245,7 +2250,6 @@
     <string name="library_status_completed">"पूरे हुए"</string>
     <string name="library_status_dropped">"छोड़े हुए"</string>
     <string name="library_syncing_library">"लाइब्रेरी सिंक हो रही है\u2026"</string>
-    <string name="library_empty_title">"दिखाने के लिए कोई आइटम नहीं"</string>
     <string name="library_empty_local_hint">"फ़िल्टर बदलें या यहाँ देखने के लिए पसंदीदा सेव करना शुरू करें"</string>
     <string name="library_empty_trakt_hint">"फ़िल्टर बदलें या वॉचलिस्ट अथवा सूचियों में आइटम जोड़ने के लिए विवरण में + इस्तेमाल करें"</string>
     <string name="library_empty_simkl_hint">"फ़िल्टर बदलें या किसी Simkl स्थिति में आइटम जोड़ने के लिए विवरण में + इस्तेमाल करें"</string>
@@ -2404,7 +2408,7 @@
     <string name="trakt_error_request_failed">"Trakt अनुरोध विफल"</string>
     <string name="trakt_error_list_not_found_or_private">"Trakt सूची नहीं मिली या सार्वजनिक नहीं है"</string>
     <string name="trakt_error_rate_limit_reached">"Trakt की अनुरोध सीमा पूरी हुई"</string>
-    <string name="trakt_status_enter_activation_code">"trakt.tv/activate पर कोड डालें"</string>
+    <string name="trakt_status_enter_activation_code">"auth.trakt.tv/activate पर कोड डालें"</string>
     <string name="trakt_status_syncing">"सिंक हो रहा है..."</string>
     <string name="trakt_status_sync_completed">"सिंक पूरा हुआ"</string>
     <string name="trakt_status_disconnected">"Trakt से डिस्कनेक्ट हुआ"</string>
@@ -3191,14 +3195,14 @@
     <string name="debrid_stream_min_quality_title">"न्यूनतम क्वालिटी"</string>
     <string name="player_mark_link_not_working">"डेड लिंक मार्क करें"</string>
     <string name="player_mark_dead_title">"डेड लिंक मार्क करें?"</string>
-    <string name="player_mark_dead_message">"यह लिंक इस टीवी पर डेड मार्क होगा। यह सोर्स सूची से हट जाएगा और आगे सबसे अच्छी क्वालिटी वाला ऑटो-प्ले इसे छोड़ देगा। इस टीवी पर इसे वापस नहीं किया जा सकता।"</string>
+    <string name="player_mark_dead_message">"यह लिंक इस डिवाइस पर डेड मार्क होगा। यह सोर्स सूची से हट जाएगा और आगे सबसे अच्छी क्वालिटी वाला ऑटो-प्ले इसे छोड़ देगा। इस डिवाइस पर इसे वापस नहीं किया जा सकता।"</string>
     <string name="player_mark_dead_confirm">"डेड मार्क करें"</string>
     <string name="dead_link_title">"यह लिंक काम नहीं कर रहा"</string>
     <string name="dead_link_body">"यह वीडियो टाइटल के हिसाब से बहुत छोटा है, इसलिए यह प्लेसहोल्डर लगता है। इसे दोबारा नहीं चुना जाएगा।"</string>
     <string name="dead_link_play_next_best">"अगला सबसे अच्छा चलाएँ"</string>
     <string name="dead_link_keep_watching">"देखते रहें"</string>
     <string name="stream_play_best">सबसे अच्छा सोर्स  ·  %1$s</string>
-    <string name="stream_picked_for_tv">इस टीवी के लिए चुना गया: %1$s चलाता है</string>
+    <string name="stream_picked_for_tv">इस डिवाइस के लिए चुना गया: %1$s चलाता है</string>
     <string name="stream_picked_speed">%1$s · इंटरनेट लगभग %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">1080p तक</string>
     <string name="stream_picked_and">%1$s और %2$s</string>
@@ -3210,8 +3214,6 @@
     <string name="cw_dialog_not_today_desc">कल फिर होम पर दिखेगा।</string>
     <string name="search_still_searching">अभी भी खोज जारी है…</string>
     <string name="search_looking_on_demand">आपकी On Demand फ़िल्में और सीरीज़ देखी जा रही हैं</string>
-    <string name="auth_qr_or">या</string>
-    <string name="auth_qr_sign_in_link">लिंक से साइन इन करें</string>
     <string name="player_no_previous_video">कोई पिछला वीडियो नहीं</string>
     <string name="player_no_next_video">कोई अगला वीडियो नहीं</string>
     <string name="setup_adb_connect_intro">डेवलपर विकल्प → वायरलेस डीबगिंग → पेयरिंग कोड से डिवाइस पेयर करें में दिया पेयरिंग पता और कोड इस्तेमाल करें, फिर वायरलेस डीबगिंग की मुख्य स्क्रीन वाले पते से कनेक्ट करें (उसका पोर्ट अलग है)। नीचे PORT की जगह वह कनेक्शन पोर्ट लिखें।</string>
@@ -3225,4 +3227,8 @@
     <string name="subtitle_on">चालू</string>
     <string name="livetv_guide_filter_unknown_help">भाषा लेबल रहित फ़ीड दिखाने के लिए चैनल फ़िल्टर में \'अज्ञात भाषाएँ शामिल करें\' चालू करें।</string>
     <string name="settings_integrations_subtitle">आपके ट्रैकिंग खाते और वे सेवाएँ जिनके साथ Nuvio काम करता है</string>
+    <string name="playback_recognize_openings">आवाज़ से ओपनिंग पहचानें</string>
+    <string name="playback_recognize_openings_sub">आप जो फ़ाइल चलाते हैं उसमें संगीत से ओपनिंग ढूँढता है, सीज़न के एपिसोड की आपस में और GitHub के खुले डेटाबेस nuvio-openings से तुलना करके। आवाज़ इस डिवाइस से बाहर कभी नहीं जाती।</string>
+    <string name="playback_share_openings">मिली ओपनिंग शेयर करें</string>
+    <string name="playback_share_openings_sub">समय और ओपनिंग का फ़िंगरप्रिंट उस सार्वजनिक डेटाबेस को भेजता है, साथ में एपिसोड और फ़ाइल का आकार, अवधि और हैश किया हुआ नाम। आपके या आपके ऐड-ऑन के बारे में कुछ नहीं।</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Kanalet rezervë</string>
+    <string name="own_backups_hint">Shto të tuat ose hiq një përputhje të gabuar</string>
+    <string name="own_backups_add">Shto kanal rezervë</string>
+    <string name="own_backups_added">Shtuar nga ti</string>
+    <string name="own_backups_automatic">Gjetur sipas emrit</string>
+    <string name="own_backups_not_same">Nuk është i njëjti kanal</string>
+    <string name="own_backups_remove">Zgjidhe për ta hequr</string>
+    <string name="own_backups_wrong">Zgjidhe nëse nuk është i njëjti kanal</string>
+    <string name="own_backups_restore">Zgjidhe për ta përdorur sërish</string>
+    <string name="own_backups_search_hint">Emri i kanalit, grupi ose lista</string>
+    <string name="own_backups_looking">Po kërkohen emrat më të afërt…</string>
+    <string name="own_backups_none">Nuk u gjet asnjë kanal</string>
+</resources>

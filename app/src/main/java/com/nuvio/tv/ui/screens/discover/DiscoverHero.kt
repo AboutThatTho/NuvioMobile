@@ -3,6 +3,9 @@
 package com.nuvio.tv.ui.screens.discover
 
 import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.discover.discoverRatingLabelRes
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.ui.screens.home.rememberHeroAccent
 import com.nuvio.tv.ui.screens.home.heroRateMotion
@@ -24,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -91,7 +95,9 @@ internal fun DiscoverHeroBlock(
     var inLibrary by remember(pick.key) { mutableStateOf(false) }
     var choosingChannel by remember(pick.key) { mutableStateOf(false) }
     LaunchedEffect(pick.key) { inLibrary = controller.isInLibrary(preview) }
-    DiscoverHeroFit(NuvioTheme.spacing.sm) {
+    // A phone held sideways has the least height: its lines stand closer, or the buttons' names touch the tabs under them.
+    val low = com.nuvio.tv.mobile.rememberSidewaysPhone()
+    DiscoverHeroFit(if (low) NuvioTheme.spacing.xs else NuvioTheme.spacing.sm) {
         val art = pick.backdrop ?: pick.poster
         kind?.let { DiscoverArtLabel(it, art, Modifier.layoutId(HERO_KIND).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))) }
         DiscoverHeroLogo(logo, pick.name, if (compact) LOGO_SMALL else LOGO_TALL)
@@ -124,7 +130,10 @@ internal fun DiscoverHeroBlock(
                 onClick = { scope.launch { inLibrary = controller.toggleLibraryOf(preview) } },
                 modifier = focus("hero_library")
             ) { DiscoverCircleIcon(if (inLibrary) Icons.Default.Check else Icons.Default.Add) }
-            if (ratingsOn) key(pick.key) { DiscoverHeroRate(rating, onRate, focus("hero_rate")) }
+            if (ratingsOn) key(pick.key) {
+                if (com.nuvio.tv.mobile.rememberIsCompact()) DiscoverHeroRateMenu(rating, onRate, focus("hero_rate"))
+                else DiscoverHeroRate(rating, onRate, focus("hero_rate"))
+            }
             // A channel plays episodes, so a film has nothing to add to one.
             if (DiscoverMixes.available && DiscoverMixes.canHold(preview.apiType)) {
                 MenuButton({ choosingChannel = true }) { place, open ->
@@ -132,6 +141,29 @@ internal fun DiscoverHeroBlock(
                 }
                 if (choosingChannel) DiscoverAddToMixDialog(preview, onDismiss = { choosingChannel = false }, onDone = { choosingChannel = false })
             }
+        }
+    }
+}
+
+/** Rate on a phone or an upright tablet, where its three choices don't fit in the row of buttons: they drop down from it. */
+@Composable
+private fun DiscoverHeroRateMenu(rating: DiscoverRating?, onRate: (DiscoverRating?) -> Unit, button: Modifier) {
+    var open by remember { mutableStateOf(false) }
+    MenuButton({ open = true }) { place, press ->
+        DiscoverCircle(stringResource(R.string.discover_rate), press, button, place = place) { DiscoverRatingIcon(rating, ICON) }
+    }
+    if (open) NuvioMenuDialog(title = stringResource(R.string.discover_rate), onDismiss = { open = false }) {
+        DiscoverRating.entries.forEach { choice ->
+            NuvioMenuRow(
+                stringResource(discoverRatingLabelRes(choice)),
+                onClick = {
+                    onRate(choice.takeIf { it != rating })
+                    open = false
+                },
+                value = "✓".takeIf { choice == rating },
+                // As wide as Love's two thumbs, so the names line up.
+                leading = { Box(Modifier.width(ICON * 1.32f)) { DiscoverRatingIcon(choice, ICON) } }
+            )
         }
     }
 }
@@ -188,7 +220,7 @@ private fun DiscoverHeroRate(rating: DiscoverRating?, onRate: (DiscoverRating?) 
 @Composable
 internal fun DiscoverHeroActions(buttons: @Composable RowScope.() -> Unit) {
     Row(
-        modifier = Modifier.padding(top = NuvioTheme.spacing.xs).discoverRowBounds(),
+        modifier = Modifier.padding(top = if (com.nuvio.tv.mobile.rememberSidewaysPhone()) NuvioTheme.spacing.none else NuvioTheme.spacing.xs).discoverRowBounds(),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl),
         content = buttons
     )
@@ -208,24 +240,34 @@ internal const val DISCOVER_FOCUS_PLAY = "hero_play"
 internal const val HERO_KIND = "hero_kind"
 internal const val HERO_REASON = "hero_reason"
 internal const val HERO_OVERVIEW = "hero_overview"
+internal const val HERO_LOGO = "hero_logo"
+/** The smallest a short page makes the title's logo. */
+internal val LOGO_LEAST = 28.dp
 private val ICON = 20.dp
 
-/** The hero's lines top to bottom. When they are taller than the room above the rows, the overview, the reason and then the list label step aside. */
+/** The hero's lines top to bottom. When they are taller than the room above the rows, the overview, the reason and then the list label step aside, and then the logo gets smaller. */
 @Composable
 internal fun DiscoverHeroFit(spacing: Dp, content: @Composable () -> Unit) {
     Layout(content) { measurables, constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0, maxHeight = Constraints.Infinity)
         val gap = spacing.roundToPx()
-        var rows = measurables.map { it.layoutId to it.measure(loose) }
-        fun height() = rows.sumOf { it.second.height } + gap * (rows.size - 1).coerceAtLeast(0)
+        // The logo is measured last: on a short page it takes what the other lines leave, down to [LOGO_LEAST].
+        val logo = measurables.firstOrNull { it.layoutId == HERO_LOGO }
+        val logoFull = logo?.maxIntrinsicHeight(loose.maxWidth) ?: 0
+        var rows = measurables.map { it.layoutId to if (it === logo) null else it.measure(loose) }
+        fun others() = rows.sumOf { it.second?.height ?: 0 } + gap * (rows.size - 1).coerceAtLeast(0)
+        fun height() = others() + logoFull
         for (drop in listOf(HERO_OVERVIEW, HERO_REASON, HERO_KIND)) {
             if (!constraints.hasBoundedHeight || height() <= constraints.maxHeight) break
             rows = rows.filterNot { it.first == drop }
         }
-        val width = (rows.maxOfOrNull { it.second.width } ?: 0).coerceIn(constraints.minWidth, constraints.maxWidth)
-        layout(width, height().coerceIn(constraints.minHeight, constraints.maxHeight)) {
+        val logoRoom = if (constraints.hasBoundedHeight) (constraints.maxHeight - others()).coerceIn(minOf(LOGO_LEAST.roundToPx(), logoFull), logoFull) else logoFull
+        val placed = rows.mapNotNull { (_, row) -> row ?: logo?.measure(loose.copy(maxHeight = logoRoom)) }
+        val height = placed.sumOf { it.height } + gap * (placed.size - 1).coerceAtLeast(0)
+        val width = (placed.maxOfOrNull { it.width } ?: 0).coerceIn(constraints.minWidth, constraints.maxWidth)
+        layout(width, height.coerceIn(constraints.minHeight, constraints.maxHeight)) {
             var y = 0
-            rows.forEach { (_, row) ->
+            placed.forEach { row ->
                 row.placeRelative(0, y)
                 y += row.height + gap
             }
@@ -237,7 +279,7 @@ internal fun DiscoverHeroFit(spacing: Dp, content: @Composable () -> Unit) {
 @Composable
 internal fun DiscoverHeroLogo(logo: String?, name: String, height: Dp) {
     var failed by remember(logo) { mutableStateOf(false) }
-    Box(Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f)).height(height), contentAlignment = Alignment.CenterStart) {
+    Box(Modifier.layoutId(HERO_LOGO).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f)).height(height), contentAlignment = Alignment.CenterStart) {
         if (!logo.isNullOrBlank() && !failed) {
             AsyncImage(
                 model = logo,
@@ -248,7 +290,8 @@ internal fun DiscoverHeroLogo(logo: String?, name: String, height: Dp) {
                 modifier = Modifier.fillMaxHeight()
             )
         } else {
-            Text(name, style = MaterialTheme.typography.headlineLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val low = com.nuvio.tv.mobile.rememberSidewaysPhone()
+            Text(name, style = if (low) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineLarge, color = NuvioTheme.colors.TextPrimary, maxLines = if (low) 1 else 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }

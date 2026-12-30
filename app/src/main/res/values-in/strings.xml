@@ -707,7 +707,6 @@
     <string name="layout_modern_sidebar">Bilah Sisi Modern</string>
     <string name="layout_modern_sidebar_sub">Aktifkan navigasi bilah sisi mengambang.</string>
     <string name="layout_modern_sidebar_blur">Blur Bilah Sisi Modern</string>
-    <string name="layout_modern_sidebar_blur_sub">Aktifkan efek blur untuk permukaan bilah sisi modern.</string>
     <string name="layout_fullscreen_hero_backdrop">Latar Belakang Hero Layar Penuh</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Perluas latar belakang hero untuk mengisi seluruh layar.</string>
     <string name="layout_classic_focus_gradient">Gradien Item Terfokus</string>
@@ -728,6 +727,8 @@
     <string name="layout_addon_name_sub">Tampilkan nama sumber di bawah judul katalog.</string>
     <string name="layout_catalog_type">Tampilkan Tipe Katalog</string>
     <string name="layout_catalog_type_sub">Tampilkan sufiks tipe di sebelah nama katalog (Film/Serial).</string>
+    <string name="layout_collection_item_preview">Pratinjau Item Koleksi</string>
+    <string name="layout_collection_item_preview_sub">Tampilkan informasi judul yang disorot di samping kisi saat koleksi menggunakan tab.</string>
     <string name="layout_hide_unreleased">Sembunyikan Konten Belum Dirilis</string>
     <string name="layout_hide_unreleased_sub">Sembunyikan film dan serial yang belum dirilis.</string>
     <string name="layout_section_detail">Halaman Detail</string>
@@ -938,7 +939,7 @@
     <!-- TraktScreen -->
     <string name="trakt_description">Sinkronkan daftar tonton, progres menonton, lanjutkan menonton, scrobble, dan daftar pribadi dengan Trakt.</string>
     <string name="trakt_connected_as">Terhubung sebagai %1$s</string>
-    <string name="trakt_awaiting_instruction">Buka trakt.tv/activate dan masukkan kode ini:</string>
+    <string name="trakt_awaiting_instruction">Buka auth.trakt.tv/activate dan masukkan kode ini:</string>
     <string name="trakt_waiting_approval">Menunggu persetujuan…</string>
     <string name="qr_login_approved">Login disetujui. Menyelesaikan masuk…</string>
     <string name="qr_login_pending">Menunggu persetujuan di ponsel Anda…</string>
@@ -997,13 +998,6 @@
     <string name="debug_account_tab_subtitle">Tampilkan tab Akun di navigasi Pengaturan</string>
     <string name="debug_sync_code_title">Fitur Kode Sinkronisasi</string>
     <string name="debug_sync_code_subtitle">Tampilkan tombol Buat/Masukkan Kode Sinkronisasi di pengaturan Akun</string>
-    <string name="debug_section_account">Akun</string>
-    <string name="debug_manual_signin_title">Masuk Manual</string>
-    <string name="debug_manual_signin_subtitle">Masuk dengan email dan kata sandi (autentikasi Supabase)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Kata Sandi</string>
-    <string name="debug_signing_in">Sedang masuk\u2026</string>
-    <string name="debug_sign_in">Masuk</string>
     <string name="debug_error_dialog_title">Error Pemutaran</string>
     <string name="debug_error_dialog_subtitle">Terjadi error saat pemutaran.\n\nError: Error simulasi pengujian - ini bukan kegagalan nyata. Sumber menghasilkan HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Tutup</string>
@@ -1426,7 +1420,7 @@
     <string name="auth_qr_scan_instruction">Pindai QR, setujui di browser, lalu kembali ke sini.</string>
     <string name="auth_qr_refresh">Muat Ulang QR</string>
     <string name="auth_qr_continue_without_account">Lanjutkan tanpa akun</string>
-    <string name="auth_qr_connected">Akun Anda terhubung di TV ini.</string>
+    <string name="auth_qr_connected">Akun Anda terhubung di perangkat ini.</string>
     <string name="auth_qr_synced_data">Data tersinkronisasi Anda</string>
     <string name="auth_qr_generating">Membuat QR\u2026</string>
     <string name="auth_qr_unavailable">QR tidak tersedia. Muat ulang untuk mencoba lagi.</string>
@@ -1597,7 +1591,7 @@
     <string name="trakt_error_public_request_failed">Permintaan Trakt gagal</string>
     <string name="trakt_error_list_not_found_or_private">Daftar Trakt tidak ditemukan atau tidak publik</string>
     <string name="trakt_error_rate_limit_reached">Batas rate Trakt tercapai</string>
-    <string name="trakt_status_enter_activation_code">Masukkan kode di trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Masukkan kode di auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Menyinkronkan...</string>
     <string name="trakt_status_sync_completed">Sinkronisasi selesai</string>
     <string name="trakt_status_disconnected">Terputus dari Trakt</string>
@@ -1676,7 +1670,6 @@
     <string name="cd_qr_login">Kode login QR</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Berhasil masuk</string>
     <string name="debug_generate_description">Item debug yang dibuat %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Gagal: %1$s</string>
     <string name="debug_generate_library_result_added">Menambahkan %1$d item ke pustaka</string>
@@ -2189,7 +2182,7 @@
     <string name="appearance_launcher_artwork">Gambar Peluncur</string>
     <string name="appearance_launcher_artwork_subtitle">Pilih bagaimana Nuvio tampil di layar utama TV Anda</string>
     <string name="ambient_mode_title">Mode Ambien</string>
-    <string name="ambient_mode_subtitle">Tampilkan artwork dari katalog Anda atau foto sendiri saat TV tidak digunakan</string>
+    <string name="ambient_mode_subtitle">Tampilkan gambar film dan acara TV atau foto Anda sendiri saat TV tidak digunakan</string>
     <string name="ambient_mode_enabled_subtitle">Isi layar dengan latar belakang setelah beberapa saat tanpa input remote</string>
     <string name="ambient_mode_timeout">Mulai Setelah</string>
     <string name="ambient_mode_timeout_subtitle">Berapa lama menunggu sebelum Mode Ambien dimulai</string>
@@ -2198,6 +2191,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Pilih hingga 3 katalog</string>
     <string name="ambient_mode_catalogs_default">Sama seperti hero</string>
     <string name="ambient_mode_catalogs_count">%1$d dari %2$d</string>
+    <string name="ambient_allow_tv_sleep">Izinkan TV Masuk Mode Tidur</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Gunakan penghitung waktu screensaver dan siaga TV seperti biasa</string>
+    <string name="ambient_slide_duration">Durasi Setiap Latar Belakang</string>
+    <string name="ambient_slide_duration_subtitle">Lama setiap latar belakang tampil sebelum memudar</string>
+    <string name="ambient_slide_seconds">"%1$d dtk"</string>
+    <string name="ambient_artwork_from">Gambar Diambil dari</string>
+    <string name="ambient_artwork_from_subtitle">Asal gambar film dan acara TV. Anda dapat memilih lebih dari satu.</string>
+    <string name="ambient_include_catalogs">Gambar Katalog</string>
+    <string name="ambient_continue_watching">Gambar Lanjutkan Menonton</string>
+    <string name="ambient_watchlist">Gambar Daftar Tonton</string>
+    <string name="ambient_tmdb_movies">Film Populer TMDB</string>
+    <string name="ambient_tmdb_tv">Acara TV Populer TMDB</string>
     <string name="appearance_app_icon_and_banner">Ikon &amp; Banner Aplikasi</string>
     <string name="appearance_app_icon_and_banner_subtitle">Ubah ikon dan banner aplikasi</string>
     <string name="appearance_app_icon_picker_title">Pilih Ikon &amp; Banner Aplikasi</string>
@@ -2425,7 +2430,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Impor dari Ponsel</string>
-    <string name="sub_font_import_desc">Tambahkan font .ttf atau .otf hingga 10 MB. Font yang diimpor tetap tersimpan di TV ini.</string>
+    <string name="sub_font_import_desc">Tambahkan font .ttf atau .otf hingga 10 MB. Font yang diimpor tetap tersimpan di perangkat ini.</string>
     <string name="sub_font_import_qr">Pindai dengan ponsel Anda untuk menambahkan font .ttf atau .otf</string>
     <string name="sub_font_missing">Font tidak tersedia di perangkat ini. Menggunakan font default.</string>
     <string name="sub_font_remove">Hapus %1$s</string>
@@ -3276,7 +3281,6 @@
     <plurals name="calendar_episode_count">
         <item quantity="other">"%d episode"</item>
     </plurals>
-    <string name="library_empty_title">"Tidak ada item"</string>
     <string name="library_empty_local_hint">"Ubah filter atau simpan favorit Anda agar muncul di sini"</string>
     <string name="library_empty_trakt_hint">"Ubah filter atau pakai + di detail untuk menambah item ke daftar tonton atau daftar lain"</string>
     <string name="library_empty_simkl_hint">"Ubah filter atau pakai + di detail untuk menambah item ke status Simkl"</string>
@@ -3380,14 +3384,14 @@
     <string name="debrid_stream_min_quality_title">"Kualitas Minimum"</string>
     <string name="player_mark_link_not_working">"Tandai Tautan Mati"</string>
     <string name="player_mark_dead_title">"Tandai sebagai Tautan Mati?"</string>
-    <string name="player_mark_dead_message">"Tautan ini akan ditandai mati di TV ini. Tautan hilang dari daftar sumber, dan putar otomatis kualitas terbaik akan melewatinya. Ini tidak dapat diurungkan di TV ini."</string>
+    <string name="player_mark_dead_message">"Tautan ini akan ditandai mati di perangkat ini. Tautan hilang dari daftar sumber, dan putar otomatis kualitas terbaik akan melewatinya. Ini tidak dapat diurungkan di perangkat ini."</string>
     <string name="player_mark_dead_confirm">"Tandai Mati"</string>
     <string name="dead_link_title">"Tautan Ini Tidak Berfungsi"</string>
     <string name="dead_link_body">"Video ini jauh lebih pendek dari seharusnya, jadi tampaknya hanya pengganti. Tidak akan dipilih lagi."</string>
     <string name="dead_link_play_next_best">"Putar Terbaik Berikutnya"</string>
     <string name="dead_link_keep_watching">"Terus Menonton"</string>
     <string name="stream_play_best">Sumber Terbaik  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Dipilih untuk TV ini: memutar %1$s</string>
+    <string name="stream_picked_for_tv">Dipilih untuk perangkat ini: memutar %1$s</string>
     <string name="stream_picked_speed">%1$s · internet sekitar %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">hingga 1080p</string>
     <string name="stream_picked_and">%1$s dan %2$s</string>
@@ -3399,8 +3403,6 @@
     <string name="cw_dialog_not_today_desc">Kembali ke Beranda besok.</string>
     <string name="search_still_searching">Masih mencari…</string>
     <string name="search_looking_on_demand">Menelusuri film dan serial On Demand Anda</string>
-    <string name="auth_qr_or">atau</string>
-    <string name="auth_qr_sign_in_link">Masuk dengan tautan</string>
     <string name="player_no_previous_video">Tidak ada video sebelumnya</string>
     <string name="player_no_next_video">Tidak ada video berikutnya</string>
     <string name="setup_adb_connect_intro">Gunakan alamat dan kode penyambungan dari Opsi developer → Proses debug nirkabel → Sambungkan perangkat dengan kode penyambungan, lalu hubungkan dengan alamat di layar utama Proses debug nirkabel (port-nya berbeda). Ganti PORT di bawah dengan port koneksi itu.</string>
@@ -3414,4 +3416,8 @@
     <string name="subtitle_on">Aktif</string>
     <string name="livetv_guide_filter_unknown_help">Aktifkan Sertakan bahasa tak dikenal di filter Channel untuk menampilkan feed tanpa label bahasa.</string>
     <string name="settings_integrations_subtitle">Akun pelacakan Anda, dan layanan yang didukung Nuvio</string>
+    <string name="playback_recognize_openings">Kenali Intro dari Suaranya</string>
+    <string name="playback_recognize_openings_sub">Menemukan intro dari musiknya dalam file yang Anda putar, dengan membandingkan episode satu musim satu sama lain dan dengan basis data terbuka nuvio-openings di GitHub. Suara tidak pernah keluar dari perangkat ini.</string>
+    <string name="playback_share_openings">Bagikan Intro yang Ditemukan</string>
+    <string name="playback_share_openings_sub">Mengirim waktu dan sidik suara intro ke basis data publik itu, beserta episode serta ukuran, durasi, dan nama file yang di-hash. Tidak ada apa pun tentang Anda atau add-on Anda.</string>
 </resources>

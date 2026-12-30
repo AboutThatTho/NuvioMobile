@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtrér og sortér</string>
+    <string name="stream_filter_clear">Ryd filtre</string>
+    <string name="stream_filter_words">Nøgleord</string>
+    <string name="stream_filter_add_word">Tilføj nøgleord</string>
+    <string name="stream_filter_words_hint">Ord i en kildes navn, f.eks. Extended eller Upscaled.</string>
+    <string name="stream_filter_words_remove">Hold et nøgleord nede for at fjerne det.</string>
+    <string name="stream_filter_no_match">Ingen kilder passer til dine filtre.</string>
+    <string name="stream_filter_words_shared">Nøgleord til kildelisten</string>
+</resources>

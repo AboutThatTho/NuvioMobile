@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Backup Channels</string>
+    <string name="own_backups_hint">Add your own, or take out a wrong match</string>
+    <string name="own_backups_add">Add Backup Channel</string>
+    <string name="own_backups_added">Added by You</string>
+    <string name="own_backups_automatic">Found by Name</string>
+    <string name="own_backups_not_same">Not the Same Channel</string>
+    <string name="own_backups_remove">Select to remove it</string>
+    <string name="own_backups_wrong">Select if it isn\'t the same channel</string>
+    <string name="own_backups_restore">Select to use it again</string>
+    <string name="own_backups_search_hint">Channel name, group or playlist</string>
+    <string name="own_backups_looking">Finding the closest names…</string>
+    <string name="own_backups_none">No channels found</string>
+</resources>

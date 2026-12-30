@@ -21,6 +21,15 @@ class VodHomeWorkPolicyTest {
         assertEquals(listOf("19"), vodHomeWindow(groups, VodKind.MOVIE, "movie:p:19", 4).map { it.id })
     }
 
+    @Test fun `a finger's window goes from the first row on screen to a few past the last`() {
+        val groups = (0..19).flatMap { index -> VodKind.entries.map { VodCategory("p", it, "$index", "Group $index", 30) } }
+        // More rows on screen than one window: the page couldn't be scrolled further, so it must still load on.
+        assertEquals((2..10).map { "$it" }, vodHomeWindow(groups, VodKind.MOVIE, "movie:p:2", 4, "movie:p:7").map { it.id })
+        assertEquals(listOf("18", "19"), vodHomeWindow(groups, VodKind.MOVIE, "movie:p:18", 4, "movie:p:19").map { it.id })
+        assertEquals("the other tab", listOf("0", "1", "2", "3"), vodHomeWindow(groups, VodKind.SERIES, "movie:p:2", 4, "movie:p:7").map { it.id })
+        assertTrue(vodHomeWindow(emptyList(), VodKind.MOVIE, null, 4).isEmpty())
+    }
+
     @Test fun `metadata queue has fixed workers and cancellation stops pending titles`() = runTest {
         val gate = CompletableDeferred<Unit>()
         var started = 0

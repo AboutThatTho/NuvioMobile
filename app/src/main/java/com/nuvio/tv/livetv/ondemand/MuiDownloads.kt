@@ -63,6 +63,7 @@ import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiActionRound
 import com.nuvio.tv.livetv.mui.MuiFocusBox
+import com.nuvio.tv.livetv.mui.muiButtonHeight
 import com.nuvio.tv.livetv.record.muiEpisodeBlock
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiRememberFocus
@@ -319,7 +320,7 @@ internal fun MuiDownloadsTab(
                     extra = extra,
                     wide = item is DlMovie && item.d.video,
                     onFocus = { focusedKey = item.key },
-                    onLong = { if (item is DlShow) onOpenShow(item.key) else onOptions((item as DlMovie).d) },
+                    onLong = { if (item is DlShow) { com.nuvio.tv.launcher.PipWindow.swallowHeldOk(); onOpenShow(item.key) } else onOptions((item as DlMovie).d) },
                     alone = upright,
                     onClick = {
                         if (item is DlShow && upright) onOpenShow(item.key)
@@ -413,7 +414,7 @@ internal fun MuiDownloadsTab(
             )
             Row(
                 Modifier.padding(horizontal = 26.dp).padding(top = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.fingerGap(10.dp, muiButtonHeight(small = true))),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // Play: the first episode that's saved (S1 E1 first, as the list is ordered).
@@ -591,7 +592,7 @@ private fun MuiDownloadMovieCard(
         // ---- The buttons. Left on the first one goes back to the list.
         Row(
             Modifier.padding(horizontal = 26.dp).padding(top = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.fingerGap(10.dp, muiButtonHeight(small = true))),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val toList = Modifier.onPreviewKeyEvent { e ->
@@ -624,7 +625,7 @@ private fun MuiDownloadMovieCard(
 
 /** A saved NuTube video's card on the Downloads page: its picture, channel, length, quality and size, and how far you watched. */
 @Composable
-private fun MuiDownloadVideoCard(
+internal fun MuiDownloadVideoCard(
     d: VodDownload,
     offline: Boolean,
     modifier: Modifier,
@@ -679,7 +680,7 @@ private fun MuiDownloadVideoCard(
         if (d.status == VodDownloadStatus.DOWNLOADING) MuiProgress(d.fraction(), Modifier.width(320.dp).padding(horizontal = 26.dp).padding(top = 8.dp), height = 3.dp)
         Row(
             Modifier.padding(horizontal = 26.dp).padding(top = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.fingerGap(10.dp, muiButtonHeight(small = true))),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val toList = Modifier.onPreviewKeyEvent { e ->

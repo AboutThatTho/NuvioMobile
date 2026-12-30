@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">%1$s-কে এই টিভিতে চালাতে দেবেন?</string>
+    <string name="tv_link_ask_text">এটি এখানে ভিডিও চালাতে ও আপনার রিমোট হতে পারবে। দেখে নিন সেটিতেও এই সংখ্যাটি আছে।</string>
+    <string name="tv_link_allow">অনুমতি দিন</string>
+    <string name="tv_link_play_on_tv">টিভিতে চালান</string>
+    <string name="tv_link_choose_allow">টিভিতে \"অনুমতি দিন\" বেছে নিন। সেখানেও এই সংখ্যাটি আছে।</string>
+    <string name="tv_link_playing_on">%1$s-এ চলছে</string>
+    <string name="tv_link_connect_to">%1$s-এর সাথে সংযুক্ত করুন</string>
+    <string name="tv_link_connected_to">%1$s-এর সাথে সংযুক্ত</string>
+    <string name="tv_link_denied">%1$s এই ফোনটিকে অনুমতি দেয়নি।</string>
+    <string name="tv_link_not_open">%1$s-এ Nuvio Launcher খুলে আবার চেষ্টা করুন।</string>
+    <string name="tv_link_no_answer">%1$s সাড়া দিচ্ছে না।</string>
+    <string name="tv_link_other_app">টিভিতে অন্য একটি অ্যাপ খোলা আছে। হোম চাপলে Nuvio ফিরে আসবে।</string>
+    <string name="tv_link_up">উপরে</string>
+    <string name="tv_link_down">নিচে</string>
+    <string name="tv_link_left">বামে</string>
+    <string name="tv_link_right">ডানে</string>
+    <string name="tv_link_rewind">পিছনে টানুন</string>
+    <string name="tv_link_forward">দ্রুত এগিয়ে নিন</string>
+    <string name="tv_link_found_title">%1$s কাছেই আছে</string>
+    <string name="tv_link_found_text">এখান থেকে সেটিতে চালান, অথবা এই ফোনটিকে তার রিমোট হিসেবে ব্যবহার করুন।</string>
+    <string name="tv_link_remote">রিমোট</string>
+    <string name="tv_link_add_songs">গান যোগ করুন</string>
+    <string name="tv_link_watch_on_phone">ফোনে দেখুন</string>
+    <string name="tv_link_open_on_phone">আপনার ফোনে Nuvio খুলুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="tv_link_party_open">অতিথিদের গান যোগ করতে দিন</string>
+    <string name="tv_link_party_ask">আগে গান অনুমোদন করুন</string>
+    <string name="tv_link_switch">টিভি বদলান</string>
+    <string name="tv_link_not_listed">আপনার টিভি দেখছেন না? তাতে Nuvio Launcher খুলুন।</string>
+    <string name="tv_link_asleep">%1$s স্ট্যান্ডবাইতে আছে। চালু করতে যেকোনো বোতাম চাপুন।</string>
+    <string name="tv_link_box_start">অন্য অ্যাপ নিয়ন্ত্রণ করুন</string>
+    <string name="tv_link_box_code">টিভিতে দেখানো কোডটি লিখুন।</string>
+    <string name="tv_link_box_wrong">এটি টিভির কোড নয়। আবার চেষ্টা করুন।</string>
+    <string name="tv_link_dont_allow">অনুমতি দেবেন না</string>
+    <string name="tv_link_not_now">%1$s-এ কেউ উত্তর দেয়নি। আবার জিজ্ঞাসা করতে এটি বেছে নিন।</string>
+    <string name="tv_link_bar">টিভিতে সংযোগের বার</string>
+    <string name="tv_link_bar_sub">কাছে টিভি থাকলে স্ক্রিনের নিচে দেখায়। বন্ধ থাকলে “টিভিতে চালান” আরও-তে থাকে।</string>
+    <string name="tv_link_bar_hidden">“টিভিতে চালান” এখন আরও-তে আছে। বারটি ফেরাতে সেটিংস › মেনু বার-এ যান।</string>
+</resources>

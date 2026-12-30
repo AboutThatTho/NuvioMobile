@@ -4,6 +4,7 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,30 +33,39 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
+import com.music.bitchord.data.model.artworkAt
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.mobile.rememberIsCompact
@@ -63,6 +73,7 @@ import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.components.SynopsisOverlay
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -72,18 +83,25 @@ import kotlinx.coroutines.flow.map
  * header, what is behind it, and its songs in columns.
  */
 
-/** What is behind the open page's top: an artist's photo, or the cover's colour. The page sets it, [MusicPageBackdrop] draws it. */
+/** What the open page puts at the top of the screen: an artist's photo or the cover's colour behind it ([MusicPageBackdrop]), and an upright phone's Back in the top line. */
 @Stable
 internal class MusicPageArt {
     var photo by mutableStateOf<String?>(null)
     var tint by mutableStateOf<Color?>(null)
+    /** Leaves the open page; null while none is open. */
+    var back by mutableStateOf<(() -> Unit)?>(null)
+    /** Where the page's cover is on the screen: a glow in [tint] lies behind it. */
+    var coverAt by mutableStateOf<Rect?>(null)
+    /** The highlight is in the page's header ([MusicHeaderScroll]). */
+    var inHeader = false
     /** 1 at the page's top, 0 once its header has scrolled away. */
     var shown by mutableFloatStateOf(1f)
 }
 
-/** Puts this page's [photo] or [tint] behind it for as long as it is open, fading out as [list] scrolls. */
+/** Puts this page's [photo] or [tint] behind it for as long as it is open, fading out as [list] scrolls, and [onBack] in a phone's top line. */
 @Composable
-internal fun MusicPageArt.Show(photo: String?, tint: Color?, list: LazyListState) {
+internal fun MusicPageArt.Show(photo: String?, tint: Color?, list: LazyListState, onBack: () -> Unit) {
+    val leave by rememberUpdatedState(onBack)
     LaunchedEffect(photo, tint) {
         this@Show.photo = photo
         this@Show.tint = tint
@@ -95,9 +113,13 @@ internal fun MusicPageArt.Show(photo: String?, tint: Color?, list: LazyListState
         }.collect { shown = it.coerceIn(0f, 1f) }
     }
     DisposableEffect(Unit) {
+        val back = { leave() }
+        this@Show.back = back
         onDispose {
+            if (this@Show.back === back) this@Show.back = null
             this@Show.photo = null
             this@Show.tint = null
+            this@Show.coverAt = null
         }
     }
 }
@@ -111,16 +133,29 @@ private fun washOf(tint: Color): Float = if (tint.luminance() > 0.5f) 0.18f else
 @Composable
 internal fun MusicPageBackdrop(art: MusicPageArt) {
     val there by animateFloatAsState(if (art.photo != null || art.tint != null) 1f else 0f, tween(220))
-    val page = MusicPalette.background
     val fading = Modifier.graphicsLayer { alpha = there * art.shown }
     if (art.photo != null) MusicPhotoBackdrop(art.photo, fading, whole = !rememberIsMobileView(), person = true)
     else Crossfade(art.tint, Modifier.fillMaxWidth().height(WASH_HEIGHT).behindStatusBar().then(fading), animationSpec = tween(300)) { tint ->
         Box(
             Modifier.fillMaxSize().background(
-                Brush.verticalGradient(listOf(tint?.let { lerp(page, it, washOf(it)) } ?: page, page))
+                Brush.verticalGradient((tint ?: Color.Transparent).let { listOf(it.copy(alpha = if (tint == null) 0f else washOf(it)), it.copy(alpha = 0f)) }) // Over the page, whose own shading goes on under it
             )
         )
     }
+    if (art.photo == null) MusicCoverGlow(art, fading)
+}
+
+/** The glow behind the page's cover. Drawn here and not in the page's list, whose top edge would cut it off. */
+@Composable
+private fun MusicCoverGlow(art: MusicPageArt, modifier: Modifier) {
+    var from by remember { mutableStateOf(Offset.Zero) }
+    Box(Modifier.fillMaxSize().behindStatusBar().onGloballyPositioned { from = it.positionInRoot() }.then(modifier).drawBehind {
+        val cover = art.coverAt ?: return@drawBehind
+        val tint = art.tint ?: return@drawBehind
+        val centre = cover.center - from
+        val radius = cover.width * 0.85f
+        drawCircle(Brush.radialGradient(listOf(tint.copy(alpha = washOf(tint)), Color.Transparent), centre, radius), radius, centre)
+    })
 }
 
 /**
@@ -133,25 +168,25 @@ internal fun MusicCollectionHeader(
     title: String,
     line: String,
     description: String,
-    glow: Color?,
+    pageArt: MusicPageArt,
     onBack: () -> Unit,
     backFocus: FocusRequester,
     modifier: Modifier = Modifier,
     cover: (@Composable (Dp) -> Unit)? = null,
+    /** What a phone shows over the whole [description]: the artist's photo or the cover. */
+    picture: String? = null,
+    /** The first of the [actions], where Up from the songs goes, and the first song, where Down from any of them goes. */
+    playFocus: FocusRequester,
+    firstSong: FocusRequester,
     actions: @Composable () -> Unit
 ) {
     val upright = rememberIsMobileView()
     val art = if (rememberIsCompact()) 150.dp else 220.dp
     var reading by remember(title) { mutableStateOf(false) }
-    if (reading) MusicNuvioSize { SynopsisOverlay(title, description, onDismiss = { reading = false }) }
-    val picture: @Composable () -> Unit = {
+    if (reading) MusicNuvioSize { SynopsisOverlay(title, description, picture?.artworkAt(1080), onDismiss = { reading = false }) }
+    val coverArt: @Composable () -> Unit = {
         if (cover != null) Box(
-            Modifier.size(art).drawBehind {
-                if (glow != null) drawCircle(
-                    Brush.radialGradient(listOf(glow.copy(alpha = washOf(glow)), Color.Transparent), radius = size.width * 0.85f),
-                    radius = size.width * 0.85f
-                )
-            }
+            Modifier.size(art).onGloballyPositioned { pageArt.coverAt = Rect(it.positionInRoot(), it.size.toSize()) }
         ) { cover(art) }
     }
     val words: @Composable (Modifier) -> Unit = { width ->
@@ -180,26 +215,37 @@ internal fun MusicCollectionHeader(
             }
             if (description.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
-                MusicNuvioSize {
+                MusicNuvioSize { Box(Modifier.stayInRow()) {
                     SynopsisDescription(description, onShowFullDescription = { reading = true }, maxLines = 2, style = MaterialTheme.typography.bodyLarge)
-                }
+                } }
             }
             Spacer(Modifier.height(18.dp))
-            MusicActions(actions)
+            // Down goes to the first song and Up to Back, or the description between them, whichever button you are on.
+            MusicNamed(Modifier.focusProperties {
+                onEnter = { if (requestedFocusDirection == FocusDirection.Down || requestedFocusDirection == FocusDirection.Up) playFocus.tryRequestFocus() }
+                onExit = {
+                    when (requestedFocusDirection) {
+                        FocusDirection.Down -> firstSong.tryRequestFocus()
+                        FocusDirection.Up -> if (description.isBlank()) backFocus.tryRequestFocus()
+                        FocusDirection.Left, FocusDirection.Right -> cancelFocusChange()
+                        else -> Unit
+                    }
+                }
+            }.focusGroup()) { MusicActions(actions) }
         }
     }
-    Column(modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
-        MusicBackButton(onBack, Modifier.focusRequester(backFocus))
+    Column(modifier.fillMaxWidth().padding(horizontal = musicEdge()).onFocusChanged { pageArt.inHeader = it.hasFocus }) {
+        if (!upright) MusicBackButton(onBack, Modifier.focusRequester(backFocus)) // Upright it is in the top line ([MusicPageArt.back]).
         // An artist's name stands under the face, a fifth of the way down the page.
         Spacer(Modifier.height(if (cover == null) (LocalConfiguration.current.screenHeightDp * 0.2f).dp else 14.dp))
         if (upright || cover == null) Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            picture()
+            coverArt()
             words(Modifier.fillMaxWidth(if (upright) 1f else 0.52f))
         } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(30.dp)) {
-            picture()
+            coverArt()
             words(Modifier.weight(1f))
         }
-        Spacer(Modifier.height(16.dp))
+        if (upright) Spacer(Modifier.height(16.dp)) // Otherwise the buttons' names have a line there.
     }
 }
 
@@ -241,21 +287,31 @@ internal fun MusicCollectionCover(
     }
 }
 
-/** Play and Shuffle, the first buttons of a collection's page. */
+/** A song list's rows on its page. On an upright phone the covers and lengths line up with the page's own margins. */
 @Composable
-internal fun MusicPlayButtons(playFocus: FocusRequester, modifier: Modifier = Modifier, onPlay: () -> Unit, onShuffle: () -> Unit) {
+internal fun musicSongRow(): Modifier = Modifier.padding(horizontal = if (rememberIsMobileView()) musicEdge() - ARTIST_ROW_INSET else musicEdge())
+
+/** Play and Shuffle, the first buttons of a collection's page. [compact]: a narrower Play, where many stand beside it. */
+@Composable
+internal fun MusicPlayButtons(playFocus: FocusRequester, compact: Boolean = false, onPlay: () -> Unit, onShuffle: () -> Unit) {
     MusicButton(
         icon = Icons.Default.PlayArrow,
         label = stringResource(R.string.music_action_play),
-        modifier = Modifier.focusRequester(playFocus).then(modifier),
+        modifier = Modifier.focusRequester(playFocus),
+        compact = compact,
         onClick = onPlay
     )
-    MusicRoundButton(Icons.Default.Shuffle, stringResource(R.string.music_p2_shuffle), named = true, modifier = modifier, onClick = onShuffle)
+    MusicShuffleButton(onShuffle)
 }
+
+/** Plays a whole list in a random order, first song included. */
+@Composable
+internal fun MusicShuffleButton(onShuffle: () -> Unit) =
+    MusicRoundButton(Icons.Default.Shuffle, stringResource(R.string.music_p2_shuffle), onClick = onShuffle)
 
 /** Downloads all of [songs] that aren't yet, with a ring for how far it is. Nothing when none can be. */
 @Composable
-internal fun MusicDownloadAllButton(songs: List<Song>, modifier: Modifier = Modifier) {
+internal fun MusicDownloadAllButton(songs: List<Song>) {
     val downloads by MusicDownloads.state.collectAsState()
     val wanted = remember(songs) { songs.filter { it.videoId.isNotBlank() && it.localUri.isNullOrBlank() } }
     if (wanted.isEmpty()) return
@@ -283,8 +339,6 @@ internal fun MusicDownloadAllButton(songs: List<Song>, modifier: Modifier = Modi
             done > 0 -> stringResource(R.string.music_p2_download_rest)
             else -> stringResource(R.string.music_p2_download_all)
         },
-        named = true,
-        modifier = modifier,
         active = all,
         progress = if (active) shownProgress else null,
         onClick = { if (!all) MusicDownloads.downloadAll(wanted.filterIndexed { i, _ -> entries[i]?.status != MusicDownloadStatus.COMPLETE }) }

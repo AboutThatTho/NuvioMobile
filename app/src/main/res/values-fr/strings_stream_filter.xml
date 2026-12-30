@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtrer et trier</string>
+    <string name="stream_filter_clear">Effacer les filtres</string>
+    <string name="stream_filter_words">Mots-clés</string>
+    <string name="stream_filter_add_word">Ajouter un mot-clé</string>
+    <string name="stream_filter_words_hint">Des mots du nom d’une source, comme Extended ou Upscaled.</string>
+    <string name="stream_filter_words_remove">Maintenez un mot-clé pour le retirer.</string>
+    <string name="stream_filter_no_match">Aucune source ne correspond à vos filtres.</string>
+    <string name="stream_filter_words_shared">Mots-clés de la liste des sources</string>
+</resources>

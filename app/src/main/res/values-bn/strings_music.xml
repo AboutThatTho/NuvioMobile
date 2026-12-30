@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"এলোমেলো"</string>
     <string name="music_p2_stop">"থামান"</string>
     <string name="music_p2_this_device">"এই ডিভাইস"</string>
-    <string name="music_p2_up_next">"পরবর্তী পর্ব"</string>
     <string name="music_p2_waiting_for_approval">"অনুমোদনের অপেক্ষায়…"</string>
     <string name="music_p2_downloading_pct">"ডাউনলোড হচ্ছে · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s হিসেবে সংযুক্ত"</string>
@@ -41,10 +40,8 @@
     <string name="music_gemini_cancel">"বাতিল"</string>
     <string name="music_gemini_playlists">"প্লেলিস্ট"</string>
     <string name="music_integrations_connected_to">"%1$s-এর সঙ্গে সংযুক্ত"</string>
-    <string name="music_integrations_playlist_link">"প্লেলিস্ট লিংক"</string>
     <string name="music_integrations_username">"ইউজারনেম"</string>
     <string name="music_integrations_password">"পাসওয়ার্ড"</string>
-    <string name="music_integrations_importing">"ইম্পোর্ট হচ্ছে…"</string>
     <string name="music_server">"সার্ভার"</string>
     <string name="music_connecting">"সংযুক্ত হচ্ছে…"</string>
     <string name="music_webdav_connect_button">"সংযুক্ত করুন"</string>
@@ -115,7 +112,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"মিউজিক সোর্স"</string>
-    <string name="music_integrations_spotify">"Spotify প্লেলিস্ট"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"সাইন ইন"</string>
     <string name="music_account_sign_out">"সাইন আউট"</string>
@@ -153,7 +149,6 @@
     <string name="music_p2_download_rest">"বাকিগুলো ডাউনলোড"</string>
     <string name="music_p2_download_this_track">"এই ট্র্যাক ডাউনলোড করুন"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_exit_canvas">"ক্যানভাস থেকে বেরোন"</string>
     <string name="music_p2_featured">"বিশেষ"</string>
     <string name="music_p2_finding_the_tv_s_network">"টিভির নেটওয়ার্ক ঠিকানা খোঁজা হচ্ছে…"</string>
     <string name="music_p2_google_drive_connected">"Google Drive সংযুক্ত"</string>
@@ -192,7 +187,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"অডিও ফাইলসহ একটি USB ড্রাইভ লাগিয়ে স্ক্যান চাপুন।"</string>
     <string name="music_p2_preparing">"প্রস্তুত হচ্ছে…"</string>
     <string name="music_p2_previous">"আগের"</string>
-    <string name="music_p2_radio">"রেডিও"</string>
+    <string name="music_p2_radio">"গানের রেডিও চালু করুন"</string>
     <string name="music_p2_refresh_youtube_music">"YouTube Music রিফ্রেশ"</string>
     <string name="music_p2_refreshing">"রিফ্রেশ হচ্ছে..."</string>
     <string name="music_p2_repeat_all">"সব পুনরাবৃত্তি"</string>
@@ -273,18 +268,16 @@
     <string name="music_integrations_setup_webdav">"WebDAV সেট আপ"</string>
     <string name="music_integrations_add_source">"সোর্স যোগ করুন"</string>
     <string name="music_integrations_lastfm_username">"Last.fm ইউজারনেম"</string>
-    <string name="music_integrations_or_import">"অথবা পাবলিক প্লেলিস্ট ইম্পোর্ট করুন"</string>
     <string name="music_integrations_close">"ইন্টিগ্রেশন বন্ধ করুন"</string>
     <string name="music_integrations_addons_help">"BitChord ধরনের অ্যাডন যোগ করে তাদের ক্যাটালগ সার্চ করুন।"</string>
-    <string name="music_integrations_spotify_sign_in_help">"টিভি Spotify-র আসল সাইন ইন পেজ খোলে। সেশন কুকি এই টিভিতে এনক্রিপ্ট থাকে।"</string>
+    <string name="music_integrations_spotify_sign_in_help">"আপনি Spotify-এর নিজস্ব পৃষ্ঠায় সাইন ইন করেন। Nuvio কখনও আপনার পাসওয়ার্ড দেখে না।"</string>
+    <string name="music_spotify_synced">"প্লেলিস্ট: %1$d · পছন্দের গান: %2$d"</string>
+    <string name="music_spotify_both_ways">"Nuvio-তে কোনো গান পছন্দ করলে বা পছন্দ তুলে নিলে Spotify-তেও বদলায়, উল্টোটাও হয়।"</string>
     <string name="music_integrations_link_navidrome">"Navidrome লিংক করুন"</string>
     <string name="music_integrations_lastfm_help">"স্ক্রবল করতে আপনার Last.fm অ্যাকাউন্টে লগ ইন করুন।"</string>
     <string name="music_integrations_relink">"আবার লিংক"</string>
-    <string name="music_integrations_import_playlist">"প্লেলিস্ট ইম্পোর্ট"</string>
-    <string name="music_integrations_paste_spotify_link">"আগে একটি Spotify প্লেলিস্ট লিংক পেস্ট করুন।"</string>
     <string name="music_integrations_lastfm_password">"Last.fm পাসওয়ার্ড"</string>
     <string name="music_integrations_webdav_help">"আপনার নিজের সার্ভার থেকে গানের ফোল্ডার স্ট্রিম করুন।"</string>
-    <string name="music_integrations_import_failed">"প্লেলিস্টটি ইম্পোর্ট করা যায়নি।"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic মিউজিক সার্ভার লিংক করুন।"</string>
     <string name="music_integrations_log_in">"লগ ইন"</string>
     <string name="music_integrations_turn_scrobbling_on">"স্ক্রবলিং চালু করুন"</string>
@@ -295,7 +288,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome খুলুন"</string>
     <string name="music_integrations_open_webdav">"WebDAV খুলুন"</string>
     <string name="music_link_with_phone">"ফোন দিয়ে লিংক"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, প্লেলিস্ট ইম্পোর্ট ও আপনার নিজের সার্ভার।"</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, প্লেলিস্ট ইম্পোর্ট ও আপনার নিজের সার্ভার।"</string>
     <string name="music_settings_detail_radio">"সারি শেষ হলে রেডিও মিক্স শুরু করে।"</string>
     <string name="music_settings_detail_skip_silence">"ট্র্যাকের ভেতরের লম্বা নীরব অংশ বাদ দেয়।"</string>
     <string name="music_account_scan_or_go">"ফোন দিয়ে কোডটি স্ক্যান করুন, অথবা %1$s-এ গিয়ে লিখুন:"</string>
@@ -412,6 +405,7 @@
     <string name="music_spotify_cursor_off_hint">"কার্সর বন্ধ। ব্যাক বা বাতিল চাপুন।"</string>
     <string name="music_spotify_dpad_hint">"D-pad কার্সর সরায় · OK ক্লিক করে · ব্যাক লুকায়"</string>
     <string name="music_spotify_waiting">"Spotify সাইন ইনের অপেক্ষা।"</string>
+    <string name="music_spotify_not_google">"এখানে Google দিয়ে সাইন ইন হয় না। আপনার Spotify ইমেল ব্যবহার করুন।"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"সব ডাউনলোড (.zip)"</string>
     <string name="music_share_footer">"শুধু এই নেটওয়ার্কের ডিভাইস থেকে পেজটি খোলা যায়। বন্ধ করতে টিভি থেকে শেয়ার থামান।"</string>
@@ -440,9 +434,6 @@
     <string name="music_integrations_signed_out">"Last.fm থেকে সাইন আউট হয়েছে।"</string>
     <string name="music_integrations_signed_in_scrobbling">"%1$s হিসেবে সাইন ইন। স্ক্রবলিং চালু।"</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm সাইন ইন প্রত্যাখ্যান করেছে।"</string>
-    <string name="music_integrations_reading_playlist">"প্লেলিস্ট পড়া হচ্ছে…"</string>
-    <string name="music_integrations_matched_tracks">"%2$dটির মধ্যে %1$dটি ট্র্যাক মিলেছে…"</string>
-    <string name="music_integrations_imported_tracks">"%2$dটির মধ্যে %1$dটি ট্র্যাক “%3$s”-এ ইম্পোর্ট হয়েছে।"</string>
     <string name="music_search_no_match">"\"%1$s\"-এর সাথে কিছু মেলেনি। অন্য বানানে চেষ্টা করুন।"</string>
     <string name="music_search_top_result">"শীর্ষ ফলাফল"</string>
     <string name="music_local_open_phone">"আপনার ফোনে %1$s খুলুন"</string>
@@ -493,7 +484,6 @@
     <string name="music_navidrome_playlist_failed">"প্লেলিস্টটি লোড করা যায়নি।"</string>
     <string name="music_navidrome_connect_failed">"সংযোগ করা যায়নি।"</string>
     <string name="music_youtube_music_busy">"YouTube Music ব্যস্ত; 20 সেকেন্ড অপেক্ষা।"</string>
-    <string name="music_youtube_music_limited">"YouTube Music সাময়িকভাবে অনুরোধ সীমিত করছে। কয়েক মিনিট পর আবার সিঙ্ক করুন। যোগ করা ট্র্যাকগুলো নিরাপদ।"</string>
     <string name="music_optional">"ঐচ্ছিক"</string>
     <string name="music_err_addon_manifest">অ্যাডনের ম্যানিফেস্ট পড়া যায়নি।</string>
     <string name="music_err_addon_url">এটি অ্যাডনের বৈধ URL নয়।</string>

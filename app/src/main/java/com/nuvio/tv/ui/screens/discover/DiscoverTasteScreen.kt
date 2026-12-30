@@ -5,7 +5,6 @@ package com.nuvio.tv.ui.screens.discover
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioPageTop
-import androidx.compose.foundation.layout.RowScope
 import com.nuvio.tv.ui.components.NuvioTile
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -41,6 +40,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -88,7 +88,6 @@ import com.nuvio.tv.ui.discover.DiscoverRateChip
 import com.nuvio.tv.ui.discover.DiscoverRatingIcon
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.youtube.tabStripEdgeFade
 import java.util.Locale
 
 private val POSTER_TALLEST = 210.dp
@@ -97,6 +96,7 @@ private val FACE_NAME_ROOM = 40.dp
 private val FACE_SMALLEST = 56.dp
 private val FACE_SLOT = 84.dp
 private val PHONE_ROW = 146.dp
+private val PHONE_PICTURE_CLEAR = 104.dp
 private val LEARN_HEIGHT = 104.dp
 private val LEARN_BUTTONS = 440.dp
 private const val LEARN_FILL = .55f
@@ -131,7 +131,6 @@ internal fun DiscoverTastePage(
     onOpenTitle: (String, String) -> Unit,
     onOpenPerson: (Int, String, Boolean) -> Unit,
     onThumbs: () -> Unit,
-    onStartFresh: () -> Unit,
     onStats: () -> Unit,
     modifier: Modifier
 ) {
@@ -147,24 +146,22 @@ internal fun DiscoverTastePage(
         answered = false
     }
     Column(modifier.mobilePageScroll(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        val first = if (state.profile.settings.ratingsEnabled) TASTE_THUMBS_KEY else TASTE_FRESH_KEY
-        val tidy: @Composable () -> Unit = {
-            if (state.thumbs > 0) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                val back = Modifier.focusProperties { start = entry(TASTE_ROW_KEY + DISCOVER_ROW_ACTORS) }
-                if (first == TASTE_THUMBS_KEY) NuvioTab(stringResource(R.string.discover_taste_thumbs, state.thumbs), false, onThumbs, back.then(focus(TASTE_THUMBS_KEY)), lift = false)
-                NuvioTab(stringResource(R.string.discover_taste_start_fresh), false, onStartFresh, (if (first == TASTE_FRESH_KEY) back else Modifier).then(focus(TASTE_FRESH_KEY)), lift = false)
-            }
+        // Upright, the picture has the top of the page and everything else stands at the bottom, down to Your Stats.
+        if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.height(PHONE_PICTURE_CLEAR)) // A small phone scrolls rather than have words over a face
         }
-        DiscoverTasteHead(state, edge.padding(top = if (phone) NuvioTheme.spacing.md else if (tablet) NuvioTheme.spacing.xxl else NuvioTheme.spacing.lg), atEnd = if (phone) null else ({ tidy() }))
+        DiscoverTasteHead(state, edge.padding(top = if (phone) NuvioTheme.spacing.md else if (tablet) NuvioTheme.spacing.xxl else NuvioTheme.spacing.lg))
         val row = shownRow(state, viewModel.rowShown.collectAsState().value)
-        DiscoverShapingTabs(row, viewModel::showRow, focus, phone, after = entry(first).takeIf { state.thumbs > 0 }, tidy)
+        DiscoverShapingTabs(row, viewModel::showRow, focus, phone, state.thumbs, onThumbs)
         // The pictures take the height that is left, whatever the size of the text around them.
         BoxWithConstraints(if (phone) Modifier.height(PHONE_ROW) else Modifier.weight(1f)) {
             // Straight down from the first picture lies the bar: the title to rate comes first.
             val down = nudge?.let { entry(TASTE_LEARN_KEY) }
             val room = maxHeight - NuvioTheme.spacing.xs * 2
             val tall = room.coerceAtMost(POSTER_TALLEST)
-            val poster = room.coerceAtMost(if (tablet) POSTER_TALLEST_TABLET else POSTER_TALLEST)
+            val homePoster = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle().height
+            val poster = room.coerceAtMost(if (tablet) POSTER_TALLEST_TABLET else homePoster)
             val titles = rememberLazyListState()
             when (row) {
                 DISCOVER_ROW_DIRECTORS -> DiscoverFaceRow(state.summary.directors, tall, down, focus, onOpenPerson)
@@ -197,7 +194,6 @@ internal const val TASTE_STATS_KEY = "taste_stats"
 private const val TASTE_LEARN_KEY = "taste_learn"
 private const val TASTE_ROW_KEY = "taste_row_"
 private const val TASTE_THUMBS_KEY = "taste_thumbs"
-private const val TASTE_FRESH_KEY = "taste_fresh"
 
 private fun shownRow(state: DiscoverTasteState, chosen: TasteRowChoice?): String =
     when (val row = chosen?.takeIf { it.profileId == state.profile.profileId }?.row ?: state.profile.settings.tasteRow) {
@@ -206,7 +202,7 @@ private fun shownRow(state: DiscoverTasteState, chosen: TasteRowChoice?): String
     }
 
 @Composable
-private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier, atEnd: (@Composable RowScope.() -> Unit)?) {
+private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier) {
     val working = state.working
     val few = state.titlesUsed < DISCOVER_TASTE_MIN_TITLES
     val line = when {
@@ -215,7 +211,7 @@ private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier, atE
         else -> null
     }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-        NuvioPageTop(stringResource(if (few && !working) R.string.discover_taste_new else R.string.discover_your_taste), subtitle = line, actions = atEnd)
+        NuvioPageTop(stringResource(if (few && !working) R.string.discover_taste_new else R.string.discover_your_taste), subtitle = line)
         if (working) DiscoverTrack(state.done.toFloat() / state.total.coerceAtLeast(1), Modifier.fillMaxWidth(.4f))
         if (line == null) DiscoverArtLabel(tasteLine(state.summary), state.summary.backdrops.firstOrNull())
     }
@@ -226,15 +222,15 @@ private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier, atE
 private fun tasteLine(summary: DiscoverTasteSummary): String =
     (summary.genres.mapNotNull { genreName(it.key) }.take(2) + summary.topDecades.map { decadeName(it) }).joinToString(" • ")
 
-/** What the row under it shows: the heading and its three choices on one line, or one above the other on a phone, with [tidy] behind them. */
+/** What the row under it shows: the heading and its three choices on one line, or one above the other on a phone, with the way to the [thumbs] after them. */
 @Composable
 private fun DiscoverShapingTabs(
     row: String,
     onRow: (String) -> Unit,
     focus: (String) -> Modifier,
     phone: Boolean,
-    after: FocusRequester?,
-    tidy: @Composable () -> Unit
+    thumbs: Int,
+    onThumbs: () -> Unit
 ) {
     val gap = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     val heading: @Composable () -> Unit = {
@@ -250,17 +246,16 @@ private fun DiscoverShapingTabs(
             DISCOVER_ROW_ACTORS to R.string.discover_taste_actors
         ).forEach { (key, label) ->
             val show = { if (row != key) onRow(key) }
-            val onwards = if (key == DISCOVER_ROW_ACTORS && after != null) Modifier.focusProperties { end = after } else Modifier
-            NuvioTab(stringResource(label), row == key, show, onwards.then(focus(TASTE_ROW_KEY + key)).onFocusChanged { if (it.isFocused) show() }, lift = false)
+            NuvioTab(stringResource(label), row == key, show, focus(TASTE_ROW_KEY + key).onFocusChanged { if (it.isFocused) show() }, lift = false)
         }
+        if (thumbs > 0) NuvioTab(stringResource(R.string.discover_taste_thumbs, thumbs), false, onThumbs, focus(TASTE_THUMBS_KEY), lift = false)
     }
     if (phone) Column(verticalArrangement = gap) {
         Box(Modifier.padding(DiscoverRowRoom).padding(top = NuvioTheme.spacing.md)) { heading() }
         val scroll = rememberScrollState()
         // clip-check: ok: its tabs keep their size when highlighted (lift = false)
-        Row(Modifier.fillMaxWidth().tabStripEdgeFade(scroll).horizontalScroll(scroll).padding(DiscoverRowRoom), horizontalArrangement = gap) {
+        Row(Modifier.fillMaxWidth().rowEdgeFade(scroll, DiscoverEndRoom).horizontalScroll(scroll).padding(DiscoverRowRoom), horizontalArrangement = gap) {
             tabs()
-            tidy()
         }
     } else Row(
         Modifier.fillMaxWidth().padding(DiscoverRowRoom).padding(top = NuvioTheme.spacing.lg),
@@ -268,9 +263,10 @@ private fun DiscoverShapingTabs(
         verticalAlignment = Alignment.CenterVertically
     ) {
         heading()
+        val scroll = rememberScrollState()
         // Long names scroll here before they run off the page.
         // clip-check: ok: its tabs keep their size when highlighted (lift = false)
-        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = gap) { tabs() }
+        Row(Modifier.weight(1f).rowEdgeFade(scroll).horizontalScroll(scroll), horizontalArrangement = gap) { tabs() }
     }
 }
 
@@ -279,9 +275,11 @@ private fun DiscoverShapingTabs(
 private fun DiscoverStatsBar(onOpen: () -> Unit, modifier: Modifier) {
     val shape = RoundedCornerShape(NuvioTheme.radii.lg)
     val open by rememberUpdatedState(onOpen)
+    // The line about it doesn't fit beside its name there: it goes under it, whole.
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     Card(
         onClick = onOpen,
-        modifier = modifier.knownToMenu().fillMaxWidth().height(STATS_BAR).onKeyEvent {
+        modifier = modifier.knownToMenu().fillMaxWidth().then(if (upright) Modifier.heightIn(min = STATS_BAR) else Modifier.height(STATS_BAR)).onKeyEvent {
             if (it.type != KeyEventType.KeyDown || it.key != Key.DirectionDown) return@onKeyEvent false
             // A held Down stops here; it takes a press of its own to go on.
             if (it.nativeKeyEvent.repeatCount == 0) open()
@@ -293,13 +291,22 @@ private fun DiscoverStatsBar(onOpen: () -> Unit, modifier: Modifier) {
         border = discoverCardBorder(shape)
     ) {
         Row(
-            Modifier.fillMaxSize().padding(horizontal = NuvioTheme.spacing.lg),
+            (if (upright) Modifier.fillMaxWidth() else Modifier.fillMaxSize()).padding(horizontal = NuvioTheme.spacing.lg),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(Icons.Default.BarChart, null, Modifier.size(NuvioTheme.spacing.xl))
-            Text(stringResource(R.string.discover_stats_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1)
-            Text(stringResource(R.string.discover_stats_sub), style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            val name = @Composable { Text(stringResource(R.string.discover_stats_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 1) }
+            val about = @Composable { room: Modifier, lines: Int ->
+                Text(stringResource(R.string.discover_stats_sub), style = MaterialTheme.typography.bodySmall, maxLines = lines, overflow = TextOverflow.Ellipsis, modifier = room)
+            }
+            if (upright) Column(Modifier.weight(1f).padding(vertical = NuvioTheme.spacing.sm)) {
+                name()
+                about(Modifier, 3)
+            } else {
+                name()
+                about(Modifier.weight(1f), 1)
+            }
             if (com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.discover_stats_press_down), style = MaterialTheme.typography.labelLarge, maxLines = 1)
             Icon(Icons.Default.KeyboardArrowDown, null, Modifier.size(NuvioTheme.spacing.xl))
         }
@@ -354,35 +361,19 @@ private fun DiscoverFaceRow(people: List<DiscoverTastePerson>, height: Dp, down:
 
 /** The question before starting over. */
 @Composable
-internal fun DiscoverTasteDialogs(
-    viewModel: DiscoverTasteViewModel,
-    thumbs: Int,
-    confirmFresh: Boolean,
-    onCloseFresh: () -> Unit,
-    onFresh: () -> Unit
-) {
-    if (confirmFresh) {
-        val cancel = remember { FocusRequester() }
-        NuvioDialog(
-            onDismiss = onCloseFresh,
-            title = stringResource(R.string.discover_fresh_title),
-            subtitle = pluralStringResource(R.plurals.discover_fresh_body, thumbs, thumbs)
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                DiscoverChip(stringResource(R.string.discover_cancel), onClick = onCloseFresh, modifier = Modifier.weight(1f).focusRequester(cancel))
-                DiscoverChip(
-                    stringResource(R.string.discover_taste_start_fresh),
-                    onClick = {
-                        onCloseFresh()
-                        viewModel.startFresh()
-                        onFresh()
-                    },
-                    modifier = Modifier.weight(1f)
-                )
-            }
+internal fun DiscoverFreshDialog(thumbs: Int, onClose: () -> Unit, onFresh: () -> Unit) {
+    val cancel = remember { FocusRequester() }
+    NuvioDialog(
+        onDismiss = onClose,
+        title = stringResource(R.string.discover_fresh_title),
+        subtitle = pluralStringResource(R.plurals.discover_fresh_body, thumbs, thumbs)
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            DiscoverChip(stringResource(R.string.discover_cancel), onClick = onClose, modifier = Modifier.weight(1f).focusRequester(cancel))
+            DiscoverChip(stringResource(R.string.discover_taste_start_fresh), onClick = { onClose(); onFresh() }, modifier = Modifier.weight(1f))
         }
-        LaunchedEffect(Unit) { cancel.requestFocusAfterFrames() }
     }
+    LaunchedEffect(Unit) { cancel.requestFocusAfterFrames() }
 }
 
 @Composable

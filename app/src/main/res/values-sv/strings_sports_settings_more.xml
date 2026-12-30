@@ -41,7 +41,7 @@
     <string name="sportsui_sx_groups_sub">Kanaler i dessa grupper hamnar överst i varje matchs lista (till exempel dina brittiska sportkanaler). Utan några kommer kanaler från din region först</string>
     <string name="sportsui_sx_none">Ingen</string>
     <string name="sportsui_sx_about">Resultat, scheman, laglogotyper och färger kommer från ESPNs kostnadsfria offentliga flöde. Vissa evenemangsdatum kommer från sporting-events.org, och brottningsschemat och logotyperna från TheSportsDB. Dart, snooker, rugby och andra sporter de inte täcker hittas i din egen TV-guide.</string>
-    <string name="sportsui_sx_same_as_tv">Samma som den här TV:n (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Samma som den här enheten (%1$s)</string>
     <string name="sportsui_sx_forget_them">Glöm dem</string>
     <string name="sportsui_sx_cancel">Avbryt</string>
     <string name="sportsui_sx_from_guide">Från din guide</string>

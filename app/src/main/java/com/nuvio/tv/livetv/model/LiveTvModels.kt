@@ -714,6 +714,8 @@ data class LiveTvSettings(
     val onDemandStreamsPosition: String = "LAST",
     /** Auto-play may pick your provider's copy (only when its tab is first). */
     val onDemandAutoPlay: Boolean = false,
+    /** Play starts your provider's copy when it has the title; the other sources are the backup (OnDemandFirst). */
+    val onDemandFirst: Boolean = false,
     /** Play on a title opened from On Demand goes straight to your provider's copy (no source list). */
     val onDemandPlayDirect: Boolean = false,
     /** The order of Nuvio's search results: "live", "ondemand" and "catalog", comma separated. */
@@ -823,8 +825,12 @@ data class LiveTvSettings(
     val timeshiftMinutes: Int = 10,
     /** Rewind anytime: a rolling buffer of the channel you watch full screen (not only after pausing). */
     val rewindAlways: Boolean = false,
+    /** Fast channel changes: how many channels are kept ready while flipping through them (0 is off). */
+    val channelsAhead: Int = 0,
     /** Turn closed captions on automatically when a channel has them. */
     val captionsByDefault: Boolean = false,
+    /** The speed last picked for catch-up and recordings, in percent. A live channel is always at 100. */
+    val replaySpeedPercent: Int = 100,
     val subtitleAppearance: LiveSubtitleAppearance = LiveSubtitleAppearance(),
     /** On-screen clock while watching: "always", "panel" (only with the info panel) or "never". */
     val clockMode: String = "panel",
@@ -894,6 +900,8 @@ data class LiveUserState(
     val groupNames: Map<String, String> = emptyMap(),
     val groupOrder: List<String> = emptyList(),
     val customGroups: List<CustomGroup> = emptyList(),
+    /** Backup channels you added, and matches you said are wrong. */
+    val ownBackups: OwnBackups = OwnBackups(),
     /** Channel key -> EPG assigned by hand from the long-press menu. */
     val epgOverrides: Map<String, EpgAssignment> = emptyMap(),
     /** Group id -> channel keys in the order you set with "Reorder channels". */
@@ -954,9 +962,28 @@ data class EpgAssignment(val sourceId: String, val xmltvId: String) {
     /** "Unassign" in Assign EPG: the channel gets no guide at all (not even an automatic match). */
     val isNone: Boolean get() = sourceId == NONE
 
+    /**
+     * "Automatic" on a copied channel whose original is unassigned: matched automatically, instead of following the
+     * original. No guide has this id, so where it isn't known it counts as a pick from a guide that is gone, which is
+     * matched automatically too.
+     */
+    val isAutomatic: Boolean get() = sourceId == AUTOMATIC
+
     companion object {
         const val NONE = "__none__"
+        const val AUTOMATIC = "__auto__"
         val None = EpgAssignment(NONE, "none")
+        val Automatic = EpgAssignment(AUTOMATIC, "auto")
+
+        /** What to save for [key] so that it is matched automatically (null: nothing saved for it). */
+        fun automaticFor(key: String, picks: Map<String, EpgAssignment>): EpgAssignment? =
+            Automatic.takeIf { ChannelPlacement.isPlacement(key) && picks[ChannelPlacement.baseKeyOf(key)]?.isNone == true }
+
+        /** The Unassign / Automatic button in Assign EPG: what to save for [key], which follows its original until it has a pick of its own. */
+        fun toggleUnassigned(key: String, picks: Map<String, EpgAssignment>): EpgAssignment? {
+            val shown = picks[key] ?: picks[ChannelPlacement.baseKeyOf(key)]
+            return if (shown?.isNone == true) automaticFor(key, picks) else None
+        }
     }
 }
 
@@ -1235,9 +1262,19 @@ object LiveTvLoadReport {
     val lines = kotlinx.coroutines.flow.MutableStateFlow<List<String>>(emptyList())
     fun add(text: String) {
         val t = (System.currentTimeMillis() - startedAt) / 100 / 10.0
-        lines.update { (it + "+${t}s  $text").takeLast(160) }
+        val safe = redactReportText(text)
+        lines.update { (it + "+${t}s  $safe").takeLast(160) }
         // Also in the system log, so the timings can be read off the box (adb logcat -s LiveTvReport).
-        runCatching { android.util.Log.i("LiveTvReport", "+${t}s  $text") }
+        runCatching { android.util.Log.i("LiveTvReport", "+${t}s  $safe") }
+    }
+
+    /** How the last opening of Live TV went. At the top of every report, since the lines themselves roll off. */
+    @Volatile private var lastOpening: String? = null
+
+    /** Notes how Live TV opened (see [lastOpening]). */
+    fun opened(text: String) {
+        lastOpening = text
+        add(text)
     }
 
     /** The device, for the top of the short report. */
@@ -1251,13 +1288,13 @@ object LiveTvLoadReport {
      */
     fun shortText(limit: Int = 1_900): String = ReportShortener.shorten(
         header = (listOf("kit $KIT_STAMP · ${com.nuvio.tv.BuildConfig.VERSION_NAME} (${com.nuvio.tv.BuildConfig.VERSION_CODE}) · $deviceLine") +
-            settingsLines()).joinToString("\n"),
+            settingsLines() + listOfNotNull(lastOpening)).joinToString("\n"),
         lines = lines.value,
         limit = limit
     )
 
     /** The whole report, as it's opened from a phone: build, the settings lines, then every line. */
-    fun fullText(): String = (listOf(buildLine) + settingsLines() + lines.value).joinToString("\n")
+    fun fullText(): String = (listOf(buildLine) + settingsLines() + listOfNotNull(lastOpening) + lines.value).joinToString("\n")
 
     /**
      * Reads the settings that decide what's shown (profile, playlists, On Demand view), set up by
@@ -1324,6 +1361,7 @@ object ReportShortener {
         // Parse, and keep each repeated line once (its last time), with how often it came.
         val byKey = LinkedHashMap<String, Line>()
         val lastVideo = lines.indexOfLast { "NuTube: " in it }
+        val lastPlayback = lines.indexOfLast { "Playback: " in it }
         lines.forEachIndexed { i, raw ->
             val m = TIME.find(raw)
             val secs = m?.groupValues?.get(1)?.toDoubleOrNull()
@@ -1334,7 +1372,7 @@ object ReportShortener {
             }
             var text = if (m != null) raw.substring(m.value.length) else raw
             val vpnWait = text.startsWith("VPN: vpn_verification_wait:")
-            val video = text.startsWith("NuTube: ")
+            val video = text.startsWith("NuTube: ") || text.startsWith("Playback: ")
             val cap = when {
                 video -> 400
                 text.startsWith("Multiview sample:") || text.startsWith("VPN: vpn_traffic:") || vpnWait -> 700
@@ -1344,7 +1382,7 @@ object ReportShortener {
             val sourceLookup = text.startsWith("Source lookup (")
             val prio = when {
                 sourceLookup && text.contains("On Demand only:") -> 0
-                video && i == lastVideo -> 0
+                video && (i == lastVideo || i == lastPlayback) -> 0
                 vpnWait || PROBLEM.containsMatchIn(text) -> 0
                 NOISE.any { text.contains(it) } -> 3
                 TIMING.containsMatchIn(text) -> 1

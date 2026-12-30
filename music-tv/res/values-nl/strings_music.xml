@@ -82,7 +82,6 @@
     <string name="music_p2_download_this_track">Dit nummer downloaden</string>
     <string name="music_p2_downloaded">Gedownload</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_exit_canvas">Verlaat het canvas</string>
     <string name="music_p2_featured">Uitgelicht</string>
     <string name="music_p2_finding_the_tv_s_network">Het netwerkadres van de TV vinden...</string>
     <string name="music_p2_google_drive_connected">Google Drive verbonden</string>
@@ -127,7 +126,7 @@
     <string name="music_p2_popular">Populair</string>
     <string name="music_p2_preparing">Voorbereiden…</string>
     <string name="music_p2_previous">Vorige</string>
-    <string name="music_p2_radio">Radio</string>
+    <string name="music_p2_radio">Nummerradio starten</string>
     <string name="music_p2_refresh_youtube_music">Vernieuwen YouTube Music</string>
     <string name="music_p2_refreshing">Vernieuwen…</string>
     <string name="music_p2_repeat">Herhalen</string>
@@ -160,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">Deze pagina vermeldde geen nummers.</string>
     <string name="music_p2_tracks_you_play_will_appear">De nummers die je afspeelt, verschijnen hier.</string>
     <string name="music_p2_transfer_to_a_computer">Overbrengen naar een computer</string>
-    <string name="music_p2_up_next">Volgende</string>
     <string name="music_p2_upload">Uploaden</string>
     <string name="music_p2_upload_local_music">Lokale muziek uploaden</string>
     <string name="music_p2_uploads_local_tracks_to_a">Uploadt lokale nummers naar een map “Nuvio Music” in uw eigen Drive.</string>
@@ -236,7 +234,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome openen"</string>
     <string name="music_integrations_open_webdav">"WebDAV openen"</string>
     <string name="music_link_with_phone">"Koppelen met telefoon"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, muziekbronnen en je eigen server."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, muziekbronnen en je eigen server."</string>
     <string name="music_settings_detail_radio">"Start een radiomix wanneer de wachtrij eindigt."</string>
     <string name="music_settings_detail_skip_silence">"Slaat lange stille stukken in een nummer over."</string>
     <string name="music_account_scan_or_go">"Scan de code met je telefoon of ga naar %1$s en voer in:"</string>
@@ -299,8 +297,10 @@
     <string name="music_party_lock">"Vergrendelen"</string>
     <string name="music_party_no_network">"Geen netwerkadres"</string>
     <string name="music_party_step_scan_help">"Richt een telefooncamera op de tv."</string>
+    <string name="music_party_step_scan_help_touch">"Richt de camera van een andere telefoon op deze."</string>
     <string name="music_party_locked_status">"Toevoegingen vergrendeld"</string>
     <string name="music_party_start_help">"Gasten scannen één QR-code, zoeken de muziekcatalogus op hun telefoon en voegen nummers toe aan de wachtrij van deze tv. Geen app of account nodig."</string>
+    <string name="music_party_start_help_touch">"Gasten scannen de code op deze telefoon, zoeken in de muziekcatalogus op hun eigen telefoon en voegen nummers toe aan de wachtrij. Geen app of account nodig."</string>
     <string name="music_party_approve_decline">"Goedkeuren of weigeren"</string>
     <string name="music_party_scan_join">"Scan om mee te doen"</string>
     <string name="music_party_skip">"Overslaan"</string>
@@ -532,7 +532,6 @@
     <string name="music_progress_count">%1$s (%2$s van %3$s)…</string>
     <string name="music_mix_because">Omdat je %1$s hebt geluisterd</string>
     <string name="music_mix_daily">Daily Mix %1$s</string>
-    <string name="music_integrations_import_failed">"De afspeellijst kon niet worden geïmporteerd."</string>
     <string name="music_tab_discover">Ontdekken</string>
     <string name="music_discover_learning">"Ontdekken is nog steeds leren"</string>
     <string name="music_discover_subtitle">"Muziek die nieuw voor je is, gekozen uit waar je van houdt"</string>

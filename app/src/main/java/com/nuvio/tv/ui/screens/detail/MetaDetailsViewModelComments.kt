@@ -6,6 +6,7 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listSeason
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -165,7 +166,11 @@ internal fun MetaDetailsViewModel.loadMoreComments(selectNextAfterLoad: Boolean 
         } catch (error: Exception) {
             Log.w(TAG, "Failed to load more Trakt comments for ${meta.id}: ${error.message}")
             _uiState.update { current ->
-                if (current.meta?.id != meta.id) current else current.copy(isCommentsLoadingMore = false)
+                if (current.meta?.id != meta.id) current else current.copy(
+                    isCommentsLoadingMore = false,
+                    // No more pages for now: the list asks again as soon as loading ends, so a failing page never stopped.
+                    commentsPageCount = current.commentsCurrentPage
+                )
             }
         }
     }
@@ -283,7 +288,7 @@ internal fun MetaDetailsViewModel.resolveCommentsEpisodeTarget(
         }
         ?.let { return it }
 
-    return allEpisodes.firstOrNull { it.season == preferredSeason }
+    return allEpisodes.firstOrNull { it.listSeason == preferredSeason }
         ?: allEpisodes.firstOrNull { (it.season ?: 0) > 0 }
         ?: allEpisodes.first()
 }

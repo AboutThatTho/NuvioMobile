@@ -30,6 +30,22 @@ class MainSettingsSearchTest {
     }
 
     @Test
+    fun `backing up by scanning a code with your phone is not offered on the phone`() {
+        fun titles(phone: Boolean) = settingsSearchCatalogue(mapOf(SettingsCategory.SHARING to "Account"), false, phone) { "resource $it" }.map { it.title }
+        assertTrue("resource ${R.string.iptv_backup_with_phone}" in titles(phone = false))
+        assertTrue("resource ${R.string.iptv_backup_with_phone}" !in titles(phone = true))
+        assertTrue("resource ${R.string.iptv_backup_save_on_tv}" in titles(phone = true))
+    }
+
+    @Test
+    fun `with Discover off its search lines are the ratings only`() {
+        fun titles(on: Boolean) = settingsSearchCatalogue(mapOf(SettingsCategory.DISCOVER to "Discover"), false, discoverOn = on) { "resource $it" }.map { it.title }
+        assertTrue("resource ${R.string.discover_row_picked}" in titles(on = true))
+        assertTrue("resource ${R.string.discover_row_picked}" !in titles(on = false))
+        assertTrue("resource ${R.string.discover_ratings_enabled}" in titles(on = false))
+    }
+
+    @Test
     fun `sidebar settings are found by the names they had before`() {
         val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.SIDE_MENU to "Sidebar"), false) { "resource $it" }
         fun found(query: String) = findSettings(catalogue, query).map { it.title }
@@ -37,5 +53,23 @@ class MainSettingsSearchTest {
         assertEquals(listOf("resource ${R.string.iptv_settings_open_the_app_on}"), found("When the App Starts"))
         assertTrue("resource ${R.string.iptv_settings_line_above_live_tv}" in found("How the Menu Looks"))
         assertTrue("resource ${R.string.layout_modern_sidebar_blur}" in found("Sidebar & Navigation"))
+    }
+
+    @Test
+    fun `show download buttons toggle is searchable under Playback Downloads`() {
+        val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.PLAYBACK to "Playback"), false) { id ->
+            when (id) {
+                R.string.dls_title -> "Downloads"
+                R.string.dls_show_download_buttons -> "Show Download Buttons"
+                R.string.dls_show_download_buttons_hint -> "Show download options on movie and series pages and in Home menus."
+                else -> "resource $id"
+            }
+        }
+        val result = findSettings(catalogue, "Show Download Buttons").single()
+        assertEquals("Playback › Downloads", result.breadcrumb)
+        assertEquals(
+            SettingsSearchDestination(SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS.name),
+            result.destination
+        )
     }
 }

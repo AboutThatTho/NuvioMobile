@@ -2,7 +2,7 @@
 <resources>
     <string name="discover_country_change">நாட்டை மாற்று</string>
     <string name="discover_country_choose">நாட்டைத் தேர்ந்தெடு</string>
-    <string name="discover_country_this_tv">இந்த டிவி</string>
+    <string name="discover_country_this_tv">இந்த சாதனம்</string>
     <string name="discover_country_empty">தற்போது %1$s க்குக் காட்ட எதுவும் இல்லை</string>
     <string name="discover_country_empty_sub">பிறகு முயலவும் அல்லது நாட்டை மாற்றவும்.</string>
     <string name="discover_mood_question">எந்த மனநிலையில் உள்ளீர்கள்?</string>
@@ -21,6 +21,7 @@
     <string name="discover_family_night">குடும்ப இரவு</string>
     <string name="discover_more_filters">மேலும் வடிகட்டிகள்</string>
     <string name="discover_tune_more">இன்னும் மூன்று</string>
+    <string name="discover_from_my_library">எனது நூலகத்திலிருந்து</string>
     <string name="discover_tune_lighter">இலகுவானவை</string>
     <string name="discover_tune_newer">புதியவை</string>
     <string name="discover_tune_older">பழையவை</string>
@@ -188,6 +189,6 @@
     <string name="discover_country_why_made_series">%1$s இல் தயாரான தொடர், தற்போது மிகப் பிரபலமானவற்றில் ஒன்று.</string>
     <string name="discover_country_why_made_film">%1$s இல் தயாரான படம், தற்போது மிகப் பிரபலமானவற்றில் ஒன்று.</string>
     <string name="discover_country_setting">Discover-இல் என் நாட்டைக் காட்டு</string>
-    <string name="discover_country_setting_sub">ஸ்ட்ரீம் செய்ய முதல் 10, திரையரங்குகளில் உள்ளவை, உங்கள் நாட்டில் தயாரானவை. உங்கள் Android TV-இல் அமைத்த நாட்டுடன் தொடங்கும்; பக்கத்தில் \'நாட்டை மாற்று\' வேறொன்றைத் தேர்ந்தெடுக்கும்.</string>
+    <string name="discover_country_setting_sub">ஸ்ட்ரீம் செய்ய முதல் 10, திரையரங்குகளில் உள்ளவை, உங்கள் நாட்டில் தயாரானவை. உங்கள் சாதனத்தில் அமைத்த நாட்டுடன் தொடங்கும்; பக்கத்தில் \'நாட்டை மாற்று\' வேறொன்றைத் தேர்ந்தெடுக்கும்.</string>
     <string name="discover_regional">"பிராந்தியம்"</string>
 </resources>

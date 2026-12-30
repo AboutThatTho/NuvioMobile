@@ -20,7 +20,7 @@ import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
 
 internal fun YouTubeViewModel.text(@StringRes id: Int, vararg args: Any): String =
     context.withAppLocale().getString(id, *args)
-fun YouTubeViewModel.selectTab(tab: YtTab) {
+fun YouTubeViewModel.selectTab(tab: YtTab, keepShowing: Boolean = false) {
     _error.value = null
     YouTubeContentRegion.apply(context)
     // Remember the page being left, if it finished loading.
@@ -29,7 +29,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
         tabCache[leaving.tab] = leaving to android.os.SystemClock.elapsedRealtime()
     }
     backStack.clear()
-    filtersOn = tab != YtTab.HISTORY && tab != YtTab.SHORTS
+    filtersOn = tab.isFiltered
     channelBlockOn = true
     YouTubeSettings.setLastTab(context, tab)
     val cached = tabCache[tab]?.takeIf {
@@ -40,7 +40,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
         _state.value = cached.first.copy(signedIn = _state.value.signedIn)
         return
     }
-    _state.update { YtUiState(tab = tab, signedIn = it.signedIn, loading = true) }
+    if (!keepShowing) _state.update { YtUiState(tab = tab, signedIn = it.signedIn, loading = true) }
     val rowsSource: (() -> io.reactivex.Observable<List<MediaGroup>>)? = when (tab) {
         YtTab.HOME -> { { content.homeObserve } }
         YtTab.LIVE -> { { content.liveObserve } }
@@ -68,8 +68,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
             YtTab.SPORTS -> rows(content.sportsObserve.blockingFirst())
             YtTab.SUBSCRIPTIONS -> subscriptionsFeed()
             YtTab.SHORTS -> grid(content.shortsObserve.blockingFirst())
-            YtTab.HISTORY -> grid(content.historyObserve.blockingFirst())
-            YtTab.PLAYLISTS -> grid(content.playlistsObserve.blockingFirst())
+            YtTab.LIBRARY -> youRows(whole = true)
         }
         }
     }
@@ -95,7 +94,12 @@ fun YouTubeViewModel.refreshIfStale(maxAgeMs: Long = FEED_MAX_AGE_MS) {
 fun YouTubeViewModel.ensureLoaded() {
     if (feedRequested) return
     feedRequested = true
+    warmUpTv()
     selectTab(_state.value.tab)
+}
+/** The TV client, asked first, needs a token and the player's scripts, seconds of work: done while a video is being picked. */
+internal fun YouTubeViewModel.warmUpTv() {
+    viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { runCatching { service.warmUpCacheIfNeeded() } }
 }
 fun YouTubeViewModel.refreshNow() {
     val current = _state.value
@@ -104,7 +108,7 @@ fun YouTubeViewModel.refreshNow() {
     lastFeedLoadedAt = 0L
     viewModelScope.launch {
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { service.refreshCacheIfNeeded() }
+            runCatching { service.warmUpCacheIfNeeded() }
         }
         selectTab(current.tab)
     }
@@ -199,6 +203,7 @@ private fun YouTubeViewModel.subscriptionsFeed(): Feed {
     val everyone = runCatching { content.subscribedChannelsByNameObserve.blockingFirst() }
         .onFailure { Log.w(TAG, "subscribed channels read failed", it) }
         .getOrNull()?.mediaItems.orEmpty().mapNotNull { i -> toItem(i)?.copy(hasNew = i.hasNewContent()) }
+    everyone.forEach { NuTubeChannelPictures.put(context, it.title, it.channelId, it.thumbnail) }
     fun merged(fromPage: List<YtItem>): List<YtItem> {
         val byKey = LinkedHashMap<String, YtItem>()
         everyone.forEach { byKey.putIfAbsent(key(it), it) }
@@ -210,7 +215,7 @@ private fun YouTubeViewModel.subscriptionsFeed(): Feed {
         relevantTitle = page.relevantTitle?.takeIf { it.isNotBlank() },
         relevant = itemsOf(page.relevant),
         shorts = if (withShorts) itemsOf(page.shorts, forceShorts = true) else emptyList(),
-        topChannels = page.topChannels.mapNotNull(::channel).distinctBy { it.channelId },
+        topChannels = page.topChannels.mapNotNull(::channel).distinctBy(::key),
         channels = merged(page.allChannels.mapNotNull(::channel))
     ) else YtSubsPage(channels = merged(emptyList()))
     if (latest == null) {
@@ -280,34 +285,15 @@ fun YouTubeViewModel.open(item: YtItem) {
     }
 }
 /** Opens a channel by its id, on top of the current page. Used from the player's YouTube panel. */
-fun YouTubeViewModel.openChannel(channelId: String, name: String) {
+fun YouTubeViewModel.openChannel(channelId: String, name: String, picture: String? = null) {
     pushPage()
     filtersOn = true
     channelBlockOn = false
     _state.update {
         it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false, subTitle = name)
     }
-    loadChannelDetails(channelId, name) // Fork: the page's header
+    loadChannelDetails(channelId, name, avatar = picture) // Fork: the page's header
     loadRows(name) { content.getChannelObserve(channelId) }
-}
-/**
- * Opens a subscribed channel's full page (its videos, playlists and so on). Back returns to [returnKey]'s line. If
- * YouTube's list came without the channel's id, it comes from a video of its that is already on screen, else from a
- * lookup of that video. Failing all of those, the uploads list opens instead.
- */
-fun YouTubeViewModel.openSubscribedChannel(channel: YtItem, returnKey: String = channel.uniqueKey()) {
-    pendingReturnKey = returnKey
-    channel.channelId?.let { openChannel(it, channel.title); return }
-    val shown = _preview.value.takeIf { it.title == channel.title }?.items.orEmpty()
-    shown.firstNotNullOfOrNull { it.channelId?.takeIf(String::isNotBlank) }?.let { openChannel(it, channel.title); return }
-    val videoId = shown.firstNotNullOfOrNull { it.videoId }
-    if (videoId == null) { open(channel); return }
-    viewModelScope.launch {
-        val id = withContext(Dispatchers.IO) {
-            runCatching { service.mediaItemService.getMetadata(videoId)?.channelId }.getOrNull()
-        }
-        if (id.isNullOrBlank()) open(channel) else openChannel(id, channel.title)
-    }
 }
 /** Opens a pinned playlist straight from its id. */
 fun YouTubeViewModel.openPlaylistById(playlistId: String, title: String) {
@@ -325,21 +311,35 @@ internal fun YouTubeViewModel.pushPage() {
     // A new page is not a playlist until the open call says so.
     openedPlaylistId = null
     // A page that's still loading has nothing to come back to.
-    val returnKey = pendingReturnKey.also { pendingReturnKey = null }
-    if (!_state.value.loading) backStack.addLast(Page(_state.value, currentGroup, channelBlockOn, returnKey))
+    val returnKey = pendingReturnKey.also { pendingReturnKey = null } ?: lastPlayedCard()
+    // The new page opens at its top, also when the video played last is on it (a channel opened from its video).
+    lastPlayedVideoId = null
+    if (!_state.value.loading) backStack.addLast(Page(_state.value, currentGroup, channelBlockOn, returnKey, reloadPage))
     // A channel's header, the Subscriptions rows and the search chips are their page's alone.
-    _state.update { it.copy(channel = null, subs = null, search = null, isPlaylist = false) }
+    _state.update { it.copy(channel = null, subs = null, search = null, isPlaylist = false, yours = null) }
+}
+/** The card on this page of the video played last: a page opened from the player goes back to it. */
+private fun YouTubeViewModel.lastPlayedCard(): String? {
+    val id = lastPlayedVideoId ?: return null
+    val page = _state.value
+    return (page.rows.flatMap { it.items } + page.grid).firstOrNull { it.kind == YtKind.VIDEO && it.videoId == id }?.uniqueKey()
 }
 /** Takes the top page off. Returns false when there's nothing to go back to. */
 fun YouTubeViewModel.back(): Boolean {
     _error.value = null
     openedPlaylistId = null
-    val page = backStack.removeLastOrNull() ?: return false
+    val page = backStack.removeLastOrNull() ?: run {
+        if (_state.value.subTitle == null) return false
+        // Opened while its tab was still loading, which left nothing to come back to.
+        selectTab(_state.value.tab)
+        return true
+    }
     loadJob?.cancel()
-    reloadPage = null
+    reloadPage = page.reload
     currentGroup = page.group
     channelBlockOn = page.channelBlockOn
     _state.value = page.state.copy(loading = false)
+    filtersOn = _state.value.isFiltered
     refocusKey.value = page.returnKey // Fork: back onto the card that opened the page
     return true
 }

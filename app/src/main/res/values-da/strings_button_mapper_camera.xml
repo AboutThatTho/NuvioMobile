@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Vis eller skjul kamera</string>
+    <string name="button_mapper_camera_subtitle">Åbner dit kamera i et lille vindue og lukker det ved næste tryk</string>
+    <string name="button_mapper_camera_none">Tilføj først et kamera: Hurtige indstillinger, derefter Kameraer.</string>
+</resources>

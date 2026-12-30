@@ -31,6 +31,8 @@ import androidx.media3.exoplayer.offline.DefaultDownloadIndex
 import androidx.media3.exoplayer.scheduler.Requirements
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import coil3.SingletonImageLoader
@@ -161,6 +163,7 @@ class MusicDownloadsStore internal constructor(private val library: MusicRuntime
 
     /** One stream lookup and manifest preparation at a time; a playlist can queue 100. */
     private val prepareMutex = Mutex()
+    private val findMutex = Mutex()
 
     @Synchronized
     fun init(context: Context) {
@@ -247,6 +250,7 @@ class MusicDownloadsStore internal constructor(private val library: MusicRuntime
         val id = song.videoId
         if (id.isBlank() || !song.localUri.isNullOrBlank()) return
         if (preparingJobs.containsKey(id)) return
+        if (song.isUnmatchedSpotify) { downloadFromSpotify(song); return }
         val old = manager?.downloadIndex?.getDownload(id)
         if (old != null && old.state != Download.STATE_FAILED) return
         if (fileItems.any { it.videoId == id && it.status != MusicDownloadStatus.FAILED }) return
@@ -290,6 +294,33 @@ class MusicDownloadsStore internal constructor(private val library: MusicRuntime
         }
         preparingJobs[id] = job
         _state.update { it.copy(starting = it.starting + (id to song)) }
+        job.start()
+    }
+
+    /** Finds the YouTube Music song of a Spotify [song] first. They take turns, slowly: a whole playlist may be waiting. */
+    private fun downloadFromSpotify(song: Song) {
+        val id = song.videoId
+        val job = scope.launch(start = CoroutineStart.LAZY) {
+            try {
+                val match = findMutex.withLock {
+                    val asked = library.musicSpotify.known(song).isUnmatchedSpotify
+                    library.musicSpotify.matched(song).also { if (asked) delay(FIND_PAUSE_MS) }
+                }
+                if (match != null) download(match)
+                else _state.update { it.copy(error = "Couldn't download this track.") }
+            } catch (failed: SearchFailed) {
+                // The others would fare no better.
+                val waiting = _state.value.starting.filterValues { it.isUnmatchedSpotify }.keys
+                (waiting - id).forEach { preparingJobs.remove(it)?.cancel() }
+                val message = if (failed.tooMuch) appContext?.withAppLocale()?.getString(R.string.music_error_limiting) else null
+                _state.update { it.copy(starting = it.starting - waiting, error = message ?: "Couldn't download this track.") }
+            } finally {
+                preparingJobs.remove(id)
+                _state.update { it.copy(starting = it.starting - id) }
+            }
+        }
+        preparingJobs[id] = job
+        _state.update { it.copy(starting = it.starting + (id to song), error = null) }
         job.start()
     }
 
@@ -619,3 +650,6 @@ class MusicDownloadsStore internal constructor(private val library: MusicRuntime
     private fun JSONObject.stringOrNull(name: String): String? =
         if (isNull(name)) null else optString(name).takeIf { it.isNotBlank() }
 }
+
+/** Between two searches for songs to download: YouTube Music refuses many at once. */
+private const val FIND_PAUSE_MS = 1_500L

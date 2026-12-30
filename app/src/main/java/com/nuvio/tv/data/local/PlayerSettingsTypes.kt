@@ -223,7 +223,8 @@ data class BufferSettings(
     companion object {
         const val DEFAULT_MIN_BUFFER_MS = 15_000
         const val DEFAULT_MAX_BUFFER_MS = 45_000
-        const val DEFAULT_BUFFER_FOR_PLAYBACK_MS = 5_000
+        /** Fork: 5 seconds until 1.3.0 beta 2; a stall still waits for more ([DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS]). */
+        const val DEFAULT_BUFFER_FOR_PLAYBACK_MS = 1_500
         const val DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS = 3_000
         const val DEFAULT_TARGET_BUFFER_SIZE_MB: Int = 50
         const val DEFAULT_BACK_BUFFER_DURATION_MS = 0
@@ -319,6 +320,10 @@ data class PlayerSettings(
     val downmixLfeLevel: DownmixLfeLevel = DownmixLfeLevel.OFF,
     val tunnelingEnabled: Boolean = false,
     val forceOpticalPassthrough: Boolean = false,
+    val audioTranscodingMode: AudioTranscodingMode = AudioTranscodingMode.OFF,
+    val audioTranscodingAc3Codecs: Set<AudioTranscodeCodec> = AudioTranscodeCodec.DEFAULT_SET,
+    val audioTranscodingEac3Codecs: Set<AudioTranscodeCodec> = AudioTranscodeCodec.DEFAULT_SET,
+    val limitEac3ToFiveOne: Boolean = false,
     val skipSilence: Boolean = false,
     val nightMode: NightMode = NightMode.OFF,
     val audioAmplificationDb: Int = 0,
@@ -335,6 +340,8 @@ data class PlayerSettings(
     val pauseOverlayEnabled: Boolean = true,
     val osdClockEnabled: Boolean = true,
     val skipIntroEnabled: Boolean = true,
+    val recognizeOpenings: Boolean = false,
+    val shareOpenings: Boolean = false,
     val parentalGuideEnabled: Boolean = true,
     val autoSkipSegmentTypes: Set<AutoSkipSegmentType> = emptySet(),
     // Dolby Vision settings (libdovi conversion). dv7HandlingMode == HDR10_BASE_LAYER
@@ -361,34 +368,45 @@ data class PlayerSettings(
     val frameRateMatchingMode: FrameRateMatchingMode = FrameRateMatchingMode.OFF,
     val resolutionMatchingEnabled: Boolean = false,
     // Stream selection settings
-    val streamAutoPlayMode: StreamAutoPlayMode = StreamAutoPlayMode.MANUAL,
+    // Fork: Play picks the best source unless another way was chosen. Upstream shows the list.
+    val streamAutoPlayMode: StreamAutoPlayMode = DEFAULT_STREAM_AUTOPLAY_MODE,
     val streamAutoPlaySource: StreamAutoPlaySource = StreamAutoPlaySource.ALL_SOURCES,
     val streamAutoPlaySelectedAddons: Set<String> = emptySet(),
     val streamAutoPlaySelectedPlugins: Set<String> = emptySet(),
     val streamAutoPlayRegex: String = "",
     // Best quality auto-play and the source list order (Quality rules apply to every source).
     val streamListSort: StreamListSort = StreamListSort.SOURCE_ORDER,
+    /** The keywords kept in the source list's Filter & Sort menu. */
+    val streamListWords: List<String> = emptyList(),
     val streamQualityRules: com.nuvio.tv.domain.model.DebridStreamPreferences = com.nuvio.tv.core.player.QualityRules.DEFAULT,
     val streamLowQualityGroups: com.nuvio.tv.core.player.LowQualityGroups = com.nuvio.tv.core.player.LowQualityGroups.PUSH_DOWN,
     val postPlayRecommendationsEnabled: Boolean = true,
     val postPlayMovieThresholdPercent: Int = DEFAULT_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
     val streamAutoPlayNextEpisodeEnabled: Boolean = false,
     val streamAutoPlayNextEpisodeFallbackEnabled: Boolean = true,
-    val streamAutoPlayFallbackOnFailure: Boolean = false,
+    // Fork: on, so a source that fails makes way for the next. Upstream has it off.
+    val streamAutoPlayFallbackOnFailure: Boolean = true,
+    /** Shows with more than one episode order offer them on their page. */
+    val playbackOrders: Boolean = true,
+    /** A source that keeps stopping while it plays makes way for a smoother one. */
+    val switchSourcesThatStop: Boolean = true,
     val streamAutoPlayFallbackMaxSources: Int = DEFAULT_SOURCE_FALLBACK_MAX_SOURCES,
     val streamAutoPlayFallbackStartupTimeoutSeconds: Int = DEFAULT_SOURCE_STARTUP_TIMEOUT_SECONDS,
     val streamAutoPlayPreferBingeGroupForNextEpisode: Boolean = true,
     val streamAutoPlayReuseBingeGroup: Boolean = false,
-    val streamAutoPlayTimeoutSeconds: Int = 10,
-    val preloadNextEpisodeSources: Boolean = false,
+    val streamAutoPlayTimeoutSeconds: Int = DEFAULT_STREAM_AUTOPLAY_TIMEOUT_SECONDS,
+    /** The next episode is found, and its first seconds loaded, before this one ends. Fork: on. */
+    val preloadNextEpisodeSources: Boolean = true,
     val bestMatch: Boolean = true,
+    val loadBeforePlay: Boolean = true,
     val stillWatchingEnabled: Boolean = false,
     val stillWatchingEpisodeThreshold: Int = DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD,
     val nextEpisodeThresholdMode: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE,
     val nextEpisodeThresholdPercent: Float = 99f,
     val nextEpisodeThresholdMinutesBeforeEnd: Float = 2f,
+    // Fork: on. Upstream has it off.
     val streamReuseLastLinkEnabled: Boolean = true,
-    val streamReuseLastLinkCacheHours: Int = 1,
+    val streamReuseLastLinkCacheHours: Int = DEFAULT_REUSE_LAST_LINK_HOURS,
     val externalPlayerForwardSubtitles: Boolean = false,
     val externalPlayerSendSkipSegments: Boolean = false,
     val subtitleOrganizationMode: SubtitleOrganizationMode = SubtitleOrganizationMode.NONE,
@@ -410,12 +428,22 @@ data class PlayerSettings(
     val enableHttp2: Boolean = DEFAULT_ENABLE_HTTP2,
     val enableBufferLogs: Boolean = false,
     val resizeMode: Int = 0,
+    /** Show download actions on movie/series detail pages and Home/Continue Watching menus. */
+    val showDownloadButtons: Boolean = true,
     // Nuvio ExoPlayer Performance Mode
     val nuvioPerformanceModeEnabled: Boolean = DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED
 ) {
     /** Prefer FFmpeg/extension audio decoder (EXTENSION_RENDERER_MODE_PREFER). */
     val isPreferAppDecoder: Boolean
         get() = decoderPriority == 2
+
+    /** Selected input codecs for the currently chosen audio transcoding target. */
+    val activeAudioTranscodingCodecs: Set<AudioTranscodeCodec>
+        get() = when (audioTranscodingMode) {
+            AudioTranscodingMode.OFF -> emptySet()
+            AudioTranscodingMode.AC3 -> audioTranscodingAc3Codecs
+            AudioTranscodingMode.EAC3 -> audioTranscodingEac3Codecs
+        }
 
     /**
      * Falling back to the next matching source applies only while auto source selection picks the
@@ -461,13 +489,16 @@ data class PlayerSettings(
         const val MIN_POST_PLAY_MOVIE_THRESHOLD_PERCENT = 80
         const val MAX_POST_PLAY_MOVIE_THRESHOLD_PERCENT = 100
 
+        val DEFAULT_STREAM_AUTOPLAY_MODE = StreamAutoPlayMode.QUALITY_RANK
+        const val DEFAULT_STREAM_AUTOPLAY_TIMEOUT_SECONDS = 3
+        const val DEFAULT_REUSE_LAST_LINK_HOURS = 24
         const val STREAM_AUTOPLAY_TIMEOUT_UNLIMITED = Int.MAX_VALUE
 
         val STREAM_AUTOPLAY_TIMEOUT_VALUES: List<Int> =
             listOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, STREAM_AUTOPLAY_TIMEOUT_UNLIMITED)
 
         fun applyLegacyTimeoutSentinelMigration(stored: Int?): Int {
-            val raw = stored ?: 3
+            val raw = stored ?: DEFAULT_STREAM_AUTOPLAY_TIMEOUT_SECONDS
             if (raw == 11) return STREAM_AUTOPLAY_TIMEOUT_UNLIMITED
             if (raw in STREAM_AUTOPLAY_TIMEOUT_VALUES) return raw
             return STREAM_AUTOPLAY_TIMEOUT_VALUES
@@ -504,7 +535,7 @@ enum class StreamAutoPlayMode {
 
 /** Source list order: as the sources send them, or best quality first (Quality rules). */
 enum class StreamListSort {
-    SOURCE_ORDER, BEST_QUALITY_FIRST
+    SOURCE_ORDER, BEST_QUALITY_FIRST, LARGEST_FIRST, SMALLEST_FIRST
 }
 
 enum class StreamAutoPlaySource {
@@ -643,5 +674,43 @@ enum class Dv7HandlingMode {
             OFF.name -> OFF
             else -> AUTO
         }
+    }
+}
+
+/** Target output format for selective real-time FFmpeg audio transcoding. */
+enum class AudioTranscodingMode(val settingValue: String) {
+    OFF("off"),
+    AC3("ac3"),
+    EAC3("eac3");
+
+    companion object {
+        fun fromStoredValue(value: String?): AudioTranscodingMode = when (value?.lowercase()) {
+            AC3.settingValue, "ac-3" -> AC3
+            EAC3.settingValue, "e-ac-3" -> EAC3
+            else -> OFF
+        }
+    }
+}
+
+/** Selectable input audio codec families eligible for real-time transcoding. */
+enum class AudioTranscodeCodec(
+    val settingValue: String,
+    val allowedForEac3: Boolean = true
+) {
+    TRUEHD("truehd"),
+    DTS("dts"),
+    DTS_HD("dts_hd"),
+    EAC3("eac3", allowedForEac3 = false),
+    OTHER_MULTICHANNEL("other_multichannel");
+
+    companion object {
+        /** New users enabling transcoding default to Dolby TrueHD (including TrueHD Atmos) only. */
+        val DEFAULT_SET: Set<AudioTranscodeCodec> = setOf(TRUEHD)
+
+        /** Migrated legacy Force AC-3 users keep all multichannel codecs enabled for Optical/SPDIF. */
+        val LEGACY_OPTICAL_AC3_SET: Set<AudioTranscodeCodec> = entries.toSet()
+
+        fun fromStoredValue(value: String?): AudioTranscodeCodec? =
+            entries.firstOrNull { it.settingValue.equals(value, ignoreCase = true) }
     }
 }

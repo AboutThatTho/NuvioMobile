@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Poradie prehrávania"</string>
+    <string name="playback_order_short">"Poradie"</string>
+    <string name="playback_order_setting_sub">"Sledujte seriál v inom poradí epizód, napríklad podľa DVD alebo príbehu. Vyberiete ho tlačidlom Poradie prehrávania na stránke seriálu, ak ich má viac."</string>
+    <string name="playback_order_original">"Pôvodné poradie"</string>
+    <string name="playback_order_air_date">"Pôvodný dátum vysielania"</string>
+    <string name="playback_order_absolute">"Absolútne poradie"</string>
+    <string name="playback_order_dvd">"Poradie podľa DVD"</string>
+    <string name="playback_order_digital">"Digitálne poradie"</string>
+    <string name="playback_order_story">"Poradie podľa príbehu"</string>
+    <string name="playback_order_production">"Poradie podľa výroby"</string>
+    <string name="playback_order_tv">"Televízne poradie"</string>
+    <string name="playback_order_original_note">"Obvyklé série seriálu"</string>
+    <string name="playback_order_air_date_note">"V poradí prvého vysielania"</string>
+    <string name="playback_order_absolute_note">"Jeden dlhý zoznam bez sérií"</string>
+    <string name="playback_order_dvd_note">"Ako na DVD"</string>
+    <string name="playback_order_digital_note">"Ako v streamovacích službách"</string>
+    <string name="playback_order_story_note">"Zoskupené podľa dejovej línie"</string>
+    <string name="playback_order_production_note">"V poradí, v akom epizódy vznikli"</string>
+    <string name="playback_order_tv_note">"Ako v televízii"</string>
+    <string name="playback_order_shuffle_note">"Epizódy v náhodnom poradí"</string>
+</resources>

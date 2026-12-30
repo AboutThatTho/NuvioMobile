@@ -35,4 +35,5 @@
     <string name="music_stat_artists">"Gehörte Künstler"</string>
     <string name="music_stat_top_artist">"Top-Künstler"</string>
     <string name="music_stat_top_song">"Top-Song"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + dieses Gerät</string>
 </resources>

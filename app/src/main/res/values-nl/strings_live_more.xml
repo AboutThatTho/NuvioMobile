@@ -21,5 +21,5 @@
     <string name="live_showing_it">ZENDT HET UIT</string>
     <string name="live_maybe_showing">MISSCHIEN</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_no_picker">Deze tv heeft geen bestandskiezer. Probeer Op deze tv.</string>
+    <string name="music_source_no_picker">Dit apparaat heeft geen bestandskiezer. Probeer Op dit apparaat.</string>
 </resources>

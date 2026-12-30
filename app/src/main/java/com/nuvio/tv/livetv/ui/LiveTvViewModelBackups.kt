@@ -26,7 +26,10 @@ internal fun LiveTvViewModel.switchToBackup(failedKey: String, canTry: (LiveChan
     if (!settings.value.autoBackupChannel) return false
     val failed = playback.playingChannel?.takeIf { it.key == failedKey }
         ?: channelByKey(failedKey) ?: return false
-    val pick = backupsFor(failed).firstOrNull { it.key != failedKey && canTry(it) } ?: return false
+    // One of your own picks failed: its name finds other copies than the channel it stands in for, so those follow.
+    val linked = hooks.ownBackups.addedTo(failed.key).asSequence().mapNotNull(::channelByKey).flatMap { backupsFor(it) }
+        .filter { !hooks.ownBackups.isNotSame(failed.key, it.key) }
+    val pick = (backupsFor(failed).asSequence() + linked).firstOrNull { it.key != failedKey && canTry(it) } ?: return false
     com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${failed.name} won't play: switched to ${pick.name} (${pick.group})")
     com.nuvio.tv.livetv.record.LiveTvNotice.show(repository.text(R.string.iptv_live_notice_switched_backup, failed.name, pick.name, pick.group))
     previewBackup(pick, failed)
@@ -36,22 +39,27 @@ internal fun LiveTvViewModel.switchToBackup(failedKey: String, canTry: (LiveChan
  * The bar's backup button: [ch] first, then every other channel with the same name (quality and
  * backup notes ignored, see [backupName]), other playlists first. Hidden channels and groups are
  * included; locked groups and other local stations ("FOX (WNYW)" vs "FOX (KTTV)") are not.
+ * Your own backups come first and the ones you marked as wrong are left out (see [com.nuvio.tv.livetv.model.OwnBackups]).
  * Empty when there are no others.
  */
 fun LiveTvViewModel.backupsFor(ch: LiveChannel): List<LiveChannel> {
+    val others = hooks.withOwnBackups(ch, copiesByName(ch))
+    return if (others.isEmpty()) emptyList() else listOf(ch) + others
+}
+/** The other channels with the same name as [ch], before your own picks and wrong matches. */
+private fun LiveTvViewModel.copiesByName(ch: LiveChannel): List<LiveChannel> {
     val baseKey = ChannelPlacement.baseKeyOf(ch.key)
     uiState.value.stations?.let { stations ->
         val feeds = stations.backups(ch.key) ?: return emptyList()
-        val others = feeds.filter { it.key != baseKey && guideBackupLanguage(it) }
+        return feeds.filter { it.key != baseKey && guideBackupLanguage(it) }
             .mapNotNull { channelByKey(it.key) }.filter(::canOfferAsBackup)
-        return if (others.isEmpty()) emptyList() else listOf(ch) + others
     }
     val candidates = hooks.backupCandidates(ch.name)
     if (candidates.isEmpty()) return emptyList()
     val s = settings.value
     val locked = userState.value.lockedGroups
     val note = stationNote(ch.name)
-    val others = candidates.asSequence()
+    return candidates.asSequence()
         .filter { it.key != baseKey }
         .filter(::guideBackupLanguage)
         .filter { c -> val b = stationNote(c.name); note == null || b == null || note == b }
@@ -59,7 +67,6 @@ fun LiveTvViewModel.backupsFor(ch: LiveChannel): List<LiveChannel> {
         .distinctBy { it.key }
         .sortedBy { if (it.sourceId != ch.sourceId) 0 else 1 }
         .toList()
-    return if (others.isEmpty()) emptyList() else listOf(ch) + others
 }
 internal fun LiveTvViewModel.guideBackupLanguage(ch: LiveChannel): Boolean {
     return guideFilters.value.matchesLanguage(ch.name, ch.group, ch.guideLanguage)

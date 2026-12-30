@@ -29,6 +29,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.openLinkLabel
+import com.nuvio.tv.ui.components.openLink
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.core.server.DeviceIpAddress
@@ -164,20 +166,23 @@ private fun LinkDialog(onDone: () -> Unit) {
 private fun PhoneDialog(onDone: () -> Unit) {
     val context = LocalContext.current
     // The page is up only while this shows.
-    val page by produceState<Pair<Bitmap?, Int?>>(null to null) {
+    val page by produceState<Pair<String?, Int?>>(null to null) {
         val ip = DeviceIpAddress.get(context)
         if (ip == null) { value = null to R.string.error_network_required; return@produceState }
         val server = withContext(Dispatchers.IO) { CameraPhoneServer.start(context) }
         if (server == null) { value = null to R.string.error_server_ports_unavailable; return@produceState }
         try {
-            value = withContext(Dispatchers.Default) { QrCodeGenerator.generate(server.address(ip), 512) } to null
+            value = server.address(ip) to null
             awaitCancellation()
         } finally {
             server.stop()
         }
     }
+    val link = page.first
+    val code by produceState<Bitmap?>(null, link) { value = link?.let { withContext(Dispatchers.Default) { QrCodeGenerator.generate(it, 512) } } }
     FormDialog(R.string.camera_phone_title, onDone, R.string.camera_phone_sub) { first ->
-        page.first?.let { Image(it.asImageBitmap(), contentDescription = null, modifier = Modifier.size(220.dp).align(Alignment.CenterHorizontally)) }
+        code?.let { Image(it.asImageBitmap(), contentDescription = null, modifier = Modifier.size(220.dp).align(Alignment.CenterHorizontally)) }
+        if (link != null) NuvioMenuRow(openLinkLabel(link), onClick = { context.openLink(link) })
         page.second?.let { Note(it) }
         NuvioMenuRow(stringResource(R.string.cameras_done), onClick = onDone, modifier = Modifier.focusRequester(first))
     }

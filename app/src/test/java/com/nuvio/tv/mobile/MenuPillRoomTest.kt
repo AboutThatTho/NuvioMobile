@@ -6,12 +6,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.unit.dp
+import com.nuvio.tv.livetv.mui.NavChrome
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
@@ -120,6 +126,25 @@ class MenuPillRoomTest {
         tablet.assertClear(compose, "apps-note")
     }
 
+    /** The status bar goes when a tablet is turned sideways; and the pill goes while the menu is open. */
+    @Test
+    fun `a top bar follows the page that moves up, and stays while the menu is open`() {
+        var room by mutableStateOf(48.dp)
+        show { tablet.Page { Box(Modifier.padding(top = room)) { Calendar() } } }
+        fun tab() = compose.onNodeWithText("Saved", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val upright = tab()
+        room = 0.dp
+        Snapshot.sendApplyNotifications()
+        settle()
+        assertTrue("the page moved", tab().top < upright.top)
+        tablet.assertClear(compose, "turned", top = "Saved")
+        val before = tab()
+        listOf(NavChrome.pillEndPx, NavChrome.pillBottomPx, NavChrome.pillCenterYPx).forEach { it.intValue = 0 }
+        Snapshot.sendApplyNotifications()
+        settle()
+        assertEquals("the menu open", before, tab())
+    }
+
     private lateinit var nav: NavHostController
 
     private fun opened(page: String, content: @Composable () -> Unit) {
@@ -204,6 +229,14 @@ class MenuPillRoomTest {
         val tab = compose.onNodeWithText("Saved", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
         tablet.picture(compose, "library-upright")
         assertTrue("$tab", tab.left < 90f && tab.top < 60f)
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-port-mdpi")
+    fun `upright, Modern Sidebar being on leaves no room for a pill`() {
+        var look = true to true
+        show { look = menuLook(modern = true, collapsed = false) }
+        assertEquals(false to false, look)
     }
 
     @Test

@@ -48,9 +48,11 @@ import coil3.request.crossfade
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.ui.components.LoadingIndicator
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.DarkLogos
 
 @Composable
 fun LoadingOverlay(
@@ -62,7 +64,7 @@ fun LoadingOverlay(
     progress: Float? = null,
     modifier: Modifier = Modifier
 ) {
-    var logoLoadFailed by remember(logoUrl) { mutableStateOf(false) }
+    var logoLoadFailed by remember(logoUrl) { mutableStateOf(DarkLogos.known(logoUrl)) }
     val showLogo = !logoUrl.isNullOrBlank() && !logoLoadFailed
 
     AnimatedVisibility(
@@ -135,10 +137,7 @@ fun LoadingOverlay(
                     .background(overlayBrush)
             )
 
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
+            com.nuvio.tv.mobile.SmallPictureRoom {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
@@ -168,6 +167,7 @@ fun LoadingOverlay(
                                 model = logoRequest,
                                 contentDescription = stringResource(R.string.cd_loading_logo),
                                 onError = { logoLoadFailed = true },
+                                onSuccess = { if (DarkLogos.check(logoUrl, it.result.image)) logoLoadFailed = true },
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .graphicsLayer {
@@ -207,6 +207,7 @@ fun LoadingOverlay(
                             color = Color.White,
                             textAlign = TextAlign.Center,
                             maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
                                 .padding(horizontal = NuvioTheme.spacing.xl)
                                 .graphicsLayer {

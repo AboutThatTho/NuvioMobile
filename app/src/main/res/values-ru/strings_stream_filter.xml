@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Фильтр и сортировка</string>
+    <string name="stream_filter_clear">Сбросить фильтры</string>
+    <string name="stream_filter_words">Ключевые слова</string>
+    <string name="stream_filter_add_word">Добавить ключевое слово</string>
+    <string name="stream_filter_words_hint">Слова в названии источника, например Extended или Upscaled.</string>
+    <string name="stream_filter_words_remove">Удерживайте ключевое слово, чтобы удалить его.</string>
+    <string name="stream_filter_no_match">Нет источников, подходящих под фильтры.</string>
+    <string name="stream_filter_words_shared">Ключевые слова списка источников</string>
+</resources>

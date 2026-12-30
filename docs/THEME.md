@@ -22,7 +22,9 @@ phone's own Live TV page.
   (`mobile/MobileStatusBarRoom.kt`). Neither changes anything on a TV.
 - Upright on a phone the top of a page is one line, `MobileTopLine`: tabs at the start, the page's buttons at the end, no
   page name (owner, Dec 23). Every page has the bottom bar, and a page inside a page says so with `MobileInnerPage()`,
-  which gives it the Back button.
+  which gives it the Back button. That stands beside the page's title, never in a line of its own above it (owner,
+  Dec 29): `NuvioPageTop` does it by itself, a title drawn another way starts with `if (backInTitle()) MobileTitleBack()`.
+- The phone's bar has five looks (`BarStyle`); three float over the page. Which pages run on under it: `runsUnderBar`.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
 ## 2. Menus are Nuvio's menus
@@ -53,6 +55,9 @@ episode, app or row. Episode options is upstream's own full-screen overlay and s
 What isn't: settings pages (Nuvio's settings rows), confirmations, text entry and forms (`NuvioDialog`), and
 full-screen pickers. The launcher's own panels (Change icon, the phone setup) are `NuvioDialog`s with
 `NuvioMenuRow` buttons; the old launcher panel look (`LauncherPanel.kt`) is gone.
+
+On an upright phone, a menu made for the phone (the bar's More, a title's More) slides up from the bottom instead:
+`MobileSheet` with `MobileSheetRow`, in `mobile/MobileSheet.kt`.
 
 Menu rules:
 
@@ -201,6 +206,9 @@ A highlighted button grows. Whatever scrolls cuts off what passes its edges, and
   the top and bottom of a list whose rows grow. To keep the first button in line with the page, take the room off the page's own margin.
 - **A row longer than the screen** also scrolls its buttons well inside its edges, not just up to them:
   `CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec)`.
+- **Where a row runs past an edge** it fades out there: `Modifier.rowEdgeFade(state)`, before the row's `horizontalScroll` or on the
+  `LazyRow`; `pageRowFade(state)` for cards that run to the edge of the screen. Up and down, Settings does as Nuvio: arrows
+  (`SettingsVerticalScrollIndicators`), no fade. A highlight the code moves rests out of the fade (`clearOfFades`).
 - **Buttons side by side:** the lift is `nuvioLift(width)`: the theme's, 10% in ours, but at most 5 dp a side, so a long name can't reach the
   button beside it. `NuvioTab`, `NuvioActionButton` and `MuiPill` do this themselves; a hand-made one uses it too, never a plain 1.1. Leave at
   least `NuvioTheme.spacing.sm` between them (`Arrangement.spacedBy`), also when the ones at rest have no background.
@@ -210,6 +218,33 @@ A highlighted button grows. Whatever scrolls cuts off what passes its edges, and
   fails if one is cut off on any side, covers another or lies over text. Every new or changed page, menu, dialog and settings
   section gets a test that calls it; `DiscoverPagesTest` is the one to copy. Give it the longest names and enough items to fill the rows.
   A phone highlights nothing: its test calls `compose.assertTapsFit { … }` instead, which checks what takes a tap.
+
+### Touch, lines and reach (checked)
+
+- **Touch size:** what takes the tap is at least 48 x 48 dp on a phone or tablet, and two of them don't overlap; the picture inside may be smaller.
+  A page that draws itself bigger or smaller (`LocalDensity provides`) gives `touchSizeAt(scale)` beside it, or its taps shrink too.
+- **Lined up:** what shares an edge or a middle is within 1 dp. Titles, tabs and the first card of each row start at the page's margin.
+- **Remote:** the D-pad reaches and leaves everything, one thing is highlighted, and Back returns to where it came from.
+- **No hold-only, no remote-only:** what a press and hold offers has another way too, unless the owner said otherwise.
+- **Fits:** nothing is cut off at text size 1.3 or with long names; at 2.0 on a phone everything can still be reached. Nothing lies under the
+  status bar, the camera's hole, the navigation bar or the keyboard, and on a TV nothing to read ends at the very edge: many crop the picture.
+- **Tablet:** no stretched buttons, no very long lines of text, no large holes.
+- **German and Arabic:** long words fit; right to left mirrors, shades beside a picture too (`Modifier.startScrim`, `pageStartTextAlign()`).
+- **Contrast:** text 4.5:1 against what is behind it, large text and icons 3:1. A theme's card colour is see-through already in Glass: never give it another opacity.
+
+### Checks on five screens
+
+A new page of `Screen.kt` gets a page test; `scripts/check_page_tests.py` fails without one, and when a page test is in no group of
+`ui-checks.yml`. The easy way is a class that extends `EveryScreen` (`app/src/test/.../ui/testing/`; copy one in `ui/pages/EveryScreenTest.kt`): it draws the page on
+a TV, a phone and a tablet, both held either way, and runs all of these. They can be called on their own too:
+
+- `assertNothingCutOff`, `assertTapsFit` (48 dp and overlaps)
+- `assertSameStart` / `Alignment.kt`: things that share an edge
+- `assertRemoteReachesAll`: walks the page with the arrow keys and names what it can't reach
+- `assertLooksAsSaved(name)`: compares with the picture in `app/src/test/resources/page-pictures/`. After a change you meant, delete the old
+  picture, run the test (it saves a new one and fails once), **look at it**, and commit it.
+
+The lists of old exceptions (`scripts/*_baseline.txt`) may only shrink; `scripts/check_baselines.py` compares them with the branch in CI.
 
 ## 5. Text and phones
 
@@ -287,11 +322,15 @@ Translations do not follow the English by themselves. After adding or rewording 
 A card of the same kind is the same size on every page, and follows the user's poster size (Settings > Layout,
 `posterCardWidthDp`, 126 by default). Never write a card's width or height into a screen.
 
-- **Posters:** the poster size setting, through `PosterCardStyle` (`ui/components/PosterCardDefaults.kt`).
+Modern Home is the reference; Classic and Grid Home scale their own rows.
+
+- **Posters:** `rememberHomePosterCardStyle()` (`livetv/ui/HomeCardSize.kt`), or `homePosterCardStyle(width, corner)` where the
+  screen already has the setting: poster width x 0.84 x 1.08, and the wide card below with Landscape Posters on
+  (`landscapeWidth`).
 - **Wide cards** (Sports, Calendar, Live TV and the like): `rememberHomeWideCardSize()` (`livetv/ui/HomeCardSize.kt`), the
   size of Home's: poster width x 1.24 x 1.34, 16:9.
-- **Video cards:** `rememberNuTubeCardWidth()` (`youtube/NuTubeCardSize.kt`): Continue Watching's thumbnail size, or
-  nuTube's own Card Size setting.
+- **Video cards:** `rememberNuTubeCardWidth()` (`youtube/NuTubeCardSize.kt`): the wide card's size in rows and
+  grids, or nuTube's own Card Size setting.
 - **Music:** square covers are as wide as Home's posters, `rememberMusicCoverSize()`; videos are the wide card,
   `rememberMusicVideoWidth()` (`music-tv/`, `MusicControls.kt`).
 - **App tiles:** the launcher's tile size and shape settings (`core/apps`).
@@ -299,6 +338,7 @@ A card of the same kind is the same size on every page, and follows the user's p
   (`ui/components/PageCards.kt`), and the sizes above follow it by themselves. A poster page takes its width from
   `pageCardWidth()`, a grid its columns from `pageColumns()`, and every card its corners from `pageCorner()` or
   `pageCardShape()`. Home keeps the main setting. A new page gets a line in `CardPage`.
+- A grid may make its cards up to 8% smaller so one more fits in a line (`fittedCardWidth`, `fittedTo`), never bigger.
 - The gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
 - On a phone, sizes come from `mobile/` (`mobileDp`), never a second set in the screen.
 

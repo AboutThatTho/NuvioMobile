@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import java.time.ZoneId
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.tracking.RewatchRunPosition
 import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
@@ -108,12 +109,12 @@ private val upcomingReleaseComparator = compareBy<ContinueWatchingItem, LocalDat
     parseTimedEpisodeReleaseInstant((item as? ContinueWatchingItem.NextUp)?.info?.released)
 }
 
-private fun parseTimedEpisodeReleaseInstant(raw: String?): Instant? {
+internal fun parseTimedEpisodeReleaseInstant(raw: String?, zoneId: ZoneId = ZoneId.systemDefault()): Instant? {
     val value = raw?.trim() ?: return null
     if (runCatching { DateTimeFormatter.ISO_DATE_TIME.parse(value) }.isFailure) {
         return runCatching { Instant.parse(value) }.getOrNull()
     }
-    return parseEpisodeReleaseInstant(value)
+    return parseEpisodeReleaseInstant(value, zoneId)
 }
 
 internal fun sortContinueWatchingItems(
@@ -311,6 +312,7 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
         com.nuvio.tv.youtube.YouTubeProgress.hideFromContinueWatching(appContext, contentId)
         return
     }
+    unpinContinueWatching(contentId)
     if (isNextUp) {
         val dismissKey = nextUpDismissKey(contentId, season, episode)
         val snapshot = simklSyncRepository.state.value.snapshot

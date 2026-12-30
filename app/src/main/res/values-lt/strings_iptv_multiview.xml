@@ -68,12 +68,12 @@
     <string name="iptv_multiview_error_gone">"Šis srautas nepasiekiamas. Bandykite kitą kanalą."</string>
     <string name="iptv_multiview_error_provider_trouble">"Teikėjas turi trikdžių. Bandykite vėliau."</string>
     <string name="iptv_multiview_error_provider_failed">"Teikėjas negalėjo atidaryti šio srauto. Bandykite dar kartą."</string>
-    <string name="iptv_multiview_error_decode">"Šis TV negali dekoduoti šio srauto kartu su kitais. Pašalinkite langą arba pasirinkite kitą kanalą."</string>
+    <string name="iptv_multiview_error_decode">"Šis įrenginys negali dekoduoti šio srauto kartu su kitais. Pašalinkite langą arba pasirinkite kitą kanalą."</string>
     <string name="iptv_multiview_error_drm">"Nepavyko atrakinti šio apsaugoto kanalo. Bandykite kitą kanalą."</string>
     <string name="iptv_multiview_error_unreachable">"Srautas nepasiekiamas. Patikrinkite ryšį arba bandykite dar kartą."</string>
     <string name="iptv_multiview_error_failed">"Nepavyko paleisti šio srauto. Bandykite dar kartą arba pasirinkite kitą kanalą."</string>
     <string name="iptv_multiview_error_lost">"Nutrūko ryšys su šiuo srautu. Bandykite dar kartą arba pasirinkite kitą kanalą."</string>
-    <string name="iptv_multiview_error_start">"Šis TV negalėjo paleisti srauto. Bandykite kitą kanalą."</string>
+    <string name="iptv_multiview_error_start">"Šis įrenginys negalėjo paleisti srauto. Bandykite kitą kanalą."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

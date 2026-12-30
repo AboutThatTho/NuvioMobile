@@ -412,7 +412,7 @@ fun AdvancedSettingsContent(
     Box(modifier = Modifier.fillMaxSize()) {
     LazyColumn(
         state = networkListState,
-        modifier = Modifier.fillMaxSize().settingsArrowRoom(networkListState),
+        modifier = Modifier.settingsArrowRoom(networkListState).fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item(key = "header") {
@@ -461,30 +461,32 @@ fun AdvancedSettingsContent(
                 title = stringResource(R.string.advanced_section_performance)
             ) {
                 PerformanceModeRow()
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_fast_horizontal_navigation),
-                    subtitle = stringResource(R.string.advanced_fast_horizontal_navigation_subtitle),
-                    checked = uiState.fastHorizontalNavigationEnabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetFastHorizontalNavigationEnabled(
-                                !uiState.fastHorizontalNavigationEnabled
+                if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // Both are about moving with a remote
+                    SettingsToggleRow(
+                        title = stringResource(R.string.advanced_fast_horizontal_navigation),
+                        subtitle = stringResource(R.string.advanced_fast_horizontal_navigation_subtitle),
+                        checked = uiState.fastHorizontalNavigationEnabled,
+                        onToggle = {
+                            viewModel.onEvent(
+                                AdvancedSettingsEvent.SetFastHorizontalNavigationEnabled(
+                                    !uiState.fastHorizontalNavigationEnabled
+                                )
                             )
-                        )
-                    }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_nuvio_focus_scroll),
-                    subtitle = stringResource(R.string.advanced_nuvio_focus_scroll_subtitle),
-                    checked = uiState.smoothBringIntoViewEnabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetSmoothBringIntoViewEnabled(
-                                !uiState.smoothBringIntoViewEnabled
+                        }
+                    )
+                    SettingsToggleRow(
+                        title = stringResource(R.string.advanced_nuvio_focus_scroll),
+                        subtitle = stringResource(R.string.advanced_nuvio_focus_scroll_subtitle),
+                        checked = uiState.smoothBringIntoViewEnabled,
+                        onToggle = {
+                            viewModel.onEvent(
+                                AdvancedSettingsEvent.SetSmoothBringIntoViewEnabled(
+                                    !uiState.smoothBringIntoViewEnabled
+                                )
                             )
-                        )
-                    }
-                )
+                        }
+                    )
+                }
                 SettingsToggleRow(
                     title = stringResource(R.string.advanced_rgb565),
                     subtitle = stringResource(R.string.advanced_rgb565_subtitle),
@@ -537,7 +539,7 @@ fun AdvancedSettingsContent(
                 val rememberLastProfileEnabled by profileManager.rememberLastProfileEnabled.collectAsState()
                 SettingsToggleRow(
                     title = stringResource(R.string.advanced_remember_last_profile),
-                    subtitle = stringResource(R.string.advanced_remember_last_profile_subtitle),
+                    subtitle = stringResource(if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) R.string.phone_last_profile_sub else R.string.advanced_remember_last_profile_subtitle),
                     checked = rememberLastProfileEnabled,
                     onToggle = {
                         scope.launch {

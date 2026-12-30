@@ -68,12 +68,12 @@
     <string name="iptv_multiview_error_gone">"Ce flux est indisponible. Essayez une autre chaîne."</string>
     <string name="iptv_multiview_error_provider_trouble">"Le fournisseur rencontre des problèmes. Réessayez plus tard."</string>
     <string name="iptv_multiview_error_provider_failed">"Le fournisseur n\'a pas pu ouvrir ce flux. Réessayez."</string>
-    <string name="iptv_multiview_error_decode">"Cette TV ne peut pas décoder ce flux en même temps que les autres. Retirez un volet ou choisissez une autre chaîne."</string>
+    <string name="iptv_multiview_error_decode">"Cet appareil ne peut pas décoder ce flux en même temps que les autres. Retirez un volet ou choisissez une autre chaîne."</string>
     <string name="iptv_multiview_error_drm">"Cette chaîne protégée n\'a pas pu être déverrouillée. Essayez une autre chaîne."</string>
     <string name="iptv_multiview_error_unreachable">"Flux inaccessible. Vérifiez la connexion ou réessayez."</string>
     <string name="iptv_multiview_error_failed">"Ce flux n\'a pas pu être lu. Réessayez ou choisissez une autre chaîne."</string>
     <string name="iptv_multiview_error_lost">"Connexion à ce flux perdue. Réessayez ou choisissez une autre chaîne."</string>
-    <string name="iptv_multiview_error_start">"Cette TV n\'a pas pu lancer ce flux. Essayez une autre chaîne."</string>
+    <string name="iptv_multiview_error_start">"Cet appareil n\'a pas pu lancer ce flux. Essayez une autre chaîne."</string>
     <string name="iptv_multiview_tab_sports">"Sports"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

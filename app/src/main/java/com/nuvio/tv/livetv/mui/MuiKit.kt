@@ -2,17 +2,15 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.fadeSide
 import com.nuvio.tv.ui.components.PageHighlight
 import com.nuvio.tv.ui.components.outsideOutline
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 import androidx.compose.ui.graphics.compositeOver
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.drawFocusGlow
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.graphics.SolidColor
-import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.LocalPageUnderMenu
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_HEIGHT
@@ -29,7 +27,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.onClick as accessibilityClick
 import androidx.compose.ui.semantics.onLongClick as accessibilityLongClick
 
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.AnimationSpec
@@ -153,6 +150,9 @@ internal data class MuiThemeColors(
     val buttonRim: Color = Color.Transparent,
     /** The tab you are on is outlined in the ring's colour (Glass) instead of filled. */
     val outlinedTabs: Boolean = false,
+    /** The tab you are on, where the theme has a colour of its own for it (Material); null: the focus background. */
+    val tab: Color? = null,
+    val onTab: Color? = null,
     /** A highlighted card glows. */
     val glow: Boolean = false,
 )
@@ -230,6 +230,8 @@ internal object Mui {
     /** A resting button's thin edge (Glass). */
     val ButtonRim: Color get() = nuvio.buttonRim
     val outlinedTabs: Boolean get() = nuvio.outlinedTabs
+    val TabFill: Color get() = nuvio.tab ?: Focus
+    val OnTab: Color get() = if (outlinedTabs) Ring else nuvio.onTab ?: Text
     val glow: Boolean get() = nuvio.glow
     val Track: Color get() = skinned?.track ?: if (deep) Color(0xFF2F2F2F) else Color(0xFF444444)
     /** The grey tile behind a channel logo. */
@@ -241,6 +243,7 @@ internal object Mui {
     val Text: Color get() = nuvio.text
     val Dim: Color get() = nuvio.dim
     val Live = Color(0xFFFF5A5F)
+    val LivePill = Color(0xD9000000) // Under [Live] on a team's colour, however bright
     val LiveBg = Color(0xFF3F2427)
     val Star: Color get() = nuvio.star
     val Scrim = Color(0xCC000000)
@@ -272,12 +275,10 @@ internal fun MuiScale(force: Boolean = false, content: @Composable () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wDp = constraints.maxWidth / d.density
         val hDp = constraints.maxHeight / d.density
-        // Fit both ways: a 16:10 monitor, a 4:3 or an ultrawide screen keeps the design's
-        // proportions (nothing is cut at the bottom) and the spare width just shows more content.
-        val designHeightDp = MUI_DESIGN_WIDTH * 9f / 16f
-        val k = ((com.nuvio.tv.mobile.mobileMuiFactor(wDp, MUI_DESIGN_WIDTH) ?: minOf(wDp / MUI_DESIGN_WIDTH, hDp / designHeightDp)) * level).coerceIn(0.5f, 2.4f)
+        val k = muiFactor(wDp, hDp)
         CompositionLocalProvider(
             LocalDensity provides Density(d.density * k, d.fontScale),
+            com.nuvio.tv.mobile.touchSizeAt(Density(d.density * k)),
             LocalMuiK provides k,
             LocalNuvioDensity provides Density(d.density * level, d.fontScale),
             LocalMuiScaled provides true,
@@ -288,7 +289,7 @@ internal fun MuiScale(force: Boolean = false, content: @Composable () -> Unit) {
 }
 
 /** The width the redesigned pages are drawn at, in dp. */
-private const val MUI_DESIGN_WIDTH = 1280f
+internal const val MUI_DESIGN_WIDTH = 1280f
 
 /** How much [MuiScale] enlarged (or shrank) the design; real dp = design dp * k. */
 internal val LocalMuiK = androidx.compose.runtime.compositionLocalOf { 1f }
@@ -305,42 +306,6 @@ internal fun MuiTopClock(modifier: Modifier = Modifier) {
         }
     }
     MuiText(com.nuvio.tv.livetv.ui.formatClock(now, Mui.use24h), size = 17, color = Mui.Text, modifier = modifier.padding(start = 8.dp, end = 4.dp))
-}
-
-/**
- * A Modern screen's background. With a background colour picked (Live TV display › Background): near-black with a soft
- * glow of that colour in the top-left and bottom-right corners; Onyx is plain black. Otherwise the flat Modern grey.
- */
-@Composable
-internal fun Modifier.muiScreenBackground(): Modifier {
-    if (!Mui.backdropOn) return pageBackground(Mui.page ?: SolidColor(Mui.Bg))
-    val t = Mui.tint ?: return pageBackground(SolidColor(Color.Black))
-    // One modifier per colour, kept across redraws (the gradients are built once per size, not on every change).
-    val under = LocalPageUnderMenu.current // Glass, Material: it runs on under the side menu
-    val painter = remember(t, under) {
-        Modifier.drawWithCache {
-            val area = Size(size.width + under.toPx(), size.height)
-            val left = if (layoutDirection == LayoutDirection.Ltr) -under.toPx() else 0f
-            val big = maxOf(area.width, area.height)
-            val base = lerp(t, Color.Black, 0.95f)
-            val topLeft = Brush.radialGradient(
-                listOf(t.copy(alpha = 0.30f), t.copy(alpha = 0.12f), Color.Transparent),
-                center = Offset.Zero, radius = (big * 0.62f).coerceAtLeast(1f),
-            )
-            val bottomRight = Brush.radialGradient(
-                listOf(t.copy(alpha = 0.24f), t.copy(alpha = 0.09f), Color.Transparent),
-                center = Offset(area.width, area.height), radius = (big * 0.56f).coerceAtLeast(1f),
-            )
-            onDrawBehind {
-                translate(left = left) {
-                    drawRect(base, size = area)
-                    drawRect(topLeft, size = area)
-                    drawRect(bottomRight, size = area)
-                }
-            }
-        }
-    }
-    return pageBackground(painter)
 }
 
 @Composable
@@ -373,10 +338,12 @@ private fun muiFit(): Float = if (LocalMuiScaled.current) LocalMuiK.current / Mo
 
 
 @Composable
-internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp = 14.dp): Modifier {
+internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp = 10.dp): Modifier {
     val back = com.nuvio.tv.mobile.LocalBackBesidePill.current // A phone's Back button beside the pill
+    val kept = remember { IntArray(1) } // Fork: as in [muiTopBarInset]
     return if (!enabled) this else this.layout { measurable, constraints ->
-        val inset = (maxOf(NavChrome.pillEndPx.intValue, back?.intValue ?: 0) + gap.roundToPx() - startEdge.roundToPx()).coerceAtLeast(0)
+        if (NavChrome.pillEndPx.intValue > 0) kept[0] = NavChrome.pillEndPx.intValue
+        val inset = (maxOf(kept[0], back?.intValue ?: 0) + gap.roundToPx() - startEdge.roundToPx()).coerceAtLeast(0)
         val placeable = measurable.measure(
             constraints.copy(
                 minWidth = (constraints.minWidth - inset).coerceAtLeast(0),
@@ -397,12 +364,17 @@ internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp =
 @Composable
 internal fun Modifier.muiTopBarInset(enabled: Boolean, fallbackTop: Dp, rowHeight: Dp): Modifier {
     var originY by remember { mutableIntStateOf(0) }
+    val kept = remember { IntArray(1) } // Fork: while the menu is open there is no pill, and the bar stays where it is
+    // Fork: a phone's pages move whole into the other layout when it turns, and Compose keeps saying where they were
+    // (48 px down on a tablet). What is above a page there is known.
+    val room = com.nuvio.tv.mobile.LocalStatusBarRoom.current.takeIf { com.nuvio.tv.mobile.rememberIsPhoneDevice() }
     return this
         .onGloballyPositioned { originY = it.positionInRoot().y.roundToInt() }
         .layout { measurable, constraints ->
-            val centre = NavChrome.pillCenterYPx.intValue
+            if (NavChrome.pillCenterYPx.intValue > 0) kept[0] = NavChrome.pillCenterYPx.intValue
+            val centre = kept[0]
             val top = if (enabled && centre > 0) {
-                (centre - originY - rowHeight.roundToPx() / 2).coerceAtLeast(0)
+                (centre - (room?.invoke() ?: originY) - rowHeight.roundToPx() / 2).coerceAtLeast(0)
             } else {
                 fallbackTop.roundToPx()
             }
@@ -429,7 +401,7 @@ internal object MuiChrome {
 @Composable
 internal fun Modifier.muiPageFrame(): Modifier =
     if (com.nuvio.tv.mobile.rememberIsMobileView()) this.padding(start = UPRIGHT_EDGE, end = UPRIGHT_EDGE, top = 6.dp)
-    else this.muiTopBarInset(MuiChrome.reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = MuiMargin, end = MuiMargin)
+    else this.muiTopBarInset(MuiChrome.reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = muiStartMargin(), end = MuiMargin)
 
 /** The top bar row inside [muiPageFrame]: a fixed height, starting after the navigation pill when it is shown. */
 @Composable
@@ -805,14 +777,16 @@ internal fun MuiFocusBox(
     val long by rememberUpdatedState(onLong)
     val focusChange by rememberUpdatedState(onFocusChange)
     // Every box can be found again: a side panel or menu that opens from it sends the highlight back here
-    // when it closes (MuiFocusMemory).
-    val own = requester ?: remember { FocusRequester() }
+    // when it closes (MuiFocusMemory), and so does the side menu (PageHighlight). Never [requester]: a page can hand
+    // that to another box meanwhile (the guide's picked group), and the highlight then had nowhere to go back to.
+    val own = remember { FocusRequester() }
     Box(
         modifier = modifier
             // The focused item is raised above its neighbours, so a neighbour never paints over its ring.
             .zIndex(if (focused) 1f else 0f)
             .then(zoom)
             .focusRequester(own)
+            .then(if (requester != null) Modifier.focusRequester(requester) else Modifier)
             .onFocusChanged {
                 if (focused != it.isFocused) {
                     focused = it.isFocused
@@ -893,10 +867,10 @@ internal fun MuiFocusBox(
 
 /** The colours of a button or tab, as Nuvio's own (NuvioTab): white under the remote, the focus background when selected. */
 internal fun muiButtonFill(focused: Boolean, selected: Boolean, off: Color): Color =
-    if (focused) Mui.ButtonFocus else if (selected) (if (Mui.outlinedTabs) Mui.Ring.copy(alpha = 0.12f) else Mui.Focus) else off
+    if (focused) Mui.ButtonFocus else if (selected) (if (Mui.outlinedTabs) Mui.Ring.copy(alpha = 0.12f) else Mui.TabFill) else off
 
 internal fun muiButtonText(focused: Boolean, selected: Boolean = false): Color =
-    if (focused) Mui.OnButtonFocus else if (selected && Mui.outlinedTabs) Mui.Ring else Mui.Text
+    if (focused) Mui.OnButtonFocus else if (selected) Mui.OnTab else Mui.Text
 
 @Composable
 internal fun Modifier.muiButton(focused: Boolean, selected: Boolean, off: Color): Modifier {
@@ -932,14 +906,15 @@ internal fun MuiSubTab(
  * little outside its place, so the first tab's lift isn't cut and it still lines up with the page.
  */
 @Composable
-internal fun Modifier.muiTabStrip(): Modifier = this
+internal fun Modifier.muiTabStrip(scroll: androidx.compose.foundation.ScrollState = rememberScrollState()): Modifier = this
     .layout { measurable, constraints ->
         val room = 8.dp.roundToPx()
         val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = constraints.maxWidth + room))
         val width = (placeable.width - room).coerceIn(constraints.minWidth, constraints.maxWidth)
         layout(width, placeable.height) { placeable.placeRelative(-room, 0) }
     }
-    .horizontalScroll(rememberScrollState())
+    .rowEdgeFade(scroll, 8.dp)
+    .horizontalScroll(scroll)
     .padding(horizontal = 8.dp)
 
 /** A rounded button or tab, drawn as Nuvio's, with an optional icon. */
@@ -1013,7 +988,7 @@ internal fun MuiRoundButton(
  * will not load, the tile shows the channel's initials (or a TV when there is no name either).
  */
 @Composable
-internal fun MuiLogo(url: String?, height: Dp, modifier: Modifier = Modifier, wide: Float = 1f, name: String? = null) {
+internal fun MuiLogo(url: String?, height: Dp, modifier: Modifier = Modifier, wide: Float = 1f, name: String? = null, letters: Color = Mui.Dim) {
     var failed by remember(url) { mutableStateOf(false) }
     val ok = !url.isNullOrBlank() && !failed && !com.nuvio.tv.livetv.ui.DeadLogos.isDead(url)
     val isWide = wide > 1f
@@ -1039,11 +1014,11 @@ internal fun MuiLogo(url: String?, height: Dp, modifier: Modifier = Modifier, wi
                 },
             )
         } else {
-            val letters = name?.let { logoInitials(it) }.orEmpty()
-            if (letters.isNotEmpty()) {
-                Text(letters, color = Mui.Dim, fontWeight = FontWeight.Bold, fontSize = (height.value * 0.34f).sp, maxLines = 1)
+            val initials = name?.let { logoInitials(it) }.orEmpty()
+            if (initials.isNotEmpty()) {
+                Text(initials, color = letters, fontWeight = FontWeight.Bold, fontSize = (height.value * 0.34f).sp, maxLines = 1)
             } else {
-                Icon(Icons.Filled.Tv, null, tint = Mui.Dim, modifier = Modifier.size(height * 0.5f))
+                Icon(Icons.Filled.Tv, null, tint = letters, modifier = Modifier.size(height * 0.5f))
             }
         }
     }
@@ -1088,11 +1063,11 @@ private fun logoInitials(name: String): String {
 }
 
 @Composable
-internal fun MuiLiveTag(modifier: Modifier = Modifier, text: String = "LIVE", dot: Boolean = false, solid: Boolean = false, pill: Boolean = false) {
+internal fun MuiLiveTag(modifier: Modifier = Modifier, text: String = stringResource(R.string.mpb_live).uppercase(java.util.Locale.getDefault()), dot: Boolean = false, solid: Boolean = false, pill: Boolean = false) {
     if (pill) {
-        // The match card's tag (the design spec): a small pill, black at 68%, red text, top left.
-        Box(modifier.clip(RoundedCornerShape(50)).background(Color(0xAD000000)).padding(horizontal = 9.dp, vertical = 2.dp)) {
-            MuiText(text, size = 12, weight = FontWeight.Black, color = Color(0xFFE0262D))
+        // The match card's tag (the design spec): a small pill, near black, red text, top left.
+        Box(modifier.clip(RoundedCornerShape(50)).background(Mui.LivePill).padding(horizontal = 9.dp, vertical = 2.dp)) {
+            MuiText(text, size = 12, weight = FontWeight.Black, color = Mui.Live)
         }
         return
     }
@@ -1135,14 +1110,17 @@ private val flagBitmaps = android.util.LruCache<String, ImageBitmap>(300)
 @Composable
 internal fun MuiFlag(code: String, size: Dp, modifier: Modifier = Modifier) {
     val context = LocalContext.current.applicationContext
-    val bitmap by produceState<ImageBitmap?>(flagBitmaps.get(code), code) {
-        if (value == null) {
-            val loaded = withContext(Dispatchers.IO) {
-                runCatching { context.assets.open("flags/$code.png").use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
-            }
-            if (loaded != null) {
-                flagBitmaps.put(code, loaded)
-                value = loaded
+    // Keyed: a row that turns to another country starts over instead of keeping the flag it had.
+    val bitmap by androidx.compose.runtime.key(code) {
+        produceState<ImageBitmap?>(flagBitmaps.get(code), code) {
+            if (value == null) {
+                val loaded = withContext(Dispatchers.IO) {
+                    runCatching { context.assets.open("flags/$code.png").use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
+                }
+                if (loaded != null) {
+                    flagBitmaps.put(code, loaded)
+                    value = loaded
+                }
             }
         }
     }
@@ -1330,19 +1308,8 @@ internal fun Modifier.muiEdgeFade(start: androidx.compose.ui.unit.Dp, end: andro
             if (w <= 0f) return@drawWithContent
             val s = start.toPx().coerceAtMost(w / 2f)
             val e = end.toPx().coerceAtMost(w / 2f)
-            if (s > 0f) {
-                drawRect(
-                    androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), startX = 0f, endX = s),
-                    size = androidx.compose.ui.geometry.Size(s, size.height), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
-                )
-            }
-            if (e > 0f) {
-                drawRect(
-                    androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), startX = w - e, endX = w),
-                    topLeft = androidx.compose.ui.geometry.Offset(w - e, 0f), size = androidx.compose.ui.geometry.Size(e, size.height),
-                    blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
-                )
-            }
+            fadeSide(s, end = false)
+            fadeSide(e, end = true)
         }
 
 /** The room at a main tab's sides: the TV button's own (NuvioTab). */
@@ -1358,7 +1325,7 @@ internal fun muiButtonHeight(small: Boolean = false): Dp = if (small) NUVIO_SUB_
 internal fun MuiButtonText(text: String, color: Color, small: Boolean = false) {
     val style = if (small) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge
     val fit = muiFit()
-    Text(text, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis,
+    Text(com.nuvio.tv.sidebarLabelText(text), inlineContent = com.nuvio.tv.sidebarLabelInline(color), color = color, maxLines = 1, overflow = TextOverflow.Ellipsis,
         style = style.copy(fontSize = style.fontSize / fit, lineHeight = style.lineHeight / fit, letterSpacing = style.letterSpacing / fit))
 }
 

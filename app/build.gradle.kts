@@ -166,6 +166,7 @@ android {
         buildConfigField("String", "SIMKL_APP_NAME", buildConfigString(resolveProperty(devProperties, localProperties, "SIMKL_APP_NAME", "nuvio")))
         buildConfigField("String", "MDBLIST_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "MDBLIST_CLIENT_ID")))
         // Music: Spotify Authorization Code + PKCE. The client ID is public; no secret on the TV.
+        buildConfigField("String", "WETRAKR_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "WETRAKR_CLIENT_ID")))
         buildConfigField("String", "SPOTIFY_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "SPOTIFY_CLIENT_ID")))
         buildConfigField("String", "TMDB_API_KEY", "\"${localProperties.getProperty("TMDB_API_KEY", "")}\"")
         // TheSportsDB (Sports event posters and fanart). A build secret (CI writes it to local.properties) or the
@@ -406,6 +407,8 @@ android {
         unitTests.isReturnDefaultValues = true
         // Robolectric tests read the app's own strings (Sports labels, storage names).
         unitTests.isIncludeAndroidResources = true
+        // Three test JVMs side by side where there are 4 cores (the full run: 16 minutes down to 10); fewer on smaller machines.
+        unitTests.all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 3) }
     }
 }
 
@@ -420,6 +423,15 @@ android.defaultConfig.buildConfigField(
     "String", "GOOGLE_DRIVE_CLIENT_SECRET", "\"${localProperties.getProperty("GOOGLE_DRIVE_CLIENT_SECRET", "")}\""
 )
 
+// Our own Setup Sync server (backend/sync). Empty: Setup Sync keeps the setup in Google Drive.
+android.defaultConfig.buildConfigField(
+    "String", "SETUP_SYNC_URL", "\"${localProperties.getProperty("SETUP_SYNC_URL", "")}\""
+)
+// The key that server asks for (its APP_KEYS secret), so other apps don't use it. Never commit it.
+android.defaultConfig.buildConfigField(
+    "String", "SETUP_SYNC_APP_KEY", "\"${localProperties.getProperty("SETUP_SYNC_APP_KEY", "")}\""
+)
+
 // The Nuvio version this fork is built on ("1.1.0-beta.4"), before the fork's own build number is
 // added: addons and their proxies see exactly what official Nuvio sends ("Nuvio/1.1.0-beta.4").
 android.defaultConfig.buildConfigField(
@@ -432,7 +444,7 @@ val livetvBuildNumber = (findProperty("livetvBuildNumber") as String?)?.toIntOrN
 android.defaultConfig.versionCode = (findProperty("livetvVersionCode") as String?)?.toInt()
     ?: ((android.defaultConfig.versionCode ?: 1) * 100 + livetvBuildNumber)
 // The launcher's own version, shown in the app. The Release workflow passes the version typed there, so keep the two the same.
-val launcherVersion = "1.3.0-beta.1"
+val launcherVersion = "1.3.0-beta.3"
 android.defaultConfig.versionName = (findProperty("livetvVersionName") as String?)?.takeIf { it.isNotBlank() } ?: launcherVersion
 
 // Test builds (-PlivetvTestBuild=true) are their own app ("Nuvio Launcher Test") on their own update track.
@@ -483,8 +495,9 @@ androidComponents {
     }
     // Only the full flavor ships the in-app updater.
     onVariants(selector().withFlavor("distribution" to "full")) { variant ->
-        // AGP makes no ART profile for debuggable variants, and ART ignores .dm files for them anyway.
-        if (variant.debuggable) return@onVariants
+        // AGP makes no ART profile for debuggable variants, and ART ignores .dm files for them anyway. Debug builds are
+        // left out even when they are not debuggable: with it, every test run dexed the whole app first.
+        if (variant.debuggable || variant.buildType == "debug") return@onVariants
         val variantName = variant.name.replaceFirstChar { it.uppercase() }
         val embedTask = tasks.register<EmbedUpdateDexMetadataTask>("embed${variantName}UpdateDexMetadata") {
             dexMetadataDirectory.from(provider {
@@ -602,10 +615,12 @@ android {
 dependencies {
     implementation("io.ktor:ktor-client-content-negotiation:" + libs.versions.ktor.get())
     implementation("io.ktor:ktor-serialization-kotlinx-json:" + libs.versions.ktor.get())
+    implementation(project(":opening-sound"))
     implementation(project(":vpn-android"))
     implementation(project(":vpn-core"))
     // nuTube (SmartTube engine) and Music
     implementation(project(":mediaservicecore:youtubeapi"))
+    implementation(project(":sabr-source"))
     implementation(project(":mediaservicecore:sharedutils"))
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
     implementation(files(sherpaOnnxAar).builtBy(downloadAudioSyncRuntime))
@@ -625,6 +640,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.profileinstaller)
     implementation("androidx.recyclerview:recyclerview:1.4.0")
+    implementation("androidx.webkit:webkit:1.11.0") // Spotify's sign-in (SpotifyToken); already in the app through its other libraries
     implementation(composeBom)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)

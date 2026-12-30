@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtern &amp; Sortieren</string>
+    <string name="stream_filter_clear">Filter löschen</string>
+    <string name="stream_filter_words">Stichwörter</string>
+    <string name="stream_filter_add_word">Stichwort hinzufügen</string>
+    <string name="stream_filter_words_hint">Wörter im Namen einer Quelle, z. B. Extended oder Upscaled.</string>
+    <string name="stream_filter_words_remove">Stichwort gedrückt halten, um es zu entfernen.</string>
+    <string name="stream_filter_no_match">Keine Quelle passt zu deinen Filtern.</string>
+    <string name="stream_filter_words_shared">Stichwörter der Quellenliste</string>
+</resources>

@@ -13,8 +13,8 @@ import com.nuvio.tv.data.repository.segmentCategory
  * Matched types: OP/Opening, ED/Ending/Credits, Recap/Previously, Intro.
  * "Intro" is promoted to opening only when no dedicated OP/Opening chapter exists.
  *
- * Titles containing "post-credits", "mid-credits", or "after-credits" are excluded
- * to avoid skipping post-credits scenes.
+ * Titles containing "post-credits", "mid-credits", or "after-credits" become "post-credits"
+ * intervals: never skipped, and Next Episode waits until that scene is over.
  */
 internal object ChapterSkipIntervals {
 
@@ -22,12 +22,14 @@ internal object ChapterSkipIntervals {
 
     private const val MIN_DURATION_SEC = 5.0
     private const val MAX_DURATION_SEC = 240.0 // 4 minutes max for OP/ED/recap
+    private const val MAX_CREDITS_DURATION_SEC = 900.0 // End credits run longer
 
     // Strict: title must be essentially the label, optionally followed by a number.
     // e.g. "OP", "OP 2", "Opening", "Opening Credits", but NOT "The Opening Scene".
-    private val OPENING_PATTERN = Regex("^\\s*(op(ening)?)(\\s*(credits|theme))?\\s*\\d*\\s*$", RegexOption.IGNORE_CASE)
-    private val ENDING_PATTERN = Regex("^\\s*(ed|ending)(\\s*(credits|theme))?\\s*\\d*\\s*$", RegexOption.IGNORE_CASE)
-    private val CREDITS_PATTERN = Regex("^\\s*(end|closing)?\\s*credits\\s*$", RegexOption.IGNORE_CASE)
+    private const val SONG_SUFFIX = "(\\s*[-:|(\"\\u2013\\u2014]\\s*.*)?"
+    private val OPENING_PATTERN = Regex("^\\s*(op(ening)?)(\\s*(credits|theme))?\\s*\\d*$SONG_SUFFIX\\s*$", RegexOption.IGNORE_CASE)
+    private val ENDING_PATTERN = Regex("^\\s*(ed|ending)(\\s*(credits|theme))?\\s*\\d*$SONG_SUFFIX\\s*$", RegexOption.IGNORE_CASE)
+    private val CREDITS_PATTERN = Regex("^\\s*(end|ending|closing)?\\s*credits\\s*$", RegexOption.IGNORE_CASE)
     private val RECAP_PATTERN = Regex("^\\s*(recap|previously(\\s+on.*)?)\\s*$", RegexOption.IGNORE_CASE)
     private val INTRO_PATTERN = Regex("^\\s*intro\\s*$", RegexOption.IGNORE_CASE)
 
@@ -65,14 +67,17 @@ internal object ChapterSkipIntervals {
 
         return resolved.mapNotNull { c ->
             val type = c.type ?: return@mapNotNull null
-            // Post-credits scenes are classified but excluded from skip intervals.
-            if (type == ChapterType.POST_CREDITS) return@mapNotNull null
             val skipType = type.skipIntervalType
             val startSec = c.chapter.startMs / 1000.0
             val endSec = c.endMs / 1000.0
             val duration = endSec - startSec
             if (duration < MIN_DURATION_SEC) return@mapNotNull null
-            if (duration > MAX_DURATION_SEC) return@mapNotNull null
+            val longest = when (type) {
+                ChapterType.CREDITS -> MAX_CREDITS_DURATION_SEC
+                ChapterType.POST_CREDITS -> Double.MAX_VALUE
+                else -> MAX_DURATION_SEC
+            }
+            if (duration > longest) return@mapNotNull null
             SkipInterval(
                 startTime = startSec,
                 endTime = endSec,
@@ -82,15 +87,15 @@ internal object ChapterSkipIntervals {
         }
     }
 
-    fun isCreditsTitle(title: String?): Boolean = classifyTitle(title) == ChapterType.ENDING
+    fun isCreditsTitle(title: String?): Boolean = classifyTitle(title).let { it == ChapterType.ENDING || it == ChapterType.CREDITS }
 
     private fun classifyTitle(title: String?): ChapterType? {
         if (title.isNullOrBlank()) return null
         // Check post-credits first (before credits pattern would match)
         if (POST_CREDITS_PATTERN.containsMatchIn(title)) return ChapterType.POST_CREDITS
         if (OPENING_PATTERN.matches(title)) return ChapterType.OPENING
+        if (CREDITS_PATTERN.matches(title)) return ChapterType.CREDITS // Before the ending: "Ending Credits"
         if (ENDING_PATTERN.matches(title)) return ChapterType.ENDING
-        if (CREDITS_PATTERN.matches(title)) return ChapterType.ENDING
         if (RECAP_PATTERN.matches(title)) return ChapterType.RECAP
         if (INTRO_PATTERN.matches(title)) return ChapterType.INTRO
         return null
@@ -99,6 +104,7 @@ internal object ChapterSkipIntervals {
     private enum class ChapterType(val skipIntervalType: String) {
         OPENING("intro"),
         ENDING("outro"),
+        CREDITS("outro"),
         RECAP("recap"),
         INTRO("intro"),
         POST_CREDITS("post-credits"),

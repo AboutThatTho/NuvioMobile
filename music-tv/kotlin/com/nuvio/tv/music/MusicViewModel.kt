@@ -7,6 +7,7 @@
 package com.nuvio.tv.music
 
 import android.content.Context
+import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.music.bitchord.data.YtMusicRepository
@@ -34,9 +35,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 
 /** The top tabs of the Music section. Library and Settings join these in a later wave. */
@@ -59,7 +64,9 @@ data class MusicHomeState(
     val account: Boolean = false,
     /** Local, personal Home/Discover sections built from listening history and the library. */
     val curation: MusicCuration = MusicCuration(),
-    val curationLoading: Boolean = false
+    val curationLoading: Boolean = false,
+    /** The last try to make them got no answer. */
+    val curationFailed: Boolean = false
 )
 
 data class MusicSearchState(
@@ -123,6 +130,9 @@ data class MusicSearchState(
             .filter { it.item.type == BrowseType.PLAYLIST && it.item.browseId != topBrowseId }
 }
 
+/** How many pages Back can go through, one opened from another. */
+private const val PAGES_UNDER = 10
+
 data class MusicDetailState(
     val open: Boolean = false,
     val loading: Boolean = false,
@@ -180,6 +190,8 @@ class MusicViewModel @Inject constructor(
 ) : ViewModel() {
     private companion object {
         const val TAG = "MusicVM"
+        /** The longest Discover says it's loading, whatever holds it up. */
+        const val CURATION_MS = 45_000L
     }
 
     private fun text(@StringRes id: Int, vararg args: Any): String =
@@ -234,6 +246,10 @@ class MusicViewModel @Inject constructor(
             // Home's Find Your Mood row, once the rest of Home has loaded.
             homeJob?.join()
             if (_state.value.explore.sections.isEmpty()) loadExplore()
+        }
+        // A like or unlike made anywhere shows in Liked Songs at once.
+        viewModelScope.launch {
+            MusicAccountRepository.liked.drop(1).collect { liked -> _state.update { it.copy(accountLibrary = it.accountLibrary.copy(liked = liked)) } }
         }
         // Likes and playlist edits change the taste fingerprint. Rebuild quietly while
         // the personal tabs are open; recents are left out so playback does not churn it.
@@ -318,24 +334,31 @@ class MusicViewModel @Inject constructor(
             val cached = MusicCurator.loadCached(context)
             if (cached != null && !MusicCurator.isStale(cached, fingerprint)) {
                 _state.update {
-                    it.copy(home = it.home.copy(curation = cached, curationLoading = false))
+                    it.copy(home = it.home.copy(curation = cached, curationLoading = false, curationFailed = false))
                 }
                 return@launch
             }
             _state.update { it.copy(home = it.home.copy(curationLoading = true)) }
-            val built = withContext(Dispatchers.IO) {
+            // On its own and only waited for here: work stuck on a thread can't be cancelled.
+            val building = viewModelScope.async(Dispatchers.IO) {
                 runCatching { MusicCurator.build(liked, recents, playlists) }.getOrNull()
             }
-            if (built != null && (!built.isEmpty || cached == null)) {
-                MusicCurator.save(context, built)
-                _state.update {
-                    it.copy(home = it.home.copy(curation = built, curationLoading = false))
-                }
-            } else {
-                // Throttled or empty build: keep the last good curation on screen.
-                _state.update { it.copy(home = it.home.copy(curationLoading = false)) }
+            val built = withTimeoutOrNull(CURATION_MS) { building.await() }
+            if (built == null) building.cancel()
+            val failed = built == null || built.unanswered
+            // Throttled or empty build: keep the last good curation on screen.
+            val shown = built?.takeIf { cached == null || !it.isEmpty && !it.unanswered }
+            if (shown != null && !failed) withContext(Dispatchers.IO) { MusicCurator.save(context, shown) }
+            _state.update {
+                it.copy(home = it.home.copy(curation = shown ?: it.home.curation, curationLoading = false, curationFailed = failed))
             }
         }
+    }
+
+    /** Try Again on Discover. */
+    fun retryDiscover() {
+        loadCuration()
+        if (_state.value.explore.releases.isEmpty() && !_state.value.explore.loading) loadExplore() // New's cover.
     }
 
     fun loadHome() {
@@ -693,6 +716,7 @@ class MusicViewModel @Inject constructor(
         type: BrowseType
     ) {
         if (browseId.isBlank()) return
+        leaveOpenDetail(browseId)
         closeSpotifyPage()
         if (browseId.startsWith("account:")) {
             openAccountDetail(browseId, title, subtitle, thumbnailUrl, type)
@@ -715,6 +739,10 @@ class MusicViewModel @Inject constructor(
         }
         if (browseId.startsWith(SPOTIFY_PAGE_PREFIX)) {
             followSpotifyPage(browseId)
+            return
+        }
+        if (isLibraryPage(browseId)) {
+            followLibraryPage(browseId)
             return
         }
         detailJob = viewModelScope.launch {
@@ -786,69 +814,17 @@ class MusicViewModel @Inject constructor(
      * page really opens, so the caller can close Now Playing without leaving a dead screen
      * when no artist page exists.
      */
-    fun openArtist(song: Song, onOpened: () -> Unit = {}) {
-        val name = song.artist.trim()
-        if (name.isEmpty()) return
-        val direct = song.artistId?.takeIf { it.isNotBlank() }
-            ?: song.artists.firstOrNull { it.name.equals(name, ignoreCase = true) }
-                ?.browseId?.takeIf { it.isNotBlank() }
-        if (direct != null) {
-            openDetail(
-                browseId = direct,
-                title = name,
-                subtitle = text(R.string.music_p2_artist),
-                thumbnailUrl = song.thumbnailUrl,
-                type = BrowseType.ARTIST
-            )
-            onOpened()
-            return
-        }
-        viewModelScope.launch {
-            val id = withContext(Dispatchers.IO) {
-                runCatching { YtMusicRepository.findArtistPageId(name) }
-                    .getOrNull()?.getOrNull()
-            }
-            if (!id.isNullOrBlank()) {
-                openDetail(
-                    browseId = id,
-                    title = name,
-                    subtitle = text(R.string.music_p2_artist),
-                    thumbnailUrl = song.thumbnailUrl,
-                    type = BrowseType.ARTIST
-                )
-                onOpened()
-            }
-        }
-    }
+    fun openArtist(song: Song, onOpened: () -> Unit = {}) = openPageOf(song, album = false, onOpened)
 
     /** Opens [song]'s album page, looking the link up when the row didn't carry one. */
     fun openAlbum(song: Song, onOpened: () -> Unit = {}) {
-        if (song.localUri != null) return
-        val direct = song.albumId?.takeIf { it.isNotBlank() }
-        if (direct != null) {
-            openDetail(
-                browseId = direct,
-                title = song.albumName?.takeIf { it.isNotBlank() } ?: text(R.string.music_p2_album),
-                subtitle = song.artist,
-                thumbnailUrl = song.thumbnailUrl,
-                type = BrowseType.ALBUM
-            )
-            onOpened()
-            return
-        }
+        if (song.localUri == null) openPageOf(song, album = true, onOpened)
+    }
+
+    private fun openPageOf(song: Song, album: Boolean, onOpened: () -> Unit) {
         viewModelScope.launch {
-            val full = withContext(Dispatchers.IO) {
-                runCatching { YtMusicRepository.trackLinks(song.videoId) }
-                    .getOrNull()?.getOrNull()
-            }
-            val id = full?.albumId?.takeIf { it.isNotBlank() } ?: return@launch
-            openDetail(
-                browseId = id,
-                title = full.albumName?.takeIf { it.isNotBlank() } ?: text(R.string.music_p2_album),
-                subtitle = song.artist,
-                thumbnailUrl = song.thumbnailUrl,
-                type = BrowseType.ALBUM
-            )
+            val page = MusicLinks.pageOf(context, song, album) ?: return@launch
+            openDetail(page.browseId, page.title, page.subtitle, page.thumbnailUrl, page.type)
             onOpened()
         }
     }
@@ -856,10 +832,45 @@ class MusicViewModel @Inject constructor(
     private fun followSpotifyPage(browseId: String) {
         val page = MusicSpotify.open(context, browseId).also { spotifyPage = it }
         detailJob = viewModelScope.launch {
+            var ahead = false
             page.state.collect { shown ->
+                if (!ahead && shown.songs.isNotEmpty()) { ahead = true; MusicSpotify.lookAhead(shown.songs) }
                 val error = shown.error?.let { plainError(context, it, text(R.string.music_error_page)) }
                 _state.update { it.copy(detail = it.detail.copy(loading = shown.loading, songs = shown.songs, error = error)) }
             }
+        }
+    }
+
+    /** Your own songs by an artist or from an album, as they are liked, unliked and found while the page is open. */
+    private fun followLibraryPage(browseId: String) {
+        val albums = text(R.string.music_lib_albums)
+        detailJob = viewModelScope.launch {
+            var ahead = false
+            combine(
+                MusicLibrary.liked, MusicLibrary.playlists,
+                MusicDownloads.state.map { it.items }.distinctUntilChanged().map { MusicDownloads.state.value.completed },
+                _state.map { it.accountLibrary.liked }.distinctUntilChanged()
+            ) { liked, playlists, downloads, account ->
+                libraryPage(browseId, yourSongs(liked.map { it.toSong() }, account, downloads.map { it.song }, playlists), albums)
+            }.flowOn(Dispatchers.Default).distinctUntilChanged().collect { (songs, sections) ->
+                if (!ahead && songs.isNotEmpty()) { ahead = true; MusicSpotify.lookAhead(songs) }
+                _state.update { it.copy(detail = it.detail.copy(loading = false, songs = songs, sections = sections)) }
+            }
+        }
+    }
+
+    /** From the open page of your own songs to YouTube Music's page of that artist or album. */
+    fun openFullPage() {
+        val detail = _state.value.detail
+        val song = detail.songs.firstOrNull { !it.isUnmatchedSpotify } ?: detail.songs.firstOrNull() ?: return
+        val album = detail.type == BrowseType.ALBUM
+        viewModelScope.launch {
+            // An album is found by one of its songs, which Spotify's own don't lead to.
+            val known = if (album) runCatching { MusicSpotify.matched(song) }.getOrNull() else song.copy(artist = detail.title)
+            val page = known?.let { MusicLinks.pageOf(context, it, album) }
+            if (_state.value.detail.browseId != detail.browseId) return@launch
+            if (page == null) Toast.makeText(context, text(R.string.music_pin_open_failed, detail.title), Toast.LENGTH_LONG).show()
+            else openDetail(page.browseId, page.title, page.subtitle, page.thumbnailUrl, page.type)
         }
     }
 
@@ -956,6 +967,7 @@ class MusicViewModel @Inject constructor(
 
     /** A mix's page: its songs are here already. */
     fun openMix(mix: MusicCuratedMix, title: String) {
+        leaveOpenDetail("mix:${mix.id}")
         closeSpotifyPage()
         detailJob?.cancel()
         detailMoreJob?.cancel()
@@ -974,11 +986,41 @@ class MusicViewModel @Inject constructor(
         }
     }
 
+    /** The pages under the open one (the artist an album was opened from), the last opened last. */
+    private val pagesUnder = ArrayDeque<MusicDetailState>()
+
+    /** The open page and those under it, the open one last. */
+    fun openDetails(): List<String> = (pagesUnder + _state.value.detail).filter { it.open }.mapIndexed { place, page -> "$place ${page.browseId}" }
+
+    /** Another page opens over the one that is open, which Back goes to then. The same one again is a retry. */
+    private fun leaveOpenDetail(next: String) {
+        val open = _state.value.detail
+        if (!open.open || open.browseId == next) return
+        pagesUnder.addLast(open)
+        if (pagesUnder.size > PAGES_UNDER) pagesUnder.removeFirst()
+    }
+
+    /** Leaves the open page for the one it was opened from, if any. */
+    fun backFromDetail() {
+        val under = pagesUnder.removeLastOrNull() ?: return closeDetail()
+        closeDetail(under)
+        // It was still being read, or its Spotify songs looked up: that starts again.
+        if (under.loading || under.loadingMore || under.browseId.startsWith(SPOTIFY_PAGE_PREFIX) || isLibraryPage(under.browseId)) {
+            openDetail(under.browseId, under.title, under.subtitle, under.thumbnailUrl, under.type)
+        }
+    }
+
+    /** Closes the open page and all under it. */
     fun closeDetail() {
+        pagesUnder.clear()
+        closeDetail(MusicDetailState())
+    }
+
+    private fun closeDetail(then: MusicDetailState) {
         closeSpotifyPage()
         detailJob?.cancel()
         detailMoreJob?.cancel()
-        _state.update { it.copy(detail = MusicDetailState()) }
+        _state.update { it.copy(detail = then) }
     }
 
     // ---- explore ----
@@ -1122,12 +1164,11 @@ class MusicViewModel @Inject constructor(
         MusicPlayer.playQueue(songs, start)
     }
 
-    /** Plays the whole detail page from [startIndex]. */
-    /** [onStarted] runs once something plays: a Spotify song has to be found on YouTube Music first. */
+    /** Plays the whole detail page from [startIndex]; [onStarted] runs when there was something to play. */
     fun playDetail(startIndex: Int, onStarted: () -> Unit) {
         val page = spotifyPage
         if (page != null) {
-            viewModelScope.launch { if (page.play(startIndex)) onStarted() }
+            if (page.play(startIndex)) onStarted()
             return
         }
         val detail = _state.value.detail
@@ -1140,7 +1181,7 @@ class MusicViewModel @Inject constructor(
     fun shuffleDetail(onStarted: () -> Unit) {
         val page = spotifyPage
         if (page != null) {
-            viewModelScope.launch { if (page.shuffle()) onStarted() }
+            if (page.shuffle()) onStarted()
             return
         }
         MusicPlayer.playQueue(_state.value.detail.songs.shuffled())

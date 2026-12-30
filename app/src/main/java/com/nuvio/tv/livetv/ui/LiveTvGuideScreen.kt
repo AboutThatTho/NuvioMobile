@@ -1,6 +1,5 @@
 package com.nuvio.tv.livetv.ui
 
-
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -278,7 +277,7 @@ private fun LiveTvGuideScreenBody(
     // Back did nothing until pressed several times).
     var fullscreenComing by remember { mutableStateOf(false) }
     fun goFullscreen() {
-        fullscreenShown = true
+        fullscreenShown = !com.nuvio.tv.mobile.PlayOnTv.hasChannel
     }
     fun openMultiview(channelKey: String?) {
         com.nuvio.tv.livetv.multiview.MultiviewQueue.preparePrimary(
@@ -290,9 +289,9 @@ private fun LiveTvGuideScreenBody(
     val channelFilters by viewModel.guideFilters.collectAsStateWithLifecycle()
     val filterCoverage by viewModel.guideFilterCoverage.collectAsStateWithLifecycle()
     val rawSettings by viewModel.settings.collectAsStateWithLifecycle()
-    // On a phone the guide shows logos only, a small header and no preview, so the shows get the width
+    // On a phone the guide shows logos only and a small header, so the shows get the width. What plays is over the list.
     val settings = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown)
-        rawSettings.copy(showChannelNumbers = false, showChannelNames = false, showChannelLogos = true, showPreview = false, smallHeader = true)
+        rawSettings.copy(showChannelNumbers = false, showChannelNames = false, showChannelLogos = true, smallHeader = true)
     else if (com.nuvio.tv.mobile.MobileMode.phoneDevice) rawSettings.copy(smallHeader = true) else rawSettings
     val user by viewModel.userState.collectAsStateWithLifecycle()
     // Channels being recorded, and the show being recorded (for the REC dot). Uses the show's own
@@ -509,6 +508,9 @@ private fun LiveTvGuideScreenBody(
     var pendingHidden by remember { mutableStateOf<Set<String>>(emptySet()) }
     // Pick favorites (several at once, TiviMate style): a group's channels, ★ on the ones picked.
     var favoritesMode by remember { mutableStateOf(false) }
+    // By touch these pick in a list of their own (GuidePhonePickers).
+    var phonePick by remember { mutableStateOf<GuidePick?>(null) }
+    GuidePhonePicker(viewModel, phonePick) { phonePick = null }
     var favoritesChannels by remember { mutableStateOf<List<LiveChannel>>(emptyList()) }
     var pendingFavorites by remember { mutableStateOf<Set<String>>(emptySet()) }
     // Copy channels to a group (several at once): a group's channels, ✓ on the ones picked.
@@ -793,13 +795,20 @@ private fun LiveTvGuideScreenBody(
                 .filter { it.offset >= gInfo.viewportStartOffset && it.offset + it.size <= gInfo.viewportEndOffset }
                 .map { it.index }
             if (idx !in visible) runCatching { groupsListState.scrollToItem((idx - 3).coerceAtLeast(0)) }
+            // Search results have no tile of their own in the list: the highlight goes to Search
+            // above the groups. It used to stay on the channels with the list open, where Left and
+            // OK did nothing and Back opened the side menu.
+            val onResults = ui.selectedGroupId == ChannelGroup.SEARCH
+            var taken = onResults && groupSearchFocus.tryRequestFocus()
             // Try a few times: the group's tile has to be on screen before it can take focus.
-            for (attempt in 0 until 4) {
+            if (!taken) for (attempt in 0 until 4) {
                 repeat(3) { androidx.compose.runtime.withFrameNanos { } }
-                if (fullscreenComing || fullscreen) break
-                if (groupsFocus.tryRequestFocus()) break
+                if (fullscreenComing || fullscreen) return@launch
+                if (groupsFocus.tryRequestFocus() || (onResults && groupSearchFocus.tryRequestFocus())) { taken = true; break }
                 runCatching { groupsListState.scrollToItem((idx - 3).coerceAtLeast(0)) }
             }
+            // Nothing in the list could take the highlight: it isn't left open behind the channels.
+            if (!taken && !groupSearchFocus.tryRequestFocus()) groupsOpen = false
         }
     }
     /**
@@ -868,7 +877,12 @@ private fun LiveTvGuideScreenBody(
         delay(80)
         runCatching { gridFocus.requestFocus() }
     }
-    com.nuvio.tv.mobile.MobileFullscreenLandscape(fullscreen) // Full screen plays in landscape on a phone
+    // Phone: a channel turns with it, full screen sideways and over the list upright (PhoneTurn.kt, GuidePhonePreview.kt)
+    val phonePreview = com.nuvio.tv.mobile.MobileMode.scaffoldShown && settings.showPreview && playback.channelKey != null && !fullscreen
+    val phoneTurn = com.nuvio.tv.mobile.rememberPhoneLiveTurn(
+        settings.showPreview && playback.channelKey != null && viewModel.catchup.collectAsStateWithLifecycle().value?.recordingId == null &&
+            !com.nuvio.tv.livetv.sports.SportsLaunch.isWatchingFromSports, fullscreen
+    ) { full -> fullscreenComing = false; fullscreenShown = full; if (!full) exitFullscreenTick++ }
     LaunchedEffect(fullscreen) { LiveTvFullscreen.active.value = fullscreen }
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose {
@@ -1226,10 +1240,8 @@ private fun LiveTvGuideScreenBody(
             LiveTvSearchBridge.origin.value = LiveTvSearchBridge.GUIDE
             onOpenNuvioSearch()
         } else {
-            if (g.id != ui.selectedGroupId) {
-                viewModel.selectGroup(g.id)
-                row = 0
-            }
+            viewModel.selectGroup(g.id) // Also the group on the screen: another may be on its way
+            if (g.id != ui.selectedGroupId) row = 0
             resetToNow()
             groupsOpen = false
             nameFocus = settings.browseByChannelName
@@ -1420,14 +1432,15 @@ private fun LiveTvGuideScreenBody(
             modifier = Modifier
                 .fillMaxSize()
                 .then(
-                    if (menuStyle == LiveMenuStyle.MODERN_BLUR) Modifier.hazeSource(state = panelHaze)
+                    if (menuStyle == LiveMenuStyle.MODERN_BLUR && com.nuvio.tv.mobile.MobileMode.blursLive) Modifier.hazeSource(state = panelHaze)
                     else Modifier
                 )
         ) {
             // ---------------------------------------------------------------- header
+            if (phonePreview) GuidePhonePreviewRoom { previewBounds = it }
             if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) GuidePhoneTop(phoneView, ui.groups, ui.selectedGroupId, onNow = ::resetToNow, onGroup = pickGroup,
                 onGroupMenu = { g -> if (!g.special || g.id == ChannelGroup.RECENT) groupMenu = g }, onRecordings = onOpenRecordings, onGear = { guideGearOpen = true })
-            else GuideHeader(
+            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) GuideHeader(
                 channel = headerChannel,
                 channelName = headerChannel?.let(::guideChannelName).orEmpty(),
                 englishEvent = headerChannel?.key in presentation.eventLabels ||
@@ -1992,13 +2005,13 @@ private fun LiveTvGuideScreenBody(
                                         true
                                     }
                                     code == android.view.KeyEvent.KEYCODE_LAST_CHANNEL -> {
-                                        viewModel.previousChannel()?.let { playChannel(it) }
+                                        viewModel.previousChannel().let { if (it != null) playChannel(it) else com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.repository.text(R.string.iptv_pl_no_previous)) }
                                         true
                                     }
                                     else -> false
                                 }
                             }
-                            .spokenGuideCursor(focusedChannel?.takeIf { gridFocused }?.let(::guideChannelName), focusedBlock, settings.use24HourClock, hidden = if (visibilityMode) focusedChannel?.key in pendingHidden else null, picked = copyPickMode && focusedChannel?.key in copyPicked, moving = reorderKey != null && reorderKey == focusedChannel?.key).focusable()
+                            .spokenGuideCursor(focusedChannel?.takeIf { gridFocused }?.let(::guideChannelName), focusedBlock, settings.use24HourClock, hidden = if (visibilityMode) focusedChannel?.key in pendingHidden else null, picked = copyPickMode && focusedChannel?.key in copyPicked, moving = reorderKey != null && reorderKey == focusedChannel?.key).focusable().then(if (phoneList) Modifier.guidePhoneGroupSwipe(ui.groups, ui.selectedGroupId, pickGroup) else Modifier)
                     ) {
                         when {
                             !ui.hasSources -> EmptyGuideMessage(
@@ -2143,7 +2156,9 @@ private fun LiveTvGuideScreenBody(
         // right after the guide itself, so menus and panels (Assign EPG, channel menu…) cover
         // it instead of the video showing through them.
         val density = androidx.compose.ui.platform.LocalDensity.current
-        val pb = previewBounds
+        val phoneDrag = rememberGuidePhoneDrag() // Upright phone: pulled up for full screen, down for the small window
+        val still = previewBounds
+        val pb = phoneDrag.place(still)
         val rb = rootBounds
         val videoModifier = when {
             fullscreen -> Modifier.fillMaxSize()
@@ -2176,8 +2191,8 @@ private fun LiveTvGuideScreenBody(
         // Rounded corners for the preview. The video surface can't be clipped to a rounded
         // shape on most TVs, so its four corners are painted over in exactly what's behind
         // them (the background), which looks the same.
-        if (!fullscreen && pb != null && rb != null && pb.width > 1f) {
-            val backdropResolved = resolveBackdrop(settings.guideBackdrop)
+        if (!fullscreen && pb != null && rb != null && pb.width > 1f && !phoneDrag.moving) {
+            val backdropResolved = if (ModernLook.on) null else resolveBackdrop(settings.guideBackdrop) // As guideBackdrop paints the page
             val above = com.nuvio.tv.mobile.LocalStatusBarRoom.current().toFloat()
             val gc = guideInfoGlass(settings.guideInfoBackground)
             val corner = with(density) { liveCorner().toPx() }
@@ -2191,10 +2206,11 @@ private fun LiveTvGuideScreenBody(
                         .size(pb.width.toDp(), pb.height.toDp())
                         .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
                 ) {
-                    // Exactly what's behind the window: the guide's freeform backdrop.
+                    // Exactly what's behind the window: the page's own background.
                     translate(-left, -top) {
                         translate(0f, -above) { // It starts up behind a phone's status bar (pageBackground).
-                            drawGuideBackdrop(backdropResolved, rootW, rb.height + above)
+                            if (backdropResolved == null) drawRect(ModernLook.Background, size = androidx.compose.ui.geometry.Size(rootW, rb.height + above))
+                            else drawGuideBackdrop(backdropResolved, rootW, rb.height + above)
                         }
                         // The preview sits on the header's glass panel; paint that too.
                         val gb = headerGlassBounds
@@ -2223,7 +2239,7 @@ private fun LiveTvGuideScreenBody(
             }
         }
         // The preview's own messages, drawn over the video.
-        if (!fullscreen && pb != null && rb != null && pb.width > 1f) {
+        if (!fullscreen && still != null && rb != null && still.width > 1f) {
             val showLoading = rememberDelayedTrue(playback.isBuffering && playback.error == null, 1_200)
             val recStarting by viewModel.playback.recordingStarting.collectAsStateWithLifecycle()
             val text = when {
@@ -2236,11 +2252,12 @@ private fun LiveTvGuideScreenBody(
             with(density) {
                 Box(
                     modifier = Modifier
-                        .offset { androidx.compose.ui.unit.IntOffset((pb.left - rb.left).toInt(), (pb.top - rb.top).toInt()) }
-                        .size(pb.width.toDp(), pb.height.toDp()),
+                        .offset { androidx.compose.ui.unit.IntOffset((still.left - rb.left).toInt(), (still.top - rb.top).toInt()) }
+                        .size(still.width.toDp(), still.height.toDp()),
                     contentAlignment = Alignment.Center
                 ) {
-                    text?.let { PreviewHint(it) }
+                    if (phonePreview) GuidePhonePreviewButtons(playback, viewModel.playback, phoneDrag, onFull = ::goFullscreen, onStop = ::stopPlaying)
+                    text?.takeIf { !phoneDrag.moving }?.let { PreviewHint(it) }
                     playback.error?.let { PlayerStatusMessage(noticeContext.getString(R.string.iptv_gx_reconnecting), it, compact = true) }
                     playback.catchupTitle?.let {
                         LiveText(
@@ -2411,8 +2428,7 @@ private fun LiveTvGuideScreenBody(
                 channel = ch,
                 sources = chSources,
                 // This spot's own guide when it has one, otherwise the original's.
-                current = user.epgOverrides[ch.key]
-                    ?: user.epgOverrides[com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(ch.key)],
+                current = viewModel.pickedEpg(ch.key, user),
                 automatic = epgAutoMatches[ch.key]
                     ?: epgAutoMatches[com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(ch.key)],
                 loading = status.loading || epgListsLoading,
@@ -2560,6 +2576,7 @@ private fun LiveTvGuideScreenBody(
                 },
                 onChangeEpg = { menuTarget = null; epgPickerFor = target.channel },
                 onChangeLogo = { menuTarget = null; logoPickerFor = target.channel },
+                ownBackups = { close -> com.nuvio.tv.livetv.mui.MuiOwnBackups(viewModel, target.channel, close) },
                 onRenumber = {
                     menuTarget = null
                     textPrompt = TextPrompt(
@@ -2587,24 +2604,29 @@ private fun LiveTvGuideScreenBody(
                 onCopy = { menuTarget = null; copyPickerFor = target.channel },
                 onCopyMany = {
                     menuTarget = null
+                    if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Copy(target.channel, if (ui.stations == null) channels else ui.ungroupedChannels) else {
                     copyPickChannels = if (ui.stations == null) channels else ui.ungroupedChannels
                     copyPicked = setOf(target.channel.key)
                     copyPickMode = true
                     row = copyPickChannels.indexOfFirst { it.key == target.channel.key }.coerceAtLeast(0)
                     scope.launch { delay(60); runCatching { gridFocus.requestFocus() } }
+                    }
                 },
                 isCopyHere = viewModel.isCopyIn(ui.selectedGroupId, target.channel),
                 onRemoveCopy = { viewModel.removeCopy(ui.selectedGroupId, target.channel); menuTarget = null },
                 onPickFavorites = {
                     menuTarget = null
+                    if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Favorites(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title, if (ui.stations == null) channels else ui.ungroupedChannels) else {
                     favoritesChannels = if (ui.stations == null) channels else ui.ungroupedChannels
                     pendingFavorites = user.favorites.toSet() intersect channels.map { it.key }.toSet()
                     favoritesMode = true
                     row = favoritesChannels.indexOfFirst { it.key == target.channel.key }.coerceAtLeast(0)
                     scope.launch { delay(60); runCatching { gridFocus.requestFocus() } }
+                    }
                 },
                 onManageVisibility = {
                     menuTarget = null
+                    if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Visibility else {
                     val list = viewModel.channelsWithHidden()
                     // Where the channel sits on screen now, so it stays right there once the
                     // hidden channels are back in the list. (The list used to jump: hidden
@@ -2621,6 +2643,7 @@ private fun LiveTvGuideScreenBody(
                         listState.scrollToItem((row - slot).coerceAtLeast(0), if (row - slot >= 0) slotOffset else 0)
                         delay(20)
                         runCatching { gridFocus.requestFocus() }
+                    }
                     }
                 },
                 onHideGroup = {
@@ -2716,7 +2739,7 @@ private fun LiveTvGuideScreenBody(
                 initial = "",
                 hint = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_od_pin),
                 confirmLabel = androidx.compose.ui.res.stringResource(if (pinRemovesLock) com.nuvio.tv.R.string.iptv_guide_remove_lock else com.nuvio.tv.R.string.iptv_od_unlock),
-                numeric = true,
+                numeric = true, secret = true,
                 onDismiss = { pinGroup = null; pinRemovesLock = false },
                 onConfirm = { pin ->
                     if (pinRemovesLock) {
@@ -2924,7 +2947,7 @@ private fun LiveTvGuideScreenBody(
                         val list = viewModel.channelsInGroup(g.id)
                         if (list.isEmpty()) {
                             com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_no_channels_in, g.title))
-                        } else {
+                        } else if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Favorites(g.title, list) else {
                             if (ui.selectedGroupId != g.id) viewModel.selectGroup(g.id)
                             favoritesChannels = list
                             pendingFavorites = user.favorites.toSet() intersect list.map { it.key }.toSet()
@@ -2940,7 +2963,7 @@ private fun LiveTvGuideScreenBody(
                         val list = viewModel.channelsInGroup(g.id)
                         if (list.isEmpty()) {
                             com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_no_channels_in, g.title))
-                        } else {
+                        } else if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Copy(null, list) else {
                             if (ui.selectedGroupId != g.id) viewModel.selectGroup(g.id)
                             copyPickChannels = list
                             copyPicked = emptySet()
@@ -3054,7 +3077,7 @@ private fun LiveTvGuideScreenBody(
                 }
             }
             LiveTvPlayerScreen(
-                onBack = { leaveFullscreen(stop = false) },
+                onBack = { if (!phoneTurn.waitsToLeave()) leaveFullscreen(stop = false) },
                 onStop = { leaveFullscreen(stop = true) },
                 onFindInNuvio = { com.nuvio.tv.livetv.record.RecordingLaunch.clearReturn(); com.nuvio.tv.livetv.sports.SportsLaunch.clearReturn(); fullscreenComing = false; fullscreenShown = false; exitFullscreenTick++; onFindInNuvio() },
                 onOpenNuvioTitle = { t -> com.nuvio.tv.livetv.record.RecordingLaunch.clearReturn(); com.nuvio.tv.livetv.sports.SportsLaunch.clearReturn(); fullscreenComing = false; fullscreenShown = false; exitFullscreenTick++; onOpenNuvioTitle(t) },
@@ -3098,6 +3121,7 @@ object LiveTvFullscreen {
     val requests = kotlinx.coroutines.flow.MutableStateFlow(0)
     var pending by mutableStateOf(false)
     fun request() {
+        if (com.nuvio.tv.mobile.PlayOnTv.hasChannel) return
         pending = true
         requests.value++
     }
@@ -3116,29 +3140,3 @@ private const val GUIDE_IDLE_FULL_SCREEN_MINUTES = 2
 
 /** Hide all / show all while managing visibility: asked first. */
 private enum class BulkVisibility { HIDE_GROUPS, SHOW_GROUPS, HIDE_CHANNELS, SHOW_CHANNELS }
-
-/**
- * Fix match for a guide listing: pick the right show or movie when the poster (or what Find &
- * stream opens) is a different title with the same name. The pick is kept per name, so every
- * airing of it on any channel, and its recordings, use it.
- */
-@Composable
-internal fun GuideFixMatch(viewModel: LiveTvViewModel, program: EpgProgram, channel: LiveChannel, onDone: () -> Unit) {
-    val fix = viewModel.fixFor(program.title)
-    val hint = com.nuvio.tv.livetv.data.LiveTvPosterResolver.typeHint(program, channel)
-    val series = hint?.takeIf { it.strong }?.let { it.kind == com.nuvio.tv.livetv.data.LiveTvPosterResolver.Kind.SERIES }
-    val query = if (series == true) com.nuvio.tv.livetv.data.LiveTvPosterResolver.searchTitleFor(program, channel) else program.title
-    FixMatchDialog(
-        title = program.title,
-        initialQuery = fix?.meta?.name ?: LiveTvSearchBridge.cleanTitle(query).ifBlank { query },
-        initialSeries = series,
-        initialYear = if (series == true) null else program.year,
-        scopeNote = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_fix_match_scope),
-        hasFix = fix != null,
-        current = com.nuvio.tv.livetv.data.TitleMatchFixes.currentOf(fix),
-        search = { q, kind, year -> viewModel.searchMatches(q, kind, year) },
-        onPick = { c -> viewModel.setMatch(program.title, c); onDone() },
-        onReset = { viewModel.setMatch(program.title, null); onDone() },
-        onDismiss = onDone
-    )
-}

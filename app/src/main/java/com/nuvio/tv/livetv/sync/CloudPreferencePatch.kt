@@ -18,6 +18,7 @@ internal object CloudPreferencePatch {
                 it.optString("host").isNotBlank() && it.optString("share").isNotBlank()
             } == true
         }
+        if (MusicListMerge.isSignIn(key)) return true
         if (name == "device_settings_v1") return false
         if (name == "usenet_sources_v1") return false
         return when (SyncParts.partOf(key)) {

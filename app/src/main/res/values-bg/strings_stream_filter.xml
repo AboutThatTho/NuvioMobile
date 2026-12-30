@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Филтриране и сортиране</string>
+    <string name="stream_filter_clear">Изчистване на филтрите</string>
+    <string name="stream_filter_words">Ключови думи</string>
+    <string name="stream_filter_add_word">Добавяне на ключова дума</string>
+    <string name="stream_filter_words_hint">Думи в името на източника, като Extended или Upscaled.</string>
+    <string name="stream_filter_words_remove">Задръжте ключова дума, за да я премахнете.</string>
+    <string name="stream_filter_no_match">Няма източници, които отговарят на филтрите.</string>
+    <string name="stream_filter_words_shared">Ключови думи за списъка с източници</string>
+</resources>

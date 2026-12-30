@@ -2,7 +2,10 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.startScrim
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.calendar.keepFocusIn
@@ -22,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -55,6 +59,7 @@ import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.MuiScale
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.livetv.mui.MuiTheme
+import com.nuvio.tv.ui.components.AtNuvioSize
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -79,7 +84,9 @@ internal fun MuiProviderTitle(
         value = runCatching { vodDownloads(context).canSave(item) }.getOrDefault(false)
     }
     val download = rememberPlaylistDownloadAction()
-    val info by produceState<VodInfo?>(initialValue = null, item.uid) { value = viewModel.info(item) }
+    // Asked and answered, so a provider that gave nothing doesn't read "Loading details…" for good.
+    var asked by remember(item.uid) { mutableStateOf(false) }
+    val info by produceState<VodInfo?>(initialValue = null, item.uid) { value = viewModel.info(item); asked = true }
     val poster by produceState<String?>(initialValue = item.icon, item.uid) { viewModel.posterFor(item)?.let { value = it } }
     val isMovie = item.kind == VodKind.MOVIE
     val versions by produceState(emptyList<OnDemandRepository.Version>(), item.uid) {
@@ -95,31 +102,31 @@ internal fun MuiProviderTitle(
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         MuiTheme {
             MuiScale {
-                val side = com.nuvio.tv.mobile.mobileDp(56.dp, 20.dp)
+                val side = com.nuvio.tv.mobile.mobileDp(56.dp, com.nuvio.tv.mobile.phoneEdge())
                 Box(Modifier.fillMaxSize().background(Mui.Bg)) {
                     val picture = info?.backdrop?.takeIf { it.isNotBlank() } ?: poster?.takeIf { it.isNotBlank() } ?: info?.cover?.takeIf { it.isNotBlank() }
                     if (picture != null) AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                     Box(
-                        Modifier.fillMaxSize().background(
-                            Brush.horizontalGradient(listOf(Mui.Bg.copy(alpha = 0.95f), Mui.Bg.copy(alpha = 0.6f), Mui.Bg.copy(alpha = 0.2f)))
-                        )
+                        Modifier.fillMaxSize().startScrim(0f to Mui.Bg.copy(alpha = 0.95f), 0.5f to Mui.Bg.copy(alpha = 0.6f), 1f to Mui.Bg.copy(alpha = 0.2f))
                     )
                     Box(
                         Modifier.fillMaxSize().background(
                             Brush.verticalGradient(listOf(Mui.Bg.copy(alpha = 0f), Mui.Bg.copy(alpha = 0.85f)), startY = 300f)
                         )
                     )
-                    Column(Modifier.padding(start = side, end = side, top = 48.dp).widthIn(max = 600.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    // A phone has no Back key to leave the page with: the arrow, as on every other page.
+                    val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+                    Column(Modifier.padding(start = side, end = side, top = if (touch) 72.dp else 48.dp).widthIn(max = 600.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         MuiText(OnDemandDatabase.displayTitle(item.name), size = 40, strong = true, maxLines = 2)
                         val meta = listOfNotNull(
                             item.year?.toString() ?: info?.releaseDate?.take(4),
                             info?.genre,
-                            info?.durationText,
+                            providerRuntime(info?.durationText),
                             item.rating?.let { "★ $it" },
                         ).joinToString("  ·  ")
                         if (meta.isNotBlank()) MuiText(meta, size = 15, color = Mui.Dim)
                         MuiText(
-                            info?.plot ?: if (info == null) stringResource(R.string.iptv_od_loading_details) else "",
+                            info?.plot ?: if (info == null && !asked) stringResource(R.string.iptv_od_loading_details) else "",
                             size = 15, color = Mui.Dim, maxLines = 4,
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp).mobileRowScroll()) {
@@ -146,8 +153,8 @@ internal fun MuiProviderTitle(
                             val v = versions[picked.coerceIn(0, versions.lastIndex)]
                             MenuButton({ copiesOpen = true }) { place, open ->
                                 MuiPill(
-                                    text = "$playFrom  ${v.label}" + (if (v.detail.isNotBlank()) " · ${v.detail}" else "") +
-                                        "   ·   " + stringResource(R.string.mui_od_copies, versions.size),
+                                    text = "$playFrom  ${v.label} · " + stringResource(R.string.mui_od_copies, versions.size) + // Before the long part, which can be cut off
+                                        (if (v.detail.isNotBlank()) " · ${v.detail}" else ""),
                                     selected = false, modifier = place, small = true, onClick = open,
                                 )
                             }
@@ -162,14 +169,16 @@ internal fun MuiProviderTitle(
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             if (seasons.isNotEmpty()) {
-                                LazyRow(contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                val seasonRow = rememberLazyListState()
+                                LazyRow(modifier = Modifier.rowEdgeFade(seasonRow), state = seasonRow, contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     items(seasons) { s ->
                                         com.nuvio.tv.livetv.mui.MuiSubTab(text = stringResource(R.string.iptv_od_season, s), selected = s == current, onClick = { season = s })
                                     }
                                 }
                                 val list = episodes.filter { it.season == current }
-                                LazyRow(Modifier.keepFocusIn(right = true), contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                                    items(list, key = { it.id }) { ep ->
+                                val episodeRow = rememberLazyListState()
+                                LazyRow(Modifier.rowEdgeFade(episodeRow).keepFocusIn(right = true), state = episodeRow, contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                    items(list, key = { it.listKey }) { ep ->
                                         MuiFocusBox( // theme-check: ok: an episode's card, with its text
                                             Modifier.width(262.dp).then(if (ep == list.firstOrNull()) Modifier.focusRequester(first) else Modifier),
                                             shape = RoundedCornerShape(NuvioTheme.radii.lg), card = true,
@@ -193,10 +202,16 @@ internal fun MuiProviderTitle(
                                     }
                                 }
                                 if (canDownload) MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.mui_od_hold_download, R.string.iptv_calendar_hold_more_touch)), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = side))
-                            } else if (info != null) {
+                            } else if (asked) {
                                 MuiText(stringResource(R.string.iptv_od_no_episodes), size = 15, color = Mui.Dim, modifier = Modifier.padding(horizontal = side))
                             }
                         }
+                    }
+                    if (touch) AtNuvioSize {
+                        com.nuvio.tv.ui.components.NuvioRoundButton(
+                            Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back), onDismiss,
+                            Modifier.padding(start = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm),
+                        )
                     }
                     if (copiesOpen) {
                         MuiMenu(
@@ -214,4 +229,12 @@ internal fun MuiProviderTitle(
         }
     }
     LaunchedEffect(info) { delay(80); runCatching { first.requestFocus() } }
+}
+
+/** Providers send a movie's length as "01:30:00", or as minutes; shown as on every title page ("1h 30m"). Anything else is left as it is. */
+internal fun providerRuntime(text: String?): String? {
+    val raw = text?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val clock = Regex("(\\d{1,2}):(\\d{2}):\\d{2}").matchEntire(raw)
+    val minutes = clock?.let { it.groupValues[1].toInt() * 60 + it.groupValues[2].toInt() } ?: raw.toIntOrNull() ?: return raw
+    return com.nuvio.tv.core.util.formatRuntimeMinutes(minutes)
 }

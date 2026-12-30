@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filter &amp; Sort</string>
+    <string name="stream_filter_clear">Clear Filters</string>
+    <string name="stream_filter_words">Keywords</string>
+    <string name="stream_filter_add_word">Add Keyword</string>
+    <string name="stream_filter_words_hint">Words in a source\'s name, such as Extended or Upscaled.</string>
+    <string name="stream_filter_words_remove">Hold a keyword to remove it.</string>
+    <string name="stream_filter_no_match">No sources match your filters.</string>
+    <string name="stream_filter_words_shared">Source list keywords</string>
+</resources>

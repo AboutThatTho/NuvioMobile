@@ -119,6 +119,7 @@ class SportsViewModel @Inject constructor(
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000, replayExpirationMillis = 0), emptyList())
     val listingSourceLeagues = repo.listingSourceLeagues
+    val extraVersion = repo.extraVersion
     fun eventById(eventId: String): SportsEvent? = repo.eventById(eventId)
     val matches = repo.matches
     val loading = repo.loading
@@ -374,6 +375,17 @@ class SportsViewModel @Inject constructor(
         playback.stop()
     }
 
+    /**
+     * The window is on screen: offer its live channel to Modern Home, as the Guide's preview does
+     * ("Keep Live TV playing on Home").
+     */
+    internal fun offerWindowToHome(keep: Boolean) {
+        playback.guidePreview = sportsHomeOffer(
+            keep && profiles.activeProfileReady.value, profiles.activeProfileId.value,
+            playback.state.value.takeIf { it.catchupTitle == null }?.channelKey
+        )
+    }
+
     /** Plays the channel in the Sports page's window (no full screen), remembered as last watched. */
     fun playHere(m: ChannelMatch) {
         previewReturn.cancel()
@@ -444,7 +456,7 @@ class SportsViewModel @Inject constructor(
     }
 
     /** Your recordings (the game page lists a finished game's own recording). */
-    internal val recorded get() = recorder.recordings
+    internal val recorded get() = recorder.openRecordings
 
     /** The recording made of [ev] (same title, started around its kick-off), that can be played. */
     internal fun recordingFor(ev: SportsEvent, list: List<com.nuvio.tv.livetv.record.LiveTvRecording>): com.nuvio.tv.livetv.record.LiveTvRecording? {

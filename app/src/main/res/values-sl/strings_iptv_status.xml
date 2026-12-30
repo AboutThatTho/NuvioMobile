@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Koda je potekla. Poskusite znova."</string>
     <string name="iptv_status_google_no_sign_in">"Google ni vrnil prijave. Poskusite znova."</string>
     <string name="iptv_status_drive_disconnected">"Povezava prekinjena. Vaša varnostna kopija ostane v vašem Google Drive."</string>
-    <string name="iptv_status_updated_other_tv">"Posodobljeno z vašega drugega TV-ja."</string>
+    <string name="iptv_status_updated_other_tv">"Posodobljeno z vašega druge naprave."</string>
     <string name="iptv_status_timed_out">"čas je potekel"</string>
     <string name="iptv_status_google_lookup_failed">"naslova Google ni bilo mogoče poiskati"</string>
     <string name="iptv_status_secure_connection_refused">"varna povezava je bila zavrnjena"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Preveč poskusov. Počakajte minuto in poskusite znova."</string>
     <string name="iptv_status_google_sign_in_failed">"Prijava v Google ni uspela (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Posodobljeno."</string>
-    <string name="iptv_status_sync_deleted">"Vaša shranjena nastavitev Live TV je bila izbrisana iz oblaka. Ta TV ohrani svojo nastavitev."</string>
+    <string name="iptv_status_sync_deleted">"Vaša shranjena nastavitev Live TV je bila izbrisana iz oblaka. Ta naprava ohrani svojo nastavitev."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Starejše kopije še ni."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Starejša kopija je obnovljena."</string>
     <string name="iptv_status_sync_saved_unreachable">"Vaše shranjene nastavitve ni bilo mogoče doseči. Poskusite znova."</string>
@@ -42,15 +42,15 @@
     <string name="iptv_status_sync_restored">"Vaša nastavitev Live TV je obnovljena."</string>
     <string name="iptv_status_sync_saved">"Vaša nastavitev Live TV je shranjena."</string>
     <string name="iptv_status_sync_incomplete">"Sinhronizacije ni bilo mogoče dokončati. Poskus bo ponovljen."</string>
-    <string name="iptv_status_sync_conflict">"Vaša shranjena nastavitev se je spremenila na drugem TV-ju. Poskusite znova."</string>
+    <string name="iptv_status_sync_conflict">"Vaša shranjena nastavitev se je spremenila na drugi napravi. Poskusite znova."</string>
     <string name="iptv_status_sync_too_big">"Vaša nastavitev Live TV je prevelika za shranjevanje v oblak."</string>
     <string name="iptv_status_sync_unreachable">"Sinhronizacije ni bilo mogoče doseči. Poskus bo ponovljen."</string>
     <string name="iptv_setup_sync_heading">"Sinhronizacija nastavitve"</string>
-    <string name="iptv_setup_sync_keep_question">"Obdržati nastavitev Live TV na vseh vaših napravah?"</string>
+    <string name="iptv_setup_sync_keep_question">"Obdržati nastavitev Nuvio na vseh vaših napravah?"</string>
     <string name="iptv_setup_sync_save">"Shrani mojo nastavitev"</string>
     <string name="iptv_setup_sync_not_now">"Ne zdaj"</string>
-    <string name="iptv_setup_sync_saved_title">"Imate shranjeno nastavitev Live TV"</string>
-    <string name="iptv_setup_sync_saved_body">"Ta naprava ima tudi svojo nastavitev. Združi obdrži sezname predvajanja in vodnike obeh. Uporabi shranjeno nastavitev nadomesti tisto, kar je na tej napravi."</string>
+    <string name="iptv_setup_sync_saved_title">Našli smo shranjeno nastavitev</string>
+    <string name="iptv_setup_sync_saved_body">"Vaše nastavitve, seznami predvajanja in vodniki so bili shranjeni z druge naprave ali prejšnje namestitve. Ta naprava ima tudi svojo nastavitev. Izberite, kaj želite obdržati."</string>
     <string name="iptv_setup_sync_combine">"Združi obe"</string>
     <string name="iptv_setup_sync_use_saved">"Uporabi shranjeno nastavitev"</string>
     <string name="iptv_live_notice_switched_backup">%1$s trenutno ne deluje. Preklopljeno na %2$s z %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Iskanje »%1$s« v Nuvio …</string>
     <string name="iptv_live_notice_not_in_group">Tega kanala ni več v tej skupini, zato ga ni mogoče premakniti.</string>
     <string name="iptv_live_notice_not_restarted">Live TV se je zadnjič zaprl, medtem ko se je %1$s zaganjal, zato se ni zagnal znova. Izberite ga za ponovni poskus.</string>
-    <string name="iptv_setup_sync_keep_body">"Shranijo se vaši seznami predvajanja (s prijavami), sporedi, priljubljene, izbire za Šport in Koledar ter nastavitve Live TV, tako da je vsak televizor, v katerega se prijavite, nastavljen enako. Telefon ohrani svoj videz in postavitev. Kaj je vključeno, lahko kadar koli spremenite ali izklopite v Nastavitve → Live TV → Sinhronizacija nastavitve."</string>
 </resources>

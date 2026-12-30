@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Kolejność odtwarzania"</string>
+    <string name="playback_order_short">"Kolejność"</string>
+    <string name="playback_order_setting_sub">"Oglądaj serial w innej kolejności odcinków, np. według DVD lub fabuły. Wybierzesz ją przyciskiem Kolejność odtwarzania na stronie serialu, gdy jest ich więcej niż jedna."</string>
+    <string name="playback_order_original">"Oryginalna kolejność"</string>
+    <string name="playback_order_air_date">"Data pierwszej emisji"</string>
+    <string name="playback_order_absolute">"Kolejność bezwzględna"</string>
+    <string name="playback_order_dvd">"Kolejność DVD"</string>
+    <string name="playback_order_digital">"Kolejność cyfrowa"</string>
+    <string name="playback_order_story">"Kolejność fabularna"</string>
+    <string name="playback_order_production">"Kolejność produkcji"</string>
+    <string name="playback_order_tv">"Kolejność telewizyjna"</string>
+    <string name="playback_order_original_note">"Zwykłe sezony serialu"</string>
+    <string name="playback_order_air_date_note">"W kolejności pierwszej emisji"</string>
+    <string name="playback_order_absolute_note">"Jedna lista, bez sezonów"</string>
+    <string name="playback_order_dvd_note">"Jak na płytach DVD"</string>
+    <string name="playback_order_digital_note">"Jak w serwisach streamingowych"</string>
+    <string name="playback_order_story_note">"Pogrupowane według wątków"</string>
+    <string name="playback_order_production_note">"Tak, jak powstawały"</string>
+    <string name="playback_order_tv_note">"Jak w telewizji"</string>
+    <string name="playback_order_shuffle_note">"Odcinki w losowej kolejności"</string>
+</resources>

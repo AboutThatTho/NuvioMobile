@@ -29,7 +29,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Smartphone
 import androidx.compose.material.icons.rounded.StopCircle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -57,6 +56,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyMember
@@ -382,11 +382,13 @@ private fun PartyHint(
 @Composable
 internal fun PartyActions(
     party: ActiveParty,
+    onTv: Boolean,
     onLeave: () -> Unit,
     onEnd: () -> Unit,
 ) {
     var confirmEnd by remember { mutableStateOf(false) }
     Column {
+        if (onTv) PartyMessagesRow()
         SettingsActionRow(
             title = stringResource(R.string.party_leave),
             subtitle = null,
@@ -401,10 +403,6 @@ internal fun PartyActions(
                 leadingIcon = Icons.Rounded.StopCircle,
             )
         }
-        PartyHint(
-            icon = Icons.Rounded.Smartphone,
-            text = stringResource(R.string.party_phone_chat_note),
-        )
     }
     if (confirmEnd) {
         ConfirmDialog(
@@ -498,6 +496,7 @@ private fun InviteDialog(
             }
         }
         SettingsDialogActionRow {
+            OpenLinkButton(link)
             Box(modifier = Modifier.focusRequester(closeFocusRequester)) {
                 SettingsDialogActionButton(
                     text = stringResource(R.string.action_close),

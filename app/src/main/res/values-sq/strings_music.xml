@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"Përziej"</string>
     <string name="music_p2_stop">"Ndalo"</string>
     <string name="music_p2_this_device">"Kjo pajisje"</string>
-    <string name="music_p2_up_next">"Tjetra"</string>
     <string name="music_p2_waiting_for_approval">"Në pritje të miratimit…"</string>
     <string name="music_p2_downloading_pct">"Po shkarkohet · %1$d%%"</string>
     <string name="music_p2_connected_as">"Lidhur si %1$s"</string>
@@ -40,10 +39,8 @@
     <string name="music_gemini_cancel">"Anulo"</string>
     <string name="music_gemini_playlists">"Listat e kanaleve"</string>
     <string name="music_integrations_connected_to">"E lidhur me %1$s"</string>
-    <string name="music_integrations_playlist_link">"Lidhja e listës së kanaleve"</string>
     <string name="music_integrations_username">"Emri i përdoruesit"</string>
     <string name="music_integrations_password">"Fjalëkalimi"</string>
-    <string name="music_integrations_importing">"Duke importuar…"</string>
     <string name="music_refresh">"Rifresko"</string>
     <string name="music_party_unlock">"Zhblloko"</string>
     <string name="music_party_step_add">"Shto"</string>
@@ -111,7 +108,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Burimet e muzikës"</string>
-    <string name="music_integrations_spotify">"Listat e Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Hyr"</string>
     <string name="music_account_sign_out">"Dil"</string>
@@ -149,7 +145,6 @@
     <string name="music_p2_download_rest">"Shkarko të tjerat"</string>
     <string name="music_p2_download_this_track">"Shkarko këtë këngë"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_exit_canvas">"Dil nga Canvas"</string>
     <string name="music_p2_featured">"Të veçuara"</string>
     <string name="music_p2_finding_the_tv_s_network">"Po gjendet adresa e rrjetit të televizorit…"</string>
     <string name="music_p2_google_drive_connected">"Google Drive u lidh"</string>
@@ -189,7 +184,7 @@
     <string name="music_p2_popular">"Popullore"</string>
     <string name="music_p2_preparing">"Po përgatitet…"</string>
     <string name="music_p2_previous">"E mëparshmja"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Nis radion e këngës"</string>
     <string name="music_p2_refresh_youtube_music">"Rifresko YouTube Music"</string>
     <string name="music_p2_refreshing">"Po rifreskohet..."</string>
     <string name="music_p2_repeat_all">"Përsërit të gjitha"</string>
@@ -270,18 +265,16 @@
     <string name="music_integrations_setup_webdav">"Konfiguro WebDAV"</string>
     <string name="music_integrations_add_source">"Shto një burim"</string>
     <string name="music_integrations_lastfm_username">"Emri i përdoruesit në Last.fm"</string>
-    <string name="music_integrations_or_import">"Ose importo një listë publike"</string>
     <string name="music_integrations_close">"Mbyll integrimet"</string>
     <string name="music_integrations_addons_help">"Shto shtesa të tipit BitChord për të kërkuar në katalogët e tyre."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Televizori hap faqen e vërtetë të hyrjes së Spotify. Cookie-ja e sesionit mbetet e enkriptuar në këtë televizor."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Hyn në faqen e vetë Spotify. Nuvio nuk e sheh kurrë fjalëkalimin tënd."</string>
+    <string name="music_spotify_synced">"Listat: %1$d · Këngët e pëlqyera: %2$d"</string>
+    <string name="music_spotify_both_ways">"Këngët që pëlqen ose heq në Nuvio ndryshojnë edhe në Spotify, dhe anasjelltas."</string>
     <string name="music_integrations_link_navidrome">"Lidh Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Hyr me llogarinë Last.fm për scrobbling."</string>
     <string name="music_integrations_relink">"Rilidh"</string>
-    <string name="music_integrations_import_playlist">"Importo listë"</string>
-    <string name="music_integrations_paste_spotify_link">"Ngjit më parë një lidhje liste nga Spotify."</string>
     <string name="music_integrations_lastfm_password">"Fjalëkalimi i Last.fm"</string>
     <string name="music_integrations_webdav_help">"Transmeto një dosje muzike nga serveri yt."</string>
-    <string name="music_integrations_import_failed">"Lista nuk u importua dot."</string>
     <string name="music_integrations_navidrome_help">"Lidh një server muzike Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Hyr"</string>
     <string name="music_integrations_turn_scrobbling_on">"Aktivizo scrobbling"</string>
@@ -292,7 +285,7 @@
     <string name="music_integrations_open_navidrome">"Hap Navidrome"</string>
     <string name="music_integrations_open_webdav">"Hap WebDAV"</string>
     <string name="music_link_with_phone">"Lidh me telefon"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, importim listash dhe serveri yt."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, importim listash dhe serveri yt."</string>
     <string name="music_settings_detail_radio">"Nis një miks radio kur mbaron radha."</string>
     <string name="music_settings_detail_skip_silence">"Kapërcen pjesët e gjata të heshtura brenda këngës."</string>
     <string name="music_account_scan_or_go">"Skano kodin me telefon, ose hap %1$s dhe fut:"</string>
@@ -412,6 +405,7 @@
     <string name="music_spotify_cursor_off_hint">"Kursori joaktiv. Shtyp Kthehu ose Anulo."</string>
     <string name="music_spotify_dpad_hint">"Shigjetat lëvizin kursorin · OK klikon · Kthehu e fsheh"</string>
     <string name="music_spotify_waiting">"Po pritet hyrja në Spotify."</string>
+    <string name="music_spotify_not_google">"Hyrja me Google nuk punon këtu. Përdor emailin e Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Shkarko të gjitha (.zip)"</string>
     <string name="music_share_footer">"Vetëm pajisjet në këtë rrjet mund ta hapin këtë faqe. Ndalo ndarjen nga televizori për ta mbyllur."</string>
@@ -440,9 +434,6 @@
     <string name="music_integrations_signed_out">"Dole nga Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Ke hyrë si %1$s. Scrobbling është aktiv."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm e refuzoi hyrjen."</string>
-    <string name="music_integrations_reading_playlist">"Po lexohet lista…"</string>
-    <string name="music_integrations_matched_tracks">"U përputhën %1$d nga %2$d këngë…"</string>
-    <string name="music_integrations_imported_tracks">"U importuan %1$d nga %2$d këngë te \"%3$s\"."</string>
     <string name="music_search_no_match">"Asgjë nuk përputhet me \"%1$s\". Provo një drejtshkrim tjetër."</string>
     <string name="music_search_top_result">"REZULTATI KRYESOR"</string>
     <string name="music_local_open_phone">"Në telefon, hap %1$s"</string>
@@ -493,7 +484,6 @@
     <string name="music_navidrome_playlist_failed">"Lista nuk u ngarkua dot."</string>
     <string name="music_navidrome_connect_failed">"Nuk u lidh dot."</string>
     <string name="music_youtube_music_busy">"YouTube Music është i zënë; po pritet 20 sekonda."</string>
-    <string name="music_youtube_music_limited">"YouTube Music po kufizon përkohësisht kërkesat. Prit disa minuta, pastaj sinkronizo përsëri. Këngët e shtuara tashmë janë të sigurta."</string>
     <string name="music_optional">"opsionale"</string>
     <string name="music_err_addon_manifest">Manifesti i shtesës nuk u lexua dot.</string>
     <string name="music_err_addon_url">Kjo nuk është një URL shtese e vlefshme.</string>

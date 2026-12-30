@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -59,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.darkGlassPanel
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -240,7 +242,9 @@ internal fun EpgSidePanel(
                 transformOrigin = androidx.compose.ui.graphics.TransformOrigin(1f, 0f)
             }
             .then(
-                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO) else Modifier
+                if (!classic && NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.OVER_VIDEO)
+                else if (style == LiveMenuStyle.MODERN_BLUR && !com.nuvio.tv.mobile.MobileMode.blursLive) Modifier.darkGlassPanel(panelShape, blurs = true)
+                else Modifier
                     .clip(panelShape)
                     .then(
                         if (style == LiveMenuStyle.MODERN_BLUR) {
@@ -332,9 +336,11 @@ internal fun EpgSidePanel(
             Spacer(Modifier.height(8.dp))
             val chips = listOf<Pair<String?, String>>(null to stringResource(R.string.iptv_gx_all_guides)) +
                 sources.map { it.sourceId to "${it.name} (${it.channels.size})" }
+            val guideRow = rememberLazyListState()
             // clip-check: ok: its buttons keep their size when highlighted
             androidx.compose.foundation.lazy.LazyRow(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                modifier = Modifier.rowEdgeFade(guideRow).fillMaxWidth().padding(horizontal = 4.dp),
+                state = guideRow,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 itemsIndexed(chips, key = { _, c -> c.first ?: "__all__" }) { i, (id, label) ->
@@ -573,6 +579,9 @@ private fun epgKey(s: String): String = s.lowercase().trim()
     .replace(EPG_KEY_QUALITY, " ")
     .replace(EPG_KEY_COUNTRY, "")
     .filter { it.isLetterOrDigit() }
+
+/** The guide picked under "Show channels from", while it's one of [guides]: the next channel's playlist may not use it. */
+internal fun epgGuideFilter(picked: String?, guides: Collection<String>): String? = picked?.takeIf { it in guides }
 
 /** The guide channel whose name or id is closest to the playlist channel's, or null if none is close. */
 internal fun epgClosestRow(entries: List<com.nuvio.tv.livetv.model.EpgChannelEntry>, name: String, tvgName: String?): Int? {

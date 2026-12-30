@@ -75,5 +75,4 @@
     <string name="party_invite_scan">"Skano me telefon për t\'u bashkuar"</string>
     <string name="party_invite_share">"Ose ndaj kodin. Miqtë mund ta fusin te \"Shikim së bashku\" në çdo aplikacion Nuvio."</string>
     <string name="party_invite_qr">"Kodi QR i ftesës për shikim së bashku"</string>
-    <string name="party_phone_chat_note">"Hap \"Shikim së bashku\" në telefon me këtë profil për të biseduar."</string>
 </resources>

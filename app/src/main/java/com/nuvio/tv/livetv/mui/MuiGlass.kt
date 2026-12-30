@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -33,7 +34,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
  * What Glass adds to Live TV and Sports (NuvioSkin.litPages): the page is lit by what is highlighted, and the guide's
- * lists stand on glass panels. Nothing here moves or resizes anything, and Classic draws none of it.
+ * lists stand on glass panels. Nothing here moves anything, and Classic draws none of it.
  */
 
 /** What lights the page: the highlighted show's picture in the guide, the highlighted game's teams on Sports. */
@@ -99,10 +100,10 @@ internal fun Modifier.teamLight(): Modifier {
     }
 }
 
-/** The glass panel one of the guide's lists stands on around its content. */
+/** The glass panel one of the guide's lists stands on around its content. The lists reach the screen's bottom: they end a little higher, so the panel's lower edge shows. */
 @Composable
 internal fun Modifier.guidePanel(): Modifier =
-    skinPanelAround(RoundedCornerShape(20.dp), PaddingValues(start = PANEL_OUT, end = PANEL_OUT, bottom = PANEL_OUT))
+    (if (NuvioTheme.skin.panel != null && !NuvioTheme.colors.blackSurfaces) padding(bottom = PANEL_OUT * 2) else this).skinPanelAround(RoundedCornerShape(20.dp), PaddingValues(start = PANEL_OUT, end = PANEL_OUT, bottom = PANEL_OUT))
 
 /** The empty edge between the group list and the guide: wider where both stand on a panel. */
 internal val guideGroupsGap @Composable get() = if (NuvioTheme.skin.panel != null) PANEL_OUT * 3 else 10.dp

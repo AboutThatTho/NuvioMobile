@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">Tekst: %1$s</string>
+    <string name="music_lyrics_try_another">Wypróbuj inne źródło</string>
+    <string name="music_lyrics_captions">Napisy z YouTube</string>
+    <string name="music_clean_view">Czysty widok</string>
+</resources>

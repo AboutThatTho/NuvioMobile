@@ -14,10 +14,12 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 - Before writing a helper or component, grep `docs/HELPERS.md` (every shared helper, one line each). Use what's there; extend it with a parameter rather than copying it.
 - UI follows `docs/THEME.md`: Nuvio's stock theme (the redesigned Live TV, Sports, On Demand, Recordings, Downloads, Calendar and Discover pages keep their layouts, drawn with Nuvio's colours, buttons and pop-ups), Nuvio's menus (`NuvioMenuDialog` + `NuvioMenuRow`) for every menu of actions, `NuvioDialog` for other dialogs. No hard-coded UI text, text sizes or colours: `python scripts/check_hardcoded.py` checks it (CI runs it); never raise its baseline to let new ones in. No home-made buttons, highlights, corners or fonts either: `python scripts/check_shared_parts.py`.
 - Nothing cut off or covered: a UI change isn't done until every button, menu, tile and setting it touches has been drawn and checked, highlighted and not (`docs/THEME.md`, "Nothing cut off or covered"). Run `python scripts/check_clipping.py`, and `assertNothingCutOff` in a test of the page.
+- A new page gets a test on all five screens (extend `EveryScreen`): 48 dp taps, lined up, reached by the remote, looks as its saved picture. `scripts/check_page_tests.py` and `check_baselines.py` enforce it (`docs/THEME.md`, "Checks on five screens").
 - A new shared helper gets a one-line KDoc (that's what HELPERS.md shows).
 - Delete code your change made unused. Don't leave old and new side by side.
 
 ## Hard rules
+- Every new setting, and every choice a person would miss on another device (a pin, a sort order), syncs across devices through the sync server and goes into the backup file and the Google Drive backup: list it in `settings/sharing/SharingCatalog.kt` and `SharingStrings.kt`, and a Live TV one also in `livetv/sync/SyncParts.kt`. It syncs by default (`performance = false`) unless its value only makes sense on one device (decoder, sound output, storage). `python scripts/check_synced_settings.py` checks it (CI runs it); never raise its baseline to let a new one in.
 - Code from another branch or app (a merge, a port) is restyled to our theme, menus and card sizes before it lands: `docs/THEME.md` sections 8 and 9.
 - This is a hard fork (`docs/LAUNCHER_RULES.md` section 0). We don't merge upstream releases, so all code here is ours to change, upstream bugs included: fix them here. To take a fix from NuvioPlusIPTV (or Nuvio One for nuTube/Music), copy it over by hand and name its tag in the commit message.
 - Files allowed over 1,500 lines, gotchas and open notes: `docs/LAUNCHER_RULES.md` sections 4 to 6.
@@ -38,5 +40,6 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 ## Keep the work cheap
 - Batch related edits, then build once: `./gradlew :app:assembleFullDebug -PdevAbi=arm64-v8a`.
 - Test only what you touched (`--tests 'com.nuvio.tv.<package>.*'`); run the full unit suite once before a push.
+- Group small changes into one push: each push starts a GitHub check. The slow page tests don't run on a push: start "UI checks" once by hand, on the final commit, before a test build or a release (`gh api -X POST repos/Br0ck25/NuvioTVLauncher/actions/workflows/ui-checks.yml/dispatches -f ref=<branch>`).
 - Run Gradle with `-q` and filter its output to errors (`^e: `) and failures. Don't paste whole logs.
 - Keep files under 1,500 lines (aim for about 800). Don't add to one already past that: split it by responsibility first.

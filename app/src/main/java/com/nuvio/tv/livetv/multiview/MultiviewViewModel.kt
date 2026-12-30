@@ -138,13 +138,13 @@ class MultiviewViewModel @Inject constructor(
     fun backupFor(failed: LiveChannel, tried: Set<String>): LiveChannel? {
         if (!autoBackup.value) return null
         val candidates = hooks.backupCandidates(failed.name)
-        if (candidates.isEmpty()) return null
         val note = com.nuvio.tv.livetv.ui.stationNote(failed.name)
-        return candidates.asSequence()
-            .filter { it.key != failed.key && it.key !in tried }
+        val copies = candidates.asSequence()
+            .filter { it.key != failed.key }
             .filter { c -> val b = com.nuvio.tv.livetv.ui.stationNote(c.name); note == null || b == null || note == b }
             .sortedBy { if (it.sourceId != failed.sourceId) 0 else 1 }
-            .firstOrNull()
+            .toList()
+        return hooks.withOwnBackups(failed, copies).firstOrNull { it.key !in tried }
     }
 
     /** The Live TV "Auto-reconnect" setting, for panes whose stream drops. */

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Permiți ca %1$s să redea pe acest TV?</string>
+    <string name="tv_link_ask_text">Poate porni videoclipuri aici și poate fi telecomanda ta. Verifică dacă arată și el acest număr.</string>
+    <string name="tv_link_allow">Permite</string>
+    <string name="tv_link_play_on_tv">Redă pe TV</string>
+    <string name="tv_link_choose_allow">Alege Permite pe TV. Arată și el acest număr.</string>
+    <string name="tv_link_playing_on">Se redă pe %1$s</string>
+    <string name="tv_link_connect_to">Conectează-te la %1$s</string>
+    <string name="tv_link_connected_to">Conectat la %1$s</string>
+    <string name="tv_link_denied">%1$s nu a permis acest telefon.</string>
+    <string name="tv_link_not_open">Deschide Nuvio Launcher pe %1$s, apoi încearcă din nou.</string>
+    <string name="tv_link_no_answer">%1$s nu răspunde.</string>
+    <string name="tv_link_other_app">Pe TV este deschisă altă aplicație. Acasă readuce Nuvio.</string>
+    <string name="tv_link_up">Sus</string>
+    <string name="tv_link_down">Jos</string>
+    <string name="tv_link_left">Stânga</string>
+    <string name="tv_link_right">Dreapta</string>
+    <string name="tv_link_rewind">Derulare înapoi</string>
+    <string name="tv_link_forward">Derulare înainte</string>
+    <string name="tv_link_found_title">%1$s este în apropiere</string>
+    <string name="tv_link_found_text">Redă pe el de aici sau folosește acest telefon ca telecomandă.</string>
+    <string name="tv_link_remote">Telecomandă</string>
+    <string name="tv_link_add_songs">Adaugă melodii</string>
+    <string name="tv_link_watch_on_phone">Vizionează pe telefon</string>
+    <string name="tv_link_open_on_phone">Deschide Nuvio pe telefon, apoi încearcă din nou.</string>
+    <string name="tv_link_party_open">Permite invitaților să adauge melodii</string>
+    <string name="tv_link_party_ask">Aprobă întâi melodiile</string>
+    <string name="tv_link_switch">Schimbă TV-ul</string>
+    <string name="tv_link_not_listed">Nu îți vezi TV-ul? Deschide Nuvio Launcher pe el.</string>
+    <string name="tv_link_asleep">%1$s este în standby. Apasă orice buton ca să îl trezești.</string>
+    <string name="tv_link_box_start">Controlează alte aplicații</string>
+    <string name="tv_link_box_code">Scrie codul afișat pe TV.</string>
+    <string name="tv_link_box_wrong">Nu este codul de pe TV. Încearcă din nou.</string>
+    <string name="tv_link_dont_allow">Nu permite</string>
+    <string name="tv_link_not_now">Nimeni nu a răspuns pe %1$s. Alege-l ca să întrebi din nou.</string>
+    <string name="tv_link_bar">Bară de conectare la TV</string>
+    <string name="tv_link_bar_sub">În partea de jos a ecranului când e un TV în apropiere. Când e dezactivată, „Redă pe TV” e la Mai mult.</string>
+    <string name="tv_link_bar_hidden">„Redă pe TV” e acum la Mai mult. Ca să readuci bara, mergi la Setări › Bară de meniu.</string>
+</resources>

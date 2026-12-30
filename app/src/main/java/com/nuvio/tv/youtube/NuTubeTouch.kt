@@ -81,7 +81,9 @@ class NuTubeTouch internal constructor(private val player: PlayerViewModel, priv
     val skipping: Boolean get() = skipped != null
 
     fun skip(forward: Boolean) {
-        if (player.playbackTimeline.value.isLive) return
+        val timeline = player.playbackTimeline.value
+        // Live: back only where the stream keeps enough of itself, on only when behind.
+        if (!timeline.canGoBack || (timeline.isLive && forward && timeline.behindLiveMs == 0L)) return
         val step = if (forward) SKIP_SECONDS else -SKIP_SECONDS
         // The other way starts counting again.
         skipped = (skipped?.takeIf { it > 0 == forward } ?: 0) + step

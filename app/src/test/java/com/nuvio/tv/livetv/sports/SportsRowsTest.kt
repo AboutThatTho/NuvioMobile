@@ -53,6 +53,16 @@ class SportsRowsTest {
         assertNull(SportsRow("empty", "", SportsRow.Kind.TEAM, events = emptyList()).lastResultBefore(0))
     }
 
+    @Test
+    fun `a school followed in two sports says which`() {
+        fun row(key: String, team: FollowedTeam) = SportsRow(key, team.name, SportsRow.Kind.TEAM, team = team, events = emptyList())
+        val football = row("a", followed("football/college-football", name = "Kentucky"))
+        val basketball = row("b", followed("basketball/mens-college-basketball", name = "Kentucky"))
+        val duke = row("c", followed("basketball/mens-college-basketball", name = "Duke"))
+        val page = MyTeamsPage(emptyList(), listOf(football, basketball, duke))
+        assertEquals(listOf("Kentucky (NCAAF)", "Kentucky (NCAAM)", "Duke"), page.rows.map(page::titleOf))
+    }
+
     private fun equivalent(known: List<SportsEvent>, follows: SportsFollows, sport: Sport? = null): MyTeamsPage {
         val expected = ReferenceSportsRows.build(known, follows, now, sport) { isMine(it, follows) }
         val actual = SportsRows.build(known, follows, now, sport) { isMine(it, follows) }

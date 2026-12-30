@@ -64,6 +64,7 @@ internal class SettingsScreenHarness(
     private val style: SettingsUiStyle = SettingsUiStyle.ZEN,
     private val skin: AppSkin = AppSkin.CLASSIC,
     mode: ExperienceMode = ExperienceMode.ADVANCED,
+    ambient: AmbientModeSettingsUiState = AmbientModeSettingsUiState(),
 ) {
     private val store = ViewModelStore()
     private val owner = object : ViewModelStoreOwner {
@@ -87,7 +88,12 @@ internal class SettingsScreenHarness(
             every { appIconState } returns MutableStateFlow(AppIconSettingsState())
             every { consumeStyleFocusRestore() } returns false
         })
-        put(mockk<AmbientModeSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(AmbientModeSettingsUiState()) })
+        put(mockk<LayoutSettingsViewModel>(relaxed = true) {
+            every { uiState } returns MutableStateFlow(LayoutSettingsUiState())
+            every { streamBadgeUiState } returns MutableStateFlow(StreamBadgeSettingsUiState())
+            every { customPosterQrState } returns MutableStateFlow(CustomPosterQrState())
+        })
+        put(mockk<AmbientModeSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(ambient) })
         put(mockk<PlaybackSettingsViewModel>(relaxed = true) {
             every { playerSettings } returns flowOf(PlayerSettings())
             every { transparentLetterbox } returns flowOf(false)
@@ -105,6 +111,7 @@ internal class SettingsScreenHarness(
             every { uiState } returns MutableStateFlow(MdbListTrackerUiState())
             every { libraryLists } returns MutableStateFlow(MdbListLibraryListsUiState())
         })
+        put(mockk<WeTrakrSettingsViewModel>(relaxed = true) { every { state } returns MutableStateFlow(com.nuvio.tv.data.wetrakr.WeTrakrAuthState()) })
         put(mockk<TrackingSettingsViewModel>(relaxed = true) {
             every { uiState } returns MutableStateFlow(TrackingSettingsUiState())
             every { rewatchUpgradeRequested } returns MutableStateFlow(false)

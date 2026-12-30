@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"L\'ajout d\'un profil nécessite le code PIN du profil principal."</string>
     <string name="profile_guard_pin_settings_support">"Les paramètres de ce profil sont verrouillés. Saisissez le code PIN du profil principal pour les ouvrir."</string>
     <string name="profile_guard_pin_change_support">"Saisissez le code PIN du profil principal pour désactiver ce verrou."</string>
+    <string name="private_pin_title">"Pavé PIN privé"</string>
+    <string name="private_pin_subtitle">"Saisissez les codes PIN avec Haut et Bas pour la rangée, puis Gauche, OK ou Droite pour le chiffre : personne devant la télé ne voit lequel vous choisissez."</string>
+    <string name="private_pin_hint">"Haut et Bas choisissent une rangée. Gauche, OK ou Droite choisit le chiffre, et Bas sur la dernière rangée donne 0. Retour efface."</string>
 </resources>

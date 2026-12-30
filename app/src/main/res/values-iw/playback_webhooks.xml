@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhooks של ניגון</string>
     <string name="webhook_summary">שליחת אירועי ניגון אל Home Assistant או שירות אוטומציה אחר.</string>
-    <string name="webhook_local">רק בטלוויזיה הזו. חל על כל הפרופילים. יש להשתמש בכתובת מהימנה.</string>
+    <string name="webhook_local">רק במכשיר הזה. חל על כל הפרופילים. יש להשתמש בכתובת מהימנה.</string>
     <string name="webhook_enable">שליחת אירועי ניגון</string>
     <string name="webhook_privacy">משתף כותרות, זמני ניגון ופרטי פרקים נבחרים. מחקו את ה-URL כדי לנתק.</string>
     <string name="webhook_url">כתובת Webhook</string>
     <string name="webhook_prompt">הזינו את כתובת ה-webhook הפרטית</string>
-    <string name="webhook_configured">נשמר בטלוויזיה הזו. בחרו כדי להחליף או למחוק.</string>
+    <string name="webhook_configured">נשמר במכשיר הזה. בחרו כדי להחליף או למחוק.</string>
     <string name="webhook_invalid">השתמשו ב-HTTPS או בכתובת HTTP מקומית כמו http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">סרטים</string>
     <string name="webhook_episodes">פרקי סדרות</string>

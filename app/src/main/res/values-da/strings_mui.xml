@@ -81,6 +81,9 @@
     <string name="mui_leagues">Ligaer</string>
     <string name="mui_follow_more">Følg flere</string>
     <string name="mui_sports_card_design">Design af kampkort</string>
+    <string name="mui_sports_card_fade">Udtoning</string>
+    <string name="mui_sports_card_stacked">Stablet</string>
+    <string name="mui_sports_card_tiles">Fliser</string>
     <string name="mui_sports_card_design_hint">Udseendet af kampkortene på sportssiden</string>
     <string name="mui_sports_card_gradient">Gradient</string>
     <string name="mui_sports_card_split">Delt</string>

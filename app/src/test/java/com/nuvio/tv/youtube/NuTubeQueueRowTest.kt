@@ -3,9 +3,10 @@ package com.nuvio.tv.youtube
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -29,10 +30,10 @@ class NuTubeQueueRowTest {
     private var queued by mutableStateOf(false)
 
     private fun placeAfterQueueing(start: Int): Int {
-        val state = LazyListState(start)
+        val state = LazyGridState(start)
         compose.setContent {
             ShowNewQueue(queued, state)
-            LazyColumn(state = state) {
+            LazyVerticalGrid(GridCells.Fixed(1), state = state) {
                 items(listOfNotNull("queue".takeIf { queued }) + List(12) { "row $it" }, key = { it }) { Box(Modifier.fillMaxWidth().height(200.dp)) }
             }
         }

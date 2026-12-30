@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">"Sinhronizirajte zgodovino ogledov in napredek med napravami"</string>
+    <string name="wetrakr_connected_as">"Povezano kot %1$s"</string>
+    <string name="wetrakr_account_fallback">"Uporabnik WeTrakr"</string>
+    <string name="wetrakr_awaiting_instruction">"Skenirajte kodo QR ali to kodo vnesite na spodnjem naslovu."</string>
+    <string name="wetrakr_qr_description">"Koda QR za povezavo računa WeTrakr"</string>
+    <string name="wetrakr_disconnect_title">"Prekinem povezavo z WeTrakr?"</string>
+    <string name="wetrakr_disconnect_subtitle">"Prenehaj pošiljati posodobitve ogledov iz tega profila. Zgodovina v WeTrakr se ohrani."</string>
+    <string name="wetrakr_missing_client">"Povezava z WeTrakr v tej gradnji ni na voljo."</string>
+    <string name="wetrakr_access_denied">"Povezava je bila zavrnjena. Poskusite znova povezati račun."</string>
+    <string name="wetrakr_rate_limited">"Dosežena je omejitev zahtev WeTrakr. Sinhronizacija se nadaljuje po ponastavitvi omejitve."</string>
+    <string name="wetrakr_error_code_expired">"Koda WeTrakr je potekla. Začnite znova."</string>
+    <string name="wetrakr_error_authorization_revoked">"Pooblastilo WeTrakr je bilo preklicano. Znova se povežite."</string>
+    <string name="wetrakr_error_network">"WeTrakra ni mogoče doseči. Poskusite znova."</string>
+</resources>

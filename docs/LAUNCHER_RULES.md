@@ -32,6 +32,7 @@ Demand, Recordings, Downloads and Calendar use their redesigned pages (`Mui*.kt`
 | Gradle values | `launcher.gradle` (see section 2) |
 | Tests | Next to the code they test |
 | A file on the way to Home or used while it's open | Add its class pattern to `app/src/main/baselineProfiles/launcher-baseline-prof.txt`, so it's compiled at install |
+| How a page looks on a phone or an upright tablet | `mobile/`: a layout of its own where it differs a lot. Which layout a screen gets is decided only in `mobile/MobileMode.kt`; what a page shows is worked out outside the layouts, once for all of them (`mobile/README.md`, "Which layout a screen gets") |
 | A timer or refresh loop | Wait on `LauncherInFront.await()` each round, so it stops while another app is in front |
 
 ## 2. Manifest and Gradle
@@ -89,7 +90,8 @@ Every other file stays under 1,500 lines, and these don't grow past their size i
 - Working files mix CRLF and LF, each consistent (commits store LF). A script that edits one keeps its newlines.
 - Tests that sometimes fail in a full run and pass alone: `StalkerMimeProbeTest`, `RecordingOptimizationPreferencesTest`,
   `LiveTvMenuProfilePreferencesTest` (a Windows file lock), `LocalhostZeroCopyDataSourceTest.testHttpError404`.
-- A full test run takes about 4 minutes instead of 11 with `maxParallelForks = 2` from an init script. Use the same `-P`
+- Tests run in up to three JVMs side by side (`app/build.gradle.kts`), so a test must not lean on another one or on
+  how fast the machine is: poll for what you wait for, with a long limit, instead of sleeping. Use the same `-P`
   flags for tests and builds: different ones recompile the whole app.
 
 ## 6. Still open

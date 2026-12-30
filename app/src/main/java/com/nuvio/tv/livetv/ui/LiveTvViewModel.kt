@@ -6,6 +6,7 @@ import com.nuvio.tv.livetv.data.programDetails
 import com.nuvio.tv.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
@@ -26,6 +27,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.job
 import kotlinx.coroutines.delay
@@ -126,6 +128,12 @@ data class LiveTvUiState(
     internal fun alternatives(key: String): List<LiveChannel> =
         stations?.let { selectedRows?.alternatives?.get(it.station(ChannelPlacement.baseKeyOf(key))) }.orEmpty()
 
+    /** The group to switch to for [channel], or null when its row is showing already (its own, or the one it is folded into). */
+    internal fun groupToReach(channel: LiveChannel): String? {
+        val row = rowKey(channel.key)
+        return if (channels.any { it.key == row }) null else groupFor(channel)
+    }
+
     /** The group to switch to so [channel] is in the list. */
     fun groupFor(channel: LiveChannel): String =
         if (groups.any { it.id == ChannelGroup.ALL }) ChannelGroup.ALL else channel.groupId
@@ -162,11 +170,11 @@ class LiveTvViewModel @Inject constructor(
     /** Nuvio's side-menu appearance (Layout settings), so Live TV panels can match it. */
     val menuStyle: StateFlow<LiveMenuStyle> = combine(
         layoutPrefs.modernSidebarEnabled,
-        layoutPrefs.modernSidebarBlurEnabled.unlessPerformanceMode()
+        layoutPrefs.modernSidebarBlurEnabled.unlessPerformanceMode(PerformanceMode.Effect.MENU_BLUR)
     ) { modern, blur ->
         when {
-            !modern && !com.nuvio.tv.mobile.MobileMode.isPhoneDevice(recorder.appContext) -> LiveMenuStyle.CLASSIC // A phone or tablet has the modern menu
-            blur && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S -> LiveMenuStyle.MODERN_BLUR
+            !modern && !com.nuvio.tv.mobile.MobileMode.isPhoneDevice(recorder.appContext) -> LiveMenuStyle.CLASSIC // A phone or tablet always has the modern menu
+            blur && com.nuvio.tv.mobile.MobileMode.menuBlurs(recorder.appContext) -> LiveMenuStyle.MODERN_BLUR
             else -> LiveMenuStyle.MODERN
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, LiveMenuStyle.CLASSIC)
@@ -198,6 +206,8 @@ class LiveTvViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
     val status: StateFlow<LiveTvStatus> = repository.status
+    /** A past show waiting for the server's time zone before it can start (see [playCatchup]). */
+    internal var waitingReplay: kotlinx.coroutines.Job? = null
     val playbackState: StateFlow<LivePlaybackState> = playback.state
 
     internal val _now = MutableStateFlow(System.currentTimeMillis())
@@ -392,10 +402,11 @@ class LiveTvViewModel @Inject constructor(
     private val stationIndex = combine(repository.guideChannels, prefs.playlists.map { list -> list.filterNot { it.sportsOnly }.map { it.id } }.distinctUntilChanged(),
         prefs.settings.distinctUntilChanged { a, b -> a.groupDuplicateChannels == b.groupDuplicateChannels &&
             a.backupGroupBy == b.backupGroupBy && a.backupSourceOrder == b.backupSourceOrder &&
-            a.backupQualityOrder == b.backupQualityOrder && a.backupGroupOrder == b.backupGroupOrder }
-    ) { channels, sources, options ->
+            a.backupQualityOrder == b.backupQualityOrder && a.backupGroupOrder == b.backupGroupOrder },
+        prefs.userState.map { it.ownBackups }.distinctUntilChanged()
+    ) { channels, sources, options, own ->
         channels.size to if (options.groupDuplicateChannels) {
-            GuideStations.build(channels, options, sources, GuideStationCache.fileIn(recorder.appContext.cacheDir))
+            GuideStations.build(channels, options, sources, GuideStationCache.fileIn(recorder.appContext.cacheDir), own)
         } else null
     }.flowOn(BackgroundWork.channelIndexing)
         // uiState already collects this for the ViewModel's lifetime. Start matching alongside
@@ -439,12 +450,15 @@ class LiveTvViewModel @Inject constructor(
 
     /**
      * Soft launch (see [com.nuvio.tv.livetv.data.LiveTvSoftLaunch]): the list as it was last shown, read from the device on a
-     * cold start, shown until the real list is built from the playlist (which then replaces it, never to come back).
+     * cold start, or when Live TV is opened again while the app was still running in the background, shown until the
+     * real list is built from the playlist (which then replaces it, never to come back).
      */
     private class BuiltGuide(val ui: LiveTvUiState, val fromCatalog: Boolean, val requestedGroup: String?)
     private class OpeningRows(val profile: Int, val ui: LiveTvUiState)
     private val softLaunch = MutableStateFlow<OpeningRows?>(null)
     @Volatile private var softRetired = false
+    /** The channels were already in memory when this screen was made (for the report). */
+    private val openedWarm = repository.status.value.loadedOnce
 
     val uiState: StateFlow<LiveTvUiState> = combine(
         builtUiState.map<BuiltGuide, BuiltGuide?> { it }.onStart { emit(null) },
@@ -467,12 +481,25 @@ class LiveTvViewModel @Inject constructor(
 
     @OptIn(kotlinx.coroutines.FlowPreview::class)
     private fun startSoftLaunch() {
-        // The local preload can finish reading the file before navigation reaches this screen.
-        // A refresh may also be in flight on the first visit from Home.
+        val openedAt = android.os.SystemClock.elapsedRealtime()
+        // For the report: how long the channels took to show, and which list they came from.
+        viewModelScope.launch {
+            uiState.first { it.channels.isNotEmpty() }
+            val shownMs = android.os.SystemClock.elapsedRealtime() - openedAt
+            val fromSaved = softLaunch.value != null
+            val warm = if (openedWarm) "app already running" else "app just started"
+            val first = "Live TV opened ($warm): channels shown after $shownMs ms from the " + if (fromSaved) "saved list" else "full list"
+            com.nuvio.tv.livetv.model.LiveTvLoadReport.opened(first)
+            if (fromSaved) {
+                uiState.first { softRetired }
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.opened("$first, full list after ${android.os.SystemClock.elapsedRealtime() - openedAt} ms")
+            }
+        }
+        // Also with the channels already in memory: a new screen still has to name, group and sort
+        // all of them again, which takes a slower box many seconds with a big playlist.
         viewModelScope.launch {
             prefs.activeProfileReady.first { it }
-            val status = repository.status.value
-            if (softRetired || (status.loadedOnce && !status.loading)) return@launch
+            if (softRetired) return@launch
             val profile = activeProfileId.value
             val file = repository.softLaunchFile() ?: return@launch
             val snap = withContext(Dispatchers.IO) {
@@ -481,11 +508,13 @@ class LiveTvViewModel @Inject constructor(
                     ?: return@withContext null
                 val user = prefs.userState.first()
                 val options = prefs.currentSettings()
-                saved.takeIf { options.parentalPin.isEmpty() && it.selectedGroupId !in user.hiddenGroups &&
-                    liveTvChannelVisibility(it.channels, user, options).visible.size == it.channels.size }
+                saved.takeIf { openingRowsAllowed(it.selectedGroupId, it.channels, user, options) }
             } ?: return@launch
             if (softRetired || !prefs.activeProfileReady.value || activeProfileId.value != profile ||
                 session.currentGroupId.value?.let { it != snap.selectedGroupId } == true) return@launch
+            // Only the start of a very long group is saved. With a channel already playing, that could be a list
+            // without it, and Live TV would open at the top instead of on the channel.
+            if (openedWarm && snap.channels.size >= com.nuvio.tv.livetv.data.LiveTvSoftLaunch.MAX_CHANNELS) return@launch
             softLaunch.value = OpeningRows(profile, LiveTvUiState(
                 groups = snap.groups, selectedGroupId = snap.selectedGroupId, channels = snap.channels,
                 hasSources = true, orderableGroupIds = snap.orderableGroupIds, defaultGroupId = snap.defaultGroupId,
@@ -515,12 +544,11 @@ class LiveTvViewModel @Inject constructor(
                 withContext(Dispatchers.IO) {
                     val file = repository.softLaunchFile() ?: return@withContext
                     val key = com.nuvio.tv.livetv.data.LiveTvSoftLaunch.playlistsKey(prefs.playlists.first().filter { it.liveEnabled && !it.sportsOnly }.map { it.id })
-                    // All Channels and Favorites can also use the index for rows from their main playlist group.
-                    val group = shown.groupingBy { it.groupId }.eachCount().maxByOrNull { it.value }?.key
+                    // Every row is kept whole, not as a pointer into the saved lineup: a playlist update writes
+                    // a new lineup, and the next start then had to throw this list away and wait for the full one.
                     com.nuvio.tv.livetv.data.LiveTvSoftLaunch.write(
                         file, key,
                         com.nuvio.tv.livetv.data.LiveTvSoftLaunch.Snapshot(ui.groups, ui.selectedGroupId, ui.defaultGroupId, ui.orderableGroupIds, shown),
-                        group?.let { repository.indexedSavedGroup(it) },
                     )
                 }
             }
@@ -658,7 +686,7 @@ class LiveTvViewModel @Inject constructor(
     }
 
     /** Playlist id -> the kind of catch-up link that last worked there (this session only, shared by every screen). */
-    internal val catchupForms: java.util.concurrent.ConcurrentHashMap<String, String> get() = hooks.catchupForms
+    internal val catchupForms: java.util.concurrent.ConcurrentMap<String, String> get() = hooks.catchupForms
 
     /** Playlist id -> the catch-up format picked in its settings ("" = Automatic). */
     internal val playlistCatchupFormat: StateFlow<Map<String, String>> = prefs.playlists
@@ -696,7 +724,10 @@ class LiveTvViewModel @Inject constructor(
      * groups), loaded first at start-up so the row fills in straight away.
      */
     private val homeRowKeys: kotlinx.coroutines.flow.Flow<List<String>> =
-        combine(displayChannels, userState, settings) { channels, user, s ->
+        // Only what the lists use, as for the guide's own lists: saving the last channel, its picture
+        // quality or audio track (several saves on every channel change) rebuilt the row's list over
+        // every channel each time.
+        combine(displayChannels, userState.distinctUntilChanged { a, b -> sameForLists(a, b) }, settings) { channels, user, s ->
             if (!s.homeRowEnabled || channels.isEmpty()) emptyList()
             else {
                 val groupId = when (s.homeRowSource) {
@@ -761,6 +792,11 @@ class LiveTvViewModel @Inject constructor(
     /** Changes when the guide's days ahead need asking for again (see the repository). */
     val guideGeneration: StateFlow<Int> = repository.guideGeneration
 
+    /** The guide channel you picked, unless its guide is gone: the channel uses its automatic match then. */
+    internal fun pickedEpg(channelKey: String, user: LiveUserState): com.nuvio.tv.livetv.model.EpgAssignment? =
+        (user.epgOverrides[channelKey] ?: user.epgOverrides[com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(channelKey)])
+            ?.takeUnless { it.isAutomatic || (!it.isNone && repository.guideIsGone(it.sourceId)) }
+
     val epgAutoMatches: StateFlow<Map<String, com.nuvio.tv.livetv.model.EpgAssignment>> = repository.autoMatches
 
     /** Assign EPG changes waiting to be applied (all at once, when the panel closes). */
@@ -768,6 +804,9 @@ class LiveTvViewModel @Inject constructor(
 
     /** What changed in Assign EPG since the last commit: channel key -> new guide (null = automatic). */
     internal val pendingEpg = HashMap<String, com.nuvio.tv.livetv.model.EpgAssignment?>()
+
+    fun setChannelEpg(channel: LiveChannel, sourceId: String, xmltvId: String) =
+        saveEpgPick(channel.key) { com.nuvio.tv.livetv.model.EpgAssignment(sourceId, xmltvId) }
 
     internal var epgCommitJob: kotlinx.coroutines.Job? = null
 
@@ -899,6 +938,11 @@ class LiveTvViewModel @Inject constructor(
     fun currentProgram(channelKey: String, at: Long = _now.value): EpgProgram? =
         programs.value[channelKey]?.firstOrNull { at >= it.startMs && at < it.stopMs }
 }
+
+/** Hidden channels and playlists this profile doesn't show stay out of the player's lists. */
+internal fun shownInPanel(ch: LiveChannel, user: LiveUserState): Boolean =
+    ch.key !in user.hiddenChannels && ChannelPlacement.baseKeyOf(ch.key) !in user.hiddenChannels &&
+        !user.hidesPlaylistOf(ch)
 
 /** The most channels one Channel Row list shows (a huge group would otherwise mean thousands of tiles). */
 internal const val ROW_LIST_MAX = 300

@@ -187,7 +187,7 @@ internal fun MusicNavidromeScreen(
     }
 
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
+        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, musicEdge()), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
                 title = stringResource(R.string.music_integrations_navidrome),
                 subtitle = if (config.configured) config.url else stringResource(R.string.music_navidrome_link_subsonic),
@@ -600,8 +600,17 @@ private fun AlbumDetailContent(
     onRetry: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit
 ) {
+    val upright = rememberIsMobileView()
+    val buttons: @Composable () -> Unit = {
+        MusicButton(
+            icon = Icons.Default.PlayArrow,
+            label = stringResource(R.string.music_play_album),
+            onClick = { if (detail.songs.isNotEmpty()) onPlay(detail.songs, 0) }
+        )
+        if (detail.songs.size > 1) MusicShuffleButton { onPlay(detail.songs.shuffled(), 0) }
+    }
     Column(modifier) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    MusicNamed { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         MusicArtwork(
             url = detail.album.coverArt?.let { MusicNavidrome.coverUrl(MusicNavidrome.config.value, it) },
             modifier = Modifier.size(84.dp),
@@ -633,11 +642,11 @@ private fun AlbumDetailContent(
                 fontSize = MusicType.Tiny
             )
         }
-        MusicButton(
-            icon = Icons.Default.PlayArrow,
-            label = stringResource(R.string.music_play_album),
-            onClick = { if (detail.songs.isNotEmpty()) onPlay(detail.songs, 0) }
-        )
+        if (!upright) buttons()
+    } }
+    if (upright) {
+        Spacer(Modifier.height(10.dp))
+        MusicActions(buttons)
     }
     Spacer(Modifier.height(10.dp))
     NavidromeSongList(
@@ -671,6 +680,7 @@ private fun PlaylistDetailContent(
             label = stringResource(R.string.music_play),
             onClick = { if (detail.songs.isNotEmpty()) onPlay(detail.songs, 0) }
         )
+        if (detail.songs.size > 1) MusicShuffleButton { onPlay(detail.songs.shuffled(), 0) }
         MusicButton(
             icon = Icons.Default.Save,
             label = stringResource(R.string.music_save_to_library),
@@ -678,7 +688,7 @@ private fun PlaylistDetailContent(
         )
     }
     Column(modifier) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    MusicNamed { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         MusicArtwork(
             url = detail.playlist.coverArt?.let {
                 MusicNavidrome.coverUrl(MusicNavidrome.config.value, it)
@@ -716,7 +726,7 @@ private fun PlaylistDetailContent(
             }
         }
         if (!upright) buttons()
-    }
+    } }
     if (upright) {
         Spacer(Modifier.height(10.dp))
         MusicActions(buttons)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">歌词：%1$s</string>
+    <string name="music_lyrics_try_another">换一个来源</string>
+    <string name="music_lyrics_captions">YouTube 字幕</string>
+    <string name="music_clean_view">简洁视图</string>
+</resources>

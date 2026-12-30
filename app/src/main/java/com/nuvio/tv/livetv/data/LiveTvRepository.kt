@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.data
 
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.record.LiveTvNotice
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.collectLatest
 import android.content.Context
@@ -160,6 +161,8 @@ class LiveTvRepository @Inject constructor(
     val status: StateFlow<LiveTvStatus> = _status.asStateFlow()
 
     private var initialized = false
+    /** Whether any recording is set (told by the recording scheduler). */
+    @Volatile internal var recordingsSet: () -> Boolean = { false }
     /** The start-up update check has run (later checks may start). */
     @Volatile private var firstCheckDone = false
 
@@ -180,21 +183,13 @@ class LiveTvRepository @Inject constructor(
                     placementGuideKeys = user.epgOverrides.keys.filterTo(HashSet()) { ChannelPlacement.isPlacement(it) }
                 }
             }
+            // Groups hidden, starred or renamed with one playlist, lost when a second one was added before the app kept them.
+            runCatching { prefs.followGroupIds(prefs.currentPlaylists(), _channels.value) }.onFailure { Log.w(TAG, "Group ids not checked", it) }
             // Copies made before they had tags of their own get them now (once; safe to re-run).
             runCatching {
                 val n = prefs.convertCopiesToPlacements(_channels.value)
                 if (n > 0) LIVE_REPORT.add("Copied channels: $n spot(s) given tags of their own, so hiding or deleting the original no longer takes the copy with it")
             }.onFailure { Log.w(TAG, "Converting copied channels failed", it) }
-            // Settings left behind by playlists deleted before this was done on delete (or deleted
-            // on another TV and synced here). Not with no playlists at all: a fresh install or a
-            // restore still on its way.
-            runCatching {
-                val ids = prefs.currentPlaylists().mapTo(HashSet()) { it.id }
-                if (ids.isNotEmpty()) {
-                    val n = prefs.forgetDeletedPlaylists(ids)
-                    if (n > 0) LIVE_REPORT.add("Took out $n saved settings for channels and groups of deleted playlists")
-                }
-            }.onFailure { Log.w(TAG, "Clean-up of deleted playlists failed", it) }
             // The servers channels play from get the player's automatic DNS retry.
             scope.launch { channels.collect { ForkDns.addProviderHosts(it) } }
             // A playlist running out within a week: say so (once per app start).
@@ -214,6 +209,7 @@ class LiveTvRepository @Inject constructor(
             firstCheckDone = true
             // The box waking from standby: check straight away (the timer doesn't run while it sleeps).
             registerWakeCheck()
+            scope.launch { followPageSwitch() }
             // Then keep checking while the app stays open. TV boxes keep the app running for
             // days (Home only sends it to the background), and the check used to happen only
             // when the app started: the guide ran out after a day or two and never refreshed
@@ -221,6 +217,7 @@ class LiveTvRepository @Inject constructor(
             while (true) {
                 delay(STALE_CHECK_MS)
                 com.nuvio.tv.core.launcher.LauncherInFront.await() // Checks on return instead
+                if (!inUse()) continue
                 runCatching { refreshStale() }.onFailure { Log.w(TAG, "Update check failed", it) }
             }
         }
@@ -233,7 +230,7 @@ class LiveTvRepository @Inject constructor(
         if (wakeReceiver != null) return
         val receiver = object : android.content.BroadcastReceiver() {
             override fun onReceive(c: Context?, intent: android.content.Intent?) {
-                refreshIfStale()
+                scope.launch { if (inUse()) refreshIfStale() }
             }
         }
         runCatching {
@@ -282,6 +279,11 @@ class LiveTvRepository @Inject constructor(
     private suspend fun loadFromCache() {
         if (_epgLogos.value.isEmpty()) _epgLogos.value = withContext(Dispatchers.IO) { readEpgLogos() }
         mutex.withLock { rebuildLocked(waitForMovie = true) }
+        // A guide left out for memory when the app last ran: tried again once things are quiet.
+        if (guideLeftOutFile.exists() && !guideSkippedForMemory) {
+            guideSkippedForMemory = true
+            scheduleSkippedGuideRetry()
+        }
     }
 
     // ---------------------------------------------------------------- logos from the guide
@@ -315,9 +317,6 @@ class LiveTvRepository @Inject constructor(
     /** A picker that shows the lists is open: only then are they kept in memory. */
     @Volatile internal var listsWanted = false
 
-    /** Stops reading a guide once its channel list has been read (the programmes aren't needed). */
-    private class ChannelListRead(val channels: Map<String, XmltvChannel>) : RuntimeException()
-
     /** Short label shown under each guide channel in the picker, e.g. "github.com". */
     private fun guideLabel(t: EpgTarget): String =
         runCatching { java.net.URI(t.url).host?.removePrefix("www.") }.getOrNull()?.takeIf { it.isNotBlank() } ?: t.name
@@ -325,12 +324,7 @@ class LiveTvRepository @Inject constructor(
     /** Just a guide file's channel list (the short part at the top of the file), for a guide not stored yet. */
     private fun readChannelList(t: EpgTarget): List<EpgChannelEntry> {
         val channels: Map<String, XmltvChannel> = try {
-            openMaybeGzip(epgFile(t.fileId)).use { input ->
-                XmltvParser.parse(input, 0L, 0L) { xc -> throw ChannelListRead(LinkedHashMap(xc)) }
-            }
-            emptyMap()
-        } catch (e: ChannelListRead) {
-            e.channels
+            openMaybeGzip(epgFile(t.fileId)).use { input -> XmltvParser.channelList(input) }
         } catch (e: Exception) {
             Log.w(TAG, "Couldn't read the channel list of ${t.name}", e)
             emptyMap()
@@ -427,6 +421,14 @@ class LiveTvRepository @Inject constructor(
             val t0 = System.currentTimeMillis()
             LIVE_REPORT.add(if (automatic) "Update check started" else "Update started")
             runCatching { sweepStrayTempFiles() }.onFailure { Log.w(TAG, "Temp file sweep failed", it) }
+            // Off screen, Android freezes the app and the update with it: ask to carry on. One
+            // started by itself only asks where there is room, so a weak box leaves the app in
+            // front alone and finishes when this one is opened again.
+            val keepGoing = scope.launch {
+                BackgroundWork.appResumed.collect { resumed ->
+                    if (!resumed && (!automatic || GuideUpdateJob.hasRoom(context))) GuideUpdateJob.ask(context)
+                }
+            }
             try {
                 do {
                     automatic = automatic && request.automatic
@@ -453,6 +455,9 @@ class LiveTvRepository @Inject constructor(
                 routineRun = false
                 if (automatic) lastAutoCheckAt = System.currentTimeMillis()
                 LIVE_REPORT.add("Update finished in ${(System.currentTimeMillis() - t0) / 1000} s")
+                // Stopped first, so it can't ask again after the job is given back.
+                withContext(kotlinx.coroutines.NonCancellable) { keepGoing.cancelAndJoin() }
+                GuideUpdateJob.done(context)
             }
             runCatching { sweepLeftoverFiles() }.onFailure { Log.w(TAG, "Leftover file sweep failed", it) }
         }
@@ -463,6 +468,18 @@ class LiveTvRepository @Inject constructor(
 
     /** Manual work wakes an automatic check waiting for playback to finish. */
     internal val manualQueued = MutableStateFlow(false)
+
+    /**
+     * Something asked for by hand that needs the guide to itself. An automatic update holds the
+     * guide while it waits for playback to end, so it's told to get on with it first.
+     */
+    internal suspend fun <T> withManualLock(block: suspend () -> T): T {
+        manualQueued.value = true
+        return mutex.withLock {
+            manualQueued.value = false
+            block()
+        }
+    }
 
     internal val savedChannelsFile get() = File(baseDir, "channels_cache3.bin")
 
@@ -499,8 +516,7 @@ class LiveTvRepository @Inject constructor(
         compactJob?.cancel()
         compactJob = scope.launch {
             delay(30_000)
-            BackgroundWork.awaitIdle()
-            mutex.withLock { withContext(Dispatchers.IO) { guideDb.compact() } }
+            com.nuvio.tv.core.runtime.BackgroundJobs.run("Tidying the guide", com.nuvio.tv.core.runtime.JobNeed.LATER) { mutex.withLock { withContext(Dispatchers.IO) { guideDb.compact() } } }
         }
     }
 
@@ -740,11 +756,26 @@ class LiveTvRepository @Inject constructor(
         /** How far this guide's listings are moved (its own time shift), in ms. */
         val shiftMs: Long = 0L,
         /** No user agent typed in for it (or its playlist): turned away, it's asked again as a media player. */
-        val autoAgent: Boolean = false
+        val autoAgent: Boolean = false,
+        /** Other playlists whose own (built-in) guide is this same one. */
+        val alsoFor: Set<String> = emptySet()
     )
 
     /** Each guide file's time shift (ms), and each playlist's built-in guide shift, as last collected. */
     @Volatile internal var targetShifts: Map<String, Long> = emptyMap()
+    /** The guides were looked up at least once since the app started (see [guideIsGone]). */
+    @Volatile internal var targetsCollected = false
+    /**
+     * A built-in guide several playlists share is stored once, with the first one's time shift.
+     * Guide file id -> how much further the others' channels are moved (ms), by playlist.
+     */
+    @Volatile internal var sharedGuideShifts: Map<String, Map<String, Long>> = emptyMap()
+    /** When the guides were last read for their later days. */
+    @Volatile internal var laterDaysTriedAt = 0L
+
+    /** Whether the guide [sourceId] was deleted or switched off: nothing can be picked from it. */
+    fun guideIsGone(sourceId: String): Boolean = targetsCollected && sourceId !in targetShifts
+
     @Volatile internal var playlistGuideShifts: Map<String, Long> = emptyMap()
 
     internal fun List<EpgProgram>.shiftedBy(ms: Long): List<EpgProgram> =
@@ -789,6 +820,8 @@ class LiveTvRepository @Inject constructor(
         val multi = playlists.size > 1
         val out = ArrayList<LiveChannel>()
         val usedKeys = HashSet<String>()
+        // Groups, headers and catch-up settings repeat down a playlist: one copy, not one a channel.
+        val shared = ChannelValueSharing()
         // In playlist order, like [channelsFingerprint], so the saved list matches it next time.
         val segments = LinkedHashMap<String, String>()
         playlists.forEach { segments[it.id] = playlistSegment(it) }
@@ -814,7 +847,7 @@ class LiveTvRepository @Inject constructor(
                     val number = if (c.autoNumber) counter else c.number
                     counter = maxOf(counter, number) + 1
                     usedKeys += c.key
-                    val groupId = if (multi) "${pl.id}::${c.group}" else c.group
+                    val groupId = if (multi) shared.groupId(pl.id, c.group) else c.group
                     out += if (number == c.number && groupId == c.groupId) c else c.copy(number = number, groupId = groupId)
                 }
                 continue
@@ -851,6 +884,7 @@ class LiveTvRepository @Inject constructor(
                             val groupTitle = if (portalRef != null && e.group?.startsWith("stalker-group:") == true) {
                                 runCatching { String(android.util.Base64.decode(e.group.removePrefix("stalker-group:"), android.util.Base64.NO_WRAP), Charsets.UTF_8) }.getOrDefault("Uncategorized")
                             } else e.group?.ifBlank { null } ?: "Uncategorized"
+                            val groupName = shared.text(groupTitle)
                             val baseKey = if (portalRef != null) "${pl.id}|stalker|${portalRef.providerId.encodeURLParameter()}" else "${pl.id}|${e.tvgId ?: ""}|${e.name}"
                             var key = baseKey
                             var n = 2
@@ -866,21 +900,21 @@ class LiveTvRepository @Inject constructor(
                                 sourceName = pl.name,
                                 name = e.name,
                                 tvgId = portalRef?.providerId ?: e.tvgId,
-                                tvgName = if (portalRef != null) e.name else e.tvgName,
+                                tvgName = if (portalRef != null) e.name else shared.tvgName(e.name, e.tvgName),
                                 logo = e.logo,
-                                groupId = if (multi) "${pl.id}::$groupTitle" else groupTitle,
+                                groupId = if (multi) shared.groupId(pl.id, groupName) else groupName,
                                 // Names stay exactly as the playlist has them (the playlist is shown, if you want
                                 // it, with "Group by playlist").
-                                group = groupTitle,
+                                group = groupName,
                                 number = number,
                                 url = if (portalRef != null) "stalker:${pl.id}:${portalRef.providerId}" else pl.m3uStreamLink(e.url),
-                                headers = headers,
-                                catchup = e.catchup,
+                                headers = shared.headers(headers),
+                                catchup = shared.catchup(e.catchup),
                                 drm = e.drm,
                                 tvgShiftMinutes = e.tvgShiftMinutes,
                                 autoNumber = e.chno == null,
                                 stalkerRef = portalRef,
-                                guideLanguage = e.guideLanguage
+                                guideLanguage = e.guideLanguage?.let(shared::text)
                             )
                         } catch (failure: Throwable) {
                             // Conversion used to run after parsing, outside its recoverable failure
@@ -941,19 +975,44 @@ class LiveTvRepository @Inject constructor(
         // (it was already taken out of the guide, and this would have put it back).
         val stillOn = prefs.currentPlaylists().filter { it.liveEnabled }.mapTo(HashSet()) { it.id }
         val kept = if (out.all { it.sourceId in stillOn }) out else out.filter { it.sourceId in stillOn }
+        // What is saved for groups goes along when their ids change (a second playlist turned on, or off again).
+        runCatching { prefs.followGroupIds(prefs.currentPlaylists(), oldChannels) }
         _channels.value = kept
         carryOverRenamedChannels(before, kept)
         // Copies converted before their playlist was read again get their saved order back too.
         runCatching { prefs.convertCopiesToPlacements(kept) }
     }
 
+    /**
+     * There while the stored guide lacks one left out for memory. Its fingerprint is the same either
+     * way, so after a restart the guide passed for complete and the missing one was never tried again.
+     */
+    internal val guideLeftOutFile get() = File(baseDir, "guide_left_out")
+
     /** A guide was left out because memory was nearly full (its earlier listings stay in use). */
     @Volatile internal var guideSkippedForMemory = false
     internal var skippedGuideRetry: kotlinx.coroutines.Job? = null
 
-    /** The last guide read that was kept back for losing most of its channels: its fingerprint and how many downloads in a row did. */
-    /** A guide channel's matches merged from more than one index list (never one of those lists). */
-    internal class MergedHits(first: Collection<LiveChannel>) : LinkedHashSet<LiveChannel>(first)
+    /**
+     * A guide channel's matches from more than one index list. It points at those lists, and a channel in two of them
+     * comes up twice, which nothing minds: a set of its own for every guide channel took too much memory on big playlists.
+     */
+    internal class MergedHits(first: Collection<LiveChannel>) : AbstractCollection<LiveChannel>() {
+        val parts = arrayListOf(first)
+        override val size: Int get() = parts.sumOf { it.size }
+        override fun iterator(): Iterator<LiveChannel> = parts.asSequence().flatten().iterator()
+    }
+
+    /** The [size] channels of an index list that can be from [area], looked up in the list itself instead of copied. */
+    internal class CountryFilteredHits(
+        private val backing: Collection<LiveChannel>,
+        private val area: String,
+        override val size: Int,
+    ) : AbstractCollection<LiveChannel>() {
+        fun sameAs(other: Collection<LiveChannel>): Boolean =
+            other is CountryFilteredHits && backing === other.backing && area == other.area
+        override fun iterator(): Iterator<LiveChannel> = backing.asSequence().filter { acceptsCountry(it, area) }.iterator()
+    }
 
     // Guides repeat the same few titles a million times: each is checked once.
     internal val placeholderCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
@@ -1223,6 +1282,8 @@ class LiveTvRepository @Inject constructor(
          * the file itself hasn't changed, so its later days come in (see buildProgramsInner).
          */
         internal const val REUSE_MAX_AGE_MS = 20 * HOUR
+        /** At least this long between two reads of the guides for their later days. */
+        internal const val LATER_DAYS_RETRY_MS = 6 * HOUR
         /** Titles guides use when they have no real listing. */
         internal val PLACEHOLDER_TITLES = Regex(
             """(programming|program|programme|no information|no info|no program information|no programme information|""" +
@@ -1327,9 +1388,23 @@ class LiveTvRepository @Inject constructor(
             return if (at < text.length && text[at] in "|:-") COUNTRY_AREA[text.substring(start, start + 2).lowercase()] else null
         }
 
+        internal fun acceptsCountry(channel: LiveChannel, area: String): Boolean =
+            channelCountry(channel).let { it == null || it == area }
+
         /** [list] without the channels that clearly belong to another country than [area]. */
-        internal fun sameCountry(list: Collection<LiveChannel>, area: String?): Collection<LiveChannel> =
-            if (area == null) list else list.filter { c -> channelCountry(c).let { it == null || it == area } }
+        internal fun sameCountry(list: Collection<LiveChannel>, area: String?): Collection<LiveChannel> {
+            if (area == null) return list
+            // Most lists are all from this area already: shared between guide channels.
+            return when (val matching = list.count { acceptsCountry(it, area) }) {
+                list.size -> list
+                0 -> emptyList()
+                else -> CountryFilteredHits(list, area, matching)
+            }
+        }
+
+        /** The full match's rules for matching by name: not switched off for the list, and not another country's. */
+        internal fun quickNameMatchAllowed(channel: LiveChannel, guideId: String, noNameMatch: Set<String>): Boolean =
+            channel.sourceId !in noNameMatch && guideCountry(guideId).let { it == null || acceptsCountry(channel, it) }
 
         private fun Regex.matcher(input: String, matchers: GuideNameMatchers?): java.util.regex.Matcher =
             matchers?.match(this, input) ?: toPattern().matcher(input)

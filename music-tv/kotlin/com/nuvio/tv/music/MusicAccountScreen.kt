@@ -74,6 +74,7 @@ internal fun MusicAccountScreen(
     account: YouTubeAccountState,
     onClose: () -> Unit,
     onSignIn: () -> Unit,
+    onCheckSignIn: () -> Unit,
     onCancelSignIn: () -> Unit,
     onSelectAccount: (Int) -> Unit,
     onAddAccount: () -> Unit,
@@ -87,7 +88,7 @@ internal fun MusicAccountScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))
+                .padding(horizontal = mobileDp(40.dp, musicEdge()), vertical = mobileDp(20.dp, 12.dp))
                 .then(if (account.code != null && rememberIsPhoneDevice()) Modifier else Modifier.verticalScroll(rememberScrollState()))
         ) {
             MusicPageHeader(
@@ -106,7 +107,7 @@ internal fun MusicAccountScreen(
             Spacer(Modifier.height(18.dp))
 
             when {
-                account.code != null -> SignInCodePanel(account, onCancelSignIn, firstActionFocus)
+                account.code != null -> SignInCodePanel(account, onCheckSignIn, onCancelSignIn, firstActionFocus)
                 account.signedIn -> AccountsPanel(
                     account = account,
                     onSelectAccount = onSelectAccount,
@@ -123,6 +124,7 @@ internal fun MusicAccountScreen(
 @Composable
 private fun SignInCodePanel(
     account: YouTubeAccountState,
+    onReturn: () -> Unit,
     onCancel: () -> Unit,
     firstActionFocus: FocusRequester
 ) {
@@ -133,18 +135,12 @@ private fun SignInCodePanel(
     }
 
     if (rememberIsPhoneDevice()) {
-        MobileSignIn(
-            title = stringResource(R.string.music_p2_sign_in_to_youtube_music),
-            hint = stringResource(R.string.music_account_go_and_enter, account.url),
-            linkLabel = account.url,
-            link = account.activateLink ?: account.url,
-            code = account.code.orEmpty(),
-            waiting = stringResource(R.string.music_account_waiting_approve),
-            cancelLabel = stringResource(R.string.action_cancel),
-            onCancel = onCancel,
-            textColor = MusicPalette.text,
-            mutedColor = MusicPalette.textMuted
-        )
+        Box(Modifier.fillMaxWidth(), Alignment.TopCenter) {
+            MobileSignIn(
+                title = stringResource(R.string.music_p2_sign_in_to_youtube_music), site = "YouTube", link = account.activateLink,
+                code = account.code.orEmpty(), approved = account.approved, onReturn = onReturn, onCancel = onCancel
+            )
+        }
         return
     }
 
@@ -184,7 +180,7 @@ private fun SignInCodePanel(
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = stringResource(R.string.music_account_waiting_approve),
+                text = stringResource(if (account.approved) R.string.qr_login_signing_in else R.string.music_account_waiting_approve),
                 color = MusicPalette.textMuted,
                 fontSize = MusicType.Body
             )
@@ -215,13 +211,15 @@ private fun AccountsPanel(
         Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        // The highlight starts on the account in use: a press too many changes nothing.
+        val start = account.accounts.indexOfFirst { it.selected }.coerceAtLeast(0)
         account.accounts.forEachIndexed { index, item ->
             AccountAction(
                 icon = if (item.selected) Icons.Default.Check else Icons.Default.AccountCircle,
                 label = item.name,
                 detail = item.detail,
                 selected = item.selected,
-                firstFocus = if (index == 0) firstActionFocus else null,
+                firstFocus = if (index == start) firstActionFocus else null,
                 onClick = { onSelectAccount(item.id) }
             )
         }

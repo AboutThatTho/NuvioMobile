@@ -50,7 +50,12 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.artwork.artworkContainerColor
+import com.nuvio.tv.ui.components.artwork.artworkGlass
 import com.nuvio.tv.ui.theme.NuvioMotion
+import com.nuvio.tv.domain.model.DiscoverRating
+import com.nuvio.tv.ui.discover.labelRes
+import com.nuvio.tv.ui.components.showsName
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.PI
 import kotlin.math.sin
@@ -59,6 +64,8 @@ import kotlin.math.sin
 @Composable
 internal fun RatingActionButton(
     rating: Double?,
+    /** The title's Discover thumb, named under a filled star while it has no score. */
+    thumb: DiscoverRating? = null,
     onClick: () -> Unit,
     onFocused: () -> Unit = {}
 ) {
@@ -68,7 +75,7 @@ internal fun RatingActionButton(
     var focused by remember { mutableStateOf(false) }
     val shape = skinControlShape()
     val label = rating?.let { stringResource(R.string.rating_value, formatRating(it)) }
-        ?: stringResource(R.string.rating_rate)
+        ?: stringResource(thumb?.labelRes() ?: R.string.rating_rate)
     val description = "${stringResource(R.string.rating_your_rating)}, $label"
 
     LaunchedEffect(rating) {
@@ -82,7 +89,9 @@ internal fun RatingActionButton(
     Surface(
         onClick = onClick,
         modifier = Modifier
+            .showsName(if (rating != null) stringResource(R.string.rating_your_rating) else label)
             .mobileTap(onClick = onClick) // A finger tap in the mobile view
+            .artworkGlass()
             .onFocusChanged { state ->
                 focused = state.isFocused
                 if (state.isFocused) onFocused()
@@ -94,7 +103,7 @@ internal fun RatingActionButton(
             },
         shape = ClickableSurfaceDefaults.shape(shape = shape),
         colors = ClickableSurfaceDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
+            containerColor = artworkContainerColor(),
             focusedContainerColor = heroActionFocusFill(),
             contentColor = NuvioTheme.colors.TextPrimary,
             focusedContentColor = heroActionFocusInk()
@@ -119,9 +128,9 @@ internal fun RatingActionButton(
             horizontalArrangement = Arrangement.Center
         ) {
             Icon(
-                imageVector = if (rated) Icons.Rounded.Star else Icons.Rounded.StarOutline,
+                imageVector = if (rated || thumb != null) Icons.Rounded.Star else Icons.Rounded.StarOutline,
                 contentDescription = null,
-                tint = if (rated && !focused) NuvioTheme.colors.Secondary else LocalContentColor.current,
+                tint = if ((rated || thumb != null) && !focused) NuvioTheme.colors.Secondary else LocalContentColor.current,
                 modifier = Modifier
                     .size(NuvioTheme.spacing.xl)
                     .graphicsLayer {

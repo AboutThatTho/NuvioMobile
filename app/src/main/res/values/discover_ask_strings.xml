@@ -17,10 +17,10 @@
     <string name="discover_question_change_ai">Change AI</string>
     <string name="discover_question_thinking">%1$s is looking…</string>
     <string name="discover_question_cancel_hint">Press Back to cancel</string>
-    <string name="discover_question_save_row">Save as a Home row</string>
+    <string name="discover_question_save_row">Save as a Home Row</string>
     <string name="discover_question_show_watched">Show watched (%1$d)</string>
     <string name="discover_question_row_saved">Saved to Home</string>
-    <string name="discover_question_ask_again">Ask something else</string>
+    <string name="discover_question_ask_again">Ask Something Else</string>
     <string name="discover_question_saved_note">A saved row refreshes itself about once a week, using your key.</string>
     <string name="discover_question_rows_full">You already have %1$d saved rows. Remove one first.</string>
     <string name="discover_question_remove_row">Remove from Home</string>
@@ -34,21 +34,21 @@
     <string name="discover_question_clear">Clear</string>
     <string name="discover_question_clear_title">Clear your past questions?</string>
     <string name="discover_question_clear_body">Saved Home rows stay.</string>
-    <string name="discover_question_remove_one">Remove this question</string>
+    <string name="discover_question_remove_one">Remove This Question</string>
     <string name="discover_question_getting_ready">Getting ready…</string>
     <string name="discover_question_speak_now">Speak now</string>
     <string name="discover_question_voice_hint">Press OK when you are done. Nothing is sent until you ask.</string>
-    <string name="discover_question_add_more">Add more</string>
+    <string name="discover_question_add_more">Add More</string>
     <string name="discover_question_stopped_pause">Listening stopped at your pause.</string>
-    <string name="discover_question_say_again">Say it again</string>
-    <string name="discover_question_change_words">Change the words</string>
+    <string name="discover_question_say_again">Say It Again</string>
+    <string name="discover_question_change_words">Change the Words</string>
 
     <string name="discover_ai_title">Choose your AI</string>
     <string name="discover_ai_gemini_line">Google. Free to start, good picks</string>
     <string name="discover_ai_groq_line">Very fast, free to start, rougher picks</string>
     <string name="discover_ai_chatgpt_line">GPT. Paid by use, very cheap, best picks</string>
     <string name="discover_ai_claude_line">Anthropic. Paid by use</string>
-    <string name="discover_ai_stored_lead">Discover uses your own key. It stays encrypted on this box and is not synced to your account.</string>
+    <string name="discover_ai_stored_lead">Discover uses your own key. It stays encrypted on this device and is not synced to your account.</string>
     <string name="discover_ai_add_title">Add or change your %1$s key</string>
     <string name="discover_ai_step_1">Scan this with your phone</string>
     <string name="discover_ai_step_2">Follow the link to get a key</string>
@@ -57,9 +57,9 @@
     <string name="discover_ai_paid">Paid by use</string>
     <string name="discover_ai_key_added">Key added</string>
     <string name="discover_ai_in_use">In use</string>
-    <string name="discover_ai_test">Test the key</string>
+    <string name="discover_ai_test">Test the Key</string>
     <string name="discover_ai_testing">Testing…</string>
-    <string name="discover_ai_remove">Remove key</string>
+    <string name="discover_ai_remove">Remove Key</string>
     <string name="discover_ai_test_good">The key works.</string>
     <string name="discover_ai_openrouter_line">One key for everything. Nuvio picks the best AI for each job</string>
     <string name="discover_ai_openrouter_add_note">Add credit on OpenRouter\'s site first.</string>
@@ -108,5 +108,5 @@
     <string name="discover_ai_limit_title">AI Daily Limit</string>
     <string name="discover_ai_limit_sub">The most AI may cost on this profile each day. About %1$s used today. AI pauses at the limit.</string>
     <string name="discover_ai_limit_value">%1$s a day</string>
-    <string name="discover_ai_limit_none">No limit</string>
+    <string name="discover_ai_limit_none">No Limit</string>
 </resources>

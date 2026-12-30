@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Εμφάνιση ή απόκρυψη κάμερας</string>
+    <string name="button_mapper_camera_subtitle">Ανοίγει την κάμερα σε μικρό παράθυρο και την κλείνει με το επόμενο πάτημα</string>
+    <string name="button_mapper_camera_none">Προσθέστε πρώτα μια κάμερα: Γρήγορες ρυθμίσεις και μετά Κάμερες.</string>
+</resources>

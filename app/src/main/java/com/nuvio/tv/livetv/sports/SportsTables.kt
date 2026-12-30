@@ -370,8 +370,10 @@ private fun TableView(
             }
         }
         if (table.hasDivisions) {
+            val viewRow = rememberLazyListState()
             LazyRow(
-                Modifier.fillMaxWidth().padding(top = SportsSpace.RowGap).keepFocusWhileHeld(vertical = false),
+                Modifier.rowEdgeFade(viewRow).fillMaxWidth().padding(top = SportsSpace.RowGap).keepFocusWhileHeld(vertical = false),
+                state = viewRow,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = SportsSpace.RowPad)
             ) {
@@ -889,7 +891,7 @@ private fun CardGame(ev: SportsEvent, team: TeamInfo, hide: Boolean, now: Long, 
         val vs = if (us?.home == true) (if (sport.homeFirst) "v " else "v ") else "@ "
         LiveText(vs + (them?.team?.name ?: ev.title), size = SportsType.Small, weight = FontWeight.SemiBold)
         val whenText = when (ev.state) {
-            GameState.LIVE -> displayStatus(context, ev).orEmpty()
+            GameState.LIVE -> displayStatus(context, ev, hide).orEmpty()
             GameState.PRE -> dayWord(context, ev.startMs, now) + " " + startLabel(context, ev, use24h)
             else -> SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(ev.startMs))
         }
@@ -998,7 +1000,7 @@ private fun gameLine(ev: SportsEvent, team: TeamInfo, hide: Boolean, now: Long, 
     val them = ev.sides.firstOrNull { it.team.id != team.id }
     val vs = (if (us?.home == true) "v " else "@ ") + (them?.team?.name ?: ev.title)
     val whenText = when (ev.state) {
-        GameState.LIVE -> stringResource(R.string.home_hero_live) + " " + displayStatus(context, ev).orEmpty()
+        GameState.LIVE -> stringResource(R.string.home_hero_live) + " " + displayStatus(context, ev, hide).orEmpty()
         GameState.PRE -> dayWord(context, ev.startMs, now) + " " + startLabel(context, ev, use24h)
         else -> SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(ev.startMs))
     }

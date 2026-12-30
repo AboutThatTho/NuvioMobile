@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Pozwolić %1$s odtwarzać na tym telewizorze?</string>
+    <string name="tv_link_ask_text">Może tu uruchamiać filmy i służyć jako pilot. Sprawdź, czy też pokazuje ten numer.</string>
+    <string name="tv_link_allow">Zezwól</string>
+    <string name="tv_link_play_on_tv">Odtwórz na TV</string>
+    <string name="tv_link_choose_allow">Wybierz Zezwól na telewizorze. On też pokazuje ten numer.</string>
+    <string name="tv_link_playing_on">Odtwarzanie na %1$s</string>
+    <string name="tv_link_connect_to">Połącz z %1$s</string>
+    <string name="tv_link_connected_to">Połączono z %1$s</string>
+    <string name="tv_link_denied">%1$s nie zezwolił na ten telefon.</string>
+    <string name="tv_link_not_open">Otwórz Nuvio Launcher na %1$s i spróbuj ponownie.</string>
+    <string name="tv_link_no_answer">%1$s nie odpowiada.</string>
+    <string name="tv_link_other_app">Na telewizorze jest otwarta inna aplikacja. Ekran główny przywraca Nuvio.</string>
+    <string name="tv_link_up">Góra</string>
+    <string name="tv_link_down">Dół</string>
+    <string name="tv_link_left">Lewo</string>
+    <string name="tv_link_right">Prawo</string>
+    <string name="tv_link_rewind">Przewiń do tyłu</string>
+    <string name="tv_link_forward">Przewiń do przodu</string>
+    <string name="tv_link_found_title">%1$s jest w pobliżu</string>
+    <string name="tv_link_found_text">Odtwarzaj na nim stąd albo użyj tego telefonu jako pilota.</string>
+    <string name="tv_link_remote">Pilot</string>
+    <string name="tv_link_add_songs">Dodaj utwory</string>
+    <string name="tv_link_watch_on_phone">Oglądaj na telefonie</string>
+    <string name="tv_link_open_on_phone">Otwórz Nuvio na telefonie i spróbuj ponownie.</string>
+    <string name="tv_link_party_open">Pozwól gościom dodawać utwory</string>
+    <string name="tv_link_party_ask">Najpierw zatwierdzaj utwory</string>
+    <string name="tv_link_switch">Zmień telewizor</string>
+    <string name="tv_link_not_listed">Nie widzisz swojego telewizora? Otwórz na nim Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s jest w trybie czuwania. Naciśnij dowolny przycisk, aby go wybudzić.</string>
+    <string name="tv_link_box_start">Steruj innymi aplikacjami</string>
+    <string name="tv_link_box_code">Wpisz kod widoczny na telewizorze.</string>
+    <string name="tv_link_box_wrong">To nie jest kod z telewizora. Spróbuj ponownie.</string>
+    <string name="tv_link_dont_allow">Nie zezwalaj</string>
+    <string name="tv_link_not_now">Nikt nie odpowiedział na %1$s. Wybierz go, aby zapytać ponownie.</string>
+    <string name="tv_link_bar">Pasek połączenia z TV</string>
+    <string name="tv_link_bar_sub">Na dole ekranu, gdy w pobliżu jest telewizor. Gdy jest wyłączony, „Odtwórz na TV” znajduje się w Więcej.</string>
+    <string name="tv_link_bar_hidden">„Odtwórz na TV” znajduje się teraz w Więcej. Pasek przywrócisz w Ustawienia › Pasek menu.</string>
+</resources>

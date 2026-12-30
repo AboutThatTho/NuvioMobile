@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.player
 
+import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.IO_ERRORS
 import android.util.Log
 import androidx.media3.common.C
 import androidx.media3.common.MimeTypes
@@ -133,8 +134,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
         if (pendingProviderTune?.isActive == true) return
         _state.value = _state.value.copy(
             isBuffering = playbackState == Player.STATE_BUFFERING,
-            error = if (playbackState == Player.STATE_READY) null else _state.value.error,
-            reconnectAttempt = if (playbackState == Player.STATE_READY) 0 else _state.value.reconnectAttempt
+            error = if (playbackState == Player.STATE_READY) null else _state.value.error
         )
         // The scrubber needs the video's own timeline (position and length). The timeline
         // change that carries the length can arrive before the player knows it, so a video
@@ -178,6 +178,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
                 return
             }
             // A live stream should never end; treat it as a dropped connection.
+            if (reconnectQuietly()) return
             scheduleReconnect("Stream ended")
         }
     }
@@ -242,6 +243,15 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
                 return
             }
         }
+        // A replay that had been playing lost its connection: ask for it again from where it
+        // stopped, as for a freeze, rather than reload a link from its beginning.
+        if (_state.value.catchupTitle != null && archiveStarted && autoReconnect && catchupRestarts < 3 &&
+            error.errorCode in IO_ERRORS
+        ) {
+            catchupRestarts++
+            com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Catch-up lost its connection (${error.errorCodeName}); asking again from this point (try $catchupRestarts)")
+            if (onCatchupStalled?.invoke() == true) return
+        }
         val p = _player
         // The provider doesn't offer this as HLS: switch to the TS link once.
         val ch = currentChannel
@@ -262,6 +272,29 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
         if (ch != null && p != null && _state.value.catchupTitle == null &&
             error.errorCode != PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW
         ) {
+            // A ".ts" link that answered with a playlist: no need to guess.
+            val asked = currentUrl
+            if (asked != null && PlaylistAnswered.causes(error) && hlsFallback?.takePlaylistAnswer(asked) == true) {
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${ch.name}: the link answered with a playlist; reading it as HLS")
+                forcedMime = MimeTypes.APPLICATION_M3U8
+                p.setMediaSource(buildMediaSource(asked, ch.headers, isLive = true))
+                p.prepare()
+                p.playWhenReady = true
+                return
+            }
+            // The format remembered from an earlier start no longer fits: start over without it.
+            val formatError = LiveStreamFormats.isMalformedManifest(error) || isUnrecognizedFormat(error)
+            val remembered = currentUrl
+            if (remembered != null && formatError && hlsFallback?.dropRemembered(remembered, forcedMime) == true) {
+                com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
+                    "Channel ${ch.name}: the format used before didn't play (${error.errorCodeName}); trying again"
+                )
+                forcedMime = stalkerMimeType
+                p.setMediaSource(buildMediaSource(remembered, ch.headers, isLive = true))
+                p.prepare()
+                p.playWhenReady = true
+                return
+            }
             val alternate = hlsFallback?.afterFailure(LiveStreamFormats.isMalformedManifest(error), currentUrl)
             if (alternate != null) {
                 com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
@@ -285,7 +318,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
                     " failed (${error.errorCodeName}); trying it as ${forcedMime?.substringAfter('/')}"
             )
             val url = currentUrl ?: ch.url
-            p.setMediaSource(buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
+            reopenSource(p, buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
             p.prepare()
             p.playWhenReady = true
             return
@@ -304,7 +337,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
         ) {
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${ch.name}: video decoder failed (${error.errorCodeName}); trying the software decoder")
             val url = currentUrl ?: ch.url
-            p.setMediaSource(buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
+            reopenSource(p, buildMediaSource(url, ch.headers, isLive = _state.value.catchupTitle == null))
             p.prepare()
             p.playWhenReady = true
             return

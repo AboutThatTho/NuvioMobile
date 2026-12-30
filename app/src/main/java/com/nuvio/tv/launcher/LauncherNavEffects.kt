@@ -9,7 +9,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
+import androidx.navigation.NavOptionsBuilder
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.music.InAppMusic
@@ -31,22 +33,43 @@ fun LauncherNavEffects(navController: NavHostController) {
 
     // Which screen is showing (NuTubeBackground checks whether another video took the player's place), and whether
     // Nuvio's own player is up, full screen Live TV included (the Now playing card makes way for it).
+    // Told as the page changes, not a frame later: the old page is still what the screen shows.
+    DisposableEffect(navController) {
+        var before: String? = null
+        val listener = androidx.navigation.NavController.OnDestinationChangedListener { _, destination, arguments ->
+            val nuTube = arguments?.getString("contentId")?.startsWith(YouTubeProgress.ID_PREFIX) == true
+            com.nuvio.tv.youtube.NuTubeHandoff.onRoute(context, before, destination.route, nuTube)
+            before = destination.route
+        }
+        navController.addOnDestinationChangedListener(listener)
+        onDispose { navController.removeOnDestinationChangedListener(listener) }
+    }
     LaunchedEffect(navController) {
         kotlinx.coroutines.flow.combine(
             navController.currentBackStackEntryFlow,
             com.nuvio.tv.livetv.ui.LiveTvFullscreen.active,
-            com.nuvio.tv.livetv.ui.LiveTvPip.active
-        ) { entry, liveFullscreen, liveWindow ->
+            com.nuvio.tv.livetv.ui.LiveTvPip.active,
+            androidx.compose.runtime.snapshotFlow { PlayerWindow.session?.picture == true }
+        ) { entry, liveFullscreen, liveWindow, filmWindow ->
             val route = entry.destination.route
             NuTubeBackground.currentRoute = route
             val player = route?.startsWith("player") == true || liveFullscreen
             NowPlaying.onPage(
-                watching = player || liveWindow || route in LIVE_VIDEO_ROUTES,
+                watching = player || liveWindow || filmWindow || route in LIVE_VIDEO_ROUTES,
                 choosing = route == Screen.Detail.route || route == Screen.Stream.route
             )
             player
         }.collect { NowPlaying.onOwnPlayer(it) }
     }
+
+    // The queue of films and shows is the profile's own.
+    LaunchedEffect(Unit) {
+        EntryPointAccessors.fromApplication(context.applicationContext, com.nuvio.tv.livetv.startup.LiveTvStartupEntryPoint::class.java)
+            .profileManager().activeProfileId.collect { com.nuvio.tv.core.player.WatchQueue.use(context, it) }
+    }
+
+    PlayerWindow.NavEffect(navController)
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) com.nuvio.tv.mobile.PhoneTvLinkEffect(navController, onOpenMusic = { navController.openMenuPage(com.nuvio.tv.ui.navigation.Screen.Music.route) }) else TvLinkEffect(navController)
 
     // Whether Nuvio is on screen: closing the app never starts nuTube's audio.
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -90,6 +113,12 @@ fun LauncherNavEffects(navController: NavHostController) {
     }
     LaunchedEffect(navController) {
         NuTubeBackground.reopenRequests.collect { req ->
+            // A phone's window has grown to the video's place: its player opens under it at once, over the same page.
+            if (com.nuvio.tv.youtube.NuTubeHandoff.growing == req.videoId) {
+                val song = InAppMusic.state.value.song?.takeIf { it.videoId == req.videoId }
+                navController.openPlayer(com.nuvio.tv.ui.navigation.youtubeStartRoute(req.videoId, song?.title?.takeIf { it.isNotBlank() } ?: "nuTube", song?.thumbnailUrl))
+                return@collect
+            }
             // From the side menu: the nuTube page first, so Back from the video goes there.
             if (req.fromNuTube) navController.openMenuPage(Screen.YouTube.route)
             val url = extractor?.let {
@@ -101,7 +130,7 @@ fun LauncherNavEffects(navController: NavHostController) {
                 return@collect
             }
             val song = InAppMusic.state.value.song?.takeIf { it.videoId == req.videoId }
-            navController.navigate(
+            navController.openPlayer(
                 Screen.Player.createRoute(
                     streamUrl = url,
                     title = song?.title?.takeIf { it.isNotBlank() } ?: "nuTube",
@@ -131,4 +160,13 @@ internal fun NavHostController.openMenuPage(route: String) {
         launchSingleTop = true
         restoreState = true
     }
+}
+
+/**
+ * Opens the player's [route], in place of a player already open: a video asked for twice, or one opened over another,
+ * otherwise left the first underneath, with its own decoder and connection, for Back to return to.
+ */
+internal fun NavController.openPlayer(route: String, options: NavOptionsBuilder.() -> Unit = {}) = navigate(route) {
+    if (currentDestination?.route == Screen.Player.route) popUpTo(Screen.Player.route) { inclusive = true }
+    options()
 }

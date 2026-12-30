@@ -79,6 +79,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Bedtime
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -207,7 +208,8 @@ internal fun HomeQuickSettingsPanel(
     val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
     // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
-    Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val scroll = rememberScrollState()
+    Column(modifier.listEdgeFade(scroll).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // The weather to the right of the time, split by a thin divider; the date under both, as wide as they are.
@@ -465,15 +467,16 @@ private fun QuickSettingsTile(tile: QuickTile, moving: Boolean, onLongClick: () 
                 Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                 Column(Modifier.weight(1f)) {
                     // One line: the padding is set so the longest label ("Launcher Settings") fits the 440dp panel's tiles.
-                    // With bigger system text it no longer fits: it takes a second line, or ends in dots above a value.
+                    // With bigger system text it no longer fits: it takes a second line, or ends in dots above a value. A longer language's is drawn smaller.
                     val wraps = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1f
-                    Text(
+                    if (!wraps) com.nuvio.tv.ui.components.AutoResizeText(
+                        stringResource(tile.id.labelRes), LocalContentColor.current, style = MaterialTheme.typography.titleSmall
+                    ) else Text(
                         stringResource(tile.id.labelRes),
                         style = MaterialTheme.typography.titleSmall,
                         color = LocalContentColor.current,
-                        maxLines = if (wraps && tile.value == null) 2 else 1,
-                        softWrap = wraps,
-                        overflow = if (wraps) androidx.compose.ui.text.style.TextOverflow.Ellipsis else androidx.compose.ui.text.style.TextOverflow.Clip
+                        maxLines = if (tile.value == null) 2 else 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     tile.value?.let {
                         Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1)
@@ -604,7 +607,7 @@ private fun QuickSettingsAllButton(modifier: Modifier = Modifier, onClick: () ->
 
 private fun formatQuickSettingsTime(context: Context, millis: Long): String {
     val pattern = if (LauncherClockFormat.is24(context)) "HH:mm" else "h:mm a"
-    return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(millis))
+    return com.nuvio.tv.livetv.ui.inOrder(SimpleDateFormat(pattern, Locale.getDefault()).format(Date(millis)), Locale.getDefault())
 }
 
 /**

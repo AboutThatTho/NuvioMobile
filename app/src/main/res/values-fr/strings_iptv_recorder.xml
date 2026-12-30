@@ -30,7 +30,7 @@
     <string name="iptv_recorder_already_set">"L\'enregistrement de « %1$s » est déjà prévu"</string>
     <string name="iptv_recorder_series_new">"Les nouveaux épisodes de « %1$s » sur %2$s seront enregistrés"</string>
     <string name="iptv_recorder_series_every">"Chaque « %1$s » sur %2$s sera enregistré"</string>
-    <string name="iptv_recorder_missed_off">"« %1$s » a été manqué (le boîtier était éteint ou en veille)"</string>
+    <string name="iptv_recorder_missed_off">"« %1$s » a été manqué (l’appareil était éteint ou en veille)"</string>
     <string name="iptv_recorder_missed">"« %1$s » a été manqué"</string>
     <string name="iptv_recorder_lost_portal">"« %1$s » n\'a pas pu être enregistré : l\'identité de son portail a changé"</string>
     <string name="iptv_recorder_lost_archive">"« %1$s » n\'a pas pu être enregistré : son identifiant d\'archive du portail est indisponible"</string>
@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">Le nom a été enregistré dans le dossier réseau, mais n\'a pas pu être mis à jour ici. Rouvrez les enregistrements</string>
     <string name="iptv_drive_folder_save_downloads">Enregistrer les téléchargements ici</string>
     <string name="iptv_drive_folder_pick_for_downloads">Choisissez un lecteur et un dossier pour les téléchargements.</string>
+    <string name="iptv_rec_schedule_save_failed">Impossible de sauvegarder la programmation des enregistrements. Vérifiez l’espace de stockage et réessayez.</string>
+    <string name="iptv_rec_schedule_saving">Sauvegarde de la programmation des enregistrements…</string>
 </resources>

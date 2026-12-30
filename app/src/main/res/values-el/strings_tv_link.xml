@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Να επιτρέπεται στο %1$s να παίζει σε αυτή την τηλεόραση;</string>
+    <string name="tv_link_ask_text">Μπορεί να ξεκινά βίντεο εδώ και να είναι το τηλεχειριστήριό σας. Ελέγξτε ότι δείχνει κι αυτό αυτόν τον αριθμό.</string>
+    <string name="tv_link_allow">Να επιτρέπεται</string>
+    <string name="tv_link_play_on_tv">Αναπαραγωγή στην τηλεόραση</string>
+    <string name="tv_link_choose_allow">Επιλέξτε «Να επιτρέπεται» στην τηλεόραση. Δείχνει κι αυτή αυτόν τον αριθμό.</string>
+    <string name="tv_link_playing_on">Παίζει σε %1$s</string>
+    <string name="tv_link_connect_to">Σύνδεση με %1$s</string>
+    <string name="tv_link_connected_to">Συνδέθηκε με %1$s</string>
+    <string name="tv_link_denied">Το %1$s δεν επέτρεψε αυτό το τηλέφωνο.</string>
+    <string name="tv_link_not_open">Ανοίξτε το Nuvio Launcher στο %1$s και δοκιμάστε ξανά.</string>
+    <string name="tv_link_no_answer">Το %1$s δεν απαντά.</string>
+    <string name="tv_link_other_app">Μια άλλη εφαρμογή είναι ανοιχτή στην τηλεόραση. Η Αρχική επαναφέρει το Nuvio.</string>
+    <string name="tv_link_up">Πάνω</string>
+    <string name="tv_link_down">Κάτω</string>
+    <string name="tv_link_left">Αριστερά</string>
+    <string name="tv_link_right">Δεξιά</string>
+    <string name="tv_link_rewind">Γρήγορα πίσω</string>
+    <string name="tv_link_forward">Γρήγορα εμπρός</string>
+    <string name="tv_link_found_title">%1$s είναι κοντά</string>
+    <string name="tv_link_found_text">Παίξτε σε αυτήν από εδώ ή χρησιμοποιήστε αυτό το τηλέφωνο ως τηλεχειριστήριο.</string>
+    <string name="tv_link_remote">Τηλεχειριστήριο</string>
+    <string name="tv_link_add_songs">Προσθήκη τραγουδιών</string>
+    <string name="tv_link_watch_on_phone">Προβολή στο τηλέφωνο</string>
+    <string name="tv_link_open_on_phone">Ανοίξτε το Nuvio στο τηλέφωνό σας και δοκιμάστε ξανά.</string>
+    <string name="tv_link_party_open">Οι καλεσμένοι προσθέτουν τραγούδια</string>
+    <string name="tv_link_party_ask">Έγκριση τραγουδιών πρώτα</string>
+    <string name="tv_link_switch">Αλλαγή τηλεόρασης</string>
+    <string name="tv_link_not_listed">Δεν βλέπετε την τηλεόρασή σας; Ανοίξτε το Nuvio Launcher σε αυτήν.</string>
+    <string name="tv_link_asleep">Η συσκευή %1$s είναι σε αναμονή. Πατήστε οποιοδήποτε κουμπί για να ξυπνήσει.</string>
+    <string name="tv_link_box_start">Έλεγχος άλλων εφαρμογών</string>
+    <string name="tv_link_box_code">Πληκτρολογήστε τον κωδικό που εμφανίζεται στην τηλεόραση.</string>
+    <string name="tv_link_box_wrong">Δεν είναι αυτός ο κωδικός της τηλεόρασης. Δοκιμάστε ξανά.</string>
+    <string name="tv_link_dont_allow">Να μην επιτραπεί</string>
+    <string name="tv_link_not_now">Κανείς δεν απάντησε στο %1$s. Επιλέξτε το για να ρωτήσετε ξανά.</string>
+    <string name="tv_link_bar">Γραμμή σύνδεσης με τηλεόραση</string>
+    <string name="tv_link_bar_sub">Στο κάτω μέρος της οθόνης όταν υπάρχει τηλεόραση κοντά. Όταν είναι απενεργοποιημένη, το «Αναπαραγωγή στην τηλεόραση» είναι στα Περισσότερα.</string>
+    <string name="tv_link_bar_hidden">Το «Αναπαραγωγή στην τηλεόραση» είναι τώρα στα Περισσότερα. Για να επαναφέρετε τη γραμμή, πηγαίνετε στις Ρυθμίσεις › Γραμμή μενού.</string>
+</resources>

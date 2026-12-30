@@ -67,7 +67,7 @@
     <string name="library_servers_empty_message">"Изберете кои библиотеки да се показват в „Настройки“, „Съдържание и откриване“, после „Медийни сървъри“."</string>
     <string name="library_server_load_failed">"%1$s не можа да се зареди"</string>
     <string name="plex_add_description">"Влезте с код на plex.tv/link."</string>
-    <string name="plex_sign_in_subtitle">"Свържете телевизора с профила си в Plex. Паролата за Plex никога не се въвежда тук."</string>
+    <string name="plex_sign_in_subtitle">"Свържете устройството с профила си в Plex. Паролата за Plex никога не се въвежда тук."</string>
     <string name="servers_code_starting">"Получаване на код…"</string>
     <string name="plex_code_instructions">"На телефона или компютъра отворете %1$s, влезте в Plex и въведете този код."</string>
     <string name="plex_code_waiting">"Чака се въвеждане на кода…"</string>
@@ -84,7 +84,7 @@
     <string name="plex_reach_remote">"Интернет"</string>
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_relay_detail">"Plex Relay ограничава качеството на видеото"</string>
-    <string name="plex_reach_offline_detail">"Не е достъпен от този телевизор"</string>
+    <string name="plex_reach_offline_detail">"Не е достъпен от това устройство"</string>
     <string name="plex_users_title">"Изберете потребител в Plex Home"</string>
     <string name="plex_users_subtitle">"Кой гледа в %1$s?"</string>
     <string name="plex_user_admin">"Админ"</string>
@@ -95,7 +95,7 @@
     <string name="silo_address_subtitle">"Въведете адреса, на който отваряте Silo в браузър."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Търсене на Silo…"</string>
-    <string name="silo_code_subtitle">"Одобрете този телевизор в %1$s от телефона или компютъра."</string>
+    <string name="silo_code_subtitle">"Одобрете това устройство в %1$s от телефона или компютъра."</string>
     <string name="silo_code_instructions">"Сканирайте кода или отворете този адрес на устройство, на което сте влезли, и въведете кода."</string>
     <string name="silo_code_denied">"Този вход беше отказан."</string>
     <string name="silo_code_unavailable">"Този сървър не предлага вход с код."</string>

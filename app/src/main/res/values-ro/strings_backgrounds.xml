@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Mod fundal</string>
+    <string name="layout_background_mode_sub">Alege cum colorează imaginea pagina din spatele ei.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">Fundalul propriu al temei.</string>
+    <string name="layout_background_mode_cinematic">Cinematografic</string>
+    <string name="layout_background_mode_cinematic_desc">O versiune fină și estompată a imaginii umple pagina.</string>
+    <string name="layout_background_mode_dominant_color">Culoare dominantă</string>
+    <string name="layout_background_mode_dominant_color_desc">Pagina preia culoarea principală a imaginii.</string>
+    <string name="layout_modern_sidebar_glass_sub">Alege cum arată bara laterală peste pagină.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Opacă, fără estompare.</string>
+    <string name="layout_modern_sidebar_glass_dark">Sticlă întunecată</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Estompează și întunecă pagina din spatele barei laterale.</string>
+    <string name="layout_modern_sidebar_glass_light">Sticlă deschisă</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Sticlă mai luminoasă care arată mai mult din pagină.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Fundalul paginii Acasă</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Fundalul paginii titlului</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Sticla barei laterale</string>
+</resources>

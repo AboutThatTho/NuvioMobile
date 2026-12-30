@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">सीक थंबनेल</string>
     <string name="playback_section_seek_thumbnails_desc">सीक करते समय सीक बार के ऊपर प्रिव्यू चित्र</string>
     <string name="iptv_thumbs_title">सीक थंबनेल</string>
-    <string name="iptv_thumbs_subtitle">सीक करते समय सीक बार के ऊपर प्रिव्यू चित्र दिखाता है। चित्र इसी टीवी पर वीडियो से ही बनाए जाते हैं</string>
+    <string name="iptv_thumbs_subtitle">सीक करते समय सीक बार के ऊपर प्रिव्यू चित्र दिखाता है। चित्र इसी डिवाइस पर वीडियो से ही बनाए जाते हैं</string>
     <string name="iptv_thumbs_works_on">"इन पर काम करता है: मुख्य प्लेयर में फ़िल्में और शो (स्ट्रीम किए गए HLS लिंक सहित), आपकी रिकॉर्डिंग, स्पोर्ट्स रिप्ले और हाइलाइट, कैच-अप, और Live TV को पीछे करना (पॉज़ बफर)।\nकैच-अप: चित्र Faster Catch-Up Skipping के साथ सहेजे गए हिस्से से आते हैं, या स्ट्रीम किए गए (HLS) कैच-अप के लिए सीधे प्रदाता से।\nइन पर काम नहीं करता: टोरेंट, DASH लिंक, या सुरक्षित स्ट्रीम।"</string>
     <string name="iptv_thumbs_low_memory_note">इस डिवाइस में सीमित मेमोरी है। थंबनेल से अटकाव हो सकता है। यदि ऐसा होता है, तो वे खुद रुक जाते हैं और सीक बार ऐसा बताता है।</string>
     <string name="iptv_thumbs_include_4k">4K और HDR शामिल करें</string>
@@ -37,7 +37,7 @@
     <string name="iptv_thumbs_msg_format">इस वीडियो का फ़ॉर्मेट इस डिवाइस पर थंबनेल नहीं बना सकता</string>
     <string name="iptv_thumbs_msg_open_failed">यह वीडियो थंबनेल के लिए नहीं खोला जा सका</string>
     <string name="iptv_thumbs_msg_catchup_stream">इस कैच-अप स्ट्रीम के लिए कोई थंबनेल नहीं</string>
-    <string name="iptv_thumbs_msg_one_decoder">कोई थंबनेल नहीं: इस टीवी को वीडियो के लिए अपने एकमात्र वीडियो डिकोडर की ज़रूरत है</string>
+    <string name="iptv_thumbs_msg_one_decoder">कोई थंबनेल नहीं: इस डिवाइस को वीडियो के लिए अपने एकमात्र वीडियो डिकोडर की ज़रूरत है</string>
     <string name="iptv_thumbs_msg_4k_off">सेटिंग्स में 4K थंबनेल बंद हैं</string>
     <string name="iptv_thumbs_notice_paused_low_memory">प्लेबैक सुचारू रखने के लिए खोज थंबनेल रुके हुए हैं (कम मेमोरी)</string>
     <string name="iptv_thumbs_msg_youtube">YouTube वीडियो के लिए कोई थंबनेल नहीं है</string>

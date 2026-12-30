@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Pokaži ali skrij kamero</string>
+    <string name="button_mapper_camera_subtitle">Odpre kamero v majhnem oknu, naslednji pritisk pa jo zapre</string>
+    <string name="button_mapper_camera_none">Najprej dodajte kamero: Hitre nastavitve, nato Kamere.</string>
+</resources>

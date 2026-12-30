@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.livetv.data.currentProgramsAt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -85,6 +86,26 @@ internal fun SportsRepository.rebuildLiveScores() {
     }
     SportsLive.byChannel.value = out
     SportsLive.cardByChannel.value = cards
+    findMovedOn(evs, now, guideNow)
+}
+
+/**
+ * A channel found for a game that's still on, whose own listing is over and whose guide now has something else
+ * entirely ("WTGL Golf" after the basketball): it goes after the game's other channels.
+ */
+internal fun SportsRepository.findMovedOn(evs: Map<String, SportsEvent>, now: Long, guideNow: Long) {
+    val over = HashMap<String, List<ChannelMatch>>()
+    for ((id, list) in _matches.value) {
+        if (evs[id]?.state != GameState.LIVE) continue
+        val ended = list.filter { m -> m.score < 150 && m.program?.let { it.stopMs + OVERRUN_GRACE_MS <= now } == true }
+        if (ended.isNotEmpty()) over[id] = ended
+    }
+    val onNow = if (over.isEmpty()) emptyMap() else
+        sportsCatching { guideDb.currentProgramsAt(guideNow, over.values.flatten().map { it.channel.key }.distinct()) }.getOrDefault(emptyMap())
+    _movedOn.value = over.mapValues { (id, list) ->
+        list.filter { m -> onNow[m.channel.key]?.let { !SportsMatcher.couldBeGame(evs.getValue(id), it) } == true }
+            .mapTo(HashSet()) { it.channel.key }
+    }.filterValues { it.isNotEmpty() }
 }
 /**
  * Score Delay: held-back changes show when they're due, scores elsewhere in the app follow
@@ -108,6 +129,7 @@ internal fun SportsRepository.watchDelayedScores() {
                     .groupBy { it.leagueId }
                     .forEach { (leagueId, changed) ->
                         val league = SportsCatalog.league(leagueId) ?: return@forEach
+                        if ((alertsQuietUntil[leagueId] ?: 0L) > System.currentTimeMillis()) return@forEach
                         noticeScoring(league, changed.mapNotNull { before[it.id] }, changed)
                     }
             }
@@ -301,17 +323,17 @@ internal suspend fun SportsRepository.loadSummary(ev: SportsEvent): GameSummary?
     GameSummary(System.currentTimeMillis(), sig, plays, extras, clips).also { synchronized(summaryCache) { summaryCache[ev.id] = it } }
 }
 /** The game's scoring plays (touchdowns, goals…), when ESPN has them. */
-suspend fun SportsRepository.scoringPlays(ev: SportsEvent): List<ScoringPlay> {
+suspend fun SportsRepository.scoringPlays(ev: SportsEvent, delayMs: Long = scoreDelayMs.value): List<ScoringPlay> {
     if (ev.state == GameState.PRE) return emptyList()
     val plays = summaryFor(ev)?.plays.orEmpty()
     // Score Delay: a play past the score shown waits until that score shows.
-    return if (scoreDelayMs.value > 0) SportsScoreDelay.playsUpTo(plays, ev) else plays
+    return if (delayMs > 0) SportsScoreDelay.playsUpTo(plays, ev) else plays
 }
 /** Everything else about the game ESPN has (see [GameExtras]); null when there's nothing to ask. */
 suspend fun SportsRepository.gameExtras(ev: SportsEvent): GameExtras? = heldExtras(ev)?.shown
-suspend fun SportsRepository.heldExtras(ev: SportsEvent): HeldExtras? {
+/** [gameExtras], as old as [delayMs] while the game is on. */
+suspend fun SportsRepository.heldExtras(ev: SportsEvent, delayMs: Long = scoreDelayMs.value): HeldExtras? {
     val summary = summaryFor(ev) ?: return null
-    val delayMs = scoreDelayMs.value
     if (delayMs <= 0 || ev.state != GameState.LIVE) return HeldExtras(summary.extras, summary.extras, 0L)
     // Score Delay: live stats and win chances as they were that long ago (none until then).
     return synchronized(delayedExtras) {

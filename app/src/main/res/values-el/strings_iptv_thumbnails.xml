@@ -3,7 +3,7 @@
     <string name="playback_section_seek_thumbnails">Μικρογραφίες αναζήτησης</string>
     <string name="playback_section_seek_thumbnails_desc">Εικόνες προεπισκόπησης πάνω από τη μπάρα αναζήτησης κατά την αναζήτηση</string>
     <string name="iptv_thumbs_title">Μικρογραφίες αναζήτησης</string>
-    <string name="iptv_thumbs_subtitle">Δείχνει εικόνα προεπισκόπησης πάνω από τη μπάρα αναζήτησης ενώ αναζητάτε. Οι εικόνες δημιουργούνται σε αυτή την TV από το ίδιο το βίντεο</string>
+    <string name="iptv_thumbs_subtitle">Δείχνει εικόνα προεπισκόπησης πάνω από τη μπάρα αναζήτησης ενώ αναζητάτε. Οι εικόνες δημιουργούνται σε αυτή τη συσκευή από το ίδιο το βίντεο</string>
     <string name="iptv_thumbs_works_on">"Λειτουργεί σε: ταινίες και σειρές στο κύριο πρόγραμμα αναπαραγωγής (συμπεριλαμβανομένων συνδέσμων HLS σε ροή), τις εγγραφές σας, αθλητικές επαναλήψεις και στιγμιότυπα, επαναληπτική προβολή και επαναφορά Live TV (η προσωρινή μνήμη παύσης).\nΕπαναληπτική προβολή: οι εικόνες προέρχονται από το μέρος που αποθηκεύτηκε με το Faster Catch-Up Skipping ή απευθείας από τον πάροχο για επαναληπτική προβολή σε ροή (HLS).\nΔεν λειτουργεί σε: torrents, συνδέσμους DASH ή προστατευμένες ροές."</string>
     <string name="iptv_thumbs_low_memory_note">Αυτή η συσκευή έχει περιορισμένη μνήμη. Οι μικρογραφίες μπορεί να προκαλέσουν κολλήματα. Αν συμβεί, παύουν μόνες τους και η μπάρα αναζήτησης το αναφέρει.</string>
     <string name="iptv_thumbs_include_4k">Συμπερίληψη 4K και HDR</string>
@@ -37,7 +37,7 @@
     <string name="iptv_thumbs_msg_format">Η μορφή αυτού του βίντεο δεν μπορεί να δημιουργήσει μικρογραφίες σε αυτή τη συσκευή</string>
     <string name="iptv_thumbs_msg_open_failed">Αυτό το βίντεο δεν μπόρεσε να ανοίξει για μικρογραφίες</string>
     <string name="iptv_thumbs_msg_catchup_stream">Χωρίς μικρογραφίες για αυτή τη ροή επαναληπτικής προβολής</string>
-    <string name="iptv_thumbs_msg_one_decoder">Χωρίς μικρογραφίες: αυτή η TV χρειάζεται τον μοναδικό της αποκωδικοποιητή βίντεο για το βίντεο</string>
+    <string name="iptv_thumbs_msg_one_decoder">Χωρίς μικρογραφίες: αυτή η συσκευή χρειάζεται τον μοναδικό της αποκωδικοποιητή βίντεο για το βίντεο</string>
     <string name="iptv_thumbs_msg_4k_off">Οι μικρογραφίες 4K είναι απενεργοποιημένες στις ρυθμίσεις</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Οι μικρογραφίες αναζήτησης τέθηκαν σε παύση για ομαλή αναπαραγωγή (χαμηλή μνήμη)</string>
     <string name="iptv_thumbs_msg_youtube">Δεν υπάρχουν μικρογραφίες για βίντεο YouTube</string>

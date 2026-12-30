@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhooki predvajanja</string>
     <string name="webhook_summary">Pošiljanje dogodkov predvajanja v Home Assistant ali drugo storitev za avtomatizacijo.</string>
-    <string name="webhook_local">Samo na tem televizorju. Velja za vse profile. Uporabite zaupanja vreden naslov.</string>
+    <string name="webhook_local">Samo na tej napravi. Velja za vse profile. Uporabite zaupanja vreden naslov.</string>
     <string name="webhook_enable">Pošiljaj dogodke predvajanja</string>
     <string name="webhook_privacy">Deli naslove, čase predvajanja in podrobnosti izbranih poglavij. Za prekinitev počistite URL.</string>
     <string name="webhook_url">URL webhooka</string>
     <string name="webhook_prompt">Vnesite zasebni URL webhooka</string>
-    <string name="webhook_configured">Shranjeno na tem televizorju. Izberite za zamenjavo ali brisanje.</string>
+    <string name="webhook_configured">Shranjeno na tej napravi. Izberite za zamenjavo ali brisanje.</string>
     <string name="webhook_invalid">Uporabite HTTPS ali lokalni naslov HTTP, npr. http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Filmi</string>
     <string name="webhook_episodes">Epizode serij</string>

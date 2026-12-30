@@ -350,7 +350,7 @@
     <string name="appearance_launcher_artwork">Рисунки на стартера</string>
     <string name="appearance_launcher_artwork_subtitle">Изберете как Nuvio да се показва на началния екран на вашия телевизор</string>
     <string name="ambient_mode_title">Режим на околната среда</string>
-    <string name="ambient_mode_subtitle">Показва изображения от вашите каталози или ваши снимки, докато телевизорът е неактивен</string>
+    <string name="ambient_mode_subtitle">Показва изображения от филми и сериали или ваши снимки, когато телевизорът е неактивен</string>
     <string name="ambient_mode_enabled_subtitle">Запълване на екрана с фонове след период без дистанционно управление</string>
     <string name="ambient_mode_timeout">Стартирай след</string>
     <string name="ambient_mode_timeout_subtitle">Колко време да се изчака, преди да се стартира Ambient Mode</string>
@@ -363,6 +363,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Изберете до 3 каталога</string>
     <string name="ambient_mode_catalogs_default">Същото като героя</string>
     <string name="ambient_mode_catalogs_count">%1$d от %2$d</string>
+    <string name="ambient_allow_tv_sleep">Разрешаване на заспиване на телевизора</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Позволява на телевизора да използва нормалните таймери за скрийнсейвър и режим на готовност</string>
+    <string name="ambient_slide_duration">Продължителност на всеки фон</string>
+    <string name="ambient_slide_duration_subtitle">Колко време се показва всеки фон, преди да избледнее</string>
+    <string name="ambient_slide_seconds">"%1$d сек"</string>
+    <string name="ambient_artwork_from">Източници на изображенията</string>
+    <string name="ambient_artwork_from_subtitle">Откъде идват изображенията от филми и сериали. Можете да изберете повече от един източник.</string>
+    <string name="ambient_include_catalogs">Изображения от каталози</string>
+    <string name="ambient_continue_watching">Изображения от Продължи гледането</string>
+    <string name="ambient_watchlist">Изображения от списъка за гледане</string>
+    <string name="ambient_tmdb_movies">Популярни филми в TMDB</string>
+    <string name="ambient_tmdb_tv">Популярни сериали в TMDB</string>
     <string name="appearance_app_icon_and_banner">Икона и банер на приложението</string>
     <string name="appearance_app_icon_and_banner_subtitle">Промяна на иконата и банера на приложението</string>
     <string name="appearance_app_icon_picker_title">Избор на икона и банер на приложението</string>
@@ -935,7 +947,6 @@
     <string name="layout_modern_sidebar">Модерна странична лента</string>
     <string name="layout_modern_sidebar_sub">Активиране на плаваща навигация в страничната лента.</string>
     <string name="layout_modern_sidebar_blur">Модерно размазване на страничната лента</string>
-    <string name="layout_modern_sidebar_blur_sub">Включване/изключване на ефекта на размазване за модерни повърхности на страничната лента.</string>
     <string name="layout_fullscreen_hero_backdrop">Фон за герой на цял екран</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Разгънете фона на героя, за да запълни целия екран.</string>
     <string name="layout_classic_focus_gradient">Градиент на фокусирания елемент</string>
@@ -956,6 +967,8 @@
     <string name="layout_addon_name_sub">Показване на името на източника под заглавията на каталога.</string>
     <string name="layout_catalog_type">Показване на типа каталог</string>
     <string name="layout_catalog_type_sub">Показване на суфикса на типа до името на каталога (филм/сериал).</string>
+    <string name="layout_collection_item_preview">Преглед на елемент от колекцията</string>
+    <string name="layout_collection_item_preview_sub">Показва информация за маркираното заглавие до решетката, когато колекцията използва раздели.</string>
     <string name="layout_hide_unreleased">Скриване на неиздадено съдържание</string>
     <string name="layout_hide_unreleased_sub">Скриване на филми и предавания, които все още не са издадени.</string>
     <string name="layout_section_detail">Страница с подробности</string>
@@ -1321,7 +1334,7 @@
     <string name="tmdb_language_dialog_title">Език на TMDB</string>
     <string name="trakt_description">Синхронизирайте списъка си за наблюдение, напредъка на гледането, продължаването на гледането, Scrobble-ите и личните списъци с Trakt.</string>
     <string name="trakt_connected_as">Свързан като %1$s</string>
-    <string name="trakt_awaiting_instruction">Отидете на trakt.tv/activate и въведете този код:</string>
+    <string name="trakt_awaiting_instruction">Отидете на auth.trakt.tv/activate и въведете този код:</string>
     <string name="trakt_waiting_approval">Изчаква се одобрение…</string>
     <string name="qr_login_approved">Входът е одобрен. Влизането се завършва…</string>
     <string name="qr_login_pending">Изчаква се одобрение на телефона ви…</string>
@@ -1392,13 +1405,6 @@
     <string name="debug_member_tier_two">Поддръжник+</string>
     <string name="debug_buffer_logs_title">Активиране на BUFFER Logs</string>
     <string name="debug_buffer_logs_subtitle">Изпращане на периодична диагностика на буфера на плейъра към logcat (по подразбиране е деактивирано)</string>
-    <string name="debug_section_account">Акаунт</string>
-    <string name="debug_manual_signin_title">Ръчно влизане</string>
-    <string name="debug_manual_signin_subtitle">Влезте с имейл и парола (Supabase auth)</string>
-    <string name="debug_email_placeholder">Имейл</string>
-    <string name="debug_password_placeholder">Парола</string>
-    <string name="debug_signing_in">Влизане\u2026</string>
-    <string name="debug_sign_in">Вход</string>
     <string name="debug_error_dialog_title">Грешка при възпроизвеждане</string>
     <string name="debug_error_dialog_subtitle">Възникна грешка по време на възпроизвеждане.\n\nГрешка: Тест, симулиран при грешка - това не е реална повреда. Източникът върна HTTP 503 (Услугата е недостъпна).</string>
     <string name="debug_dismiss">Отхвърляне</string>
@@ -1972,7 +1978,7 @@
     <string name="auth_qr_manual_instruction">Или отидете на %1$s и въведете</string>
     <string name="auth_qr_refresh">Обновяване на QR код</string>
     <string name="auth_qr_continue_without_account">Продължи без акаунт</string>
-    <string name="auth_qr_connected">Вашият акаунт е свързан с този телевизор.</string>
+    <string name="auth_qr_connected">Вашият акаунт е свързан с това устройство.</string>
     <string name="auth_qr_synced_data">Вашите синхронизирани данни</string>
     <string name="auth_qr_generating">Генериране на QR\u2026</string>
     <string name="auth_qr_unavailable">QR кодът не е наличен. Опреснете, за да опитате отново.</string>
@@ -2118,7 +2124,7 @@
     <string name="trakt_error_public_request_failed">Заявката за Trakt е неуспешна</string>
     <string name="trakt_error_list_not_found_or_private">Списъкът с трактати не е намерен или не е публичен</string>
     <string name="trakt_error_rate_limit_reached">Достигнат е лимитът на скоростта на Trakt</string>
-    <string name="trakt_status_enter_activation_code">Въведете кода на trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Въведете кода на auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Синхронизиране...</string>
     <string name="trakt_status_sync_completed">Синхронизирането е завършено</string>
     <string name="trakt_status_disconnected">Връзката с Trakt е прекъсната</string>
@@ -2189,7 +2195,6 @@
     <string name="cd_expand">Разгъване на %1$s</string>
     <string name="cd_collapse">Свиване на %1$s</string>
     <string name="cd_qr_login">QR код за вход</string>
-    <string name="debug_signin_success">Влизането е осъществено успешно</string>
     <string name="debug_generate_description">Генериран от грешки %1$s елемент #%2$d</string>
     <string name="debug_generate_result_failed">Неуспешно: %1$s</string>
     <string name="debug_generate_library_result_added">Добавени са %1$d елемента към библиотеката</string>
@@ -3021,7 +3026,7 @@
     <string name="sub_font_serif">"Със серифи"</string>
     <string name="sub_font_mono">"Равноширок"</string>
     <string name="sub_font_import">"Импортиране от телефона"</string>
-    <string name="sub_font_import_desc">"Добавете шрифт .ttf или .otf до 10 MB. Импортираните шрифтове остават на този телевизор."</string>
+    <string name="sub_font_import_desc">"Добавете шрифт .ttf или .otf до 10 MB. Импортираните шрифтове остават на това устройство."</string>
     <string name="sub_font_import_qr">"Сканирайте с телефона, за да добавите шрифт .ttf или .otf"</string>
     <string name="sub_font_missing">"Шрифтът не е наличен на това устройство. Използва се шрифтът по подразбиране."</string>
     <string name="sub_font_remove">"Премахване на %1$s"</string>
@@ -3135,7 +3140,6 @@
         <item quantity="one">"%d епизод"</item>
         <item quantity="other">"%d епизода"</item>
     </plurals>
-    <string name="library_empty_title">"Няма елементи за показване"</string>
     <string name="library_empty_local_hint">"Променете филтрите или започнете да запазвате любими, за да ги виждате тук"</string>
     <string name="library_empty_trakt_hint">"Променете филтрите или използвайте + в подробностите, за да добавяте в списъка за гледане или в списъци"</string>
     <string name="library_empty_simkl_hint">"Променете филтрите или използвайте + в подробностите, за да добавяте в статус на Simkl"</string>
@@ -3240,14 +3244,14 @@
     <string name="debrid_stream_min_quality_title">"Минимално качество"</string>
     <string name="player_mark_link_not_working">"Отбелязване като мъртва връзка"</string>
     <string name="player_mark_dead_title">"Отбелязване като мъртва връзка?"</string>
-    <string name="player_mark_dead_message">"Връзката ще бъде отбелязана като мъртва на този телевизор. Изчезва от списъка с източници и автоматичното пускане на най-доброто качество вече ще я прескача. Това не може да се отмени на този телевизор."</string>
+    <string name="player_mark_dead_message">"Връзката ще бъде отбелязана като мъртва на това устройство. Изчезва от списъка с източници и автоматичното пускане на най-доброто качество вече ще я прескача. Това не може да се отмени на това устройство."</string>
     <string name="player_mark_dead_confirm">"Отбелязване"</string>
     <string name="dead_link_title">"Тази връзка не работи"</string>
     <string name="dead_link_body">"Видеото е много по-кратко, отколкото трябва да е заглавието, така че изглежда като заместител. Няма да се избира отново."</string>
     <string name="dead_link_play_next_best">"Следващото най-добро"</string>
     <string name="dead_link_keep_watching">"Гледай още"</string>
     <string name="stream_play_best">Най-добър източник  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Избрано за този телевизор: възпроизвежда %1$s</string>
+    <string name="stream_picked_for_tv">Избрано за това устройство: възпроизвежда %1$s</string>
     <string name="stream_picked_speed">%1$s · интернет около %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">до 1080p</string>
     <string name="stream_picked_and">%1$s и %2$s</string>
@@ -3259,8 +3263,6 @@
     <string name="cw_dialog_not_today_desc">Утре пак ще е на началния екран.</string>
     <string name="search_still_searching">Все още се търси…</string>
     <string name="search_looking_on_demand">Преглеждат се вашите филми и сериали On Demand</string>
-    <string name="auth_qr_or">или</string>
-    <string name="auth_qr_sign_in_link">Вход с връзка</string>
     <string name="player_no_previous_video">Няма предишно видео</string>
     <string name="player_no_next_video">Няма следващо видео</string>
     <string name="setup_adb_connect_intro">Използвайте адреса и кода за сдвояване от Опции за програмисти → Отстраняване на грешки през Wi-Fi → Сдвояване на устройство с код за сдвояване, а после се свържете с адреса от главния екран на Отстраняване на грешки през Wi-Fi (портът е различен). Заменете PORT по-долу с този порт за връзка.</string>
@@ -3274,4 +3276,8 @@
     <string name="subtitle_on">Вкл.</string>
     <string name="livetv_guide_filter_unknown_help">Включете „Включване на непознати езици“ във филтрите на каналите, за да се виждат потоци без етикет за език.</string>
     <string name="settings_integrations_subtitle">Вашите акаунти за проследяване и услугите, с които Nuvio работи</string>
+    <string name="playback_recognize_openings">Разпознаване на начални надписи по звук</string>
+    <string name="playback_recognize_openings_sub">Намира началото по музиката му във файла, който гледате, като сравнява епизодите от сезона помежду им и с отворената база nuvio-openings в GitHub. Звукът никога не напуска това устройство.</string>
+    <string name="playback_share_openings">Споделяне на намерените начала</string>
+    <string name="playback_share_openings_sub">Изпраща времената и отпечатъка на началото към тази публична база, заедно с епизода и размера, дължината и хешираното име на файла. Нищо за вас или добавките ви.</string>
 </resources>

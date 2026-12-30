@@ -84,6 +84,7 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
                                 )
                             }
                         }
+                        matchFieldRateForInterlacedTrack(format)
                     }
                     // Extract video codec, resolution, and bitrate for stream info
                     currentVideoCodec = CustomDefaultTrackNameProvider.resolveCodecName(format.sampleMimeType, format.codecs)
@@ -98,7 +99,7 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
                     val isSelected = trackGroup.isTrackSelected(i)
                     if (isSelected) selectedAudioIndex = audioTracks.size
 
-                    val codecName = CustomDefaultTrackNameProvider.formatNameFromMime(format.sampleMimeType)
+                    val codecName = CustomDefaultTrackNameProvider.formatAudioCodecName(format)
                     val channelLayout = CustomDefaultTrackNameProvider.getChannelLayoutName(
                         format.channelCount
                     )
@@ -315,7 +316,8 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
         audioTracks = audioTracks,
         subtitleTracks = subtitleTracks
     )
-    applyLosslessAudioDefaultIfUnset(audioTracks)
+    applyNuTubeAudioPreferenceIfUnset(tracks, audioTracks)
+    applyLosslessAudioDefaultIfUnset(tracks, audioTracks)
     if (currentStreamHasVideoTrack) {
         maybeScheduleFirstFrameWatchdog()
     } else {
@@ -505,7 +507,7 @@ internal fun PlayerRuntimeController.applyPersistedTrackPreference(
     val subtitlesOffInSettings =
         _uiState.value.subtitleStyle.preferredLanguage.trim().equals("none", ignoreCase = true)
     val dropRememberedSubtitle = switchPending == null && !isUserExplicitSubtitleSelection &&
-        (subtitlesOffInSettings ||
+        ((subtitlesOffInSettings && subtitleMemory()?.on != true) ||
             (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId) &&
                 !com.nuvio.tv.youtube.YouTubeSettings.autoSubtitles(context)))
     val pendingCandidate = (switchPending?.preference ?: persistedTrackPreference)?.let { preference ->
@@ -793,5 +795,38 @@ internal fun PlayerRuntimeController.applyPersistedTrackPreference(
                     "remainingSubtitle=${describeRememberedSubtitleForSwitchTrace(normalizedPending?.subtitle)}"
         )
         persistedTrackPreference = normalizedPending
+    }
+}
+
+/**
+ * Updates the selected audio track label and open stream info when a late extractor sample
+ * refinement upgrades the active format (for example E-AC-3 to E-AC-3 JOC / Dolby Atmos).
+ */
+@UnstableApi
+internal fun PlayerRuntimeController.refreshSelectedAudioTrackFormat(format: Format) {
+    val refinedCodec = CustomDefaultTrackNameProvider.formatAudioCodecName(format) ?: return
+    val channelLayout = CustomDefaultTrackNameProvider.getChannelLayoutName(format.channelCount)
+    val langDisplay = format.language?.takeIf { it != "und" }?.let(::languageCodeToName)
+    var changed = false
+    _uiState.update { state ->
+        val selectedIndex = state.audioTracks.indexOfFirst { it.isSelected }
+            .takeIf { it >= 0 } ?: state.audioTracks.indexOfFirst { it.index == state.selectedAudioTrackIndex }
+        if (selectedIndex < 0) return@update state
+        val current = state.audioTracks[selectedIndex]
+        if (current.codec == refinedCodec) return@update state
+        changed = true
+        val baseName = format.label ?: langDisplay
+            ?: context.getString(com.nuvio.tv.R.string.player_track_audio_fallback, current.index + 1)
+        val suffix = listOfNotNull(refinedCodec, channelLayout).joinToString(" ")
+        val updatedName = if (suffix.isNotEmpty()) "$baseName ($suffix)" else baseName
+        val updatedTracks = state.audioTracks.toMutableList()
+        updatedTracks[selectedIndex] = current.copy(
+            name = updatedName,
+            codec = refinedCodec
+        )
+        state.copy(audioTracks = updatedTracks)
+    }
+    if (changed && _uiState.value.showStreamInfoOverlay) {
+        _uiState.update { it.copy(streamInfoData = buildStreamInfoData()) }
     }
 }

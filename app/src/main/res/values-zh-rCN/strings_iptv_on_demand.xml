@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">保存到 %1$s</string>
     <string name="iptv_od_saving_to_free">保存到 %1$s · 可用 %2$s</string>
     <string name="iptv_od_choose_dl_folder">选择下载文件夹</string>
-    <string name="iptv_od_no_downloads">暂无下载</string>
     <string name="iptv_od_no_downloads_folder">选择下载文件夹，然后从 On Demand 下载电影和剧集。</string>
     <string name="iptv_od_no_downloads_hint">从 On Demand 下载的电影和剧集会显示在这里。</string>
     <string name="iptv_od_more_waiting">队列中：%1$d</string>
@@ -103,11 +102,11 @@
     <string name="iptv_od_dl_folder">下载文件夹</string>
     <string name="iptv_od_dl_folder_hint">选择新电影和剧集的保存位置。</string>
     <string name="iptv_od_choose_folder">选择文件夹</string>
-    <string name="iptv_od_use_browse">请在此电视上使用“浏览驱动器”。</string>
-    <string name="iptv_od_no_picker">此电视没有文件夹选择器。</string>
+    <string name="iptv_od_use_browse">请在此设备上使用“浏览驱动器”。</string>
+    <string name="iptv_od_no_picker">此设备没有文件夹选择器。</string>
     <string name="iptv_od_browse_drives">浏览驱动器</string>
     <string name="iptv_od_browse_drives_hint">内部存储、SD 卡或 USB 驱动器</string>
-    <string name="iptv_od_no_file_settings">此电视未打开文件访问设置。</string>
+    <string name="iptv_od_no_file_settings">此设备未打开文件访问设置。</string>
     <string name="iptv_od_err_choose_episode">请选择要下载的一集。</string>
     <string name="iptv_od_err_episode_playlist">请从此播放列表中选择一集。</string>
     <string name="iptv_od_err_choose_folder">请先选择下载文件夹。</string>

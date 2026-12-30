@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Lejátszás először On Demandból"</string>
+    <string name="on_demand_first_sub">"A lejátszás a szolgáltatód példányát indítja, ha megvan neki a cím, a többi forrás a tartalék. Ha az automatikus streamválasztás Kézi, Legjobb minőségre állítja."</string>
+</resources>

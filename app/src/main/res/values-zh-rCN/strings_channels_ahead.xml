@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">快速换台</string>
+    <string name="live_tv_channels_ahead_sub">换台后,下一个频道会在后台打开半分钟,让下次换台更快:1 为您换台方向上的频道,2 为上下两个频道。只使用套餐中空闲的连接(至少需要 2 个),并会消耗更多流量。开启“%1$s”时无效。如果播放列表无法得知有多少空闲连接,则按您的选择执行。</string>
+</resources>

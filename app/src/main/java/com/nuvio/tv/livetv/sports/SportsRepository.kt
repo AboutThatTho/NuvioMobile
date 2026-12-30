@@ -46,6 +46,7 @@ import javax.inject.Singleton
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.livetv.data.isSmallLiveTvHeap
+import com.nuvio.tv.livetv.data.sportsStillNeeded
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 /**
@@ -107,8 +108,8 @@ class SportsRepository @Inject constructor(
 
     // Sports on/off is chosen per profile (Settings → Sidebar): the shared settings
     // carry the first profile's choice, and each other profile's own choice sits on top.
-    val settings: StateFlow<SportsSettings> = combine(prefs.sportsSettingsJson, prefs.sportsShowInSidebar) { json, flag ->
-        SportsSettings.fromJson(json).let { if (flag == null) it else it.copy(showInSidebar = flag) }
+    val settings: StateFlow<SportsSettings> = combine(prefs.sportsSettingsJson, prefs.sportsShowInSidebar, prefs.sportsStillNeeded) { json, flag, needed ->
+        SportsSettings.fromJson(json).let { it.copy(showInSidebar = flag ?: it.showInSidebar, stillNeeded = needed) }
     }.stateIn(scope, SharingStarted.Eagerly, SportsSettings())
 
     private val savedFollows = prefs.sportsMineJson.map { SportsFollows.fromJson(it) }
@@ -182,6 +183,9 @@ class SportsRepository @Inject constructor(
         SportsCatalog.all.filter(SportsEventListings::hasSourceChoice).mapTo(HashSet()) { it.id }.toSet()
     )
     val listingSourceLeagues: StateFlow<Set<String>> = _listingSourceLeagues.asStateFlow()
+    /** Goes up each time the leagues that come with the data ([SportsCatalog.extra]) are read, for screens listing every league. */
+    internal val _extraVersion = MutableStateFlow(0)
+    val extraVersion: StateFlow<Int> = _extraVersion.asStateFlow()
 
     /**
      * Some guide/fixture cards are replaced before `known`. Restore only an explicitly chosen
@@ -229,6 +233,13 @@ class SportsRepository @Inject constructor(
         TeamColors.paintAll(listed)
     }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
+    /** The games' betting lines (Point Spread). */
+    private val spreadStore = SportsSpreadStore(scope, File(sportsDir, "spreads.json")) { game ->
+        val league = SportsCatalog.league(game.leagueId)
+        val id = game.espnId
+        if (league == null || id == null) null else feeds.gameOdds(league, id)?.let { SportsSpreads.readOdds(it, game) }
+    }
+
     /** The artwork key typed in Sports settings reaches the poster lookups (see [SportsPosters]). */
     init {
         SportsPosters.setUserKey(settings.value.tsdbKey)
@@ -236,6 +247,9 @@ class SportsRepository @Inject constructor(
         // The match card design and the logo provider reach the drawing code the same way.
         SportsLookPrefs.cardDesign = settings.value.cardDesign
         SportsLookPrefs.logoProvider = settings.value.logoProvider
+        SportsLookPrefs.showSpread = settings.value.showSpread
+        scope.launch { settings.map { it.showSpread }.distinctUntilChanged().collect { SportsLookPrefs.showSpread = it } }
+        scope.launch(Dispatchers.IO) { spreadStore.run() }
         scope.launch { settings.map { it.cardDesign }.distinctUntilChanged().collect { SportsLookPrefs.cardDesign = it } }
         scope.launch {
             settings.map { it.logoProvider }.distinctUntilChanged().collect {
@@ -277,7 +291,7 @@ class SportsRepository @Inject constructor(
      * non-league seasons. A game in both counts once (the fresher copy, from the page's days).
      */
     /** Moves on every minute, so games that are over by the clock stop showing as live without new data. */
-    private val minuteTick: StateFlow<Long> = flow { while (true) { emit(System.currentTimeMillis() / 60_000L); delay(60_000L); com.nuvio.tv.core.launcher.LauncherInFront.await() } }
+    private val minuteTick: StateFlow<Long> = flow { while (true) { emit(System.currentTimeMillis() / 60_000L); delay(60_000L); com.nuvio.tv.core.launcher.LauncherInFront.await(); com.nuvio.tv.livetv.data.BackgroundWork.awaitOnDemandIdle() } }
         .stateIn(scope, SharingStarted.Eagerly, System.currentTimeMillis() / 60_000L)
 
     private class KnownInputs(val ev: List<SportsEvent>, val extra: List<SportsEvent>)
@@ -350,7 +364,15 @@ class SportsRepository @Inject constructor(
     internal val matchSaveLock = Mutex()
     @Volatile internal var initialMatchesRead = false
     internal var channelEdits = 0L
-    internal val _addonLive = MutableStateFlow<Map<String, List<ChannelMatch>>>(emptyMap())
+    /** Channels found for a live game whose guide has had something else on for a while, by game (see [rebuildLiveScores]). */
+    internal val _movedOn = MutableStateFlow<Map<String, Set<String>>>(emptyMap())
+    /** Streams your sports add-ons gave for games, by profile and then event id. */
+    internal val savedAddonLive = MutableStateFlow<Map<Int, Map<String, SportsAddonRetry.Saved>>>(emptyMap())
+    /** The same for the profile in use, by event id. */
+    internal val _addonLive: StateFlow<Map<String, List<ChannelMatch>>> =
+        combine(savedAddonLive, prefs.activeProfileId) { all, profile -> all[profile].orEmpty().mapValues { it.value.streams } }
+            .distinctUntilChanged().stateIn(scope, SharingStarted.Eagerly, emptyMap())
+    internal val addonLooks = SportsAddonLooks(scope)
 
     /** Your channel order (Live TV › Playback › Backups & Game Channels), as Sports uses it. */
     val channelOrder: StateFlow<SportsChannelSort> = prefs.settings.map { SportsChannelSort.from(it) }
@@ -370,8 +392,9 @@ class SportsRepository @Inject constructor(
      * channels moved up. That's done here, on what's already matched, so changing the region
      * never searches the guide again (with no region chosen this is the list as it was).
      */
-    internal val visiblePlaylistMatches = combine(_matches, titleExclusions) { existing, exclusions -> exclusions.visibleMatches(existing) }
-        .stateIn(scope, SharingStarted.Eagerly, emptyMap())
+    internal val visiblePlaylistMatches = combine(_matches, titleExclusions, _movedOn) { existing, exclusions, movedOn ->
+        exclusions.visibleMatches(existing).withMovedOn(movedOn)
+    }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
     val matches: StateFlow<Map<String, List<ChannelMatch>>> = combine(
         visiblePlaylistMatches,
         settings.map { it.channelRegion }.distinctUntilChanged(),
@@ -380,7 +403,7 @@ class SportsRepository @Inject constructor(
     ) { visible, region, sort, addon ->
         if (sort.enabled) return@combine rankGameMatches(visible, region, sort, addon)
         lastRankedMatches = null
-        val m = if (region.isBlank()) visible else visible.mapValues { (_, list) -> ChannelRegions.regionFirst(list, region) }
+        val m = if (region.isBlank()) visible else visible.mapValues { (_, list) -> ChannelRegions.regionFirst(list, region).doubtfulLast() }
         // Streams from your sports addons (HighFly…) go after your own channels.
         if (addon.isEmpty()) m else {
             val out = HashMap(m)
@@ -494,6 +517,7 @@ class SportsRepository @Inject constructor(
         // the next one showing it (wherever the game was started from: here, the Calendar, a
         // reminder, the guide).
         playback.gameFailover = ::nextChannelForGame
+        playback.renewGameStream = ::renewAddonStream
         playback.onBackupSwitched = { failed -> probeHistory.recordBackup(prefs.currentProfile, failed) }
         watchDelayedScores()
         // A game picked to watch, or streams found in your sports add-ons: the player's score,
@@ -569,6 +593,7 @@ class SportsRepository @Inject constructor(
             }
         }
         scope.launch {
+            awaitPageInUse()
             // Reading the saved scores is a lot of work at start-up: low priority, so the screen
             // and the video come first.
             val t0 = System.currentTimeMillis()
@@ -609,7 +634,12 @@ class SportsRepository @Inject constructor(
             awaitFirstRound()
             runCatching { updateLoop() }.onFailure { Log.w(TAG, "Sports updates stopped", it) }
         }
-        scope.launch { matchLoop() }
+        scope.launch { awaitPageInUse(); matchLoop() }
+        scope.launch {
+            settings.map { it.inUse }.distinctUntilChanged().collect { on ->
+                if (!on) matcher.releaseIndexes() else if (matchMissed) kickMatch("Sports switched on")
+            }
+        }
     }
 
     internal val otherLeaguesWanted = MutableStateFlow(false)
@@ -647,6 +677,10 @@ class SportsRepository @Inject constructor(
 
     /** When a league's games were last looked at (they may not have changed, so weren't replaced). */
     internal val checkedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    /** When a league's scores were last really read, changed or not ([checkedAt] also moves when a league is passed over). */
+    internal val scoresReadAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    /** Leagues whose last change came from an old copy: their delayed scores raise no alert until then (see [SportsAlertAge]). */
+    internal val alertsQuietUntil = java.util.concurrent.ConcurrentHashMap<String, Long>()
     /** When each league last had all its days read (see [SportsFetchPlan]). */
     internal val fullAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
     /** A short fingerprint of the last answer per league: the same answer isn't read or saved again. */

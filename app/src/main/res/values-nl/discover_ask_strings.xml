@@ -96,7 +96,7 @@
     <string name="discover_ai_groq_line">Heel snel, gratis om te beginnen, minder precieze tips</string>
     <string name="discover_ai_chatgpt_line">GPT. Betalen per gebruik, heel goedkoop, de beste tips</string>
     <string name="discover_ai_claude_line">Anthropic. Betalen per gebruik</string>
-    <string name="discover_ai_stored_lead">“Ontdekken” gebruikt je eigen sleutel. Die blijft versleuteld op deze box en wordt niet gesynchroniseerd met je account.</string>
+    <string name="discover_ai_stored_lead">“Ontdekken” gebruikt je eigen sleutel. Die blijft versleuteld op dit apparaat en wordt niet gesynchroniseerd met je account.</string>
     <string name="discover_ai_add_title">Je %1$s-sleutel toevoegen of wijzigen</string>
     <string name="discover_ai_step_1">Scan dit met je telefoon</string>
     <string name="discover_ai_step_2">Volg de link om een sleutel te krijgen</string>

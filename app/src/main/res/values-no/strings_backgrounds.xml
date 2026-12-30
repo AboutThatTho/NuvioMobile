@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Bakgrunnsmodus</string>
+    <string name="layout_background_mode_sub">Velg hvordan bildet farger siden bak det.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">Temaets egen bakgrunn.</string>
+    <string name="layout_background_mode_cinematic">Filmatisk</string>
+    <string name="layout_background_mode_cinematic_desc">En myk, uskarp versjon av bildet fyller siden.</string>
+    <string name="layout_background_mode_dominant_color">Dominerende farge</string>
+    <string name="layout_background_mode_dominant_color_desc">Siden får bildets hovedfarge.</string>
+    <string name="layout_modern_sidebar_glass_sub">Velg hvordan sidefeltet ser ut over siden.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Heldekkende, uten uskarphet.</string>
+    <string name="layout_modern_sidebar_glass_dark">Mørkt glass</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Gjør siden bak sidefeltet uskarp og mørkere.</string>
+    <string name="layout_modern_sidebar_glass_light">Lyst glass</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Lysere glass som viser mer av siden.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Bakgrunn på Hjem</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Bakgrunn på tittelsiden</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Sidefeltets glass</string>
+</resources>

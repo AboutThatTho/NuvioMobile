@@ -31,9 +31,12 @@ internal fun YouTubeItemMenuDialog(
     onTogglePinned: () -> Unit,
     onDeletePlaylist: () -> Unit,
     onNotInterested: () -> Unit,
+    onRemoveFromHistory: () -> Unit,
     onBlockChannel: () -> Unit,
     onRemoveFromPlaylist: () -> Unit,
     onDownload: () -> Unit,
+    /** On a phone; a TV has them in the player. */
+    onComments: (() -> Unit)? = null,
     /** On Home: the card's row, which the menu can hide (NuTubePins.kt). */
     rowTitle: String? = null,
     onHideRow: () -> Unit = {}
@@ -110,6 +113,8 @@ internal fun YouTubeItemMenuDialog(
                 )
                 if (isChannel) NuvioMenuRow(stringResource(R.string.nutube_open_channel), onClick = onOpenItem)
                 NuTubeQueueRows(menu.item, onDone = onClose)
+                // A live video has its chat instead.
+                if (isVideo && !menu.item.isLive) onComments?.let { NuvioMenuRow(stringResource(R.string.nutube_label_comments), onClick = it) }
                 if (menu.item.kind == YtKind.PLAYLIST) {
                     NuvioMenuRow(stringResource(R.string.nutube_open_playlist), onClick = onOpenItem)
                     NuvioMenuRow(
@@ -161,7 +166,9 @@ internal fun YouTubeItemMenuDialog(
                 if (isVideo && menu.playlistId != null && menu.signedIn) {
                     NuvioMenuRow(stringResource(R.string.nutube_remove_from_this_playlist), onClick = onRemoveFromPlaylist, enabled = !menu.busy)
                 }
-                if (isVideo) {
+                if (isVideo && menu.onHistory) {
+                    NuvioMenuRow(stringResource(R.string.nutube_remove_from_history), onClick = onRemoveFromHistory, enabled = !menu.busy)
+                } else if (isVideo) {
                     NuvioMenuRow(stringResource(R.string.nutube_not_interested), onClick = onNotInterested, enabled = !menu.busy)
                 }
                 if (rowTitle != null) {

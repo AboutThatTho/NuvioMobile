@@ -90,7 +90,14 @@ data class ListSlot(
 }
 
 /** Where a channel is in its list: the next item, and the episodes it has already played. */
-data class ListChannelState(val cursor: Int = 0, val played: Set<String> = emptySet())
+data class ListChannelState(
+    val cursor: Int = 0,
+    val played: Set<String> = emptySet(),
+    /** When this schedule was begun and last changed, and the device that carries it on (see ListChannelSharing). */
+    val since: Long = 0L,
+    val changedAt: Long = 0L,
+    val keeper: String = "",
+)
 
 /** Saves list channels, their schedule and state for one profile. Small JSON in preferences. */
 internal class ListChannelStore(context: Context, profileId: Int) {
@@ -131,6 +138,9 @@ internal class ListChannelStore(context: Context, profileId: Int) {
         ListChannelState(
             cursor = json.optInt("cursor", 0),
             played = played?.let { array -> (0 until array.length()).map(array::getString).toSet() }.orEmpty(),
+            since = json.optLong("since"),
+            changedAt = json.optLong("changed"),
+            keeper = json.optString("keeper"),
         )
     }.getOrDefault(ListChannelState())
 
@@ -138,12 +148,32 @@ internal class ListChannelStore(context: Context, profileId: Int) {
         val array = JSONArray()
         slots.forEach { array.put(it.toJson()) }
         val stateJson = JSONObject().put("cursor", state.cursor).put("played", JSONArray(state.played.toList().takeLast(MAX_PLAYED)))
+            .put("since", state.since).put("changed", state.changedAt).put("keeper", state.keeper)
         prefs.edit().putString(KEY_SLOTS + channelId, array.toString()).putString(KEY_STATE + channelId, stateJson.toString()).apply()
     }
 
     fun delete(channelId: String) {
         prefs.edit().remove(KEY_SLOTS + channelId).remove(KEY_STATE + channelId).apply()
     }
+
+    /** This device's name among the ones that share schedules: random, and only used for that. */
+    val deviceName: String by lazy {
+        prefs.getString(KEY_DEVICE, null) ?: java.util.UUID.randomUUID().toString().take(8).also { prefs.edit().putString(KEY_DEVICE, it).apply() }
+    }
+
+    /** The release (binge group) each show last played from, so its next episode comes from the same one. */
+    fun release(itemId: String): String? = releases().optString(itemId).ifBlank { null }
+
+    fun saveRelease(itemId: String, group: String) {
+        val all = releases()
+        if (all.optString(itemId) == group) return
+        all.remove(itemId)
+        all.put(itemId, group)
+        while (all.length() > MAX_RELEASES) all.remove(all.keys().next())
+        prefs.edit().putString(KEY_RELEASES, all.toString()).apply()
+    }
+
+    private fun releases(): JSONObject = runCatching { JSONObject(prefs.getString(KEY_RELEASES, "{}").orEmpty()) }.getOrDefault(JSONObject())
 
     private fun ListChannel.toJson() = JSONObject()
         .put("id", id).put("name", name).put("seed", seed)
@@ -170,36 +200,39 @@ internal class ListChannelStore(context: Context, profileId: Int) {
         else -> null
     }
 
-    private fun ListSlot.toJson() = JSONObject()
-        .put("item", itemId).put("type", itemType).put("video", videoId)
-        .apply {
-            season?.let { put("s", it) }
-            episode?.let { put("e", it) }
-            description?.let { put("d", it) }
-            image?.let { put("i", it) }
-        }
-        .put("title", title).put("start", startMs).put("end", endMs)
-
-    private fun JSONObject.toSlot(): ListSlot? {
-        val video = optString("video").ifBlank { return null }
-        return ListSlot(
-            itemId = optString("item"),
-            itemType = optString("type", "movie"),
-            videoId = video,
-            season = if (has("s")) optInt("s") else null,
-            episode = if (has("e")) optInt("e") else null,
-            title = optString("title"),
-            description = optString("d").ifBlank { null },
-            image = optString("i").ifBlank { null },
-            startMs = optLong("start"),
-            endMs = optLong("end"),
-        )
-    }
-
     private companion object {
         const val KEY_CHANNELS = "channels"
         const val KEY_SLOTS = "slots_"
         const val KEY_STATE = "state_"
+        const val KEY_DEVICE = "device"
+        const val KEY_RELEASES = "releases"
         const val MAX_PLAYED = 400
+        const val MAX_RELEASES = 200
     }
+}
+
+internal fun ListSlot.toJson() = JSONObject()
+    .put("item", itemId).put("type", itemType).put("video", videoId)
+    .apply {
+        season?.let { put("s", it) }
+        episode?.let { put("e", it) }
+        description?.let { put("d", it) }
+        image?.let { put("i", it) }
+    }
+    .put("title", title).put("start", startMs).put("end", endMs)
+
+internal fun JSONObject.toSlot(): ListSlot? {
+    val video = optString("video").ifBlank { return null }
+    return ListSlot(
+        itemId = optString("item"),
+        itemType = optString("type", "movie"),
+        videoId = video,
+        season = if (has("s")) optInt("s") else null,
+        episode = if (has("e")) optInt("e") else null,
+        title = optString("title"),
+        description = optString("d").ifBlank { null },
+        image = optString("i").ifBlank { null },
+        startMs = optLong("start"),
+        endMs = optLong("end"),
+    )
 }

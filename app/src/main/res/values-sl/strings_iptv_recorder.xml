@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">Ime je bilo shranjeno v omrežni mapi, tukaj pa ga ni bilo mogoče posodobiti. Znova odprite Posnetke</string>
     <string name="iptv_drive_folder_save_downloads">Prenose shranjuj sem</string>
     <string name="iptv_drive_folder_pick_for_downloads">Izberite pogon in mapo za prenose.</string>
+    <string name="iptv_rec_schedule_save_failed">Urnika snemanja ni bilo mogoče shraniti. Preverite prostor za shranjevanje in poskusite znova.</string>
+    <string name="iptv_rec_schedule_saving">Shranjevanje urnika snemanja…</string>
 </resources>

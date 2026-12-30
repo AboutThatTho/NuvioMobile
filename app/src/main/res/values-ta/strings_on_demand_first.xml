@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"முதலில் On Demand இலிருந்து இயக்கு"</string>
+    <string name="on_demand_first_sub">"உங்கள் வழங்குநரிடம் தலைப்பு இருந்தால் அவரது நகல் இயங்கும்; மற்ற மூலங்கள் மாற்றாக இருக்கும். தானியங்கு ஸ்ட்ரீம் தேர்வு கைமுறையில் இருந்தால், இது சிறந்த தரத்திற்கு மாற்றும்."</string>
+</resources>

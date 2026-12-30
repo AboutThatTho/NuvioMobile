@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.collection
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.CatalogRow
@@ -76,15 +77,17 @@ internal fun FolderDetailViewModel.loadFolder() {
         val modernPosterLabelsEnabled = layoutPreferenceDataStore.modernPosterLabelsEnabled.first()
         val catalogAddonNameEnabled = layoutPreferenceDataStore.catalogAddonNameEnabled.first()
         val catalogTypeSuffixEnabled = layoutPreferenceDataStore.catalogTypeSuffixEnabled.first()
+        val collectionItemPreviewEnabled = layoutPreferenceDataStore.collectionItemPreviewEnabled.first()
         val hideUnreleasedContent = layoutPreferenceDataStore.hideUnreleasedContent.first()
         val showFullReleaseDate = layoutPreferenceDataStore.showFullReleaseDate.first()
         val modernLandscapePosters = layoutPreferenceDataStore.modernLandscapePostersEnabled.first()
         val modernFullScreenBackdrop = layoutPreferenceDataStore.modernHeroFullScreenBackdropEnabled.first()
+        val homeBackgroundMode = layoutPreferenceDataStore.homeBackgroundMode.first()
         val alwaysShowLandscapeClearlogo = layoutPreferenceDataStore.alwaysShowLandscapeClearlogo.first()
         val heroDescriptionAutoScrollEnabled = layoutPreferenceDataStore.heroDescriptionAutoScrollEnabled.first()
-        val focusedPosterBackdropExpandEnabled = layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.unlessPerformanceMode().first()
+        val focusedPosterBackdropExpandEnabled = layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.unlessPerformanceMode(PerformanceMode.Effect.EXPAND_POSTERS).first()
         val focusedPosterBackdropExpandDelaySeconds = layoutPreferenceDataStore.focusedPosterBackdropExpandDelaySeconds.first()
-        val focusedPosterBackdropTrailerEnabled = layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.unlessPerformanceMode().first()
+        val focusedPosterBackdropTrailerEnabled = layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.unlessPerformanceMode(PerformanceMode.Effect.HOME_TRAILERS).first()
         val focusedPosterBackdropTrailerMuted = layoutPreferenceDataStore.focusedPosterBackdropTrailerMuted.first()
         val focusedPosterBackdropTrailerPlaybackTarget =
             layoutPreferenceDataStore.focusedPosterBackdropTrailerPlaybackTarget.first()
@@ -178,10 +181,12 @@ internal fun FolderDetailViewModel.loadFolder() {
                 modernPosterLabelsEnabled = modernPosterLabelsEnabled,
                 catalogAddonNameEnabled = catalogAddonNameEnabled,
                 catalogTypeSuffixEnabled = catalogTypeSuffixEnabled,
+                collectionItemPreviewEnabled = collectionItemPreviewEnabled,
                 hideUnreleasedContent = hideUnreleasedContent,
                 showFullReleaseDate = showFullReleaseDate,
                 modernLandscapePostersEnabled = modernLandscapePosters,
                 modernHeroFullScreenBackdropEnabled = modernFullScreenBackdrop,
+                homeBackgroundMode = homeBackgroundMode,
                 alwaysShowLandscapeClearlogo = alwaysShowLandscapeClearlogo,
                 heroDescriptionAutoScrollEnabled = heroDescriptionAutoScrollEnabled,
                 focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,

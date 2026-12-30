@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Záložné kanály</string>
+    <string name="own_backups_hint">Pridajte vlastné alebo odstráňte nesprávnu zhodu</string>
+    <string name="own_backups_add">Pridať záložný kanál</string>
+    <string name="own_backups_added">Pridané vami</string>
+    <string name="own_backups_automatic">Nájdené podľa názvu</string>
+    <string name="own_backups_not_same">Nie je to ten istý kanál</string>
+    <string name="own_backups_remove">Vyberte na odstránenie</string>
+    <string name="own_backups_wrong">Vyberte, ak to nie je ten istý kanál</string>
+    <string name="own_backups_restore">Vyberte na opätovné použitie</string>
+    <string name="own_backups_search_hint">Názov kanála, skupina alebo playlist</string>
+    <string name="own_backups_looking">Hľadajú sa najbližšie názvy…</string>
+    <string name="own_backups_none">Nenašli sa žiadne kanály</string>
+</resources>

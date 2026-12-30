@@ -44,6 +44,7 @@ internal fun PlayerRuntimeController.preloadNextEpisodeSources() {
         // The plugin-only modes continue a plugin series. After an addon stream they would
         // narrow the search and keep it from being reused by the episode picker.
         val continuingPlugin = scraperIdFromPluginBingeGroup(currentStreamBingeGroup) != null
+        var found = emptyList<AddonStreams>()
         streamRepository.getStreamsFromAllAddons(
             type = type,
             videoId = nextVideo.id,
@@ -53,7 +54,9 @@ internal fun PlayerRuntimeController.preloadNextEpisodeSources() {
             preferredPluginOnly = continuingPlugin,
             continuePluginOnly = continuingPlugin,
             contentId = contentId
-        ).collect { /* results cached by StreamSearchSessionCache */ }
+        ).collect { result -> if (result is NetworkResult.Success) found = result.data } // also cached by StreamSearchSessionCache
+        // Fork: its source, link and first seconds too.
+        readyNextEpisode(nextVideo, found.withoutAddonsWhenContinuingPlugin(currentStreamBingeGroup))
     }
 }
 
@@ -230,6 +233,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
 
             fun tryBingeGroupOnly(data: List<AddonStreams>): Stream? {
                 if (currentStreamBingeGroup == null || !playerSettings.streamAutoPlayPreferBingeGroupForNextEpisode) return null
+                com.nuvio.tv.livetv.ondemand.OnDemandFirst.pick(data, playerSettings)?.let { return it }
                 val orderedStreams = StreamAutoPlaySelector.orderAddonStreams(
                     data.withoutAddonsWhenContinuingPlugin(currentStreamBingeGroup),
                     sourceOrder,
@@ -311,7 +315,7 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
 
             // A filename match from another addon must not beat the watched addon.
             fun tryFinalSelect(data: List<AddonStreams>): Stream? =
-                tryWatchedAddon(data) ?: tryFilenameOnly(data) ?: trySelectStream(data)
+                com.nuvio.tv.livetv.ondemand.OnDemandFirst.pick(data, playerSettings) ?: tryWatchedAddon(data) ?: tryFilenameOnly(data) ?: trySelectStream(data)
 
             fun selectFromResults() {
                 if (autoSelectTriggered) return

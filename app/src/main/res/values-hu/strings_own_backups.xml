@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Tartalék csatornák</string>
+    <string name="own_backups_hint">Adj hozzá sajátot, vagy vegyél ki egy téves találatot</string>
+    <string name="own_backups_add">Tartalék csatorna hozzáadása</string>
+    <string name="own_backups_added">Általad hozzáadott</string>
+    <string name="own_backups_automatic">Név alapján talált</string>
+    <string name="own_backups_not_same">Nem ugyanaz a csatorna</string>
+    <string name="own_backups_remove">Válaszd ki az eltávolításhoz</string>
+    <string name="own_backups_wrong">Válaszd ki, ha nem ugyanaz a csatorna</string>
+    <string name="own_backups_restore">Válaszd ki az ismételt használathoz</string>
+    <string name="own_backups_search_hint">Csatornanév, csoport vagy lista</string>
+    <string name="own_backups_looking">A legközelebbi nevek keresése…</string>
+    <string name="own_backups_none">Nem található csatorna</string>
+</resources>

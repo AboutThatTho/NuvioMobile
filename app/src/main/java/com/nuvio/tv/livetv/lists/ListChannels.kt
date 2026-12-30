@@ -9,29 +9,23 @@ import android.os.Looper
 import android.util.Log
 import android.widget.Toast
 import com.nuvio.tv.R
-import com.nuvio.tv.core.debrid.DebridMagnetBuilder
-import com.nuvio.tv.core.debrid.DebridProviders
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.network.NetworkResult
-import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.core.torrent.TorrentSettings
 import com.nuvio.tv.core.trakt.TraktPublicListSourceResolver
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.DebridSettingsDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
-import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.WatchedItemsPreferences
 import com.nuvio.tv.data.remote.api.TorboxApi
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
-import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Stream
-import com.nuvio.tv.domain.model.StreamDebridCacheState
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TraktCollectionSource
 import com.nuvio.tv.domain.model.Video
@@ -68,10 +62,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
-import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
-import okhttp3.RequestBody
-import okhttp3.RequestBody.Companion.toRequestBody
+import com.nuvio.tv.livetv.data.editListChannelSchedules
 import com.nuvio.tv.livetv.data.saveListChannelDefs
 
 @EntryPoint
@@ -120,18 +112,14 @@ internal object ListChannels {
     private const val TICK_MS = 60_000L
     private const val PENDING_TORRENT_MS = 3L * 60 * 1000
     private const val NETWORK_TIMEOUT_MS = 20_000L
-    private const val STREAMS_TIMEOUT_MS = 25_000L
     private const val TMDB_MISS_TTL_MS = 10L * 60 * 1000
     private const val DEFAULT_MOVIE_MIN = 100
     private const val DEFAULT_EPISODE_MIN = 45
     private const val MAX_BUILD_FAILURES = 6
-    private const val MAX_STREAM_ATTEMPTS = 3
-    private const val MAX_LIGHT_BYTES = 10_000_000_000L
-    private val HEAVY_MARKERS = Regex("""4320|2160|8k|\b4k\b|uhd|remux|dolby.?vision|\bdv\b|hdr10|\bhdr\b""")
-    private val SIZE_GB = Regex("""(\d+(?:[.,]\d+)?)\s?gb""")
-    /** How long tuning in waits for Torbox to download a title it did not have. */
-    private const val TORBOX_WAIT_MS = 60_000L
-    private const val TORBOX_POLL_MS = 3_000L
+    /** A channel is tuned in to with at least this much ahead; its schedule is carried on long before. */
+    private const val LEAST_AHEAD_MS = 3L * 60 * 60 * 1000
+    /** The next programme's link is looked for this long before it starts. */
+    private const val READY_AHEAD_MS = 4L * 60 * 1000
 
     // Background work (schedules, preparing ahead) must never take the app down.
     private val scope = CoroutineScope(
@@ -148,12 +136,13 @@ internal object ListChannels {
     @Volatile private var profileId = -1
     private var appContext: Context? = null
     private var tickJob: Job? = null
+    private val links = ListChannelLinks(scope, { appContext }, ::deps, { store }, { text, title -> toast(text, title) })
     private val poolCache = HashMap<String, Pair<Long, List<ListItem>>>()
     /** Channels whose programme was left early: the next resolve moves on from it rather than replaying it. */
     private val leftEarly = ConcurrentHashMap<String, Long>()
     /** The programme each channel was last opened on, for where in it playback starts. */
     private val opened = ConcurrentHashMap<String, ListSlot>()
-    /** Programmes already looked at ahead (by episode or film id), so each is looked at once. */
+    /** Programmes already looked at ahead (by episode or film id: for Torbox, and to have their link ready), so each is looked at once. */
     private val prepared: MutableSet<String> = ConcurrentHashMap.newKeySet()
     /** The peer-to-peer stream a list channel (by its link) last resolved to, played by the torrent engine. */
     private val torrents = ConcurrentHashMap<String, Stream>()
@@ -227,6 +216,8 @@ internal object ListChannels {
         slotsById = emptyMap()
         opened.clear()
         prepared.clear()
+        links.clear()
+        sharedSchedules = null
         torrents.clear()
         channelLocks.clear()
         pendingTorrentChannel = null
@@ -296,7 +287,65 @@ internal object ListChannels {
         val live = runCatching { deps().liveTvPreferences() }.getOrNull() ?: return
         defsJob?.cancel()
         defsJob = scope.launch {
+            launch { live.listChannelSchedules.collect { json -> followSharedSchedules(json) } }
             live.listChannelDefs.collect { json -> if (defsWrites.get() == 0) applySyncedDefinitions(json) }
+        }
+    }
+
+    /** The schedules this account's devices share, as this one last saw them; null until read. */
+    @Volatile private var sharedSchedules: Map<String, SharedSchedule>? = null
+
+    private fun scheduleOf(channel: ListChannel, slots: List<ListSlot>, state: ListChannelState, now: Long) = SharedSchedule(
+        source = ListChannelSharing.sourceOf(channel), since = state.since, changedAt = state.changedAt, keeper = state.keeper,
+        cursor = state.cursor, slots = ListChannelSharing.outline(slots, now),
+    )
+
+    /** Another device's schedule for a channel, where it is the one to keep, takes the place of the one here. */
+    private suspend fun followSharedSchedules(json: String) {
+        val shared = ListChannelSharing.parse(json).orEmpty()
+        sharedSchedules = shared
+        _channels.value.forEach { follow(it) }
+        onProgrammesChanged()
+    }
+
+    private suspend fun follow(channel: ListChannel) = mutex.withLock {
+        val theirs = sharedSchedules?.get(channel.id) ?: return@withLock
+        val saved = store ?: return@withLock
+        val now = System.currentTimeMillis()
+        if (theirs.source != ListChannelSharing.sourceOf(channel) || theirs.endsAt <= now) return@withLock
+        val slots = slotsById[channel.id] ?: saved.slots(channel.id)
+        val state = saved.state(channel.id)
+        val mine = scheduleOf(channel, slots, state, now)
+        if (state.since > 0L && ListChannelSharing.better(mine, theirs, now) === mine) return@withLock
+        val known = slots.associateBy { it.videoId }
+        val taken = slots.filter { it.endMs <= (theirs.slots.first().startMs) } +
+            theirs.slots.map { it.copy(description = known[it.videoId]?.description ?: it.description) }
+        saved.saveSchedule(
+            channel.id, taken,
+            // What it plays here counts as played, should this device have to carry the schedule on.
+            ListChannelState(theirs.cursor, state.played + theirs.slots.filter { it.episode != null }.map { it.videoId }, theirs.since, theirs.changedAt, theirs.keeper),
+        )
+        slotsById = slotsById + (channel.id to taken)
+    }
+
+    /** Hands on the schedules that changed here enough for the other devices to notice. */
+    private suspend fun shareSchedules(now: Long) {
+        val saved = store ?: return
+        val shared = sharedSchedules ?: return
+        val mine = _channels.value.mapNotNull { channel ->
+            val slots = slotsById[channel.id]?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            // From before schedules were shared: it counts from its first programme.
+            val state = saved.state(channel.id).let { old ->
+                if (old.since > 0L) old
+                else old.copy(since = slots.first().startMs, changedAt = now, keeper = saved.deviceName).also { saved.saveSchedule(channel.id, slots, it) }
+            }
+            scheduleOf(channel, slots, state, now).takeIf { ListChannelSharing.worthSharing(it, shared[channel.id], now) }?.let { channel.id to it }
+        }.toMap()
+        if (mine.isEmpty()) return
+        val channels = _channels.value.mapTo(HashSet()) { it.id }
+        deps().liveTvPreferences().editListChannelSchedules(profileId) { json ->
+            val before = ListChannelSharing.parse(json).orEmpty().filterKeys { it in channels }
+            ListChannelSharing.write(ListChannelSharing.combined(mine, before, now))
         }
     }
 
@@ -319,7 +368,8 @@ internal object ListChannels {
         _channels.value = list
         onChannelsChanged()
         scope.launch {
-            added.forEach { runCatching { extend(it, System.currentTimeMillis()) } }
+            // The other device's schedule first, where it sent one along: only without it does this one begin its own.
+            added.forEach { runCatching { follow(it); extend(it, System.currentTimeMillis()) } }
             onProgrammesChanged()
         }
     }
@@ -410,22 +460,14 @@ internal object ListChannels {
     fun reconcileDuration(channelUrl: String, actualMs: Long) {
         val id = listChannelIdOf(channelUrl)
         val opened0 = opened[id] ?: return
-        if (actualMs < 5 * 60_000L) return
-        val now = System.currentTimeMillis()
-        val newEnd = opened0.startMs + actualMs
-        if (kotlin.math.abs(newEnd - opened0.endMs) < 60_000L || newEnd < now + 20_000L) return
-        val delta = newEnd - opened0.endMs
-        val current = slotsById[id] ?: return
-        val updated = current.map { s ->
-            when {
-                s.startMs == opened0.startMs && s.videoId == opened0.videoId -> s.copy(endMs = newEnd)
-                s.startMs >= opened0.endMs -> s.copy(startMs = s.startMs + delta, endMs = s.endMs + delta)
-                else -> s
-            }
-        }
-        slotsById = slotsById + (id to updated)
-        opened[id] = opened0.copy(endMs = newEnd)
-        store?.let { it.saveSchedule(id, updated, it.state(id)) }
+        val updated = ListChannelTimeline.resized(slotsById[id] ?: return, opened0, actualMs, System.currentTimeMillis()) ?: return
+        opened[id] = updated.first { it.startMs == opened0.startMs && it.videoId == opened0.videoId }
+        saveTiming(id, updated)
+    }
+
+    private fun saveTiming(id: String, slots: List<ListSlot>) {
+        slotsById = slotsById + (id to slots)
+        store?.let { it.saveSchedule(id, slots, it.state(id).copy(changedAt = System.currentTimeMillis())) }
         onProgrammesChanged()
     }
 
@@ -437,30 +479,21 @@ internal object ListChannels {
     fun finishOpenedNow(channelUrl: String) {
         val id = listChannelIdOf(channelUrl)
         val opened0 = opened[id] ?: return
-        val now = System.currentTimeMillis()
-        val delta = now - opened0.endMs
-        if (delta >= 0L) return
-        val current = slotsById[id] ?: return
-        val updated = current.map { s ->
-            when {
-                s.startMs == opened0.startMs && s.videoId == opened0.videoId -> s.copy(endMs = now)
-                s.startMs >= opened0.endMs -> s.copy(startMs = s.startMs + delta, endMs = s.endMs + delta)
-                else -> s
-            }
-        }
-        slotsById = slotsById + (id to updated)
-        opened[id] = opened0.copy(endMs = now)
-        store?.let { it.saveSchedule(id, updated, it.state(id)) }
-        onProgrammesChanged()
+        saveTiming(id, ListChannelTimeline.finished(slotsById[id] ?: return, opened0, System.currentTimeMillis()) ?: return)
     }
 
     private suspend fun keepSchedulesCurrent() {
         val now = System.currentTimeMillis()
         scheduled().forEach { channel ->
+            follow(channel)
             val last = slotsById[channel.id]?.lastOrNull()?.endMs ?: 0L
-            if (last < now + HORIZON_MS / 2) {
+            // One device carries a shared schedule on; the others only when that one hasn't for hours.
+            val state = store?.state(channel.id)
+            val mine = state == null || state.keeper.isEmpty() || state.keeper == store?.deviceName
+            val ahead = if (mine) HORIZON_MS / 2 else HORIZON_MS / 4
+            if (last < now + ahead) {
                 try {
-                    extend(channel, now)
+                    extend(channel, now, ahead)
                 } catch (cancel: CancellationException) {
                     throw cancel
                 } catch (error: Exception) {
@@ -469,20 +502,20 @@ internal object ListChannels {
             }
         }
         onProgrammesChanged()
+        shareSchedules(now)
         prepareNext(now)
     }
 
     /**
-     * While a list channel is being watched, looks at the programme after the one on, so a title
-     * Torbox has to fetch is on its way before it starts. Nothing is prepared when nobody watches.
+     * While a list channel is being watched, looks at the programme after the one on: a title Torbox has to fetch is on its
+     * way well before it starts, and shortly before, its link is found, so it starts at once. Nothing when nobody watches.
      */
     private suspend fun prepareNext(now: Long) {
-        if (!ListChannelSettings.torboxDownloads(appContext ?: return)) return
         val id = watchingChannelId ?: return
         val next = slotsById[id].orEmpty().firstOrNull { it.startMs > now } ?: return
-        if (!prepared.add(next.videoId)) return
         try {
-            prepare(next)
+            if (ListChannelSettings.torboxDownloads(appContext ?: return) && prepared.add(next.videoId)) links.fetchAhead(next)
+            if (next.startMs - now < READY_AHEAD_MS && prepared.add("ready ${next.videoId}")) links.getReady(next)
         } catch (cancel: CancellationException) {
             throw cancel
         } catch (error: Exception) {
@@ -509,15 +542,16 @@ internal object ListChannels {
      * Carries [channel]'s schedule on until it covers the next few hours. A schedule the viewer
      * was away from for longer than it covered starts again from now, part-way through its first item.
      */
-    private suspend fun extend(channel: ListChannel, now: Long): List<ListSlot> = mutex.withLock {
+    private suspend fun extend(channel: ListChannel, now: Long, ahead: Long = LEAST_AHEAD_MS): List<ListSlot> = mutex.withLock {
         val saved = store ?: return@withLock emptyList()
         var slots = (slotsById[channel.id] ?: saved.slots(channel.id)).filter { it.endMs > now - KEEP_PAST_MS }
         if (slots.isNotEmpty() && slots.last().endMs < now) slots = emptyList()
-        if ((slots.lastOrNull()?.endMs ?: 0L) >= now + HORIZON_MS) return@withLock slots
+        if ((slots.lastOrNull()?.endMs ?: 0L) >= now + ahead) return@withLock slots
 
         val items = pool(channel)
         if (items.isEmpty()) return@withLock slots
-        var state = saved.state(channel.id)
+        val before = slots.size
+        var state = saved.state(channel.id).let { it.copy(since = if (slots.isEmpty()) now else it.since.takeIf { since -> since > 0L } ?: slots.first().startMs) }
         var failures = 0
         while ((slots.lastOrNull()?.endMs ?: 0L) < now + HORIZON_MS && failures < MAX_BUILD_FAILURES && slots.size < MAX_SLOTS) {
             val item = items[state.cursor % items.size]
@@ -534,6 +568,7 @@ internal object ListChannels {
                 ?: (now - (slot.durationMs * (((channel.seed and Long.MAX_VALUE) + state.cursor) % 55) / 100))
             slots = slots + slot.copy(startMs = start, endMs = start + slot.durationMs)
         }
+        if (slots.size > before) state = state.copy(changedAt = now, keeper = saved.deviceName)
         saved.saveSchedule(channel.id, slots, state)
         slotsById = slotsById + (channel.id to slots)
         slots
@@ -778,77 +813,73 @@ internal object ListChannels {
         val now = System.currentTimeMillis()
         val definition = scheduled().firstOrNull { it.id == id }
             ?: throw ListChannelUnavailableException("The channel no longer exists")
-        toast(R.string.live_tv_list_finding, definition.name)
         val slots = extend(definition, now)
         if (slots.isEmpty()) throw ListChannelUnavailableException("No titles could be loaded from its lists")
         val airingIndex = slots.indexOfFirst { now in it.startMs until it.endMs }.takeIf { it >= 0 } ?: slots.lastIndex
         // Having left the programme airing now early, the channel goes on to the one after it.
         val leftStart = leftEarly.remove(id)
         val initialIndex = if (leftStart != null && slots.getOrNull(airingIndex)?.startMs == leftStart && airingIndex + 1 in slots.indices) airingIndex + 1 else airingIndex
-        var index = initialIndex
-        var tries = 0
-        while (index in slots.indices && tries < 3) {
-            val slot = slots[index]
-            val stream = pickStream(slot)
-            val url = stream?.getStreamUrl()
-            val hash = stream?.getEffectiveInfoHash()
-            if (stream != null && (url != null || hash != null)) {
-                val effectiveSlot = if (index != airingIndex) {
-                    val shiftDelta = now - slot.startMs
-                    val updatedSlots = slots.mapIndexed { idx, s ->
-                        if (idx < index) {
-                            s
-                        } else {
-                            s.copy(startMs = s.startMs + shiftDelta, endMs = s.endMs + shiftDelta)
-                        }
-                    }
-                    slotsById = slotsById + (id to updatedSlots)
-                    store?.let { s ->
-                        val state = s.state(id)
-                        s.saveSchedule(id, updatedSlots, state)
-                    }
-                    slot.copy(startMs = slot.startMs + shiftDelta, endMs = slot.endMs + shiftDelta)
-                } else {
-                    slot
-                }
-
-                if (url != null) {
-                    torrents.remove(channel.url)
-                    pendingTorrentChannel = null
-                    opened[id] = effectiveSlot
-                    onProgrammesChanged()
-                    return channel.copy(url = url, headers = stream.behaviorHints?.proxyHeaders?.request.orEmpty())
-                } else {
-                    torrents[channel.url] = stream
-                    pendingTorrentChannel = channel.url
-                    pendingTorrentAtMs = SystemClock.elapsedRealtime()
-                    opened[id] = effectiveSlot
-                    onProgrammesChanged()
-                    return channel.copy(url = "torrent://$hash", headers = emptyMap())
-                }
-            }
-            index++
-            tries++
+        if (slots.getOrNull(initialIndex)?.let(links::known) == null) toast(R.string.live_tv_list_finding, definition.name)
+        val tried = (initialIndex until minOf(slots.size, initialIndex + 3)).toList()
+        for (index in tried) {
+            links.find(slots[index])?.let { return open(channel, slots, airingIndex, index, it) }
         }
-        throw ListChannelUnavailableException("No playable stream was found for ${slots.getOrNull(index.coerceAtMost(slots.lastIndex))?.title.orEmpty()}")
+        // Nothing ready on this channel: wait a little for what Torbox is fetching.
+        for (index in tried) {
+            links.awaitFetched(slots[index])?.let { return open(channel, slots, airingIndex, index, it) }
+        }
+        throw ListChannelUnavailableException("No playable stream was found for ${slots.getOrNull(initialIndex)?.title.orEmpty()}")
     }
 
-    /** The addon streams for [slot] that this app could play in some way. */
-    private suspend fun searchStreams(slot: ListSlot): List<Stream> {
-        var found: List<AddonStreams> = emptyList()
-        withTimeoutOrNull(STREAMS_TIMEOUT_MS) {
-            deps().streamRepository().getStreamsFromAllAddons(slot.itemType, slot.videoId, slot.season, slot.episode).collect { result ->
-                if (result is NetworkResult.Success) found = result.data
-            }
+    /** [slots]' programme at [index] plays from [link]; when it isn't the one airing, it takes that one's place now. */
+    private fun open(channel: LiveChannel, slots: List<ListSlot>, airing: Int, index: Int, link: ChannelLink): LiveChannel {
+        val id = listChannelIdOf(channel.url)
+        if (index == airing) {
+            opened[id] = slots[index]
+            onProgrammesChanged()
+        } else {
+            val moved = ListChannelTimeline.movedUp(slots, airing, index, System.currentTimeMillis(), links::isComing)
+            opened[id] = moved[airing]
+            saveTiming(id, moved)
         }
-        return found.flatMap { it.streams }
-            .filter { it.serverTarget == null && it.youTubeIdToResolve() == null && !it.isExternal() }
+        val torrent = link.torrent
+        if (torrent == null) {
+            torrents.remove(channel.url)
+            pendingTorrentChannel = null
+            return channel.copy(url = link.url.orEmpty(), headers = link.headers)
+        }
+        torrents[channel.url] = torrent
+        pendingTorrentChannel = channel.url
+        pendingTorrentAtMs = SystemClock.elapsedRealtime()
+        return channel.copy(url = "torrent://${torrent.getEffectiveInfoHash()}", headers = emptyMap())
+    }
+
+    /** Another source for what [channel] is playing, after the one it had failed; null when there is none left. */
+    suspend fun nextLink(channel: LiveChannel, dead: Boolean): LiveChannel? = withContext(Dispatchers.Default) {
+        val slot = opened[listChannelIdOf(channel.url)] ?: return@withContext null
+        val link = links.next(slot, dead) ?: return@withContext null
+        link.url?.let { channel.copy(url = it, headers = link.headers) }
+    }
+
+    /** Tuning in to [channelUrl] searches again. */
+    fun forgetLinks(channelUrl: String) {
+        openedSlot(channelUrl)?.let(links::forget)
+    }
+
+    /** What [channelUrl] was opened on is playing. */
+    fun linkStarted(channelUrl: String) {
+        openedSlot(channelUrl)?.let(links::started)
+    }
+
+    /** The viewer switched [channelUrl] to this source. */
+    fun sourceChosen(channelUrl: String, url: String, headers: Map<String, String>) {
+        openedSlot(channelUrl)?.let { links.chosen(it, url, headers) }
     }
 
     /** Every source the viewer's addons have for what the channel is playing now (the bar's Sources panel). */
     suspend fun sourceStreams(channelUrl: String): List<Stream> = withContext(Dispatchers.Default) {
         val slot = opened[listChannelIdOf(channelUrl)] ?: return@withContext emptyList()
-        searchStreams(slot)
+        links.all(slot)
     }
 
     /** The playable link for [stream], one of [sourceStreams], for the channel being watched. */
@@ -859,172 +890,6 @@ internal object ListChannels {
         val url = ready?.getStreamUrl() ?: throw ListChannelUnavailableException("That source is not ready (not cached on your debrid service)")
         channel.copy(url = url, headers = ready.behaviorHints?.proxyHeaders?.request.orEmpty())
     }
-
-    private fun isDirectLink(stream: Stream): Boolean {
-        val url = stream.getStreamUrl() ?: return false
-        return (url.startsWith("http://", true) || url.startsWith("https://", true)) && !stream.isTorrent()
-    }
-
-    /**
-     * The stream to play for [slot], ready to open. In order: plain links and what the viewer's
-     * debrid service has cached (the autoplay choice first, then a few more); what Torbox can
-     * download for them, if they allow it, waiting a little for it; and last a peer-to-peer
-     * torrent, if the viewer turned peer-to-peer on.
-     */
-    private suspend fun pickStream(slot: ListSlot): Stream? {
-        val streams = searchStreams(slot)
-        if (streams.isEmpty()) return null
-        val uncached = ArrayList<Stream>()
-        preparedStream(slot, streams, uncached, allowHeavy = false)?.let { return it }
-        torboxDownload(slot, streams, uncached, waitMs = TORBOX_WAIT_MS)?.let { return it }
-        // Only now, with nothing light to play, a heavy cached file (it may still stall on a small box).
-        preparedStream(slot, streams, uncached, allowHeavy = true)?.let { return it }
-        return peerToPeerStream(streams)
-    }
-
-    private suspend fun preparedStream(slot: ListSlot, streams: List<Stream>, uncached: MutableList<Stream>, allowHeavy: Boolean): Stream? {
-        val d = deps()
-        val resolver = d.directDebridResolver()
-        val candidates = ArrayList<Stream>()
-        for (stream in streams) {
-            if (stream.debridCacheStatus?.state == StreamDebridCacheState.NOT_CACHED) continue
-            if (isHeavy(stream) && !allowHeavy) continue
-            if (isDirectLink(stream) || resolver.shouldResolveToPlayableStream(stream)) candidates += stream
-        }
-        if (candidates.isEmpty()) return null
-        // A channel joins a title part-way and must start fast: 4K and remux files (often 20 GB or more,
-        // and beyond many TV boxes) come last, and are used only when nothing lighter exists.
-        val pool = candidates
-
-        val settings = d.playerSettings().playerSettings.first()
-        val installed = d.addonRepository().getInstalledAddons().first().map { it.displayName }.toSet()
-        // A channel cannot ask which stream to play: manual picking falls back to the first one.
-        val mode = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) StreamAutoPlayMode.FIRST_STREAM else settings.streamAutoPlayMode
-        val preferred = StreamAutoPlaySelector.selectAutoPlayStream(
-            streams = pool,
-            mode = mode,
-            regexPattern = settings.streamAutoPlayRegex,
-            source = settings.streamAutoPlaySource,
-            installedAddonNames = installed,
-            selectedAddons = settings.streamAutoPlaySelectedAddons,
-            selectedPlugins = settings.streamAutoPlaySelectedPlugins,
-        )
-        // Then known-cached and plain links before the rest, since a miss costs a round trip.
-        val rest = candidates.filter { it !== preferred }.sortedWith(
-            compareBy<Stream>(
-                { stream -> if (stream.debridCacheStatus?.state == StreamDebridCacheState.CACHED || stream.getStreamUrl() != null) 0 else 1 },
-                { stream -> -downloadScore(stream) },
-            ),
-        )
-        for (stream in listOfNotNull(preferred) + rest.take(MAX_STREAM_ATTEMPTS)) {
-            val playable = try {
-                resolver.resolveToPlayableStream(stream, slot.season, slot.episode)
-            } catch (cancel: CancellationException) {
-                throw cancel
-            } catch (error: Exception) {
-                Log.w(TAG, "Could not prepare a stream for ${slot.title}", error)
-                continue
-            }
-            when {
-                playable is DirectDebridPlayableResult.Success && playable.stream.getStreamUrl() != null -> return playable.stream
-                playable is DirectDebridPlayableResult.NotCached -> uncached += stream
-            }
-        }
-        return null
-    }
-
-    /**
-     * Torbox downloads titles it does not have: the best uncached torrent is added to the
-     * viewer's account and, if [waitMs] allows, waited for until its files are ready (then the
-     * link is made the usual way). With no wait it only starts the download. Null when Torbox is
-     * not their service, they turned this off, or the download was not ready in time.
-     */
-    private suspend fun torboxDownload(slot: ListSlot, streams: List<Stream>, uncached: List<Stream>, waitMs: Long): Stream? {
-        if (!ListChannelSettings.torboxDownloads(appContext ?: return null)) return null
-        val d = deps()
-        val settings = d.debridSettings().settings.first()
-        val key = settings.torboxApiKey.trim()
-        if (settings.activeResolverProviderId != DebridProviders.TORBOX_ID || key.isEmpty()) return null
-        val best = (uncached + streams.filter { it.debridCacheStatus?.state == StreamDebridCacheState.NOT_CACHED })
-            .filter { it.getStreamUrl() == null && DebridMagnetBuilder.fromStream(it) != null }
-            .sortedByDescending(::downloadScore)
-            .firstOrNull() ?: return null
-        val magnet = DebridMagnetBuilder.fromStream(best) ?: return null
-        val authorization = "Bearer $key"
-        val api = d.torboxApi()
-        val torrentId: Int = (
-            try {
-                val created = api.createTorrent(authorization, magnet.textPart(), "false".textPart(), "false".textPart())
-                created.body()?.takeIf { created.isSuccessful && it.success != false }?.data?.resolvedTorrentId()
-            } catch (cancel: CancellationException) {
-                throw cancel
-            } catch (error: Exception) {
-                Log.w(TAG, "Torbox would not take ${slot.title}", error)
-                null
-            }
-            ) ?: return null
-        if (waitMs <= 0L) return null
-
-        toast(R.string.live_tv_list_torbox_wait, slot.title)
-        val deadline = SystemClock.elapsedRealtime() + waitMs
-        var ready = false
-        while (!ready && SystemClock.elapsedRealtime() < deadline) {
-            val info = try {
-                api.getTorrent(authorization, torrentId, true).body()?.data
-            } catch (cancel: CancellationException) {
-                throw cancel
-            } catch (error: Exception) {
-                null
-            }
-            ready = info?.downloadFinished == true || info?.downloadPresent == true
-            if (!ready) delay(TORBOX_POLL_MS)
-        }
-        if (!ready) return null
-        val playable = d.directDebridResolver().resolveToPlayableStream(best, slot.season, slot.episode)
-        return (playable as? DirectDebridPlayableResult.Success)?.stream?.takeIf { it.getStreamUrl() != null }
-    }
-
-    /** 4K/8K, remuxes, Dolby Vision and files over 10 GB: too much for many TV boxes' decoders and memory. */
-    private fun isHeavy(stream: Stream): Boolean {
-        val text = listOfNotNull(stream.name, stream.title, stream.description, stream.behaviorHints?.filename)
-            .joinToString(" ").lowercase()
-        if (HEAVY_MARKERS.containsMatchIn(text)) return true
-        val hinted = stream.behaviorHints?.videoSize ?: 0L
-        if (hinted > MAX_LIGHT_BYTES) return true
-        val gb = SIZE_GB.findAll(text).mapNotNull { it.groupValues[1].replace(',', '.').toDoubleOrNull() }.maxOrNull() ?: 0.0
-        return gb * 1_000_000_000.0 > MAX_LIGHT_BYTES
-    }
-
-    /** Smaller downloads first: 1080p, then 720p; 4K and remuxes take long to fetch. */
-    private fun downloadScore(stream: Stream): Int {
-        val text = listOfNotNull(stream.name, stream.title, stream.description, stream.behaviorHints?.filename)
-            .joinToString(" ").lowercase()
-        return when {
-            isHeavy(stream) || "2160" in text || "4k" in text || "uhd" in text -> 0
-            "remux" in text -> 1
-            "1080" in text -> 4
-            "720" in text -> 3
-            else -> 2
-        }
-    }
-
-    /** A torrent the player downloads itself, when the viewer allowed peer-to-peer. */
-    private suspend fun peerToPeerStream(streams: List<Stream>): Stream? {
-        if (!deps().torrentSettings().settings.first().p2pEnabled) return null
-        return streams.filter { it.getStreamUrl() == null && it.isTorrent() && it.getEffectiveInfoHash() != null }
-            .sortedByDescending(::downloadScore)
-            .firstOrNull()
-    }
-
-    /** Looks at an upcoming programme: when nothing for it is cached, Torbox is asked to start fetching it. */
-    private suspend fun prepare(slot: ListSlot) {
-        val streams = searchStreams(slot)
-        if (streams.isEmpty()) return
-        val instant = streams.any { isDirectLink(it) || it.isDirectDebrid() || it.debridCacheStatus?.state == StreamDebridCacheState.CACHED }
-        if (!instant) torboxDownload(slot, streams, emptyList(), waitMs = 0L)
-    }
-
-    private fun String.textPart(): RequestBody = toRequestBody("text/plain".toMediaType())
 
     private fun toast(resId: Int, vararg args: Any) {
         val app = appContext ?: return

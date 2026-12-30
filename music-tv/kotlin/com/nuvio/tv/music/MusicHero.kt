@@ -9,11 +9,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.PlayArrow
@@ -22,17 +24,22 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -40,6 +47,10 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -52,11 +63,13 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
-import com.music.bitchord.data.model.artworkAt
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.modern.ModernPrefs
+import com.nuvio.tv.mobile.focusedAlignment
 import com.nuvio.tv.mobile.mobileHeroSwipe
+import com.nuvio.tv.mobile.rememberBackdropFocusState
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.revealAlpha
 import com.nuvio.tv.ui.components.HERO_ADVANCE_MS
 import com.nuvio.tv.ui.components.HeroDots
 import com.nuvio.tv.ui.components.resolveHeroActiveIndex
@@ -88,6 +101,9 @@ internal class MusicHeroState {
     var pick by mutableStateOf<MusicHeroPick?>(null)
     /** Home is at its top, so the hero is in view. */
     var inView by mutableStateOf(true)
+    /** Where Home's feed starts on the screen, and how far under that the hero's text ends: an upright phone's picture goes down to there. */
+    var feedTop by mutableFloatStateOf(0f)
+    var textEnd by mutableFloatStateOf(0f)
 }
 
 /** The least the hero takes, where the first row leaves it little room. */
@@ -99,7 +115,47 @@ private val BACKDROP_HEIGHT = 420.dp
 @Composable
 internal fun MusicHeroBackdrop(state: MusicHeroState) {
     val alpha by animateFloatAsState(if (state.inView && state.pick != null) 1f else 0f, tween(220))
-    MusicPhotoBackdrop(state.pick?.item?.thumbnailUrl, Modifier.graphicsLayer { this.alpha = alpha }, whole = true)
+    val shown = Modifier.graphicsLayer { this.alpha = alpha }
+    if (rememberIsMobileView()) MusicUprightHeroPicture(state, shown)
+    else MusicPhotoBackdrop(state.pick?.item?.thumbnailUrl, shown, whole = true)
+}
+
+/** On an upright phone the picture fills the screen's width from the very top, behind the clock and the tabs, and fades out behind the hero's name. */
+@Composable
+private fun MusicUprightHeroPicture(state: MusicHeroState, modifier: Modifier) {
+    val page = NuvioTheme.colors.Background
+    var top by remember { mutableFloatStateOf(0f) }
+    val tall = with(LocalDensity.current) { (state.feedTop + state.textEnd - top).coerceAtLeast(0f).toDp() }
+    Box(Modifier.fillMaxSize().behindStatusBar().onGloballyPositioned { top = it.positionInRoot().y }.then(modifier)) {
+        Crossfade(
+            state.pick?.item?.thumbnailUrl,
+            Modifier.fillMaxWidth().height(tall).clipToBounds()
+                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                .drawWithContent {
+                    drawContent()
+                    // Dark enough at the top for the clock and the tabs, whatever the picture.
+                    drawRect(Brush.verticalGradient(0f to page.copy(alpha = 0.8f), 0.14f to page.copy(alpha = 0.65f), 0.4f to Color.Transparent))
+                    drawRect(Brush.verticalGradient(0.5f to Color.Black, 0.75f to Color.Black.copy(alpha = 0.5f), 1f to Color.Transparent), blendMode = BlendMode.DstIn) // theme-check: ok: a mask, not a colour that shows
+                },
+            animationSpec = tween(300)
+        ) { url ->
+            val sharp = rememberSharpPicture(url)
+            val focus = rememberBackdropFocusState(sharp.model)
+            var barred by remember(url) { mutableStateOf(false) }
+            AsyncImage(
+                model = sharp.model,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                alignment = focus.focusedAlignment(Alignment.Center),
+                onSuccess = {
+                    barred = it.result.image.run { width > height * WIDE_PICTURE && width < height * BARRED_PICTURE }
+                    focus.onImageLoaded(it.result.image)
+                },
+                onError = { if (sharp.failed(it.result.throwable)) focus.onImageFailed() },
+                modifier = Modifier.fillMaxWidth().requiredHeight(if (barred) tall * BARS_CUT else tall).graphicsLayer { this.alpha = focus.revealAlpha }
+            )
+        }
+    }
 }
 
 /**
@@ -114,12 +170,15 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
     // The size first, then up behind the status bar, so [modifier] covers both.
     Box((if (whole) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(BACKDROP_HEIGHT)).behindStatusBar().then(modifier)) {
         Crossfade(picture, animationSpec = tween(300)) { url ->
+            val sharp = rememberSharpPicture(url)
             Box(Modifier.fillMaxSize()) {
-                AsyncImage(
-                    model = url?.artworkAt(1080),
+                if (!person) MusicWholePicture(sharp, Modifier.align(Alignment.TopEnd))
+                else AsyncImage(
+                    model = sharp.model,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    alignment = if (person) Alignment.TopCenter else Alignment.Center,
+                    alignment = Alignment.TopCenter,
+                    onError = { sharp.failed(it.result.throwable) },
                     modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(if (upright) 1f else if (whole) 0.76f else 0.68f).fillMaxHeight()
                 )
             }
@@ -135,6 +194,38 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(*down.toTypedArray())))
     }
 }
+
+/**
+ * A cover or a video's picture, which often has words in it, so it keeps its shape instead of filling the page: at the
+ * top right, its foot fading into the page.
+ */
+@Composable
+private fun MusicWholePicture(sharp: SharpPicture, modifier: Modifier) {
+    var wide by remember(sharp) { mutableStateOf<Boolean?>(null) }
+    val shape = wide
+    val fades = Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen; alpha = if (shape == null) 0f else 1f }.drawWithContent {
+        drawContent()
+        drawRect(Brush.verticalGradient(0f to Color.Black, 0.78f to Color.Black, 1f to Color.Transparent), blendMode = BlendMode.DstIn) // theme-check: ok: a mask, not a colour that shows
+    }
+    AsyncImage(
+        model = sharp.model,
+        contentDescription = null,
+        contentScale = ContentScale.Crop, // Only the black bars some video pictures come with
+        onSuccess = { wide = it.result.image.run { width > height * WIDE_PICTURE } },
+        onError = { sharp.failed(it.result.throwable) },
+        modifier = modifier
+            .fillMaxWidth(0.76f)
+            .then(if (shape == false) Modifier.fillMaxHeight() else Modifier.aspectRatio(16f / 9f))
+            .then(fades)
+    )
+}
+
+/** A picture this much wider than it is tall is a video's. */
+private const val WIDE_PICTURE = 1.2f
+/** A video's picture less wide than this has black bars above and under it: 16:9 in a 4:3 frame. */
+private const val BARRED_PICTURE = 1.5f
+/** Drawn this much taller than its place, those bars fall outside it. */
+private const val BARS_CUT = 4f / 3f
 
 /**
  * The top of Music's Home: a few picks from the shelves, one at a time over their own picture ([MusicHeroBackdrop]).
@@ -178,7 +269,7 @@ internal fun MusicHero(
     // A bigger Interface size never makes the hero bigger, so it can't push the first row off the screen.
     val outer = LocalDensity.current
     val grow = ModernPrefs.sizeFactor.coerceAtLeast(1f)
-    CompositionLocalProvider(LocalDensity provides Density(outer.density / grow, outer.fontScale)) {
+    CompositionLocalProvider(LocalDensity provides Density(outer.density / grow, outer.fontScale), com.nuvio.tv.mobile.touchSizeAt(Density(outer.density / grow))) {
         val item = pick.item
         val from = pick.shelf.title.withoutMusicServiceBrand().ifBlank { stringResource(R.string.music_p2_featured) }
         val upright = rememberIsMobileView()
@@ -187,7 +278,7 @@ internal fun MusicHero(
                 .fillMaxWidth()
                 .height(with(LocalDensity.current) { heightPx.toDp() })
                 .mobileHeroSwipe { forward -> index = Math.floorMod(at + if (forward) 1 else -1, picks.size) }
-                .padding(horizontal = 26.dp)
+                .padding(horizontal = musicEdge())
                 .onFocusChanged {
                     if (it.hasFocus && !focused) onFocused()
                     focused = it.hasFocus
@@ -195,7 +286,7 @@ internal fun MusicHero(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.Bottom)
         ) {
             Column(
-                Modifier.fillMaxWidth(if (upright) 1f else 0.52f),
+                Modifier.fillMaxWidth(if (upright) 1f else 0.52f).onPlaced { state.textEnd = it.positionInParent().y + it.size.height },
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
                 if (upright) MusicTag(from, color = MusicPalette.accent)

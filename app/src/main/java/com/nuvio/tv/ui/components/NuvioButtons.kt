@@ -152,6 +152,8 @@ fun NuvioButtonSurface(
     onLongClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     danger: Boolean = false,
+    /** No fill and no edge until it is highlighted: a line of a plain list. */
+    bare: Boolean = false,
     content: @Composable RowScope.() -> Unit
 ) {
     var width by remember { mutableStateOf(0.dp) }
@@ -167,9 +169,9 @@ fun NuvioButtonSurface(
                 role = Role.Button
                 if (selected) this.selected = true
             },
-        colors = nuvioButtonColors(selected, primary, danger),
+        colors = nuvioButtonColors(selected, primary, danger, bare),
         shape = ButtonDefaults.shape(skinControlShape()),
-        border = ButtonDefaults.border(border = if (primary) Border.None else skinTabBorder(selected, skinControlShape())),
+        border = ButtonDefaults.border(border = if (primary || bare) Border.None else skinTabBorder(selected, skinControlShape())),
         scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width, NuvioTheme.skin.parts.buttonLift) else 1f),
         contentPadding = contentPadding,
         content = content
@@ -196,11 +198,12 @@ internal fun buttonRest(usual: androidx.compose.ui.graphics.Color): androidx.com
 /** A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = false, danger: Boolean = false): ButtonColors = ButtonDefaults.colors(
+internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = false, danger: Boolean = false, bare: Boolean = false): ButtonColors = ButtonDefaults.colors(
     containerColor = when {
         danger -> NuvioTheme.colors.DangerContainer
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
+        bare -> Color.Transparent
         else -> LocalButtonRest.current ?: buttonRest(NuvioButtonColors.container)
     },
     contentColor = when {
@@ -210,7 +213,7 @@ internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = fal
     },
     focusedContainerColor = NuvioButtonColors.focusedContainer,
     focusedContentColor = NuvioButtonColors.focusedContent,
-    disabledContainerColor = NuvioTheme.colors.DisabledContainer
+    disabledContainerColor = buttonRest(NuvioTheme.colors.DisabledContainer)
 )
 
 /**

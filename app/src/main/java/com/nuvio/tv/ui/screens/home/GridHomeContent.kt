@@ -136,7 +136,11 @@ fun GridHomeContent(
      * A fixed title for the header at the top (On Demand shows "On Demand - the
      * playlist" there) instead of the name of the group scrolled to.
      */
-    stickyTitle: String? = null
+    stickyTitle: String? = null,
+    /** The heading waits until the page is scrolled: the page's own buttons are there before that. */
+    headingWhenScrolled: Boolean = false,
+    /** The first and last catalog on screen, when the page is scrolled by finger (see [ReportRowsShown]). */
+    onRowsShown: ((first: String, last: String) -> Unit)? = null
 ) {
     // The Live TV row is a drawer over the page's first row (LiveTvHomeDrawer.kt).
     val liveTvRowOn = rememberLiveTvHomeRowOn()
@@ -277,12 +281,12 @@ fun GridHomeContent(
     val topPadding = if (hasHero) NuvioTheme.spacing.none else com.nuvio.tv.mobile.underMenuPill(NuvioTheme.spacing.xl)
 
     // Determine if hero is scrolled past
-    val isScrolledPastHeroState = remember(hasHero, gridState) {
+    val isScrolledPastHeroState = remember(hasHero, gridState, headingWhenScrolled) {
         derivedStateOf {
             if (hasHero) {
                 gridState.firstVisibleItemIndex > 0
             } else {
-                true
+                !headingWhenScrolled || gridState.firstVisibleItemIndex > 0 || gridState.firstVisibleItemScrollOffset > 0
             }
         }
     }
@@ -425,6 +429,20 @@ fun GridHomeContent(
             }
             item to key
         }
+    }
+
+    if (onRowsShown != null) {
+        val catalogIds = remember(gridItemsWithKeys) {
+            gridItemsWithKeys.mapNotNull { (item, key) ->
+                when (item) {
+                    is GridItem.SectionDivider -> item.catalogId
+                    is GridItem.Content -> item.catalogId
+                    is GridItem.SeeAll -> item.catalogId
+                    else -> null
+                }?.let { key to it }
+            }.toMap()
+        }
+        ReportRowsShown({ gridState.layoutInfo.visibleItemsInfo.map { it.key } }, catalogIds, onRowsShown)
     }
 
     // Compute the split point: items before the first section divider/collection header
@@ -885,20 +903,8 @@ fun GridHomeContent(
                         }
 
                     is GridItem.SectionDivider -> {
-                        val strTypeMovie = stringResource(R.string.type_movie)
-                        val strTypeSeries = stringResource(R.string.type_series)
-                        val typeLabel = when (gridItem.type.lowercase()) {
-                            "movie" -> strTypeMovie
-                            "series" -> strTypeSeries
-                            else -> gridItem.type.replaceFirstChar { it.uppercase() }
-                        }
-                        val displayName = if (uiState.catalogTypeSuffixEnabled && typeLabel.isNotBlank() && !com.nuvio.tv.livetv.home.SavedHomeIds.isSavedRow(gridItem.addonId)) {
-                            "${gridItem.catalogName.replaceFirstChar { it.uppercase() }} - $typeLabel"
-                        } else {
-                            gridItem.catalogName.replaceFirstChar { it.uppercase() }
-                        }
                         SectionDivider(
-                            catalogName = displayName
+                            catalogName = gridSectionName(gridItem.catalogName, gridItem.type, gridItem.addonId, uiState.catalogTypeSuffixEnabled)
                         )
                     }
 
@@ -1055,9 +1061,22 @@ fun GridHomeContent(
             gridState = gridState,
             sectionMapping = sectionMapping,
             isScrolledPastHeroState = isScrolledPastHeroState,
-            fixedTitle = stickyTitle
+            fixedTitle = stickyTitle,
+            typeSuffix = uiState.catalogTypeSuffixEnabled
         )
     }
+}
+
+/** A section's name, the same on its own line and in the heading that stays at the top. */
+@Composable
+private fun gridSectionName(name: String, type: String, addonId: String, typeSuffix: Boolean): String {
+    val shown = name.replaceFirstChar { it.uppercase() }
+    val label = when (type.lowercase()) {
+        "movie" -> stringResource(R.string.type_movie)
+        "series" -> stringResource(R.string.type_series)
+        else -> type.replaceFirstChar { it.uppercase() }
+    }
+    return if (typeSuffix && label.isNotBlank() && !com.nuvio.tv.core.catalog.BuiltInCatalogs.namesItself(addonId)) "$shown - $label" else shown
 }
 
 @Composable
@@ -1065,14 +1084,15 @@ private fun GridStickyHeader(
     gridState: androidx.compose.foundation.lazy.grid.LazyGridState,
     sectionMapping: SectionMapping,
     isScrolledPastHeroState: androidx.compose.runtime.State<Boolean>,
-    fixedTitle: String? = null
+    fixedTitle: String? = null,
+    typeSuffix: Boolean = false
 ) {
-    val sectionName by remember(gridState, sectionMapping) {
+    val section by remember(gridState, sectionMapping) {
         derivedStateOf {
-            sectionMapping.findSectionForIndex(gridState.firstVisibleItemIndex)?.catalogName
+            sectionMapping.findSectionForIndex(gridState.firstVisibleItemIndex)
         }
     }
-    val currentSectionName = fixedTitle ?: sectionName
+    val currentSectionName = fixedTitle ?: section?.let { gridSectionName(it.catalogName, it.type, it.addonId, typeSuffix) }
 
     AnimatedVisibility(
         visible = isScrolledPastHeroState.value && currentSectionName != null,
@@ -1116,7 +1136,7 @@ private fun StickyCategoryHeader(
         Brush.verticalGradient(
             colorStops = arrayOf(
                 0.0f to bgColor,
-                0.7f to bgColor.copy(alpha = 0.95f),
+                0.8f to bgColor, // Past the heading: names scrolled under it showed through its letters
                 1.0f to Color.Transparent
             )
         )

@@ -43,6 +43,10 @@ internal object AccountSwitches {
     fun part(rules: SharingRules, name: String): Boolean? =
         if (name == "VPN") rules.sync[VPN] else rules.switches[partKey(name)]?.get(1)?.let { it == '1' }
 
+    /** Switched on, here or on another device, and not synced since. */
+    fun turningOn(rules: SharingRules, name: String): Boolean =
+        rules.switches[partKey(name)]?.let { it.startsWith("L1") || it.startsWith("R1") } == true
+
     // Both platforms already exchange these values through seek_thumbs_*.
     // Do not let an older platform-specific shadow copy override the shared value.
     fun sharedSeek(field: SharingField): Boolean =

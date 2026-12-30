@@ -1,6 +1,7 @@
 package com.nuvio.tv
 
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -111,6 +112,7 @@ internal fun ModernSidebarScaffold(
     selectedDrawerItem: DrawerItem,
     sidebarCollapsed: Boolean,
     modernSidebarBlurEnabled: Boolean,
+    modernSidebarLightGlass: Boolean = false,
     hideBuiltInHeaders: Boolean,
     activeProfileName: String,
     activeProfileColorHex: String,
@@ -126,11 +128,11 @@ internal fun ModernSidebarScaffold(
     // grows), which is one of the menu's pages, so the menu has to step aside for it.
     val liveTvFullscreen by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
     val showSidebar = currentRoute in rootRoutes && !liveTvFullscreen &&
-        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
+        !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending && !com.nuvio.tv.mobile.PhoneSmallWindow.outside
     val hideSidebarRail = currentRoute == Screen.Music.route // Only Music is full-bleed; the pill follows "Hide floating pill" elsewhere
     val sidebarTokens = NuvioComponents.tokens.sidebar
     val collapsedSidebarWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.collapsedWidth
-    val openSidebarWidth = sidebarTokens.expandedWidth
+    val openSidebarWidth = modernSidebarOpenWidth(drawerItems.map { it.label })
 
     val focusManager = LocalFocusManager.current
     val isRtl = isRtlLayout()
@@ -255,7 +257,9 @@ internal fun ModernSidebarScaffold(
         animationSpec = tween(durationMillis = if (isSidebarExpanded) 280 else 200, easing = animationEasing),
         label = "sidebarSurfaceAlpha"
     )
-    val shouldApplySidebarHaze = showSidebar && modernSidebarBlurEnabled
+    val blursLive = modernSidebarBlurEnabled && com.nuvio.tv.mobile.MobileMode.blursLive
+    val lightGlass = modernSidebarBlurEnabled && modernSidebarLightGlass && NuvioTheme.skin.panel == null
+    val shouldApplySidebarHaze = showSidebar && blursLive
     val sidebarTransition = updateTransition(
         targetState = isSidebarExpanded,
         label = "sidebarTransition"
@@ -478,7 +482,7 @@ internal fun ModernSidebarScaffold(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .width(openSidebarWidth)
-                    .padding(start = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, top = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.md, end = NuvioTheme.spacing.sm)
+                    .padding(start = SidebarPanelStart, top = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.md, end = SidebarPanelEnd)
                     .graphicsLayer {
                         val progress = sidebarExpandProgressState.value
                         alpha = sidebarSurfaceAlphaState.value
@@ -488,6 +492,7 @@ internal fun ModernSidebarScaffold(
                         transformOrigin = TransformOrigin(0f, 0f)
                     }
                     .selectableGroup()
+                    .mobileTap(onClick = {}) // Fork: beside a page's name a tap went to what is behind the menu
                     .onFocusChanged { sidebarHasFocus = it.hasFocus }
                     .onPreviewKeyEvent { keyEvent ->
                         if (!isSidebarExpanded || keyEvent.type != KeyEventType.KeyDown) {
@@ -561,7 +566,9 @@ internal fun ModernSidebarScaffold(
                         sidebarLabelAlpha = sidebarLabelAlpha,
                         sidebarIconScale = sidebarIconScale,
                         sidebarExpandProgressState = sidebarExpandProgressState,
-                        blurEnabled = modernSidebarBlurEnabled,
+                        blurEnabled = blursLive,
+                        stillBlur = modernSidebarBlurEnabled && !blursLive,
+                        lightGlass = lightGlass,
                         sidebarHazeState = sidebarHazeState,
                         panelShape = panelShape,
                         drawerItemFocusRequesters = drawerItemFocusRequesters,
@@ -603,7 +610,7 @@ internal fun ModernSidebarScaffold(
                 (selectedDrawerRoute != Screen.Search.route || com.nuvio.tv.mobile.rememberMenuPillAlways())
             ) {
                 // On a sideways phone the picture touched the title: closer to the edge there
-                val pillStart = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
+                val pillStart = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.sm else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
                 CollapsedSidebarPill(
                     label = selectedDrawerItem.pillLabel ?: selectedDrawerItem.label,
                     iconRes = selectedDrawerItem.iconRes,
@@ -611,8 +618,9 @@ internal fun ModernSidebarScaffold(
                     icon = if (selectedDrawerItem.route == Screen.LiveTv.route) Icons.Default.LiveTv else selectedDrawerItem.icon,
                     iconOnly = (isFloatingPillIconOnly && !keepFloatingPillExpanded) ||
                         selectedDrawerRoute == Screen.Search.route, // Its name would lie over the search box
-                    blurEnabled = modernSidebarBlurEnabled,
-                    hazeState = if (modernSidebarBlurEnabled) sidebarHazeState else null,
+                    blurEnabled = blursLive,
+                    lightGlass = lightGlass,
+                    hazeState = if (blursLive) sidebarHazeState else null,
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .offset {
@@ -649,6 +657,7 @@ private fun CollapsedSidebarPill(
     icon: ImageVector?,
     iconOnly: Boolean,
     blurEnabled: Boolean,
+    lightGlass: Boolean,
     hazeState: HazeState? = null,
     modifier: Modifier = Modifier,
     onExpand: () -> Unit
@@ -659,13 +668,9 @@ private fun CollapsedSidebarPill(
     val bgCard = colors.BackgroundCard
     val borderBase = colors.Border
     val mediaColors = colors.media
-    val pillBackgroundBrush = remember(blurEnabled) {
-        val alpha = if (blurEnabled) 0.65f else 0.96f
-        Brush.verticalGradient(listOf(
-            Color(0xFF1C1C1E).copy(alpha = alpha),
-            Color(0xFF1C1C1E).copy(alpha = alpha)
-        ))
-    }
+    val pillColor = sidebarGlassColor(lightGlass && blurEnabled, Color(0xFF1C1C1E).copy(alpha = if (blurEnabled) 0.65f else 0.96f))
+    val pillBackgroundBrush = remember(pillColor) { Brush.verticalGradient(listOf(pillColor, pillColor)) }
+    val behindGlass = colors.Background
 
     // Live TV fork: the redesigned Live TV / Sports top bars start after the pill, so they need its real edge.
     val pillRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
@@ -702,7 +707,7 @@ private fun CollapsedSidebarPill(
     ) {
         Box(
             modifier = Modifier
-                .height(NuvioTheme.sizes.player.control)
+                .height(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND) // As tall as the tabs in line with it, on every device
                 .then(
                     if (NuvioTheme.skin.panel != null) Modifier.skinPanel(pillShape, kind = SkinPanelKind.RESTING)
                     else Modifier
@@ -712,6 +717,7 @@ private fun CollapsedSidebarPill(
                                 Modifier.hazeEffect(state = hazeState) {
                                     blurRadius = 24.dp
                                     inputScale = HazeInputScale.Fixed(0.66f)
+                                    applySidebarGlass(lightGlass, behindGlass)
                                 }
                             } else {
                                 Modifier
@@ -724,7 +730,7 @@ private fun CollapsedSidebarPill(
                 modifier = Modifier
                     .align(Alignment.CenterStart)
                     .fillMaxHeight()
-                    .padding(start = 5.dp, end = 5.dp),
+                    .padding(horizontal = (com.nuvio.tv.ui.components.NUVIO_TAB_ROUND - NuvioTheme.sizes.sidebar.leadingVisual) / 2),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(

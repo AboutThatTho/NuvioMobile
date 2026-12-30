@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The New Recording dialog: its rows, repeat choices, lengths and problems. -->
-    <string name="iptv_mr_pick_days">Pick days</string>
-    <string name="iptv_mr_every_day">Every day</string>
+    <string name="iptv_mr_pick_days">Pick Days</string>
+    <string name="iptv_mr_every_day">Every Day</string>
     <string name="iptv_mr_weekdays">Weekdays</string>
     <string name="iptv_mr_weekends">Weekends</string>
     <string name="iptv_mr_today">Today</string>

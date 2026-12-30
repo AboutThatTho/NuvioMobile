@@ -87,7 +87,7 @@ fun GridContentCard(
     val cardHeight = when (effectivePosterShape) {
         PosterShape.POSTER -> posterCardStyle.height
         PosterShape.LANDSCAPE -> {
-            val landscapeWidth = if (globalLandscape) posterCardStyle.height else posterCardStyle.width
+            val landscapeWidth = if (globalLandscape) posterCardStyle.landscapeWidth else posterCardStyle.width
             landscapeWidth / PosterShape.LANDSCAPE.aspectRatio()
         }
         PosterShape.SQUARE -> posterCardStyle.width
@@ -98,7 +98,7 @@ fun GridContentCard(
     // fillMaxWidth only makes sense inside a grid where cells constrain width.
     val isNativelyLandscape = item.posterShape == PosterShape.LANDSCAPE
 
-    val landscapeCardWidth = if (globalLandscape && !isNativelyLandscape) posterCardStyle.height else posterCardStyle.width
+    val landscapeCardWidth = if (globalLandscape && !isNativelyLandscape) posterCardStyle.landscapeWidth else posterCardStyle.width
 
     val requestCardWidth = landscapeCardWidth
     val requestWidthPx = remember(density, requestCardWidth) { with(density) { requestCardWidth.roundToPx() }.coerceAtLeast(1) }
@@ -241,7 +241,7 @@ fun GridContentCard(
                 val showLandscapeClearlogo = isLandscapeBackdropCard &&
                     !item.logo.isNullOrBlank()
                 if (showLandscapeClearlogo) {
-                    var landscapeLogoFailed by remember(item.logo) { mutableStateOf(false) }
+                    var landscapeLogoFailed by remember(item.logo) { mutableStateOf(DarkLogos.known(item.logo)) }
                     if (!landscapeLogoFailed) {
                         Box(
                             modifier = Modifier
@@ -273,7 +273,8 @@ fun GridContentCard(
                                 .padding(start = 10.dp, end = 10.dp, bottom = NuvioTheme.spacing.sm),
                             contentScale = ContentScale.Fit,
                             alignment = Alignment.CenterStart,
-                            onError = { landscapeLogoFailed = true }
+                            onError = { landscapeLogoFailed = true },
+                            onSuccess = { if (DarkLogos.check(item.logo, it.result.image)) landscapeLogoFailed = true }
                         )
                     }
                 } else if (isLandscapeBackdropCard && !showLandscapeClearlogo && !showLabel) {
@@ -360,6 +361,7 @@ fun GridContentCard(
                 focused = isFocused,
                 style = MaterialTheme.typography.titleMedium,
                 color = NuvioTheme.colors.TextPrimary,
+                fadeEnd = true,
                 modifier = Modifier
                     .clearAndSetSemantics {} // The card above says it
                     .then(if (globalLandscape) Modifier.fillMaxWidth() else Modifier.width(posterCardStyle.width))

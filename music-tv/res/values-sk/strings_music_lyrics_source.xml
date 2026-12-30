@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">Text: %1$s</string>
+    <string name="music_lyrics_try_another">Skúsiť iný zdroj</string>
+    <string name="music_lyrics_captions">Titulky YouTube</string>
+    <string name="music_clean_view">Čisté zobrazenie</string>
+</resources>

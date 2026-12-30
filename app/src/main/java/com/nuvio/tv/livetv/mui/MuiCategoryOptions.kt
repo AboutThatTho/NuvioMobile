@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.livetv.ui.applyGroupVisibility
 import com.nuvio.tv.livetv.ui.setGroupFavorite
 import com.nuvio.tv.livetv.ui.setGroupLocked
 import com.nuvio.tv.livetv.ui.bulkCopyTargets
@@ -13,10 +14,8 @@ import com.nuvio.tv.livetv.ui.groupsWithHidden
 import com.nuvio.tv.livetv.ui.hideGroup
 import com.nuvio.tv.livetv.ui.isGroupFavorite
 import com.nuvio.tv.livetv.ui.isGroupLockSet
-import com.nuvio.tv.livetv.ui.moveGroupManual
 import com.nuvio.tv.livetv.ui.parentalEnabled
 import com.nuvio.tv.livetv.ui.renameGroup
-import com.nuvio.tv.livetv.ui.saveFavorites
 import com.nuvio.tv.livetv.ui.saveGroupOrder
 import com.nuvio.tv.livetv.ui.saveGroupVisibility
 import com.nuvio.tv.livetv.ui.updateSettings
@@ -37,6 +36,7 @@ import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Sort
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
@@ -59,7 +59,7 @@ import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import kotlinx.coroutines.launch
 
-private enum class GroupSheet { MENU, RENAME, SORT, COPY, NEW, DELETE, VISIBILITY, FAVORITES, PIN }
+private enum class GroupSheet { MENU, RENAME, SORT, COPY, NEW, DELETE, VISIBILITY, FAVORITES, PIN, REORDER }
 
 /**
  * Category options (long press OK on a category): the things a channel's options offer that fit a whole
@@ -69,7 +69,6 @@ private enum class GroupSheet { MENU, RENAME, SORT, COPY, NEW, DELETE, VISIBILIT
 @Composable
 internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClose: () -> Unit) {
     var sheet by remember { mutableStateOf(GroupSheet.MENU) }
-    val scope = rememberCoroutineScope()
     val back = { sheet = GroupSheet.MENU }
     val ui by vm.uiState.collectAsState()
     val settings by vm.settings.collectAsState()
@@ -95,7 +94,7 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
             var wrongTries by remember { mutableStateOf(0) }
             MuiPinDialog(
                 title = stringResource(R.string.iptv_guide_pin_enter_remove_lock), subtitle = group.title, confirmLabel = stringResource(R.string.iptv_guide_remove_lock),
-                wrongCount = wrongTries,
+                wrongCount = wrongTries, length = settings.parentalPin.length,
                 onDone = { pin ->
                     if (vm.checkPin(pin)) { vm.setGroupLocked(group.id, false); LiveTvNotice.show(removed); onClose() }
                     else wrongTries++
@@ -172,27 +171,33 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
                 checked0 = all.map { it.id }.filter { it !in hiddenNow }.toSet(),
                 onLabel = stringResource(R.string.mui7_shown), offLabel = stringResource(R.string.mui7_hidden),
                 onIcon = Icons.Filled.Visibility, offIcon = Icons.Filled.VisibilityOff,
-                onSave = { shown -> scope.launch { vm.saveGroupVisibility(all, all.map { it.id }.filter { it !in shown }.toSet()) } },
+                onSave = { shown -> vm.applyGroupVisibility(all, all.map { it.id }.filter { it !in shown }.toSet()) },
                 onClose = onClose, onBack = back,
             )
         }
-        GroupSheet.FAVORITES -> {
-            val all = remember(group.id) { vm.channelsInGroup(group.id) }
-            val favs = vm.userState.value.favorites
-            MuiChecklist(
-                title = stringResource(R.string.mui7_pick_favs), subtitle = group.title,
-                rows = all.map { it.key to "${it.number}  ${it.name}" },
-                checked0 = all.map { it.key }.filter { it in favs }.toSet(),
-                onLabel = stringResource(R.string.mui7_favorite), offLabel = stringResource(R.string.mui7_not_favorite),
-                onIcon = Icons.Filled.Star, offIcon = Icons.Filled.StarBorder,
-                onSave = { chosen -> vm.saveFavorites(all, chosen) },
-                onClose = onClose, onBack = back,
+        GroupSheet.FAVORITES -> MuiPickFavorites(vm, group.id, onBack = back, onDone = onClose)
+        GroupSheet.REORDER -> {
+            // Only this playlist's groups while the list has playlist headings, as with Move up / down.
+            val peers = remember { CategoryOrder(ui.groups, settings.groupPlaylistHeadings, group.id).peers }
+            val titles = remember { ui.groups.associateBy { it.id } }
+            MuiReorderPanel(
+                title = stringResource(R.string.iptv_guide_reorder_groups), subtitle = group.title,
+                rows = peers.map { id -> ReorderRow(id, titles[id]?.title ?: id) },
+                startKey = group.id, logos = false,
+                moveOneHint = stringResource(R.string.iptv_guide_hint_up_down_move_group),
+                onDone = { ids ->
+                    if (ids != null) vm.saveGroupOrder(CategoryOrder(ui.groups, settings.groupPlaylistHeadings, group.id).arrange(ids))
+                    onClose()
+                },
             )
         }
         GroupSheet.MENU -> {
             val fav = vm.isGroupFavorite(group.id)
-            val orderable = ui.orderableGroupIds
-            val at = orderable.indexOf(group.id)
+            val order = remember(ui.groups, settings.groupPlaylistHeadings, group.id) {
+                CategoryOrder(ui.groups, settings.groupPlaylistHeadings, group.id)
+            }
+            val orderable = order.peers
+            val at = order.index
             val canMove = !group.special && at >= 0
             val first = stringResource(R.string.mui7_already_first)
             val last = stringResource(R.string.mui7_already_last)
@@ -211,20 +216,23 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
                     if (!group.special) {
                         add(MuiItem(if (fav) stringResource(R.string.live_category_unfavorite) else stringResource(R.string.live_category_favorite), icon = Icons.Filled.Star) { vm.setGroupFavorite(group.id, !fav); onClose() })
                     }
-                    if (group.id != ChannelGroup.FAVORITES && group.id != ChannelGroup.RECENT && group.id != ChannelGroup.SEARCH) {
+                    if (canPickFavorites(group.id)) {
                         add(MuiItem(stringResource(R.string.mui7_pick_favs), hint = stringResource(R.string.mui7_pick_favs_hint), icon = Icons.Filled.StarBorder) { sheet = GroupSheet.FAVORITES })
                     }
                     if (!group.special) add(MuiItem(stringResource(R.string.mui_rename_category), icon = Icons.Filled.Edit) { sheet = GroupSheet.RENAME })
                     // Move up / down: the stay-open pair, so you can keep pressing OK to carry the category further.
                     if (canMove) {
-                        add(MuiItem(stringResource(R.string.mui7_cat_move_up), hint = if (at > 0) pos else first, icon = Icons.Filled.ArrowUpward) { if (at > 0) vm.moveGroupManual(group.id, -1) })
-                        add(MuiItem(stringResource(R.string.mui7_cat_move_down), hint = if (at < orderable.lastIndex) pos else last, icon = Icons.Filled.ArrowDownward) { if (at < orderable.lastIndex) vm.moveGroupManual(group.id, 1) })
+                        add(MuiItem(stringResource(R.string.mui7_cat_move_up), hint = if (at > 0) pos else first, icon = Icons.Filled.ArrowUpward) { if (at > 0) vm.saveGroupOrder(order.moveTo(at - 1)) })
+                        add(MuiItem(stringResource(R.string.mui7_cat_move_down), hint = if (at < orderable.lastIndex) pos else last, icon = Icons.Filled.ArrowDownward) { if (at < orderable.lastIndex) vm.saveGroupOrder(order.moveTo(at + 1)) })
                         add(MuiItem(stringResource(R.string.mui_move_to_top), hint = if (at == 0) first else null, icon = Icons.Filled.VerticalAlignTop) {
-                            if (at > 0) vm.saveGroupOrder(listOf(group.id) + orderable.filter { it != group.id })
+                            if (at > 0) vm.saveGroupOrder(order.moveTo(0))
                         })
                         add(MuiItem(stringResource(R.string.mui_move_to_bottom), hint = if (at == orderable.lastIndex) last else null, icon = Icons.Filled.VerticalAlignBottom) {
-                            if (at < orderable.lastIndex) vm.saveGroupOrder(orderable.filter { it != group.id } + group.id)
+                            if (at < orderable.lastIndex) vm.saveGroupOrder(order.moveTo(orderable.lastIndex))
                         })
+                    }
+                    if (canMove && orderable.size > 1 && com.nuvio.tv.mobile.keyHintsShown) { // Needs a remote
+                        add(MuiItem(stringResource(R.string.iptv_guide_reorder_groups_menu), hint = stringResource(R.string.mui_reorder_several_hint), icon = Icons.Filled.SwapVert) { sheet = GroupSheet.REORDER })
                     }
                     add(MuiItem(stringResource(R.string.mui7_cat_sort), hint = labelOfSort(settings.groupSort), icon = Icons.Filled.Sort) { sheet = GroupSheet.SORT })
                     if (group.id != ChannelGroup.SEARCH && group.id != ChannelGroup.RECENT) {

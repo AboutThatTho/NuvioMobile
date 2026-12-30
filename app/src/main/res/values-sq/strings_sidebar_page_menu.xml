@@ -6,7 +6,7 @@
     <string name="sidebar_page_hide_discover">"Zbulo kalon brenda Kërkimit. Riktheje te Cilësimet › Shiriti anësor"</string>
     <string name="sidebar_page_hide_calendar">"Kthehet vetë kur serialet e tua kanë episode në ardhje. Çaktivizoje plotësisht te Cilësimet › Shiriti anësor"</string>
     <string name="sidebar_page_hide_live_tv">"Çaktivizon edhe rreshtin Live TV te Faqja kryesore dhe kanalet te Kërkimi. Riktheje te Cilësimet › Shiriti anësor"</string>
-    <string name="sidebar_page_hide_sports">"Çaktivizon edhe kujtesat dhe rezultatet e ndeshjeve. Riktheje te Cilësimet › Shiriti anësor"</string>
+    <string name="sidebar_sports_stays_on">"Skuadrat që ndjek, kujtesat e ndeshjeve dhe rezultatet në TV direkt mbeten aktive."</string>
     <string name="sidebar_page_hide_on_demand">"Filmat dhe serialet shfaqen ende te Kërkimi. Riktheje te Cilësimet › Shiriti anësor"</string>
     <string name="sidebar_page_hide_recordings">"Regjistrimet mbeten te Live TV. Riktheji te Cilësimet › Shiriti anësor"</string>
     <string name="sidebar_page_hide_downloads">"Shkarkimet mbeten te On Demand dhe Biblioteka. Riktheji te Cilësimet › Shiriti anësor"</string>

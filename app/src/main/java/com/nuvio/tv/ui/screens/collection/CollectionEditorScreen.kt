@@ -199,14 +199,14 @@ fun CollectionEditorScreen(
         onMoveBy = viewModel::moveFolderDuringDrag,
         onConfirmMove = { viewModel.confirmFolderMove() },
         onCancelMove = viewModel::cancelFolderMove,
-        modifier = Modifier.fillMaxSize().settingsArrowRoom(foldersScrollState),
+        modifier = Modifier.settingsArrowRoom(foldersScrollState).fillMaxSize(),
         scrollState = foldersScrollState,
         ensureComposedKey = ensureComposedFolderId,
         rowHeightCache = folderRowHeightCache,
         contentPadding = PaddingValues(
-            top = NuvioTheme.spacing.xxxl,
-            start = NuvioTheme.spacing.xxxl,
-            end = NuvioTheme.spacing.xxxl,
+            top = collectionTop(),
+            start = collectionEdge(),
+            end = collectionEdge(),
             bottom = NuvioTheme.spacing.xxxl
         ),
         header = {
@@ -451,8 +451,6 @@ fun CollectionEditorScreen(
         footer = {
             Box(
                 modifier = Modifier.padding(
-                    start = NuvioTheme.spacing.sm,
-                    end = NuvioTheme.spacing.sm,
                     top = if (uiState.folders.isEmpty()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg
                 )
             ) {
@@ -482,7 +480,7 @@ fun CollectionEditorScreen(
     ) { folder, isMoving, onStartMove, onConfirmMove ->
         val editFocusRequester = folderFocusRequesters.getOrPut(folder.id) { FocusRequester() }
         val deleteFocusRequester = folderDeleteFocusRequesters.getOrPut(folder.id) { FocusRequester() }
-        Box(modifier = Modifier.padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm)) {
+        Box {
             FolderListItem(
                 folder = folder,
                 isMoving = isMoving,

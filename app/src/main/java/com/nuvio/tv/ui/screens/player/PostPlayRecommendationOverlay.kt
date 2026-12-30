@@ -85,6 +85,7 @@ import coil3.request.crossfade
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.components.ImdbRatingSourceLabel
 import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.PlayManualOverrideDialog
@@ -533,7 +534,7 @@ private fun PostPlayRecommendationSummary(
             contentKey = { it.id },
             label = "postPlayRecommendationTitle"
         ) { displayedRecommendation ->
-            var logoLoadFailed by remember(displayedRecommendation.logo) { mutableStateOf(false) }
+            var logoLoadFailed by remember(displayedRecommendation.logo) { mutableStateOf(DarkLogos.known(displayedRecommendation.logo)) }
             val showLogo = !displayedRecommendation.logo.isNullOrBlank() && !logoLoadFailed
             if (showLogo) {
                 val logoRequest = remember(context, displayedRecommendation.logo) {
@@ -546,6 +547,7 @@ private fun PostPlayRecommendationSummary(
                     model = logoRequest,
                     contentDescription = displayedRecommendation.title,
                     onError = { logoLoadFailed = true },
+                    onSuccess = { if (DarkLogos.check(displayedRecommendation.logo, it.result.image)) logoLoadFailed = true },
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.CenterStart,
                     modifier = Modifier
@@ -844,7 +846,8 @@ private fun PostPlayRecommendationButton(
                 Text(
                     text = currentLabel,
                     style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

@@ -75,5 +75,4 @@
     <string name="party_invite_scan">"शामिल होने के लिए फ़ोन से स्कैन करें"</string>
     <string name="party_invite_share">"या कोड साझा करें। दोस्त किसी भी Nuvio ऐप में वॉच पार्टी में इसे डाल सकते हैं।"</string>
     <string name="party_invite_qr">"वॉच पार्टी निमंत्रण QR कोड"</string>
-    <string name="party_phone_chat_note">"चैट के लिए इसी प्रोफ़ाइल से फ़ोन पर वॉच पार्टी खोलें।"</string>
 </resources>

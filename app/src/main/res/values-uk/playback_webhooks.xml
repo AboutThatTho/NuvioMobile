@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Вебхуки відтворення</string>
     <string name="webhook_summary">Надсилати події відтворення в Home Assistant або інший сервіс автоматизації.</string>
-    <string name="webhook_local">Лише на цьому телевізорі. Для всіх профілів. Використовуйте надійну адресу.</string>
+    <string name="webhook_local">Лише на цьому пристрої. Для всіх профілів. Використовуйте надійну адресу.</string>
     <string name="webhook_enable">Надсилати події відтворення</string>
     <string name="webhook_privacy">Передаються назви, час відтворення та дані про деякі розділи. Щоб від\'єднати, видаліть URL.</string>
     <string name="webhook_url">URL вебхука</string>
     <string name="webhook_prompt">Введіть приватний URL вебхука</string>
-    <string name="webhook_configured">Збережено на цьому телевізорі. Виберіть, щоб замінити або видалити.</string>
+    <string name="webhook_configured">Збережено на цьому пристрої. Виберіть, щоб замінити або видалити.</string>
     <string name="webhook_invalid">Використовуйте HTTPS або локальну адресу HTTP, наприклад http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Фільми</string>
     <string name="webhook_episodes">Серії серіалів</string>

@@ -40,7 +40,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * While an app on the Home Apps row has the highlight, Home's background changes: a soft glow in the theme's
- * colours (the default), the app's own artwork blurred and dimmed, or the user's wallpaper. It fades away again
+ * colours (the default), the app's own artwork blurred and dimmed, the user's wallpaper, or the plain page. It fades away again
  * when the highlight leaves the row.
  * Fork file. The two Apps-row tiles call [reportAppsRowFocus]; HomeScreen makes one call to [AppsRowBackdrop],
  * placed behind the rows.
@@ -130,13 +130,20 @@ private fun ReportCovering(alpha: androidx.compose.runtime.State<Float>) {
 }
 
 /**
- * [coverHero]: also paints an opaque black base (Modern Home, where a hero picture sits behind). Returns whether an
- * app is highlighted. The picture itself is drawn in its own composable: a composable that returns a value has no
- * scope of its own, so every state read in here would recompose the whole Home screen around it (once per frame
- * of the fade, and once per app passed on the row: the lag on reaching the Apps row).
+ * [coverHero]: also paints an opaque black base (Modern Home, where a hero picture sits behind).
+ * [suppressForHero]: when Modern Home keeps the row above's hero visible while an app is highlighted, skip drawing
+ * the backdrop layer and return false so the hero text and picture remain visible.
+ * Returns whether an app is highlighted and covered by this backdrop. The picture itself is drawn in its own
+ * composable: a composable that returns a value has no scope of its own, so every state read in here would recompose
+ * the whole Home screen around it (once per frame of the fade, and once per app passed on the row: the lag on reaching
+ * the Apps row).
  */
 @Composable
-fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
+fun AppsRowBackdrop(coverHero: Boolean = false, suppressForHero: Boolean = false): Boolean {
+    if (suppressForHero) {
+        if (coverHero) AppsRowFocus.covering = false
+        return false
+    }
     AppsRowBackdropLayer(coverHero)
     return AppsRowFocus.active.collectAsState().value
 }
@@ -177,7 +184,8 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
         // instead of leaving the last show's picture behind the apps. Faded per draw so the fade needs no
         // full-screen buffer. Built here, not with the guide's resolveBackdrop: that turns plain black on black themes.
         val colors = com.nuvio.tv.ui.theme.NuvioTheme.colors
-        ReportCovering(alpha) // The glow's base colour is opaque
+        val plain = mode == com.nuvio.tv.core.apps.AppsBackdropMode.NONE
+        if (coverHero) ReportCovering(alpha) // Both are opaque: the last show's picture doesn't stay behind the apps
         Box(
             Modifier
                 .fillMaxSize()
@@ -186,7 +194,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                     this.alpha = alpha.value
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
-                .dimGlow(colors.Secondary, colors.SecondaryVariant)
+                .then(if (plain) Modifier.background(colors.Page) else Modifier.dimGlow(colors.Secondary, colors.SecondaryVariant))
         )
         return
     }

@@ -1,9 +1,11 @@
 package com.nuvio.tv.livetv.mui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,6 +35,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import coil3.compose.AsyncImage
@@ -55,6 +58,9 @@ import kotlinx.coroutines.flow.first
 /** The place, the crest and the name beside a table's columns on an upright phone. */
 private val UPRIGHT_NAME = 250.dp
 
+/** As wide as its [columns] need, which slides on a phone, and never narrower than the [page]: a tablet has room for whole names. */
+internal fun uprightTableWidth(columns: Int, page: Dp): Dp = maxOf(UPRIGHT_NAME + 58.dp * columns, page)
+
 @Composable
 internal fun MuiTables(
     vm: SportsViewModel,
@@ -65,7 +71,8 @@ internal fun MuiTables(
     onTeam: (String, com.nuvio.tv.livetv.sports.StandingsRow, com.nuvio.tv.livetv.sports.Standings) -> Unit = { _, _, _ -> },
     onSelect: (String) -> Unit,
 ) {
-    val leagues = remember(follows) {
+    val extraVersion by vm.extraVersion.collectAsStateWithLifecycle()
+    val leagues = remember(follows, extraVersion) {
         vm.repo.tableLeagues(follows).ifEmpty { vm.repo.activeLeagues().filter { vm.repo.mayHaveTable(it) }.take(30) }
     }
     val current = selected?.takeIf { id -> leagues.any { it.id == id } } ?: leagues.firstOrNull()?.id
@@ -90,8 +97,11 @@ internal fun MuiTables(
     val cols = table.columns.take(8)
     // Upright on a phone the columns are wider than the screen: the table slides sideways.
     val upright = rememberIsMobileView()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val page = maxWidth
+    val rowTall = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) maxOf(46.dp, com.nuvio.tv.mobile.unscaled(48.dp)) else 46.dp // A finger's 48
     Box(Modifier.fillMaxSize().mobileScrollX()) {
-    LazyColumn((if (upright) Modifier.fillMaxHeight().width(UPRIGHT_NAME + 58.dp * cols.size) else Modifier.fillMaxSize()).padding(end = if (upright) UPRIGHT_EDGE else 48.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    LazyColumn((if (upright) Modifier.fillMaxHeight().width(uprightTableWidth(cols.size, page)) else Modifier.fillMaxSize()).padding(end = if (upright) UPRIGHT_EDGE else 48.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         table.groups.forEach { g ->
             if (table.groups.size > 1) item(key = "g:${g.name}") { MuiText(g.name, size = 15, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)) }
             item(key = "c:${g.name}") {
@@ -103,7 +113,7 @@ internal fun MuiTables(
             items(g.rows, key = { "r:${g.name}:${it.id}" }) { r ->
                 MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), row = true, onClick = { onTeam(current, r, table) }) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().height(46.dp).skinCard(RoundedCornerShape(12.dp), if (focused) Color.Transparent else Mui.Card)
+                        Modifier.fillMaxWidth().height(rowTall).skinCard(RoundedCornerShape(12.dp), if (focused) Color.Transparent else Mui.Card)
                             .drawBehind { r.zone?.let { drawRect(Color(it.color), size = androidx.compose.ui.geometry.Size(4.dp.toPx(), size.height)) } }
                             .padding(horizontal = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -123,6 +133,7 @@ internal fun MuiTables(
                 }
             }
         }
+    }
     }
     }
 }

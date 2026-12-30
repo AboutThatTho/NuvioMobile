@@ -142,7 +142,8 @@ class PlayerRuntimeController(
         internal const val TRACK_FRAME_RATE_GRACE_MS = 1500L
         internal const val FIRST_FRAME_TIMEOUT_MS = 12_000L
         // Stall watchdog: re-seeks past the buffered edge if bufferedPosition stops
-        // advancing during STATE_BUFFERING. Fires before OkHttp's readTimeout.
+        // advancing during STATE_BUFFERING, or rebuilds the player if the buffer is
+        // already full. Fires before OkHttp's readTimeout.
         internal const val STALL_WATCHDOG_THRESHOLD_MS = 15_000L
         internal const val STALL_WATCHDOG_POLL_INTERVAL_MS = 1_000L
         internal const val MAX_TIMEOUT_RECOVERY_ATTEMPTS = 2
@@ -304,6 +305,8 @@ class PlayerRuntimeController(
     internal val sourceFallbackTriedKeys = sourcesTriedBeforePlayback?.keys.orEmpty().toMutableSet()
     internal var sourceFallbackJob: Job? = null
     internal var sourceStartupTimeoutJob: Job? = null
+    internal val smoothCheck = SmoothCheckState()
+    internal var switchSourcesThatStop: Boolean = false
 
     fun getCurrentStreamUrl(): String = currentStreamUrl
     fun getCurrentHeaders(): Map<String, String> = currentHeaders
@@ -369,6 +372,7 @@ class PlayerRuntimeController(
             backdrop = backdrop,
             logo = logo,
             showLoadingOverlay = true,
+            contentId = contentId,
             currentSeason = currentSeason,
             currentEpisode = currentEpisode,
             currentVideoId = currentVideoId,
@@ -408,10 +412,13 @@ class PlayerRuntimeController(
         duration: Long = _playbackTimeline.value.duration,
         bufferedPosition: Long = _playbackTimeline.value.bufferedPosition,
         isLive: Boolean = _playbackTimeline.value.isLive,
-        watchedDurationMs: Long = _playbackTimeline.value.watchedDurationMs
+        watchedDurationMs: Long = _playbackTimeline.value.watchedDurationMs,
+        liveEdgeMs: Long = _playbackTimeline.value.liveEdgeMs
     ) {
-        if (_uiState.value.isLive != isLive) {
-            _uiState.update { it.copy(isLive = isLive) }
+        val liveCanGoBack = isLive && isYouTubeLive && duration >= LivePlaybackUiPolicy.GO_BACK_MIN_MS
+        if (isLive && !_uiState.value.isLive) normalSpeedForLive()
+        if (_uiState.value.isLive != isLive || _uiState.value.liveCanGoBack != liveCanGoBack) {
+            _uiState.update { it.copy(isLive = isLive, liveCanGoBack = liveCanGoBack) }
         }
         _playbackTimeline.update {
             it.copy(
@@ -419,7 +426,8 @@ class PlayerRuntimeController(
                 duration = duration.coerceAtLeast(0L),
                 bufferedPosition = bufferedPosition.coerceAtLeast(0L),
                 isLive = isLive,
-                watchedDurationMs = watchedDurationMs.coerceAtLeast(0L)
+                watchedDurationMs = watchedDurationMs.coerceAtLeast(0L),
+                liveEdgeMs = liveEdgeMs
             )
         }
     }
@@ -429,7 +437,8 @@ class PlayerRuntimeController(
         duration: Long,
         bufferedPosition: Long,
         playerReportsLive: Boolean,
-        isPlaying: Boolean
+        isPlaying: Boolean,
+        liveEdgeMs: Long = 0L
     ) {
         livePlaybackLatched = LivePlaybackUiPolicy.nextLiveLatch(
             playerReportsLive = playerReportsLive,
@@ -450,7 +459,8 @@ class PlayerRuntimeController(
             duration = duration,
             bufferedPosition = bufferedPosition,
             isLive = isLive,
-            watchedDurationMs = watched
+            watchedDurationMs = watched,
+            liveEdgeMs = liveEdgeMs
         )
     }
 
@@ -460,7 +470,7 @@ class PlayerRuntimeController(
         liveWatchClock.reset()
         pendingPreviewSeekPosition = null
         if (_uiState.value.isLive) {
-            _uiState.update { it.copy(isLive = false) }
+            _uiState.update { it.copy(isLive = false, liveCanGoBack = false) }
         }
         _playbackTimeline.value = PlaybackTimelineState()
     }
@@ -478,6 +488,8 @@ class PlayerRuntimeController(
     internal var vodTelemetryJob: Job? = null
     internal var firstFrameWatchdogJob: Job? = null
     internal var stallWatchdogJob: Job? = null
+    internal var stallRebuildStreamUrl: String? = null
+    internal var stallRebuildPositionMs: Long = 0L
     internal var seekSourceLogJob: Job? = null
     internal var hideControlsJob: Job? = null
     internal var hideSeekOverlayJob: Job? = null
@@ -540,6 +552,7 @@ class PlayerRuntimeController(
     internal var secondMeasuredPx: Int = 0
     internal var lastSecondLayout: Long = Long.MIN_VALUE
     internal var secondAutoTriedFor: Int? = null // SecondSubtitleAuto.kt
+    internal var secondSubtitleOff: Boolean? = null // the viewer's choice since the player opened
     init { watchSecondSubtitleAuto() }
     /** Cancels previous TEXT-track bounce jobs when subtitle delay is adjusted repeatedly. */
     internal var subtitleTimingRefreshJob: Job? = null
@@ -555,6 +568,7 @@ class PlayerRuntimeController(
     internal var streamFallbackError: String? = null
     internal var sourceBadgeJob: Job? = null
     internal var sourceFilterFullList: List<com.nuvio.tv.domain.model.Stream> = emptyList()
+    internal val sourceList = PlayerSourceListView()
     internal var sourceBadgedAddonNames: Set<String> = emptySet()
     internal var sourceStreamsScope: kotlinx.coroutines.CoroutineScope? = null
     internal var episodeStreamsScope: kotlinx.coroutines.CoroutineScope? = null
@@ -592,10 +606,16 @@ class PlayerRuntimeController(
     internal var sponsorSession: com.nuvio.tv.youtube.SponsorBlockSession? = null
     internal var youtubeQualityApplied = false
     internal var youtubeSubtitleStartApplied = false
+    internal var storedSubtitleMemory: String? = null // PlayerSubtitleMemory.kt
     // Tunneled playback sets hasRenderedFirstFrame on READY before any frame is decoded.
     internal var tunneledFirstFrameAssumed = false
     // Prevent the previous stream's end from completing the new stream.
     internal var endDetectionArmed = false
+    /** The Next Episode button came before the next episode may start by itself (NextEpisodeOffer). */
+    internal var nextEpisodeButtonOnly = false
+    /** This file was played before its credits, so a place in them is no leftover of the last file. */
+    internal var nextEpisodeOfferArmed = false
+    internal val usualCredits by lazy { UsualCredits(this.context) }
     // Ignore EOF until MPV has reported a non-EOF state for this stream.
     internal var mpvEofSeenClear = false
     // Set once the Exo progress loop forced a natural end for a position past duration.
@@ -603,6 +623,7 @@ class PlayerRuntimeController(
     internal var shouldEnforceAutoplayOnFirstReady = true
 
     internal var rebufferCount: Int = 0
+    internal val reportStart = PlaybackReportStart()
     internal var rebufferTotalMs: Long = 0L
     internal var rebufferStartedAtMs: Long = 0L
     /** Back buffer (ms) currently in force, after the first-frame DV7/low-RAM resolution. */
@@ -630,11 +651,14 @@ class PlayerRuntimeController(
     internal var isInBackground: Boolean = false
     internal var releaseDecoderOnBackground: Boolean = false
     internal var pendingBackgroundCrashRecovery: Boolean = false
+    internal var standbyReleaseJob: Job? = null
     internal var backgroundCrashSavedPositionMs: Long = 0L
 
     internal var skipIntervals: List<SkipInterval> = emptyList()
     internal var chapterSkipIntervals: List<SkipInterval> = emptyList()
     internal var apiSkipIntervals: List<SkipInterval> = emptyList()
+    /** Recognized by their sound, or shared for this very file (OpeningSound). */
+    internal var soundSkipIntervals: List<SkipInterval> = emptyList()
     internal var skipDetectionChapters: List<PlayerChapter> = emptyList()
     internal var skipChaptersComputedForDuration: Long = 0L
     internal var skipIntroEnabled: Boolean = true
@@ -681,7 +705,6 @@ class PlayerRuntimeController(
         PlayerSettings.DEFAULT_SOURCE_STARTUP_TIMEOUT_SECONDS
     internal var streamAutoPlayNextEpisodeEnabledSetting: Boolean = false
     internal var streamAutoPlayPreferBingeGroupForNextEpisodeSetting: Boolean = false
-    internal var streamAutoPlayTimeoutSecondsSetting: Int = 10
     internal var preloadNextEpisodeSourcesSetting: Boolean = false
     internal var nextEpisodeThresholdModeSetting: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE
     internal var nextEpisodeThresholdPercentSetting: Float = 98f
@@ -694,6 +717,8 @@ class PlayerRuntimeController(
     internal var mpvPreferredAudioLanguages: List<String> = emptyList()
     internal var losslessAudioDefaultAppliedForStream: Boolean = false
     internal var losslessAudioDefaultStreamUrl: String? = null
+    internal var nuTubeAudioPreferenceAppliedForStream: Boolean = false
+    internal var nuTubeAudioPreferenceStreamUrl: String? = null
     internal var currentStreamBingeGroup: String? = navigationArgs.bingeGroup
     internal var recordedPluginPlayIdentity: String? = null
     // Per-device delay + current stream's behaviorHints.audioDelayMs + the user's tweak on that stream.
@@ -772,6 +797,7 @@ class PlayerRuntimeController(
     internal val mpvErrorHandlingInProgress = AtomicBoolean(false)
     internal var delayMpvResumeSeekUntilVideoTrack: Boolean = false
     internal var mpvDelayStartAfterAfrSwitch: Boolean = false
+    internal var fieldRateSwitchJob: Job? = null
     internal var pauseOverlayJob: Job? = null
     internal val pauseOverlayDelayMs = 5000L
     internal val seekProgressSyncDebounceMs = 700L
@@ -803,6 +829,9 @@ class PlayerRuntimeController(
     internal var forceDv7ToHevc: Boolean = false
     /** The stream link last rebuilt on a software video decoder (see trySoftwareVideoDecoderFallback). */
     internal var forceSoftwareVideoForStreamUrl: String? = null
+    /** Stream link latched to E-AC-3 5.1 after a 7.1 layout mismatch on the FFmpeg encoder. */
+    internal var retryEac3AtFiveOneForStreamUrl: String? = null
+    internal var audioTranscodingModeJob: Job? = null
     internal var startupRetryCount: Int = 0
     internal var parsingErrorProbeAttempted: Boolean = false
     /** A Blu-ray found behind the current stream after it failed to parse. */
@@ -940,6 +969,7 @@ class PlayerRuntimeController(
         observeDeviceLocalReleaseDecoderOnBackground()
         observePlayerStatsHud()
         observeStreamDelayTrackSelection()
+        startSmoothCheck()
     }
 
     // The stream delay hint can be scoped to a language: re-apply it whenever the selected tracks change.

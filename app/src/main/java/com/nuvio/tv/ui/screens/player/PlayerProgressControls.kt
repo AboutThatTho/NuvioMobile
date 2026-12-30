@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.IconButton
@@ -81,7 +82,6 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import kotlinx.coroutines.launch
@@ -223,6 +223,9 @@ internal fun ReportControlButton(
 /** True for a row above the seek bar: its buttons name themselves above the icon, not below it. */
 internal val LocalControlLabelAbove = androidx.compose.runtime.compositionLocalOf { false }
 
+/** An icon's share of its button's size: 28 of 48 dp. */
+private const val CONTROL_ICON = 28f / 48f
+
 @Composable
 internal fun ControlButton(
     icon: ImageVector,
@@ -239,6 +242,9 @@ internal fun ControlButton(
     onDownKey: (() -> Unit)? = null,
     onFocused: (() -> Unit)? = null,
     contentColor: Color = Color.White,
+    /** What it stands on at rest (Music's Play on a phone); nothing for the others. */
+    containerColor: Color = Color.Transparent,
+    size: Dp = NuvioTheme.spacing.xxxl,
     /** nuTube: a picture to show in place of the icon, drawn as a circle and not tinted. */
     avatarUrl: String? = null
 ) {
@@ -253,7 +259,7 @@ internal fun ControlButton(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier
-            .size(NuvioTheme.spacing.xxxl)
+            .size(size)
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongClick) // A finger tap in the mobile view
             .spokenMore(onLongClick)
             .then(
@@ -336,7 +342,7 @@ internal fun ControlButton(
                 if (it.isFocused) onFocused?.invoke()
             },
         colors = IconButtonDefaults.colors(
-            containerColor = Color.Transparent,
+            containerColor = containerColor,
             focusedContainerColor = skinNavFill(true, Color.White),
             contentColor = contentColor,
             focusedContentColor = skinNavContent(true, Color.Black)
@@ -362,30 +368,23 @@ internal fun ControlButton(
             Icon(
                 imageVector = icon,
                 contentDescription = contentDescription,
-                modifier = Modifier.size(28.dp)
+                modifier = Modifier.size(size * CONTROL_ICON)
             )
         }
     }
     if (isFocused && contentDescription.isNotBlank() && !com.nuvio.tv.youtube.LocalNuTubeUpright.current) { // No room in the small upright video
         val labelGap = NuvioTheme.spacing.xs
-        val buttonHeight = NuvioTheme.spacing.xxxl
+        val buttonHeight = size
         val labelAbove = LocalControlLabelAbove.current
-        Text(
+        com.nuvio.tv.ui.components.ButtonName(
             contentDescription,
-            style = MaterialTheme.typography.labelSmall,
-            color = NuvioTheme.colors.TextPrimary,
-            maxLines = 1,
-            modifier = Modifier
-                .clearAndSetSemantics {} // The button itself says it
+            Modifier
                 .layout { measurable, _ ->
                     val label = measurable.measure(androidx.compose.ui.unit.Constraints())
                     // Below the button, or above it for the row that sits above the seek bar.
                     val y = if (labelAbove) -(buttonHeight.roundToPx() + labelGap.roundToPx() + label.height) else labelGap.roundToPx()
                     layout(0, 0) { label.place(-label.width / 2, y) }
                 }
-                .clip(CircleShape)
-                .background(NuvioTheme.colors.Background.copy(alpha = 0.7f))
-                .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xxs)
         )
     }
     }
@@ -568,12 +567,12 @@ private fun ProgressBar(
                 // Chapter marks, drawn over the fill.
                 .drawBehind {
                     if (chapters.isNotEmpty() && duration > 0) {
-                        val markWidth = 2.dp.toPx()
+                        val markWidth = 3.dp.toPx()
                         chapters.forEach { chapter ->
                             val fraction = chapter.startMs.toFloat() / duration.toFloat()
                             if (fraction <= 0f || fraction >= 1f) return@forEach
                             drawRect(
-                                color = Color.Black.copy(alpha = 0.6f),
+                                color = Color.Black.copy(alpha = 0.8f), // theme-check: ok: a gap in the bar over video
                                 topLeft = Offset(size.width * fraction - markWidth / 2f, 0f),
                                 size = Size(markWidth, size.height)
                             )
@@ -608,13 +607,22 @@ private fun SeekOverlay(
     thumbVisible: Boolean = false,
     showChapterTitle: Boolean = true
 ) {
+    // An upright phone's picture is small: the bar lies at its bottom with the time over it, where the controls have theirs.
+    val small = com.nuvio.tv.mobile.rememberIsMobileView()
+    val time: @Composable () -> Unit = {
+        Text(
+            text = "${formatTime(currentPosition)} / ${formatTime(duration)}",
+            style = MaterialTheme.typography.bodyMedium.copy(shadow = OverPicture), // No shade under it, as the controls have
+            color = Color.White.copy(alpha = 0.9f)
+        )
+    }
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = NuvioTheme.spacing.xxl, vertical = NuvioTheme.spacing.xl)
+            .padding(horizontal = if (small) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, vertical = if (small) NuvioTheme.spacing.xs else NuvioTheme.spacing.xl)
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            if (showChapterTitle) {
+            if (small) time() else if (showChapterTitle) {
                 ChapterTitle(chapters = chapters, positionMs = currentPosition)
             }
             Box {
@@ -637,18 +645,9 @@ private fun SeekOverlay(
                 )
             }
 
-            Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "${formatTime(currentPosition)} / ${formatTime(duration)}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White.copy(alpha = 0.9f)
-                )
+            if (!small) {
+                Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) { time() }
             }
         }
     }

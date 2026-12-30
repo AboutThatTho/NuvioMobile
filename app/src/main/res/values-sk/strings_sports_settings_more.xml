@@ -41,7 +41,7 @@
     <string name="sportsui_sx_groups_sub">Kanály v týchto skupinách idú na začiatok zoznamu každého zápasu (napríklad vaše britské športové kanály). Bez nich sú prvé kanály z vášho regiónu</string>
     <string name="sportsui_sx_none">Žiadne</string>
     <string name="sportsui_sx_about">Skóre, rozpisy, logá tímov a farby pochádzajú z bezplatného verejného zdroja ESPN. Niektoré dátumy udalostí pochádzajú zo sporting-events.org a rozpis wrestlingu a logá z TheSportsDB. Šípky, snooker, rugby a ďalšie športy, ktoré nepokrývajú, sa nájdu vo vašom vlastnom TV sprievodcovi.</string>
-    <string name="sportsui_sx_same_as_tv">Rovnaký ako tento televízor (%1$s)</string>
+    <string name="sportsui_sx_same_as_tv">Rovnaký ako toto zariadenie (%1$s)</string>
     <string name="sportsui_sx_forget_them">Zabudnúť ich</string>
     <string name="sportsui_sx_cancel">Zrušiť</string>
     <string name="sportsui_sx_from_guide">Z vášho sprievodcu</string>

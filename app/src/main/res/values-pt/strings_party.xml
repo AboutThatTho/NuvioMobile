@@ -75,5 +75,4 @@
     <string name="party_host_only_description">"Os outros podem continuar a pausar ou recuar só para si."</string>
     <string name="party_share_description">"Os amigos podem reproduzir o seu link em vez de escolherem o deles. Pode incluir a sua chave debrid."</string>
     <string name="party_invite_share">"Ou partilhe o código. Os amigos podem introduzi-lo em Sessão de grupo em qualquer aplicação Nuvio."</string>
-    <string name="party_phone_chat_note">"Abra Sessão de grupo no telemóvel com este perfil para conversar."</string>
 </resources>

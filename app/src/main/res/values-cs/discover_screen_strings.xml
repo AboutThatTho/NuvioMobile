@@ -16,6 +16,7 @@
     <string name="discover_family_night">Rodinný večer</string>
     <string name="discover_more_filters">Další filtry</string>
     <string name="discover_tune_more">Další tři</string>
+    <string name="discover_from_my_library">Z mé knihovny</string>
     <string name="discover_tune_lighter">Odlehčenější</string>
     <string name="discover_tune_newer">Novější</string>
     <string name="discover_tune_older">Starší</string>
@@ -189,11 +190,11 @@
     <string name="discover_country_why_made_series">Seriál z této země (%1$s), teď mezi nejoblíbenějšími.</string>
     <string name="discover_country_why_made_film">Film z této země (%1$s), teď mezi nejoblíbenějšími.</string>
     <string name="discover_country_setting">Zobrazit moji zemi ve „Objevovat“</string>
-    <string name="discover_country_setting_sub">Top 10 ke streamování, co běží v kinech a co vzniká v zemi nastavené na vaší Android TV</string>
+    <string name="discover_country_setting_sub">Top 10 ke streamování, co běží v kinech a co vzniká v zemi nastavené ve vašem zařízení</string>
     <string name="licenses_attributions_justwatch_body">Údaje o dostupnosti ve streamování od JustWatch.</string>
     <string name="discover_country_change">Změnit zemi</string>
     <string name="discover_country_choose">Vyberte zemi</string>
-    <string name="discover_country_this_tv">Tato TV</string>
+    <string name="discover_country_this_tv">Toto zařízení</string>
     <string name="discover_country_empty">Pro %1$s teď není co zobrazit</string>
     <string name="discover_country_empty_sub">Zkuste to později nebo změňte zemi.</string>
     <string name="discover_regional">"Regionální"</string>

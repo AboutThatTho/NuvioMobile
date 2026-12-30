@@ -20,6 +20,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.IsoFields
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.exp
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +30,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
@@ -84,7 +86,9 @@ data class MusicCuration(
     val releaseRadar: List<MusicRelease> = emptyList(),
     val fansAlsoLike: List<MusicRelatedArtist> = emptyList(),
     val builtAtMs: Long = 0L,
-    val fingerprint: String = ""
+    val fingerprint: String = "",
+    /** YouTube Music answered nothing, so only what the library holds is in it: not saved, and tried again. */
+    val unanswered: Boolean = false
 ) {
     val isEmpty: Boolean
         get() = quickPicks.isEmpty() && dailyMixes.isEmpty() && onRepeat.isEmpty() &&
@@ -105,6 +109,11 @@ internal object MusicCurator {
     private const val DAY_MS = 86_400_000L
     private const val HOUR_MS = 3_600_000L
     private const val CACHE_FILE = "music_curation.json"
+    /** How long YouTube Music gets to answer; the shelves are then made from what has come. */
+    private const val ANSWER_MS = 25_000L
+    /** When it answered only in part, how soon the rest is asked for again. */
+    private const val PART_AGAIN_MS = 10 * 60_000L
+    private const val STALE_MS = 6 * HOUR_MS
 
     private val radioGate = Semaphore(4)
     private val pageGate = Semaphore(3)
@@ -116,6 +125,8 @@ internal object MusicCurator {
         val artists: List<ArtistTaste>,
         val weightOf: Map<String, Double>,
         val heard: Set<String>,
+        /** [MusicMatchKeys] of the listener's Spotify songs without a YouTube Music id yet. */
+        val heardNames: Set<String>,
         val liked: Set<String>,
         /** The listener's own tracks per artist, strongest first. */
         val ownByArtist: Map<String, List<Song>>,
@@ -123,7 +134,10 @@ internal object MusicCurator {
         val seeds: List<Song>,
         val artistIds: Map<String, String>,
         val fingerprint: String
-    )
+    ) {
+        /** Played before, or among the listener's own songs. */
+        fun knows(song: Song) = song.videoId in heard || heardNames.isNotEmpty() && MusicMatchKeys.song(song.title, song.artist) in heardNames
+    }
 
     private data class ArtistOverview(
         val releases: List<MusicRelease>,
@@ -214,10 +228,11 @@ internal object MusicCurator {
             addAll(MusicListeningStore.heardIds())
             own.forEach { add(it.videoId) }
         }
+        val heardNames = own.filter { it.isUnmatchedSpotify }.mapTo(HashSet()) { MusicMatchKeys.song(it.title, it.artist) }
         val fingerprint = artists.take(6).joinToString("|") { it.key } +
-            "#" + seeds.take(4).joinToString("|") { it.videoId } +
+            "#" + seeds.take(4).joinToString("|") { MusicMatchKeys.song(it.title, it.artist) } + // A Spotify song's id changes once it was found
             "#" + liked.size + "#" + playlists.sumOf { it.songs.size }
-        return Taste(artists, weights, heard, likedIds, ownByArtist, seeds, artistIds, fingerprint)
+        return Taste(artists, weights, heard, heardNames, likedIds, ownByArtist, seeds, artistIds, fingerprint)
     }
 
     /** Local-only fingerprint check, used by the ViewModel before rebuilding. */
@@ -231,11 +246,12 @@ internal object MusicCurator {
         playlists
     ).fingerprint
 
-    private suspend fun radio(seed: Song): List<Song> = radioGate.withPermit {
-        YtMusicRepository.radio(seed.videoId)
+    private suspend fun radio(seed: Song): List<Song> {
+        val song = library.musicSpotify.matched(seed) ?: return emptyList()
+        return YtMusicRepository.radio(song.videoId)
             .getOrNull()
             .orEmpty()
-            .filter { it.videoId != seed.videoId && it.isUsable() }
+            .filter { it.videoId != song.videoId && it.isUsable() }
             .distinctBy { it.videoId }
     }
 
@@ -257,41 +273,40 @@ internal object MusicCurator {
         return id
     }
 
-    private suspend fun artistOverview(name: String, knownId: String?): ArtistOverview? =
-        pageGate.withPermit {
-            val id = knownId?.takeIf { it.startsWith("UC") } ?: artistIdFor(name) ?: return@withPermit null
-            val page = YtMusicRepository.artistLanding(id).getOrNull() ?: return@withPermit null
-            val releases = page.sections
-                .filter { shelf ->
-                    val title = shelf.title.lowercase()
-                    "album" in title || "single" in title || " ep" in title || title.startsWith("ep")
-                }
-                .flatMap { it.items }
-                .mapNotNull { item ->
-                    val browseId = item.browseId?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
-                    MusicRelease(
-                        title = item.title,
-                        artist = name,
-                        year = releaseYear(item.subtitle),
-                        thumbnailUrl = item.thumbnailUrl,
-                        browseId = browseId,
-                        videoId = item.videoId
-                    )
-                }
-                .distinctBy { it.browseId }
-            val related = page.sections
-                .filter { shelf ->
-                    val title = shelf.title.lowercase()
-                    "also like" in title || "similar" in title || "related" in title
-                }
-                .flatMap { it.items }
-                .mapNotNull { item ->
-                    val relatedId = item.browseId?.takeIf { it.startsWith("UC") } ?: return@mapNotNull null
-                    MusicRelatedArtist(item.title, relatedId, item.thumbnailUrl)
-                }
-                .distinctBy { it.browseId }
-            ArtistOverview(releases, related)
-        }
+    private suspend fun artistOverview(name: String, knownId: String?): ArtistOverview? {
+        val id = knownId?.takeIf { it.startsWith("UC") } ?: artistIdFor(name) ?: return null
+        val page = YtMusicRepository.artistLanding(id).getOrNull() ?: return null
+        val releases = page.sections
+            .filter { shelf ->
+                val title = shelf.title.lowercase()
+                "album" in title || "single" in title || " ep" in title || title.startsWith("ep")
+            }
+            .flatMap { it.items }
+            .mapNotNull { item ->
+                val browseId = item.browseId?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                MusicRelease(
+                    title = item.title,
+                    artist = name,
+                    year = releaseYear(item.subtitle),
+                    thumbnailUrl = item.thumbnailUrl,
+                    browseId = browseId,
+                    videoId = item.videoId
+                )
+            }
+            .distinctBy { it.browseId }
+        val related = page.sections
+            .filter { shelf ->
+                val title = shelf.title.lowercase()
+                "also like" in title || "similar" in title || "related" in title
+            }
+            .flatMap { it.items }
+            .mapNotNull { item ->
+                val relatedId = item.browseId?.takeIf { it.startsWith("UC") } ?: return@mapNotNull null
+                MusicRelatedArtist(item.title, relatedId, item.thumbnailUrl)
+            }
+            .distinctBy { it.browseId }
+        return ArtistOverview(releases, related)
+    }
 
     /** Picks up to [limit] items, at most [perArtist] per artist, skipping same-song duplicates. */
     private fun pick(
@@ -329,7 +344,8 @@ internal object MusicCurator {
     internal suspend fun build(
         likedStored: List<StoredSong>,
         recentsStored: List<StoredSong>,
-        playlists: List<StoredPlaylist>
+        playlists: List<StoredPlaylist>,
+        answerMs: Long = ANSWER_MS
     ): MusicCuration = withContext(Dispatchers.IO) {
         val liked = likedStored.map { it.toSong() }
         val recents = recentsStored.map { it.toSong() }
@@ -358,16 +374,17 @@ internal object MusicCurator {
         }.shuffled(weekRandom).distinctBy(::artistKey).take(2)
         val radioSeeds = (quickSeeds + anchorSeeds + recentSeeds + edgeSeeds).distinctBy { it.videoId }
 
+        // A few answers that never come must not hold back the rest: each gives its place up after a third of the time.
+        val late = AtomicBoolean(false)
+        suspend fun <T> inTime(gate: Semaphore, ask: suspend () -> T): T? = withTimeoutOrNull(answerMs) {
+            gate.withPermit { withTimeoutOrNull(answerMs / 3) { runCatching { ask() } } }
+        }.also { if (it == null) late.set(true) }?.getOrNull()
         val (radios, overviews) = coroutineScope {
             val radioJobs = radioSeeds.associate { seed ->
-                seed.videoId to async { runCatching { radio(seed) }.getOrDefault(emptyList()) }
+                seed.videoId to async { inTime(radioGate) { radio(seed) }.orEmpty() }
             }
             val overviewJobs = taste.artists.take(6).map { artist ->
-                async {
-                    runCatching {
-                        artistOverview(artist.name, taste.artistIds[artist.key])
-                    }.getOrNull()
-                }
+                async { inTime(pageGate) { artistOverview(artist.name, taste.artistIds[artist.key]) } }
             }
             radioJobs.mapValues { it.value.await() } to overviewJobs.awaitAll().filterNotNull()
         }
@@ -380,7 +397,7 @@ internal object MusicCurator {
         val freshQuick = pick(
             interleave(*quickSeeds.map { radioOf(it) }.toTypedArray()).shuffled(dayRandom),
             limit = 12, perArtist = 2, used = used
-        ) { it.videoId in taste.heard }
+        ) { taste.knows(it) }
         val familiarQuick = pick(
             taste.artists.take(8).flatMap { taste.ownByArtist[it.key].orEmpty().take(3) }
                 .shuffled(dayRandom),
@@ -401,7 +418,7 @@ internal object MusicCurator {
                 neighbours.flatMap { taste.ownByArtist[it].orEmpty().take(2) }.shuffled(dayRandom),
                 8, 2, used
             )
-            val fresh = pick(pool, 12, 2, used) { it.videoId in taste.heard }
+            val fresh = pick(pool, 12, 2, used) { taste.knows(it) }
             val tracks = interleave(own, fresh, neighbourOwn).take(30)
             if (tracks.size < 6) return@mapIndexedNotNull null
             val mixArtists = tracks.map {
@@ -449,7 +466,7 @@ internal object MusicCurator {
 
         // ---- Home: Because you listened to…
         val because = recentSeeds.mapNotNull { seed ->
-            val items = pick(radioOf(seed), 12, 2, used) { it.videoId in taste.heard }
+            val items = pick(radioOf(seed), 12, 2, used) { taste.knows(it) }
             if (items.size < 4) {
                 null
             } else {
@@ -466,7 +483,7 @@ internal object MusicCurator {
         val allRadio = radios.values.flatten()
         val consensus = allRadio.groupingBy(::artistKey).eachCount()
         val discoverPool = allRadio
-            .filter { it.videoId !in taste.heard && it.videoId !in taste.liked }
+            .filter { !taste.knows(it) && it.videoId !in taste.liked }
             .filter { (taste.weightOf[artistKey(it)] ?: 0.0) < 1.5 }
             .distinctBy { it.videoId }
             .shuffled(weekRandom)
@@ -514,8 +531,9 @@ internal object MusicCurator {
             discoverWeekly = discoverWeekly,
             releaseRadar = releaseRadar,
             fansAlsoLike = fansAlsoLike,
-            builtAtMs = now,
-            fingerprint = taste.fingerprint
+            builtAtMs = if (late.get()) now - STALE_MS + PART_AGAIN_MS else now,
+            fingerprint = taste.fingerprint,
+            unanswered = overviews.isEmpty() && radios.values.all { it.isEmpty() }
         )
     }
 
@@ -667,7 +685,7 @@ internal object MusicCurator {
         val built = curation.builtAtMs
         if (built <= 0L) return true
         val builtDay = Instant.ofEpochMilli(built).atZone(ZoneId.systemDefault()).toLocalDate()
-        return builtDay != LocalDate.now() || System.currentTimeMillis() - built > 6 * HOUR_MS
+        return builtDay != LocalDate.now() || System.currentTimeMillis() - built > STALE_MS
     }
 
     /** Stale by day/age or because likes, playlists, top artists or seeds changed. */

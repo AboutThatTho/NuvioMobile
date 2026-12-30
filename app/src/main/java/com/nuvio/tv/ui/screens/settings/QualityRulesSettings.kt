@@ -15,6 +15,7 @@ import com.nuvio.tv.core.debrid.TrashReleaseGroups
 import com.nuvio.tv.core.player.LowQualityGroups
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.StreamListSort
+import com.nuvio.tv.ui.screens.stream.label
 import com.nuvio.tv.domain.model.DebridStreamAudioChannel
 import com.nuvio.tv.domain.model.DebridStreamAudioTag
 import com.nuvio.tv.domain.model.DebridStreamEncode
@@ -51,8 +52,7 @@ internal fun QualityRulesRows(
         title = stringResource(R.string.stream_sort_sources),
         subtitle = stringResource(R.string.stream_sort_sources_sub),
         value = stringResource(
-            if (settings.streamListSort == StreamListSort.BEST_QUALITY_FIRST) R.string.stream_sort_best_first
-            else R.string.stream_sort_source_order
+            settings.streamListSort.label
         ),
         onClick = { picker = QualityPicker.ListSort }
     )
@@ -105,7 +105,9 @@ internal fun QualityRulesRows(
                     StreamListSort.BEST_QUALITY_FIRST,
                     stringResource(R.string.stream_sort_best_first),
                     stringResource(R.string.stream_sort_best_first_desc)
-                )
+                ),
+                SettingsPickerOption(StreamListSort.LARGEST_FIRST, stringResource(StreamListSort.LARGEST_FIRST.label)),
+                SettingsPickerOption(StreamListSort.SMALLEST_FIRST, stringResource(StreamListSort.SMALLEST_FIRST.label))
             ),
             selectedValue = settings.streamListSort,
             onOptionSelected = { value ->

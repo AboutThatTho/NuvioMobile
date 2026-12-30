@@ -1,6 +1,11 @@
 package com.nuvio.tv.core.performance
 
+import com.nuvio.tv.core.performance.PerformanceMode.Effect
 import com.nuvio.tv.core.performance.PerformanceMode.Setting
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.runTest
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -8,6 +13,8 @@ import org.junit.Test
 
 class PerformanceModeTest {
     private val gb = 1024L * 1024 * 1024
+
+    @After fun back() = PerformanceMode.set(Setting.AUTOMATIC)
 
     @Test
     fun `real RAM decides what a small box is`() {
@@ -44,5 +51,19 @@ class PerformanceModeTest {
         assertEquals(960, PerformanceMode.backdropPx(1920, 1920, lighter = true))
         assertEquals(540, PerformanceMode.backdropPx(1080, 1920, lighter = true))
         assertEquals(720, PerformanceMode.backdropPx(720, 960, lighter = true))
+    }
+
+    @Test
+    fun `turning an effect on yourself wins over the mode`() = runTest {
+        suspend fun acts(chosen: Boolean = true) = flowOf(chosen).unlessPerformanceMode(Effect.EXPAND_POSTERS).first()
+        assertTrue(acts())
+        PerformanceMode.set(Setting.ON)
+        assertFalse("held back", acts())
+        PerformanceMode.keep(Effect.EXPAND_POSTERS, true)
+        assertTrue(acts())
+        assertFalse("off for this profile", acts(chosen = false))
+        (Effect.entries - Effect.EXPAND_POSTERS).forEach { assertFalse("$it stays off", flowOf(true).unlessPerformanceMode(it).first()) }
+        PerformanceMode.set(Setting.ON)
+        assertFalse("the mode chosen again", acts())
     }
 }

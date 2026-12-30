@@ -13,6 +13,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import coil3.compose.AsyncImage
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.music.MusicPalette
 
 /**
@@ -27,10 +28,11 @@ internal fun RadioNowPlayingBackdrop(song: Song) {
     val picture by produceState<String?>(initialValue = null, id) {
         value = RadioGlow.playerGlowOf(RadioStation(id, song.title, song.localUri.orEmpty(), song.thumbnailUrl), song.thumbnailUrl.orEmpty())
     }
-    AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+    AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize().behindStatusBar())
     Box(
         Modifier
             .fillMaxSize()
+            .behindStatusBar()
             .background(
                 Brush.verticalGradient(
                     listOf(

@@ -8,10 +8,12 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.components.WatchQueueLine
 import com.nuvio.tv.ui.discover.DiscoverPosterRateLine
 import com.nuvio.tv.ui.screens.discover.DiscoverAddToMixLine
 
@@ -49,6 +51,7 @@ internal fun HomePosterOptionsDialog(
             enabled = !isLibraryPending,
             onClick = onToggleLibrary
         )
+        WatchQueueLine(remember(discoverItem) { discoverItem?.let(QueuedTitle::of) }, onDone = onDismiss)
         NuvioMenuRow(stringResource(R.string.library_manage_lists), onClick = onManageLists)
         NuvioMenuRow(
             stringResource(if (isWatched) R.string.hero_mark_unwatched else R.string.hero_mark_watched),

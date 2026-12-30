@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.data.TitleMatchFixes
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -170,7 +171,7 @@ internal fun FixMatchDialog(
                 state = listState,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(vertical = 4.dp, horizontal = 2.dp),
-                modifier = Modifier.height(262.dp)
+                modifier = Modifier.rowEdgeFade(listState).height(262.dp)
             ) {
                 itemsIndexed(results, key = { _, c -> (if (c.series) "tv" else "mv") + c.tmdbId }) { i, c ->
                     MatchCard(

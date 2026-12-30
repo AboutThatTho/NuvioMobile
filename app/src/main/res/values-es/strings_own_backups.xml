@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Canales de respaldo</string>
+    <string name="own_backups_hint">Añade los tuyos o quita una coincidencia incorrecta</string>
+    <string name="own_backups_add">Añadir canal de respaldo</string>
+    <string name="own_backups_added">Añadidos por ti</string>
+    <string name="own_backups_automatic">Encontrados por nombre</string>
+    <string name="own_backups_not_same">No es el mismo canal</string>
+    <string name="own_backups_remove">Selecciona para quitarlo</string>
+    <string name="own_backups_wrong">Selecciona si no es el mismo canal</string>
+    <string name="own_backups_restore">Selecciona para volver a usarlo</string>
+    <string name="own_backups_search_hint">Nombre del canal, grupo o lista</string>
+    <string name="own_backups_looking">Buscando los nombres más parecidos…</string>
+    <string name="own_backups_none">No se han encontrado canales</string>
+</resources>

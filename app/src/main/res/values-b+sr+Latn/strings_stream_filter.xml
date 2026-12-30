@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filtriranje i sortiranje</string>
+    <string name="stream_filter_clear">Obriši filtere</string>
+    <string name="stream_filter_words">Ključne reči</string>
+    <string name="stream_filter_add_word">Dodaj ključnu reč</string>
+    <string name="stream_filter_words_hint">Reči u nazivu izvora, kao što su Extended ili Upscaled.</string>
+    <string name="stream_filter_words_remove">Zadrži ključnu reč da je ukloniš.</string>
+    <string name="stream_filter_no_match">Nijedan izvor ne odgovara filterima.</string>
+    <string name="stream_filter_words_shared">Ključne reči liste izvora</string>
+</resources>

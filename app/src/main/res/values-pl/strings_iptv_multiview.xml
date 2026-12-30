@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"Ten strumień jest niedostępny. Wypróbuj inny kanał."</string>
     <string name="iptv_multiview_error_provider_trouble">"Dostawca ma problemy. Spróbuj ponownie później."</string>
     <string name="iptv_multiview_error_provider_failed">"Dostawca nie mógł otworzyć tego strumienia. Spróbuj ponownie."</string>
-    <string name="iptv_multiview_error_decode">"Ten telewizor nie może dekodować tego strumienia razem z pozostałymi. Usuń panel lub wybierz inny kanał."</string>
+    <string name="iptv_multiview_error_decode">"To urządzenie nie może dekodować tego strumienia razem z pozostałymi. Usuń panel lub wybierz inny kanał."</string>
     <string name="iptv_multiview_error_drm">"Nie udało się odblokować tego chronionego kanału. Wypróbuj inny kanał."</string>
     <string name="iptv_multiview_error_unreachable">"Nie można połączyć się z tym strumieniem. Sprawdź połączenie lub spróbuj ponownie."</string>
     <string name="iptv_multiview_error_failed">"Nie udało się odtworzyć tego strumienia. Spróbuj ponownie lub wybierz inny kanał."</string>
     <string name="iptv_multiview_error_lost">"Utracono połączenie z tym strumieniem. Spróbuj ponownie lub wybierz inny kanał."</string>
-    <string name="iptv_multiview_error_start">"Ten telewizor nie mógł uruchomić tego strumienia. Wypróbuj inny kanał."</string>
+    <string name="iptv_multiview_error_start">"To urządzenie nie mogło uruchomić tego strumienia. Wypróbuj inny kanał."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>

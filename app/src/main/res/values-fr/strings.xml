@@ -367,7 +367,7 @@
     <string name="appearance_launcher_artwork">Visuel du lanceur</string>
     <string name="appearance_launcher_artwork_subtitle">Choisissez l’apparence de Nuvio sur l’écran d’accueil de votre TV.</string>
     <string name="ambient_mode_title">Mode ambiance</string>
-    <string name="ambient_mode_subtitle">Affiche les visuels de vos catalogues ou vos propres photos lorsque la TV est inactive</string>
+    <string name="ambient_mode_subtitle">Affiche les visuels de films et de séries ou vos propres photos lorsque la TV est inactive</string>
     <string name="ambient_mode_enabled_subtitle">Remplir l’écran d’arrière-plans après une période sans action sur la télécommande.</string>
     <string name="ambient_mode_timeout">Démarrer après</string>
     <string name="ambient_mode_timeout_subtitle">Délai d’attente avant le démarrage du mode ambiance</string>
@@ -380,6 +380,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Choisissez jusqu’à 3 catalogues.</string>
     <string name="ambient_mode_catalogs_default">Identiques au hero</string>
     <string name="ambient_mode_catalogs_count">%1$d sur %2$d</string>
+    <string name="ambient_allow_tv_sleep">Autoriser la mise en veille de la TV</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Laisser la TV utiliser ses délais habituels d’écran de veille et de mise en veille</string>
+    <string name="ambient_slide_duration">Durée de chaque arrière-plan</string>
+    <string name="ambient_slide_duration_subtitle">Durée d’affichage de chaque arrière-plan avant le fondu</string>
+    <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Origine des visuels</string>
+    <string name="ambient_artwork_from_subtitle">D’où viennent les visuels de films et de séries. Vous pouvez en choisir plusieurs.</string>
+    <string name="ambient_include_catalogs">Visuels des catalogues</string>
+    <string name="ambient_continue_watching">Visuels de Continuer à regarder</string>
+    <string name="ambient_watchlist">Visuels de la liste de suivi</string>
+    <string name="ambient_tmdb_movies">Films tendance TMDB</string>
+    <string name="ambient_tmdb_tv">Séries tendance TMDB</string>
     <string name="appearance_app_icon_and_banner">Icône et bannière de l’application</string>
     <string name="appearance_app_icon_and_banner_subtitle">Modifier l’icône et la bannière de l’application.</string>
     <string name="appearance_app_icon_picker_title">Choisir l’icône et la bannière de l’application</string>
@@ -934,7 +946,7 @@
     <string name="sub_font_serif">Avec empattement</string>
     <string name="sub_font_mono">Chasse fixe</string>
     <string name="sub_font_import">Importer depuis le téléphone</string>
-    <string name="sub_font_import_desc">Ajoutez une police .ttf ou .otf jusqu’à 10 Mo. Les polices importées restent sur cette TV.</string>
+    <string name="sub_font_import_desc">Ajoutez une police .ttf ou .otf jusqu’à 10 Mo. Les polices importées restent sur cet appareil.</string>
     <string name="sub_font_import_qr">Scannez avec votre téléphone pour ajouter une police .ttf ou .otf.</string>
     <string name="sub_font_missing">Police indisponible sur cet appareil. Utilisation de la police par défaut.</string>
     <string name="sub_font_remove">Retirer %1$s</string>
@@ -1043,7 +1055,6 @@
     <string name="layout_modern_sidebar">Barre latérale moderne</string>
     <string name="layout_modern_sidebar_sub">Activer la navigation par barre latérale flottante.</string>
     <string name="layout_modern_sidebar_blur">Flou de la barre latérale moderne</string>
-    <string name="layout_modern_sidebar_blur_sub">Activer ou désactiver l’effet de flou sur les surfaces de la barre latérale moderne.</string>
     <string name="layout_fullscreen_hero_backdrop">Arrière-plan du hero en plein écran</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Étendre l’arrière-plan du hero pour remplir tout l’écran.</string>
     <string name="layout_classic_focus_gradient">Dégradé de l’élément sélectionné</string>
@@ -1065,6 +1076,8 @@
     <string name="layout_addon_name_sub">Afficher le nom de la source sous les titres de catalogue.</string>
     <string name="layout_catalog_type">Afficher le type de catalogue</string>
     <string name="layout_catalog_type_sub">Afficher le suffixe de type à côté du nom du catalogue (Film/Série).</string>
+    <string name="layout_collection_item_preview">Aperçu des Titres de la Collection</string>
+    <string name="layout_collection_item_preview_sub">Afficher les informations du titre en surbrillance à côté de la grille lorsque la collection utilise des onglets.</string>
     <string name="layout_hide_unreleased">Masquer le contenu non sorti</string>
     <string name="layout_hide_unreleased_sub">Masquer les films et les séries qui ne sont pas encore sortis.</string>
     <string name="layout_section_detail">Page de détail</string>
@@ -1472,7 +1485,7 @@
     <string name="tmdb_language_dialog_title">Langue TMDB</string>
     <string name="trakt_description">Synchronisez votre liste de suivi, votre progression de visionnage, la section Continuer à regarder, vos scrobbles et vos listes personnelles avec Trakt.</string>
     <string name="trakt_connected_as">Connecté en tant que %1$s</string>
-    <string name="trakt_awaiting_instruction">Rendez-vous sur trakt.tv/activate et saisissez ce code&#160;:</string>
+    <string name="trakt_awaiting_instruction">Rendez-vous sur auth.trakt.tv/activate et saisissez ce code&#160;:</string>
     <string name="trakt_waiting_approval">En attente d’approbation…</string>
     <string name="qr_login_approved">Connexion approuvée. Finalisation de la connexion…</string>
     <string name="qr_login_pending">En attente d’approbation sur votre téléphone…</string>
@@ -1543,13 +1556,6 @@
     <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Activer les journaux BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Émettre périodiquement les diagnostics de la mémoire tampon du lecteur dans logcat (désactivé par défaut).</string>
-    <string name="debug_section_account">Compte</string>
-    <string name="debug_manual_signin_title">Connexion manuelle</string>
-    <string name="debug_manual_signin_subtitle">Se connecter avec une adresse e-mail et un mot de passe (authentification Supabase).</string>
-    <string name="debug_email_placeholder">Adresse e-mail</string>
-    <string name="debug_password_placeholder">Mot de passe</string>
-    <string name="debug_signing_in">Connexion en cours…</string>
-    <string name="debug_sign_in">Se connecter</string>
     <string name="debug_error_dialog_title">Erreur de lecture</string>
     <string name="debug_error_dialog_subtitle">Une erreur est survenue pendant la lecture.\n\nErreur&#160;: erreur simulée de test, il ne s’agit pas d’une vraie panne. La source a renvoyé HTTP 503 (service indisponible).</string>
     <string name="debug_dismiss">Fermer</string>
@@ -2062,7 +2068,6 @@
     <string name="library_status_dropped">Abandonnés</string>
     <string name="library_syncing_library">Synchronisation de la bibliothèque…</string>
     <string name="library_type_all">Tout</string>
-    <string name="library_empty_title">Aucun élément à afficher</string>
     <string name="library_empty_local_hint">Modifiez vos filtres ou commencez à enregistrer vos favoris pour les voir ici.</string>
     <string name="library_empty_trakt_hint">Modifiez vos filtres ou utilisez + dans les détails pour ajouter des éléments à la liste de suivi ou à des listes.</string>
     <string name="library_empty_simkl_hint">Modifiez vos filtres ou utilisez + dans les détails pour ajouter des éléments à un statut Simkl.</string>
@@ -2170,7 +2175,7 @@
     <string name="auth_qr_manual_instruction">Ou rendez-vous sur %1$s et saisissez</string>
     <string name="auth_qr_refresh">Actualiser le code QR</string>
     <string name="auth_qr_continue_without_account">Continuer sans compte</string>
-    <string name="auth_qr_connected">Votre compte est connecté sur cette TV.</string>
+    <string name="auth_qr_connected">Votre compte est connecté sur cet appareil.</string>
     <string name="auth_qr_synced_data">Vos données synchronisées</string>
     <string name="auth_qr_generating">Génération du code QR…</string>
     <string name="auth_qr_unavailable">Code QR indisponible. Actualisez pour réessayer.</string>
@@ -2332,7 +2337,7 @@
     <string name="trakt_error_public_request_failed">Échec de la requête Trakt.</string>
     <string name="trakt_error_list_not_found_or_private">Liste Trakt introuvable ou non publique.</string>
     <string name="trakt_error_rate_limit_reached">Limite de requêtes Trakt atteinte.</string>
-    <string name="trakt_status_enter_activation_code">Saisissez le code sur trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Saisissez le code sur auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Synchronisation…</string>
     <string name="trakt_status_sync_completed">Synchronisation terminée</string>
     <string name="trakt_status_disconnected">Déconnecté de Trakt.</string>
@@ -2404,7 +2409,6 @@
     <string name="cd_expand">Développer %1$s</string>
     <string name="cd_collapse">Réduire %1$s</string>
     <string name="cd_qr_login">Code QR de connexion</string>
-    <string name="debug_signin_success">Connexion réussie</string>
     <string name="debug_generate_description">Élément %1$s n°&#160;%2$d généré en mode débogage.</string>
     <string name="debug_generate_result_failed">Échec&#160;: %1$s</string>
     <string name="debug_generate_library_result_added">Éléments ajoutés à la bibliothèque&#160;: %1$d</string>
@@ -3240,14 +3244,14 @@
     <string name="debrid_stream_min_quality_title">"Qualité minimale"</string>
     <string name="player_mark_link_not_working">"Signaler comme lien mort"</string>
     <string name="player_mark_dead_title">"Signaler comme lien mort ?"</string>
-    <string name="player_mark_dead_message">"Ce lien sera marqué comme mort sur ce téléviseur. Il quitte la liste des sources, et la lecture auto en meilleure qualité l’ignorera désormais. Impossible d’annuler sur ce téléviseur."</string>
+    <string name="player_mark_dead_message">"Ce lien sera marqué comme mort sur cet appareil. Il quitte la liste des sources, et la lecture auto en meilleure qualité l’ignorera désormais. Impossible d’annuler sur cet appareil."</string>
     <string name="player_mark_dead_confirm">"Marquer comme mort"</string>
     <string name="dead_link_title">"Ce lien ne fonctionne pas"</string>
     <string name="dead_link_body">"Cette vidéo est bien plus courte qu’elle ne devrait l’être : il s’agit sans doute d’une vidéo de remplacement. Elle ne sera plus choisie."</string>
     <string name="dead_link_play_next_best">"Lire le choix suivant"</string>
     <string name="dead_link_keep_watching">"Continuer à regarder"</string>
     <string name="stream_play_best">Meilleure source  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Choisi pour ce téléviseur : lit %1$s</string>
+    <string name="stream_picked_for_tv">Choisi pour cet appareil : lit %1$s</string>
     <string name="stream_picked_speed">%1$s · internet environ %2$s Mbit/s</string>
     <string name="stream_picked_up_to_1080p">jusqu\'à 1080p</string>
     <string name="stream_picked_and">%1$s et %2$s</string>
@@ -3259,8 +3263,6 @@
     <string name="cw_dialog_not_today_desc">De retour sur l\'accueil demain.</string>
     <string name="search_still_searching">Recherche toujours en cours…</string>
     <string name="search_looking_on_demand">Parcours de vos films et séries à la demande</string>
-    <string name="auth_qr_or">ou</string>
-    <string name="auth_qr_sign_in_link">Se connecter avec un lien</string>
     <string name="player_no_previous_video">Aucune vidéo précédente</string>
     <string name="player_no_next_video">Aucune vidéo suivante</string>
     <string name="setup_adb_connect_intro">Utilisez l\'adresse et le code d\'association dans Options pour les développeurs → Débogage sans fil → Associer l\'appareil avec un code d\'association, puis connectez-vous avec l\'adresse de l\'écran principal Débogage sans fil (son port est différent). Remplacez PORT ci-dessous par ce port de connexion.</string>
@@ -3274,4 +3276,8 @@
     <string name="subtitle_on">Activé</string>
     <string name="livetv_guide_filter_unknown_help">Activez « Inclure les langues inconnues » dans les filtres de chaînes pour afficher les flux sans langue indiquée.</string>
     <string name="settings_integrations_subtitle">Vos comptes de suivi et les services avec lesquels Nuvio fonctionne</string>
+    <string name="playback_recognize_openings">Reconnaître les génériques au son</string>
+    <string name="playback_recognize_openings_sub">Trouve le générique grâce à sa musique dans le fichier que vous lisez, en comparant les épisodes de la saison entre eux et avec la base ouverte nuvio-openings sur GitHub. Le son ne quitte jamais cet appareil.</string>
+    <string name="playback_share_openings">Partager les génériques trouvés</string>
+    <string name="playback_share_openings_sub">Envoie les temps et l\'empreinte du générique à cette base publique, avec l\'épisode ainsi que la taille, la durée et le nom haché du fichier. Rien sur vous ni sur vos extensions.</string>
 </resources>

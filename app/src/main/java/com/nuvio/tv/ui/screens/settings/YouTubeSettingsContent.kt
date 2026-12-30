@@ -84,6 +84,7 @@ internal fun YouTubeSettingsContent(
     var hideWatched by remember { mutableStateOf(YouTubeSettings.hideWatched(context)) }
     var hideUpcoming by remember { mutableStateOf(YouTubeSettings.hideUpcoming(context)) }
     var codec by remember { mutableStateOf(YouTubeSettings.codecPreference(context)) }
+    var audioPreference by remember { mutableStateOf(YouTubeSettings.audioPreference(context)) }
     var compatibility by remember { mutableStateOf(YouTubeSettings.compatibilityMode(context)) }
     var contentRegion by remember { mutableStateOf(YouTubeSettings.contentRegion(context)) }
     var showContentRegion by remember { mutableStateOf(false) }
@@ -94,7 +95,7 @@ internal fun YouTubeSettingsContent(
     val scrollState = rememberScrollState()
     val scrollScope = androidx.compose.runtime.rememberCoroutineScope()
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(scrollState),
+        modifier = Modifier.fillMaxSize().settingsScrollArrows(scrollState).verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(
@@ -163,15 +164,17 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(title = stringResource(R.string.nutube_settings_playback)) {
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_thumbnail_previews),
-                subtitle = stringResource(R.string.nutube_settings_play_a_preview_when_you_pause_on_a),
-                value = stringResource(preview.labelRes),
-                onClick = {
-                    preview = preview.next()
-                    YouTubeSettings.setPreviewMode(context, preview)
-                }
-            )
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // Nothing is highlighted on a touch screen
+                SettingsActionRow(
+                    title = stringResource(R.string.nutube_settings_thumbnail_previews),
+                    subtitle = stringResource(R.string.nutube_settings_play_a_preview_when_you_pause_on_a),
+                    value = stringResource(preview.labelRes),
+                    onClick = {
+                        preview = preview.next()
+                        YouTubeSettings.setPreviewMode(context, preview)
+                    }
+                )
+            } else com.nuvio.tv.mobile.NuTubePhonePreviewsRow()
             SettingsToggleRow(
                 title = stringResource(R.string.nutube_settings_automatically_select_subtitles),
                 subtitle = stringResource(R.string.nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when),
@@ -207,6 +210,7 @@ internal fun YouTubeSettingsContent(
             )
             com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"
             com.nuvio.tv.youtube.NuTubeUprightSettingRow() // Phone only: play upright, like the YouTube app
+            com.nuvio.tv.mobile.PhonePipSettingRow()
             com.nuvio.tv.launcher.PipSizeSettingRow()
             SettingsActionRow(
                 title = stringResource(R.string.nutube_settings_device_compatibility),
@@ -242,6 +246,16 @@ internal fun YouTubeSettingsContent(
                             Toast.LENGTH_SHORT,
                         ).show()
                     }
+                }
+            )
+            SettingsActionRow(
+                title = stringResource(R.string.nutube_settings_audio_preference),
+                subtitle = YouTubeSettings.audioPreferenceDescription(context, audioPreference),
+                value = YouTubeSettings.audioPreferenceLabel(context, audioPreference),
+                onClick = {
+                    val choices = YouTubeSettings.audioPreferenceChoices
+                    audioPreference = choices[(choices.indexOf(audioPreference).coerceAtLeast(0) + 1) % choices.size]
+                    YouTubeSettings.setAudioPreference(context, audioPreference)
                 }
             )
             SettingsActionRow(

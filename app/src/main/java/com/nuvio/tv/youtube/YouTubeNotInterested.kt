@@ -24,6 +24,9 @@ internal object YouTubeNotInterested {
         ).also { cache = it }
     }
 
+    /** Settings Sync wrote this from another device: read it again. */
+    fun reload() = synchronized(this) { cache = null }
+
     fun contains(context: Context, videoId: String): Boolean = videoId in ids(context)
 
     fun add(context: Context, videoId: String) = synchronized(this) {

@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -96,6 +98,14 @@ internal fun PlaybackStreamSelectionSection(
         onToggle = { onUpdate { setBestMatch(!settings.bestMatch) } },
         expandSubtitleOnFocus = true
     )
+    // Needs Best Match's pick to know what to load.
+    if (settings.bestMatch) SettingsToggleRow(
+        title = stringResource(R.string.load_before_play_title),
+        subtitle = stringResource(R.string.load_before_play_sub),
+        checked = settings.loadBeforePlay,
+        onToggle = { onUpdate { setLoadBeforePlay(!settings.loadBeforePlay) } },
+        expandSubtitleOnFocus = true
+    )
 
     SettingsActionRow(
         title = stringResource(R.string.autoplay_stream_selection),
@@ -119,6 +129,15 @@ internal fun PlaybackStreamSelectionSection(
             onClick = { onOpenDialog(PlaybackDialog.STREAM_REGEX) }
         )
     }
+
+    SettingsToggleRow(
+        title = stringResource(R.string.switch_sources_that_stop_title),
+        subtitle = stringResource(R.string.switch_sources_that_stop_sub),
+        checked = settings.switchSourcesThatStop,
+        onToggle = { onUpdate { setSwitchSourcesThatStop(!settings.switchSourcesThatStop) } },
+        enabled = settings.playerPreference != PlayerPreference.EXTERNAL,
+        expandSubtitleOnFocus = true
+    )
 
     if (settings.streamAutoPlayMode != StreamAutoPlayMode.MANUAL) {
         // Excludes the engine switch on error: both react to the same failure. Only the switch
@@ -227,6 +246,8 @@ internal fun PlaybackStreamSelectionSection(
         onToggle = { onUpdate { setPreloadNextEpisodeSources(!settings.preloadNextEpisodeSources) } }
     )
 
+    // Manual always shows the source list.
+    if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) return
     SettingsToggleRow(
         title = stringResource(R.string.autoplay_reuse_last_link),
         subtitle = stringResource(R.string.autoplay_reuse_last_link_sub),
@@ -295,7 +316,7 @@ internal fun PlaybackUpNextSection(
             value = (settings.nextEpisodeThresholdMinutesBeforeEnd * 2f).roundToInt(),
             valueText = "${formatHalfStepValue(settings.nextEpisodeThresholdMinutesBeforeEnd)} min",
             minValue = 0,
-            maxValue = 7,
+            maxValue = (com.nuvio.tv.ui.screens.player.PlayerNextEpisodeRules.MAX_THRESHOLD_MINUTES * 2f).roundToInt(),
             step = 1,
             onValueChange = { value -> onUpdate { setNextEpisodeThresholdMinutesBeforeEnd(value / 2f) } }
         )
@@ -362,6 +383,13 @@ internal fun PlaybackUpNextSection(
             onValueChange = { percent -> onUpdate { setPostPlayMovieThresholdPercent(percent) } }
         )
     }
+
+    SettingsToggleRow(
+        title = stringResource(R.string.playback_order_title),
+        subtitle = stringResource(R.string.playback_order_setting_sub),
+        checked = settings.playbackOrders,
+        onToggle = { onUpdate { setPlaybackOrders(!settings.playbackOrders) } }
+    )
 }
 
 @Composable
@@ -799,8 +827,10 @@ private fun StreamRegexDialog(
                 )
 
                 val firstPresetFocusRequester = remember { FocusRequester() }
+                val presetRow = rememberLazyListState()
                 LazyRow(
-                    modifier = Modifier.settingsOptionRow(firstPresetFocusRequester),
+                    modifier = Modifier.rowEdgeFade(presetRow).settingsOptionRow(firstPresetFocusRequester),
+                    state = presetRow,
                     contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {

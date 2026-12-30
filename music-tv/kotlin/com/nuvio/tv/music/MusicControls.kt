@@ -1,8 +1,12 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.ButtonNameLine
+import com.nuvio.tv.ui.components.ButtonNames
+import com.nuvio.tv.ui.components.LocalButtonNames
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.LocalNuvioDensity
+import com.nuvio.tv.ui.components.NUVIO_ROUND_ICON
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.foundation.background
@@ -27,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,6 +75,7 @@ import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioSubTab
+import com.nuvio.tv.ui.components.showsName
 import com.nuvio.tv.ui.components.skinControlBorder
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinShape
@@ -88,7 +94,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 /** Draws [content] at Nuvio's size inside Music's smaller pages. */
 @Composable
 internal fun MusicNuvioSize(content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current), content = content)
+    CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current), com.nuvio.tv.mobile.touchSizeAt(LocalNuvioDensity.current ?: LocalDensity.current), content = content)
 }
 
 /** The side of a square cover: as wide as Home's posters, so it follows the poster size setting. */
@@ -104,7 +110,7 @@ internal fun rememberMusicVideoWidth(): Dp {
 }
 
 /** Home's wide card is this much wider than its poster (HomeCardSize.kt). */
-private const val HOME_WIDE_TO_POSTER = 1.34f
+private const val HOME_WIDE_TO_POSTER = com.nuvio.tv.livetv.ui.HOME_WIDE_SCALE / com.nuvio.tv.livetv.ui.HOME_POSTER_SCALE
 
 /** A panel that closes gives the highlight back to the button it was opened from ([MuiFocusMemory]). */
 private fun Modifier.musicReturnFocus(): Modifier = composed {
@@ -146,7 +152,7 @@ internal fun MusicButton(
     )
 }
 
-/** An icon-only button (Back, Settings, Remove). [label] is what TalkBack says. [progress]: a ring fills round it. */
+/** An icon-only button (Back, Settings, Remove). [label] is what TalkBack says, and what [MusicNamed] shows. [progress]: a ring fills round it. */
 @Composable
 internal fun MusicRoundButton(
     icon: ImageVector,
@@ -157,14 +163,13 @@ internal fun MusicRoundButton(
     progress: Float? = null,
     /** A picture instead of the icon (the account's). */
     picture: String? = null,
-    /** Shows its name beside the icon while focused, for a row of icons that need explaining. */
-    named: Boolean = false
+    enabled: Boolean = true
 ) = MusicNuvioSize {
     val accent = NuvioTheme.colors.Secondary
     val track = NuvioTheme.colors.Border
     NuvioRoundButton(
         icon, label, onClick,
-        modifier.musicReturnFocus().then(if (progress == null) Modifier else Modifier.drawWithContent {
+        modifier.musicReturnFocus().showsName(label).then(if (progress == null) Modifier else Modifier.drawWithContent {
             drawContent()
             val width = 2.dp.toPx()
             val arc = Size(size.width - width, size.height - width)
@@ -172,17 +177,25 @@ internal fun MusicRoundButton(
             drawArc(track, -90f, 360f, false, at, arc, style = Stroke(width))
             drawArc(accent, -90f, 360f * progress.coerceIn(0f, 1f), false, at, arc, style = Stroke(width, cap = StrokeCap.Round))
         }),
-        selected = active, named = named,
+        selected = active,
+        enabled = enabled,
         content = if (picture == null) null else {
-            { AsyncImage(picture, label, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop) }
+            {
+                // The icon until the picture is there, so the button is never blank.
+                var loaded by remember(picture) { mutableStateOf(false) }
+                if (!loaded) Icon(icon, contentDescription = null, modifier = Modifier.size(NUVIO_ROUND_ICON))
+                AsyncImage(picture, label, Modifier.size(com.nuvio.tv.ui.components.NUVIO_ROUND_PICTURE).clip(CircleShape), contentScale = ContentScale.Crop, onSuccess = { loaded = true })
+            }
         }
     )
 }
 
 /** The arrow that leaves a page. */
 @Composable
-internal fun MusicBackButton(onClick: () -> Unit, modifier: Modifier = Modifier) =
+internal fun MusicBackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    com.nuvio.tv.mobile.MobileOwnBack()
     MusicRoundButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.music_back), onClick, modifier)
+}
 
 /** What is playing, for the top bar (and Home's): its cover, name and artist. OK opens Now Playing. */
 @Composable
@@ -208,7 +221,7 @@ internal fun NowPlayingChip(
         border = ButtonDefaults.border(border = skinControlBorder(CircleShape)),
         contentPadding = PaddingValues(start = 6.dp, end = if (coverOnly) 6.dp else NuvioTheme.spacing.md)
     ) {
-        MusicArtwork(url = playback.song?.thumbnailUrl, modifier = Modifier.size(28.dp), cornerRadius = 14.dp, iconSize = 13.dp, artworkPx = 180, name = playback.song?.title)
+        MusicArtwork(url = playback.song?.thumbnailUrl, modifier = Modifier.size(28.dp), cornerRadius = 14.dp, iconSize = 13.dp, artworkPx = 180, name = playback.song?.title, noteWhileLoading = true)
         if (coverOnly) return@Button
         Spacer(Modifier.width(NuvioTheme.spacing.sm))
         Column(Modifier.weight(1f, fill = false)) {
@@ -223,14 +236,16 @@ internal fun NowPlayingChip(
     }
 }
 
-/** A player's button (play, skip, shuffle, like), the same as the video player's. [active]: it is on. */
+/** A player's button (play, skip, shuffle, like), the same as the video player's. [active]: it is on. [main]: a phone's Play, larger and on a white disc. [quiet]: dimmer until it is on, for the buttons round it. */
 @Composable
 internal fun MusicPlayerButton(
     icon: ImageVector,
     label: String,
     onClick: () -> Unit,
     focusRequester: FocusRequester? = null,
-    active: Boolean = false
+    active: Boolean = false,
+    main: Boolean = false,
+    quiet: Boolean = false
 ) = MusicNuvioSize {
     val own = focusRequester ?: remember { FocusRequester() }
     ControlButton(
@@ -239,9 +254,13 @@ internal fun MusicPlayerButton(
         onClick = onClick,
         focusRequester = own,
         onFocused = { MuiFocusMemory.last = own }, // Where a menu it opens gives the highlight back.
-        contentColor = if (active) NuvioTheme.colors.Secondary else MusicLook.OnImage
+        contentColor = if (main) MusicLook.Shade else if (active) NuvioTheme.colors.Secondary else MusicLook.OnImage.copy(alpha = if (quiet) 0.6f else 1f),
+        containerColor = if (main) MusicLook.OnImage else Color.Transparent,
+        size = if (main) MAIN_BUTTON else NuvioTheme.spacing.xxxl
     )
 }
+
+private val MAIN_BUTTON = 68.dp
 
 /** A filter or a part of a page, under Music's tabs. */
 @Composable
@@ -252,6 +271,15 @@ internal fun MusicSubTab(label: String, selected: Boolean, onClick: () -> Unit, 
 @Composable
 internal fun Modifier.musicHighlight(focused: Boolean, shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner), rest: Color = Color.Transparent): Modifier =
     nuvioRowLook(focused, shape, rest)
+
+/** [musicHighlight] on Now Playing, over the song's colours: frosted white like its tabs, with what is on it in [musicInk]. */
+@Composable
+internal fun Modifier.musicFrosted(focused: Boolean, shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner), rest: Color = Color.Transparent): Modifier =
+    nuvioRowLook(focused, shape, rest, frosted = true)
+
+/** Text on a [musicFrosted] row or card. */
+@Composable
+internal fun musicInk(focused: Boolean): Color = if (focused) NuvioButtonColors.focusedContent else MusicLook.OnImage
 
 /** A panel that is part of a page. */
 @Composable
@@ -276,7 +304,18 @@ internal fun MusicPageHeader(
 /** A row of buttons; on an upright phone they wrap. */
 @Composable
 internal fun MusicActions(content: @Composable () -> Unit) =
-    MobileActionRow(Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) { content() }
+    MobileActionRow(Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically, fromStart = true) { content() }
+
+/** A row with round buttons, and under it the name of the highlighted one ([ButtonNameLine]). An upright phone highlights none, so it has no line for it. */
+@Composable
+internal fun MusicNamed(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    if (rememberIsMobileView()) return Box(modifier) { content() }
+    val names = remember { ButtonNames() }
+    Column(modifier) {
+        CompositionLocalProvider(LocalButtonNames provides names, content = content)
+        ButtonNameLine(names, Modifier.padding(top = NuvioTheme.spacing.xs))
+    }
+}
 
 /** Two things side by side; on an upright phone one under the other. Each gets the modifier for its width. */
 @Composable
@@ -329,17 +368,17 @@ internal fun MusicServiceCard(
                 contentAlignment = Alignment.Center
             ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(19.dp)) }
             Spacer(Modifier.width(11.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    color = MusicPalette.text,
-                    fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.spokenHeading()
-                )
-                Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = MusicType.Small)
-            }
+            Text(
+                text = title,
+                color = MusicPalette.text,
+                fontSize = MusicType.Large,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f).spokenHeading()
+            )
         }
+        // Under the icon, so it, the text and the buttons start at one line.
+        Spacer(Modifier.height(10.dp))
+        Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = MusicType.Small, lineHeight = MusicType.SmallLine)
         Spacer(Modifier.height(14.dp))
         content()
     }

@@ -96,7 +96,7 @@
     <string name="discover_ai_groq_line">Meget hurtig, gratis at starte med, mindre præcise forslag</string>
     <string name="discover_ai_chatgpt_line">GPT. Betaling efter forbrug, meget billig, de bedste forslag</string>
     <string name="discover_ai_claude_line">Anthropic. Betaling efter forbrug</string>
-    <string name="discover_ai_stored_lead">”Opdag” bruger din egen nøgle. Den forbliver krypteret på denne boks og synkroniseres ikke til din konto.</string>
+    <string name="discover_ai_stored_lead">”Opdag” bruger din egen nøgle. Den forbliver krypteret på denne enhed og synkroniseres ikke til din konto.</string>
     <string name="discover_ai_add_title">Tilføj eller skift din %1$s-nøgle</string>
     <string name="discover_ai_step_1">Scan med din telefon</string>
     <string name="discover_ai_step_2">Følg linket for at få en nøgle</string>

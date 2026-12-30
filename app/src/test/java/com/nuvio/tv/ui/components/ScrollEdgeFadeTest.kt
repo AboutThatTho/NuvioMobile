@@ -82,6 +82,40 @@ class ScrollEdgeFadeTest {
     }
 
     @Test
+    fun `a row with no room at its ends is faded as soon as a card is cut`() {
+        compose.setContent {
+            view = LocalView.current
+            Box(Modifier.fillMaxWidth().background(Color.Black)) {
+                LazyRow(Modifier.fillMaxWidth().rowEdgeFade(state), state = state) { items(8) { Box(Modifier.size(100.dp).background(Color.White)) } }
+            }
+        }
+        compose.runOnIdle { runBlocking { state.scrollToItem(0, 12) } }
+        compose.waitForIdle()
+        val row = compose.runOnIdle { Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) } }
+        assertTrue("gone at the edge: ${row.at(1)}", row.at(1) < 20)
+        assertEquals(255, row.at(60))
+    }
+
+    @Test
+    fun `a last card that is whole does not fade, though the row can still slide`() {
+        show()
+        scrollTo(7)
+        compose.runOnIdle { state.dispatchRawDelta(-40f) }
+        compose.waitForIdle()
+        val row = compose.runOnIdle { Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) } }
+        assertEquals(255, row.at(385))
+    }
+
+    @Test
+    fun `a highlight moved by the code rests clear of the fades`() {
+        show()
+        scrollTo(0)
+        assertEquals(listOf(0, 1), compose.runOnIdle { state.clearOfFades(48) })
+        scrollTo(3)
+        assertEquals(listOf(3, 4), compose.runOnIdle { state.clearOfFades(48) })
+    }
+
+    @Test
     fun `right to left it is the other way round`() {
         show(LayoutDirection.Rtl)
         val row = scrollTo(3)

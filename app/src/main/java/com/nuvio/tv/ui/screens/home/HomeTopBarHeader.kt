@@ -86,13 +86,19 @@ import kotlinx.coroutines.delay
  */
 object HomeTopBarFocus {
     internal val requester = FocusRequester()
-    internal var attached by mutableStateOf(false)
+    /** Bars on screen. Counted: when Home is swapped for a new Home (after the first setup), the old bar leaves after the new one came. */
+    internal var bars by androidx.compose.runtime.mutableIntStateOf(0)
+    internal val attached: Boolean get() = bars > 0
     /** Where Down from the bar goes when the layout's hero sits under it (set by [downFromHomeTopBar]). */
     internal var below by mutableStateOf<FocusRequester?>(null)
 
-    /** Down from the bar: the Live TV row if it was left open, the full-screen hero, or [below]. */
-    internal fun leaveDownward(): Boolean =
-        LiveTvHomeDrawer.focusIfOpen() || HeroLanding.focusHero() || below?.tryRequestFocus() == true
+    /**
+     * Down from the bar: the Live TV row if it was left open, the full-screen hero, [below], or else the page's own list
+     * ([content]). A plain Down finds nothing there, since the list starts above the bar's bottom edge: Classic and Grid
+     * without a hero left the remote stuck in the bar (Dec 28 report).
+     */
+    internal fun leaveDownward(content: FocusRequester): Boolean =
+        LiveTvHomeDrawer.focusIfOpen() || HeroLanding.focusHero() || below?.tryRequestFocus() == true || content.tryRequestFocus()
 }
 
 /**
@@ -101,13 +107,27 @@ object HomeTopBarFocus {
  */
 object HomeTopBarScroll {
     internal var contentScrolled by mutableStateOf(false)
+    /** The page that reported last: another one leaving after it (Home fading out under On Demand) changes nothing. */
+    internal var reporter: Any? = null
+}
+
+/** How much a bar over a Home layout shows: nothing while the page is scrolled from its top, unless it has the focus. */
+@Composable
+internal fun homeBarAlpha(focused: Boolean): androidx.compose.runtime.State<Float> =
+    androidx.compose.animation.core.animateFloatAsState(if (HomeTopBarScroll.contentScrolled && !focused) 0f else 1f, label = "topBarAlpha")
+
+/** Draws a bar over a Home layout with its [homeBarAlpha]. By [touch], a bar that is gone is out of a finger's reach too. */
+internal fun Modifier.homeBarLeaves(touch: Boolean, alpha: () -> Float): Modifier = graphicsLayer {
+    this.alpha = alpha()
+    if (touch && alpha() == 0f) translationY = -2f * (size.height + 28.dp.toPx())
 }
 
 /** Called by a Home layout whose content scrolls under the top bar. */
 @Composable
 fun ReportHomeContentScrolled(scrolled: Boolean) {
-    androidx.compose.runtime.SideEffect { HomeTopBarScroll.contentScrolled = scrolled }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { HomeTopBarScroll.contentScrolled = false } }
+    val page = remember { Any() }
+    androidx.compose.runtime.SideEffect { HomeTopBarScroll.reporter = page; HomeTopBarScroll.contentScrolled = scrolled }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (HomeTopBarScroll.reporter === page) HomeTopBarScroll.contentScrolled = false } }
 }
 
 /**
@@ -146,34 +166,32 @@ fun HomeTopBarHeader(
     val openTvInputs = rememberTvInputsOpener(tvInputs)
 
     androidx.compose.runtime.DisposableEffect(Unit) {
-        HomeTopBarFocus.attached = true
-        onDispose { HomeTopBarFocus.attached = false }
+        HomeTopBarFocus.bars++
+        onDispose { HomeTopBarFocus.bars-- }
     }
     val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val content = com.nuvio.tv.LocalContentFocusRequester.current
     var barFocused by remember { mutableStateOf(false) }
-    val barAlpha by androidx.compose.animation.core.animateFloatAsState(
-        if (HomeTopBarScroll.contentScrolled && !barFocused) 0f else 1f, label = "topBarAlpha"
-    )
-    Row(
+    val barAlpha by homeBarAlpha(barFocused)
+    com.nuvio.tv.mobile.SidewaysPhoneScale { Row(
         modifier = modifier
-            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(BAR_END), top = 28.dp) // Phone edge
-            .graphicsLayer {
-                alpha = barAlpha
-                if (touch && barAlpha == 0f) translationY = -2f * (size.height + 28.dp.toPx()) // Out of a finger's reach too
-            }
+            .padding(end = com.nuvio.tv.mobile.homeTopBarEnd(com.nuvio.tv.mobile.mobileHomeRowPadding(BAR_END)), top = com.nuvio.tv.mobile.homeTopBarTop(28.dp)) // Phone edge
+            .topBarShade(NuvioTheme.skin.overlayInk) { barAlpha }
+            .homeBarLeaves(touch) { barAlpha }
             .onFocusChanged { barFocused = it.hasFocus }
             .focusRequester(HomeTopBarFocus.requester)
             .onKeyEvent { event -> // after the buttons' own keys (Now Playing's Down switches cards)
-                event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward()
+                event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward(content)
             }
             .focusGroup(), // entered from the hero: focus goes to the bar's first button
         verticalAlignment = Alignment.CenterVertically
     ) {
+        com.nuvio.tv.mobile.HomeTopBarTvButton() // A phone held sideways, near a TV
         // Downloads Button
         if (onDownloadsClick != null) {
             NuvioOverlayButton(
                 onDownloadsClick,
-                if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier
+                Modifier.padding(start = com.nuvio.tv.mobile.fingerGap(BAR_GAP, NUVIO_OVERLAY_HEIGHT)).then(if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier)
             ) { BarIcon(Icons.Default.Download, stringResource(R.string.vod_downloads_title)) }
         }
 
@@ -185,7 +203,8 @@ fun HomeTopBarHeader(
         shown.forEachIndexed { i, item ->
             androidx.compose.runtime.key(item) {
                 val before = shown.take(i).lastOrNull { empty[it] != true }
-                Box(Modifier.gapBeforeUnlessEmpty(barGap(before, item)).onSizeChanged { empty[item] = it.width == 0 }) {
+                val gap = barGap(before, item).let { if (it == BAR_GAP) com.nuvio.tv.mobile.fingerGap(it, NUVIO_OVERLAY_HEIGHT) else it }
+                Box(Modifier.gapBeforeUnlessEmpty(gap).onSizeChanged { empty[item] = it.width == 0 }) {
                     when (item) {
                         // What Spotify (or any other app) is playing, and your teams' score (HomeSportsCard).
                         HomeTopBarItem.NOW_PLAYING -> HomeTopBarPlayingSlot()
@@ -282,7 +301,7 @@ fun HomeTopBarHeader(
 
         // Ambient Mode shows the weather this bar fetches, so it keeps fetching for it when Home's own is off.
         if (HomeTopBarItem.WEATHER in shown || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
-    }
+    } }
 }
 
 /** The settings button and the profile's own. */
@@ -294,7 +313,7 @@ private fun BarRoundButton(label: String, shape: Shape, onClick: () -> Unit, con
 private fun BarIcon(icon: ImageVector, label: String?) =
     Icon(icon, contentDescription = label, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(18.dp))
 
-internal val BAR_GAP = 14.dp
+private val BAR_GAP = 14.dp
 /** Ends the bar in line with the fourth Continue Watching card at the stock card size. */
 private val BAR_END = 34.dp
 /** Beside the clock or the weather, which have no button around them: the same on either side of a button. */
@@ -470,5 +489,5 @@ private fun formatClock(context: Context): String {
         Locale.getDefault(),
         if (LauncherClockFormat.is24(context)) "Hm" else "hmm"
     )
-    return SimpleDateFormat(pattern, Locale.getDefault()).format(Date())
+    return com.nuvio.tv.livetv.ui.inOrder(SimpleDateFormat(pattern, Locale.getDefault()).format(Date()), Locale.getDefault())
 }

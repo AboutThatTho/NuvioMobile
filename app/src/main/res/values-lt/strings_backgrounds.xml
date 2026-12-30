@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Fono režimas</string>
+    <string name="layout_background_mode_sub">Pasirinkite, kaip paveikslėlis nuspalvina puslapį už jo.</string>
+    <string name="layout_background_mode_normal">Įprastas</string>
+    <string name="layout_background_mode_normal_desc">Paties apipavidalinimo fonas.</string>
+    <string name="layout_background_mode_cinematic">Kinematografinis</string>
+    <string name="layout_background_mode_cinematic_desc">Švelni, sulieta paveikslėlio versija užpildo puslapį.</string>
+    <string name="layout_background_mode_dominant_color">Vyraujanti spalva</string>
+    <string name="layout_background_mode_dominant_color_desc">Puslapis perima pagrindinę paveikslėlio spalvą.</string>
+    <string name="layout_modern_sidebar_glass_sub">Pasirinkite, kaip šoninė juosta atrodo virš puslapio.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Vientisa, be suliejimo.</string>
+    <string name="layout_modern_sidebar_glass_dark">Tamsus stiklas</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Sulieja ir patamsina puslapį už šoninės juostos.</string>
+    <string name="layout_modern_sidebar_glass_light">Šviesus stiklas</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Šviesesnis stiklas, pro kurį geriau matyti puslapis.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Pradžios fonas</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Kūrinio puslapio fonas</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Šoninės juostos stiklas</string>
+</resources>

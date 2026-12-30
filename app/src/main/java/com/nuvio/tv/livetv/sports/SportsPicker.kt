@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import androidx.compose.foundation.lazy.rememberLazyListState
 import com.nuvio.tv.ui.components.nuvioRowLook
 import androidx.compose.material.icons.filled.Close
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -366,8 +367,9 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
             }
             if (phone) {
                 Column(Modifier.fillMaxSize()) {
+                    val sportRow = rememberLazyListState()
                     // clip-check: ok: its buttons keep their size when highlighted
-                    androidx.compose.foundation.lazy.LazyRow(Modifier.keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    androidx.compose.foundation.lazy.LazyRow(Modifier.rowEdgeFade(sportRow).keepFocusWhileHeld(vertical = false), state = sportRow, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(sports, key = { it.name }) { s ->
                             val count = follows.teams.count { SportsCatalog.league(it.leagueId)?.sport == s } +
                                 follows.pins.count { SportsCatalog.league(it)?.sport == s }
@@ -543,8 +545,9 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
             if (entries.isEmpty()) {
                 LiveText(sportsText(R.string.sportsui_nothing_yet), color = colors.TextSecondary, size = SportsType.Small)
             } else {
+                val followRow = rememberLazyListState()
                 // clip-check: ok: its buttons keep their size when highlighted
-                LazyRow(Modifier.weight(1f).keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                LazyRow(Modifier.rowEdgeFade(followRow).weight(1f).keepFocusWhileHeld(vertical = false), state = followRow, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(entries.size, key = { entries[it].key }) { i ->
                         val e = entries[i]
                         FollowPill(

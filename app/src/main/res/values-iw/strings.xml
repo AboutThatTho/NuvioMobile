@@ -380,7 +380,7 @@
     <string name="appearance_launcher_artwork">עיצוב מסך הבית</string>
     <string name="appearance_launcher_artwork_subtitle">בחירת האופן שבו Nuvio מופיע במסך הבית של הטלוויזיה</string>
     <string name="ambient_mode_title">מצב אווירה</string>
-    <string name="ambient_mode_subtitle">הצגת תמונות מהקטלוגים או תמונות משלכם כשהטלוויזיה במנוחה</string>
+    <string name="ambient_mode_subtitle">הצגת תמונות מסרטים וסדרות או תמונות אישיות כשהטלוויזיה אינה בשימוש</string>
     <string name="ambient_mode_enabled_subtitle">מילוי המסך בתמונות רקע לאחר פרק זמן שלא היה קלט מהשלט</string>
     <string name="ambient_mode_timeout">התחלה לאחר</string>
     <string name="ambient_mode_timeout_subtitle">כמה זמן להמתין לפני שמצב אווירה מתחיל</string>
@@ -394,6 +394,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">ניתן לבחור עד 3 קטלוגים</string>
     <string name="ambient_mode_catalogs_default">כמו בתמונה הראשית</string>
     <string name="ambient_mode_catalogs_count">%1$d מתוך %2$d</string>
+    <string name="ambient_allow_tv_sleep">אפשר לטלוויזיה לעבור למצב שינה</string>
+    <string name="ambient_allow_tv_sleep_subtitle">שימוש בטיימרים הרגילים של שומר המסך ומצב ההמתנה של הטלוויזיה</string>
+    <string name="ambient_slide_duration">משך הצגת כל רקע</string>
+    <string name="ambient_slide_duration_subtitle">משך הזמן שבו כל רקע מוצג לפני שהוא מתעמעם</string>
+    <string name="ambient_slide_seconds">"%1$d שנ׳"</string>
+    <string name="ambient_artwork_from">תמונות מתוך</string>
+    <string name="ambient_artwork_from_subtitle">מאיפה מגיעות תמונות הסרטים והסדרות. אפשר לבחור יותר ממקור אחד.</string>
+    <string name="ambient_include_catalogs">תמונות קטלוגים</string>
+    <string name="ambient_continue_watching">תמונות מהמשך בצפייה</string>
+    <string name="ambient_watchlist">תמונות רשימת צפייה</string>
+    <string name="ambient_tmdb_movies">סרטים פופולריים ב-TMDB</string>
+    <string name="ambient_tmdb_tv">סדרות פופולריות ב-TMDB</string>
     <string name="appearance_app_icon_and_banner">סמל אפליקציה ובאנר</string>
     <string name="appearance_app_icon_and_banner_subtitle">שינוי סמל האפליקציה והבאנר</string>
     <string name="appearance_app_icon_picker_title">בחירת סמל אפליקציה ובאנר</string>
@@ -952,7 +964,7 @@
     <string name="sub_font_serif">סריף</string>
     <string name="sub_font_mono">מונוספייס</string>
     <string name="sub_font_import">ייבוא מהטלפון</string>
-    <string name="sub_font_import_desc">הוספת גופן ttf או otf בגודל של עד 10 MB. גופנים שיובאו נשארים בטלוויזיה הזו.</string>
+    <string name="sub_font_import_desc">הוספת גופן ttf או otf בגודל של עד 10 MB. גופנים שיובאו נשארים במכשיר הזה.</string>
     <string name="sub_font_import_qr">יש לסרוק בטלפון כדי להוסיף גופן ttf או otf</string>
     <string name="sub_font_missing">הגופן אינו זמין במכשיר זה. משתמשים בגופן ברירת המחדל.</string>
     <string name="sub_font_remove">הסרת %1$s</string>
@@ -1062,7 +1074,6 @@
     <string name="layout_modern_sidebar">סרגל צד מודרני</string>
     <string name="layout_modern_sidebar_sub">אפשור ניווט בסרגל צד צף.</string>
     <string name="layout_modern_sidebar_blur">טשטוש סרגל צד מודרני</string>
-    <string name="layout_modern_sidebar_blur_sub">הפעלת אפקט טשטוש לשטחי סרגל הצד המודרני.</string>
     <string name="layout_fullscreen_hero_backdrop">תמונת רקע ראשית במסך מלא</string>
     <string name="layout_fullscreen_hero_backdrop_sub">הרחבת תמונת הרקע הראשית כך שתמלא את כל המסך.</string>
     <string name="layout_classic_focus_gradient">מעבר צבעים לפריט ממוקד</string>
@@ -1084,6 +1095,8 @@
     <string name="layout_addon_name_sub">הצגת שם מקור מתחת לכותרות קטלוג.</string>
     <string name="layout_catalog_type">הצגת סוג קטלוג</string>
     <string name="layout_catalog_type_sub">הצגת סיומת סוג ליד שם הקטלוג (סרט/סדרה).</string>
+    <string name="layout_collection_item_preview">תצוגה מקדימה של פריט באוסף</string>
+    <string name="layout_collection_item_preview_sub">הצגת מידע על הכותר המסומן לצד רשת הפריטים כאשר האוסף משתמש בכרטיסיות.</string>
     <string name="layout_hide_unreleased">הסתרת תוכן שלא יצא</string>
     <string name="layout_hide_unreleased_sub">הסתרת סרטים וסדרות שטרם יצאו.</string>
     <string name="layout_section_detail">עמוד פרטים</string>
@@ -1495,7 +1508,7 @@
 
     <string name="trakt_description">סנכרון רשימת הצפייה, ההתקדמות, המשך הצפייה, הסקרובלינג והרשימות האישיות עם Trakt.</string>
     <string name="trakt_connected_as">מחוברים בתור %1$s</string>
-    <string name="trakt_awaiting_instruction">יש לעבור אל trakt.tv/activate ולהזין את הקוד:</string>
+    <string name="trakt_awaiting_instruction">יש לעבור אל auth.trakt.tv/activate ולהזין את הקוד:</string>
     <string name="trakt_waiting_approval">ממתין לאישור…</string>
     <string name="qr_login_approved">ההתחברות אושרה. מסיים כניסה…</string>
     <string name="qr_login_pending">ממתין לאישור בטלפון שלך…</string>
@@ -1567,13 +1580,6 @@
     <string name="debug_member_tier_two">תומך+</string>
     <string name="debug_buffer_logs_title">הפעלת לוגים של BUFFER</string>
     <string name="debug_buffer_logs_subtitle">שליחת אבחוני מאגר נגן תקופתיים ל-logcat (כבוי כברירת מחדל)</string>
-    <string name="debug_section_account">חשבון</string>
-    <string name="debug_manual_signin_title">כניסה ידנית</string>
-    <string name="debug_manual_signin_subtitle">התחברות עם אימייל וסיסמה (Supabase auth)</string>
-    <string name="debug_email_placeholder">אימייל</string>
-    <string name="debug_password_placeholder">סיסמה</string>
-    <string name="debug_signing_in">מתחבר…</string>
-    <string name="debug_sign_in">התחברות</string>
     <string name="debug_error_dialog_title">שגיאת הפעלה</string>
     <string name="debug_error_dialog_subtitle">אירעה שגיאה במהלך ההפעלה.\n\nשגיאה: שגיאה מדומה לבדיקה - זו אינה כשל אמיתי. המקור החזיר HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">סגירה</string>
@@ -2100,7 +2106,6 @@
     <string name="library_status_dropped">ננטש</string>
     <string name="library_syncing_library">מסנכרן ספרייה…</string>
     <string name="library_type_all">הכול</string>
-    <string name="library_empty_title">אין פריטים להצגה</string>
     <string name="library_empty_local_hint">יש לשנות את המסננים או להתחיל לשמור מועדפים כדי לראות אותם כאן</string>
     <string name="library_empty_trakt_hint">יש לשנות את המסננים או להשתמש ב-+ בדף הפרטים כדי להוסיף פריטים לרשימת הצפייה או לרשימות</string>
     <string name="library_empty_simkl_hint">יש לשנות את המסננים או להשתמש ב-+ בדף הפרטים כדי להוסיף פריטים לסטטוס ב-Simkl</string>
@@ -2212,7 +2217,7 @@
     <string name="auth_qr_manual_instruction">אפשר גם לגשת אל %1$s ולהזין</string>
     <string name="auth_qr_refresh">רענון קוד QR</string>
     <string name="auth_qr_continue_without_account">המשך ללא חשבון</string>
-    <string name="auth_qr_connected">החשבון שלך מחובר בטלוויזיה זו.</string>
+    <string name="auth_qr_connected">החשבון שלך מחובר במכשיר הזה.</string>
     <string name="auth_qr_synced_data">הנתונים שלך</string>
     <string name="auth_qr_generating">יוצר קוד QR…</string>
     <string name="auth_qr_unavailable">קוד ה-QR לא זמין. יש לרענן כדי לנסות שוב.</string>
@@ -2399,7 +2404,7 @@
     <string name="trakt_error_public_request_failed">בקשת Trakt נכשלה</string>
     <string name="trakt_error_list_not_found_or_private">רשימת Trakt לא נמצאה או שאינה ציבורית</string>
     <string name="trakt_error_rate_limit_reached">הגעת למגבלת הקצב של Trakt</string>
-    <string name="trakt_status_enter_activation_code">הזנת הקוד בכתובת trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">הזנת הקוד בכתובת auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">מסנכרן…</string>
     <string name="trakt_status_sync_completed">הסנכרון הושלם</string>
     <string name="trakt_status_disconnected">מנותק מ-Trakt</string>
@@ -2477,7 +2482,6 @@
     <string name="cd_collapse">כיווץ %1$s</string>
     <string name="cd_qr_login">קוד התחברות QR</string>
 
-    <string name="debug_signin_success">ההתחברות הצליחה</string>
     <string name="debug_generate_description">פריט %1$s שנוצר לצורכי דיבאג #%2$d</string>
     <string name="debug_generate_result_failed">נכשל: %1$s</string>
     <string name="debug_generate_library_result_added">נוספו %1$d פריטים לספרייה</string>
@@ -3371,14 +3375,14 @@
     <string name="debrid_stream_min_quality_title">"איכות מינימלית"</string>
     <string name="player_mark_link_not_working">"סימון כקישור מת"</string>
     <string name="player_mark_dead_title">"לסמן כקישור מת?"</string>
-    <string name="player_mark_dead_message">"הקישור הזה יסומן כמת בטלוויזיה הזו. הוא יוסר מרשימת המקורות, והניגון האוטומטי באיכות הטובה ביותר ידלג עליו מעתה. לא ניתן לבטל זאת בטלוויזיה הזו."</string>
+    <string name="player_mark_dead_message">"הקישור הזה יסומן כמת במכשיר הזה. הוא יוסר מרשימת המקורות, והניגון האוטומטי באיכות הטובה ביותר ידלג עליו מעתה. לא ניתן לבטל זאת במכשיר הזה."</string>
     <string name="player_mark_dead_confirm">"סימון כמת"</string>
     <string name="dead_link_title">"הקישור הזה לא עובד"</string>
     <string name="dead_link_body">"הסרטון הזה קצר בהרבה ממה שהכותר אמור להיות, ולכן נראה שזה מציין מקום. הוא לא ייבחר שוב."</string>
     <string name="dead_link_play_next_best">"ניגון ההתאמה הבאה"</string>
     <string name="dead_link_keep_watching">"להמשיך לצפות"</string>
     <string name="stream_play_best">המקור הטוב ביותר  ·  %1$s</string>
-    <string name="stream_picked_for_tv">נבחר לטלוויזיה הזו: מנגן %1$s</string>
+    <string name="stream_picked_for_tv">נבחר למכשיר הזה: מנגן %1$s</string>
     <string name="stream_picked_speed">%1$s · אינטרנט בערך %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">עד 1080p</string>
     <string name="stream_picked_and">%1$s ו-%2$s</string>
@@ -3390,8 +3394,6 @@
     <string name="cw_dialog_not_today_desc">יחזור למסך הבית מחר.</string>
     <string name="search_still_searching">עדיין מחפש…</string>
     <string name="search_looking_on_demand">מחפש בסרטים ובסדרות שלך ב-On Demand</string>
-    <string name="auth_qr_or">או</string>
-    <string name="auth_qr_sign_in_link">התחברות באמצעות קישור</string>
     <string name="player_no_previous_video">אין סרטון קודם</string>
     <string name="player_no_next_video">אין סרטון הבא</string>
     <string name="setup_adb_connect_intro">השתמשו בכתובת ובקוד ההתאמה מתוך אפשרויות למפתחים ← ניפוי באגים אלחוטי ← התאמת מכשיר באמצעות קוד התאמה, ואז התחברו עם הכתובת שבמסך הראשי של ניפוי באגים אלחוטי (היציאה שם שונה). החליפו את PORT למטה ביציאת החיבור הזו.</string>
@@ -3405,4 +3407,8 @@
     <string name="subtitle_on">פועל</string>
     <string name="livetv_guide_filter_unknown_help">הפעילו את ״כלילת שפות לא ידועות״ במסנני הערוצים כדי להציג שידורים בלי תווית שפה.</string>
     <string name="settings_integrations_subtitle">חשבונות המעקב שלכם והשירותים ש-Nuvio עובד איתם</string>
+    <string name="playback_recognize_openings">זיהוי פתיחים לפי הצליל</string>
+    <string name="playback_recognize_openings_sub">מוצא את הפתיח לפי המוזיקה שלו בקובץ שמתנגן, בהשוואת פרקי העונה זה לזה ולמאגר הפתוח nuvio-openings ב-GitHub. הצליל לעולם לא עוזב את המכשיר הזה.</string>
+    <string name="playback_share_openings">שיתוף פתיחים שנמצאו</string>
+    <string name="playback_share_openings_sub">שולח את הזמנים ואת טביעת האצבע של הפתיח למאגר הציבורי הזה, יחד עם הפרק ועם הגודל, האורך והשם המגובב של הקובץ. שום דבר עליך או על התוספים שלך.</string>
 </resources>

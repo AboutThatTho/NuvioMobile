@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Kamera ein- oder ausblenden</string>
+    <string name="button_mapper_camera_subtitle">Öffnet deine Kamera in einem kleinen Fenster und schließt sie beim nächsten Drücken</string>
+    <string name="button_mapper_camera_none">Füge zuerst eine Kamera hinzu: Schnelleinstellungen, dann Kameras.</string>
+</resources>

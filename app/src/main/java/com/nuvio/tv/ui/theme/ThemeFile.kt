@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.core.apps.AppTileLook
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -67,7 +68,7 @@ object ThemeFile {
     }
 }
 
-/** Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`. */
+/** Colours as words: `#RRGGBB`, `#AARRGGBB`, `accent`, `ring`, `hue(90, 82)`, `pastel(36, 80)`, `mix(#000000, accent, 60)`, `clear(accent, 30)`. */
 internal object ToneWords {
     private const val MOST_NESTED = 4
     private val HEX = Regex("#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})")
@@ -86,9 +87,11 @@ internal object ToneWords {
         val parts = split(text.substring(open + 1, text.length - 1))
         fun share(i: Int) = parts.getOrNull(i)?.trim()?.toFloatOrNull()?.takeIf { it in 0f..100f }?.div(100f)
         return when (text.substring(0, open).trim().lowercase()) {
-            "hue" -> {
+            "hue", "pastel" -> {
                 val turn = if (parts.size > 2) parts[2].trim().toFloatOrNull()?.takeIf { it in 0f..360f } ?: return null else 0f
-                SkinTone.Hue(share(0) ?: return null, share(1) ?: return null, turn).takeIf { parts.size <= 3 }
+                val strong = share(0) ?: return null
+                val light = share(1) ?: return null
+                (if (text.startsWith("hue", ignoreCase = true)) SkinTone.Hue(strong, light, turn) else SkinTone.Pastel(strong * 100f, light * 100f, turn)).takeIf { parts.size <= 3 }
             }
             "mix" -> if (parts.size != 3) null else
                 SkinTone.Mix(read(parts[0], depth + 1) ?: return null, read(parts[1], depth + 1) ?: return null, share(2) ?: return null)
@@ -102,6 +105,7 @@ internal object ToneWords {
         SkinTone.Accent -> "accent"
         SkinTone.Ring -> "ring"
         is SkinTone.Hue -> "hue(${percent(tone.saturation)}, ${percent(tone.lightness)}${if (tone.turn == 0f) "" else ", ${number(tone.turn)}"})"
+        is SkinTone.Pastel -> "pastel(${number(tone.chroma)}, ${number(tone.tone)}${if (tone.turn == 0f) "" else ", ${number(tone.turn)}"})"
         is SkinTone.Mix -> "mix(${write(tone.from)}, ${write(tone.to)}, ${percent(tone.part)})"
         is SkinTone.Clear -> "clear(${write(tone.tone)}, ${percent(tone.alpha)})"
     }
@@ -164,6 +168,7 @@ private class ThemeReader(private val file: JsonObject) {
             glow = effects.flag("glow"),
             outlinedTabs = effects.flag("outlinedTabs"),
             litPages = effects.flag("litPages"),
+            appTiles = effects.value("appTiles") { v -> AppTileLook.entries.firstOrNull { it.name.equals((v as? JsonPrimitive)?.content, ignoreCase = true) } } ?: plain.appTiles,
             pageLight = light(),
             headings = font(),
             parts = plain.parts.run {
@@ -214,7 +219,7 @@ private class ThemeReader(private val file: JsonObject) {
     private inner class Part(private val name: String) {
         private val values = file[name] as? JsonObject ?: JsonObject(emptyMap())
 
-        private fun <T> value(key: String, read: (JsonElement) -> T?): T? {
+        fun <T> value(key: String, read: (JsonElement) -> T?): T? {
             val found = values[key] ?: return null
             return read(found) ?: null.also { changed += "$name.$key" }
         }
@@ -294,6 +299,7 @@ private class ThemeWriter(private val spec: SkinSpec) {
         spec.pages?.run { putJsonObject("pages") { tone("card", card); tone("raised", raised); tone("highlight", focus); tone("line", line); tone("track", track) } }
         putJsonObject("effects") {
             put("glow", spec.glow); put("outlinedTabs", spec.outlinedTabs); put("litPages", spec.litPages); put("softRows", spec.softRows)
+            put("appTiles", spec.appTiles.name.lowercase())
         }
         spec.pageLight?.let { light ->
             putJsonObject("pageLight") {

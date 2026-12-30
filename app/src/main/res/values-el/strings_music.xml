@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"Ανακάτεμα"</string>
     <string name="music_p2_stop">"Διακοπή"</string>
     <string name="music_p2_this_device">"Αυτή η συσκευή"</string>
-    <string name="music_p2_up_next">"Επόμενο"</string>
     <string name="music_p2_waiting_for_approval">"Αναμονή έγκρισης…"</string>
     <string name="music_p2_downloading_pct">"Λήψη · %1$d%%"</string>
     <string name="music_p2_connected_as">"Συνδεδεμένος ως %1$s"</string>
@@ -40,10 +39,8 @@
     <string name="music_gemini_cancel">"Ακύρωση"</string>
     <string name="music_gemini_playlists">"Λίστες αναπαραγωγής"</string>
     <string name="music_integrations_connected_to">"Συνδέθηκε σε %1$s"</string>
-    <string name="music_integrations_playlist_link">"Σύνδεσμος λίστας αναπαραγωγής"</string>
     <string name="music_integrations_username">"Όνομα χρήστη"</string>
     <string name="music_integrations_password">"Κωδικός πρόσβασης"</string>
-    <string name="music_integrations_importing">"Εισαγωγή…"</string>
     <string name="music_server">"Διακομιστής"</string>
     <string name="music_connecting">"Σύνδεση…"</string>
     <string name="music_webdav_connect_button">"Σύνδεση"</string>
@@ -114,7 +111,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Πηγές μουσικής"</string>
-    <string name="music_integrations_spotify">"Λίστες Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Σύνδεση"</string>
     <string name="music_account_sign_out">"Αποσύνδεση"</string>
@@ -152,7 +148,6 @@
     <string name="music_p2_download_rest">"Λήψη υπολοίπων"</string>
     <string name="music_p2_download_this_track">"Λήψη κομματιού"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_exit_canvas">"Έξοδος από canvas"</string>
     <string name="music_p2_featured">"Προτεινόμενα"</string>
     <string name="music_p2_finding_the_tv_s_network">"Εύρεση της διεύθυνσης δικτύου της TV…"</string>
     <string name="music_p2_google_drive_connected">"Το Google Drive συνδέθηκε"</string>
@@ -192,7 +187,7 @@
     <string name="music_p2_popular">"Δημοφιλή"</string>
     <string name="music_p2_preparing">"Προετοιμασία…"</string>
     <string name="music_p2_previous">"Προηγούμενο"</string>
-    <string name="music_p2_radio">"Ραδιόφωνο"</string>
+    <string name="music_p2_radio">"Έναρξη ραδιοφώνου τραγουδιού"</string>
     <string name="music_p2_refresh_youtube_music">"Ανανέωση YouTube Music"</string>
     <string name="music_p2_refreshing">"Ανανέωση..."</string>
     <string name="music_p2_repeat_all">"Επανάληψη όλων"</string>
@@ -273,18 +268,16 @@
     <string name="music_integrations_setup_webdav">"Ρύθμιση WebDAV"</string>
     <string name="music_integrations_add_source">"Προσθήκη πηγής"</string>
     <string name="music_integrations_lastfm_username">"Όνομα χρήστη Last.fm"</string>
-    <string name="music_integrations_or_import">"Ή εισαγάγετε δημόσια λίστα"</string>
     <string name="music_integrations_close">"Κλείσιμο ενσωματώσεων"</string>
     <string name="music_integrations_addons_help">"Προσθέστε πρόσθετα τύπου BitChord για αναζήτηση στους καταλόγους τους."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Η TV ανοίγει την επίσημη σελίδα σύνδεσης του Spotify. Το cookie συνεδρίας μένει κρυπτογραφημένο σε αυτή την TV."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Συνδέεσαι στη σελίδα του ίδιου του Spotify. Το Nuvio δεν βλέπει ποτέ τον κωδικό σου."</string>
+    <string name="music_spotify_synced">"Λίστες: %1$d · Αγαπημένα τραγούδια: %2$d"</string>
+    <string name="music_spotify_both_ways">"Όσα τραγούδια προσθέτεις ή αφαιρείς από τα αγαπημένα στο Nuvio αλλάζουν και στο Spotify, και αντίστροφα."</string>
     <string name="music_integrations_link_navidrome">"Σύνδεση Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Συνδεθείτε με τον λογαριασμό σας Last.fm για scrobbling."</string>
     <string name="music_integrations_relink">"Επανασύνδεση"</string>
-    <string name="music_integrations_import_playlist">"Εισαγωγή λίστας"</string>
-    <string name="music_integrations_paste_spotify_link">"Επικολλήστε πρώτα έναν σύνδεσμο λίστας Spotify."</string>
     <string name="music_integrations_lastfm_password">"Κωδικός πρόσβασης Last.fm"</string>
     <string name="music_integrations_webdav_help">"Αναπαραγωγή φακέλου μουσικής από τον δικό σας διακομιστή."</string>
-    <string name="music_integrations_import_failed">"Δεν ήταν δυνατή η εισαγωγή της λίστας."</string>
     <string name="music_integrations_navidrome_help">"Συνδέστε διακομιστή μουσικής Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Σύνδεση"</string>
     <string name="music_integrations_turn_scrobbling_on">"Ενεργοποίηση scrobbling"</string>
@@ -295,7 +288,7 @@
     <string name="music_integrations_open_navidrome">"Άνοιγμα Navidrome"</string>
     <string name="music_integrations_open_webdav">"Άνοιγμα WebDAV"</string>
     <string name="music_link_with_phone">"Σύνδεση με τηλέφωνο"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, εισαγωγή λιστών και δικός σας διακομιστής."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, εισαγωγή λιστών και δικός σας διακομιστής."</string>
     <string name="music_settings_detail_radio">"Ξεκινά μείξη ραδιοφώνου όταν τελειώσει η ουρά."</string>
     <string name="music_settings_detail_skip_silence">"Παραλείπει μεγάλα σιωπηλά τμήματα μέσα σε ένα κομμάτι."</string>
     <string name="music_account_scan_or_go">"Σαρώστε τον κωδικό με το τηλέφωνο ή μεταβείτε στο %1$s και εισαγάγετε:"</string>
@@ -412,6 +405,7 @@
     <string name="music_spotify_cursor_off_hint">"Ο δείκτης είναι ανενεργός. Πατήστε Πίσω ή Ακύρωση."</string>
     <string name="music_spotify_dpad_hint">"Τα βέλη κινούν τον δείκτη · OK για κλικ · Πίσω για απόκρυψη"</string>
     <string name="music_spotify_waiting">"Αναμονή σύνδεσης στο Spotify."</string>
+    <string name="music_spotify_not_google">"Η σύνδεση με Google δεν λειτουργεί εδώ. Χρησιμοποίησε το email σου στο Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Λήψη όλων (.zip)"</string>
     <string name="music_share_footer">"Μόνο συσκευές σε αυτό το δίκτυο μπορούν να ανοίξουν τη σελίδα. Διακόψτε την κοινή χρήση από την TV για να κλείσει."</string>
@@ -440,9 +434,6 @@
     <string name="music_integrations_signed_out">"Αποσυνδεθήκατε από το Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Συνδεθήκατε ως %1$s. Το scrobbling είναι ενεργό."</string>
     <string name="music_integrations_lastfm_rejected">"Το Last.fm απέρριψε τη σύνδεση."</string>
-    <string name="music_integrations_reading_playlist">"Ανάγνωση λίστας…"</string>
-    <string name="music_integrations_matched_tracks">"Αντιστοιχίστηκαν %1$d από %2$d κομμάτια…"</string>
-    <string name="music_integrations_imported_tracks">"Εισήχθησαν %1$d από %2$d κομμάτια στη λίστα «%3$s»."</string>
     <string name="music_search_no_match">"Δεν βρέθηκε τίποτα για \"%1$s\". Δοκιμάστε άλλη ορθογραφία."</string>
     <string name="music_search_top_result">"ΚΟΡΥΦΑΙΟ ΑΠΟΤΕΛΕΣΜΑ"</string>
     <string name="music_local_open_phone">"Στο τηλέφωνό σας, ανοίξτε %1$s"</string>
@@ -493,7 +484,6 @@
     <string name="music_navidrome_playlist_failed">"Δεν ήταν δυνατή η φόρτωση της λίστας."</string>
     <string name="music_navidrome_connect_failed">"Δεν ήταν δυνατή η σύνδεση."</string>
     <string name="music_youtube_music_busy">"Το YouTube Music είναι απασχολημένο· αναμονή 20 δευτερολέπτων."</string>
-    <string name="music_youtube_music_limited">"Το YouTube Music περιορίζει προσωρινά τα αιτήματα. Περιμένετε μερικά λεπτά και συγχρονίστε ξανά. Όσα κομμάτια προστέθηκαν είναι ασφαλή."</string>
     <string name="music_optional">"προαιρετικό"</string>
     <string name="music_err_addon_manifest">Δεν ήταν δυνατή η ανάγνωση του manifest του πρόσθετου.</string>
     <string name="music_err_addon_url">Αυτό δεν είναι έγκυρο URL πρόσθετου.</string>

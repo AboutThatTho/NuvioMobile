@@ -13,7 +13,7 @@
     <string name="iptv_network_username">Felhasználónév</string>
     <string name="iptv_network_username_hint">Hagyd üresen vendéghozzáféréshez</string>
     <string name="iptv_network_password">Jelszó</string>
-    <string name="iptv_network_tips">Használd a számítógép IP-címét (a neveket gyakran nem találja meg). Windowson oszd meg a mappát Olvasás/Írás joggal az adott felhasználónak, és állítsd a hálózatot Privátra. Ha ezen a boxon be van kapcsolva a VPN, előfordulhat, hogy át kell engedned az otthoni hálózatodat.</string>
+    <string name="iptv_network_tips">Használd a számítógép IP-címét (a neveket gyakran nem találja meg). Windowson oszd meg a mappát Olvasás/Írás joggal az adott felhasználónak, és állítsd a hálózatot Privátra. Ha ezen az eszközön be van kapcsolva a VPN, előfordulhat, hogy át kell engedned az otthoni hálózatodat.</string>
     <string name="iptv_network_test_save">Tesztelés és mentés</string>
     <string name="iptv_network_save_anyway">Mentés mindenképp</string>
     <string name="iptv_network_remove">Eltávolítás</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">Otthoni hálózat keresése…</string>
     <string name="iptv_network_find_pick">Válaszd ki a számítógépet vagy NAS-t, ahová a felvételeket mented.</string>
     <string name="iptv_network_find_none">Nincs találat. Ellenőrizd, hogy a számítógép vagy NAS be van kapcsolva, ugyanazon a hálózaton van, és a fájlmegosztás be van kapcsolva, majd keress újra. Vagy írd be a címét.</string>
-    <string name="iptv_network_find_no_network">Ez a TV nincs otthoni hálózaton (Wi-Fi vagy Ethernet), így nincs mit keresni.</string>
-    <string name="iptv_network_find_vpn">Ezen a boxon be van kapcsolva a VPN, így néhány számítógép nem jelenhet meg. Ha a tiéd nincs a listában, írd be inkább a címét.</string>
+    <string name="iptv_network_find_no_network">Ez az eszköz nincs otthoni hálózaton (Wi-Fi vagy Ethernet), így nincs mit keresni.</string>
+    <string name="iptv_network_find_vpn">Ezen az eszközön be van kapcsolva a VPN, így néhány számítógép nem jelenhet meg. Ha a tiéd nincs a listában, írd be inkább a címét.</string>
     <string name="iptv_network_find_again">Keresés újra</string>
     <string name="iptv_network_find_back">Vissza</string>
     <string name="iptv_network_find_login_subtitle">Bejelentkezés ide: %1$s.</string>

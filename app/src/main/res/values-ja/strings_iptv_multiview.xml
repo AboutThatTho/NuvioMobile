@@ -68,12 +68,12 @@
     <string name="iptv_multiview_error_gone">"このストリームは利用できません。別のチャンネルをお試しください。"</string>
     <string name="iptv_multiview_error_provider_trouble">"プロバイダーに問題が発生しています。後でもう一度お試しください。"</string>
     <string name="iptv_multiview_error_provider_failed">"プロバイダーがこのストリームを開けませんでした。もう一度お試しください。"</string>
-    <string name="iptv_multiview_error_decode">"このテレビでは他の画面と同時に再生できません。画面を1つ減らすか、別のチャンネルを選んでください。"</string>
+    <string name="iptv_multiview_error_decode">"このデバイスでは他の画面と同時に再生できません。画面を1つ減らすか、別のチャンネルを選んでください。"</string>
     <string name="iptv_multiview_error_drm">"この保護されたチャンネルを解除できませんでした。別のチャンネルをお試しください。"</string>
     <string name="iptv_multiview_error_unreachable">"ストリームに接続できません。接続を確認するか、もう一度お試しください。"</string>
     <string name="iptv_multiview_error_failed">"このストリームを再生できませんでした。再試行するか、別のチャンネルを選んでください。"</string>
     <string name="iptv_multiview_error_lost">"ストリームとの接続が切れました。再試行するか、別のチャンネルを選んでください。"</string>
-    <string name="iptv_multiview_error_start">"このテレビでストリームを開始できませんでした。別のチャンネルをお試しください。"</string>
+    <string name="iptv_multiview_error_start">"このデバイスでストリームを開始できませんでした。別のチャンネルをお試しください。"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
 </resources>

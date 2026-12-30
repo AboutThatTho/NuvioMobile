@@ -6,6 +6,7 @@ import com.nuvio.tv.data.simkl.rewatchedCatalogueEpisodesOf
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.isSeriesLikeType
+import com.nuvio.tv.domain.model.listSeason
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -165,8 +166,8 @@ internal fun MetaDetailsViewModel.updateNextToWatch(nextToWatch: NextToWatch) {
     }
     _uiState.update { state ->
         if (state.nextToWatch == nextToWatch) return@update state
-        val nextSeason = nextToWatch.nextSeason
         val meta = state.meta
+        val nextSeason = meta?.let(nextToWatch::listSeason)
         val shouldSwitchSeason = seasonSelectionMode == SeasonSelectionMode.FOLLOW_PROGRESS &&
             nextSeason != null &&
             nextSeason != state.selectedSeason &&
@@ -465,6 +466,17 @@ internal fun MetaDetailsViewModel.observeSeasonPostersEnabled() {
             .collectLatest { enabled ->
                 _uiState.update { state ->
                     if (state.seasonPostersEnabled == enabled) state else state.copy(seasonPostersEnabled = enabled)
+                }
+            }
+    }
+}
+internal fun MetaDetailsViewModel.observeBackgroundMode() {
+    viewModelScope.launch {
+        layoutPreferenceDataStore.detailBackgroundMode
+            .distinctUntilChanged()
+            .collectLatest { mode ->
+                _uiState.update { state ->
+                    if (state.backgroundMode == mode) state else state.copy(backgroundMode = mode)
                 }
             }
     }

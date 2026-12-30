@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Збереження в %1$s</string>
     <string name="iptv_od_saving_to_free">Збереження в %1$s · вільно %2$s</string>
     <string name="iptv_od_choose_dl_folder">Вибрати папку завантажень</string>
-    <string name="iptv_od_no_downloads">Завантажень ще немає</string>
     <string name="iptv_od_no_downloads_folder">Виберіть папку завантажень, потім завантажуйте фільми й серії з On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Тут з’являться фільми й серії, завантажені з On Demand.</string>
     <string name="iptv_od_more_waiting">У черзі: %1$d</string>
@@ -103,11 +102,11 @@
     <string name="iptv_od_dl_folder">Папка завантажень</string>
     <string name="iptv_od_dl_folder_hint">Виберіть, куди зберігати нові фільми й серії.</string>
     <string name="iptv_od_choose_folder">Вибрати папку</string>
-    <string name="iptv_od_use_browse">Використовуйте «Огляд дисків» на цьому телевізорі.</string>
-    <string name="iptv_od_no_picker">На цьому телевізорі немає вибору папки.</string>
+    <string name="iptv_od_use_browse">Використовуйте «Огляд дисків» на цьому пристрої.</string>
+    <string name="iptv_od_no_picker">На цьому пристрої немає вибору папки.</string>
     <string name="iptv_od_browse_drives">Огляд дисків</string>
     <string name="iptv_od_browse_drives_hint">Внутрішня пам’ять, SD-карта або USB-накопичувач</string>
-    <string name="iptv_od_no_file_settings">Цей телевізор не відкрив налаштування доступу до файлів.</string>
+    <string name="iptv_od_no_file_settings">Цей пристрій не відкрив налаштування доступу до файлів.</string>
     <string name="iptv_od_err_choose_episode">Виберіть серію для завантаження.</string>
     <string name="iptv_od_err_episode_playlist">Виберіть серію з цього плейлиста.</string>
     <string name="iptv_od_err_choose_folder">Спочатку виберіть папку завантажень.</string>

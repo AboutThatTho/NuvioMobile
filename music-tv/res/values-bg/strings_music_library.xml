@@ -35,4 +35,5 @@
     <string name="music_stat_artists">"Слушани изпълнители"</string>
     <string name="music_stat_top_artist">"Топ изпълнител"</string>
     <string name="music_stat_top_song">"Топ песен"</string>
+    <string name="music_lib_liked_where_device">YouTube Music + това устройство</string>
 </resources>

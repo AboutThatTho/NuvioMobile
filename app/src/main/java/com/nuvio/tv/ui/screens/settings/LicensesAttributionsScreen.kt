@@ -175,8 +175,7 @@ private fun LicensesAttributionsDetailsPanel(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .settingsArrowRoom(scrollState)
-                    .verticalScroll(scrollState),
+                    .settingsArrowRoom(scrollState).verticalScroll(scrollState),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
                 AttributionSection(
@@ -475,5 +474,10 @@ private fun playbackLicenseItems() = listOf(
         title = stringResource(R.string.licenses_attributions_audio_sync_title),
         body = stringResource(R.string.licenses_attributions_audio_sync_body),
         url = SherpaOnnxUrl
+    ),
+    LicenseAttributionItem(
+        title = "Olaf / nuvio-openings",  // theme-check: ok: a name
+        body = stringResource(R.string.licenses_attributions_openings_body),
+        url = "https://github.com/JorenSix/Olaf"
     )
 )

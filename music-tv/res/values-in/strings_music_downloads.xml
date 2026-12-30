@@ -10,4 +10,6 @@
     <plurals name="music_dl_songs">
         <item quantity="other">%d lagu</item>
     </plurals>
+    <string name="music_dl_on_this_device">Di perangkat ini</string>
+    <string name="music_dl_local_subtitle_device">Lagu yang Anda unduh, dan musik di perangkat ini</string>
 </resources>

@@ -367,7 +367,7 @@
     <string name="appearance_launcher_artwork">Ảnh hiển thị Trình khởi chạy</string>
     <string name="appearance_launcher_artwork_subtitle">Chọn cách Nuvio hiển thị trên màn hình chính TV của bạn</string>
     <string name="ambient_mode_title">Chế độ môi trường xung quanh</string>
-    <string name="ambient_mode_subtitle">Hiển thị ảnh từ danh mục hoặc ảnh của bạn khi TV không được dùng</string>
+    <string name="ambient_mode_subtitle">Hiển thị hình ảnh phim và chương trình truyền hình hoặc ảnh của bạn khi TV không hoạt động</string>
     <string name="ambient_mode_enabled_subtitle">Lấp đầy màn hình bằng phông nền sau một khoảng thời gian không nhận thao tác từ điều khiển</string>
     <string name="ambient_mode_timeout">Bắt đầu sau</string>
     <string name="ambient_mode_timeout_subtitle">Thời gian chờ trước khi Chế độ môi trường xung quanh bắt đầu</string>
@@ -380,6 +380,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Chọn tối đa 3 danh mục</string>
     <string name="ambient_mode_catalogs_default">Giống khu vực nổi bật</string>
     <string name="ambient_mode_catalogs_count">%1$d trong số %2$d</string>
+    <string name="ambient_allow_tv_sleep">Cho phép TV chuyển sang chế độ ngủ</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Sử dụng bộ hẹn giờ bảo vệ màn hình và chờ thông thường của TV</string>
+    <string name="ambient_slide_duration">Thời gian hiển thị mỗi hình nền</string>
+    <string name="ambient_slide_duration_subtitle">Thời gian mỗi hình nền xuất hiện trên màn hình trước khi mờ dần</string>
+    <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Lấy hình ảnh từ</string>
+    <string name="ambient_artwork_from_subtitle">Nơi lấy hình ảnh phim và chương trình truyền hình. Bạn có thể chọn nhiều nguồn.</string>
+    <string name="ambient_include_catalogs">Hình ảnh danh mục</string>
+    <string name="ambient_continue_watching">Hình ảnh Tiếp tục xem</string>
+    <string name="ambient_watchlist">Hình ảnh danh sách theo dõi</string>
+    <string name="ambient_tmdb_movies">Phim thịnh hành trên TMDB</string>
+    <string name="ambient_tmdb_tv">Chương trình truyền hình thịnh hành trên TMDB</string>
     <string name="appearance_app_icon_and_banner">Biểu tượng ứng dụng &amp; Ảnh biểu ngữ</string>
     <string name="appearance_app_icon_and_banner_subtitle">Thay đổi biểu tượng ứng dụng và ảnh biểu ngữ</string>
     <string name="appearance_app_icon_picker_title">Chọn Biểu tượng ứng dụng &amp; Ảnh biểu ngữ</string>
@@ -934,7 +946,7 @@
     <string name="sub_font_serif">Có chân</string>
     <string name="sub_font_mono">Đơn cách</string>
     <string name="sub_font_import">Nhập từ điện thoại</string>
-    <string name="sub_font_import_desc">Thêm phông chữ .ttf hoặc .otf có dung lượng tối đa 10 MB. Phông chữ đã nhập sẽ được lưu trên TV này.</string>
+    <string name="sub_font_import_desc">Thêm phông chữ .ttf hoặc .otf có dung lượng tối đa 10 MB. Phông chữ đã nhập sẽ được lưu trên thiết bị này.</string>
     <string name="sub_font_import_qr">Quét bằng điện thoại để thêm phông chữ .ttf hoặc .otf</string>
     <string name="sub_font_missing">Phông chữ không có sẵn trên thiết bị này. Đang sử dụng phông chữ mặc định.</string>
     <string name="sub_font_remove">Xóa %1$s</string>
@@ -1043,7 +1055,6 @@
     <string name="layout_modern_sidebar">Thanh bên hiện đại</string>
     <string name="layout_modern_sidebar_sub">Bật thanh điều hướng nổi.</string>
     <string name="layout_modern_sidebar_blur">Làm mờ Thanh bên Hiện đại</string>
-    <string name="layout_modern_sidebar_blur_sub">Bật/tắt hiệu ứng làm mờ thanh bên trong giao diện Hiện đại.</string>
     <string name="layout_fullscreen_hero_backdrop">Phông nền Khu vực Nổi bật toàn màn hình</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Mở rộng phông nền Khu vực Nổi bật để lấp đầy toàn bộ màn hình.</string>
     <string name="layout_classic_focus_gradient">Dải màu chuyển tiếp mục đang chọn</string>
@@ -1065,6 +1076,8 @@
     <string name="layout_addon_name_sub">Hiển thị tên nguồn bên dưới tiêu đề danh mục.</string>
     <string name="layout_catalog_type">Hiển thị loại danh mục</string>
     <string name="layout_catalog_type_sub">Hiển thị hậu tố loại bên cạnh tên danh mục (Phim/Loạt phim).</string>
+    <string name="layout_collection_item_preview">Xem Trước Mục trong Bộ Sưu Tập</string>
+    <string name="layout_collection_item_preview_sub">Hiển thị thông tin về nội dung được tô sáng bên cạnh lưới khi bộ sưu tập sử dụng các thẻ.</string>
     <string name="layout_hide_unreleased">Ẩn nội dung chưa phát hành</string>
     <string name="layout_hide_unreleased_sub">Ẩn phim và chương trình chưa được phát hành.</string>
     <string name="layout_section_detail">Trang chi tiết</string>
@@ -1471,7 +1484,7 @@
     <string name="tmdb_language_dialog_title">Ngôn ngữ TMDB</string>
     <string name="trakt_description">Đồng bộ danh sách muốn xem, tiến độ xem, tiếp tục xem, nhật ký phát lại và danh sách cá nhân với Trakt.</string>
     <string name="trakt_connected_as">Đã kết nối với %1$s</string>
-    <string name="trakt_awaiting_instruction">Vào trakt.tv/activate và nhập mã này:</string>
+    <string name="trakt_awaiting_instruction">Vào auth.trakt.tv/activate và nhập mã này:</string>
     <string name="trakt_waiting_approval">Đang chờ phê duyệt…</string>
     <string name="qr_login_approved">Đã phê duyệt đăng nhập. Đang hoàn tất đăng nhập...</string>
     <string name="qr_login_pending">Đang chờ phê duyệt trên điện thoại của bạn…</string>
@@ -1542,13 +1555,6 @@
     <string name="debug_member_tier_two">Người tài trợ cao cấp</string>
     <string name="debug_buffer_logs_title">Bật nhật ký BỘ ĐỆM</string>
     <string name="debug_buffer_logs_subtitle">Ghi định kỳ thông tin chẩn đoán bộ đệm của trình phát vào logcat (đã tắt theo mặc định)</string>
-    <string name="debug_section_account">Tài khoản</string>
-    <string name="debug_manual_signin_title">Đăng nhập thủ công</string>
-    <string name="debug_manual_signin_subtitle">Đăng nhập bằng email và mật khẩu (Xác thực Supabase)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Mật khẩu</string>
-    <string name="debug_signing_in">Đang đăng nhập\u2026</string>
-    <string name="debug_sign_in">Đăng nhập</string>
     <string name="debug_error_dialog_title">Lỗi phát lại</string>
     <string name="debug_error_dialog_subtitle">Đã xảy ra lỗi trong quá trình phát lại.\n\nLỗi: Lỗi mô phỏng để kiểm tra - đây không phải lỗi thực. Nguồn trả về HTTP 503 (Dịch vụ không khả dụng).</string>
     <string name="debug_dismiss">Bỏ qua</string>
@@ -2061,7 +2067,6 @@
     <string name="library_status_dropped">Đã bỏ</string>
     <string name="library_syncing_library">Đang đồng bộ thư viện\u2026</string>
     <string name="library_type_all">Tất cả</string>
-    <string name="library_empty_title">Không có mục nào để hiển thị</string>
     <string name="library_empty_local_hint">Thay đổi bộ lọc hoặc bắt đầu lưu các mục yêu thích để xem tại đây</string>
     <string name="library_empty_trakt_hint">Thay đổi bộ lọc hoặc sử dụng dấu + trong chi tiết để thêm các mục vào danh sách theo dõi hoặc danh sách khác</string>
     <string name="library_empty_simkl_hint">Thay đổi bộ lọc hoặc sử dụng dấu + trong chi tiết để thêm các mục vào trạng thái Simkl</string>
@@ -2169,7 +2174,7 @@
     <string name="auth_qr_manual_instruction">Hoặc truy cập %1$s và nhập</string>
     <string name="auth_qr_refresh">Làm mới mã QR</string>
     <string name="auth_qr_continue_without_account">Tiếp tục không cần tài khoản</string>
-    <string name="auth_qr_connected">Tài khoản của bạn đã được kết nối trên TV này.</string>
+    <string name="auth_qr_connected">Tài khoản của bạn đã được kết nối trên thiết bị này.</string>
     <string name="auth_qr_synced_data">Dữ liệu đã đồng bộ</string>
     <string name="auth_qr_generating">Đang tạo mã QR\u2026</string>
     <string name="auth_qr_unavailable">Mã QR không khả dụng. Làm mới để thử lại.</string>
@@ -2331,7 +2336,7 @@
     <string name="trakt_error_public_request_failed">Yêu cầu tới Trakt thất bại</string>
     <string name="trakt_error_list_not_found_or_private">Không tìm thấy danh sách Trakt hoặc danh sách không công khai</string>
     <string name="trakt_error_rate_limit_reached">Đã đạt giới hạn yêu cầu của Trakt</string>
-    <string name="trakt_status_enter_activation_code">Nhập mã tại trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Nhập mã tại auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Đang đồng bộ...</string>
     <string name="trakt_status_sync_completed">Đồng bộ đã hoàn tất</string>
     <string name="trakt_status_disconnected">Đã ngắt kết nối từ Trakt</string>
@@ -2403,7 +2408,6 @@
     <string name="cd_expand">Mở rộng %1$s</string>
     <string name="cd_collapse">Thu gọn %1$s</string>
     <string name="cd_qr_login">Mã QR đăng nhập</string>
-    <string name="debug_signin_success">Đăng nhập thành công</string>
     <string name="debug_generate_description">Mục %1$s được tạo để gỡ lỗi #%2$d</string>
     <string name="debug_generate_result_failed">Thất bại: %1$s</string>
     <string name="debug_generate_library_result_added">Đã thêm %1$d mục vào thư viện</string>
@@ -3240,14 +3244,14 @@
     <string name="debrid_stream_min_quality_title">"Chất lượng tối thiểu"</string>
     <string name="player_mark_link_not_working">"Đánh dấu liên kết hỏng"</string>
     <string name="player_mark_dead_title">"Đánh dấu là liên kết hỏng?"</string>
-    <string name="player_mark_dead_message">"Liên kết này sẽ bị đánh dấu là hỏng trên TV này. Nó sẽ bị loại khỏi danh sách nguồn và tính năng tự phát chất lượng tốt nhất sẽ bỏ qua nó từ nay. Không thể hoàn tác trên TV này."</string>
+    <string name="player_mark_dead_message">"Liên kết này sẽ bị đánh dấu là hỏng trên thiết bị này. Nó sẽ bị loại khỏi danh sách nguồn và tính năng tự phát chất lượng tốt nhất sẽ bỏ qua nó từ nay. Không thể hoàn tác trên thiết bị này."</string>
     <string name="player_mark_dead_confirm">"Đánh dấu hỏng"</string>
     <string name="dead_link_title">"Liên kết này không hoạt động"</string>
     <string name="dead_link_body">"Video này ngắn hơn nhiều so với thời lượng thực của nội dung, nên có vẻ là video giữ chỗ. Nó sẽ không được chọn lại."</string>
     <string name="dead_link_play_next_best">"Phát nguồn phù hợp tiếp theo"</string>
     <string name="dead_link_keep_watching">"Tiếp tục xem"</string>
     <string name="stream_play_best">Nguồn tốt nhất  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Chọn cho TV này: phát %1$s</string>
+    <string name="stream_picked_for_tv">Chọn cho thiết bị này: phát %1$s</string>
     <string name="stream_picked_speed">%1$s · internet khoảng %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">tối đa 1080p</string>
     <string name="stream_picked_and">%1$s và %2$s</string>
@@ -3259,8 +3263,6 @@
     <string name="cw_dialog_not_today_desc">Ngày mai sẽ trở lại Trang chủ.</string>
     <string name="search_still_searching">Vẫn đang tìm…</string>
     <string name="search_looking_on_demand">Đang xem qua phim và phim bộ On Demand của bạn</string>
-    <string name="auth_qr_or">hoặc</string>
-    <string name="auth_qr_sign_in_link">Đăng nhập bằng liên kết</string>
     <string name="player_no_previous_video">Không có video trước</string>
     <string name="player_no_next_video">Không có video tiếp theo</string>
     <string name="setup_adb_connect_intro">Dùng địa chỉ và mã ghép nối trong Tùy chọn cho nhà phát triển → Gỡ lỗi qua Wi-Fi → Ghép nối thiết bị bằng mã ghép nối, sau đó kết nối bằng địa chỉ trên màn hình chính của Gỡ lỗi qua Wi-Fi (cổng ở đó khác). Thay PORT bên dưới bằng cổng kết nối đó.</string>
@@ -3520,4 +3522,8 @@
     <string name="discover_loading">Đang tải...</string>
     <string name="livetv_guide_filter_unknown_help">Bật Gồm cả ngôn ngữ không xác định trong bộ lọc kênh để hiện các luồng không gắn nhãn ngôn ngữ.</string>
     <string name="settings_integrations_subtitle">Các tài khoản theo dõi của bạn và những dịch vụ Nuvio hoạt động cùng</string>
+    <string name="playback_recognize_openings">Nhận diện đoạn mở đầu qua âm thanh</string>
+    <string name="playback_recognize_openings_sub">Tìm đoạn mở đầu qua nhạc trong tệp bạn phát, bằng cách so sánh các tập trong mùa với nhau và với cơ sở dữ liệu mở nuvio-openings trên GitHub. Âm thanh không bao giờ rời khỏi thiết bị này.</string>
+    <string name="playback_share_openings">Chia sẻ đoạn mở đầu tìm được</string>
+    <string name="playback_share_openings_sub">Gửi thời điểm và dấu vân âm của đoạn mở đầu tới cơ sở dữ liệu công khai đó, kèm tập phim cùng kích thước, thời lượng và tên đã băm của tệp. Không có gì về bạn hay tiện ích của bạn.</string>
 </resources>

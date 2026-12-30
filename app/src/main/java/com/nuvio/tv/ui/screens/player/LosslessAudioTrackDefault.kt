@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
+import androidx.media3.common.C
+import androidx.media3.common.Tracks
 import kotlinx.coroutines.flow.update
 
 /**
@@ -20,7 +22,7 @@ internal object LosslessAudioTrackDefault {
         val c = codec?.trim()?.lowercase().orEmpty()
         val n = name?.trim()?.lowercase().orEmpty()
 
-        if (c == "truehd" || c == "mlp" || "truehd" in n || "true hd" in n) {
+        if (c.startsWith("truehd") || c == "mlp" || "truehd" in n || "true hd" in n) {
             return TIER_TRUEHD
         }
 
@@ -29,7 +31,7 @@ internal object LosslessAudioTrackDefault {
             Regex("\\bma\\b").containsMatchIn(n)
         // Do not treat generic DTS-HD as Master Audio: DTS-HD HRA is not lossless.
         // Prefer it only when the track label explicitly identifies MA.
-        if (saysMasterAudio || c == "dts-hd-ma" || c == "dtshd-ma") {
+        if (saysMasterAudio || c == "dts-hd-ma" || c == "dtshd-ma" || c == "dts-hd ma") {
             return TIER_DTS_HD_MA
         }
 
@@ -97,6 +99,13 @@ internal object LosslessAudioTrackDefault {
         return mostChannels(languagePool(mainTracks, preferredLanguages, languageMatches))
     }
 
+    /** [audioTracks] (listed in the order of [tracks]) without the ones this device can't play: picking one is silence. */
+    fun playable(tracks: Tracks, audioTracks: List<TrackInfo>): List<TrackInfo> {
+        val supported = tracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO }
+            .flatMap { group -> (0 until group.length).map { group.isTrackSupported(it) } }
+        return audioTracks.filter { supported.getOrNull(it.index) == true }
+    }
+
     private fun mostChannels(tracks: List<TrackInfo>): Int = tracks
         .sortedWith(compareByDescending<TrackInfo> { it.channelCount ?: 0 }.thenBy { it.index })
         .first()
@@ -107,6 +116,7 @@ internal object LosslessAudioTrackDefault {
  * Runs after saved choices are restored. It never persists or overrides a user selection.
  */
 internal fun PlayerRuntimeController.applyLosslessAudioDefaultIfUnset(
+    tracks: Tracks,
     audioTracks: List<TrackInfo>
 ) {
     // Once per stream: a new URL re-arms the default.
@@ -123,18 +133,19 @@ internal fun PlayerRuntimeController.applyLosslessAudioDefaultIfUnset(
         pendingEngineSwitchTrackPreference?.preference?.audio != null
     if (hasSavedAudioChoice) return
 
+    val playableTracks = LosslessAudioTrackDefault.playable(tracks, audioTracks)
     val selectedIndex = audioTracks.indexOfFirst { it.isSelected }
         .takeIf { it >= 0 } ?: _uiState.value.selectedAudioTrackIndex
     val languageMatches: (String?, String) -> Boolean = { trackLanguage, preferredLanguage ->
         PlayerSubtitleUtils.matchesLanguageCode(trackLanguage, preferredLanguage)
     }
     val losslessPick = LosslessAudioTrackDefault.pickDefaultIndex(
-        tracks = audioTracks,
+        tracks = playableTracks,
         preferredLanguages = mpvPreferredAudioLanguages,
         languageMatches = languageMatches
     )
     val pick = losslessPick ?: LosslessAudioTrackDefault.pickInsteadOfCommentary(
-        tracks = audioTracks,
+        tracks = playableTracks,
         selectedIndex = selectedIndex,
         preferredLanguages = mpvPreferredAudioLanguages,
         languageMatches = languageMatches

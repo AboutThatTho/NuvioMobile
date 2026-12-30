@@ -360,7 +360,7 @@
     <string name="appearance_launcher_artwork">Grafică launcher</string>
     <string name="appearance_launcher_artwork_subtitle">Alege cum apare Nuvio pe ecranul principal al TV-ului</string>
     <string name="ambient_mode_title">Mod ambiental</string>
-    <string name="ambient_mode_subtitle">Afișează imagini din cataloagele tale sau fotografiile proprii cât timp televizorul e inactiv</string>
+    <string name="ambient_mode_subtitle">Afișează imagini din filme și seriale sau fotografiile tale când televizorul este inactiv</string>
     <string name="ambient_mode_enabled_subtitle">Umple ecranul cu fundaluri după o perioadă fără activitate pe telecomandă</string>
     <string name="ambient_mode_timeout">Pornește după</string>
     <string name="ambient_mode_timeout_subtitle">Cât timp să aștepte înainte să pornească Modul ambiental</string>
@@ -374,6 +374,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Alege până la 3 cataloage</string>
     <string name="ambient_mode_catalogs_default">La fel ca Hero</string>
     <string name="ambient_mode_catalogs_count">%1$d din %2$d</string>
+    <string name="ambient_allow_tv_sleep">Permite intrarea televizorului în repaus</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Lasă televizorul să folosească temporizatoarele normale ale economizorului de ecran și ale modului de așteptare</string>
+    <string name="ambient_slide_duration">Durata fiecărui fundal</string>
+    <string name="ambient_slide_duration_subtitle">Cât timp este afișat fiecare fundal înainte să dispară treptat</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Imagini preluate din</string>
+    <string name="ambient_artwork_from_subtitle">De unde provin imaginile din filme și seriale. Poți alege mai multe surse.</string>
+    <string name="ambient_include_catalogs">Imagini din cataloage</string>
+    <string name="ambient_continue_watching">Imagini din Continuă vizionarea</string>
+    <string name="ambient_watchlist">Imagini din lista De vizionat</string>
+    <string name="ambient_tmdb_movies">Filme în tendințe pe TMDB</string>
+    <string name="ambient_tmdb_tv">Seriale în tendințe pe TMDB</string>
     <string name="appearance_app_icon_and_banner">Pictogramă &amp; Banner aplicație</string>
     <string name="appearance_app_icon_and_banner_subtitle">Schimbă pictograma și bannerul aplicației</string>
     <string name="appearance_app_icon_picker_title">Alege pictograma &amp; bannerul</string>
@@ -909,7 +921,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Importă de pe telefon</string>
-    <string name="sub_font_import_desc">Adaugă un font .ttf sau .otf de până la 10 MB. Fonturile importate rămân pe acest TV.</string>
+    <string name="sub_font_import_desc">Adaugă un font .ttf sau .otf de până la 10 MB. Fonturile importate rămân pe acest dispozitiv.</string>
     <string name="sub_font_import_qr">Scanează cu telefonul pentru a adăuga un font .ttf sau .otf</string>
     <string name="sub_font_missing">Fontul nu este disponibil pe acest dispozitiv. Se folosește fontul implicit.</string>
     <string name="sub_font_remove">Elimină %1$s</string>
@@ -1017,7 +1029,6 @@
     <string name="layout_modern_sidebar">Bară laterală modernă</string>
     <string name="layout_modern_sidebar_sub">Activează bara laterală plutitoare de navigare.</string>
     <string name="layout_modern_sidebar_blur">Estompare bară laterală modernă</string>
-    <string name="layout_modern_sidebar_blur_sub">Activează sau dezactivează efectul de blur pentru bara laterală modernă.</string>
     <string name="layout_fullscreen_hero_backdrop">Fundal principal pe tot ecranul</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Extinde imaginea de fundal a secțiunii principale pe tot ecranul.</string>
     <string name="layout_classic_focus_gradient">Gradient pentru elementul selectat</string>
@@ -1039,6 +1050,8 @@
     <string name="layout_addon_name_sub">Afișează numele sursei sub titlurile cataloagelor.</string>
     <string name="layout_catalog_type">Afișează tipul catalogului</string>
     <string name="layout_catalog_type_sub">Afișează sufixul tipului lângă numele catalogului (Film/Serial).</string>
+    <string name="layout_collection_item_preview">Previzualizare Element din Colecție</string>
+    <string name="layout_collection_item_preview_sub">Afișează informații despre titlul evidențiat lângă grilă atunci când o colecție folosește file.</string>
     <string name="layout_hide_unreleased">Ascunde conținutul nelansat</string>
     <string name="layout_hide_unreleased_sub">Ascunde filmele și serialele care nu au fost lansate încă.</string>
     <string name="layout_section_detail">Pagina de detalii</string>
@@ -1435,7 +1448,7 @@
     <string name="tmdb_language_dialog_title">Limbă TMDB</string>
     <string name="trakt_description">Sincronizează lista de vizionare, progresul, Continuă vizionarea, scrobble-urile și listele personale cu Trakt.</string>
     <string name="trakt_connected_as">Conectat ca %1$s</string>
-    <string name="trakt_awaiting_instruction">Intră pe trakt.tv/activate și introdu acest cod:</string>
+    <string name="trakt_awaiting_instruction">Intră pe auth.trakt.tv/activate și introdu acest cod:</string>
     <string name="trakt_waiting_approval">Se așteaptă aprobarea…</string>
     <string name="qr_login_approved">Conectare aprobată. Se finalizează…</string>
     <string name="qr_login_pending">Se așteaptă aprobarea pe telefon…</string>
@@ -1506,13 +1519,6 @@
     <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Activează jurnalele BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Trimite periodic diagnosticele de buffer ale playerului în logcat (dezactivat implicit)</string>
-    <string name="debug_section_account">Cont</string>
-    <string name="debug_manual_signin_title">Conectare manuală</string>
-    <string name="debug_manual_signin_subtitle">Conectează-te cu email și parolă (autentificare Supabase)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Parolă</string>
-    <string name="debug_signing_in">Se conectează\u2026</string>
-    <string name="debug_sign_in">Conectare</string>
     <string name="debug_error_dialog_title">Eroare de redare</string>
     <string name="debug_error_dialog_subtitle">A apărut o eroare în timpul redării.\n\nEroare: Eroare simulată de test - nu este o problemă reală. Sursa a returnat HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Închide</string>
@@ -2002,7 +2008,6 @@
     <string name="library_status_dropped">Abandonate</string>
     <string name="library_syncing_library">Se sincronizează Biblioteca\u2026</string>
     <string name="library_type_all">Toate</string>
-    <string name="library_empty_title">Nimic de afișat</string>
     <string name="library_empty_local_hint">Schimbă filtrele sau începe să salvezi titlurile preferate ca să apară aici</string>
     <string name="library_empty_trakt_hint">Schimbă filtrele sau folosește + în detalii pentru a adăuga titluri în lista de vizionat sau în alte liste</string>
     <string name="library_empty_simkl_hint">Schimbă filtrele sau folosește + în detalii pentru a adăuga titluri la un status Simkl</string>
@@ -2110,7 +2115,7 @@
     <string name="auth_qr_manual_instruction">Sau accesează %1$s și introdu</string>
     <string name="auth_qr_refresh">Generează alt cod QR</string>
     <string name="auth_qr_continue_without_account">Continuă fără cont</string>
-    <string name="auth_qr_connected">Contul tău este conectat pe acest TV.</string>
+    <string name="auth_qr_connected">Contul tău este conectat pe acest dispozitiv.</string>
     <string name="auth_qr_synced_data">Datele tale sincronizate</string>
     <string name="auth_qr_generating">Se generează QR\u2026</string>
     <string name="auth_qr_unavailable">Codul QR nu este disponibil. Reîncarcă pentru a încerca din nou.</string>
@@ -2269,7 +2274,7 @@
     <string name="trakt_error_public_request_failed">Cererea Trakt a eșuat</string>
     <string name="trakt_error_list_not_found_or_private">Lista Trakt nu a fost găsită sau nu este publică</string>
     <string name="trakt_error_rate_limit_reached">Limita de cereri Trakt a fost atinsă</string>
-    <string name="trakt_status_enter_activation_code">Introdu codul pe trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Introdu codul pe auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Se sincronizează...</string>
     <string name="trakt_status_sync_completed">Sincronizare finalizată</string>
     <string name="trakt_status_disconnected">Deconectat de la Trakt</string>
@@ -2341,7 +2346,6 @@
     <string name="cd_expand">Extinde %1$s</string>
     <string name="cd_collapse">Restrânge %1$s</string>
     <string name="cd_qr_login">Cod QR de conectare</string>
-    <string name="debug_signin_success">Conectare reușită</string>
     <string name="debug_generate_description">Element %1$s generat pentru debug #%2$d</string>
     <string name="debug_generate_result_failed">Eșuat: %1$s</string>
     <string name="debug_generate_library_result_added">S-au adăugat %1$d elemente în bibliotecă</string>
@@ -3234,14 +3238,14 @@
     <string name="youtube_continue_watching_video">"Videoclip YouTube"</string>
     <string name="player_mark_link_not_working">"Marchează ca link mort"</string>
     <string name="player_mark_dead_title">"Marchezi ca link mort?"</string>
-    <string name="player_mark_dead_message">"Acest link va fi marcat ca mort pe acest TV. Dispare din lista de surse, iar redarea automată Cea mai bună calitate îl va sări de acum. Acțiunea nu poate fi anulată pe acest TV."</string>
+    <string name="player_mark_dead_message">"Acest link va fi marcat ca mort pe acest dispozitiv. Dispare din lista de surse, iar redarea automată Cea mai bună calitate îl va sări de acum. Acțiunea nu poate fi anulată pe acest dispozitiv."</string>
     <string name="player_mark_dead_confirm">"Marchează ca mort"</string>
     <string name="dead_link_title">"Acest link nu funcționează"</string>
     <string name="dead_link_body">"Videoclipul este mult mai scurt decât ar trebui să fie titlul, deci pare un substituent. Nu va mai fi ales."</string>
     <string name="dead_link_play_next_best">"Redă următoarea potrivire"</string>
     <string name="dead_link_keep_watching">"Continuă să vizionezi"</string>
     <string name="stream_play_best">Cea mai bună sursă  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Aleasă pentru acest televizor: redă %1$s</string>
+    <string name="stream_picked_for_tv">Aleasă pentru acest dispozitiv: redă %1$s</string>
     <string name="stream_picked_speed">%1$s · internet aproximativ %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">până la 1080p</string>
     <string name="stream_picked_and">%1$s și %2$s</string>
@@ -3253,8 +3257,6 @@
     <string name="cw_dialog_not_today_desc">Revine mâine pe Acasă.</string>
     <string name="search_still_searching">Încă se caută…</string>
     <string name="search_looking_on_demand">Se caută în filmele și serialele dvs. On Demand</string>
-    <string name="auth_qr_or">sau</string>
-    <string name="auth_qr_sign_in_link">Autentificare cu link</string>
     <string name="player_no_previous_video">Niciun videoclip anterior</string>
     <string name="player_no_next_video">Niciun videoclip următor</string>
     <string name="setup_adb_connect_intro">Folosiți adresa și codul de asociere din Opțiuni pentru dezvoltatori → Depanare wireless → Asociați dispozitivul cu un cod de asociere, apoi conectați-vă cu adresa de pe ecranul principal Depanare wireless (portul este altul). Înlocuiți PORT de mai jos cu acel port de conectare.</string>
@@ -3268,4 +3270,8 @@
     <string name="subtitle_on">Activat</string>
     <string name="livetv_guide_filter_unknown_help">Activează Include limbile necunoscute în filtrele de canale pentru a vedea fluxurile fără etichetă de limbă.</string>
     <string name="settings_integrations_subtitle">Conturile tale de urmărire și serviciile cu care funcționează Nuvio</string>
+    <string name="playback_recognize_openings">Recunoaște genericele după sunet</string>
+    <string name="playback_recognize_openings_sub">Găsește genericul după muzica lui în fișierul redat, comparând episoadele sezonului între ele și cu baza de date deschisă nuvio-openings de pe GitHub. Sunetul nu părăsește niciodată acest dispozitiv.</string>
+    <string name="playback_share_openings">Distribuie genericele găsite</string>
+    <string name="playback_share_openings_sub">Trimite timpii și amprenta genericului către acea bază de date publică, împreună cu episodul și dimensiunea, durata și numele cu hash al fișierului. Nimic despre tine sau suplimentele tale.</string>
 </resources>

@@ -108,7 +108,7 @@ internal object HomeWeather {
     }
 
     /** The city typed in Settings, or null when the location is found automatically. */
-    fun city(context: Context): String? = prefs(context).getString(KEY_CITY, null)
+    fun city(context: Context): String? = prefs(context).getString(KEY_CITY, null)?.takeIf { it.isNotBlank() }
 
     /**
      * Sets the weather to [name] (looked up with Open-Meteo's free place search), or, with a blank [name], goes back to
@@ -117,7 +117,8 @@ internal object HomeWeather {
     suspend fun setCity(context: Context, name: String): Boolean = withContext(Dispatchers.IO) {
         val p = prefs(context)
         if (name.isBlank()) {
-            p.edit().remove("lat").remove("lon").remove("country").remove(KEY_CITY).apply()
+            // Emptied rather than removed: Settings Sync would bring a removed city back.
+            p.edit().putString("lat", "").putString("lon", "").putString("country", "").putString(KEY_CITY, "").apply()
         } else {
             val place = runCatching {
                 JSONObject(get("https://geocoding-api.open-meteo.com/v1/search?count=1&name=" + java.net.URLEncoder.encode(name.trim(), "UTF-8")))
@@ -134,6 +135,9 @@ internal object HomeWeather {
         refresh(context)
         true
     }
+
+    /** Settings Sync wrote this from another device: asked afresh the next time. */
+    fun reload() { fetchedAt = 0L }
 
     private fun get(url: String): String {
         val connection = URL(url).openConnection() as HttpURLConnection

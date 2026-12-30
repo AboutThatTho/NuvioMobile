@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Të lejohet %1$s të luajë në këtë TV?</string>
+    <string name="tv_link_ask_text">Mund të nisë video këtu dhe të jetë telekomanda juaj. Kontrolloni që edhe ai tregon këtë numër.</string>
+    <string name="tv_link_allow">Lejo</string>
+    <string name="tv_link_play_on_tv">Luaj në TV</string>
+    <string name="tv_link_choose_allow">Zgjidhni Lejo në TV. Edhe ai tregon këtë numër.</string>
+    <string name="tv_link_playing_on">Po luhet në %1$s</string>
+    <string name="tv_link_connect_to">Lidhu me %1$s</string>
+    <string name="tv_link_connected_to">Lidhur me %1$s</string>
+    <string name="tv_link_denied">%1$s nuk e lejoi këtë telefon.</string>
+    <string name="tv_link_not_open">Hapni Nuvio Launcher në %1$s, pastaj provoni përsëri.</string>
+    <string name="tv_link_no_answer">%1$s nuk po përgjigjet.</string>
+    <string name="tv_link_other_app">Një aplikacion tjetër është i hapur në TV. Kreu e kthen Nuvio.</string>
+    <string name="tv_link_up">Lart</string>
+    <string name="tv_link_down">Poshtë</string>
+    <string name="tv_link_left">Majtas</string>
+    <string name="tv_link_right">Djathtas</string>
+    <string name="tv_link_rewind">Kthe prapa</string>
+    <string name="tv_link_forward">Shpejt përpara</string>
+    <string name="tv_link_found_title">%1$s është afër</string>
+    <string name="tv_link_found_text">Luani në të që këtu, ose përdoreni këtë telefon si telekomandë.</string>
+    <string name="tv_link_remote">Telekomanda</string>
+    <string name="tv_link_add_songs">Shto këngë</string>
+    <string name="tv_link_watch_on_phone">Shiko në telefon</string>
+    <string name="tv_link_open_on_phone">Hapni Nuvio në telefon dhe provoni përsëri.</string>
+    <string name="tv_link_party_open">Lejo mysafirët të shtojnë këngë</string>
+    <string name="tv_link_party_ask">Mirato këngët më parë</string>
+    <string name="tv_link_switch">Ndrysho TV-në</string>
+    <string name="tv_link_not_listed">Nuk e shihni TV-në tuaj? Hapni Nuvio Launcher në të.</string>
+    <string name="tv_link_asleep">%1$s është në gatishmëri. Shtypni çdo buton për ta zgjuar.</string>
+    <string name="tv_link_box_start">Kontrollo aplikacione të tjera</string>
+    <string name="tv_link_box_code">Shkruani kodin që shfaqet në TV.</string>
+    <string name="tv_link_box_wrong">Ky nuk është kodi në TV. Provoni përsëri.</string>
+    <string name="tv_link_dont_allow">Mos lejo</string>
+    <string name="tv_link_not_now">Askush nuk u përgjigj në %1$s. Zgjidheni për të pyetur përsëri.</string>
+    <string name="tv_link_bar">Shiriti i lidhjes me TV-në</string>
+    <string name="tv_link_bar_sub">Në fund të ekranit kur ka një TV afër. Kur është i fikur, “Luaj në TV” gjendet te Më shumë.</string>
+    <string name="tv_link_bar_hidden">“Luaj në TV” tani gjendet te Më shumë. Për ta rikthyer shiritin, shko te Cilësimet › Shiriti i menysë.</string>
+</resources>

@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"Redare aleatorie"</string>
     <string name="music_p2_stop">"Oprește"</string>
     <string name="music_p2_this_device">"Acest dispozitiv"</string>
-    <string name="music_p2_up_next">"Urmează"</string>
     <string name="music_p2_waiting_for_approval">"Se așteaptă aprobarea…"</string>
     <string name="music_p2_downloading_pct">"Se descarcă · %1$d%%"</string>
     <string name="music_p2_connected_as">"Conectat ca %1$s"</string>
@@ -41,10 +40,8 @@
     <string name="music_gemini_cancel">"Anulează"</string>
     <string name="music_gemini_playlists">"Playlisturi"</string>
     <string name="music_integrations_connected_to">"Conectat la %1$s"</string>
-    <string name="music_integrations_playlist_link">"Link playlist"</string>
     <string name="music_integrations_username">"Nume utilizator"</string>
     <string name="music_integrations_password">"Parolă"</string>
-    <string name="music_integrations_importing">"Se importă…"</string>
     <string name="music_server">"Server"</string>
     <string name="music_connecting">"Se conectează…"</string>
     <string name="music_webdav_connect_button">"Conectează-te"</string>
@@ -115,7 +112,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Surse de muzică"</string>
-    <string name="music_integrations_spotify">"Playlisturi Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Conectare"</string>
     <string name="music_account_sign_out">"Deconectare"</string>
@@ -153,7 +149,6 @@
     <string name="music_p2_download_rest">"Descarcă restul"</string>
     <string name="music_p2_download_this_track">"Descarcă piesa"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_exit_canvas">"Ieși din Canvas"</string>
     <string name="music_p2_featured">"Recomandate"</string>
     <string name="music_p2_finding_the_tv_s_network">"Se caută adresa de rețea a televizorului…"</string>
     <string name="music_p2_google_drive_connected">"Google Drive conectat"</string>
@@ -192,7 +187,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Conectează o unitate USB cu fișiere audio, apoi apasă Scanează."</string>
     <string name="music_p2_preparing">"Se pregătește…"</string>
     <string name="music_p2_previous">"Anterioara"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Pornește radioul piesei"</string>
     <string name="music_p2_refresh_youtube_music">"Reîmprospătează YouTube Music"</string>
     <string name="music_p2_refreshing">"Se reîmprospătează..."</string>
     <string name="music_p2_repeat_all">"Repetă tot"</string>
@@ -273,18 +268,16 @@
     <string name="music_integrations_setup_webdav">"Configurează WebDAV"</string>
     <string name="music_integrations_add_source">"Adaugă o sursă"</string>
     <string name="music_integrations_lastfm_username">"Nume de utilizator Last.fm"</string>
-    <string name="music_integrations_or_import">"Sau importă un playlist public"</string>
     <string name="music_integrations_close">"Închide integrările"</string>
     <string name="music_integrations_addons_help">"Adaugă add-on-uri de tip BitChord ca să cauți în cataloagele lor."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Televizorul deschide pagina reală de conectare Spotify. Cookie-ul de sesiune rămâne criptat pe acest TV."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Te conectezi pe pagina Spotify. Nuvio nu îți vede niciodată parola."</string>
+    <string name="music_spotify_synced">"Playlisturi: %1$d · Melodii apreciate: %2$d"</string>
+    <string name="music_spotify_both_ways">"Melodiile pe care le apreciezi sau nu le mai apreciezi în Nuvio se schimbă și pe Spotify, și invers."</string>
     <string name="music_integrations_link_navidrome">"Asociază Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Conectează-te cu contul Last.fm pentru scrobbling."</string>
     <string name="music_integrations_relink">"Asociază din nou"</string>
-    <string name="music_integrations_import_playlist">"Importă playlistul"</string>
-    <string name="music_integrations_paste_spotify_link">"Lipește mai întâi un link de playlist Spotify."</string>
     <string name="music_integrations_lastfm_password">"Parola Last.fm"</string>
     <string name="music_integrations_webdav_help">"Redă în flux un folder de muzică de pe serverul tău."</string>
-    <string name="music_integrations_import_failed">"Playlistul nu a putut fi importat."</string>
     <string name="music_integrations_navidrome_help">"Asociază un server de muzică Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Conectare"</string>
     <string name="music_integrations_turn_scrobbling_on">"Pornește scrobbling"</string>
@@ -295,7 +288,7 @@
     <string name="music_integrations_open_navidrome">"Deschide Navidrome"</string>
     <string name="music_integrations_open_webdav">"Deschide WebDAV"</string>
     <string name="music_link_with_phone">"Asociază cu telefonul"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import de playlisturi și serverul tău."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, import de playlisturi și serverul tău."</string>
     <string name="music_settings_detail_radio">"Pornește un mix radio când se termină coada."</string>
     <string name="music_settings_detail_skip_silence">"Sare peste pasajele lungi de liniște dintr-o piesă."</string>
     <string name="music_account_scan_or_go">"Scanează codul cu telefonul sau accesează %1$s și introdu:"</string>
@@ -413,6 +406,7 @@
     <string name="music_spotify_cursor_off_hint">"Cursor oprit. Apasă Înapoi sau Anulare."</string>
     <string name="music_spotify_dpad_hint">"Săgețile mută cursorul · OK face clic · Înapoi îl ascunde"</string>
     <string name="music_spotify_waiting">"Se așteaptă conectarea la Spotify."</string>
+    <string name="music_spotify_not_google">"Conectarea cu Google nu merge aici. Folosește e-mailul Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Descarcă tot (.zip)"</string>
     <string name="music_share_footer">"Doar dispozitivele din această rețea pot deschide pagina. Oprește partajarea de pe TV ca s-o închizi."</string>
@@ -442,9 +436,6 @@
     <string name="music_integrations_signed_out">"Deconectat de la Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Conectat ca %1$s. Scrobbling este pornit."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm a respins conectarea."</string>
-    <string name="music_integrations_reading_playlist">"Se citește playlistul…"</string>
-    <string name="music_integrations_matched_tracks">"Potrivite %1$d din %2$d piese…"</string>
-    <string name="music_integrations_imported_tracks">"Importate %1$d din %2$d piese în „%3$s”."</string>
     <string name="music_search_no_match">"Nimic nu corespunde cu \"%1$s\". Încearcă altă scriere."</string>
     <string name="music_search_top_result">"PRIMUL REZULTAT"</string>
     <string name="music_local_open_phone">"Pe telefon, deschide %1$s"</string>
@@ -495,7 +486,6 @@
     <string name="music_navidrome_playlist_failed">"Playlistul nu a putut fi încărcat."</string>
     <string name="music_navidrome_connect_failed">"Conectarea nu a reușit."</string>
     <string name="music_youtube_music_busy">"YouTube Music e ocupat; se așteaptă 20 de secunde."</string>
-    <string name="music_youtube_music_limited">"YouTube Music limitează temporar cererile. Așteaptă câteva minute, apoi sincronizează din nou. Piesele deja adăugate sunt în siguranță."</string>
     <string name="music_optional">"opțional"</string>
     <string name="music_err_addon_manifest">Manifestul add-on-ului nu a putut fi citit.</string>
     <string name="music_err_addon_url">Acesta nu este un URL de add-on valid.</string>

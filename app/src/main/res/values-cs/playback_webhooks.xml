@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhooky přehrávání</string>
     <string name="webhook_summary">Posílat události přehrávání do Home Assistant nebo jiné automatizační služby.</string>
-    <string name="webhook_local">Jen na této TV. Platí pro všechny profily. Použijte důvěryhodnou adresu.</string>
+    <string name="webhook_local">Jen na tomto zařízení. Platí pro všechny profily. Použijte důvěryhodnou adresu.</string>
     <string name="webhook_enable">Posílat události přehrávání</string>
     <string name="webhook_privacy">Sdílí názvy, časy přehrávání a podrobnosti vybraných kapitol. Smazáním URL se odpojíte.</string>
     <string name="webhook_url">URL webhooku</string>
     <string name="webhook_prompt">Zadejte soukromou URL webhooku</string>
-    <string name="webhook_configured">Uloženo na této TV. Vyberte pro nahrazení nebo smazání.</string>
+    <string name="webhook_configured">Uloženo na tomto zařízení. Vyberte pro nahrazení nebo smazání.</string>
     <string name="webhook_invalid">Použijte HTTPS nebo místní adresu HTTP, např. http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Filmy</string>
     <string name="webhook_episodes">Epizody seriálů</string>

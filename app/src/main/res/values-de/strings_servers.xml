@@ -63,7 +63,7 @@
     <string name="library_servers_empty_message">"Wähle in den Optionen unter „Inhalte &amp; Entdecken“ > „Medienserver“, welche Bibliotheken erscheinen."</string>
     <string name="library_server_load_failed">"%1$s konnte nicht geladen werden"</string>
     <string name="plex_add_description">"Mit einem Code auf plex.tv/link anmelden."</string>
-    <string name="plex_sign_in_subtitle">"Verknüpfe diesen Fernseher mit deinem Plex-Konto. Dein Plex-Passwort wird hier nie eingegeben."</string>
+    <string name="plex_sign_in_subtitle">"Verknüpfe dieses Gerät mit deinem Plex-Konto. Dein Plex-Passwort wird hier nie eingegeben."</string>
     <string name="servers_code_starting">"Code wird geholt…"</string>
     <string name="plex_code_instructions">"Öffne am Handy oder Computer %1$s, melde dich bei Plex an und gib diesen Code ein."</string>
     <string name="plex_code_waiting">"Warten auf die Code-Eingabe…"</string>
@@ -81,7 +81,7 @@
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_offline">"Offline"</string>
     <string name="plex_reach_relay_detail">"Plex Relay begrenzt die Videoqualität"</string>
-    <string name="plex_reach_offline_detail">"Von diesem Fernseher nicht erreichbar"</string>
+    <string name="plex_reach_offline_detail">"Von diesem Gerät nicht erreichbar"</string>
     <string name="plex_users_title">"Plex-Home-Nutzer wählen"</string>
     <string name="plex_users_subtitle">"Wer schaut auf %1$s?"</string>
     <string name="plex_user_admin">"Admin"</string>
@@ -94,7 +94,7 @@
     <string name="silo_address_subtitle">"Gib die Adresse ein, unter der du Silo im Browser öffnest."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Silo wird gesucht…"</string>
-    <string name="silo_code_subtitle">"Gib diesen Fernseher auf %1$s vom Handy oder Computer frei."</string>
+    <string name="silo_code_subtitle">"Gib dieses Gerät auf %1$s vom Handy oder Computer frei."</string>
     <string name="silo_code_instructions">"Scanne den Code oder öffne die Adresse auf einem angemeldeten Gerät und gib den Code ein."</string>
     <string name="silo_code_denied">"Diese Anmeldung wurde abgelehnt."</string>
     <string name="silo_code_unavailable">"Dieser Server bietet keine Anmeldung per Code."</string>

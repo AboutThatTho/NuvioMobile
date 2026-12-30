@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">ব্যাকআপ চ্যানেল</string>
+    <string name="own_backups_hint">নিজের চ্যানেল যোগ করুন বা ভুল মিল বাদ দিন</string>
+    <string name="own_backups_add">ব্যাকআপ চ্যানেল যোগ করুন</string>
+    <string name="own_backups_added">আপনার যোগ করা</string>
+    <string name="own_backups_automatic">নাম দিয়ে পাওয়া</string>
+    <string name="own_backups_not_same">একই চ্যানেল নয়</string>
+    <string name="own_backups_remove">সরাতে বেছে নিন</string>
+    <string name="own_backups_wrong">একই চ্যানেল না হলে বেছে নিন</string>
+    <string name="own_backups_restore">আবার ব্যবহার করতে বেছে নিন</string>
+    <string name="own_backups_search_hint">চ্যানেলের নাম, গ্রুপ বা প্লেলিস্ট</string>
+    <string name="own_backups_looking">সবচেয়ে কাছাকাছি নাম খোঁজা হচ্ছে…</string>
+    <string name="own_backups_none">কোনো চ্যানেল পাওয়া যায়নি</string>
+</resources>

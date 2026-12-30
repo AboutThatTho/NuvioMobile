@@ -57,6 +57,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.record.RecordingStorage
 import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
@@ -120,7 +121,7 @@ internal fun MusicWebDavScreen(
     BackHandler(onBack = onClose)
 
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
+        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, musicEdge()), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
                 title = stringResource(R.string.music_integrations_webdav),
                 subtitle = stringResource(R.string.music_webdav_subtitle),
@@ -138,7 +139,7 @@ internal fun MusicWebDavScreen(
                             label = stringResource(R.string.music_server),
                             onClick = { editing = true }
                         )
-                    } else {
+                    } else if (!rememberIsPhoneDevice()) {
                         MusicButton(
                             icon = Icons.Default.QrCode2,
                             label = stringResource(R.string.music_link_with_phone),
@@ -185,6 +186,10 @@ internal fun MusicWebDavScreen(
                     onPlayAll = {
                         val audio = entries.filter { !it.isDirectory && MusicWebDav.isAudio(it.name) }
                         if (audio.isNotEmpty()) onPlay(audio.map(::webDavSong), 0)
+                    },
+                    onShuffle = {
+                        val audio = entries.filter { !it.isDirectory && MusicWebDav.isAudio(it.name) }
+                        if (audio.isNotEmpty()) onPlay(audio.map(::webDavSong).shuffled(), 0)
                     },
                     onRetry = { reload++ }
                 )
@@ -329,12 +334,13 @@ private fun WebDavBrowser(
     onFolder: (WebDavEntry) -> Unit,
     onFile: (WebDavEntry) -> Unit,
     onPlayAll: () -> Unit,
+    onShuffle: () -> Unit,
     onRetry: () -> Unit
 ) {
     val audio = entries.filter { !it.isDirectory && MusicWebDav.isAudio(it.name) }
     val folders = entries.count { it.isDirectory }
     Column(modifier) {
-    Row(
+    MusicNamed { Row(
         Modifier.fillMaxWidth().padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -369,8 +375,9 @@ private fun WebDavBrowser(
                 label = stringResource(R.string.music_play_folder),
                 onClick = onPlayAll
             )
+            if (audio.size > 1) MusicShuffleButton(onShuffle)
         }
-    }
+    } }
     Spacer(Modifier.height(12.dp))
     val listState = rememberLazyListState()
     when {

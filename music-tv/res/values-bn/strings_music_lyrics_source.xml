@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">লিরিক্স: %1$s</string>
+    <string name="music_lyrics_try_another">অন্য উৎস চেষ্টা করুন</string>
+    <string name="music_lyrics_captions">YouTube ক্যাপশন</string>
+    <string name="music_clean_view">পরিচ্ছন্ন ভিউ</string>
+</resources>

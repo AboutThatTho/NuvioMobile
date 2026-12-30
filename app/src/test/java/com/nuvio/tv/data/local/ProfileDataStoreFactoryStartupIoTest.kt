@@ -7,9 +7,14 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verifySequence
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -17,6 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.util.concurrent.CountDownLatch
 
 class ProfileDataStoreFactoryStartupIoTest {
     @get:Rule val folder = TemporaryFolder()
@@ -91,13 +97,32 @@ class ProfileDataStoreFactoryStartupIoTest {
     }
 
     @Test
+    fun `settings are read and saved while the shared threads are all stuck`() = withFactory { factory ->
+        val release = CountDownLatch(1)
+        val stuck = List(64) { CoroutineScope(Dispatchers.IO).launch { release.await() } }
+        try {
+            val key = stringPreferencesKey("theme")
+            val read = withTimeoutOrNull(5_000) {
+                val store = factory.get(2, "stuck")
+                store.edit { it[key] = "amoled" }
+                store.data.first()[key]
+            }
+            assertEquals("amoled", read)
+        } finally {
+            release.countDown()
+            stuck.joinAll()
+        }
+    }
+
+    @Test
     fun `sign out removes profile backups and interrupted copies but retains standalone stores`() = withFactory { factory ->
         val dir = File(folder.root, "datastore").apply { mkdirs() }
         val store = factory.get(2, "library")
         val key = stringPreferencesKey("test")
         store.edit { it[key] = "before" }
         val retained = listOf("debug_settings.preferences_pb", "debug_settings.preferences_pb.bak",
-            "debug_settings.preferences_pb.bak.tmp", "other.tmp")
+            "debug_settings.preferences_pb.bak.tmp", "other.tmp",
+            "live_tv.preferences_pb", "live_tv.preferences_pb.bak", "live_tv_device.preferences_pb")
         val removed = listOf("library.preferences_pb", "library.preferences_pb.bak",
             "library.preferences_pb.bak.tmp", "library_p3.preferences_pb.bak.tmp")
         (retained + removed).forEach { File(dir, it).writeText("existing") }

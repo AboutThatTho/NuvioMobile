@@ -4,6 +4,7 @@ import androidx.media3.common.MimeTypes
 import androidx.media3.ui.AspectRatioFrameLayout
 import com.nuvio.tv.core.streams.CompiledStreamBadgeFilter
 import com.nuvio.tv.core.streams.StreamBadgePlacement
+import com.nuvio.tv.data.local.AudioTranscodingMode
 import com.nuvio.tv.data.local.FrameRateMatchingMode
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.LibassRenderType
@@ -13,6 +14,7 @@ import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import com.nuvio.tv.data.repository.SkipInterval
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.MetaCastMember
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Subtitle
@@ -122,19 +124,18 @@ data class PlayerUiState(
     val isCenterMixAvailable: Boolean = false,
     val nightMode: NightMode = NightMode.OFF,
     val isNightModeAvailable: Boolean = false,
+    val audioTranscodingMode: AudioTranscodingMode = AudioTranscodingMode.OFF,
+    val isAudioTranscodingAvailable: Boolean = false,
+    val isEac3TranscodingAvailable: Boolean = false,
     val showAudioOverlay: Boolean = false,
     val showQualityOverlay: Boolean = false,
     val showYouTubePanel: Boolean = false,
-    /** The panel was opened for recommendations (Down) rather than the action list. */
-    val youTubePanelStartWithRecommendations: Boolean = false,
     /** The panel was opened by the player's Comments button. */
     val youTubePanelStartWithComments: Boolean = false,
     /** The panel was opened by the player's Save to playlist button. */
     val youTubePanelStartWithPlaylists: Boolean = false,
     /** The panel was opened by the player's Description button. */
     val youTubePanelStartWithDescription: Boolean = false,
-    /** 0 = video full screen, 1 = recommendations fill the screen and the video is scrolled away. */
-    val youTubeScrollFraction: Float = 0f,
     val showSubtitleOverlay: Boolean = false,
     val showSubtitleStylePanel: Boolean = false,
     val subtitleSyncPanel: SubtitleSyncPanelState? = null,
@@ -178,6 +179,7 @@ data class PlayerUiState(
     val episodesAvailableSeasons: List<Int> = emptyList(),
     val episodesSelectedSeason: Int? = null,
     val episodes: List<Video> = emptyList(),
+    val contentId: String? = null,
     val currentSeason: Int? = null,
     val currentEpisode: Int? = null,
     val currentVideoId: String? = null,
@@ -211,6 +213,7 @@ data class PlayerUiState(
     val sourceAllStreams: List<Stream> = emptyList(),
     val sourceSelectedAddonFilter: String? = null, // null means "All"
     val sourceFilteredStreams: List<Stream> = emptyList(),
+    val sourceListChoice: com.nuvio.tv.core.player.StreamListChoice = com.nuvio.tv.core.player.StreamListChoice(),
     val sourceAvailableAddons: List<String> = emptyList(),
     val sourceChips: List<SourceChipItem> = emptyList(),
     val showFileSizeBadges: Boolean = true,
@@ -282,7 +285,9 @@ data class PlayerUiState(
     // When true, suppress all torrent stats text (buffer, seeds, peers, speed)
     // from loading overlay, rebuffering indicator, and corner overlay.
     val hideTorrentStats: Boolean = true,
-    val isLive: Boolean = false
+    val isLive: Boolean = false,
+    /** A live stream that can be gone back in. */
+    val liveCanGoBack: Boolean = false
 ) {
     /** Subtitle style to render with, after applying the HDR override for the current video. */
     val effectiveSubtitleStyle: SubtitleStyleSettings
@@ -341,8 +346,17 @@ data class PlaybackTimelineState(
     /** True for live windows (Live TV / live HLS), not VOD HLS. */
     val isLive: Boolean = false,
     /** Wall-clock time spent playing the current live stream. */
-    val watchedDurationMs: Long = 0L
-)
+    val watchedDurationMs: Long = 0L,
+    /** Where "now" is on a live stream; 0 when unknown. */
+    val liveEdgeMs: Long = 0L
+) {
+    /** The stream keeps enough of itself for going back to be worth it; anything that isn't live does. */
+    val canGoBack: Boolean get() = !isLive || duration >= LivePlaybackUiPolicy.GO_BACK_MIN_MS
+
+    /** How far behind "now" a live stream plays; 0 while it is as good as live. */
+    val behindLiveMs: Long
+        get() = if (isLive && liveEdgeMs > 0L) (liveEdgeMs - currentPosition).takeIf { it > LivePlaybackUiPolicy.BEHIND_LIVE_MS } ?: 0L else 0L
+}
 
 data class TrackInfo(
     val index: Int,
@@ -356,6 +370,10 @@ data class TrackInfo(
     val sampleRate: Int? = null,
     val role: TrackRole? = null
 )
+
+/** The season and number to show for what plays, in the playback order chosen for the show. */
+internal val PlayerUiState.shownEpisode: Pair<Int?, Int?>
+    get() = EpisodeOrders.shown(contentId, currentSeason, currentEpisode)
 
 enum class TrackRole { COMMENTARY, AUDIO_DESCRIPTION }
 
@@ -373,7 +391,10 @@ data class NextEpisodeInfo(
     val isOtherType: Boolean = false,
     /** Set when a mix chose this episode, possibly from another show. */
     val mixName: String? = null,
-    val showName: String? = null
+    val showName: String? = null,
+    /** The season and number to show, which a chosen playback order can change. */
+    val listSeason: Int = season,
+    val listEpisode: Int = episode
 )
 
 data class SubtitleSyncCue(
@@ -384,6 +405,8 @@ data class SubtitleSyncCue(
 
 sealed class PlayerEvent {
     data object OnPlayPause : PlayerEvent()
+    /** A live stream goes on from now. */
+    data object OnGoLive : PlayerEvent()
     data class OnSetPlaybackPaused(val paused: Boolean) : PlayerEvent()
     data object OnSeekForward : PlayerEvent()
     data object OnSeekBackward : PlayerEvent()
@@ -401,6 +424,7 @@ sealed class PlayerEvent {
     data class OnSetPersistAudioAmplification(val enabled: Boolean) : PlayerEvent()
     data class OnSetCenterMixLevelDb(val db: Int) : PlayerEvent()
     data class OnSetNightMode(val mode: NightMode) : PlayerEvent()
+    data class OnSetAudioTranscodingMode(val mode: AudioTranscodingMode) : PlayerEvent()
     data class OnSelectSubtitleTrack(val index: Int) : PlayerEvent()
     data object OnDisableSubtitles : PlayerEvent()
     data object OnToggleSubtitles : PlayerEvent()
@@ -411,11 +435,9 @@ sealed class PlayerEvent {
     data class OnSetPlaybackSpeed(val speed: Float) : PlayerEvent()
     data object OnToggleControls : PlayerEvent()
     data object OnShowAudioOverlay : PlayerEvent()
-    data object OnShowYouTubeRecommendations : PlayerEvent()
     data object OnShowYouTubeComments : PlayerEvent()
     data object OnShowYouTubePlaylists : PlayerEvent()
     data object OnShowYouTubeDescription : PlayerEvent()
-    data class OnSetYouTubeScrollFraction(val fraction: Float) : PlayerEvent()
     data object OnShowSubtitleOverlay : PlayerEvent()
     data object OnOpenSubtitleStylePanel : PlayerEvent()
     data object OnDismissSubtitleStylePanel : PlayerEvent()
@@ -513,8 +535,6 @@ enum class FrameRateSource {
     TRACK,
     PROBE
 }
-
-val PLAYBACK_SPEEDS = listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
 
 data class StreamInfoData(
     // Stream source

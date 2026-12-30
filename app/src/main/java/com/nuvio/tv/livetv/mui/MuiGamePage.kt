@@ -2,6 +2,11 @@
 
 package com.nuvio.tv.livetv.mui
 
+import androidx.compose.ui.unit.max
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.Dp
+import com.nuvio.tv.livetv.sports.displayStatus
+import com.nuvio.tv.livetv.sports.replayName
 import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.mobile.pageBackground
@@ -183,6 +188,8 @@ internal fun MuiGamePage(
     hideScores: Boolean,
     onClose: () -> Unit,
     onWatch: (ChannelMatch) -> Unit,
+    /** The game's catch-up is handed over ([SportsViewModel.watchFromStart]): Live TV only has to open and start it. */
+    onOpenCatchup: () -> Unit,
     onWatchHighlight: (ChannelMatch) -> Unit,
     /** A finished game's recording, played full screen. */
     onPlayRecording: (String) -> Unit,
@@ -217,7 +224,8 @@ internal fun MuiGamePage(
     val playlists by vm.playlists.collectAsStateWithLifecycle(initialValue = null)
     val recorded by vm.recorded.collectAsStateWithLifecycle()
 
-    DisposableEffect(ev.id) {
+    // Again when it finishes, so its replays and highlights are looked for.
+    DisposableEffect(ev.id, ev.state == GameState.POST) {
         vm.repo.openGame(ev)
         onDispose { vm.repo.closeGame(ev.id) }
     }
@@ -291,8 +299,8 @@ internal fun MuiGamePage(
     val replays = remember(vod[ev.id], vids[ev.id], settings.showHighlights, settings.showCondensed) {
         SportsVideos.merge(vod[ev.id].orEmpty(), vids[ev.id].orEmpty(), settings.showHighlights, settings.showCondensed)
     }
-    val catchups = remember(ownChannels) { if (finished) ownChannels.filter { it.catchup }.take(3) else emptyList() }
-    val recording = remember(recorded, ev.id) { if (finished) vm.recordingFor(ev, recorded) else null }
+    val catchups = remember(ownChannels, finished) { if (finished) ownChannels.filter { it.catchup }.take(3) else emptyList() }
+    val recording = remember(recorded, ev.id, finished) { if (finished) vm.recordingFor(ev, recorded) else null }
     val replayCount = catchups.size + replays.size + (if (recording != null) 1 else 0)
 
     // ---- tabs
@@ -352,19 +360,12 @@ internal fun MuiGamePage(
     val pageTop = rememberGamePageTop(listState)
     val previewReq = remember { FocusRequester() }
     val keepWindow = settings.videoWindow && hasChannels && !finished && windowInUse
-    // OK on a channel: it plays in the window, and the highlight goes up to the window so the picture is in view
-    // (OK on the window then goes full screen; Down goes back to the channels).
-    var zipUp by remember { mutableStateOf(false) }
-    LaunchedEffect(zipUp, windowInUse) {
-        if (!zipUp || !windowInUse) return@LaunchedEffect
-        listState.scrollToItem(0)
-        repeat(20) {
-            androidx.compose.runtime.withFrameNanos { }
-            if (runCatching { previewReq.requestFocus() }.getOrDefault(false)) { zipUp = false; return@LaunchedEffect }
-        }
-        zipUp = false
+    // Keep the list and remote focus on the selected channel while its preview plays.
+    // As on the classic page: tuning the channel here as well started it live first.
+    fun playFromStart(m: ChannelMatch) {
+        if (vm.watchFromStart(ev, m)) { SportsLaunch.openedFromSports(ev.id); onOpenCatchup() }
+        else LiveTvNotice.show(ctx.getString(R.string.iptv_sports_cant_replay_from_start, m.channel.name))
     }
-    LaunchedEffect(zipUp) { if (zipUp) { delay(8_000); zipUp = false } }
     val upright = rememberIsMobileView()
     com.nuvio.tv.mobile.MobileInnerPage(upright)
     MuiScale {
@@ -411,7 +412,7 @@ internal fun MuiGamePage(
                 Column {
                     MuiText(if (two) matchTitle(sides, sport) else ev.title, size = 26, strong = true, maxLines = 2)
                     val places = if (two && !hideScores) tablePlaces(st, sides) else null
-                    val detail = if (two) listOfNotNull(x?.venue, places?.let { stringResource(R.string.msp_in_the_table, it.first, it.second) }).joinToString(" · ")
+                    val detail = if (two) listOfNotNull(rememberSpread(ev, hideScores)?.words(ctx, ev.state == GameState.POST), x?.venue, places?.let { stringResource(R.string.msp_in_the_table, it.first, it.second) }).joinToString(" · ")
                         else listOfNotNull(league?.name, ev.subtitle, cornerStatus(ctx, ev, use24h, hideScores)).joinToString(" · ")
                     if (detail.isNotEmpty()) MuiText(detail, size = 17, color = Mui.Dim, modifier = Modifier.padding(top = 4.dp))
                     if (!two && !ev.about.isNullOrBlank()) MuiText(ev.about, size = 16, color = Mui.Dim, maxLines = 4, modifier = Modifier.padding(top = 6.dp))
@@ -451,7 +452,7 @@ internal fun MuiGamePage(
                         val fromStart = matches.firstOrNull { it.catchup }
                         if (fromStart != null && ev.state == GameState.LIVE) {
                             GameAction(stringResource(R.string.mui_from_the_start), false, onClick = {
-                                if (vm.watchFromStart(ev, fromStart)) { SportsLaunch.openedFromSports(ev.id); onWatch(fromStart) }
+                                playFromStart(fromStart)
                             })
                         }
                         if (!finished && two && !hideScores && !vm.repo.alertsFromFollows(ev, follows)) {
@@ -526,7 +527,6 @@ internal fun MuiGamePage(
                             SportsLaunch.openedFromSports(ev.id)
                             SportsLaunch.pickGame(ev.id, m.channel.key)
                             vm.playHere(m)
-                            zipUp = true
                         } else onWatch(m)
                     },
                 )
@@ -534,11 +534,11 @@ internal fun MuiGamePage(
                     ev = ev, catchups = catchups, replays = replays, recording = recording, use24h = use24h,
                     looking = vod[ev.id] == null || vids[ev.id] == null, vodAddons = vodAddonsAll[ev.id], suggestNuvio = suggestNuvioSports,
                     entry = if (rowsFirst) entry else null,
-                    onCatchup = { m -> if (vm.watchFromStart(ev, m)) { SportsLaunch.openedFromSports(ev.id); onWatch(m) } },
+                    onCatchup = { m -> playFromStart(m) },
                     onReplay = onWatchHighlight,
                     onRecording = onPlayRecording,
                     onOpenAddons = onOpenAddons,
-                    backKey = backReplay,
+                    backKey = backReplay, hideScores = hideScores,
                 )
                 TAB_OVERVIEW -> overviewTab(ev, x, plays, sides, sport, hideScores, use24h, lineups) { lineups = !lineups }
                 TAB_FORM -> formTab(x, sides, tableRows)
@@ -684,7 +684,7 @@ private fun GameHeader(
             MuiTeamLogo(sides[0].team, if (compact) 64.dp else 80.dp)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 when (ev.state) {
-                    GameState.LIVE -> MuiLiveTag(text = listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), ev.status).filter { !it.isNullOrBlank() }.joinToString(" · "))
+                    GameState.LIVE -> MuiLiveTag(text = listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), displayStatus(ctx, ev, hideScores)).filter { !it.isNullOrBlank() }.joinToString(" · "))
                     GameState.PRE -> MuiText(com.nuvio.tv.livetv.sports.whenLabel(ctx, ev, now, use24h, hideScores), size = 17, weight = FontWeight.SemiBold, color = Color(0xFFE6E8EC))
                     else -> MuiText(cornerStatus(ctx, ev, use24h, hideScores).uppercase(Locale.getDefault()), size = 15, strong = true, color = Color(0xFFE6E8EC))
                 }
@@ -944,6 +944,10 @@ private fun LazyListScope.channelsTab(
                 ev.state == GameState.LIVE -> stringResource(R.string.iptv_sports_not_found_yet) + stringResource(R.string.iptv_sports_know_where_on)
                 else -> stringResource(R.string.iptv_sports_not_in_guides) + stringResource(R.string.iptv_sports_know_where_on)
             }
+            if (ev.broadcasts.isNotEmpty()) {
+                MuiText(stringResource(R.string.msp_on_tv) + " · " + ev.broadcasts.joinToString(" · "),
+                    size = 16, maxLines = 2, modifier = Modifier.padding(bottom = 6.dp))
+            }
             MuiText(text.trim(), size = 16, color = Mui.Dim, maxLines = 4)
         }
         return
@@ -1048,6 +1052,7 @@ private fun LazyListScope.replaysTab(
     onRecording: (String) -> Unit,
     onOpenAddons: () -> Unit,
     backKey: String? = null,
+    hideScores: Boolean = false,
 ) {
     item(key = "rp:head") { SectionHead(stringResource(R.string.msp_watch_it_again)) }
     // Back from one of the replays: the page's first highlight goes on that one instead of the first row.
@@ -1071,7 +1076,8 @@ private fun LazyListScope.replaysTab(
                 VideoKind.CONDENSED, VideoKind.CONDENSED_GAME -> stringResource(R.string.msp_condensed) to stringResource(R.string.msp_tag_condensed)
                 VideoKind.RECAP -> stringResource(R.string.msp_recap) to stringResource(R.string.msp_tag_recap)
                 VideoKind.HIGHLIGHTS -> stringResource(R.string.msp_highlights) to stringResource(R.string.msp_tag_highlights)
-                VideoKind.PLAY -> m.channel.name to stringResource(R.string.msp_tag_play)
+                // A single play is named after what happened in it ("Kane's winner").
+                VideoKind.PLAY -> replayName(m, hideScores) to stringResource(R.string.msp_tag_play)
                 null -> m.channel.name to null
             }
             val sub = listOfNotNull(v?.from?.takeIf { it.isNotBlank() }, v?.clock).joinToString(" · ").ifBlank { m.channel.sourceName }
@@ -1156,13 +1162,15 @@ private fun LazyListScope.overviewTab(
             ReadBlock {
                 SectionHead(stringResource(R.string.msp_whats_happened))
                 Spacer(Modifier.height(6.dp))
-                moments.asReversed().forEach { m -> MomentLine(m, if (m.home == null) null else (if (m.home) ev.home?.team else ev.away?.team)) }
+                val times = playTimeColumn(moments.map { it.clock })
+                moments.asReversed().forEach { m -> MomentLine(m, times, if (m.home == null) null else (if (m.home) ev.home?.team else ev.away?.team)) }
             }
         }
         !hideScores && x != null && x.incidents.isNotEmpty() -> item(key = "ov:incidents") {
             ReadBlock {
                 SectionHead(stringResource(R.string.msp_whats_happened))
                 Spacer(Modifier.height(6.dp))
+                val times = playTimeColumn(x.incidents.map { it.clock })
                 x.incidents.asReversed().forEach { i ->
                     val team = sides.firstOrNull { it.team.id == i.teamId }?.team
                     val badge = when (i.kind) {
@@ -1172,7 +1180,7 @@ private fun LazyListScope.overviewTab(
                         MatchIncidentKind.TACTICAL_CHANGE -> stringResource(R.string.iptv_sports_badge_tac)
                         else -> null
                     }
-                    EventLine(i.clock, badge, i.kind == MatchIncidentKind.SCORE, cardColor(i.kind), listOfNotNull(i.text, team?.name ?: i.teamAbbr).joinToString(" · "),
+                    EventLine(i.clock, times, badge, i.kind == MatchIncidentKind.SCORE, cardColor(i.kind), listOfNotNull(i.text, team?.name ?: i.teamAbbr).joinToString(" · "),
                         if (i.awayScore != null && i.homeScore != null) "${i.awayScore}–${i.homeScore}" else null)
                 }
             }
@@ -1181,6 +1189,7 @@ private fun LazyListScope.overviewTab(
             ReadBlock {
                 SectionHead(stringResource(R.string.msp_whats_happened))
                 Spacer(Modifier.height(6.dp))
+                val times = playTimeColumn(plays.map { it.clock })
                 plays.asReversed().forEach { p ->
                     val text = when (p.textCode) {
                         "goal" -> stringResource(R.string.iptv_sports_moment_goal)
@@ -1188,7 +1197,7 @@ private fun LazyListScope.overviewTab(
                         else -> p.text
                     } + (p.assist?.let { " " + stringResource(R.string.iptv_sports_moment_assist, it) } ?: "") +
                         (if (p.unassisted) " " + stringResource(R.string.iptv_sports_moment_unassisted) else "")
-                    EventLine(p.clock, p.teamAbbr, false, null, text, if (p.awayScore != null && p.homeScore != null) "${p.awayScore}–${p.homeScore}" else null)
+                    EventLine(p.clock, times, p.teamAbbr, false, null, text, if (p.awayScore != null && p.homeScore != null) "${p.awayScore}–${p.homeScore}" else null)
                 }
             }
         }
@@ -1266,7 +1275,7 @@ private fun LazyListScope.overviewTab(
 }
 
 @Composable
-private fun MomentLine(m: GameMoment, team: TeamInfo?) {
+private fun MomentLine(m: GameMoment, times: Dp, team: TeamInfo?) {
     if (m.kind == MomentKind.BREAK) {
         val text = when (m.breakCode) {
             "halftime" -> stringResource(R.string.iptv_sports_break_halftime)
@@ -1298,7 +1307,7 @@ private fun MomentLine(m: GameMoment, team: TeamInfo?) {
         m.offPlayer?.let { stringResource(R.string.iptv_sports_moment_off, it) },
         m.detail,
     )
-    EventLine(m.clock, badge, m.kind == MomentKind.GOAL, card, (listOf(title) + detail + listOfNotNull(team?.name)).joinToString(" · "), null)
+    EventLine(m.clock, times, badge, m.kind == MomentKind.GOAL, card, (listOf(title) + detail + listOfNotNull(team?.name)).joinToString(" · "), null)
 }
 
 private fun cardColor(k: MatchIncidentKind): Color? = when (k) {
@@ -1308,11 +1317,29 @@ private fun cardColor(k: MatchIncidentKind): Color? = when (k) {
     else -> null
 }
 
+private const val PLAY_TIME_SIZE = 15
+
+/** The width of the time column in a list of what happened: every time whole ("2nd · 10:02"), and the texts after it in line. */
+@Composable
+private fun playTimeColumn(times: List<String>): Dp {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer(cacheSize = 0)
+    val style = androidx.compose.material3.LocalTextStyle.current.copy(fontSize = PLAY_TIME_SIZE.sp)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
+    return remember(times, style, density, direction) {
+        val widest = times.distinct().maxOfOrNull { measurer.measure(it, style, maxLines = 1, layoutDirection = direction, density = density).size.width } ?: 0
+        playTimeColumnWidth(with(density) { widest.toDp() })
+    }
+}
+
+/** 62 dp is enough for "67'"; longer times get their own width and a gap. Past 150 dp a time ends in "…" rather than squeeze the text. */
+internal fun playTimeColumnWidth(widest: Dp): Dp = (widest + 14.dp).coerceIn(62.dp, 150.dp)
+
 /** "63'  GOAL  Saka · Arsenal": the minute, a badge (or a card), what happened, and the score then. */
 @Composable
-private fun EventLine(clock: String, badge: String?, goal: Boolean, card: Color?, text: String, score: String?) {
+private fun EventLine(clock: String, times: Dp, badge: String?, goal: Boolean, card: Color?, text: String, score: String?) {
     Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-        MuiText(clock, size = 15, color = Color(0xFFC9CCD6), modifier = Modifier.width(62.dp))
+        MuiText(clock, size = PLAY_TIME_SIZE, color = Color(0xFFC9CCD6), modifier = Modifier.width(times))
         Box(Modifier.width(64.dp), contentAlignment = Alignment.CenterStart) {
             when {
                 card != null -> Box(Modifier.padding(start = 4.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(card))

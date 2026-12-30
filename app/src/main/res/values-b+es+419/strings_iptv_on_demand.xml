@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Guardando en %1$s</string>
     <string name="iptv_od_saving_to_free">Guardando en %1$s · %2$s libres</string>
     <string name="iptv_od_choose_dl_folder">Elegir carpeta de descargas</string>
-    <string name="iptv_od_no_downloads">Aún no hay descargas</string>
     <string name="iptv_od_no_downloads_folder">Elige una carpeta de descargas y luego descarga películas y episodios desde On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Las películas y episodios que descargues desde On Demand aparecen aquí.</string>
     <string name="iptv_od_more_waiting">En cola: %1$d</string>
@@ -103,11 +102,11 @@
     <string name="iptv_od_dl_folder">Carpeta de descargas</string>
     <string name="iptv_od_dl_folder_hint">Elige dónde guardar las nuevas películas y episodios.</string>
     <string name="iptv_od_choose_folder">Elegir carpeta</string>
-    <string name="iptv_od_use_browse">Usa «Explorar unidades» en este televisor.</string>
-    <string name="iptv_od_no_picker">Este televisor no ofrece un selector de carpetas.</string>
+    <string name="iptv_od_use_browse">Usa «Explorar unidades» en este dispositivo.</string>
+    <string name="iptv_od_no_picker">Este dispositivo no ofrece un selector de carpetas.</string>
     <string name="iptv_od_browse_drives">Explorar unidades</string>
     <string name="iptv_od_browse_drives_hint">Almacenamiento interno, tarjeta SD o unidad USB</string>
-    <string name="iptv_od_no_file_settings">Este televisor no abrió los configuración de acceso a archivos.</string>
+    <string name="iptv_od_no_file_settings">Este dispositivo no abrió los configuración de acceso a archivos.</string>
     <string name="iptv_od_err_choose_episode">Elige un episodio para descargar.</string>
     <string name="iptv_od_err_episode_playlist">Elige un episodio de esta playlist.</string>
     <string name="iptv_od_err_choose_folder">Elige primero una carpeta de descargas.</string>

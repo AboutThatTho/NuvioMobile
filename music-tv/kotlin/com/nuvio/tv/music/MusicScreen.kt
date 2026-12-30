@@ -6,6 +6,30 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.material.icons.filled.ExpandMore
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioChoice
+import com.nuvio.tv.ui.components.MenuButton
+import androidx.compose.material.icons.filled.MusicNote
+import com.nuvio.tv.mobile.AppMark
+import com.nuvio.tv.mobile.AppBarLook
+import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.mobile.rememberAppBarOn
+import com.nuvio.tv.mobile.AppPage
+import com.nuvio.tv.mobile.AppBarPages
+import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.LibraryMusic
+import com.nuvio.tv.mobile.LocalStatusBarRoom
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 import com.nuvio.tv.ui.components.pageBackground
@@ -28,6 +52,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -67,6 +92,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
+import com.nuvio.tv.ui.components.MenuBar
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -78,12 +108,16 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseType
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.PhoneTvLink
+import com.nuvio.tv.mobile.PhoneTvPages
 import com.nuvio.tv.core.util.KnownText
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.livetv.mui.muiNavPillInset
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.rememberTvParty
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioTab
@@ -95,7 +129,7 @@ import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
 import com.nuvio.tv.LocalSidebarExpanded
-import com.nuvio.tv.youtube.tabStripEdgeFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.youtube.NuTubeSearchSuggestions
@@ -130,6 +164,8 @@ fun MusicScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showNowPlaying by remember { mutableStateOf(false) }
+    /** Something was started: its player opens, unless a TV this phone is connected to plays it. */
+    fun played() { if (!PhoneTvLink.state.value.connected) showNowPlaying = true }
     var showSettings by remember { mutableStateOf(false) }
     var showParty by remember { mutableStateOf(false) }
     var showWebDav by remember { mutableStateOf(false) }
@@ -144,7 +180,7 @@ fun MusicScreen(
     var lastAccountKey by rememberSaveable { mutableStateOf<String?>(null) }
     var openPlaylistId by rememberSaveable { mutableStateOf<String?>(null) }
     var cardPage by rememberSaveable { mutableStateOf<MusicCardPage?>(null) }
-    val pageCard = remember { FocusRequester() }
+    val places = rememberMusicPagePlaces()
     val hero = remember { MusicHeroState() }
     val pageArt = remember { MusicPageArt() }
     val topNavFocus = remember { FocusRequester() }
@@ -170,8 +206,7 @@ fun MusicScreen(
     }
 
 
-    // Leaving Nuvio for the TV launcher (or another app) must not leave audio running.
-    // Pause instead of stop so the queue and position survive for the next visit.
+    // Whether it plays on without Nuvio on screen is decided in MediaAccess; the queue and position are kept either way.
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -217,11 +252,12 @@ fun MusicScreen(
     val connectSpotify = rememberSpotifySignIn { showIntegrations = true }
     val spotify by MusicSpotify.state.collectAsState()
     LaunchedEffect(Unit) { MusicSpotify.refresh(context) }
+    LaunchedEffect(state.tab) { if (state.tab == MusicTab.LIBRARY) MusicSpotify.refresh(context, olderThanMs = MusicSpotifyStore.LIBRARY_FRESH_MS) }
 
     fun play(items: List<Song>, index: Int) {
         if (items.isEmpty()) return
         viewModel.play(items, index.coerceIn(0, items.lastIndex))
-        showNowPlaying = true
+        played()
     }
 
     fun openShelfItem(shelf: HomeShelf, index: Int) {
@@ -251,7 +287,7 @@ fun MusicScreen(
             )
         } else if (item.videoId != null) {
             viewModel.playShelfItem(shelf, index)
-            showNowPlaying = true
+            played()
         } else {
             item.browseId?.let { id ->
                 viewModel.openDetail(
@@ -318,6 +354,12 @@ fun MusicScreen(
             }
         }
         launch {
+            MusicLaunch.party.collect { asked ->
+                if (asked) { showNowPlaying = false; showParty = true }
+                MusicLaunch.party.value = false
+            }
+        }
+        launch {
             MusicLaunch.search.collect { words ->
                 if (words == null) return@collect
                 MusicLaunch.search.value = null
@@ -332,6 +374,18 @@ fun MusicScreen(
         }
     }
 
+    // On a phone the tabs and Search are in the bar at the bottom.
+    val inBar = rememberAppBarOn()
+    if (inBar) {
+        MusicBarPages(state.tab, searching = search.expanded || state.tab == MusicTab.SEARCH) { place ->
+            val tab = MusicBarTabs[place].first
+            if (tab != MusicTab.SEARCH) { search.collapse(); selectTab(tab) } else {
+                if (showIntegrations || showSources || showWebDav || showNavidrome || showEmby) selectTab(state.tab) // These have no line for the box
+                search.open()
+            }
+        }
+    }
+
     val musicOverlayOpen = showNowPlaying || state.detail.open ||
         state.explore.selected != null || openPlaylistId != null || cardPage != null ||
         showSettings || showParty || showWebDav ||
@@ -341,10 +395,19 @@ fun MusicScreen(
     // Without this, tapping a tab (which does not move focus) or closing Integrations leaves
     // the remote with no focused control, and the next D-pad press lands somewhere random.
     // The Search page has no tab: its results start on the picked filter, its moods on the magnifier.
-    LaunchedEffect(state.tab, musicOverlayOpen, state.search.query) {
+    // Back from a page goes to the card it was opened from instead ([MusicPagePlaces]).
+    val pages = listOfNotNull("tab ${state.tab}", state.explore.selected?.let { "mood ${it.browseId} ${it.title}" }, cardPage?.name, openPlaylist?.id) +
+        viewModel.openDetails().takeIf { state.detail.open }.orEmpty()
+    var anchored by remember { mutableStateOf<Any?>(null) }
+    LaunchedEffect(pages, musicOverlayOpen, state.search.query) {
+        if (places.update(pages) && places.goBack()) return@LaunchedEffect
         if (!musicOverlayOpen) {
             kotlinx.coroutines.delay(300)
-            when {
+            val here = state.tab to state.search.query
+            // Now Playing closed: the highlight is still where it was.
+            val stays = anchored == here && cameFrom == null && places.highlighted()
+            anchored = here
+            if (!stays) when {
                 cameFrom != null -> cameFrom
                 state.tab != MusicTab.SEARCH -> topNavFocus
                 state.search.submitted -> searchFilterFocus
@@ -360,7 +423,7 @@ fun MusicScreen(
     ) {
         when {
             showNowPlaying -> showNowPlaying = false
-            state.detail.open -> viewModel.closeDetail()
+            state.detail.open -> viewModel.backFromDetail()
             openPlaylistId != null -> openPlaylistId = null
             cardPage != null -> cardPage = null
             else -> viewModel.closeMood()
@@ -378,9 +441,11 @@ fun MusicScreen(
     }
 
     val likedSongs = remember(liked) { liked.map { it.toSong() } }
-    if (showSettings) {
-        // Its own window, dropping down from the ⚙ that opened it: the top bar's, or Now Playing's.
+    // Drawn by the page whose buttons it closes round: the top bar's, or Now Playing's.
+    val upright = rememberIsMobileView()
+    val quickSettings: @Composable (MenuBar) -> Unit = { bar ->
         MusicSettingsScreen(
+            bar = bar,
             onClose = { showSettings = false },
             // Integrations (Last.fm, music sources, your own server) live in ⚙ now, not in the tab row.
             onOpenIntegrations = {
@@ -389,7 +454,14 @@ fun MusicScreen(
                 showWebDav = false
                 showNavidrome = false
                 showEmby = false
-            }
+            },
+            first = if (upright) { {
+                MusicPartyAndAccount(
+                    party.running, account.accountName,
+                    onOpenParty = { showSettings = false; showNowPlaying = false; showParty = true },
+                    onOpenAccount = { showSettings = false; showNowPlaying = false; showAccount = true }
+                )
+            } } else null
         )
     }
 
@@ -398,7 +470,9 @@ fun MusicScreen(
         MusicHeroBackdrop(hero)
         MusicPageBackdrop(pageArt)
         Column(Modifier.fillMaxSize()) {
-            MusicTopNavigation(
+            // Upright, these pages have only their own name and Back at the top.
+            val servicePage = showIntegrations || showSources || showWebDav || showNavidrome || showEmby
+            if (!(servicePage && rememberIsMobileView())) MusicTopNavigation(
                 selectedTab = state.tab,
                 onTabSelected = ::selectTab,
                 playback = playback,
@@ -410,6 +484,7 @@ fun MusicScreen(
                 onOpenAccount = { cameFrom = barButtons.account; showSettings = false; showAccount = true },
                 onOpenSettings = { cameFrom = barButtons.settings; showSettings = !showSettings },
                 onOpenParty = { cameFrom = barButtons.party; showSettings = false; showParty = true },
+                settings = quickSettings.takeIf { showSettings && !showNowPlaying },
                 onOpenNuvioMenu = { openNuvioSidebar() },
                 barButtons = barButtons,
                 initialFocus = topNavFocus,
@@ -418,14 +493,16 @@ fun MusicScreen(
                 onSuggest = viewModel::suggestSearch,
                 onSearch = ::searchFor,
                 onClearSearches = viewModel::clearSearchHistory,
+                onBack = pageArt.back,
                 pageTitle = if (state.tab != MusicTab.SEARCH) null else state.search.query.ifEmpty { stringResource(R.string.music_home_find_mood) },
-                downTarget = if (searchFiltersShown) searchFilterFocus else null
+                downTarget = if (searchFiltersShown) searchFilterFocus else null,
+                inBar = inBar
             )
             if (playback.error != null && playback.song == null) {
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 26.dp)
+                        .padding(horizontal = musicEdge())
                         .clip(RoundedCornerShape(10.dp))
                         .background(MusicPalette.error.copy(alpha = 0.2f))
                         .padding(horizontal = 16.dp, vertical = 10.dp)
@@ -437,8 +514,8 @@ fun MusicScreen(
                     )
                 }
             }
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                when {
+            Box(Modifier.weight(1f).fillMaxWidth().musicPageEdges { (state.tab != MusicTab.SEARCH && topNavFocus.tryRequestFocus()) || search.iconFocus.tryRequestFocus() }) {
+                if (servicePage) when {
                     showWebDav -> MusicWebDavScreen(
                         onClose = {
                             showWebDav = false
@@ -448,7 +525,7 @@ fun MusicScreen(
                             showWebDav = false
                             showIntegrations = false
                             MusicPlayer.playQueue(songs, index)
-                            showNowPlaying = true
+                            played()
                         }
                     )
                     showNavidrome -> MusicNavidromeScreen(
@@ -460,7 +537,7 @@ fun MusicScreen(
                             showNavidrome = false
                             showIntegrations = false
                             MusicPlayer.playQueue(songs, index)
-                            showNowPlaying = true
+                            played()
                         }
                     )
                     showEmby -> MusicEmbyScreen(
@@ -472,7 +549,7 @@ fun MusicScreen(
                             showEmby = false
                             showIntegrations = false
                             MusicPlayer.playQueue(songs, index)
-                            showNowPlaying = true
+                            played()
                         }
                     )
                     showSources -> MusicSourcesScreen(
@@ -481,7 +558,7 @@ fun MusicScreen(
                             showIntegrations = true
                         }
                     )
-                    showIntegrations -> MusicIntegrationsScreen(
+                    else -> MusicIntegrationsScreen(
                         onClose = { showIntegrations = false },
                         onOpenWebDav = {
                             showIntegrations = false
@@ -500,14 +577,15 @@ fun MusicScreen(
                             showSources = true
                         }
                     )
+                } else places.Show(pages.last()) { when {
                     state.detail.open -> MusicDetailScreen(
                         state = state.detail,
-                        onBack = viewModel::closeDetail,
+                        onBack = viewModel::backFromDetail,
                         onPlay = { index ->
-                            viewModel.playDetail(index) { showNowPlaying = true }
+                            viewModel.playDetail(index) { played() }
                         },
                         onShuffle = {
-                            viewModel.shuffleDetail { showNowPlaying = true }
+                            viewModel.shuffleDetail { played() }
                         },
                         pageArt = pageArt,
                         onRetry = {
@@ -521,7 +599,8 @@ fun MusicScreen(
                             )
                         },
                         onShelfItemClick = ::openShelfItem,
-                        onLoadMore = viewModel::loadMoreDetail
+                        onLoadMore = viewModel::loadMoreDetail,
+                        onOpenFull = viewModel::openFullPage
                     )
                     // A mood opened from Home or the Search tab, over whichever it was.
                     state.explore.selected != null -> MusicMoodScreen(
@@ -529,6 +608,23 @@ fun MusicScreen(
                         onBack = viewModel::closeMood,
                         onRetry = { state.explore.selected?.let(viewModel::openMood) },
                         onShelfItemClick = ::openShelfItem
+                    )
+                    openPlaylist != null -> MusicLocalPlaylistScreen(
+                        playlist = openPlaylist,
+                        onBack = { openPlaylistId = null },
+                        onPlay = { index -> play(openPlaylist.songs.map { it.toSong() }, index) },
+                        onShuffle = { play(openPlaylist.songs.map { it.toSong() }.shuffled(), 0) },
+                        pageArt = pageArt,
+                        onDelete = {
+                            MusicLibrary.deletePlaylist(openPlaylist.id)
+                            openPlaylistId = null
+                        }
+                    )
+                    cardPage == MusicCardPage.HISTORY -> MusicHistoryScreen(
+                        recents = recents.map { it.toSong() },
+                        onBack = { cardPage = null },
+                        onPlay = { songs, index -> play(songs, index) },
+                        pageArt = pageArt
                     )
                     cardPage == MusicCardPage.LIKED -> MusicLikedSongsScreen(
                         liked = likedSongs,
@@ -569,13 +665,10 @@ fun MusicScreen(
                         spotifyPlaylists = spotify.playlists,
                         onOpenSpotifyPlaylist = ::openSpotify,
                         likedCount = remember(likedSongs, state.accountLibrary.liked) { allLiked(likedSongs, state.accountLibrary.liked).size },
-                        onOpenLiked = { cameFrom = pageCard; cardPage = MusicCardPage.LIKED },
-                        likedFocus = pageCard,
+                        onOpenLiked = { cardPage = MusicCardPage.LIKED },
                         onOpenPin = { pin ->
-                            if (pin.kind == MusicHomePin.KIND_PLAYLIST) {
-                                openPlaylistId = pin.id
-                                viewModel.selectTab(MusicTab.LIBRARY)
-                            } else viewModel.openDetail(
+                            if (pin.kind == MusicHomePin.KIND_PLAYLIST) openPlaylistId = pin.id
+                            else viewModel.openDetail(
                                 browseId = pin.id,
                                 title = pin.title,
                                 subtitle = pin.subtitle,
@@ -588,10 +681,7 @@ fun MusicScreen(
                         homeRows = homeRows,
                         onPlayCurated = { songs, index -> play(songs, index) },
                         onOpenMix = { mix -> viewModel.openMix(mix, KnownText.of(context, mix.name)) },
-                        onOpenLocalPlaylist = { playlist ->
-                            openPlaylistId = playlist.id
-                            viewModel.selectTab(MusicTab.LIBRARY)
-                        },
+                        onOpenLocalPlaylist = { playlist -> openPlaylistId = playlist.id },
                         onOpenAccountPlaylist = { playlist ->
                             viewModel.openDetail(
                                 browseId = "account:playlist:${playlist.id}",
@@ -603,11 +693,12 @@ fun MusicScreen(
                         }
                     )
                     state.tab == MusicTab.DISCOVER -> MusicDiscoverScreen(
-                        onOpenNew = { cameFrom = pageCard; cardPage = MusicCardPage.NEW },
-                        newFocus = pageCard,
+                        onOpenNew = { cardPage = MusicCardPage.NEW },
                         newCover = state.explore.releases.firstNotNullOfOrNull { it.items.firstOrNull()?.thumbnailUrl },
                         curation = state.home.curation,
                         loading = state.home.curationLoading,
+                        failed = state.home.curationFailed,
+                        onRetry = viewModel::retryDiscover,
                         onOpenMix = { mix -> viewModel.openMix(mix, KnownText.of(context, mix.name)) },
                         onOpenRelease = { release ->
                             viewModel.openDetail(
@@ -628,20 +719,6 @@ fun MusicScreen(
                             )
                         }
                     )
-                    state.tab == MusicTab.LIBRARY && openPlaylist != null ->
-                        MusicLocalPlaylistScreen(
-                            playlist = openPlaylist,
-                            onBack = { openPlaylistId = null },
-                            onPlay = { index ->
-                                play(openPlaylist.songs.map { it.toSong() }, index)
-                            },
-                            onShuffle = { play(openPlaylist.songs.map { it.toSong() }.shuffled(), 0) },
-                            pageArt = pageArt,
-                            onDelete = {
-                                MusicLibrary.deletePlaylist(openPlaylist.id)
-                                openPlaylistId = null
-                            }
-                        )
                     state.tab == MusicTab.LIBRARY -> MusicLibraryScreen(
                         liked = likedSongs,
                         recents = recents.map { it.toSong() },
@@ -667,16 +744,19 @@ fun MusicScreen(
                             openPlaylistId = created.id
                         },
                         onOpenPlaylist = { playlist -> openPlaylistId = playlist.id },
-                        onOpenAlbum = { song -> viewModel.openAlbum(song) },
+                        onOpenGroup = { group ->
+                            viewModel.openDetail(group.pageId, group.name, if (group.type == BrowseType.ALBUM) group.artist else "", group.picture, group.type)
+                        },
                         onOpenArtist = { song -> viewModel.openArtist(song) },
                         onOpenLocal = { selectTab(MusicTab.LOCAL) },
                         onPlay = { songs, index -> play(songs, index) },
-                        pageArt = pageArt,
+                        onOpenLiked = { cardPage = MusicCardPage.LIKED },
+                        onOpenHistory = { cardPage = MusicCardPage.HISTORY },
                     )
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
                     )
-                    state.tab == MusicTab.RADIO -> RadioTab(onPlayed = { showNowPlaying = true })
+                    state.tab == MusicTab.RADIO -> RadioTab(onPlayed = { played() })
                     !state.search.submitted -> MusicMoodBrowser(state.explore.sections, viewModel::openMood)
                     else -> MusicSearchScreen(
                         state = state.search,
@@ -700,13 +780,16 @@ fun MusicScreen(
                             )
                         },
                         onLoadMore = viewModel::loadMoreSearch,
-                        onStationPlayed = { showNowPlaying = true },
+                        onStationPlayed = { played() },
                         filterFocus = searchFilterFocus,
                         searchFocus = search.iconFocus,
                         onFiltersShown = { searchFiltersShown = it }
                     )
-                }
+                } }
             }
+            if (playback.song != null && rememberIsMobileView()) MusicMiniPlayer(
+                playback, onOpen = { showSettings = false; showNowPlaying = true }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) }
+            )
         }
       }
     }
@@ -736,6 +819,7 @@ fun MusicScreen(
                 panels = panels,
                 onClose = { showNowPlaying = false },
                 onOpenSettings = { showSettings = !showSettings },
+                settings = quickSettings.takeIf { showSettings },
                 onOpenMusicVideo = { video, startPositionMs ->
                     MusicVideoSession.begin(video, startPositionMs)
                     showNowPlaying = false
@@ -774,6 +858,7 @@ fun MusicScreen(
                 account = account,
                 onClose = { showAccount = false },
                 onSignIn = { accountViewModel.startSignIn() },
+                onCheckSignIn = accountViewModel::checkSignIn,
                 onCancelSignIn = { accountViewModel.cancelSignIn() },
                 onSelectAccount = { id ->
                     accountViewModel.selectAccount(id) { viewModel.reloadForAccount() }
@@ -802,17 +887,20 @@ internal fun MusicTextTheme(content: @Composable () -> Unit) {
         LocalDensity provides Density(
             density = density.density * MUSIC_UI_SCALE * ModernPrefs.sizeFactor,
             fontScale = density.fontScale
-        )
+        ),
+        com.nuvio.tv.mobile.touchSizeAt(Density(density.density * MUSIC_UI_SCALE * ModernPrefs.sizeFactor))
     ) {
         content()
     }
 }
 
 /** A page opened from a card of a tab, which it goes back to: Liked Songs from Home, New from Discover. */
-private enum class MusicCardPage { LIKED, NEW }
+private enum class MusicCardPage { LIKED, HISTORY, NEW }
 
 internal class NowPlayingPanels {
     var showPlaylistPicker by mutableStateOf(false)
+    /** Upright: what takes the artwork's place. */
+    var inPlaceOfArt by mutableStateOf<NowPlayingTab?>(null)
     var lyricsExpanded by mutableStateOf(false)
 }
 
@@ -831,6 +919,7 @@ internal fun MusicNowPlayingDialog(
             when {
                 panels.showPlaylistPicker -> panels.showPlaylistPicker = false
                 panels.lyricsExpanded -> panels.lyricsExpanded = false
+                panels.inPlaceOfArt != null -> panels.inPlaceOfArt = null
                 else -> onClose()
             }
         }
@@ -857,9 +946,14 @@ private fun MusicOverlayDialog(
     ) {
         // Remote presses here count as activity; Now playing also keeps the screen saver away while open.
         com.nuvio.tv.ui.screens.ambient.AmbientWatchingWindow(watching = holdScreenSaver)
-        MusicTextTheme {
-            Box(Modifier.fillMaxSize()) {
-                content()
+        // On a phone or tablet, held either way, the clock (and upright the camera's hole) is at the top: the page's background goes behind them, the rest stays clear.
+        val top = if (rememberIsMobileView() || rememberIsPhoneDevice()) WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top) else WindowInsets(0)
+        val room = rememberUpdatedState(top.getTop(LocalDensity.current))
+        CompositionLocalProvider(LocalStatusBarRoom provides remember { { room.value } }) {
+            MusicTextTheme {
+                Box(Modifier.fillMaxSize().windowInsetsPadding(top)) {
+                    content()
+                }
             }
         }
     }
@@ -871,6 +965,24 @@ private val MusicTopTabs = listOf(
     MusicTab.LIBRARY to R.string.music_tab_library,
     MusicTab.LOCAL to R.string.music_tab_local,
     MusicTab.RADIO to R.string.radio_nav_label,
+)
+
+/** Puts Music's pages in a phone's bar, with a music note on Home and Search. */
+@Composable
+internal fun MusicBarPages(open: MusicTab, searching: Boolean, onOpen: (Int) -> Unit) =
+    AppBarPages(Screen.Music.route, AppBarLook(Icons.Default.MusicNote, MusicPalette.Bar), MusicBarTabs.map { (tab, icon) ->
+        val mark = when (tab) { MusicTab.HOME -> AppMark.CORNER; MusicTab.SEARCH -> AppMark.LENS; else -> null }
+        AppPage(stringResource(tab.titleRes), icon, if (tab == MusicTab.SEARCH) searching else !searching && open == tab, mark)
+    }, onOpen)
+
+/** Music's pages in a phone's bar; those that don't fit are under Browse. */
+private val MusicBarTabs = listOf(
+    MusicTab.HOME to Icons.Default.Home,
+    MusicTab.SEARCH to Icons.Default.Search,
+    MusicTab.LIBRARY to Icons.Default.LibraryMusic,
+    MusicTab.DISCOVER to Icons.Default.Explore,
+    MusicTab.LOCAL to Icons.Default.Folder,
+    MusicTab.RADIO to Icons.Default.Radio,
 )
 
 /** The tabs and the room they need to grow when focused. */
@@ -899,17 +1011,24 @@ internal fun MusicTopNavigation(
     onOpenNuvioMenu: () -> Unit,
     barButtons: MusicBarButtons,
     initialFocus: FocusRequester,
+    /** Quick settings while they are open, given the bar's buttons they close round. */
+    settings: (@Composable (MenuBar) -> Unit)? = null,
     search: NuTubeSearchState = remember { NuTubeSearchState() },
     /** Recent searches, or what to search for while typing. */
     suggestions: List<String> = emptyList(),
     onSuggest: (String) -> Unit = {},
     onSearch: (String) -> Unit = {},
     onClearSearches: () -> Unit = {},
+    /** Leaves the album, playlist or list that is open: upright, Back takes the place of Search and the tabs. */
+    onBack: (() -> Unit)? = null,
     /** The Search page's name, in place of the tabs. */
     pageTitle: String? = null,
-    downTarget: FocusRequester? = null
+    downTarget: FocusRequester? = null,
+    /** The tabs and Search are in a phone's bar: here is only the page's name. */
+    inBar: Boolean = false
 ) {
     val upright = rememberIsMobileView()
+    val title = pageTitle ?: if (inBar) stringResource(if (selectedTab == MusicTab.HOME) R.string.music_nav_label else selectedTab.titleRes) else null
     // Down from any top-bar button goes into the suggestions while they show, and on the Search page to the picked filter.
     val downFocus = search.downFocus(suggestions, downTarget)
     val toPage = if (downFocus != null) Modifier.focusProperties { down = downFocus } else Modifier
@@ -945,18 +1064,31 @@ internal fun MusicTopNavigation(
                 // Left from Search opens Nuvio's menu, like the other pages.
                 iconModifier = Modifier.onPreviewKeyEvent { event ->
                     (event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft).also { if (it) onOpenNuvioMenu() }
-                }
+                },
+                iconShown = !inBar
             )
-            if (pageTitle != null) Text(
-                pageTitle,
+            if (inBar && search.shown) Spacer(Modifier.weight(1f)) // The open box takes the line
+            else if (title != null) Text(
+                title,
                 color = NuvioTheme.colors.TextPrimary,
                 style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.spokenHeading().weight(1f).padding(start = NuvioTheme.spacing.md)
-            ) else
+                modifier = Modifier.spokenHeading().weight(1f).padding(start = if (inBar) 0.dp else NuvioTheme.spacing.md)
+            ) else if (upright) {
+                // The page's name opens the others: five tabs beside the buttons were mostly out of sight.
+                var choosing by remember { mutableStateOf(false) }
+                MenuButton({ choosing = true }) { place, open ->
+                    MusicButton(stringResource(selectedTab.titleRes), open, place.focusRequester(initialFocus), icon = Icons.Default.ExpandMore)
+                }
+                if (choosing) NuvioChoiceMenu(
+                    stringResource(R.string.music_nav_label), MusicTopTabs.map { (tab, label) -> NuvioChoice(tab, stringResource(label)) }, selectedTab,
+                    onPick = { choosing = false; search.collapse(); onTabSelected(it) }, onDismiss = { choosing = false }
+                )
+                Spacer(Modifier.weight(1f))
+            } else
             // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
-            NuvioTabRow(Modifier.weight(1f).tabStripEdgeFade(tabScroll).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
+            NuvioTabRow(Modifier.weight(1f).rowEdgeFade(tabScroll, NUVIO_TAB_LIFT_ROOM).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
                 MusicTopTabs.forEach { (tab, label) ->
                     NuvioTab(
                         stringResource(label),
@@ -972,40 +1104,48 @@ internal fun MusicTopNavigation(
         }
     }
     val chip: @Composable (Modifier) -> Unit = { to ->
-        if (playing) NowPlayingChip(playback, onOpenNowPlaying, onLongClick = onStopAndClear, modifier = to, coverOnly = coverOnly)
+        if (playing) NowPlayingChip(playback, onOpenNowPlaying, onLongClick = {
+            com.nuvio.tv.launcher.PipWindow.swallowHeldOk() // The button goes: letting go mustn't press the one beside it
+            onStopAndClear()
+        }, modifier = to, coverOnly = coverOnly)
     }
-    val buttons: @Composable () -> Unit = {
-        // Party stays lit while a party is running.
-        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, toPage.focusRequester(barButtons.party), active = partyRunning)
-        MusicRoundButton(
+    // [copy]: drawn again in the quick settings panel, where the bar's own focus targets don't apply.
+    val buttons: @Composable (Boolean) -> Unit = { copy ->
+        fun to(focus: FocusRequester) = if (copy) Modifier else toPage.focusRequester(focus)
+        // Party stays lit while a party is running. Upright it shows only then: Party and the account are in the gear's menu (MusicPartyAndAccount).
+        val (partyOn, openParty) = rememberPartyButton(partyRunning, onOpenParty)
+        if (!upright || partyOn) MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), openParty, to(barButtons.party), active = partyOn)
+        if (!upright) MusicRoundButton(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
-            onOpenAccount, toPage.focusRequester(barButtons.account), picture = accountAvatar
+            onOpenAccount, to(barButtons.account), picture = accountAvatar
         )
-        val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onOpenSettings)
-        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), gear.onClick, gear.modifier.then(toPage).focusRequester(barButtons.settings))
+        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, to(barButtons.settings))
     }
-    val bar: @Composable () -> Unit = {
+    val bar: @Composable (Boolean, Modifier) -> Unit = { copy, place ->
         MusicNuvioSize {
-            Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
-                if (!upright) chip(toPage)
-                buttons()
+            Row(place, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+                if (!upright) chip(if (copy) Modifier else toPage)
+                buttons(copy)
             }
         }
     }
+    var barAt by remember { mutableStateOf(Rect.Zero) }
+    val barPlace = Modifier.onGloballyPositioned { barAt = Rect(it.positionOnScreen(), it.size.toSize()) }
+    settings?.invoke(MenuBar(barAt) { bar(true, Modifier) })
     MusicNuvioSize {
         Column {
-            if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
+            if (upright) Column(Modifier.padding(horizontal = musicEdge() - NUVIO_TAB_LIFT_ROOM)) {
                 // One line, as on every page of a phone (MobileTopLine); the open search box takes all of it.
                 Row(
-                    Modifier.fillMaxWidth().padding(end = NUVIO_TAB_LIFT_ROOM),
+                    // As high as nuTube's line, so the buttons stay in place from page to page.
+                    Modifier.fillMaxWidth().heightIn(min = com.nuvio.tv.mobile.PHONE_LINE).padding(end = NUVIO_TAB_LIFT_ROOM),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {
-                    tabs(Modifier.weight(1f))
-                    if (!search.shown) bar()
+                    if (onBack != null && !search.shown && !search.expanded) Box(Modifier.weight(1f).padding(NUVIO_TAB_LIFT_ROOM)) { MusicBackButton(onBack) }
+                    else tabs(Modifier.weight(1f))
+                    if (!search.shown) bar(false, barPlace)
                 }
-                // What is playing, under the line and only while something is.
-                Box(Modifier.padding(horizontal = NUVIO_TAB_LIFT_ROOM)) { chip(toPage) }
             } else Row(
                 // Level with the navigation pill when there is one, like the other pages' top bars.
                 Modifier.muiTopBarInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, TopBarHeight)
@@ -1017,7 +1157,7 @@ internal fun MusicTopNavigation(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
                 tabs(Modifier.weight(1f))
-                bar()
+                bar(false, barPlace)
                 if (squeeze < 2) MuiTopClock()
             }
             Box(Modifier.padding(start = NuvioTheme.spacing.sm)) {
@@ -1028,6 +1168,13 @@ internal fun MusicTopNavigation(
 }
 
 
+/** Whether a party is on, and what its button opens. A phone connected to a TV runs the TV's, where the music plays, unless its own is on. */
+@Composable
+internal fun rememberPartyButton(partyRunning: Boolean, onOpenParty: () -> Unit): Pair<Boolean, () -> Unit> {
+    val tvParty = rememberTvParty()
+    return (partyRunning || tvParty?.running == true) to (if (tvParty == null || partyRunning) onOpenParty else PhoneTvPages::openParty)
+}
+
 /** The top bar's round buttons, so closing the window one opened can go back to it. */
 internal class MusicBarButtons {
     val party = FocusRequester()
@@ -1037,7 +1184,7 @@ internal class MusicBarButtons {
 
 /** The browse id prefixes YouTube Music uses, for cards that don't carry a type. */
 private fun browseTypeOf(browseId: String): BrowseType = when {
-    browseId.startsWith("MPREb") -> BrowseType.ALBUM
+    browseId.startsWith("MPREb") || isLibraryPage(browseId) -> BrowseType.ALBUM
     browseId.startsWith("UC") -> BrowseType.ARTIST
     browseId.startsWith("VL") || browseId.startsWith("PL") ||
         browseId.startsWith("OLAK5uy_") -> BrowseType.PLAYLIST

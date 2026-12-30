@@ -43,6 +43,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.ui.components.openLinkLabel
+import com.nuvio.tv.ui.components.openLink
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
@@ -164,6 +166,7 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
                 modifier = Modifier.weight(3f),
                 onClick = { if (capturing) FrameCapture.stop() else FrameCapture.start() }
             )
+            handle?.url?.let { link -> MenuItem(openLinkLabel(), modifier = Modifier.weight(1f)) { reportContext.openLink(link) } }
             MenuItem(stringResource(R.string.action_close), modifier = Modifier.weight(1f), onClick = onDismiss)
         }
         LiveText(

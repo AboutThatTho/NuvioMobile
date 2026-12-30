@@ -16,7 +16,8 @@ fun YouTubeViewModel.openMenu(item: YtItem, rowTitle: String? = null) {
     val pinned = item.kind == YtKind.PLAYLIST && playlistId != null &&
         YouTubeSettings.pinnedPlaylists(context).any { it.first == playlistId }
     val onPlaylistPage = if (item.kind == YtKind.VIDEO) openedPlaylistId else null
-    _menu.value = YtItemMenu(item = item, signedIn = _state.value.signedIn, pinned = pinned, playlistId = onPlaylistPage)
+    _menu.value = YtItemMenu(item = item, signedIn = _state.value.signedIn, pinned = pinned, playlistId = onPlaylistPage,
+        onHistory = _state.value.let { it.isHistory || it.isInHistoryRow(item) })
     // A channel card has no video id; ask the engine for its subscription state directly.
     if (item.kind == YtKind.CHANNEL) {
         val channelId = item.channelId ?: return
@@ -176,11 +177,7 @@ fun YouTubeViewModel.menuToggleSubscribe() {
                 current.copy(
                     busy = false,
                     subscribed = if (ok) !wasSubscribed else current.subscribed,
-                    message = if (ok) {
-                        if (wasSubscribed) text(R.string.nutube_unsubscribed) else text(R.string.nutube_subscribed)
-                    } else {
-                        text(R.string.nutube_try_again)
-                    }
+                    message = if (ok) null else text(R.string.nutube_try_again) // The row says it
                 )
             }
         }

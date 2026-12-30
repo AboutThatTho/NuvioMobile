@@ -408,7 +408,7 @@ internal fun GamePage(
                 contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
             ) {
                 itemsIndexed(replays, key = { _, m -> m.channel.key }) { i, m ->
-                    ChannelLine(m.channel, m.how.text(), teams = sides.takeIf { it.size == 2 }?.map { bandColor(teamColor(it.team)) }, modifier = when {
+                    ChannelLine(m.channel, m.how.text(), name = replayName(m, settings.hideScores), teams = sides.takeIf { it.size == 2 }?.map { bandColor(teamColor(it.team)) }, modifier = when {
                         i == 0 -> Modifier.focusRequester(firstReplay)
                         m.channel.key == backReplayKey -> Modifier.focusRequester(backReplay)
                         else -> Modifier
@@ -444,9 +444,10 @@ internal fun GamePage(
                 LiveText(sportsText(R.string.sportsui_your_channels), color = SportsLook.Soft, size = SportsType.Small, weight = FontWeight.Black, maxLines = 1)
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                    val buttons = rememberScrollState()
                     Row(
                         // clip-check: ok: its buttons keep their size when highlighted
-                        Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+                        Modifier.rowEdgeFade(buttons).horizontalScroll(buttons),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (showWatch) SportsAction(

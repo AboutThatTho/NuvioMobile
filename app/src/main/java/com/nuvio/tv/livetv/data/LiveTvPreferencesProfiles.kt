@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.data
 
+import com.nuvio.tv.core.util.withAppLocale
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -271,8 +272,8 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         epgRefreshHours = p[Keys.epgRefresh] ?: d.epgRefreshHours,
         epgPastHours = p[Keys.epgPast] ?: d.epgPastHours,
         epgFutureDays = p[Keys.epgFuture] ?: d.epgFutureDays,
-        // Until a choice is made in settings, follow the TV's own 12/24-hour setting.
-        use24HourClock = (p[Keys.clock24] ?: android.text.format.DateFormat.is24HourFormat(context))
+        // Until a choice is made in settings, follow the TV's own 12/24-hour setting, or the app's language as Home's clock does.
+        use24HourClock = (p[Keys.clock24] ?: android.text.format.DateFormat.is24HourFormat(context.withAppLocale()))
             .also { com.nuvio.tv.livetv.ui.LiveClock.use24h = it },
         autoReconnect = p[Keys.autoReconnect] ?: d.autoReconnect,
         autoBackupChannel = p[Keys.autoBackupChannel] ?: d.autoBackupChannel,
@@ -340,6 +341,7 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         onDemandInStreams = p[Keys.onDemandInStreams] ?: d.onDemandInStreams,
         onDemandStreamsPosition = p[Keys.onDemandStreamsPosition] ?: d.onDemandStreamsPosition,
         onDemandAutoPlay = p[Keys.onDemandAutoPlay] ?: d.onDemandAutoPlay,
+        onDemandFirst = p[Keys.onDemandFirst] ?: d.onDemandFirst,
         onDemandPlayDirect = p[Keys.onDemandPlayDirect] ?: d.onDemandPlayDirect,
         searchOrder = p[Keys.searchOrder] ?: d.searchOrder,
         searchPreview = p[Keys.searchPreview] ?: d.searchPreview,
@@ -405,7 +407,9 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         timeshiftEnabled = p[Keys.timeshiftEnabled] ?: d.timeshiftEnabled,
         timeshiftMinutes = p[Keys.timeshiftMinutes] ?: d.timeshiftMinutes,
         rewindAlways = p[Keys.rewindAlways] ?: d.rewindAlways,
+        channelsAhead = (p[Keys.channelsAhead] ?: d.channelsAhead).coerceIn(0, 2),
         captionsByDefault = p[Keys.captionsByDefault] ?: d.captionsByDefault,
+        replaySpeedPercent = (p[Keys.replaySpeedPercent] ?: d.replaySpeedPercent).coerceIn(25, 200),
         subtitleAppearance = LiveSubtitleAppearance(
             sizePercent = p[Keys.subtitleSizePercent] ?: d.subtitleAppearance.sizePercent,
             verticalOffsetPercent = p[Keys.subtitleVerticalOffsetPercent] ?: d.subtitleAppearance.verticalOffsetPercent
@@ -461,6 +465,7 @@ internal fun LiveTvPreferences.buildUserState(p: Preferences, d: Preferences): L
         }.toMap(),
         channelOrder = decodeListMap(p[Keys.channelOrder]),
         channelCopies = decodeListMap(p[Keys.channelCopies]),
+        ownBackups = ownBackupsIn(p),
         lockedGroups = p[Keys.lockedGroups] ?: emptySet(),
         favoriteGroups = p[Keys.favoriteGroups] ?: emptySet(),
         ownOrderLists = p[Keys.ownOrderLists] ?: emptySet(),

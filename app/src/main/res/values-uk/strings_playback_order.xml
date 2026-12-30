@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Порядок відтворення"</string>
+    <string name="playback_order_short">"Порядок"</string>
+    <string name="playback_order_setting_sub">"Дивіться серіал в іншому порядку серій, наприклад за DVD або за сюжетом. Виберіть його кнопкою «Порядок відтворення» на сторінці серіалу, якщо їх кілька."</string>
+    <string name="playback_order_original">"Початковий порядок"</string>
+    <string name="playback_order_air_date">"За датою першого показу"</string>
+    <string name="playback_order_absolute">"Наскрізний порядок"</string>
+    <string name="playback_order_dvd">"Порядок DVD"</string>
+    <string name="playback_order_digital">"Цифровий порядок"</string>
+    <string name="playback_order_story">"За сюжетом"</string>
+    <string name="playback_order_production">"За виробництвом"</string>
+    <string name="playback_order_tv">"Телевізійний порядок"</string>
+    <string name="playback_order_original_note">"Звичайні сезони серіалу"</string>
+    <string name="playback_order_air_date_note">"Як показали вперше"</string>
+    <string name="playback_order_absolute_note">"Один список без сезонів"</string>
+    <string name="playback_order_dvd_note">"Як на DVD"</string>
+    <string name="playback_order_digital_note">"Як у стримінгових сервісах"</string>
+    <string name="playback_order_story_note">"За сюжетними лініями"</string>
+    <string name="playback_order_production_note">"У порядку зйомок"</string>
+    <string name="playback_order_tv_note">"Як показували на ТБ"</string>
+    <string name="playback_order_shuffle_note">"Серії у випадковому порядку"</string>
+</resources>

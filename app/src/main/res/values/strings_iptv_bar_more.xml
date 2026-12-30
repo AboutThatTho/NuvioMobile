@@ -11,8 +11,8 @@
     <string name="iptv_bar_progress">Progress bar</string>
     <string name="iptv_bar_progress_hint">Always shown while paused</string>
     <string name="iptv_bar_clock">Clock</string>
-    <string name="iptv_bar_up_next">Up next</string>
-    <string name="iptv_bar_quick_tab">Quick channels tab</string>
+    <string name="iptv_bar_up_next">Up Next</string>
+    <string name="iptv_bar_quick_tab">Quick Channels Tab</string>
     <string name="iptv_bar_quick_tab_hint">The tab under the bar (▼ opens it)</string>
     <string name="iptv_bar_bell">Bell</string>
     <string name="iptv_bar_bell_hint">Follow the show, or put the movie on your Calendar</string>
@@ -28,7 +28,7 @@
     <string name="iptv_bar_mv_live_tv">LIVE TV</string>
     <string name="iptv_bar_mv_streams">Streams</string>
     <string name="iptv_bar_mv_all_panes">All panes</string>
-    <string name="iptv_bar_mv_full_screen">Full screen</string>
+    <string name="iptv_bar_mv_full_screen">Full Screen</string>
     <string name="iptv_bar_catchup">Catch-up</string>
     <string name="iptv_bar_mv_exit">Exit</string>
     <string name="iptv_bar_tied">tied</string>

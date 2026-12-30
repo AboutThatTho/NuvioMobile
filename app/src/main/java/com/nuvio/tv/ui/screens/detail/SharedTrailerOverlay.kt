@@ -220,13 +220,13 @@ fun SharedTrailerOverlay(
             ) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleLarge.copy(shadow = com.nuvio.tv.ui.screens.player.OverPicture),
                     color = Color.White
                 )
                 Text(
                     text = stringResource(R.string.hero_press_back_trailer),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color.White.copy(alpha = 0.82f)
+                    style = MaterialTheme.typography.bodySmall.copy(shadow = com.nuvio.tv.ui.screens.player.OverPicture),
+                    color = Color.White
                 )
             }
 

@@ -67,8 +67,6 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.ui.components.CatalogRowSection
 import com.nuvio.tv.ui.components.EmptyScreenState
 import com.nuvio.tv.ui.components.ErrorState
-import com.nuvio.tv.ui.components.PosterCardDefaults
-import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.stableKey
 import android.view.inputmethod.CompletionInfo
@@ -115,7 +113,8 @@ fun SearchScreen(
     onOpenOnDemand: (itemId: String, itemType: String, addonBaseUrl: String?, onDemandUid: String) -> Unit = { _, _, _, _ -> },
     onPlayOnDemand: (url: String, title: String, type: String, poster: String?, contentId: String, contentName: String, season: Int?, episode: Int?, episodeName: String?) -> Unit = { _, _, _, _, _, _, _, _, _ -> }
 ) {
-    val askHasKey by askAccess.hasKey.collectAsState()
+    val hasAskKey by askAccess.hasKey.collectAsState()
+    val askHasKey = hasAskKey && com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
     var askLineFocusCount by remember { mutableStateOf(0) }
     val askLineFocus = remember { FocusRequester() }
     val uiState by viewModel.uiState.collectAsState()
@@ -132,7 +131,6 @@ fun SearchScreen(
     val strVoiceUnavailable = stringResource(R.string.search_voice_unavailable)
     val voiceFocusRequester = remember { FocusRequester() }
     val searchFocusRequester = remember { FocusRequester() }
-    val recentClearHistoryFocusRequester = remember { FocusRequester() }
     val discoverButtonFocusRequester = remember { FocusRequester() }
     var isSearchFieldFocused by remember { mutableStateOf(false) }
     // Track the whole input row, including voice and Discover.
@@ -298,13 +296,7 @@ fun SearchScreen(
     val cardWidthDp = com.nuvio.tv.ui.components.pageCardWidth(uiState.posterCardWidthDp)
     val cardCorner = com.nuvio.tv.ui.components.pageCorner(uiState.posterCardCornerRadiusDp.dp)
     val posterCardStyle = remember(cardWidthDp, cardCorner) {
-        PosterCardStyle(
-            width = cardWidthDp.dp,
-            height = (cardWidthDp * 3 / 2).dp,
-            cornerRadius = cardCorner,
-            focusedBorderWidth = PosterCardDefaults.Style.focusedBorderWidth,
-            focusedScale = PosterCardDefaults.Style.focusedScale
-        )
+        com.nuvio.tv.livetv.ui.homePosterCardStyle(cardWidthDp, cardCorner)
     }
 
     val trimmedQuery = remember(uiState.query) { uiState.query.trim() }
@@ -315,9 +307,7 @@ fun SearchScreen(
     // Modern Interface: the tabs (Everything / Live TV / On Demand / Movies & series) decide what is searched.
     val muiSearch = com.nuvio.tv.livetv.mui.rememberMuiSearch()
     val searchScope = muiSearch?.scope ?: baseSearchScope
-    val muiTabsFocus = remember { FocusRequester() }
-    val muiSearchGearFocus = remember { FocusRequester() }
-    var muiSearchSettingsOpen by remember { mutableStateOf(false) }
+    val filterFocus = remember { FocusRequester() }
     // Matching IPTV channels and programmes.
     val liveTvResults = com.nuvio.tv.livetv.ui.rememberLiveTvSearchResults(
         query = trimmedSubmittedQuery,
@@ -437,7 +427,7 @@ fun SearchScreen(
     /** What Up from a section's first row goes to: the section above it, or the search field. */
     fun sectionUp(kind: String): FocusRequester? {
         val i = presentSections.indexOf(kind)
-        if (i <= 0) return if (muiSearch != null) muiTabsFocus else lastInputFocusRequester
+        if (i <= 0) return lastInputFocusRequester
         // Below the addon rows: plain Up reaches their last row.
         return sectionEntry(presentSections[i - 1])
     }
@@ -508,6 +498,7 @@ fun SearchScreen(
             submitCurrentQuery(title)
         }
     }
+    com.nuvio.tv.core.tvlink.SuggestOnPhone(if (uiState.query.isBlank()) uiState.recentSearches else uiState.suggestions)
     val handleQueryChanged: (String, Boolean) -> Unit = { nextQuery, cleared ->
         // A real edit is user intent. An IME that re-commits the same text on dismiss is not.
         if (nextQuery != uiState.query) backToFieldLatched = false
@@ -697,7 +688,7 @@ fun SearchScreen(
             searchRowStates.values.toList().forEach { it.scrollToItem(0) }
         }
 
-        LazyColumn(
+        androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalRowStart provides com.nuvio.tv.mobile.mobileDp(SEARCH_EDGE, NuvioTheme.spacing.lg)) { LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .recompositionHighlighter()
@@ -737,9 +728,7 @@ fun SearchScreen(
                         // To the first section in the set order (Live TV or On Demand
                         // when they come first; otherwise the addon rows, as usual).
                         val firstEntry = presentSections.firstOrNull()?.let { sectionEntry(it) }
-                        if (muiSearch != null && muiTabsFocus.tryRequestFocus()) {
-                            focusResults = false
-                        } else if (firstEntry != null && firstEntry.tryRequestFocus()) {
+                        if (firstEntry != null && firstEntry.tryRequestFocus()) {
                             focusResults = false
                         } else {
                             focusResults = true
@@ -755,25 +744,9 @@ fun SearchScreen(
                     showDiscoverButton = searchScope.catalog && uiState.discoverLocation == DiscoverLocation.IN_SEARCH,
                     placeholder = searchPlaceholder,
                     keyboardController = keyboardController,
-                    clearHistoryFocusRequester = if (showRecentSearches) recentClearHistoryFocusRequester else null,
-                    isScreenActive = isScreenActive
+                    isScreenActive = isScreenActive,
+                    filter = muiSearch?.let { { com.nuvio.tv.livetv.mui.MuiSearchFilter(it, filterFocus) } }
                 )
-            }
-
-            // Modern Interface: the tabs under the search box and the gear for the search settings.
-            if (muiSearch != null) {
-                item(key = "mui_search_tabs") {
-                    com.nuvio.tv.livetv.mui.MuiTheme {
-                        com.nuvio.tv.livetv.mui.MuiSearchTabs(
-                            model = muiSearch,
-                            entry = muiTabsFocus,
-                            upTo = lastInputFocusRequester,
-                            downTo = presentSections.firstOrNull()?.let { sectionEntry(it) },
-                            gearFocus = muiSearchGearFocus,
-                            onGear = { muiSearchSettingsOpen = true },
-                        )
-                    }
-                }
             }
 
             if (showAskLine) {
@@ -859,9 +832,7 @@ fun SearchScreen(
                                 onSectionFocusChanged = { focused ->
                                     isRecentSearchSectionFocused = focused
                                 },
-                                clearHistoryFocusRequester = recentClearHistoryFocusRequester,
-                                emptyHistoryFocusRequester = searchFocusRequester,
-                                modifier = Modifier.padding(horizontal = 52.dp)
+                                emptyHistoryFocusRequester = searchFocusRequester
                             )
                         } else {
                             EmptyScreenState(
@@ -1100,18 +1071,7 @@ fun SearchScreen(
             }
             // Sections set to come after the addon rows.
             forkAfterCatalog.forEach { forkSection(it) }
-        }
-        if (muiSearch != null && muiSearchSettingsOpen) {
-            com.nuvio.tv.livetv.mui.MuiTheme {
-                com.nuvio.tv.livetv.mui.MuiSearchSettingsPanel(muiSearch, onClose = {
-                    muiSearchSettingsOpen = false
-                    coroutineScope.launch {
-                        withFrameNanos { }
-                        muiSearchGearFocus.requestFocus()
-                    }
-                })
-            }
-        }
+        } }
     }
 
     val posterOptionsState by viewModel.posterOptions.state.collectAsState()

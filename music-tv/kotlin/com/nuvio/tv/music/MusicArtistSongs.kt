@@ -91,7 +91,8 @@ internal val ARTIST_COLUMN_GAP = 28.dp
 internal const val RELEASE_WIDTH = 0.8f
 
 /** The page's sides round an artist's songs. */
-internal val ArtistPageRow = Modifier.fillMaxWidth().padding(start = 26.dp - ARTIST_ROW_INSET, end = 26.dp)
+internal val ArtistPageRow: Modifier
+    @Composable get() = Modifier.fillMaxWidth().padding(start = musicEdge() - ARTIST_ROW_INSET, end = musicEdge())
 
 /** One release, large: its cover with its name beside it, on the cover's colour. */
 @Composable

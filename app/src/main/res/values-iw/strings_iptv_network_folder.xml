@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"שם משתמש"</string>
     <string name="iptv_network_username_hint">"להשאיר ריק לגישת אורח"</string>
     <string name="iptv_network_password">"סיסמה"</string>
-    <string name="iptv_network_tips">"יש להשתמש בכתובת ה-IP של המחשב (שמות לרוב לא נמצאים). ב-Windows יש לשתף את התיקייה עם קריאה/כתיבה למשתמש הזה ולהגדיר את הרשת כפרטית. אם ה-VPN של הממיר פועל, ייתכן שצריך להעביר את הרשת הביתית."</string>
+    <string name="iptv_network_tips">"יש להשתמש בכתובת ה-IP של המחשב (שמות לרוב לא נמצאים). ב-Windows יש לשתף את התיקייה עם קריאה/כתיבה למשתמש הזה ולהגדיר את הרשת כפרטית. אם ה-VPN של המכשיר פועל, ייתכן שצריך להעביר את הרשת הביתית."</string>
     <string name="iptv_network_test_save">"בדיקה ושמירה"</string>
     <string name="iptv_network_save_anyway">"לשמור בכל זאת"</string>
     <string name="iptv_network_remove">"הסרה"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"מחפש ברשת הביתית…"</string>
     <string name="iptv_network_find_pick">"יש לבחור מחשב או NAS לשמירת ההקלטות."</string>
     <string name="iptv_network_find_none">"לא נמצא דבר. יש לוודא שהמחשב או ה-NAS דלוק, באותה רשת ושיתוף הקבצים פועל, ולחפש שוב. או להקליד את הכתובת."</string>
-    <string name="iptv_network_find_no_network">"הטלוויזיה הזו לא ברשת ביתית (Wi-Fi או Ethernet), לכן אין מה לחפש."</string>
-    <string name="iptv_network_find_vpn">"ה-VPN של הממיר פועל, לכן ייתכן שחלק מהמחשבים לא יופיעו. אם שלך לא ברשימה, יש להקליד את הכתובת."</string>
+    <string name="iptv_network_find_no_network">"המכשיר הזה לא ברשת ביתית (Wi-Fi או Ethernet), לכן אין מה לחפש."</string>
+    <string name="iptv_network_find_vpn">"ה-VPN של המכשיר פועל, לכן ייתכן שחלק מהמחשבים לא יופיעו. אם שלך לא ברשימה, יש להקליד את הכתובת."</string>
     <string name="iptv_network_find_again">"חיפוש שוב"</string>
     <string name="iptv_network_find_back">"חזרה"</string>
     <string name="iptv_network_find_login_subtitle">"כניסה אל %1$s."</string>

@@ -9,6 +9,16 @@ import org.junit.Test
 class ModernHomeIdentityRelocationTest {
 
     @Test
+    fun `a row the highlight has not been in stays on its first card as more loads in front`() {
+        val rows = VisitedRows()
+        val list = androidx.compose.foundation.lazy.LazyListState()
+        assertEquals(true, rows.staysAtStart("cw", 0, list))
+        assertEquals(false, rows.staysAtStart("cw", 3, list)) // Restored further in: it follows its card
+        rows.visit("cw")
+        assertEquals(false, rows.staysAtStart("cw", 0, list))
+    }
+
+    @Test
     fun `focused continue watching card follows itself when its new progress moves it to the front`() {
         val before = continueWatchingIdentities(
             inProgress("tt1", position = 60_000L, lastWatched = 2L),

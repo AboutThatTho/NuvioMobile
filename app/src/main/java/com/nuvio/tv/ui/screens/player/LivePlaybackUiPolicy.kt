@@ -45,6 +45,12 @@ object LivePlaybackUiPolicy {
     /** Growth past the first reading that marks a live stream (a VOD's duration only settles by a little). */
     const val LIVE_DURATION_GROWTH_MS = 10_000L
 
+    /** A live stream that keeps less than this can only be paused: YouTube's usual window is the last 30 seconds. */
+    const val GO_BACK_MIN_MS = 60_000L
+
+    /** Further behind "now" than this isn't live any more. The position swings some seconds as new pieces arrive. */
+    const val BEHIND_LIVE_MS = 8_000L
+
     fun isLivePlayback(
         playerReportsLive: Boolean,
         contentType: String?,

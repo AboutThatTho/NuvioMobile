@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.colorspace.ColorSpaces
 import androidx.compose.ui.graphics.compositeOver
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.AppSkin
@@ -10,6 +11,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.hypot
 
 class NuvioSkinTest {
     @Test
@@ -57,9 +59,24 @@ class NuvioSkinTest {
     @Test
     fun `Material takes its colours from the accent's hue`() {
         val red = NuvioSkins.of(AppSkin.MATERIAL, ThemeColors.Crimson).palette
-        assertEquals(ThemeColors.Crimson.secondary.hue(), red.secondary.hue(), 3f)
+        assertEquals(ThemeColors.Crimson.secondary.seenHue(), red.secondary.seenHue(), 3f)
         val white = NuvioSkins.of(AppSkin.MATERIAL, ThemeColors.White).palette
-        assertEquals(SkinToneMixer.DEFAULT_HUE, white.secondary.hue(), 3f)
+        assertEquals(Color.hsl(SkinToneMixer.DEFAULT_HUE, .90f, .82f).seenHue(), white.secondary.seenHue(), 3f)
+    }
+
+    /** Pastel, never grey: the pages, the cards and the side menu carry the accent's colour whatever it is. */
+    @Test
+    fun `Material's surfaces and side menu are coloured`() {
+        fun colour(c: Color) = c.convert(ColorSpaces.Oklab).let { hypot(it.green, it.blue) }
+        AppTheme.entries.forEach { accent ->
+            val base = ThemeColors.getColorPalette(accent)
+            val skin = NuvioSkins.of(AppSkin.MATERIAL, base)
+            val menu = SkinToneMixer(base).color(NuvioSkins.spec(AppSkin.MATERIAL).panel!!.fillResting.stops.single().second)
+            assertTrue("$accent card ${skin.palette.backgroundCard}", colour(skin.palette.backgroundCard) > 0.035f)
+            assertTrue("$accent side menu $menu", colour(menu) > 0.05f)
+            assertTrue("$accent icons", contrast(skin.navIcon!!, menu) >= 4.5f)
+            skin.navSelected!!.let { assertTrue("$accent page you are on", contrast(it.content, it.fill) >= 4.5f) }
+        }
     }
 
     /** The highlight has to be seen from the sofa, and its text read, in every theme with one of its own. */
@@ -104,6 +121,16 @@ class NuvioSkinTest {
             assertTrue("$name text on the accent", contrast(skin.palette.onSecondary, skin.palette.secondary) >= 4.4f)
             skin.navFocus!!.let { assertTrue("$name menu", contrast(it.content, it.fill) >= 4.4f && contrast(it.fill, card) >= 2.9f) }
         }
+    }
+
+    @Test
+    fun `Material's chosen tab stands out from the others`() {
+        val skin = NuvioSkins.of(AppSkin.MATERIAL, ThemeColors.Ocean)
+        val tab = skin.navSelected!!
+        assertTrue("from the others", contrast(tab.fill, skin.palette.backgroundCard) >= 2.5f)
+        assertTrue("from the page", contrast(tab.fill, skin.palette.background) >= 3f)
+        assertTrue("its name", contrast(tab.content, tab.fill) >= 4.5f)
+        assertTrue("from the highlight", contrast(skin.navFocus!!.fill, tab.fill) >= 2.5f)
     }
 
     @Test

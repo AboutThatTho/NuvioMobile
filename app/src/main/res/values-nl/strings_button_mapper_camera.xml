@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Camera tonen of verbergen</string>
+    <string name="button_mapper_camera_subtitle">Opent je camera in een klein venster en sluit die bij de volgende druk</string>
+    <string name="button_mapper_camera_none">Voeg eerst een camera toe: Snelle instellingen, dan Camera\'s.</string>
+</resources>

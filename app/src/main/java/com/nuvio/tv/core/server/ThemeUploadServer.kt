@@ -17,24 +17,30 @@ class ThemeUploadServer(
     private val context: Context,
     /** False: there is no room for one more. */
     private val onTheme: (UserTheme) -> Boolean,
+    /** A theme still being made: to be shown, not kept. */
+    private val onTry: (UserTheme) -> Unit,
     private val logo: () -> ByteArray?,
     /** The colours in use, which the built-in themes on the page are drawn in. */
     private val palette: () -> ThemeColorPalette,
     port: Int
-) : NanoHTTPD(port) {
+) : PhonePageServer(port, context) {
 
-    override fun serve(session: IHTTPSession): Response {
+    override fun page(): Response = newFixedLengthResponse(Response.Status.OK, "text/html; charset=utf-8", ThemeWebPage.html(context, palette()))
+
+    override fun answer(session: IHTTPSession): Response {
         val get = session.method == Method.GET
         return when {
-            get && session.uri == "/" -> newFixedLengthResponse(Response.Status.OK, "text/html; charset=utf-8", ThemeWebPage.html(context, palette()))
             get && session.uri == "/logo.png" -> logo()?.let { newFixedLengthResponse(Response.Status.OK, "image/png", ByteArrayInputStream(it), it.size.toLong()) } ?: notFound()
-            // The header is one a page on another site can't send, so only this page can add a theme.
-            session.method == Method.POST && session.uri == "/api/theme" && session.headers["x-nuvio-theme"] == "1" -> upload(session)
+            // The header is one a page on another site can't send, so only this page can add or show a theme.
+            session.method != Method.POST || session.headers["x-nuvio-theme"] != "1" -> notFound()
+            session.uri == "/api/theme" -> received(session, onTheme)
+            session.uri == "/api/try" -> received(session) { onTry(it); true }
             else -> notFound()
         }
     }
 
-    private fun upload(session: IHTTPSession): Response {
+    /** Reads the theme in [session] and hands it to [take], which says no when there is no room. */
+    private fun received(session: IHTTPSession, take: (UserTheme) -> Boolean): Response {
         val length = session.headers["content-length"]?.toIntOrNull()?.takeIf { it in 1..ThemeFile.MAX_BYTES } ?: return refused("file")
         val bytes = ByteArray(length)
         var at = 0
@@ -44,7 +50,7 @@ class ThemeUploadServer(
             at += read
         }
         val read: ReadTheme = ThemeFile.read(bytes.toString(Charsets.UTF_8)) ?: return refused("file")
-        if (!onTheme(read.theme)) return refused("full")
+        if (!take(read.theme)) return refused("full")
         return json(Response.Status.OK, JSONObject().put("name", read.theme.name).put("changed", JSONArray(read.changed)))
     }
 
@@ -57,9 +63,9 @@ class ThemeUploadServer(
     companion object {
         internal fun AppSkin.title() = name.lowercase().replaceFirstChar(Char::uppercase)
 
-        fun start(context: Context, onTheme: (UserTheme) -> Boolean, logo: () -> ByteArray?, palette: () -> ThemeColorPalette = { ThemeColors.Ocean }): ThemeUploadServer? {
+        fun start(context: Context, onTheme: (UserTheme) -> Boolean, onTry: (UserTheme) -> Unit, logo: () -> ByteArray?, palette: () -> ThemeColorPalette = { ThemeColors.Ocean }): ThemeUploadServer? {
             for (port in 8114 until 8120) {
-                val server = ThemeUploadServer(context, onTheme, logo, palette, port)
+                val server = ThemeUploadServer(context, onTheme, onTry, logo, palette, port)
                 if (runCatching { server.start(SOCKET_READ_TIMEOUT, false) }.isSuccess) return server
             }
             return null

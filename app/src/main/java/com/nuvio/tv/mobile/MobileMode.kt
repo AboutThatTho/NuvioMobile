@@ -3,6 +3,7 @@ package com.nuvio.tv.mobile
 import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.os.Build
 import android.view.InputDevice
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,6 +36,10 @@ object MobileMode {
     /** A phone, held either way ([rememberIsPhoneDevice]), for code outside Compose. Set as the app is drawn. */
     @Volatile
     var phoneDevice: Boolean = false
+
+    /** The screen is off (the phone was locked, or left alone), rather than another app being in front. */
+    fun screenIsOff(context: Context): Boolean =
+        context.getSystemService(android.os.PowerManager::class.java)?.isInteractive == false
 
     /** The player is up and playing on a phone: leaving the app (home button) shrinks it to a picture-in-picture window instead of pausing. */
     @Volatile
@@ -75,6 +80,16 @@ object MobileMode {
             InputDevice.getDeviceIds().any { InputDevice.getDevice(it)?.supportsSource(InputDevice.SOURCE_TOUCHSCREEN) == true }
         ).also { touchscreen = it }
 
+    /**
+     * Whether what is behind the side menu is blurred as it moves, from Android 12. Before that the open menu stands over one
+     * blurred copy of the page (darkGlassPanel). A test sets it.
+     */
+    internal var blursLive: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+    /** Whether the side menu can be blurred glass (Modern Sidebar Blur): on a TV or tablet, not a phone, from Android 8. */
+    fun menuBlurs(c: Context): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+        (!isPhoneDevice(c) || c.resources.configuration.smallestScreenWidthDp >= TABLET_DP)
+
     /** The screen is taller than it is wide: show the mobile view. */
     fun isMobileView(c: Context): Boolean = heldView ?: (c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT)
 }
@@ -112,4 +127,12 @@ fun rememberIsPhoneDevice(): Boolean {
     val config = LocalConfiguration.current
     val context = LocalContext.current
     return remember(config, context) { MobileMode.isPhoneDevice(context) }
+}
+
+/** [MobileMode.menuBlurs] for the current composition. */
+@Composable
+fun rememberMenuBlurs(): Boolean {
+    val config = LocalConfiguration.current
+    val context = LocalContext.current
+    return remember(config, context) { MobileMode.menuBlurs(context) }
 }

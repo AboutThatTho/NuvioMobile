@@ -69,7 +69,7 @@ public final class VpnHttpClient implements Call.Factory {
         if (iptvFactories.size() > 32) {
             java.util.Iterator<VpnHttpClient> oldest = iptvFactories.values().iterator();
             VpnHttpClient retired = oldest.next(); oldest.remove();
-            synchronized (retired) { if (retired.current != null) retired.current.connectionPool().evictAll(); }
+            synchronized (retired) { if (retired.current != null) closeIdle(retired.current); }
         }
         return factory;
     }
@@ -90,9 +90,20 @@ public final class VpnHttpClient implements Call.Factory {
         if (factories.size() > 32) {
             java.util.Iterator<VpnHttpClient> oldest = factories.values().iterator();
             VpnHttpClient retired = oldest.next(); oldest.remove();
-            synchronized (retired) { if (retired.current != null) retired.current.connectionPool().evictAll(); }
+            synchronized (retired) { if (retired.current != null) closeIdle(retired.current); }
         }
         return factory;
+    }
+
+    /**
+     * Closes the connections a retired client keeps open. That says goodbye over the network, which Android forbids on
+     * the main thread, where players are built: there it threw, and the video that was opening failed instead.
+     */
+    static void closeIdle(OkHttpClient client) { offMainThread(() -> client.connectionPool().evictAll()); }
+
+    static void offMainThread(Runnable work) {
+        if (android.os.Looper.myLooper() == null || android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) work.run();
+        else new Thread(work, "vpn-http-close").start();
     }
 
     public OkHttpClient routedClient() throws IOException {
@@ -120,7 +131,7 @@ public final class VpnHttpClient implements Call.Factory {
         String profile = mode == ProtectionMode.OFF ? null : settings.getSelectedProfileId();
         String key = mode.name() + ":" + profile + ":" + VpnConnectionService.epoch() + ":" + poolRevision.get();
         if (current != null && key.equals(currentKey)) return current;
-        if (current != null) current.connectionPool().evictAll();
+        if (current != null) closeIdle(current);
         Dispatcher dispatcher = new Dispatcher(baseline.dispatcher().executorService());
         dispatcher.setMaxRequests(baseline.dispatcher().getMaxRequests());
         dispatcher.setMaxRequestsPerHost(baseline.dispatcher().getMaxRequestsPerHost());
@@ -189,7 +200,7 @@ public final class VpnHttpClient implements Call.Factory {
                 if (client != null && !(off && reference.mode == ProtectionMode.OFF)) active.add(client);
             }
         }
-        for (OkHttpClient client : active) { client.dispatcher().cancelAll(); client.connectionPool().evictAll(); }
+        for (OkHttpClient client : active) { client.dispatcher().cancelAll(); closeIdle(client); }
         VpnIptvBypass.invalidate();
     }
 

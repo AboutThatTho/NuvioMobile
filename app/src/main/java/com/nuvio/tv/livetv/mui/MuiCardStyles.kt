@@ -40,9 +40,12 @@ import kotlin.math.sin
  * gradients, a polygon clip per half, a thin gold line on the cut, and (Split Ghost) a faint crest on each half's outer edge.
  */
 
-/** The design the user picked in Sports settings (Gradient, Gradient 2, Split, Split Ghost, Studio). */
+/** The design the user picked in Sports settings (see [CardStyle.offered]). */
 internal object CardStyles {
     val current: CardStyle get() = CardStyle.of(SportsLookPrefs.cardDesign)
+
+    /** [current] for a small picture with no room for names and scores: those designs show Gradient there. */
+    val background: CardStyle get() = current.takeUnless { it.hasFace } ?: CardStyle.GRADIENT
 
     /** Whether [style] draws ghost crests (Split Ghost), so the read-ahead only prepares ghosts when they are drawn. */
     fun hasGhost(style: CardStyle): Boolean =

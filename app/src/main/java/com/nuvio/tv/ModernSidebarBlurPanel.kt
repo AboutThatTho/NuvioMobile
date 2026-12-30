@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import com.nuvio.tv.livetv.ui.shrinkToFit
+import com.nuvio.tv.livetv.ui.sizedAsPages
 import com.nuvio.tv.livetv.ui.sideMenuArrangement
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -51,15 +52,22 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalTextStyle
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
+import com.nuvio.tv.ui.theme.NuvioSpacing
 import com.nuvio.tv.ui.theme.NuvioStrokes
 import com.nuvio.tv.ui.components.listEdgeFade
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.darkGlassPanel
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
@@ -75,6 +83,28 @@ import dev.chrisbanes.haze.hazeEffect
 
 private val SidebarLeadingVisualSize = NuvioComponents.tokens.sidebar.leadingVisual
 private val SidebarContentGap = NuvioComponents.tokens.sidebar.contentGap
+private const val SIDEBAR_ITEM_SHARE = 0.92f
+
+/** The room outside the open menu's panel. */
+internal val SidebarPanelStart = NuvioSpacing.tokens.lg - NuvioSpacing.tokens.xxs
+internal val SidebarPanelEnd = NuvioSpacing.tokens.sm
+
+/** The open menu's width: the longest of [labels] has as much room after it as the icons have before them. Never wider than the theme's. */
+@Composable
+internal fun modernSidebarOpenWidth(labels: List<String>): Dp {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val style = LocalTextStyle.current
+    val tokens = NuvioComponents.tokens.sidebar
+    val itemEdge = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
+    val panelEdge = NuvioTheme.spacing.md
+    return remember(labels, density, style, tokens, itemEdge, panelEdge) {
+        val longest = with(density) { (labels.maxOfOrNull { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width } ?: 0).toDp() }
+        // An icon stands in the middle of its room, so it has some of that before it too.
+        val item = itemEdge * 2 + tokens.leadingVisual + tokens.contentGap + longest + (tokens.leadingVisual - tokens.iconSize) / 2
+        (item / SIDEBAR_ITEM_SHARE + panelEdge * 2 + SidebarPanelStart + SidebarPanelEnd).coerceAtMost(tokens.expandedWidth)
+    }
+}
 
 @Composable
 internal fun ModernSidebarBlurPanel(
@@ -85,6 +115,10 @@ internal fun ModernSidebarBlurPanel(
     sidebarIconScale: Float,
     sidebarExpandProgressState: State<Float>,
     blurEnabled: Boolean,
+    /** Over one blurred copy of the page, where Android can't blur it live. */
+    stillBlur: Boolean,
+    /** Bright glass instead of dark; only where the page is blurred. */
+    lightGlass: Boolean,
     sidebarHazeState: HazeState,
     panelShape: RoundedCornerShape,
     drawerItemFocusRequesters: Map<String, FocusRequester>,
@@ -94,35 +128,32 @@ internal fun ModernSidebarBlurPanel(
     val showPanelBlur by remember(blurEnabled, sidebarExpandProgressState) {
         derivedStateOf { blurEnabled && sidebarExpandProgressState.value > 0.34f }
     }
-    val blurPanelRadius = NuvioTheme.effects.blurPanel
+    val blurPanelRadius = sidebarPanelBlur(lightGlass, NuvioTheme.effects.blurPanel)
+    val behindGlass = NuvioTheme.colors.Background
     val expandedPanelBlurModifier = if (showPanelBlur) {
         Modifier.hazeEffect(state = sidebarHazeState) {
             val delayedBlurProgress =
                 ((sidebarExpandProgressState.value - 0.34f) / 0.66f).coerceIn(0f, 1f)
             blurRadius = blurPanelRadius * delayedBlurProgress
-            noiseFactor = 0.04f * delayedBlurProgress
-            inputScale = HazeInputScale.Fixed(0.66f)
+            noiseFactor = if (lightGlass) 0f else 0.04f * delayedBlurProgress
+            inputScale = HazeInputScale.Fixed(if (lightGlass) 0.33f else 0.66f) // Its wider blur needs less detail
+            applySidebarGlass(lightGlass, behindGlass, delayedBlurProgress)
         }
     } else {
         Modifier
     }
     val colors = NuvioTheme.colors
     val bgElevated = colors.BackgroundElevated
-    val bgCard = colors.BackgroundCard
     val borderBase = colors.Border
     val isAmoledBlack = bgElevated == Color.Black
-    val panelBackgroundBrush = remember(blurEnabled, isAmoledBlack, bgElevated, bgCard) {
-        val baseColor = if (isAmoledBlack) Color.Black else Color(0xFF161618)
-        val alpha = when {
-            blurEnabled -> 0.65f
-            isAmoledBlack -> 1f
-            else -> 0.97f
-        }
-        Brush.verticalGradient(listOf(
-            baseColor.copy(alpha = alpha),
-            baseColor.copy(alpha = alpha)
-        ))
+    val panelBaseColor = if (isAmoledBlack) Color.Black else Color(0xFF161618)
+    val panelAlpha = when {
+        blurEnabled -> 0.65f
+        isAmoledBlack -> 1f
+        else -> 0.97f
     }
+    val panelColor = sidebarGlassColor(lightGlass && blurEnabled, panelBaseColor.copy(alpha = panelAlpha))
+    val panelBackgroundBrush = remember(panelColor) { Brush.verticalGradient(listOf(panelColor, panelColor)) }
     val panelBorderColor = remember(isAmoledBlack, blurEnabled, borderBase) {
         if (!blurEnabled && isAmoledBlack) borderBase.copy(alpha = 0.9f) else Color.Transparent
     }
@@ -139,7 +170,8 @@ internal fun ModernSidebarBlurPanel(
                 transformOrigin = TransformOrigin(0f, 0f)
             }
             .then(
-                if (NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape)
+                if (NuvioTheme.skin.panel != null) Modifier.skinPanel(panelShape, kind = SkinPanelKind.SIDE_MENU)
+                else if (stillBlur) Modifier.darkGlassPanel(panelShape, blurs = true, light = lightGlass)
                 else Modifier
                     .clip(panelShape)
                     .then(expandedPanelBlurModifier)
@@ -182,6 +214,7 @@ internal fun ModernSidebarBlurPanel(
                         isApp = item.appPackage != null,
                         nowPlaying = item.nowPlaying,
                         selected = selectedDrawerRoute == item.route,
+                        accentWhenSelected = !lightGlass,
                         focusEnabled = keepSidebarFocusDuringCollapse,
                         labelAlpha = sidebarLabelAlpha,
                         iconScale = sidebarIconScale,
@@ -196,7 +229,7 @@ internal fun ModernSidebarBlurPanel(
                         // Recording dot.
                         badge = item.badge,
                         modifier = Modifier
-                            .fillMaxWidth(0.92f)
+                            .fillMaxWidth(SIDEBAR_ITEM_SHARE)
                             .focusRequester(drawerItemFocusRequesters.getValue(item.route))
                             .then(com.nuvio.tv.ui.components.sidebarAppFade(item.appLeaving)) // A playing app fades
                             .then(com.nuvio.tv.launcher.sidebarCarried(item)) // Move (hold OK on it)
@@ -211,6 +244,7 @@ internal fun ModernSidebarBlurPanel(
         ) { com.nuvio.tv.launcher.MenuLogo(alpha = sidebarLabelAlpha) }
         // Shrinks a little to fit when the pages don't (Settings → Sidebar).
         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
+        val menuSize = remember { com.nuvio.tv.livetv.ui.SideMenuSize() }
         androidx.compose.foundation.layout.BoxWithConstraints(
             Modifier
                 .fillMaxWidth()
@@ -230,7 +264,7 @@ internal fun ModernSidebarBlurPanel(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shrinkToFit(fitMenu, room, 0.5f)
+                        .shrinkToFit(fitMenu, room, 0.5f, menuSize)
                         .heightIn(min = room),
                     verticalArrangement = sideMenuArrangement(drawerItems.count { it.pinnedBottom }),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -241,7 +275,7 @@ internal fun ModernSidebarBlurPanel(
             }
         }
         Column(
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).sizedAsPages(fitMenu, menuSize),
             verticalArrangement = Arrangement.spacedBy(4.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -260,6 +294,7 @@ private fun SidebarNavigationItem(
     isApp: Boolean = false,
     nowPlaying: Boolean = false,
     selected: Boolean,
+    accentWhenSelected: Boolean,
     focusEnabled: Boolean,
     labelAlpha: Float,
     iconScale: Float,
@@ -289,8 +324,8 @@ private fun SidebarNavigationItem(
     val backgroundColor = if (selected && !isFocused) backgroundColorTarget else animatedBackgroundColor
 
     val contentColorTarget = skinNavContent(isFocused, when {
-        selected -> accentColor
-        isFocused -> colors.TextPrimary
+        selected && accentWhenSelected -> accentColor
+        selected || isFocused -> colors.TextPrimary
         else -> colors.text.onOverlay
     })
     val animatedContentColor by animateColorAsState(
@@ -300,10 +335,10 @@ private fun SidebarNavigationItem(
     )
     val contentColor = if (selected && !isFocused) contentColorTarget else animatedContentColor
 
-    val iconBrush = if (selected && !(isFocused && NuvioTheme.skin.navFocus != null)) palette.accentBrush() else null
+    val iconBrush = if (selected && accentWhenSelected && !(isFocused && NuvioTheme.skin.navFocus != null)) palette.accentBrush() else null
     val iconTintTarget = skinNavContent(isFocused, when {
-        selected -> Color.White
-        isFocused -> colors.TextPrimary
+        selected && accentWhenSelected -> Color.White
+        selected || isFocused -> colors.TextPrimary
         else -> colors.text.onOverlay
     })
     val animatedIconTint by animateColorAsState(

@@ -11,6 +11,9 @@ suspend fun PlayerSettingsDataStore.setStreamAutoPlayMode(mode: StreamAutoPlayMo
 suspend fun PlayerSettingsDataStore.setStreamListSort(sort: StreamListSort) {
     store().edit { prefs -> prefs[streamListSortKey] = sort.name }
 }
+suspend fun PlayerSettingsDataStore.setStreamListWords(words: List<String>) {
+    store().edit { prefs -> prefs[streamListWordsKey] = words.joinToString("\n") }
+}
 suspend fun PlayerSettingsDataStore.setStreamQualityRules(rules: com.nuvio.tv.domain.model.DebridStreamPreferences) {
     store().edit { prefs -> prefs[streamQualityRulesKey] = com.nuvio.tv.core.player.QualityRulesJson.encode(rules) }
 }
@@ -111,6 +114,15 @@ suspend fun PlayerSettingsDataStore.setPreloadNextEpisodeSources(enabled: Boolea
 suspend fun PlayerSettingsDataStore.setBestMatch(enabled: Boolean) {
     store().edit { prefs -> prefs[bestMatchKey] = enabled }
 }
+suspend fun PlayerSettingsDataStore.setPlaybackOrders(enabled: Boolean) {
+    store().edit { prefs -> prefs[playbackOrdersKey] = enabled }
+}
+suspend fun PlayerSettingsDataStore.setSwitchSourcesThatStop(enabled: Boolean) {
+    store().edit { prefs -> prefs[switchSourcesThatStopKey] = enabled }
+}
+suspend fun PlayerSettingsDataStore.setLoadBeforePlay(enabled: Boolean) {
+    store().edit { prefs -> prefs[loadBeforePlayKey] = enabled }
+}
 suspend fun PlayerSettingsDataStore.setStillWatchingEnabled(enabled: Boolean) {
     store().edit { prefs ->
         prefs[stillWatchingEnabledKey] = enabled
@@ -143,7 +155,7 @@ suspend fun PlayerSettingsDataStore.setNextEpisodeThresholdMinutesBeforeEnd(minu
         prefs[nextEpisodeThresholdMinutesBeforeEndKey] = normalizeHalfStep(
             value = minutes,
             min = 0f,
-            max = 3.5f
+            max = com.nuvio.tv.ui.screens.player.PlayerNextEpisodeRules.MAX_THRESHOLD_MINUTES
         )
     }
 }

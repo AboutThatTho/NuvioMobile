@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Consentire a %1$s di riprodurre su questa TV?</string>
+    <string name="tv_link_ask_text">Può avviare video qui e farti da telecomando. Controlla che mostri anche lui questo numero.</string>
+    <string name="tv_link_allow">Consenti</string>
+    <string name="tv_link_play_on_tv">Riproduci sulla TV</string>
+    <string name="tv_link_choose_allow">Scegli Consenti sulla TV. Mostra anche lei questo numero.</string>
+    <string name="tv_link_playing_on">In riproduzione su %1$s</string>
+    <string name="tv_link_connect_to">Connetti a %1$s</string>
+    <string name="tv_link_connected_to">Connesso a %1$s</string>
+    <string name="tv_link_denied">%1$s non ha consentito questo telefono.</string>
+    <string name="tv_link_not_open">Apri Nuvio Launcher su %1$s, poi riprova.</string>
+    <string name="tv_link_no_answer">%1$s non risponde.</string>
+    <string name="tv_link_other_app">Sulla TV è aperta un\'altra app. Home riporta a Nuvio.</string>
+    <string name="tv_link_up">Su</string>
+    <string name="tv_link_down">Giù</string>
+    <string name="tv_link_left">Sinistra</string>
+    <string name="tv_link_right">Destra</string>
+    <string name="tv_link_rewind">Indietro veloce</string>
+    <string name="tv_link_forward">Avanti veloce</string>
+    <string name="tv_link_found_title">%1$s è nelle vicinanze</string>
+    <string name="tv_link_found_text">Riproduci lì da qui, o usa questo telefono come telecomando.</string>
+    <string name="tv_link_remote">Telecomando</string>
+    <string name="tv_link_add_songs">Aggiungi brani</string>
+    <string name="tv_link_watch_on_phone">Guarda sul telefono</string>
+    <string name="tv_link_open_on_phone">Apri Nuvio sul telefono, poi riprova.</string>
+    <string name="tv_link_party_open">Consenti agli ospiti di aggiungere brani</string>
+    <string name="tv_link_party_ask">Approva prima i brani</string>
+    <string name="tv_link_switch">Cambia TV</string>
+    <string name="tv_link_not_listed">Non vedi la tua TV? Aprici Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s è in standby. Premi un tasto qualsiasi per riattivarla.</string>
+    <string name="tv_link_box_start">Controlla altre app</string>
+    <string name="tv_link_box_code">Scrivi il codice mostrato sulla TV.</string>
+    <string name="tv_link_box_wrong">Non è il codice mostrato sulla TV. Riprova.</string>
+    <string name="tv_link_dont_allow">Non consentire</string>
+    <string name="tv_link_not_now">Nessuno ha risposto su %1$s. Sceglila per chiedere di nuovo.</string>
+    <string name="tv_link_bar">Barra per collegarsi alla TV</string>
+    <string name="tv_link_bar_sub">In fondo allo schermo quando c’è una TV nelle vicinanze. Se è disattivata, «Riproduci sulla TV» è in Altro.</string>
+    <string name="tv_link_bar_hidden">«Riproduci sulla TV» ora è in Altro. Per ripristinare la barra, vai in Impostazioni › Barra dei menu.</string>
+</resources>

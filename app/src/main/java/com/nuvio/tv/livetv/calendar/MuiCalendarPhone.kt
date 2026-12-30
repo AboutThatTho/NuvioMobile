@@ -71,7 +71,7 @@ internal fun MuiCalPhoneCards(
     ) {
         groups.forEach { group ->
             item(key = "head|" + group.label, span = { GridItemSpan(maxLineSpan) }) {
-                Column(Modifier.padding(top = 4.dp, start = 2.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     MuiText(group.label, size = 16, strong = true, color = if (group.today) Mui.accent else Mui.Text)
                     if (group.entries.isEmpty()) MuiText(stringResource(R.string.calendar_day_empty), size = 13, color = Mui.Dim)
                 }
@@ -163,7 +163,7 @@ private fun dayGroup(day: LocalDate, byDay: Map<LocalDate, List<CalendarEntry>>,
 @Composable
 private fun Turner(title: String, home: String?, onBack: () -> Unit, onNext: () -> Unit, onHome: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        MuiText(title, Modifier.weight(1f).padding(start = 2.dp), size = 17, strong = true)
+        MuiText(title, Modifier.weight(1f), size = 17, strong = true)
         if (home != null) MuiPill(home, selected = false, small = true, onClick = onHome)
         MuiNavButton(next = false, onClick = onBack)
         MuiNavButton(next = true, onClick = onNext)

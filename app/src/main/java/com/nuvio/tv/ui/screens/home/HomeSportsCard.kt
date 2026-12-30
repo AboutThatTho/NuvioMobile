@@ -331,7 +331,7 @@ internal fun HomeSportsCardBody(
                     TeamLogo(home.team, 20.dp)
                     Text(
                         text = if (upcoming) {
-                            startText(LocalContext.current, ev)
+                            startText(ev)
                         } else if (live) {
                             listOfNotNull(stringResource(R.string.launcher_home_sports_live), ev.status?.takeIf { it.isNotBlank() })
                                 .joinToString(" · ")
@@ -376,8 +376,8 @@ private const val GOAL_DELAY_MS = 450L
 private const val GOAL_FRESH_MS = 4_000L
 
 /** The start time ("7:00 PM"): upcoming games on the card are always today. */
-private fun startText(context: Context, ev: SportsEvent): String =
-    if (!ev.hasTime) "" else android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(ev.startMs))
+private fun startText(ev: SportsEvent): String =
+    if (!ev.hasTime) "" else com.nuvio.tv.livetv.ui.formatClock(ev.startMs, com.nuvio.tv.livetv.ui.LiveClock.use24h)
 
 /** A team's name (small, grey) and score (larger, white), the score after the name for the away side. */
 @Composable

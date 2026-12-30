@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Значки груп</string>
     <string name="mui_set_group_icons">Значки груп</string>
     <string name="mui_set_group_icons_summary">Прапор або значок перед кожною групою в новому вигляді.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Вкладка під час відкриття ТБ</string>
-    <string name="mui_set_open_tab">Відкривати ТБ на вкладці</string>
+    <string name="mui_set_open_tab">Початкова сторінка</string>
     <string name="mui_set_open_tab_summary">Вкладка, на якій відкривається новий вигляд: Телегід, список Каналів або остання використана.</string>
     <string name="mui_set_open_tab_last">Остання</string>
     <string name="mui_groups">Групи</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Групи, канали, телегід і вигляд</string>
     <string name="mui_disp_tab_groups">Групи й канали</string>
     <string name="mui_disp_tab_look">Вигляд і фільтри</string>
-    <string name="mui_disp_open_group">Відкривати групу</string>
+    <string name="mui_disp_open_group">Початкова група</string>
     <string name="mui_disp_group_list">Список груп</string>
     <string name="mui_disp_both_tabs">обидві вкладки</string>
     <string name="mui_disp_group_icons_note">Прапори й значки ліворуч</string>

@@ -14,7 +14,7 @@
     <string name="sportsui_close">Schließen</string>
     <string name="sportsui_delay_minutes">%1$d Min.</string>
     <string name="sportsui_delay_off">Aus</string>
-    <string name="sportsui_dismiss">Dismiss</string>
+    <string name="sportsui_dismiss">Schließen</string>
     <string name="sportsui_done">Fertig</string>
     <string name="sportsui_edit">Bearbeiten</string>
     <string name="sportsui_ended">Abgeschlossen</string>
@@ -24,9 +24,9 @@
     <string name="sportsui_home_caps">HEIM</string>
     <string name="sportsui_in_use">"In Verwendung"</string>
     <string name="sportsui_kind_networks">Netzwerke</string>
-    <string name="sportsui_lang_es">Spanish</string>
+    <string name="sportsui_lang_es">Spanisch</string>
     <string name="sportsui_leagues_on_of">%1$d von %2$d an</string>
-    <string name="sportsui_listing_both">Both</string>
+    <string name="sportsui_listing_both">Beide</string>
     <string name="sportsui_live">LIVE</string>
     <string name="sportsui_live_word">Live</string>
     <string name="sportsui_multiview">Multi-view</string>
@@ -40,10 +40,10 @@
     <string name="sportsui_probe_playing">Wird abgespielt</string>
     <string name="sportsui_probe_unavailable">Nicht verfügbar</string>
     <string name="sportsui_probe_waiting">Wartet</string>
-    <string name="sportsui_region_english">English</string>
-    <string name="sportsui_region_uk">United Kingdom</string>
-    <string name="sportsui_region_us">United States</string>
-    <string name="sportsui_remove">Remove</string>
+    <string name="sportsui_region_english">Englisch</string>
+    <string name="sportsui_region_uk">Vereinigtes Königreich</string>
+    <string name="sportsui_region_us">Vereinigte Staaten</string>
+    <string name="sportsui_remove">Entfernen</string>
     <string name="sportsui_results">ERGEBNISSE</string>
     <string name="sportsui_save">Speichern</string>
     <string name="sportsui_saved">"Gespeichert"</string>
@@ -536,7 +536,6 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Noch keine Links. Halte bei einem Spiel OK → Sender korrigieren, wähle den richtigen Sender und dann ein Netzwerk oder ein Team, um ihn weiter zu verwenden.</string>
     <string name="sportsui_settings_notice_updating">Sports wird aktualisiert…</string>
     <string name="sportsui_settings_notice_removed">Entfernt: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Die Sportseite, Spielerinnerungen und Ergebnisse in der Infoleiste sind aus. Ein- und ausgeschaltet wird das unter Einstellungen → Seitenleiste."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Die Reihenfolge der Reihen deiner Teams und Ligen in Mein Sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Alle Events zeigt die Ligen deiner Region und alles, dem du folgst"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV hinkt dem Live-Spiel hinterher. Spielstände, Spieluhren, Ergebnisse und Tormeldungen warten so lange, damit sie nicht erscheinen, bevor du es siehst"</string>
@@ -581,7 +580,7 @@
     <string name="sportsui_not_found_live">"Noch nicht in deinen Sendern gefunden. Solange die Seite offen ist, wird jede Minute neu geprüft."</string>
     <string name="sportsui_now_prefix">"Jetzt: "</string>
     <string name="sportsui_play_in">"Play-In"</string>
-    <string name="sportsui_playing_on_tv">"Läuft auf diesem Fernseher"</string>
+    <string name="sportsui_playing_on_tv">"Läuft auf diesem Gerät"</string>
     <string name="sportsui_playoffs">"Playoffs"</string>
     <string name="sportsui_postponed_caps">"VERSCHOBEN"</string>
     <string name="sportsui_premium_event">"PREMIUM-LIVE-EVENT"</string>

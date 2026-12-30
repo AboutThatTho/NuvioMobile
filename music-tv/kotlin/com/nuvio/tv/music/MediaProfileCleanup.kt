@@ -39,13 +39,14 @@ internal class MediaProfileCleanup(private val app: Context) : ProfileScopedCred
     override fun removeProfile(profileId: Int) {
         credentials().forEach { it.write(profileId, null) }
         removeLocal(profileId)
+        MusicLibrarySync.removeProfile(app, profileId, everywhere = true)
     }
 
     override fun clearAllProfiles() {
         credentials().forEach { it.clear() }
         val ids = File(app.applicationInfo.dataDir, "shared_prefs").list().orEmpty()
             .mapNotNull { file -> mediaFile.matchEntire(file)?.groupValues?.get(1)?.toIntOrNull() }.toSet()
-        ids.forEach(::removeLocal)
+        ids.forEach { removeLocal(it); MusicLibrarySync.removeProfile(app, it, everywhere = false) }
     }
 
     private fun removeLocal(id: Int) {
@@ -55,7 +56,7 @@ internal class MediaProfileCleanup(private val app: Context) : ProfileScopedCred
                 app.deleteSharedPreferences(file.removeSuffix(".xml"))
             }
         }
-        for (base in listOf("music_curation.json_p", "music_feed_cache.json_p", "music_account_library.json_p", "music_spotify.json_p", "music_spotify_songs.json_p")) {
+        for (base in listOf("music_curation.json_p", "music_feed_cache.json_p", "music_account_library.json_p", "music_spotify.json_p", "music_spotify_songs.json_p", "music_spotify_matches.json_p", "music_spotify_likes.json_p")) {
             File(app.filesDir, base + id).delete()
         }
         MusicGeminiCache.clear(app, id)

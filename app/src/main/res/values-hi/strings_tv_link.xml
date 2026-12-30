@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">%1$s को इस टीवी पर चलाने दें?</string>
+    <string name="tv_link_ask_text">यह यहाँ वीडियो चला सकता है और आपका रिमोट बन सकता है। देख लें कि उस पर भी यही नंबर है।</string>
+    <string name="tv_link_allow">अनुमति दें</string>
+    <string name="tv_link_play_on_tv">टीवी पर चलाएँ</string>
+    <string name="tv_link_choose_allow">टीवी पर \"अनुमति दें\" चुनें। उस पर भी यही नंबर है।</string>
+    <string name="tv_link_playing_on">%1$s पर चल रहा है</string>
+    <string name="tv_link_connect_to">%1$s से जोड़ें</string>
+    <string name="tv_link_connected_to">%1$s से जुड़ा है</string>
+    <string name="tv_link_denied">%1$s ने इस फ़ोन को अनुमति नहीं दी।</string>
+    <string name="tv_link_not_open">%1$s पर Nuvio Launcher खोलें, फिर दोबारा कोशिश करें।</string>
+    <string name="tv_link_no_answer">%1$s जवाब नहीं दे रहा।</string>
+    <string name="tv_link_other_app">टीवी पर कोई दूसरा ऐप खुला है। होम दबाने से Nuvio वापस आएगा।</string>
+    <string name="tv_link_up">ऊपर</string>
+    <string name="tv_link_down">नीचे</string>
+    <string name="tv_link_left">बाएँ</string>
+    <string name="tv_link_right">दाएँ</string>
+    <string name="tv_link_rewind">पीछे करें</string>
+    <string name="tv_link_forward">तेज़ी से आगे</string>
+    <string name="tv_link_found_title">%1$s पास में है</string>
+    <string name="tv_link_found_text">यहाँ से उस पर चलाएँ, या इस फ़ोन को उसका रिमोट बनाएँ।</string>
+    <string name="tv_link_remote">रिमोट</string>
+    <string name="tv_link_add_songs">गाने जोड़ें</string>
+    <string name="tv_link_watch_on_phone">फ़ोन पर देखें</string>
+    <string name="tv_link_open_on_phone">अपने फ़ोन पर Nuvio खोलें, फिर दोबारा कोशिश करें।</string>
+    <string name="tv_link_party_open">मेहमानों को गाने जोड़ने दें</string>
+    <string name="tv_link_party_ask">पहले गाने मंज़ूर करें</string>
+    <string name="tv_link_switch">टीवी बदलें</string>
+    <string name="tv_link_not_listed">आपका टीवी नहीं दिख रहा? उस पर Nuvio Launcher खोलें।</string>
+    <string name="tv_link_asleep">%1$s स्टैंडबाय में है। चालू करने के लिए कोई भी बटन दबाएँ।</string>
+    <string name="tv_link_box_start">दूसरे ऐप नियंत्रित करें</string>
+    <string name="tv_link_box_code">टीवी पर दिख रहा कोड लिखें।</string>
+    <string name="tv_link_box_wrong">यह टीवी वाला कोड नहीं है। दोबारा कोशिश करें।</string>
+    <string name="tv_link_dont_allow">अनुमति न दें</string>
+    <string name="tv_link_not_now">%1$s पर किसी ने जवाब नहीं दिया। दोबारा पूछने के लिए इसे चुनें।</string>
+    <string name="tv_link_bar">टीवी से कनेक्ट करने का बार</string>
+    <string name="tv_link_bar_sub">पास में टीवी होने पर स्क्रीन के नीचे दिखता है। बंद होने पर “टीवी पर चलाएँ” “और” में मिलता है।</string>
+    <string name="tv_link_bar_hidden">“टीवी पर चलाएँ” अब “और” में है। बार वापस लाने के लिए सेटिंग्स › मेनू बार पर जाएँ।</string>
+</resources>

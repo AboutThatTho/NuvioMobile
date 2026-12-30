@@ -30,7 +30,7 @@
     <string name="iptv_network_find_searching">Se caută în rețeaua ta de acasă…</string>
     <string name="iptv_network_find_pick">Alege calculatorul sau NAS-ul pe care salvezi înregistrările.</string>
     <string name="iptv_network_find_none">Nu s-a găsit nimic. Verifică dacă calculatorul sau NAS-ul e pornit, pe aceeași rețea și cu partajarea de fișiere pornită, apoi caută din nou. Sau scrie adresa lui.</string>
-    <string name="iptv_network_find_no_network">Acest TV nu e pe o rețea de acasă (Wi-Fi sau Ethernet), deci nu e nimic de căutat.</string>
+    <string name="iptv_network_find_no_network">Acest dispozitiv nu e pe o rețea de acasă (Wi-Fi sau Ethernet), deci nu e nimic de căutat.</string>
     <string name="iptv_network_find_vpn">VPN-ul acestui dispozitiv e pornit, deci unele calculatoare s-ar putea să nu apară. Dacă al tău nu e în listă, scrie adresa lui în schimb.</string>
     <string name="iptv_network_find_again">Caută din nou</string>
     <string name="iptv_network_find_back">Înapoi</string>

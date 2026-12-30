@@ -5,6 +5,8 @@ import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.DefaultTrackNameProvider
+import com.nuvio.tv.core.player.dvmkv.DolbyAtmosMetadata
+import com.nuvio.tv.core.player.dvmkv.DtsStreamType
 
 /**
  * Custom track name provider that shows codec info (TrueHD, DTS-HD, etc.)
@@ -17,7 +19,11 @@ class CustomDefaultTrackNameProvider(resources: Resources) : DefaultTrackNamePro
         var trackName = super.getTrackName(format)
 
         if (format.sampleMimeType != null) {
-            var sampleFormat = resolveCodecName(format.sampleMimeType, format.codecs)
+            var sampleFormat = if (MimeTypes.isAudio(format.sampleMimeType)) {
+                formatAudioCodecName(format)
+            } else {
+                resolveCodecName(format.sampleMimeType, format.codecs)
+            }
             if (sampleFormat == null) {
                 sampleFormat = format.sampleMimeType
             }
@@ -36,6 +42,18 @@ class CustomDefaultTrackNameProvider(resources: Resources) : DefaultTrackNamePro
     }
 
     companion object {
+        /** Format a human-readable audio codec label including Dolby Atmos and DTS-HD sub-types. */
+        fun formatAudioCodecName(format: Format?): String? {
+            if (format == null) return null
+            return when (format.sampleMimeType) {
+                MimeTypes.AUDIO_E_AC3_JOC -> "E-AC-3 · Dolby Atmos"
+                MimeTypes.AUDIO_TRUEHD ->
+                    if (DolbyAtmosMetadata.isAtmos(format)) "TrueHD · Dolby Atmos" else "TrueHD"
+                MimeTypes.AUDIO_DTS_HD -> DtsStreamType.of(format)?.label ?: "DTS-HD"
+                else -> formatNameFromMime(format.sampleMimeType)
+            }
+        }
+
         /**
          * Resolve a human-readable codec name from a MIME type, falling back to
          * [MimeTypes.getVideoMediaMimeType] / [MimeTypes.getMediaMimeType] when

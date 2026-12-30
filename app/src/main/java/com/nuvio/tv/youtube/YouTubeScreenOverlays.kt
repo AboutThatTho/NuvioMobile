@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.mobile.mobileScrollX
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -43,6 +44,7 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
             onTogglePinned = { viewModel.menuTogglePinned() },
             onDeletePlaylist = { viewModel.menuDeletePlaylist() },
             onNotInterested = { viewModel.menuNotInterested() },
+            onRemoveFromHistory = { viewModel.menuRemoveFromHistory() },
             onBlockChannel = { viewModel.menuBlockChannel() },
             onRemoveFromPlaylist = { viewModel.menuRemoveFromThisPlaylist() },
             onDownload = {
@@ -51,11 +53,14 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
                     YtDownloadTarget(id, open.item.title, open.item.author, open.item.channelId, open.item.thumbnail, (open.item.source.durationMs / 1000L).toInt())
                 }
             },
+            onComments = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) ({ viewModel.closeMenu(); viewModel.commentsOf.value = open.item }) else null,
             rowTitle = viewModel.menuRowTitle,
             onHideRow = { viewModel.menuHideRow() }
         )
     }
     downloading?.let { target -> NuTubeDownloadSheet(target, viewModel) { downloading = null } }
+
+    NuTubeFeedComments(viewModel, onPlay)
 
     val short by viewModel.short.collectAsState()
     short?.let { playing ->
@@ -88,7 +93,7 @@ internal fun SearchFilterChips(
     downFocus: FocusRequester?,
     onPick: (YtSearchFilter) -> Unit
 ) = Row(
-    Modifier.fillMaxWidth().focusGroup().padding(bottom = HEADER_GAP, start = CARD_EDGE),
+    Modifier.fillMaxWidth().focusGroup().mobileScrollX().padding(bottom = HEADER_GAP, start = CARD_EDGE, end = CARD_EDGE),
     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
 ) {
     YtSearchFilter.entries.forEach { filter ->

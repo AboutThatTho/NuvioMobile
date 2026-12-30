@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Lagrer i %1$s</string>
     <string name="iptv_od_saving_to_free">Lagrer i %1$s · %2$s ledig</string>
     <string name="iptv_od_choose_dl_folder">Velg nedlastingsmappe</string>
-    <string name="iptv_od_no_downloads">Ingen nedlastinger ennå</string>
     <string name="iptv_od_no_downloads_folder">Velg en nedlastingsmappe, og last deretter ned filmer og episoder fra On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Filmer og episoder du laster ned fra On Demand, vises her.</string>
     <string name="iptv_od_more_waiting">I køen: %1$d</string>
@@ -103,11 +102,11 @@
     <string name="iptv_od_dl_folder">Nedlastingsmappe</string>
     <string name="iptv_od_dl_folder_hint">Velg hvor nye filmer og episoder skal lagres.</string>
     <string name="iptv_od_choose_folder">Velg mappe</string>
-    <string name="iptv_od_use_browse">Bruk Bla gjennom stasjoner på denne TV-en.</string>
-    <string name="iptv_od_no_picker">Denne TV-en har ingen mappevelger.</string>
+    <string name="iptv_od_use_browse">Bruk Bla gjennom stasjoner på denne enheten.</string>
+    <string name="iptv_od_no_picker">Denne enheten har ingen mappevelger.</string>
     <string name="iptv_od_browse_drives">Bla gjennom stasjoner</string>
     <string name="iptv_od_browse_drives_hint">Intern lagring, SD-kort eller USB-stasjon</string>
-    <string name="iptv_od_no_file_settings">Denne TV-en åpnet ikke innstillingene for filtilgang.</string>
+    <string name="iptv_od_no_file_settings">Denne enheten åpnet ikke innstillingene for filtilgang.</string>
     <string name="iptv_od_err_choose_episode">Velg en episode å laste ned.</string>
     <string name="iptv_od_err_episode_playlist">Velg en episode fra denne spillelisten.</string>
     <string name="iptv_od_err_choose_folder">Velg en nedlastingsmappe først.</string>

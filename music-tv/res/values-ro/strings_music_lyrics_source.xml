@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">Versuri: %1$s</string>
+    <string name="music_lyrics_try_another">Încearcă altă sursă</string>
+    <string name="music_lyrics_captions">Subtitrări YouTube</string>
+    <string name="music_clean_view">Vizualizare simplă</string>
+</resources>

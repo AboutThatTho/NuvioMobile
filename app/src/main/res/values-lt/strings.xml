@@ -330,7 +330,6 @@
     <string name="layout_modern_sidebar">Moderni šoninė juosta</string>
     <string name="layout_modern_sidebar_sub">Įjungti plaukiojančią šoninę navigaciją.</string>
     <string name="layout_modern_sidebar_blur">Modernios šoninės juostos suliejimas</string>
-    <string name="layout_modern_sidebar_blur_sub">Perjungti suliejimo efektą modernios šoninės juostos paviršiams.</string>
     <string name="layout_show_hero">Rodyti pagrindinę (hero) dalį</string>
     <string name="layout_show_hero_sub">Rodyti pagrindinius elementus pradinio ekrano viršuje.</string>
     <string name="layout_show_discover">Rodyti arba slėpti „Atrasti“</string>
@@ -341,6 +340,8 @@
     <string name="layout_addon_name_sub">Rodyti šaltinio pavadinimą po katalogo pavadinimu.</string>
     <string name="layout_catalog_type">Rodyti katalogo tipą</string>
     <string name="layout_catalog_type_sub">Rodyti tipo galūnę šalia katalogo pavadinimo (Filmas/Serialas).</string>
+    <string name="layout_collection_item_preview">Kolekcijos Elemento Peržiūra</string>
+    <string name="layout_collection_item_preview_sub">Rodyti informaciją apie paryškintą kūrinį šalia tinklelio, kai kolekcijoje naudojami skirtukai.</string>
     <string name="layout_hide_unreleased">Slėpti neišleistą turinį</string>
     <string name="layout_hide_unreleased_sub">Slėpti filmus ir laidas, kurios dar nebuvo išleistos.</string>
     <string name="layout_section_detail">Išsamios informacijos puslapis</string>
@@ -437,7 +438,7 @@
     <!-- TraktScreen -->
     <string name="trakt_description">Sinchronizuokite savo žiūrėjimo sąrašą, žiūrėjimo pažangą, tęsimo istoriją, peržiūrų registravimą (scrobbles) ir asmeninius sąrašus su „Trakt“.</string>
     <string name="trakt_connected_as">Prisijungta kaip %1$s</string>
-    <string name="trakt_awaiting_instruction">Eikite į trakt.tv/activate ir įveskite šį kodą:</string>
+    <string name="trakt_awaiting_instruction">Eikite į auth.trakt.tv/activate ir įveskite šį kodą:</string>
     <string name="trakt_waiting_approval">Laukiama patvirtinimo…</string>
     <string name="qr_login_approved">Prisijungimas patvirtintas. Užbaigiama…</string>
     <string name="qr_login_pending">Laukiama patvirtinimo jūsų telefone…</string>
@@ -474,13 +475,6 @@
     <string name="debug_account_tab_subtitle">Rodyti „Paskyros“ (Account) skirtuką nustatymų navigacijoje</string>
     <string name="debug_sync_code_title">Sinchronizavimo kodo funkcijos</string>
     <string name="debug_sync_code_subtitle">Rodyti „Generuoti/Įvesti sinchronizavimo kodą“ mygtukus paskyros nustatymuose</string>
-    <string name="debug_section_account">Paskyra</string>
-    <string name="debug_manual_signin_title">Rankinis prisijungimas</string>
-    <string name="debug_manual_signin_subtitle">Prisijungti su el. paštu ir slaptažodžiu („Supabase auth“)</string>
-    <string name="debug_email_placeholder">El. paštas</string>
-    <string name="debug_password_placeholder">Slaptažodis</string>
-    <string name="debug_signing_in">Prisijungiama…</string>
-    <string name="debug_sign_in">Prisijungti</string>
     <string name="debug_error_dialog_title">Atkūrimo klaida</string>
     <string name="debug_error_dialog_subtitle">Atkūrimo metu įvyko klaida.\n\nKlaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis grąžino HTTP 503 (Paslauga nepasiekiama).</string>
     <string name="debug_dismiss">Atmesti</string>
@@ -674,7 +668,7 @@
     <string name="auth_qr_scan_instruction">Nuskenuokite QR kodą arba įveskite trumpąjį kodą naršyklėje.</string>
     <string name="auth_qr_refresh">Atnaujinti kodą</string>
     <string name="auth_qr_continue_without_account">Tęsti be paskyros</string>
-    <string name="auth_qr_connected">Jūsų paskyra prijungta šiame televizoriuje.</string>
+    <string name="auth_qr_connected">Jūsų paskyra prijungta šiame įrenginyje.</string>
     <string name="auth_qr_synced_data">Jūsų sinchronizuojami duomenys</string>
     <string name="auth_qr_generating">Generuojama…</string>
     <string name="auth_qr_unavailable">QR kodas nepasiekiamas. Atnaujinkite ir bandykite dar kartą.</string>
@@ -973,7 +967,7 @@
     <string name="appearance_launcher_artwork">Paleidyklės iliustracija</string>
     <string name="appearance_launcher_artwork_subtitle">Pasirinkite, kaip „Nuvio“ atrodys televizoriaus pradžios ekrane</string>
     <string name="ambient_mode_title">Aplinkos režimas</string>
-    <string name="ambient_mode_subtitle">Rodyti katalogų iliustracijas arba savo nuotraukas, kai televizorius nenaudojamas</string>
+    <string name="ambient_mode_subtitle">Rodo filmų ir serialų vaizdus arba jūsų nuotraukas, kai televizorius nenaudojamas</string>
     <string name="ambient_mode_enabled_subtitle">Kurį laiką nenaudojant pulto užpildyti ekraną fono vaizdais</string>
     <string name="ambient_mode_timeout">Įjungti po</string>
     <string name="ambient_mode_timeout_subtitle">Kiek laiko laukti prieš įjungiant aplinkos režimą</string>
@@ -982,6 +976,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Pasirinkite iki 3 katalogų</string>
     <string name="ambient_mode_catalogs_default">Kaip pagrindiniame skydelyje</string>
     <string name="ambient_mode_catalogs_count">%1$d iš %2$d</string>
+    <string name="ambient_allow_tv_sleep">Leisti televizoriui užmigti</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Leisti televizoriui naudoti įprastus ekrano užsklandos ir budėjimo laikmačius</string>
+    <string name="ambient_slide_duration">Kiekvieno fono rodymo trukmė</string>
+    <string name="ambient_slide_duration_subtitle">Kiek laiko rodomas kiekvienas fonas, prieš jam išnykstant</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Vaizdų šaltiniai</string>
+    <string name="ambient_artwork_from_subtitle">Iš kur imami filmų ir serialų vaizdai. Galite pasirinkti kelis.</string>
+    <string name="ambient_include_catalogs">Katalogų vaizdai</string>
+    <string name="ambient_continue_watching">Vaizdai iš Tęsti žiūrėjimą</string>
+    <string name="ambient_watchlist">Žiūrėjimo sąrašo vaizdai</string>
+    <string name="ambient_tmdb_movies">Populiarūs TMDB filmai</string>
+    <string name="ambient_tmdb_tv">Populiarūs TMDB serialai</string>
     <string name="appearance_app_icon_and_banner">Programos piktograma ir reklamjuostė</string>
     <string name="appearance_app_icon_and_banner_subtitle">Keisti programos piktogramą ir reklamjuostę</string>
     <string name="appearance_app_icon_picker_title">Pasirinkite programos piktogramą ir reklamjuostę</string>
@@ -2163,7 +2169,7 @@
     <string name="trakt_error_public_request_failed">„Trakt“ užklausa nepavyko</string>
     <string name="trakt_error_list_not_found_or_private">„Trakt“ sąrašas nerastas arba nėra viešas</string>
     <string name="trakt_error_rate_limit_reached">Pasiekta „Trakt“ užklausų riba</string>
-    <string name="trakt_status_enter_activation_code">Įveskite kodą adresu trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Įveskite kodą adresu auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Sinchronizuojama…</string>
     <string name="trakt_status_sync_completed">Sinchronizavimas baigtas</string>
     <string name="trakt_status_disconnected">Atsijungta nuo „Trakt“</string>
@@ -2225,7 +2231,6 @@
     <string name="cd_expand">Išskleisti %1$s</string>
     <string name="cd_collapse">Suskleisti %1$s</string>
     <string name="cd_qr_login">Prisijungimo QR kodas</string>
-    <string name="debug_signin_success">Sėkmingai prisijungta</string>
     <string name="debug_generate_description">Derinimo metu sukurtas %1$s elementas Nr. %2$d</string>
     <string name="debug_generate_result_failed">Nepavyko: %1$s</string>
     <string name="debug_generate_library_result_added">Į biblioteką pridėta elementų: %1$d</string>
@@ -3007,7 +3012,7 @@
     <string name="sub_font_serif">"Su užraitais"</string>
     <string name="sub_font_mono">"Lygiaplotis"</string>
     <string name="sub_font_import">"Importuoti iš telefono"</string>
-    <string name="sub_font_import_desc">"Pridėkite .ttf arba .otf šriftą iki 10 MB. Importuoti šriftai lieka šiame televizoriuje."</string>
+    <string name="sub_font_import_desc">"Pridėkite .ttf arba .otf šriftą iki 10 MB. Importuoti šriftai lieka šiame įrenginyje."</string>
     <string name="sub_font_import_qr">"Nuskaitykite telefonu, kad pridėtumėte .ttf arba .otf šriftą"</string>
     <string name="sub_font_missing">"Šiame įrenginyje šriftas nepasiekiamas. Naudojamas numatytasis."</string>
     <string name="sub_font_remove">"Pašalinti %1$s"</string>
@@ -3107,7 +3112,6 @@
         <item quantity="many">"%d serijos"</item>
         <item quantity="other">"%d serijų"</item>
     </plurals>
-    <string name="library_empty_title">"Nėra ką rodyti"</string>
     <string name="library_empty_local_hint">"Pakeiskite filtrus arba išsaugokite mėgstamus, kad juos čia matytumėte"</string>
     <string name="library_empty_trakt_hint">"Pakeiskite filtrus arba informacijoje spauskite +, kad pridėtumėte į žiūrėjimo sąrašą ar kitus sąrašus"</string>
     <string name="library_empty_simkl_hint">"Pakeiskite filtrus arba informacijoje spauskite +, kad pridėtumėte prie Simkl būsenos"</string>
@@ -3214,14 +3218,14 @@
     <string name="debrid_stream_min_quality_title">"Minimali kokybė"</string>
     <string name="player_mark_link_not_working">"Žymėti kaip neveikiančią"</string>
     <string name="player_mark_dead_title">"Žymėti nuorodą kaip neveikiančią?"</string>
-    <string name="player_mark_dead_message">"Ši nuoroda bus pažymėta kaip neveikianti šiame televizoriuje. Ji bus pašalinta iš šaltinių sąrašo, o geriausios kokybės automatinis paleidimas ją praleis. Šiame televizoriuje to anuliuoti negalima."</string>
+    <string name="player_mark_dead_message">"Ši nuoroda bus pažymėta kaip neveikianti šiame įrenginyje. Ji bus pašalinta iš šaltinių sąrašo, o geriausios kokybės automatinis paleidimas ją praleis. Šiame įrenginyje to anuliuoti negalima."</string>
     <string name="player_mark_dead_confirm">"Pažymėti"</string>
     <string name="dead_link_title">"Ši nuoroda neveikia"</string>
     <string name="dead_link_body">"Šis vaizdo įrašas daug trumpesnis, nei turėtų būti, todėl panašu į laikiną užpildą. Daugiau jis nebus parinktas."</string>
     <string name="dead_link_play_next_best">"Leisti kitą geriausią"</string>
     <string name="dead_link_keep_watching">"Žiūrėti toliau"</string>
     <string name="stream_play_best">Geriausias šaltinis  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Parinkta šiam televizoriui: rodo %1$s</string>
+    <string name="stream_picked_for_tv">Parinkta šiam įrenginiui: rodo %1$s</string>
     <string name="stream_picked_speed">%1$s · internetas apie %2$s Mb/s</string>
     <string name="stream_picked_up_to_1080p">iki 1080p</string>
     <string name="stream_picked_and">%1$s ir %2$s</string>
@@ -3233,8 +3237,6 @@
     <string name="cw_dialog_not_today_desc">Rytoj vėl bus pradžios ekrane.</string>
     <string name="search_still_searching">Vis dar ieškoma…</string>
     <string name="search_looking_on_demand">Peržiūrimi jūsų „On Demand“ filmai ir serialai</string>
-    <string name="auth_qr_or">arba</string>
-    <string name="auth_qr_sign_in_link">Prisijungti su nuoroda</string>
     <string name="player_no_previous_video">Nėra ankstesnio vaizdo įrašo</string>
     <string name="player_no_next_video">Nėra kito vaizdo įrašo</string>
     <string name="setup_adb_connect_intro">Naudokite susiejimo adresą ir kodą iš „Kūrėjo parinktys“ → „Belaidis derinimas“ → „Susieti įrenginį naudojant susiejimo kodą“, tada prisijunkite adresu iš pagrindinio „Belaidžio derinimo“ ekrano (jo prievadas kitas). Toliau vietoj PORT įrašykite tą ryšio prievadą.</string>
@@ -3248,4 +3250,8 @@
     <string name="subtitle_on">Įjungta</string>
     <string name="livetv_guide_filter_unknown_help">Kanalų filtruose įjunkite „Įtraukti nežinomas kalbas“, kad matytumėte srautus be kalbos žymės.</string>
     <string name="settings_integrations_subtitle">Jūsų sekimo paskyros ir paslaugos, su kuriomis veikia Nuvio</string>
+    <string name="playback_recognize_openings">Atpažinti įžangas iš garso</string>
+    <string name="playback_recognize_openings_sub">Randa įžangą pagal jos muziką leidžiamame faile, lygindama sezono serijas tarpusavyje ir su atvira duomenų baze nuvio-openings „GitHub“ svetainėje. Garsas niekada nepalieka šio įrenginio.</string>
+    <string name="playback_share_openings">Dalytis rastomis įžangomis</string>
+    <string name="playback_share_openings_sub">Siunčia laikus ir įžangos atspaudą į tą viešą duomenų bazę kartu su serija ir failo dydžiu, trukme bei maišos pavadinimu. Nieko apie jus ar jūsų priedus.</string>
 </resources>

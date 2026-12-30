@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.mobileScrollX
@@ -117,7 +118,7 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
             // Level with the floating navigation pill, and starting after it, like the Sports top bar.
             Modifier.fillMaxSize().muiScreenBackground().muiSideKeysInside()
                 .muiTopBarInset(reserveNavPill, if (upright) 6.dp else 27.dp, MuiTopBarRowHeight)
-                .padding(horizontal = if (upright) UPRIGHT_EDGE else MuiMargin)
+                .padding(start = if (upright) UPRIGHT_EDGE else muiStartMargin(), end = if (upright) UPRIGHT_EDGE else MuiMargin)
                 .focusProperties { exit = { FocusRequester.Cancel } }
                 .focusGroup(),
         ) {
@@ -253,8 +254,10 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
     val pillReq = remember(sport) { FocusRequester() }
     Column(Modifier.fillMaxSize()) {
         // ---- the leagues across the top (a league is shown as soon as it's highlighted)
+        val leagueRow = rememberLazyListState()
         LazyRow(
-            Modifier.fillMaxWidth().muiEdgeFade(start = 0.dp, end = 48.dp).focusProperties { enter = { pillReq } }.focusGroup(),
+            Modifier.rowEdgeFade(leagueRow).fillMaxWidth().focusProperties { enter = { pillReq } }.focusGroup(),
+            state = leagueRow,
             horizontalArrangement = Arrangement.spacedBy(9.dp),
             contentPadding = PaddingValues(start = 4.dp, end = 60.dp, top = 6.dp, bottom = 6.dp),
         ) {
@@ -307,11 +310,11 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
     }
 }
 
-private fun LazyListScope.teamGrid(columns: Int, prefix: String, list: List<TeamInfo>, follows: SportsFollows, outlined: Boolean = false, onClick: (TeamInfo) -> Unit) {
+private fun LazyListScope.teamGrid(columns: Int, prefix: String, list: List<TeamInfo>, follows: SportsFollows, outlined: Boolean = false, leagues: Boolean = false, onClick: (TeamInfo) -> Unit) {
     list.chunked(columns).forEach { row ->
         item(key = "$prefix:${row.first().key}") {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { t -> TeamCard(t, follows.followedTeam(t) != null, outlined, Modifier.weight(1f)) { onClick(t) } }
+                row.forEach { t -> TeamCard(t, follows.followedTeam(t) != null, outlined, Modifier.weight(1f), if (leagues) SportsCatalog.league(t.leagueId)?.name else null) { onClick(t) } }
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
@@ -319,7 +322,7 @@ private fun LazyListScope.teamGrid(columns: Int, prefix: String, list: List<Team
 }
 
 @Composable
-private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modifier: Modifier, /** Under the name where teams of several leagues are listed: a school has one in each. */ league: String?, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     MuiFocusBox(modifier, shape = shape, card = true, onClick = onClick) { focused ->
         Row(
@@ -335,7 +338,10 @@ private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modif
         ) {
             MuiTeamLogo(team, 40.dp)
             Spacer(Modifier.width(12.dp))
-            MuiText(team.name, size = 16, weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.weight(1f))
+            Column(Modifier.weight(1f)) {
+                MuiText(team.name, size = 16, weight = FontWeight.SemiBold, maxLines = if (league == null) 2 else 1)
+                if (league != null) MuiText(league, size = 12, color = Mui.Dim, maxLines = 1)
+            }
             when {
                 followed -> Icon(Icons.Filled.Star, null, tint = Mui.accent, modifier = Modifier.size(20.dp))
                 outlined -> Icon(Icons.Filled.Add, null, tint = Mui.Dim, modifier = Modifier.size(20.dp))
@@ -377,7 +383,8 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
     val columns = teamColumns()
     val teams = remember(follows.teams) { follows.teams.map { it.asTeam() } }
     val leagueIds = remember(follows) { (follows.pins + follows.leagues).distinct() }
-    val leagues = remember(leagueIds) { leagueIds.mapNotNull { SportsCatalog.league(it) } }
+    val extraVersion by vm.extraVersion.collectAsStateWithLifecycle()
+    val leagues = remember(leagueIds, extraVersion) { leagueIds.mapNotNull { SportsCatalog.league(it) } }
     // Suggestions: teams of the leagues you follow (your teams' leagues first) that you don't follow yet.
     val suggested by produceState<List<TeamInfo>>(emptyList(), follows.teams.size, leagueIds) {
         delay(400)
@@ -401,7 +408,7 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
     ) {
         if (teams.isNotEmpty()) {
             item(key = "h:teams") { PaneHeading(stringResource(R.string.mfo_teams_n, teams.size), stringResource(com.nuvio.tv.mobile.touchHint(R.string.mfo_ok_unfollows, R.string.sportsui_ok_stop_following_touch))) }
-            teamGrid(columns, "f", teams, follows) { vm.repo.toggleTeam(it) }
+            teamGrid(columns, "f", teams, follows, leagues = true) { vm.repo.toggleTeam(it) }
         }
         if (leagues.isNotEmpty()) {
             item(key = "h:leagues") { PaneHeading(stringResource(R.string.mfo_leagues_n, leagues.size), if (teams.isEmpty()) stringResource(com.nuvio.tv.mobile.touchHint(R.string.mfo_ok_unfollows, R.string.sportsui_ok_stop_following_touch)) else null) }
@@ -432,7 +439,7 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
         }
         if (suggested.isNotEmpty()) {
             item(key = "h:sug") { PaneHeading(stringResource(R.string.mfo_suggested), null) }
-            teamGrid(columns, "s", suggested, follows, outlined = true) { vm.repo.toggleTeam(it) }
+            teamGrid(columns, "s", suggested, follows, outlined = true, leagues = true) { vm.repo.toggleTeam(it) }
         }
     }
 }

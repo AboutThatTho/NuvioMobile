@@ -12,12 +12,14 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
+import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.MyTheme
 import com.nuvio.tv.ui.theme.NuvioSkins
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.ThemeFile
 import com.nuvio.tv.ui.theme.UserTheme
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -52,9 +54,29 @@ class ThemeUploadPageTest {
     }
 
     @Test
-    fun `a TV has no browser to open the page in`() {
+    fun `a theme being made is shown without saying it is added`() {
+        var state by mutableStateOf(ThemeUpload(address = "http://192.168.1.20:8114", added = mine))
+        compose.setContent { NuvioTheme { ThemeUploadPage(state, onClose = {}) } }
+        compose.runOnIdle { state = state.copy(trying = MyTheme("", mine.theme.copy(name = "Sunset"))) }
+        compose.onNodeWithText("Sunset").assertIsDisplayed()
+        compose.onNodeWithText("Midnight is added and in use").assertDoesNotExist()
+        compose.onNodeWithText("Done").assertIsFocused()
+    }
+
+    /** The longest name there can be, in a language with long words. */
+    @Test
+    @Config(qualifiers = "de-w960dp-h540dp-television-mdpi")
+    fun `everything fits beside the code`() {
+        val longest = mine.copy(theme = mine.theme.copy(name = "Midnight Over ".repeat(3).take(ThemeFile.MAX_NAME)))
+        compose.setContent { NuvioTheme { ThemeUploadPage(ThemeUpload(QrCodeGenerator.generate("x"), "http://192.168.100.200:8114", added = longest), onClose = {}) } }
+        compose.onNodeWithText("Fertig").assertIsDisplayed()
+        compose.assertNothingCutOff { compose.waitForIdle() }
+    }
+
+    @Test
+    fun `a TV can open the page too`() {
         compose.setContent { NuvioTheme { ThemeUploadPage(ThemeUpload(address = "http://192.168.1.20:8114"), onClose = {}) } }
-        compose.onNodeWithText("Open").assertDoesNotExist()
+        compose.onNodeWithText("Open").assertIsDisplayed()
     }
 
     @Test

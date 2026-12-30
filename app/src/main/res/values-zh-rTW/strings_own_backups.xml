@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">備用頻道</string>
+    <string name="own_backups_hint">新增自己的頻道，或移除錯誤的配對</string>
+    <string name="own_backups_add">新增備用頻道</string>
+    <string name="own_backups_added">您新增的</string>
+    <string name="own_backups_automatic">依名稱找到的</string>
+    <string name="own_backups_not_same">不是同一個頻道</string>
+    <string name="own_backups_remove">選取即可移除</string>
+    <string name="own_backups_wrong">如果不是同一個頻道，請選取</string>
+    <string name="own_backups_restore">選取即可重新使用</string>
+    <string name="own_backups_search_hint">頻道名稱、群組或播放清單</string>
+    <string name="own_backups_looking">正在尋找最接近的名稱…</string>
+    <string name="own_backups_none">找不到頻道</string>
+</resources>

@@ -69,11 +69,11 @@
     <string name="iptv_multiview_error_gone">"Luồng này không khả dụng. Hãy thử kênh khác."</string>
     <string name="iptv_multiview_error_provider_trouble">"Nhà cung cấp đang gặp sự cố. Hãy thử lại sau."</string>
     <string name="iptv_multiview_error_provider_failed">"Nhà cung cấp không mở được luồng này. Hãy thử lại."</string>
-    <string name="iptv_multiview_error_decode">"TV này không thể giải mã luồng này cùng với các luồng khác. Hãy bỏ một ô hoặc chọn kênh khác."</string>
+    <string name="iptv_multiview_error_decode">"Thiết bị này không thể giải mã luồng này cùng với các luồng khác. Hãy bỏ một ô hoặc chọn kênh khác."</string>
     <string name="iptv_multiview_error_drm">"Không mở khóa được kênh được bảo vệ này. Hãy thử kênh khác."</string>
     <string name="iptv_multiview_error_unreachable">"Không truy cập được luồng này. Hãy kiểm tra kết nối hoặc thử lại."</string>
     <string name="iptv_multiview_error_failed">"Không phát được luồng này. Hãy thử lại hoặc chọn kênh khác."</string>
     <string name="iptv_multiview_error_lost">"Mất kết nối với luồng này. Hãy thử lại hoặc chọn kênh khác."</string>
-    <string name="iptv_multiview_error_start">"TV này không bắt đầu được luồng. Hãy thử kênh khác."</string>
+    <string name="iptv_multiview_error_start">"Thiết bị này không bắt đầu được luồng. Hãy thử kênh khác."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

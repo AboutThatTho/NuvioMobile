@@ -72,7 +72,7 @@ internal object SharingOrder {
 
     private val channelSections: Map<String, String> =
         group(PLAYLISTS, "playlists", "playlist_refresh_hours", "hidden_playlists", "show_import_progress", "hide_stray_entries", "logo_sources_off", "collapsed_playlists") +
-        group(BACKUPS, "auto_backup_channel", "backup_group_by", "backup_group_order", "backup_quality_order", "backup_source_order") +
+        group(BACKUPS, "auto_backup_channel", "channel_backups", "channel_not_backups", "backup_group_by", "backup_group_order", "backup_quality_order", "backup_source_order") +
         group(LIST_LOOK, "compact_rows", "mark_playing_channel", "panel_background", "picture_shapes", "show_channel_logos", "show_channel_names",
             "show_channel_numbers", "show_episode_numbers", "show_group_counts", "group_icons", "show_posters", "show_preview", "show_program_details",
             "show_program_times", "show_quality_badges", "small_header", "solid_highlight", "two_line_channel_names", "simple_live_tv",
@@ -85,7 +85,9 @@ internal object SharingOrder {
         group(HOME_SCREEN, "launcher_card_shape", "launcher_rows")
 
     private val bufferingSections: Map<String, String> =
-        group(AUDIO_OUT, "audio_amplification_db", "audio_output_channels", "center_mix_level_db", "downmix_enabled", "downmix_lfe_level",
+        group(AUDIO_OUT, "audio_amplification_db", "audio_output_channels", "audio_transcoding_mode",
+            "audio_transcoding_ac3_codecs", "audio_transcoding_eac3_codecs", "limit_eac3_to_five_one",
+            "center_mix_level_db", "downmix_enabled", "downmix_lfe_level",
             "downmix_normalization_enabled", "force_optical_passthrough", "maintain_original_audio_on_downmix", "night_mode",
             "persist_audio_amplification", "skip_silence") +
         group(VIDEO_HDR, "dv7_handling_mode", "dv7_libdovi_mode_override", "experimental_dv5_to_dv81_enabled",

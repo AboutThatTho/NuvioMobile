@@ -24,6 +24,8 @@ import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -32,7 +34,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The bell's panel on Home: the quick settings panel's frame, card and Clear all. */
+/** The bell's panel on Home: the quick settings panel's frame, card and Clear All. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -49,6 +51,8 @@ class NotificationsDrawerTest {
     @Composable
     private fun Panel(start: List<LauncherNotificationItem>) {
         var items by remember { mutableStateOf(start) }
+        val first = remember { FocusRequester() }
+        LaunchedEffect(Unit) { withFrameNanos { }; first.requestFocus() }
         Box(Modifier.fillMaxSize()) {
             HomeSidePanel {
                 NotificationsDrawerContent(
@@ -56,7 +60,7 @@ class NotificationsDrawerTest {
                     onNotificationClick = { done += "open ${it.key}" },
                     onDismissItem = { gone -> done += "clear ${gone.key}"; items = items - gone },
                     onClearAll = { done += "all"; items = emptyList() },
-                    initialFocusRequester = remember { FocusRequester() }
+                    initialFocusRequester = first
                 )
             }
         }
@@ -74,10 +78,11 @@ class NotificationsDrawerTest {
     fun `a notification opens, clears and hands the highlight on`() {
         asTelevision()
         show { Panel(listOf(item(1), item(2))) }
+        card(1).assertIsFocused() // Not Clear All: one press too many would empty the list
         press(card(1))
         press(compose.onAllNodes(hasClickAction() and (hasContentDescription("Dismiss") or hasAnyDescendant(hasContentDescription("Dismiss"))))[0])
         card(2).assertIsFocused()
-        press(compose.onNode(hasClickAction() and hasText("Clear all")))
+        press(compose.onNode(hasClickAction() and hasText("Clear All")))
         compose.onNodeWithText("No notifications").assertIsDisplayed()
         assertEquals(listOf("open n1", "clear n1", "all"), done)
     }

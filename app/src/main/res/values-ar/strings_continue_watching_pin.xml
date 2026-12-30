@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"تثبيت في الموضع الأول"</string>
+    <string name="cw_action_unpin">"إلغاء التثبيت"</string>
+    <string name="cw_pinned">"مثبّت"</string>
+</resources>

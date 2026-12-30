@@ -53,6 +53,8 @@ data class YtRow(
     /** Where this row's next page comes from, so scrolling to its end can load more. */
     internal val group: MediaGroup? = null,
     val canLoadMore: Boolean = false,
+    /** On the You page: the list of yours this is the start of. */
+    val all: YtYours? = null
 )
 
 /** The feeds along the top. Grid feeds are one long list; the others are rows of videos. */
@@ -65,10 +67,11 @@ enum class YtTab(
 ) {
     // No Trending: YouTube retired that page, and its requests are now refused.
     // No Channels: Subscriptions lists your channels (YouTubeSettings.hiddenTabs moves people over).
+    // No History or Playlists: Library has them (YouTubeSettings.tabNamed).
     HOME("Home", R.string.nutube_tab_home),
     SUBSCRIPTIONS("Subscriptions", R.string.nutube_tab_subscriptions, needsSignIn = true, grid = true),
-    HISTORY("History", R.string.nutube_tab_history, needsSignIn = true, grid = true),
-    PLAYLISTS("Playlists", R.string.nutube_tab_playlists, needsSignIn = true, grid = true),
+    /** Your history, playlists and saved videos on one page (NuTubeLibrary.kt); on an upright phone it is the You page. */
+    LIBRARY("Library", R.string.library_title, needsSignIn = true),
     LIVE("Live", R.string.nutube_tab_live),
     MUSIC("Music", R.string.nutube_tab_music),
     GAMING("Gaming", R.string.nutube_tab_gaming),
@@ -117,13 +120,16 @@ data class YtUiState(
     /** What was searched and which filter chip is picked, while the page is a search. */
     val search: YtSearch? = null,
     /** The page is an opened playlist: a video started from it plays on through it. */
-    val isPlaylist: Boolean = false
+    val isPlaylist: Boolean = false,
+    /** A page of your own, opened from your picture or the bell (NuTubeYours.kt). */
+    val yours: YtYours? = null
 ) {
     val isEmpty get() = rows.isEmpty() && grid.isEmpty() &&
         (subs == null || (subs.relevant.isEmpty() && subs.shorts.isEmpty() && subs.channels.isEmpty()))
 
     /** Everything in the page's grid is a Short, whatever the engine marks it as. */
-    internal val shortsOnly get() = search?.filter == YtSearchFilter.SHORTS || (search == null && subTitle == null && tab == YtTab.SHORTS)
+    internal val shortsOnly get() = search?.filter == YtSearchFilter.SHORTS || (search == null && subTitle == null && tab == YtTab.SHORTS) ||
+        channel?.tab?.kind == com.liskovsoft.youtubeapi.community.ChannelTab.Kind.SHORTS
 }
 
 /** A card's long-press menu: what it is, and what the menu has found out about it. */
@@ -141,7 +147,9 @@ data class YtItemMenu(
     val pinned: Boolean = false,
     /** The playlist page this card was opened from, when it is one; lets the menu take the video back out. */
     val playlistId: String? = null,
-    val message: String? = null
+    val message: String? = null,
+    /** Opened on the History page (NuTubeHistoryMenu.kt). */
+    val onHistory: Boolean = false
 )
 
 /** What the player needs to start a video. */
@@ -156,7 +164,9 @@ data class YtPlayable(
     /** Opened as a Short, so it plays in the Shorts player. */
     val isShorts: Boolean = false,
     /** When this was looked up. YouTube's stream links stop working after a few hours. */
-    val lookedUpAt: Long = android.os.SystemClock.elapsedRealtime()
+    val lookedUpAt: Long = android.os.SystemClock.elapsedRealtime(),
+    /** Found before the TV client was ready ([startsWithoutTv]): YouTube refuses some of these links minutes later. */
+    val stopgap: Boolean = false
 ) {
     /** Still safe to play from, without asking YouTube again. */
     val isFresh: Boolean get() = android.os.SystemClock.elapsedRealtime() - lookedUpAt < 20 * 60 * 1000L
@@ -250,19 +260,32 @@ class YouTubeViewModel @Inject constructor(
         val group: MediaGroup?,
         val channelBlockOn: Boolean,
         /** Fork: the card that opened the next page, highlighted again on the way back. */
-        val returnKey: String? = null
+        val returnKey: String? = null,
+        /** Loads this page again ([reloadPage]). */
+        val reload: (() -> Unit)? = null
     )
     /** Fork: the card being opened, for the page [pushPage] saves. */
     internal var pendingReturnKey: String? = null
     /** The Home row of the card whose menu is open, for its Hide this row (NuTubePins.kt); null elsewhere. */
     internal var menuRowTitle: String? = null
     internal val backStack = ArrayDeque<Page>()
+    /** The buttons under a phone's videos (NuTubeQuickActions.kt): what was liked, and whose comments are open. */
+    internal val likes = QuickLikes()
+    internal val commentsOf = MutableStateFlow<YtItem?>(null)
+    /** The bell has something new (NuTubeYours.kt), and when it was last looked for. */
+    internal val bellNew = MutableStateFlow(false)
+    internal var bellCheckedAt = 0L
     internal var currentGroup: MediaGroup? = null
     internal var loadJob: Job? = null
+    /** Looks up a video opened from outside the page ([openLink]). */
+    internal var linkJob: Job? = null
     /** Loads the page being shown again, for its Try again; null after going back to an earlier page. */
     internal var reloadPage: (() -> Unit)? = null
     /** When the feed last finished loading, used to refresh after the app has been away. */
     internal var lastFeedLoadedAt = 0L
+    /** The page was pulled down and loads again (NuTubePullRefresh.kt), and when that last brought new videos. */
+    internal val refreshing = MutableStateFlow(false)
+    internal val refreshedAt = MutableStateFlow(0L)
     /** The nuTube page has asked for its feed (see ensureLoaded). */
     internal var feedRequested = false
     /** A video was played since the page last loaded (YouTubeAfterWatching). */
@@ -289,13 +312,23 @@ class YouTubeViewModel @Inject constructor(
         // The engine keeps the last video's links too; drop both, or the next lookup gets them back.
         override fun forget(videoId: String) {
             resolved.remove(videoId)
-            runCatching { service.invalidatePlaybackCache() }
+            resolved.remove(lookupKey(videoId, plain = true))
+            runCatching { service.invalidateFormatCache() }
+        }
+
+        override fun forgetSabr(videoId: String) {
+            resolved.remove(videoId)
+        }
+
+        override fun prepare(videoId: String) {
+            lookupById(videoId, "", null, plain = true, wanted = true)
         }
 
         override suspend fun refresh(videoId: String): YtPlayable? {
             val old = resolved.remove(videoId)
-            inflight.remove(videoId)?.cancel()
-            runCatching { service.invalidatePlaybackCache() }
+            inflight.remove(videoId)?.result?.cancel()
+            inflight.remove(lookupKey(videoId, plain = true))?.result?.cancel()
+            runCatching { service.invalidateFormatCache() }
             return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { resolveBlocking(videoId, old?.title.orEmpty(), old?.poster) }
                     .onFailure { android.util.Log.w(TAG, "refresh $videoId failed", it) }
@@ -303,7 +336,9 @@ class YouTubeViewModel @Inject constructor(
             }?.also { resolved[videoId] = it }
         }
 
-        override suspend fun lookup(videoId: String): Result<YtPlayable> = lookupById(videoId, "", null).await()
+        override suspend fun lookup(videoId: String, plain: Boolean): Result<YtPlayable> = lookupById(videoId, "", null, plain, wanted = true).await()
+
+        override suspend fun downloadChoices(videoId: String): List<YtDownloadChoice> = this@YouTubeViewModel.downloadChoices(videoId)
     }
 
     override fun onCleared() {
@@ -379,10 +414,13 @@ class YouTubeViewModel @Inject constructor(
     val refocusKey = MutableStateFlow<String?>(null)
 
     internal val resolved = java.util.concurrent.ConcurrentHashMap<String, YtPlayable>()
+    internal var resolvedAudioPrefVersion: Int = YouTubeSettings.audioPreferenceVersion
     internal var prefetchJob: Job? = null
+    /** Getting the TV client ready after a video that didn't wait for it (YouTubeViewModelItems). */
+    @Volatile internal var tvWarmUp: Job? = null
     internal var prefetchLookup: Deferred<Result<YtPlayable>>? = null
     internal var prefetchLookupId: String? = null
-    internal val inflight = java.util.concurrent.ConcurrentHashMap<String, Deferred<Result<YtPlayable>>>()
+    internal val inflight = java.util.concurrent.ConcurrentHashMap<String, StreamLookup>()
 
     /** RxJava wraps the checked TimeoutException, so walk the cause chain. */
     internal fun Throwable.isLookupTimeout(): Boolean {

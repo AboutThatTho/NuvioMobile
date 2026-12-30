@@ -13,7 +13,7 @@
     <string name="iptv_network_username">பயனர்பெயர்</string>
     <string name="iptv_network_username_hint">விருந்தினர் அணுகலுக்கு காலியாக விடவும்</string>
     <string name="iptv_network_password">கடவுச்சொல்</string>
-    <string name="iptv_network_tips">கணினியின் IP முகவரியைப் பயன்படுத்தவும் (பெயர்கள் பெரும்பாலும் கிடைக்காது). Windows இல், அந்த பயனருக்கு Read/Write உடன் கோப்புறையைப் பகிர்ந்து நெட்வொர்க்கை Private என அமைக்கவும். இந்த பெட்டியின் VPN இயங்கினால், உங்கள் வீட்டு நெட்வொர்க்கை அனுமதிக்க வேண்டியிருக்கும்.</string>
+    <string name="iptv_network_tips">கணினியின் IP முகவரியைப் பயன்படுத்தவும் (பெயர்கள் பெரும்பாலும் கிடைக்காது). Windows இல், அந்த பயனருக்கு Read/Write உடன் கோப்புறையைப் பகிர்ந்து நெட்வொர்க்கை Private என அமைக்கவும். இந்தச் சாதனத்தின் VPN இயங்கினால், உங்கள் வீட்டு நெட்வொர்க்கை அனுமதிக்க வேண்டியிருக்கும்.</string>
     <string name="iptv_network_test_save">சோதித்து சேமிக்கவும்</string>
     <string name="iptv_network_save_anyway">எப்படியும் சேமிக்கவும்</string>
     <string name="iptv_network_remove">அகற்று</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">உங்கள் வீட்டு நெட்வொர்க்கைத் தேடுகிறது…</string>
     <string name="iptv_network_find_pick">பதிவுகளைச் சேமிக்க கணினி அல்லது NAS ஐத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_network_find_none">எதுவும் கிடைக்கவில்லை. கணினி அல்லது NAS இயங்குவதையும், அதே நெட்வொர்க்கில் இருப்பதையும், கோப்பு பகிர்வு இயக்கப்பட்டிருப்பதையும் சரிபார்த்து, மீண்டும் தேடவும். அல்லது அதன் முகவரியைத் தட்டச்சு செய்யவும்.</string>
-    <string name="iptv_network_find_no_network">இந்த TV வீட்டு நெட்வொர்க்கில் (Wi-Fi அல்லது Ethernet) இல்லை, எனவே தேட எதுவும் இல்லை.</string>
-    <string name="iptv_network_find_vpn">இந்த பெட்டியின் VPN இயங்குகிறது, எனவே சில கணினிகள் தோன்றாமல் இருக்கலாம். உங்களுடையது பட்டியலில் இல்லையென்றால், மாறாக அதன் முகவரியைத் தட்டச்சு செய்யவும்.</string>
+    <string name="iptv_network_find_no_network">இந்த சாதனம் வீட்டு நெட்வொர்க்கில் (Wi-Fi அல்லது Ethernet) இல்லை, எனவே தேட எதுவும் இல்லை.</string>
+    <string name="iptv_network_find_vpn">இந்தச் சாதனத்தின் VPN இயங்குகிறது, எனவே சில கணினிகள் தோன்றாமல் இருக்கலாம். உங்களுடையது பட்டியலில் இல்லையென்றால், மாறாக அதன் முகவரியைத் தட்டச்சு செய்யவும்.</string>
     <string name="iptv_network_find_again">மீண்டும் தேடவும்</string>
     <string name="iptv_network_find_back">பின்</string>
     <string name="iptv_network_find_login_subtitle">%1$s இல் உள்நுழையவும்.</string>

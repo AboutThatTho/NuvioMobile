@@ -89,8 +89,12 @@ internal fun channelColumnWidth(s: LiveTvSettings, gridWidth: Dp): Dp {
     if (s.showChannelNumbers) w += 52.dp * k
     if (s.showChannelLogos) w += 72.dp * k
     if (s.showChannelNames) w += 150.dp * k
+    if (logoOnly(s)) w += 8.dp // The LIVE or quality mark beside the logo
     return w.coerceAtLeast(80.dp)
 }
+
+/** An upright phone's timeline: a channel is its logo and one mark, with no room for a name. */
+private fun logoOnly(s: LiveTvSettings): Boolean = s.showChannelLogos && !s.showChannelNames && !s.showChannelNumbers && !s.detailedNames
 
 // ==================================================================== header
 
@@ -456,7 +460,7 @@ internal fun GuideRow(
                     // playing outline stays thick so it can still be seen).
                     edgeWidth = if (channelFocused || (playingMark && !modern)) 2.dp else 1.dp
                 )
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = if (logoOnly(settings)) 4.dp else 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (settings.detailedNames) {
@@ -515,11 +519,11 @@ internal fun GuideRow(
             }
             if (modern && playingMark) {
                 com.nuvio.tv.livetv.modern.ModernLiveTag()
-                Spacer(Modifier.width(6.dp))
+                if (!logoOnly(settings)) Spacer(Modifier.width(6.dp))
             }
             // Quality badge, from the last time this channel played. (Not while managing
             // visibility, so the eye at the end always has room.)
-            if (quality != null && !reorderMode && !moving && visible == null) {
+            if (quality != null && !reorderMode && !moving && visible == null && !(logoOnly(settings) && modern && playingMark)) {
                 LiveText(
                     quality,
                     modifier = Modifier
@@ -529,7 +533,7 @@ internal fun GuideRow(
                     size = gsp(9f),
                     weight = FontWeight.Bold
                 )
-                Spacer(Modifier.width(4.dp))
+                if (!logoOnly(settings)) Spacer(Modifier.width(4.dp))
             }
             // Catch-up available on this channel (not while managing visibility, like quality).
             if (channel.catchup != null && !reorderMode && !moving && visible == null) {
@@ -601,7 +605,7 @@ internal fun GuideRow(
             if (visible.isEmpty()) {
                 val emptyColors = liveCellColors(
                     focused = emptyRowFocused,
-                    idle = guideSurface().copy(alpha = 0.55f)
+                    idle = guideSurface().let { it.copy(alpha = it.alpha * 0.55f) } // Dimmer, also where the theme's cards are see-through
                 )
                 Box(
                     modifier = Modifier
@@ -627,7 +631,7 @@ internal fun GuideRow(
             }
             // Every show (and gap) but the highlighted one is painted in one go (see GuideRowStrip);
             // the highlighted show stays a full block, so its title can scroll.
-            val gapFill = guideSurface().copy(alpha = 0.55f)
+            val gapFill = guideSurface().let { it.copy(alpha = it.alpha * 0.55f) }
             val idleFill = guideSurface()
             val strip = ArrayList<StripItem>()
             val noInfoText = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_no_information)

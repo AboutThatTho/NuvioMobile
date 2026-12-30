@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.stream
 
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.data.local.setStreamListSort
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.flattenInSearchOrder
 import kotlinx.coroutines.cancel
@@ -16,7 +17,7 @@ internal fun StreamScreenViewModel.arrangeUsenetOutcomes(unplayable: com.nuvio.t
             unplayable::played, availableFirst, unplayable::sibling)
         if (groups == state.addonStreams) return@updateUiStateIfChanged state
         val allStreams = groups.flattenInSearchOrder()
-        val fullFiltered = state.selectedAddonFilter?.let { filter -> allStreams.filter { it.addonGroupName == filter } } ?: allStreams
+        val fullFiltered = viewOf(allStreams, state.selectedAddonFilter)
         streamFilterFullList = fullFiltered
         val pageEnd = state.filteredStreams.size.coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(fullFiltered.size))
             .coerceAtMost(fullFiltered.size)
@@ -47,10 +48,25 @@ internal fun StreamScreenViewModel.filterByAddon(addonName: String?) {
  * The links of one view (All, or one source). With Best quality first they're ranked by the order worked
  * out for every link; while that order is being worked out (off the main thread), links keep their source order.
  */
-internal fun StreamScreenViewModel.viewOf(all: List<Stream>, addonName: String?): List<Stream> {
+internal fun StreamScreenViewModel.viewOf(all: List<Stream>, addonName: String?): List<Stream> =
+    listFilter.apply(orderedView(all, addonName), listChoice)
+
+/** Filter & Sort's choice: the order is kept as the setting, the filters last while this title is open. */
+internal fun StreamScreenViewModel.chooseList(choice: com.nuvio.tv.core.player.StreamListChoice) {
+    if (choice.sort != listChoice.sort) viewModelScope.launch { playerSettingsDataStore.setStreamListSort(choice.sort) }
+    listChoice = choice
+    updateUiStateIfChanged { state ->
+        val full = viewOf(state.allStreams, state.selectedAddonFilter)
+        streamFilterFullList = full
+        state.copy(listChoice = choice, filteredStreams = if (full.size > STREAM_FILTER_PAGE_SIZE) full.subList(0, STREAM_FILTER_PAGE_SIZE) else full)
+    }
+}
+
+/** [viewOf] before the filters. */
+internal fun StreamScreenViewModel.orderedView(all: List<Stream>, addonName: String?): List<Stream> {
     val chosen = (if (addonName == null) all else all.filter { it.addonGroupName == addonName })
         .filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
-    if (!listSortBestFirst || all.isEmpty()) return groupStreamsByProvider(chosen)
+    if (listChoice.sort != com.nuvio.tv.data.local.StreamListSort.BEST_QUALITY_FIRST || all.isEmpty()) return groupStreamsByProvider(chosen)
     val order = listOrder
     if (order == null || !order.covers(all)) scheduleListOrder(all)
     return order?.takeIf { it.covers(chosen) }?.apply(chosen) ?: groupStreamsByProvider(chosen)
@@ -65,10 +81,7 @@ internal fun StreamScreenViewModel.scheduleListOrder(all: List<Stream>) {
             listOrder = order
             updateUiStateIfChanged { state ->
                 if (!order.covers(state.allStreams)) return@updateUiStateIfChanged state
-                val full = order.apply(
-                    (state.selectedAddonFilter?.let { name -> state.allStreams.filter { it.addonGroupName == name } }
-                        ?: state.allStreams).filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
-                )
+                val full = viewOf(state.allStreams, state.selectedAddonFilter)
                 streamFilterFullList = full
                 val pageEnd = state.filteredStreams.size
                     .coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(full.size))

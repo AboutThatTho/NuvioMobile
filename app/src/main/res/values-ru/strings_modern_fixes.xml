@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Значки групп</string>
     <string name="mui_set_group_icons">Значки групп</string>
     <string name="mui_set_group_icons_summary">Флаг или значок перед каждой группой в новом оформлении.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Вкладка при открытии ТВ</string>
-    <string name="mui_set_open_tab">Открывать ТВ на вкладке</string>
+    <string name="mui_set_open_tab">Начальная страница</string>
     <string name="mui_set_open_tab_summary">Вкладка, на которой открывается новое оформление: Телегид, список Каналов или последняя использованная.</string>
     <string name="mui_set_open_tab_last">Последняя</string>
     <string name="mui_groups">Группы</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Группы, каналы, телегид и вид</string>
     <string name="mui_disp_tab_groups">Группы и каналы</string>
     <string name="mui_disp_tab_look">Вид и фильтры</string>
-    <string name="mui_disp_open_group">Открывать группу</string>
+    <string name="mui_disp_open_group">Начальная группа</string>
     <string name="mui_disp_group_list">Список групп</string>
     <string name="mui_disp_both_tabs">обе вкладки</string>
     <string name="mui_disp_group_icons_note">Флаги и значки слева</string>

@@ -12,4 +12,6 @@
         <item quantity="one">%d أغنية</item>
         <item quantity="other">%d أغنية</item>
     </plurals>
+    <string name="music_dl_on_this_device">على هذا الجهاز</string>
+    <string name="music_dl_local_subtitle_device">الأغاني التي نزّلتها والموسيقى على هذا الجهاز</string>
 </resources>

@@ -15,8 +15,9 @@
     <string name="discover_time_under_90">Under 90 min</string>
     <string name="discover_complete_series">Complete series</string>
     <string name="discover_family_night">Family night</string>
-    <string name="discover_more_filters">More filters</string>
-    <string name="discover_tune_more">Three more</string>
+    <string name="discover_more_filters">More Filters</string>
+    <string name="discover_tune_more">Three More</string>
+    <string name="discover_from_my_library">From My Library</string>
     <string name="discover_tune_lighter">Lighter</string>
     <string name="discover_tune_newer">Newer</string>
     <string name="discover_tune_older">Older</string>
@@ -105,10 +106,10 @@
     <string name="discover_who_hint">Picks will suit everyone you tick</string>
     <string name="discover_who_you">You</string>
     <string name="discover_family_suitable">Suitable for everyone</string>
-    <string name="discover_for_you">For you</string>
+    <string name="discover_for_you">For You</string>
     <string name="discover_taste_titles">Titles</string>
     <string name="discover_taste_shaping_short">Shaping Your Picks</string>
-    <string name="discover_mixes_coming_up">Coming up</string>
+    <string name="discover_mixes_coming_up">Coming Up</string>
     <string name="discover_time_short">Short</string>
     <string name="discover_time_long">Long</string>
     <string name="discover_time_long_film">Long film</string>
@@ -125,7 +126,7 @@
     <string name="discover_tune_from_country">From %1$s</string>
     <string name="discover_tune_from_country_row">From my country</string>
     <string name="discover_more_like">More like %1$s</string>
-    <string name="discover_pick_more_like">More like this</string>
+    <string name="discover_pick_more_like">More Like This</string>
     <string name="discover_taste_stat_loved">Loved</string>
     <string name="discover_taste_stat_liked">Liked</string>
     <string name="discover_taste_stat_no">Not For You</string>
@@ -185,10 +186,16 @@
     <string name="discover_country_why_made_film">A film made in %1$s, among the most popular right now.</string>
     <string name="discover_country_change">Change Country</string>
     <string name="discover_country_choose">Choose a Country</string>
-    <string name="discover_country_this_tv">This TV</string>
+    <string name="discover_country_this_tv">This device</string>
     <string name="discover_country_empty">Nothing to show for %1$s right now</string>
     <string name="discover_country_empty_sub">Try again later, or change the country.</string>
     <string name="discover_country_setting">Show My Country in Discover</string>
-    <string name="discover_country_setting_sub">A Top 10 to stream, what\'s in cinemas and what\'s made in your country. It starts on the country your Android TV is set to; Change Country on the page picks another.</string>
+    <string name="discover_country_setting_sub">A Top 10 to stream, what\'s in cinemas and what\'s made in your country. It starts on the country your device is set to; Change Country on the page picks another.</string>
     <string name="licenses_attributions_justwatch_body">Streaming availability data from JustWatch.</string>
+    <string name="discover_personalized">Personalized Discover</string>
+    <string name="discover_personalized_on">Picks, moods and channels made for you, here and on Home</string>
+    <string name="discover_personalized_off">The classic Discover: browse your add-ons by type, catalog and genre</string>
+    <string name="discover_classic_none">No catalogs yet</string>
+    <string name="discover_classic_none_sub">Install an add-on with a catalog to browse it here</string>
+    <string name="discover_settings_off_note">Picks, moods and channels are off. Settings › Sidebar › Discover turns them on.</string>
 </resources>

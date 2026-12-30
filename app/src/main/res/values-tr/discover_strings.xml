@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Kaydettiğin karışımlar ve mevsimin bayram karışımı</string>
     <string name="discover_ratings_enabled">İçerikleri puanla</string>
     <string name="discover_ratings_enabled_sub">Puanla düğmesini, uzun basma menüsündeki başparmakları ve film sonrası soruyu gösterir</string>
-    <string name="discover_ratings_off_note">Başparmaklı Puanla düğmesini, menüdeki başparmakları ve film sonrası soruyu gizler. Puanlarınız sayılmaya devam eder.</string>
+    <string name="discover_ratings_off_note">Menüdeki başparmakları, film sonrası soruyu ve puanlarını bir takip hizmeti saklamıyorsa Puanla düğmesini gizler. Puanların yine sayılır.</string>
     <string name="discover_ask_enabled">Film sonrası nasıl olduğunu sor</string>
     <string name="discover_ask_enabled_sub">Oynatıcıdan çıkarken bana göre değil, beğendim veya bayıldım</string>
     <string name="discover_send_ratings">Puanlarımı takip servislerine gönder</string>
-    <string name="discover_send_ratings_sub">Bana göre değil, Beğendim ve Bayıldım; Trakt, Simkl ve MDBList\'a 10 üzerinden 3, 7 ve 10 olarak gider. Bir takip servisinde kendiniz verdiğiniz puan asla değiştirilmez. Simkl yalnızca izlediğiniz içerikleri alır.</string>
+    <string name="discover_send_ratings_sub">Bana göre değil, Beğendim ve Bayıldım; Trakt, Simkl ve MDBList\'a 10 üzerinden 3, 7 ve 10 olarak gider. Bir takip servisinde kendiniz verdiğiniz puan asla değiştirilmez. Simkl yalnızca izlediğiniz içerikleri alır. Yıldızlarla verdiğin puan olduğu gibi gönderilir.</string>
     <string name="discover_send_ratings_none">Bu profilde oturum açmış bir takip servisi yok, bu yüzden henüz hiçbir şey gönderilmiyor.</string>
     <string name="discover_use_ratings">Takip servisi puanlarımı kullan</string>
-    <string name="discover_use_ratings_sub">Takip servislerinde verdiğiniz puanlar burada başparmağa dönüşür: 9 veya 10 Bayıldım, 6-8 Beğendim, 1-4 Bana göre değil. Nuvio\'ta bastığınız başparmak her zaman önceliklidir.</string>
+    <string name="discover_use_ratings_sub">Takip servislerinde verdiğiniz puanlar burada başparmağa dönüşür: 8-10 Bayıldım, 4-7 Beğendim, 1-3 Bana göre değil. Nuvio\'ta bastığınız başparmak her zaman önceliklidir.</string>
     <string name="discover_thumb_from">Kaynak: %1$s</string>
     <string name="discover_your_thumbs">Başparmaklarınız</string>
     <plurals name="discover_your_thumbs_sub">

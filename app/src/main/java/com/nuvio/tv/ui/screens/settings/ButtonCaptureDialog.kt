@@ -692,6 +692,14 @@ internal fun ButtonActionPickerDialog(
                     onClick = { onSelectAction(ButtonAction.OpenTvGuide) }
                 )
             }
+            item(key = "act_previous_channel") {
+                DialogOptionCard(
+                    title = stringResource(R.string.button_mapper_previous_channel),
+                    subtitle = stringResource(R.string.button_mapper_previous_channel_sub),
+                    selected = currentAction == ButtonAction.PreviousChannel,
+                    onClick = { onSelectAction(ButtonAction.PreviousChannel) }
+                )
+            }
 
             // Applications
             item(key = "cat_applications") {

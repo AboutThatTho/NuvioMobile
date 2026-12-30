@@ -88,7 +88,13 @@ internal suspend fun LiveTvRepository.downloadM3u(
 ): Boolean {
     val label: (Context) -> String = { localized -> localized.getString(R.string.iptv_repository_status_downloading_playlist_label, pl.name) }
     val url = pl.resolvedUrl()
-    if (pl.userAgent.isNotBlank()) return download(url, file, pl.userAgent, progressLabel = label, full = full)
+    if (pl.userAgent.isNotBlank()) {
+        return try {
+            download(url, file, pl.userAgent, progressLabel = label, full = full, checkPlaylist = true)
+        } catch (e: NotAPlaylistException) {
+            error(statusText(R.string.iptv_repository_not_a_playlist, e.what))
+        }
+    }
     val first = pl.fallbackUserAgent.ifBlank { DEFAULT_UA }
     val second = if (first == DEFAULT_UA) PLAYER_UA else DEFAULT_UA
     fun nameOf(ua: String) = if (ua == DEFAULT_UA) "the app's default user agent" else "a media-player user agent (VLC)"

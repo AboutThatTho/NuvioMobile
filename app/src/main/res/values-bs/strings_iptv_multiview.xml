@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"Ovaj stream nije dostupan. Probaj drugi kanal."</string>
     <string name="iptv_multiview_error_provider_trouble">"Provajder ima poteškoća. Pokušaj kasnije."</string>
     <string name="iptv_multiview_error_provider_failed">"Provajder nije mogao otvoriti ovaj stream. Pokušaj ponovo."</string>
-    <string name="iptv_multiview_error_decode">"Ovaj TV ne može dekodirati ovaj stream uz ostale. Ukloni prozor ili odaberi drugi kanal."</string>
+    <string name="iptv_multiview_error_decode">"Ovaj uređaj ne može dekodirati ovaj stream uz ostale. Ukloni prozor ili odaberi drugi kanal."</string>
     <string name="iptv_multiview_error_drm">"Ovaj zaštićeni kanal nije moguće otključati. Probaj drugi kanal."</string>
     <string name="iptv_multiview_error_unreachable">"Stream nije dostupan. Provjeri vezu ili pokušaj ponovo."</string>
     <string name="iptv_multiview_error_failed">"Ovaj stream se ne može pustiti. Pokušaj ponovo ili odaberi drugi kanal."</string>
     <string name="iptv_multiview_error_lost">"Veza s ovim streamom je prekinuta. Pokušaj ponovo ili odaberi drugi kanal."</string>
-    <string name="iptv_multiview_error_start">"Ovaj TV nije mogao pokrenuti stream. Probaj drugi kanal."</string>
+    <string name="iptv_multiview_error_start">"Ovaj uređaj nije mogao pokrenuti stream. Probaj drugi kanal."</string>
     <string name="iptv_multiview_multiview">"VIŠESTRUKI PRIKAZ"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"O%1$d"</string>

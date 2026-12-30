@@ -15,7 +15,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.HighQuality
@@ -80,7 +79,6 @@ internal fun PlayerNuTubeActions(
     actionsFocusRequester: FocusRequester,
     down: FocusRequester,
     onShowSpeedDialog: () -> Unit,
-    onShowYouTubeRecommendations: () -> Unit,
     onShowYouTubeDescription: () -> Unit,
     youtubeSubscribed: Boolean,
     onYouTubeSubscribe: (() -> Unit)?,
@@ -176,8 +174,8 @@ internal fun PlayerNuTubeActions(
                 )
             }
             // Background audio and picture-in-picture, chosen for this video as in SmartTube.
-            if (!live) onYouTubeCarryOn?.let { carryOn ->
-                ControlButton(
+            onYouTubeCarryOn?.let { carryOn ->
+                if (!live) ControlButton( // A live one has only the window (NuTubeLiveWindow)
                     icon = Icons.Default.Headphones,
                     contentDescription = stringResource(R.string.nutube_label_background_audio),
                     onClick = { carryOn(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO) },
@@ -190,10 +188,10 @@ internal fun PlayerNuTubeActions(
                     downFocusRequester = down, onFocused = onResetHideTimer
                 )
             }
-            onYouTubeChat?.let { chat ->
+            if (!underVideo) onYouTubeChat?.let { chat ->
                 ControlButton(
                     icon = Icons.Default.Forum,
-                    contentDescription = if (youtubeChatOn) stringResource(R.string.nutube_label_chat_hide) else stringResource(R.string.nutube_label_chat_show),
+                    contentDescription = if (youtubeChatOn) stringResource(R.string.nutube_live_chat) else stringResource(R.string.nutube_label_chat_show),
                     onClick = chat, downFocusRequester = down, onFocused = onResetHideTimer,
                     contentColor = if (youtubeChatOn) NuvioTheme.colors.Secondary else Color.White // theme-check: ok: white icons over video
                 )
@@ -210,14 +208,6 @@ internal fun PlayerNuTubeActions(
                             icon = Icons.Default.HighQuality,
                             contentDescription = stringResource(R.string.nutube_quality),
                             onClick = quality, downFocusRequester = down, onFocused = onResetHideTimer
-                        )
-                    }
-                    if (!underVideo && YouTubePageScrollUi.ENABLED) {
-                        ControlButton(
-                            Icons.Default.Explore, contentDescription = stringResource(R.string.nutube_label_related),
-                            onClick = onShowYouTubeRecommendations,
-                            downFocusRequester = down,
-                            onFocused = onResetHideTimer
                         )
                     }
                     if (!underVideo) {

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Chuyển kênh nhanh</string>
+    <string name="live_tv_channels_ahead_sub">Khi bạn chuyển kênh, kênh tiếp theo được mở ngầm trong nửa phút để lần chuyển sau nhanh hơn: 1 theo hướng bạn đang chuyển, hoặc 2, kênh trên và kênh dưới. Chỉ dùng luồng còn trống trong gói của bạn (cần ít nhất 2) và tốn thêm dữ liệu. Không có tác dụng khi bật %1$s. Nếu danh sách không thể biết còn trống bao nhiêu, lựa chọn của bạn được áp dụng.</string>
+</resources>

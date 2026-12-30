@@ -1,5 +1,9 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.R
+import com.music.bitchord.data.model.BrowseType
+import com.music.bitchord.data.model.BrowseItem
 import android.content.Context
 import android.util.Log
 import androidx.annotation.OptIn
@@ -29,6 +33,9 @@ internal object MusicLinks {
 
     suspend fun playSong(context: Context, id: String): Boolean = play(context) { listOfNotNull(song(it, id)) }
 
+    /** The songs a phone asked for ([com.nuvio.tv.mobile.PlayOnTv]). */
+    suspend fun playSongs(context: Context, songs: List<Song>, start: Int): Boolean = play(context, start) { songs }
+
     /** A playlist of that name, else the song a search finds first. With no [words], the music you last had on. */
     suspend fun playWords(context: Context, words: String): Boolean {
         if (words.isNotBlank()) return play(context) { playlistNamed(it, words).ifEmpty { listOfNotNull(searched(words)) } }
@@ -38,14 +45,14 @@ internal object MusicLinks {
         return true
     }
 
-    private suspend fun play(context: Context, find: suspend (MusicRuntime) -> List<Song>): Boolean = try {
+    private suspend fun play(context: Context, start: Int = 0, find: suspend (MusicRuntime) -> List<Song>): Boolean = try {
         val music = InAppMusic.open(context)
         music.musicPlayer.init(context) // reads the library, the add-ons and the servers
         val songs = withContext(Dispatchers.IO) {
             music.musicAccountRepository.init(context)
             find(music)
         }
-        if (songs.isNotEmpty()) InAppMusic.playQueue(context, songs, 0)
+        if (songs.isNotEmpty()) InAppMusic.playQueue(context, songs, start)
         songs.isNotEmpty()
     } catch (cancel: CancellationException) {
         throw cancel
@@ -92,6 +99,25 @@ internal object MusicLinks {
         return searched(id)
     }
 
+    /** The page of [song]'s artist, or with [album] of its album, looked up when the song doesn't say; null when there is none. */
+    suspend fun pageOf(context: Context, song: Song, album: Boolean): BrowseItem? {
+        val text = context.withAppLocale()
+        val artist = song.artist.trim()
+        if (album) {
+            val full = if (!song.albumId.isNullOrBlank()) song
+                else if (!YOUTUBE_VIDEO.matches(song.videoId)) return null
+                else withContext(Dispatchers.IO) { YtMusicRepository.trackLinks(song.videoId).getOrNull() }
+            val id = full?.albumId?.takeIf { it.isNotBlank() } ?: return null
+            return BrowseItem(id, full.albumName?.takeIf { it.isNotBlank() } ?: text.getString(R.string.music_p2_album), song.artist, song.thumbnailUrl, BrowseType.ALBUM)
+        }
+        if (artist.isEmpty()) return null
+        val id = song.artistId?.takeIf { it.isNotBlank() }
+            ?: song.artists.firstOrNull { it.name.equals(artist, ignoreCase = true) }?.browseId?.takeIf { it.isNotBlank() }
+            ?: withContext(Dispatchers.IO) { YtMusicRepository.findArtistPageId(artist).getOrNull() }?.takeIf { it.isNotBlank() }
+            ?: return null
+        return BrowseItem(id, artist, text.getString(R.string.music_p2_artist), song.thumbnailUrl, BrowseType.ARTIST)
+    }
+
     private suspend fun searched(words: String): Song? =
         YtMusicRepository.searchPage(words, SearchFilter.SONGS).getOrNull()?.rows
             ?.firstNotNullOfOrNull { (it as? SearchResult.Track)?.song ?: (it as? SearchResult.TopTrack)?.song }
@@ -107,7 +133,7 @@ internal object MusicLinks {
 }
 
 /** Music's part of the app-wide search: your add-ons' songs, then YouTube Music. Empty when neither answers. */
-internal suspend fun searchMusic(context: Context, query: String): List<SearchResult> = withContext(Dispatchers.IO) {
+internal suspend fun searchMusic(context: Context, query: String, filter: SearchFilter = SearchFilter.ALL): List<SearchResult> = withContext(Dispatchers.IO) {
     val addons = async {
         withTimeoutOrNull(ADDON_SEARCH_MS) {
             runCatching {
@@ -116,7 +142,7 @@ internal suspend fun searchMusic(context: Context, query: String): List<SearchRe
             }.getOrNull()
         }.orEmpty().map { SearchResult.Track(it.track.toSong(it.config)) }
     }
-    val found = YtMusicRepository.searchPage(query, SearchFilter.ALL).getOrNull()?.rows.orEmpty()
+    val found = YtMusicRepository.searchPage(query, filter).getOrNull()?.rows.orEmpty()
     addons.await() + found
 }
 

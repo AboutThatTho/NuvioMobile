@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Redă mai întâi din On Demand"</string>
+    <string name="on_demand_first_sub">"Redarea pornește copia furnizorului tău dacă are titlul, cu celelalte surse ca rezervă. Dacă selecția automată este pe Manual, o schimbă la Cea mai bună calitate."</string>
+</resources>

@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
@@ -16,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
@@ -23,6 +26,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
+import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -85,7 +89,7 @@ class TabletTouchTest {
             override fun evaluate() {
                 InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
                 MobileMode.touchscreen = true
-                try { base.evaluate() } finally { MobileMode.touchscreen = null; MobileMode.phoneDevice = false }
+                try { base.evaluate() } finally { InstrumentationRegistry.getInstrumentation().setInTouchMode(false); MobileMode.touchscreen = null; MobileMode.phoneDevice = false }
             }
         }
     }
@@ -189,6 +193,19 @@ class TabletTouchTest {
     }
 
     @Test
+    fun `a tap on an empty part of the open menu presses nothing behind it`() {
+        var pressed = 0
+        show { Box(Modifier.fillMaxSize().mobileSemanticTap()) { Menu(Screen.Home.route) { Box(Modifier.fillMaxSize().semantics { onClick { pressed++; true } }) } } }
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        settle(30)
+        val home = compose.onAllNodes(hasText("Home"), useUnmergedTree = true).fetchSemanticsNodes().first().boundsInRoot
+        window().performTouchInput { click(Offset(20f, home.center.y)) }
+        settle(20)
+        assertEquals("the page behind", 0, pressed)
+        assertTrue("still open", shown("Settings"))
+    }
+
+    @Test
     fun `Android's Back swipe opens the side menu, which stays open`() {
         show { Menu(Screen.Home.route) }
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
@@ -217,7 +234,7 @@ class TabletTouchTest {
                         query = "", canMoveToResults = false, voiceFocusRequester = null, searchFocusRequester = remember { FocusRequester() },
                         onSearchFieldFocusChanged = {}, onVoiceFocusChanged = {}, onQueryChanged = { _, _ -> }, onSubmit = {}, showVoiceSearch = true,
                         isVoiceListening = false, voiceRmsLevel = 0f, onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {},
-                        showDiscoverButton = true, placeholder = "Search movies and series", keyboardController = null, clearHistoryFocusRequester = null
+                        showDiscoverButton = true, placeholder = "Search movies and series", keyboardController = null
                     )
                 }
             }
@@ -296,5 +313,33 @@ class TabletTouchTest {
         drag(Offset(700f, 200f), Offset(700f, 20f))
         assertTrue("scrolled from the hero", at("Continue Watching").y < title.y - 100f)
         picture("home-scrolled")
+    }
+
+    /** A source card and the like: a TV card with no touch of its own. */
+    @Test
+    fun `a tap that slides a little or is slow to lift still counts, a drag or a resting thumb doesn't`() {
+        var clicks = 0
+        var holds = 0
+        show {
+            androidx.compose.foundation.layout.Column {
+                androidx.tv.material3.Card(onClick = { clicks++ }, modifier = Modifier.padding(20.dp).size(400.dp, 200.dp)) {}
+                androidx.tv.material3.Card(onClick = { clicks++ }, onLongClick = { holds++ }, modifier = Modifier.padding(20.dp).size(400.dp, 200.dp)) {}
+            }
+        }
+        fun press(from: Offset, to: Offset, ms: Long) { window().performTouchInput { down(from); moveTo(to, ms / 2); advanceEventTime(ms / 2); up() }; settle() }
+        val plain = Offset(200f, 120f)
+        press(plain, plain, 100)
+        assertEquals("still", 1, clicks)
+        press(plain, plain + Offset(15f, 3f), 150)
+        assertEquals("slid a little", 2, clicks)
+        press(plain, plain, 700)
+        assertEquals("slow", 3, clicks)
+        press(plain, plain + Offset(120f, 0f), 200)
+        assertEquals("a drag", 3, clicks)
+        press(plain, plain, 3_000)
+        assertEquals("a thumb at rest", 3, clicks)
+        press(Offset(200f, 360f), Offset(200f, 360f), 900)
+        assertEquals("holding a card with a hold action isn't a tap", 3, clicks)
+        assertEquals(1, holds)
     }
 }

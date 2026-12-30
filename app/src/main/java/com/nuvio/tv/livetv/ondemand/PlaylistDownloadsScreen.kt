@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -73,6 +75,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 import java.util.Locale
 import com.nuvio.tv.livetv.mui.muiPageFrame
+import com.nuvio.tv.ui.components.pageBackground
 
 /**
  * Downloads, laid out like Recordings: what's downloading now in a strip at the top, then the titles with the
@@ -191,7 +194,7 @@ internal fun PlaylistDownloadsScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .background(com.nuvio.tv.livetv.mui.Mui.Bg)
+                .pageBackground()
                 .menuReturn()
                 // While a show's folder is open the page underneath can't take the highlight.
                 .focusProperties { enter = { if (openShow != null) FocusRequester.Cancel else FocusRequester.Default } }
@@ -218,9 +221,9 @@ internal fun PlaylistDownloadsScreen(
 
             if (entries.isEmpty() && !hasMusic) {
                 com.nuvio.tv.ui.components.NuvioMessage(
-                    stringResource(R.string.iptv_od_no_downloads),
+                    stringResource(R.string.cloud_library_empty_title),
                     stringResource(if (folder == null) R.string.iptv_od_no_downloads_folder else R.string.iptv_od_no_downloads_hint),
-                    Modifier.fillMaxSize(),
+                    Modifier.fillMaxSize(), icon = Icons.Default.Download,
                 )
                 LaunchedEffect(Unit) { runCatching { folderButton.requestFocus() } }
                 return@Column
@@ -626,7 +629,10 @@ internal fun DownloadShowPage(
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     val side: @Composable () -> Unit = {
         Column(if (upright) Modifier.fillMaxWidth() else Modifier.width(280.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            LiveText(stringResource(R.string.iptv_od_breadcrumb, show.name), modifier = Modifier.besideMenuPill(32.dp), size = LiveType.Body, color = colors.TextSecondary)
+            Row(Modifier.besideMenuPill(32.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (com.nuvio.tv.mobile.backInTitle()) com.nuvio.tv.mobile.MobileTitleBack()
+                LiveText(stringResource(R.string.iptv_od_breadcrumb, show.name), size = LiveType.Body, color = colors.TextSecondary)
+            }
             PosterThumb(show.poster, null, show.name, (if (upright) Modifier.width(150.dp) else Modifier.weight(1f, fill = false).widthIn(max = 220.dp)).aspectRatio(2f / 3f))
             LiveText(show.name, size = LiveType.Big, weight = FontWeight.Bold, maxLines = 2)
             LiveText(
@@ -690,7 +696,7 @@ internal fun DownloadShowPage(
     }
     val page = Modifier
         .fillMaxSize()
-        .background(colors.Background)
+        .pageBackground()
         // The highlight stays in the folder (the page underneath sits in the same places).
         .focusProperties { exit = { FocusRequester.Cancel } }
         .focusGroup()

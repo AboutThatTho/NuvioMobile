@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -108,10 +109,11 @@ fun CollectionSection(
         itemFocusRequesters.keys.retainAll(validIds)
     }
 
-    val landscapeStyle = remember(posterCardCornerRadius) {
+    val wideCard = com.nuvio.tv.livetv.ui.rememberHomeWideCardSize() // As big as Home's
+    val landscapeStyle = remember(posterCardCornerRadius, wideCard) {
         PosterCardStyle(
-            width = 260.dp,
-            height = 146.dp,
+            width = wideCard.width,
+            height = wideCard.height,
             cornerRadius = posterCardCornerRadius,
             focusedBorderWidth = NuvioTheme.spacing.xxs,
             focusedScale = 1.02f
@@ -134,7 +136,7 @@ fun CollectionSection(
         }
         LazyRow(
             state = listState,
-            modifier = Modifier
+            modifier = Modifier.pageRowFade(listState)
                 .fillMaxWidth()
                 .then(if (sectionFocusRequester != null) Modifier.focusRequester(sectionFocusRequester) else Modifier)
                 .focusRestorer {

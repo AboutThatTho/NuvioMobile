@@ -1,5 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.model.ChannelPlacement
+import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.livetv.model.LiveChannel
+
 /**
  * A channel's name without what differs between copies of the same channel: a country or
  * provider prefix ("US: ", "UK | "), bracketed notes and quality or backup words ("HD", "4K",
@@ -47,10 +51,11 @@ internal fun backupNameNormalizer(): (String) -> String {
 }
 
 private inline fun normalizeBackupName(name: String, replace: (Regex, String, String) -> String): String {
-    var s = name.lowercase()
+    var s = withoutChannelNumber(name.lowercase())
     if (plainStationLabel(s)) return s.replace(" ", "")
     if (':' in s || '|' in s) s = replace(BACKUP_PREFIX, s, "")
     if ('-' in s) s = replace(BACKUP_PREFIX_DASH, s, "")
+    s = withoutChannelNumber(s)
     if ('[' in s || '(' in s) s = replace(BACKUP_BRACKETS, s, " ")
     if ('.' in s) s = replace(BACKUP_AUDIO, s, " ")
     s = replace(BACKUP_NOISE, s, " ")
@@ -69,4 +74,11 @@ internal fun retireGuideSnapshot(
     fromCatalog: Boolean, hasSources: Boolean, loadedOnce: Boolean, hasCatalog: Boolean,
     currentGroup: Boolean,
 ) = !hasSources || (loadedOnce && !hasCatalog) || (fromCatalog && currentGroup)
+
+/** Whether locking [groupId] closes it to [playing] right now (its own group, or the one it was copied into). */
+internal fun lockStopsPlaying(playing: LiveChannel, groupId: String, s: LiveTvSettings): Boolean =
+    (playing.groupId == groupId || ChannelPlacement.groupOf(playing.key) == groupId) &&
+        com.nuvio.tv.livetv.parental.ParentalControls.isLocked(
+            groupId, playing.group, s, setOf(groupId)
+        )
 

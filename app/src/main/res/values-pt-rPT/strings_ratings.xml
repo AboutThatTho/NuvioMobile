@@ -13,8 +13,8 @@
     <string name="tracking_ratings_title">Classificações</string>
     <string name="tracking_ratings_subtitle">Onde as suas classificações são guardadas e a partir de onde são apresentadas</string>
     <string name="tracking_ratings_dialog_subtitle">Classifique títulos a partir da respetiva página de detalhes. As suas classificações são guardadas e apresentadas a partir do serviço que escolher.</string>
-    <string name="tracking_ratings_off_description">Ocultar o botão de classificar.</string>
     <string name="tracking_ratings_simkl_description">Classifique filmes e séries. Classificar um título que não esteja nas suas listas do Simkl adiciona-o às mesmas.</string>
     <string name="tracking_ratings_mdblist_description">Classifica filmes, séries e episódios.</string>
     <string name="tracking_ratings_trakt_description">"Classifica filmes, séries e episódios."</string>
+    <string name="tracking_ratings_off_kept">Guarde as suas avaliações no Nuvio.</string>
 </resources>

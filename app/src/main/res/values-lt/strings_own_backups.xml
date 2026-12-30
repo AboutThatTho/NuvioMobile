@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Atsarginiai kanalai</string>
+    <string name="own_backups_hint">Pridėkite savo arba pašalinkite klaidingą atitikmenį</string>
+    <string name="own_backups_add">Pridėti atsarginį kanalą</string>
+    <string name="own_backups_added">Pridėjote jūs</string>
+    <string name="own_backups_automatic">Rasta pagal pavadinimą</string>
+    <string name="own_backups_not_same">Ne tas pats kanalas</string>
+    <string name="own_backups_remove">Pasirinkite, kad pašalintumėte</string>
+    <string name="own_backups_wrong">Pasirinkite, jei tai ne tas pats kanalas</string>
+    <string name="own_backups_restore">Pasirinkite, kad vėl naudotumėte</string>
+    <string name="own_backups_search_hint">Kanalo pavadinimas, grupė ar grojaraštis</string>
+    <string name="own_backups_looking">Ieškoma panašiausių pavadinimų…</string>
+    <string name="own_backups_none">Kanalų nerasta</string>
+</resources>

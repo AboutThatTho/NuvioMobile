@@ -158,7 +158,6 @@ internal fun resolveSurvivingPostDeleteAddonUrl(
 @Composable
 fun AddonManagerScreen(
     viewModel: AddonManagerViewModel = hiltViewModel(),
-    showBuiltInHeader: Boolean = true,
     onBackPress: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -425,9 +424,9 @@ fun AddonManagerScreen(
             onMoveBy = viewModel::moveAddonDuringDrag,
             onConfirmMove = { viewModel.confirmAddonMove() },
             onCancelMove = viewModel::cancelAddonMove,
-            modifier = Modifier
+            modifier = Modifier.settingsArrowRoom(addonOrderScrollState)
                 .fillMaxSize()
-                .focusRestorer(deleteRestoreFallback ?: surfaceFocusRequester).settingsArrowRoom(addonOrderScrollState),
+                .focusRestorer(deleteRestoreFallback ?: surfaceFocusRequester),
             scrollState = addonOrderScrollState,
             contentPadding = PaddingValues(horizontal = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.lg else 36.dp, vertical = 28.dp),
             header = {
@@ -435,7 +434,7 @@ fun AddonManagerScreen(
             Text(
                 text = stringResource(R.string.addon_title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent,
+                color = NuvioTheme.colors.TextPrimary,
                 modifier = Modifier.spokenHeading()
             )
 

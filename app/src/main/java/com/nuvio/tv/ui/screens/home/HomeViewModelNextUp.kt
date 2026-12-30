@@ -1,6 +1,9 @@
 package com.nuvio.tv.ui.screens.home
 
+import java.util.concurrent.ConcurrentHashMap
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.WatchProgress
+import com.nuvio.tv.domain.model.WatchedItem
 import com.nuvio.tv.domain.model.normalizeLanguageCode
 import com.nuvio.tv.domain.model.countryToLanguageCode
 import kotlinx.coroutines.Dispatchers
@@ -36,13 +39,43 @@ internal fun shouldTreatAsActiveInProgressForNextUpSuppression(
     nextUpFromFurthestEpisode: Boolean
 ): Boolean {
     if (!shouldTreatAsInProgressForContinueWatching(progress)) return false
+    return !isInProgressSupersededByNewerCompletion(progress, completedSeeds, nextUpFromFurthestEpisode)
+}
+
+internal fun isInProgressSupersededByNewerCompletion(
+    progress: WatchProgress,
+    completedSeeds: List<CompletedEpisodeSeed>,
+    nextUpFromFurthestEpisode: Boolean
+): Boolean {
     val newerSeeds = completedSeeds.filter { seed -> seed.completedAt > progress.lastWatched }
-    if (!nextUpFromFurthestEpisode) return newerSeeds.isEmpty()
-    val progressSeason = progress.season ?: return true
-    val progressEpisode = progress.episode ?: return true
-    return newerSeeds.none { seed ->
-        seed.season > progressSeason ||
-            (seed.season == progressSeason && seed.episode >= progressEpisode)
+    if (!nextUpFromFurthestEpisode) return newerSeeds.isNotEmpty()
+    val progressSeason = progress.season ?: return false
+    val progressEpisode = progress.episode ?: return false
+    val at = placeInOrder(progress.contentId, progressSeason, progressEpisode)
+    return newerSeeds.any { seed -> placeInOrder(progress.contentId, seed.season, seed.episode) >= at }
+}
+
+/** How far into its show an episode comes, in the playback order chosen for the show. */
+internal fun placeInOrder(contentId: String, season: Int?, episode: Int?): Long =
+    EpisodeOrders.shown(contentId, season, episode).let { (s, e) -> (s ?: -1) * 1_000_000L + (e ?: -1) }
+
+/**
+ * Next Up's starting points with the furthest episode taken in the playback order chosen for a show.
+ * The trackers and the watched list pick it by the episodes' own numbers.
+ */
+internal fun seedsInChosenOrder(seeds: List<WatchProgress>, watched: List<WatchedItem>, fromFurthest: Boolean): List<WatchProgress> {
+    if (!fromFurthest || seeds.none { EpisodeOrders.of(it.contentId) != null }) return seeds
+    val byShow = watched.filter { it.season != null && it.episode != null }.groupBy { it.contentId }
+    return seeds.map { seed ->
+        if (EpisodeOrders.of(seed.contentId) == null) return@map seed
+        val furthest = byShow[seed.contentId].orEmpty()
+            .filter { EpisodeOrders.shown(it.contentId, it.season, it.episode).first != 0 }
+            .maxByOrNull { placeInOrder(it.contentId, it.season, it.episode) } ?: return@map seed
+        if (placeInOrder(seed.contentId, seed.season, seed.episode) >= placeInOrder(furthest.contentId, furthest.season, furthest.episode)) return@map seed
+        seed.copy(
+            videoId = seed.contentId, season = furthest.season, episode = furthest.episode, episodeTitle = null,
+            position = 1L, duration = 1L, lastWatched = furthest.watchedAt, progressPercent = 100f, traktEpisodeId = null
+        )
     }
 }
 
@@ -100,8 +133,7 @@ internal fun choosePreferredNextUpSeed(items: List<WatchProgress>, nextUpFromFur
         .maxWithOrNull(
             if (nextUpFromFurthestEpisode) {
                 compareBy<WatchProgress>(
-                    { it.season ?: -1 },
-                    { it.episode ?: -1 },
+                    { placeInOrder(it.contentId, it.season, it.episode) },
                     { it.lastWatched }
                 )
             } else {
@@ -126,8 +158,9 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
     onPartialUpdate: suspend (List<ContinueWatchingItem.NextUp>) -> Unit = {}
 ): List<ContinueWatchingItem.NextUp> = coroutineScope {
     // Move seed filtering/grouping/sorting off the main thread.
-    val noNextUpBefore = cwNoNextUpSeeds.toMap()
+    val noNextUpBefore = cwNoNextUpSeeds.value
     val skippedNoNextUpIds = mutableSetOf<String>()
+    val dueNoNextUpIds = mutableSetOf<String>()
     val (latestCompletedBySeries, inProgressIds) = withContext(Dispatchers.Default) {
         val nowMs = System.currentTimeMillis()
         val completedSeedsByContent = allProgress
@@ -191,19 +224,24 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
             .filter { progress ->
                 nextUpDismissKey(progress.contentId, progress.season, progress.episode) !in dismissedNextUp
             }
-            .sortedByDescending { it.lastWatched }
+            .sortedWith(pinnedThenNewest(cwPinnedContentId))
             // Skip seeds validated as "no next-up" ONLY if the seed hasn't changed.
             // The cache key includes season+episode, so a changed seed (user watched
             // a new episode) produces a cache miss and is always processed.
             .filter { progress ->
                 val cacheKey = buildNextUpSeedCacheKey(progress, showUnairedNextUp)
+                val recheckAt = noNextUpBefore[cacheKey]
+                if (recheckAt != null && recheckAt <= nowMs) {
+                    dueNoNextUpIds += progress.contentId
+                    return@filter true
+                }
                 val inCache = synchronized(cwNextUpResolutionCache) {
                     cwNextUpResolutionCache.containsKey(cacheKey)
                 }
                 if (!inCache) {
                     // An earlier launch found no episode after this seed, so it is not looked
                     // up on every launch. The key holds the seed, so watching on is never skipped.
-                    if (isNoNextUpStillConfirmed(noNextUpBefore[cacheKey], nowMs)) {
+                    if (isNoNextUpStillConfirmed(recheckAt, nowMs)) {
                         skippedNoNextUpIds += progress.contentId
                         return@filter false
                     }
@@ -230,6 +268,7 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
         return@coroutineScope emptyList()
     }
 
+    val noNextUpAfter = ConcurrentHashMap(noNextUpBefore)
     val lookupSemaphore = Semaphore(CW_MAX_NEXT_UP_CONCURRENCY)
     val mergeMutex = Mutex()
     val nextUpByContent = linkedMapOf<String, ContinueWatchingItem.NextUp>()
@@ -245,6 +284,10 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
                 // Remap seed from Trakt numbering to addon numbering (for anime).
                 // Done here (after filters) so only ~5-10 seeds are remapped, not all 189.
                 val remappedProgress = watchProgressRepository.prepareNextUpSeed(progress)
+                // A release can fall inside the five-minute negative cache lifetime.
+                if (progress.contentId in dueNoNextUpIds) {
+                    cwNextUpNegativeCacheTimestamps.remove(buildNextUpSeedCacheKey(remappedProgress, showUnairedNextUp))
+                }
                 val nextUp = buildNextUpItem(
                     progress = remappedProgress,
                     showUnairedNextUp = showUnairedNextUp,
@@ -264,13 +307,14 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
                     if (!metaResolved) {
                         processedContentIds.remove(progress.contentId)
                     } else {
-                        cwNoNextUpSeeds[buildNextUpSeedCacheKey(progress, showUnairedNextUp)] =
-                            noNextUpRecheckAt(seedMeta?.earliestRevalidationMs(), System.currentTimeMillis())
+                        val nextRelease = seedMeta?.earliestRevalidationMs(showUnairedNextUp = showUnairedNextUp)
+                        noNextUpAfter[buildNextUpSeedCacheKey(progress, showUnairedNextUp)] =
+                            noNextUpRecheckAt(nextRelease, System.currentTimeMillis())
                     }
                     logNextUpDecision("drop contentId=${progress.contentId} name=${progress.name} reason=buildNextUpItem-null metaResolved=$metaResolved")
                     return@withPermit
                 }
-                cwNoNextUpSeeds.remove(buildNextUpSeedCacheKey(progress, showUnairedNextUp))
+                noNextUpAfter.remove(buildNextUpSeedCacheKey(progress, showUnairedNextUp))
                 val fullyWatched = fullyWatchedSeriesIds.fullyWatchedSeriesIds.value
                 if (progress.contentId in fullyWatched) {
                     // See [fullyWatchedNextUpAction] — never drop when a next episode exists.
@@ -318,13 +362,13 @@ internal suspend fun HomeViewModel.buildLightweightNextUpItems(
         cwLastProcessedNextUpContentIds.addAll(skippedNoNextUpIds)
     }
     val persistNowMs = System.currentTimeMillis()
-    cwNoNextUpSeeds.entries.removeIf { it.value <= persistNowMs }
-    val noNextUpAfter = cwNoNextUpSeeds.toMap()
+    noNextUpAfter.entries.removeIf { it.value <= persistNowMs }
     if (
         noNextUpAfter != noNextUpBefore &&
         cwNoNextUpSeedsProfileId == pipelineProfileId &&
         profileManager.activeProfileId.value == pipelineProfileId
     ) {
+        cwNoNextUpSeeds.value = noNextUpAfter
         // The write outlives cancellation, so it names the profile the seeds were loaded for: a
         // switch while it waits for the cache must not move them into the new profile's file.
         withContext(NonCancellable) {
@@ -373,23 +417,10 @@ internal suspend fun HomeViewModel.buildNextUpItem(
                 cwBadgeNextSeasonMs[progress.contentId] = ms
             }
         }
-        // Only mark as fully watched if meta was actually resolved (i.e. we
-        // confirmed there is no next episode). When meta is unavailable
-        // (network error, addon timeout) we must NOT treat the series as
-        // fully watched — that would incorrectly remove it from Continue
-        // Watching. The cached CW snapshot will keep it visible until the
-        // next successful meta resolution.
-        if (cachedMeta != null) {
-            val nextContentMs = cwBadgeNextSeasonMs[progress.contentId]
-            val deadline = nextContentMs
-                ?: (System.currentTimeMillis() + 7L * 24 * 60 * 60 * 1000)
-            fullyWatchedSeriesIds.updateIdsWithValidation(
-                validatedIds = setOf(progress.contentId),
-                profileId = pipelineProfileId,
-                revalidateAt = mapOf(progress.contentId to deadline),
-                forceValidation = true
-            ) { ids -> ids }
-        }
+        // Do NOT stamp a fresh validation deadline here with `{ ids -> ids }` before
+        // publishBadgeUpdate evaluates the badge — if the cycle is cancelled before
+        // publishBadgeUpdate runs, that would persist a fresh 7-day deadline without the
+        // checkmark on disk and suppress badge evaluation on subsequent launches.
         return null
     }
     val seedMeta = resolveMetaForProgress(progress, cwMetaCache, debug)

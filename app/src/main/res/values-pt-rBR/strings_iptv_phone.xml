@@ -15,8 +15,6 @@
     <string name="iptv_phone_epg_optional_label">"Link do EPG (opcional)"</string>
     <string name="iptv_phone_user_agent_label">"User agent (opcional)"</string>
     <string name="iptv_phone_user_agent_placeholder">"Deixe vazio para o padrão"</string>
-    <string name="iptv_phone_include_live">"Incluir canais de TV"</string>
-    <string name="iptv_phone_include_vod">"Incluir filmes e séries (On Demand)"</string>
     <string name="iptv_phone_epg_label">"Link do EPG"</string>
     <string name="iptv_phone_send">"Enviar para a TV"</string>
     <string name="iptv_phone_guide_placeholder">"Guia"</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_playlist_scheme">"O link da playlist deve começar com http:// ou https://."</string>
     <string name="iptv_phone_epg_scheme">"O link do EPG deve começar com http:// ou https://."</string>
     <string name="iptv_phone_sent">Enviado. Olhe para a sua TV.</string>
+    <string name="iptv_phone_mode_add">Adicionar novo</string>
+    <string name="iptv_phone_mode_edit">Editar existente</string>
+    <string name="iptv_phone_edit_pick">Toque no que você quer alterar.</string>
+    <string name="iptv_phone_edit_locked">Os logins das listas estão bloqueados. Na TV, abra uma lista para editar e digite o PIN; depois, escaneie o código novamente.</string>
+    <string name="iptv_phone_edit_gone">Esse não está mais na sua TV.</string>
+    <string name="iptv_phone_keep_saved">Deixe vazio para manter o que está salvo</string>
+    <string name="iptv_phone_edit_saved">%1$s salvo. Sua TV está atualizando agora.</string>
 </resources>

@@ -88,6 +88,7 @@ internal fun rememberCameraPlayer(filmPlaying: Boolean): CameraPlayer? {
         onStopOrDispose { player.stopPlaying() }
     }
     DisposableEffect(player) { onDispose { player.release() } }
+    LaunchedEffect(camera.link) { Cameras.watched(context, camera) }
     return player
 }
 

@@ -81,6 +81,9 @@
     <string name="mui_leagues">लीग</string>
     <string name="mui_follow_more">और फ़ॉलो करें</string>
     <string name="mui_sports_card_design">मैच कार्ड डिज़ाइन</string>
+    <string name="mui_sports_card_fade">फ़ेड</string>
+    <string name="mui_sports_card_stacked">एक के ऊपर एक</string>
+    <string name="mui_sports_card_tiles">टाइलें</string>
     <string name="mui_sports_card_design_hint">खेल पेज पर मैच कार्ड का रूप</string>
     <string name="mui_sports_card_gradient">ग्रेडिएंट</string>
     <string name="mui_sports_card_split">विभाजित</string>

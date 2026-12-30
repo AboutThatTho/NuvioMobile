@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Dozvoliti da %1$s pušta na ovom TV-u?</string>
+    <string name="tv_link_ask_text">Može pokretati video ovdje i biti vaš daljinski. Provjerite prikazuje li i on ovaj broj.</string>
+    <string name="tv_link_allow">Dozvoli</string>
+    <string name="tv_link_play_on_tv">Pusti na TV-u</string>
+    <string name="tv_link_choose_allow">Odaberite Dozvoli na TV-u. I on prikazuje ovaj broj.</string>
+    <string name="tv_link_playing_on">Pušta se na: %1$s</string>
+    <string name="tv_link_connect_to">Poveži s: %1$s</string>
+    <string name="tv_link_connected_to">Povezano s: %1$s</string>
+    <string name="tv_link_denied">%1$s nije dozvolio ovaj telefon.</string>
+    <string name="tv_link_not_open">Otvorite Nuvio Launcher na uređaju %1$s, pa pokušajte ponovo.</string>
+    <string name="tv_link_no_answer">%1$s ne odgovara.</string>
+    <string name="tv_link_other_app">Na TV-u je otvorena druga aplikacija. Početna vraća Nuvio.</string>
+    <string name="tv_link_up">Gore</string>
+    <string name="tv_link_down">Dolje</string>
+    <string name="tv_link_left">Lijevo</string>
+    <string name="tv_link_right">Desno</string>
+    <string name="tv_link_rewind">Premotaj unazad</string>
+    <string name="tv_link_forward">Premotaj unaprijed</string>
+    <string name="tv_link_found_title">%1$s je u blizini</string>
+    <string name="tv_link_found_text">Puštajte na njemu odavde ili koristite ovaj telefon kao daljinski.</string>
+    <string name="tv_link_remote">Daljinski</string>
+    <string name="tv_link_add_songs">Dodaj pjesme</string>
+    <string name="tv_link_watch_on_phone">Gledaj na telefonu</string>
+    <string name="tv_link_open_on_phone">Otvorite Nuvio na telefonu, pa pokušajte ponovo.</string>
+    <string name="tv_link_party_open">Dozvoli gostima da dodaju pjesme</string>
+    <string name="tv_link_party_ask">Prvo odobri pjesme</string>
+    <string name="tv_link_switch">Promijeni TV</string>
+    <string name="tv_link_not_listed">Ne vidite svoj TV? Otvorite Nuvio Launcher na njemu.</string>
+    <string name="tv_link_asleep">%1$s je u pripravnosti. Pritisnite bilo koje dugme da ga probudite.</string>
+    <string name="tv_link_box_start">Upravljaj drugim aplikacijama</string>
+    <string name="tv_link_box_code">Unesite kod prikazan na TV-u.</string>
+    <string name="tv_link_box_wrong">To nije kod s TV-a. Pokušajte ponovo.</string>
+    <string name="tv_link_dont_allow">Ne dozvoli</string>
+    <string name="tv_link_not_now">Niko nije odgovorio na uređaju %1$s. Izaberite ga da pitate ponovo.</string>
+    <string name="tv_link_bar">Traka za povezivanje s TV-om</string>
+    <string name="tv_link_bar_sub">Na dnu ekrana dok je TV u blizini. Kad je isključena, „Pusti na TV-u“ je pod Više.</string>
+    <string name="tv_link_bar_hidden">„Pusti na TV-u“ je sada pod Više. Traku možete vratiti u Postavke › Traka menija.</string>
+</resources>

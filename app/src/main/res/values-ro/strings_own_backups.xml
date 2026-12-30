@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Canale de rezervă</string>
+    <string name="own_backups_hint">Adaugă-le pe ale tale sau scoate o potrivire greșită</string>
+    <string name="own_backups_add">Adaugă canal de rezervă</string>
+    <string name="own_backups_added">Adăugate de tine</string>
+    <string name="own_backups_automatic">Găsite după nume</string>
+    <string name="own_backups_not_same">Nu este același canal</string>
+    <string name="own_backups_remove">Selectează pentru a-l elimina</string>
+    <string name="own_backups_wrong">Selectează dacă nu este același canal</string>
+    <string name="own_backups_restore">Selectează pentru a-l folosi din nou</string>
+    <string name="own_backups_search_hint">Nume canal, grup sau playlist</string>
+    <string name="own_backups_looking">Se caută cele mai apropiate nume…</string>
+    <string name="own_backups_none">Nu s-au găsit canale</string>
+</resources>

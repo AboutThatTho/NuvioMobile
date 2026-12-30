@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"पहले स्थान पर पिन करें"</string>
+    <string name="cw_action_unpin">"अनपिन करें"</string>
+    <string name="cw_pinned">"पिन किया गया"</string>
+</resources>

@@ -27,6 +27,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -90,6 +91,7 @@ class MusicPlaybackService : Service() {
         notificationJob = scope.launch {
             MusicPlayer.state
                 .map { Triple(it.song?.videoId, it.isPlaying, it.error) }
+                .combine(LockScreenButtons.follow(owner)) { song, buttons -> song to buttons }
                 .distinctUntilChanged()
                 .collect {
                     if (MusicPlayer.state.value.song == null) return@collect
@@ -107,6 +109,8 @@ class MusicPlaybackService : Service() {
             ACTION_TOGGLE -> MusicPlayer.toggle()
             ACTION_NEXT -> MusicPlayer.next()
             ACTION_PREVIOUS -> MusicPlayer.previous()
+            LockScreenButtons.SHUFFLE -> MusicPlayer.setShuffle(!MusicPlayer.state.value.shuffle)
+            LockScreenButtons.LIKE -> MusicPlayer.toggleLike()
             ACTION_STOP -> {
                 MusicPlayer.stop()
                 stopForeground(STOP_FOREGROUND_REMOVE)
@@ -118,7 +122,7 @@ class MusicPlaybackService : Service() {
     }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
-        if (owner == null || owner !== MusicRuntime.current || !MusicPlayer.isPlayingNow) {
+        if (owner == null || owner !== MusicRuntime.current || MusicPlayer.state.value.let { !it.isPlaying && !it.isBuffering }) {
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
         }
@@ -155,6 +159,7 @@ class MusicPlaybackService : Service() {
     private fun buildNotification(): Notification {
         val state = MusicPlayer.state.value
         val text = withAppLocale()
+        val buttons = owner?.let { LockScreenButtons.of(state, it) } ?: LockScreenButtons()
         val builder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_music_notification)
             .setContentTitle(state.song?.title ?: text.getString(R.string.music_notification_title))
@@ -164,27 +169,32 @@ class MusicPlaybackService : Service() {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOnlyAlertOnce(true)
             .setOngoing(state.isPlaying)
-            .addAction(
-                android.R.drawable.ic_media_previous,
-                text.getString(R.string.music_p2_previous),
-                serviceIntent(ACTION_PREVIOUS, 1)
-            )
-            .addAction(
+        // Android 13 and newer take the buttons from the session instead (LockScreenButtons.forSession).
+        if (buttons.previous) builder.addAction(
+            android.R.drawable.ic_media_previous,
+            text.getString(R.string.music_p2_previous),
+            serviceIntent(ACTION_PREVIOUS, 1)
+        )
+        builder.addAction(
                 if (state.isPlaying) android.R.drawable.ic_media_pause
                 else android.R.drawable.ic_media_play,
                 text.getString(if (state.isPlaying) R.string.music_p2_pause else R.string.music_action_play),
                 serviceIntent(ACTION_TOGGLE, 2)
             )
-            .addAction(
-                android.R.drawable.ic_media_next,
-                text.getString(R.string.music_p2_next),
-                serviceIntent(ACTION_NEXT, 3)
-            )
+        if (buttons.next) builder.addAction(
+            android.R.drawable.ic_media_next,
+            text.getString(R.string.music_p2_next),
+            serviceIntent(ACTION_NEXT, 3)
+        )
+        val compact = IntArray(1 + (if (buttons.previous) 1 else 0) + (if (buttons.next) 1 else 0)) { it }
+        buttons.forSession(this).forEachIndexed { i, button ->
+            builder.addAction(button.iconResId, button.displayName, serviceIntent(button.sessionCommand!!.customAction, 5 + i))
+        }
 
         MusicPlayer.mediaSession?.let { session ->
             builder.setStyle(
                 MediaStyleNotificationHelper.MediaStyle(session)
-                    .setShowActionsInCompactView(0, 1, 2)
+                    .setShowActionsInCompactView(*compact)
             )
         }
         return builder.build()

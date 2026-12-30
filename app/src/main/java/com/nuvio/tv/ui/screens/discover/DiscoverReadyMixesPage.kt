@@ -7,11 +7,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.layout.layoutId
@@ -35,6 +40,10 @@ import com.nuvio.tv.core.discover.discoverNameList
 import com.nuvio.tv.core.discover.discoverRegion
 import com.nuvio.tv.core.discover.suitsFamily
 import com.nuvio.tv.data.local.DiscoverMixStore
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioChoice
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -77,6 +86,8 @@ data class DiscoverReadyState(
     val focused: String? = null,
     val savedIds: Set<String> = emptySet()
 ) {
+    /** Nothing could be looked up for any channel: no internet, most likely. */
+    val failed: Boolean get() = tiles.isNotEmpty() && tiles.all { it.loaded && it.names.isEmpty() }
     val focusedTile: DiscoverReadyTileState? get() = tiles.firstOrNull { it.mix.id == focused } ?: tiles.firstOrNull()
 }
 
@@ -137,8 +148,13 @@ class DiscoverReadyMixesViewModel @Inject constructor(
         }
     }
 
+    /** Looks everything up again; what is shown stays until there is an answer. */
+    fun retry() = load(_state.value.tab, tabMixes(_state.value.tab))
+
+    private fun tabMixes(tab: DiscoverReadyTab) = DiscoverReadyMixes.tab(tab, family, LocalDate.now(), discoverRegion(), taste)
+
     private fun showTab(tab: DiscoverReadyTab) {
-        val mixes = DiscoverReadyMixes.tab(tab, family, LocalDate.now(), discoverRegion(), taste)
+        val mixes = tabMixes(tab)
         _state.update { now ->
             DiscoverReadyState(
                 tab = tab,
@@ -147,12 +163,17 @@ class DiscoverReadyMixesViewModel @Inject constructor(
                 savedIds = now.savedIds
             )
         }
+        load(tab, mixes)
+    }
+
+    private fun load(tab: DiscoverReadyTab, mixes: List<DiscoverReadyMix>) {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             coroutineScope {
                 mixes.filter { it.id !in loaded }.map { mix -> async { mix to runCatching { tileFor(mix) }.getOrNull() } }.awaitAll()
             }.forEach { (mix, tile) ->
-                if (tile != null) loaded[mix.id] = tile
+                // One without an answer is asked for again next time.
+                if (tile != null && (tile.hidden || tile.names.isNotEmpty())) loaded[mix.id] = tile
             }
             _state.update { now -> if (now.tab != tab) now else now.copy(tiles = discoverDistinctArt(now.tiles.map { loaded[it.mix.id] ?: it.copy(loaded = true) }.filterNot { it.hidden })) }
         }
@@ -274,6 +295,29 @@ internal fun DiscoverReadyHero(
     }
 }
 
+/** In place of the hero while nothing could be looked up: says so, with Retry where Play is. */
+@Composable
+internal fun DiscoverReadyFailed(focus: (String) -> Modifier, onRetry: () -> Unit) {
+    DiscoverHeroFit(NuvioTheme.spacing.md) {
+        Text(stringResource(R.string.library_server_load_failed, stringResource(R.string.discover_premix_word)), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
+        Text(
+            stringResource(R.string.nutube_check_connection), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary,
+            modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
+        )
+        NuvioActionButton(stringResource(R.string.action_retry), onRetry, focus(READY_FOCUS_PLAY))
+    }
+}
+
+/** Retry goes once there is an answer: the highlight moves on to Play, which takes its place. */
+@Composable
+internal fun DiscoverReadyAfterRetry(state: DiscoverReadyState, last: String?, entry: (String) -> FocusRequester) {
+    var failed by remember { mutableStateOf(state.failed) }
+    LaunchedEffect(state.failed) {
+        if (failed && !state.failed && last == READY_FOCUS_PLAY) entry(READY_FOCUS_PLAY).requestFocusAfterFrames()
+        failed = state.failed
+    }
+}
+
 /** The tab focus lands on coming down from the top row. */
 internal fun discoverReadyTabKey(state: DiscoverReadyState): String = READY_TAB_PREFIX + state.tab.name
 
@@ -286,7 +330,12 @@ internal fun DiscoverReadyTabs(
     onTab: (DiscoverReadyTab) -> Unit,
     onOwn: () -> Unit
 ) {
-    val tabs = DiscoverReadyTab.entries.map { DiscoverTabItem(READY_TAB_PREFIX + it.name, stringResource(it.labelRes), it == state.tab) } +
+    val upright = rememberIsMobileView()
+    var choosing by remember { mutableStateOf(false) }
+    // An upright phone has the kinds in a menu: a row of six was one more to slide.
+    val kinds = if (upright) listOf(DiscoverTabItem(READY_TAB_PREFIX + state.tab.name, stringResource(state.tab.labelRes), true, Icons.Default.ExpandMore, menu = true))
+        else DiscoverReadyTab.entries.map { DiscoverTabItem(READY_TAB_PREFIX + it.name, stringResource(it.labelRes), it == state.tab) }
+    val tabs = kinds +
         DiscoverTabItem(READY_FOCUS_OWN, stringResource(R.string.discover_premix_own), false, Icons.Default.Add)
     DiscoverTabs(
         items = tabs,
@@ -294,8 +343,12 @@ internal fun DiscoverReadyTabs(
         entry = { entry(it.key) },
         focus = focus,
         onFocused = { item -> DiscoverReadyTab.entries.firstOrNull { READY_TAB_PREFIX + it.name == item.key }?.let(onTab) },
-        onClick = { if (it.key == READY_FOCUS_OWN) onOwn() },
-        down = entry(READY_FOCUS_PLAY)
+        onClick = { if (it.key == READY_FOCUS_OWN) onOwn() else if (upright) choosing = true },
+        up = entry(READY_FOCUS_PLAY)
+    )
+    if (choosing) NuvioChoiceMenu(
+        "", DiscoverReadyTab.entries.map { NuvioChoice(it, stringResource(it.labelRes)) }, state.tab, // The button in its top says it
+        onPick = { choosing = false; onTab(it) }, onDismiss = { choosing = false }
     )
 }
 
@@ -311,7 +364,7 @@ internal fun DiscoverReadyTiles(
     key(state.tab) {
         val list = rememberLazyListState()
         val scope = rememberCoroutineScope()
-        DiscoverStrip(tileHeight, up = entry(READY_FOCUS_PLAY), first = state.tiles.firstOrNull()?.let { entry(READY_TILE_PREFIX + it.mix.id) }, whole = list) {
+        DiscoverStrip(tileHeight, up = entry(discoverReadyTabKey(state)), first = state.tiles.firstOrNull()?.let { entry(READY_TILE_PREFIX + it.mix.id) }, whole = list) {
             itemsIndexed(state.tiles, key = { _, tile -> tile.mix.id }) { index, tile ->
                 DiscoverWideTile(
                     picture = tile.art,

@@ -3,6 +3,7 @@
 package com.nuvio.tv.livetv.calendar
 
 import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.dateRange
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.unit.LayoutDirection
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import com.nuvio.tv.ui.components.menuReturn
 import androidx.compose.ui.graphics.Color
+import com.nuvio.tv.livetv.mui.MuiMargin
 import com.nuvio.tv.livetv.mui.NuvioSize
 import com.nuvio.tv.livetv.mui.MuiRoundButton
 import com.nuvio.tv.ui.theme.faded
@@ -359,9 +361,10 @@ internal fun muiCardLine(e: CalendarEntry): String? {
     return (base + listOfNotNull(channel)).joinToString(" · ").ifBlank { null }
 }
 
+/** A title for a narrow line: a game by its teams' short names ([muiGameTitle] has them in full). */
 @Composable
 internal fun muiCardTitle(e: CalendarEntry): String =
-    if (!e.spoiler && e.kind == CalendarKind.GAME && e.teams.size == 2) stringResource(R.string.sports_match_vs, e.teams[0].let { it.abbr ?: it.name }, e.teams[1].let { it.abbr ?: it.name })
+    if (!e.spoiler && e.kind == CalendarKind.GAME && e.teams.size == 2) stringResource(R.string.sports_match_vs, e.teams[0].let { it.abbr.ifBlank { it.name } }, e.teams[1].let { it.abbr.ifBlank { it.name } })
     else e.title
 
 /** The picture of an entry: its still or backdrop with the title logo on top ([logoWidth] 0: no logo); games show both teams. */
@@ -383,25 +386,6 @@ internal fun MuiCalArt(e: CalendarEntry, modifier: Modifier, logoWidth: androidx
                         modifier = Modifier.width(logoWidth).height(logoWidth * 0.42f),
                     )
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun MuiCalGameArt(e: CalendarEntry, crest: androidx.compose.ui.unit.Dp) {
-    if (e.teams.isEmpty()) {
-        if (e.poster != null) AsyncImage(model = e.poster, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.size(crest * 1.4f))
-        return
-    }
-    Row(Modifier.fillMaxSize()) {
-        e.teams.take(2).forEach { t ->
-            Box(
-                Modifier.weight(1f).fillMaxHeight().background(t.color?.let { androidx.compose.ui.graphics.Color(it).copy(alpha = 0.6f) } ?: Mui.Raised),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (t.logo != null) AsyncImage(model = t.logo, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.size(crest))
-                else MuiText(t.abbr ?: t.name.take(3), size = 13, strong = true)
             }
         }
     }
@@ -474,7 +458,7 @@ internal fun MuiCalCard(
                 MuiChannelChip(e, Modifier.align(Alignment.BottomEnd).padding(6.dp))
             }
             Column(Modifier.padding(horizontal = 8.dp).padding(bottom = 7.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                MuiText(muiCardTitle(e), size = titleSize, strong = true, marquee = focused)
+                MuiText(muiGameTitle(e), size = titleSize, strong = true, marquee = focused)
                 val line = if (st.recording || st.series) stringResource(R.string.iptv_gear_recording) else muiCardLine(e)
                 if (line != null) MuiText(line, size = titleSize - 2, color = if (st.recording || st.series) Mui.Live else Mui.Dim, marquee = focused)
             }
@@ -537,11 +521,11 @@ private fun MuiCalBanner(
                     modifier = Modifier.height(38.dp).width(220.dp),
                 )
             } else {
-                MuiText(muiCardTitle(e), size = 22, strong = true)
+                MuiText(muiGameTitle(e), size = 22, strong = true)
             }
             val name = when {
                 e.spoiler -> null
-                e.kind == CalendarKind.GAME -> if (e.teams.size == 2) stringResource(R.string.sports_match_vs, e.teams[0].name, e.teams[1].name) else e.score
+                e.kind == CalendarKind.GAME -> e.score
                 else -> e.episodeTitle
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -662,10 +646,10 @@ internal fun MuiAgenda(
             rails.forEachIndexed { r, rail ->
                 item(key = "rail|" + rail.label) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        MuiText(rail.label, size = 16, strong = true, modifier = Modifier.padding(start = 2.dp))
+                        MuiText(rail.label, size = 16, strong = true)
                         MuiRowScroll(MuiGlowRoom) {
                             LazyRow(
-                                Modifier.fillMaxWidth().muiGlowRoom().keepFocusIn(right = true),
+                                Modifier.fillMaxWidth().muiGlowRoom().rowEdgeFade(rowStates[r], MuiGlowRoom, end = false).keepFocusIn(right = true),
                                 state = rowStates[r],
                                 contentPadding = muiGlowPadding(end = 40.dp),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -753,7 +737,7 @@ internal fun MuiWeek(
                 MuiPill(stringResource(R.string.iptv_calendar_this_week), selected = false, small = true, onClick = { runCatching { prevFocus.requestFocus() }; start = thisWeek })
             }
         }
-        Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.weight(1f).fillMaxWidth().padding(bottom = MuiMargin), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (d in 0 until 7) {
                 val day = start.plusDays(d.toLong())
                 val list = byDay[day].orEmpty()
@@ -861,7 +845,7 @@ internal fun MuiMonth(
     val start = firstDay.minusDays(((firstDay.dayOfWeek.value - firstDow.value + 7) % 7).toLong())
     val weeks = ((ChronoUnit.DAYS.between(start, firstDay) + shown.lengthOfMonth() + 6) / 7).toInt().coerceIn(4, 6)
     val perCell = if (weeks >= 6) 2 else 3
-    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Row(Modifier.fillMaxSize().padding(bottom = MuiMargin), horizontalArrangement = Arrangement.spacedBy(16.dp)) { // As far from the bottom as from the sides
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 MuiNavButton(next = false, Modifier.focusRequester(prevFocus)) { shown = shown.minusMonths(1) }
@@ -975,7 +959,7 @@ private fun MuiMonthDayPanel(
                 MuiChannelChip(top, Modifier.align(Alignment.BottomEnd).padding(8.dp), 14.dp)
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                MuiText(muiCardTitle(top), size = 15, strong = true)
+                MuiText(muiGameTitle(top), size = 15, strong = true)
                 val line = muiCardLine(top)
                 if (line != null) MuiText(line, size = 12, color = Mui.Dim, maxLines = 2)
             }

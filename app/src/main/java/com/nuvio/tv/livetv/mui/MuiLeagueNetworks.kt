@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.channelsForPicker
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -62,6 +64,7 @@ import com.nuvio.tv.livetv.sports.SportsSettings
 import com.nuvio.tv.livetv.sports.SportsViewModel
 import com.nuvio.tv.livetv.ui.LivePlayerSurface
 import com.nuvio.tv.livetv.ui.formatClock
+import com.nuvio.tv.ui.components.listEdgeFade
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -110,9 +113,11 @@ internal fun MuiLeagueNetworks(
 
     // Found networks first; a network that isn't in your playlists keeps its row (OK picks one).
     val ordered = remember(tiles) { tiles.sortedBy { it.lead == null } }
+    val listState = rememberLazyListState()
     val list: @Composable (Modifier) -> Unit = { room ->
         LazyColumn(
-            room,
+            room.listEdgeFade(listState),
+            state = listState,
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp),
         ) {
@@ -135,7 +140,7 @@ internal fun MuiLeagueNetworks(
         }
         return
     }
-    Row(Modifier.fillMaxSize().padding(end = 40.dp, bottom = 24.dp)) {
+    Row(Modifier.fillMaxSize().padding(end = 28.dp, bottom = 24.dp)) {
         list(Modifier.width(if (videoOn) 560.dp else 760.dp).fillMaxHeight())
         Spacer(Modifier.width(28.dp))
         val shown = playingTile ?: ordered.firstOrNull { it.network.id == focusedId } ?: ordered.firstOrNull()
@@ -305,6 +310,16 @@ internal fun MuiSportsVideo(vm: SportsViewModel, modifier: Modifier) {
             vm.detachPlayer()
             playerRef = null
         }
+    }
+    // Going to Home from here keeps this channel playing there. Run again on each resume: coming back from
+    // full screen, the Guide's own offer is withdrawn as it closes.
+    val keepOnHome by remember(vm) { vm.liveSettings.map { it.keepLiveOnHome }.distinctUntilChanged() }
+        .collectAsStateWithLifecycle(initialValue = false)
+    val windowChannel by vm.windowChannelState.collectAsStateWithLifecycle()
+    val profile by vm.profile.collectAsStateWithLifecycle()
+    LifecycleResumeEffect(keepOnHome, windowChannel, profile) {
+        vm.offerWindowToHome(keepOnHome)
+        onPauseOrDispose { }
     }
     val playingNow by vm.playingNow.collectAsStateWithLifecycle()
     com.nuvio.tv.livetv.ui.KeepScreenAwake(playingNow)

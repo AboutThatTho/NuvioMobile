@@ -82,7 +82,6 @@
     <string name="music_p2_download_this_track">Скачать этот трек</string>
     <string name="music_p2_downloaded">Скачано</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_exit_canvas">Выйти из холста</string>
     <string name="music_p2_featured">Рекомендуемое</string>
     <string name="music_p2_finding_the_tv_s_network">Поиск сетевого адреса TV…</string>
     <string name="music_p2_google_drive_connected">Google Drive подключён</string>
@@ -127,7 +126,7 @@
     <string name="music_p2_popular">Популярное</string>
     <string name="music_p2_preparing">Подготовка…</string>
     <string name="music_p2_previous">Назад</string>
-    <string name="music_p2_radio">Радио</string>
+    <string name="music_p2_radio">Включить радио по песне</string>
     <string name="music_p2_refresh_youtube_music">Обновить YouTube Music</string>
     <string name="music_p2_refreshing">Обновление…</string>
     <string name="music_p2_repeat">Повтор</string>
@@ -160,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">На этой странице нет треков.</string>
     <string name="music_p2_tracks_you_play_will_appear">Здесь появятся воспроизводимые вами треки.</string>
     <string name="music_p2_transfer_to_a_computer">Перенос на компьютер</string>
-    <string name="music_p2_up_next">Далее</string>
     <string name="music_p2_upload">Загрузить</string>
     <string name="music_p2_upload_local_music">Загрузить локальную музыку</string>
     <string name="music_p2_uploads_local_tracks_to_a">Загружает локальные треки в папку «Nuvio Music» вашего собственного Drive.</string>
@@ -236,7 +234,7 @@
     <string name="music_integrations_open_navidrome">"Открыть Navidrome"</string>
     <string name="music_integrations_open_webdav">"Открыть WebDAV"</string>
     <string name="music_link_with_phone">"Связать с телефоном"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, источники музыки и ваш сервер."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, источники музыки и ваш сервер."</string>
     <string name="music_settings_detail_radio">"Запускает радиомикс после окончания очереди."</string>
     <string name="music_settings_detail_skip_silence">"Пропускает длинные паузы внутри трека."</string>
     <string name="music_account_scan_or_go">"Отсканируйте код телефоном или перейдите на %1$s и введите:"</string>
@@ -299,8 +297,10 @@
     <string name="music_party_lock">"Заблокировать"</string>
     <string name="music_party_no_network">"Нет сетевого адреса"</string>
     <string name="music_party_step_scan_help">"Наведите камеру телефона на телевизор."</string>
+    <string name="music_party_step_scan_help_touch">"Наведите камеру другого телефона на этот."</string>
     <string name="music_party_locked_status">"Добавления заблокированы"</string>
     <string name="music_party_start_help">"Гости сканируют один QR-код, ищут музыкальный каталог на телефоне и добавляют песни в очередь этого телевизора. Приложение и аккаунт не нужны."</string>
+    <string name="music_party_start_help_touch">"Гости сканируют код на этом телефоне, ищут музыку в каталоге на своём и добавляют песни в очередь. Приложение и аккаунт не нужны."</string>
     <string name="music_party_approve_decline">"Одобрить или отклонить"</string>
     <string name="music_party_scan_join">"Сканируйте, чтобы присоединиться"</string>
     <string name="music_party_skip">"Пропустить"</string>
@@ -536,7 +536,6 @@
     <string name="music_progress_count">%1$s (%2$s из %3$s)…</string>
     <string name="music_mix_because">Потому что вы слушали %1$s</string>
     <string name="music_mix_daily">Микс дня %1$s</string>
-    <string name="music_integrations_import_failed">"Не удалось импортировать плейлист."</string>
     <string name="music_tab_discover">Навигатор</string>
     <string name="music_discover_learning">"Discover все еще учится"</string>
     <string name="music_discover_subtitle">"Новая для вас музыка, выбранная из того, что вам нравится."</string>

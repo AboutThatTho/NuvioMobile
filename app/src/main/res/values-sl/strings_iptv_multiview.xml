@@ -68,12 +68,12 @@
     <string name="iptv_multiview_error_gone">"Ta pretok ni na voljo. Poskusite drug kanal."</string>
     <string name="iptv_multiview_error_provider_trouble">"Ponudnik ima težave. Poskusite pozneje."</string>
     <string name="iptv_multiview_error_provider_failed">"Ponudnik ni mogel odpreti tega pretoka. Poskusite znova."</string>
-    <string name="iptv_multiview_error_decode">"Ta televizor ne more dekodirati tega pretoka skupaj z drugimi. Odstranite okno ali izberite drug kanal."</string>
+    <string name="iptv_multiview_error_decode">"Ta naprava ne more dekodirati tega pretoka skupaj z drugimi. Odstranite okno ali izberite drug kanal."</string>
     <string name="iptv_multiview_error_drm">"Tega zaščitenega kanala ni bilo mogoče odkleniti. Poskusite drug kanal."</string>
     <string name="iptv_multiview_error_unreachable">"Ta pretok ni dosegljiv. Preverite povezavo ali poskusite znova."</string>
     <string name="iptv_multiview_error_failed">"Tega pretoka ni bilo mogoče predvajati. Poskusite znova ali izberite drug kanal."</string>
     <string name="iptv_multiview_error_lost">"Povezava s tem pretokom je bila prekinjena. Poskusite znova ali izberite drug kanal."</string>
-    <string name="iptv_multiview_error_start">"Ta televizor ni mogel zagnati pretoka. Poskusite drug kanal."</string>
+    <string name="iptv_multiview_error_start">"Ta naprava ni mogla zagnati pretoka. Poskusite drug kanal."</string>
     <string name="iptv_multiview_multiview">"VEČ POGLEDOV"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

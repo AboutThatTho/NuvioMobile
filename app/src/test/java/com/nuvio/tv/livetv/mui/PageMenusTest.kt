@@ -149,7 +149,7 @@ open class PageMenusTest {
             }
             MuiSportsRowMenus(row, Sport.entries, 1, -7..14, { d -> if (d == 1) "Tomorrow" else "Wednesday, December ${10 + d}" }, {}, {}, {})
         } } }
-        page.check("Tomorrow", "$language sports day")
+        page.check("Tomorrow", "$language sports day", saved = language == "en")
     }
 
     private fun team(id: String, name: String) = Side(TeamInfo("basketball/nba", id, name, name, id.uppercase(), null, null, null, null), "88", "10-3", false, id == "h")
@@ -179,7 +179,7 @@ open class PageMenusTest {
         every { vm.repo.vodAddons } returns MutableStateFlow(emptyMap())
         every { vm.repo.suggestNuvioSports } returns MutableStateFlow(false)
         every { vm.repo.channelOrder } returns MutableStateFlow(SportsChannelSort())
-        page.show { MuiTheme { MuiScale { MuiGamePage(vm, ev, now, false, false, {}, {}, {}, {}, {}) } } }
+        page.show { MuiTheme { MuiScale { MuiGamePage(vm, ev, now, false, false, {}, {}, {}, {}, {}, {}) } } }
     }
 
     @Test
@@ -203,7 +203,7 @@ open class PageMenusTest {
             }
             if (open) RegionDialog(listOf("UK", "UK", "US", "CA", "AU", "DE", "FR", "ES", "NL", null), "UK", { open = false }, { open = false })
         }
-        page.check(text(R.string.iptv_sports_region_uk_short), "$language region")
+        page.check(text(R.string.iptv_sports_region_uk_short), "$language region", saved = language == "en")
     }
 
     @Test
@@ -220,7 +220,7 @@ open class PageMenusTest {
             }
             if (open) MuiMenu(title = stringResource(R.string.usenet_filters), items = names.mapIndexed { i, n -> MuiItem(stringResource(n), selected = i == 2) {} }, focusIndex = 2, onClose = { open = false })
         } } }
-        page.check(text(R.string.collections_editor_emoji_category_streaming), "$language calendar filter")
+        page.check(text(R.string.collections_editor_emoji_category_streaming), "$language calendar filter", saved = language == "en")
     }
 
     private fun card(i: Int) = MetaPreview("m$i", ContentType.MOVIE, name = "Movie $i", poster = null, posterShape = PosterShape.POSTER, background = null, logo = null, description = null, releaseInfo = null, imdbRating = null, genres = emptyList())
@@ -230,10 +230,10 @@ open class PageMenusTest {
     fun `on demand's playlist`() {
         val choices = listOf("Playlist One", long, "Playlist Three").mapIndexed { i, n -> OnDemandViewModel.VodPlaylistChoice("p$i", n, "1,204 movies · 310 series", hidden = i == 2) }
         page.show { MuiTheme { MuiScale { Column(Modifier.fillMaxSize().muiScreenBackground().muiPageFrame(), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            MuiTidyHeader({ PlaylistPicker(choices, "p0") {} }, true, true, {}, {}, {}, remember { FocusRequester() }, true, {}, {}, remember { FocusRequester() }, {})
+            MuiTidyHeader({ PlaylistPicker(choices, "p0") {} }, true, true, {}, {}, {}, remember { FocusRequester() }, true, {}, remember { FocusRequester() }, {}, remember { FocusRequester() }, {})
             MuiTidyBody(listOf(row("Trending")), emptyList(), false, { false }, { null }, remember { FocusRequester() }, {}, {}, {}, {}, {}, { _, _ -> }, null)
         } } } }
-        page.check("Playlist One", "$language od playlist")
+        page.check("Playlist One", "$language od playlist", saved = language == "en")
     }
 
     @Test
@@ -243,7 +243,7 @@ open class PageMenusTest {
             OnDemandSeeAll(row("Action and Adventure"), PosterCardDefaults.Style, true, {}, {}, {}, {}, sortLabel = "A–Z", onSort = { open = true })
             if (open) VodSortPicker(stringResource(R.string.iptv_od_sort_title, "Action and Adventure"), VodSort.NAME_AZ, stringResource(R.string.iptv_od_sort_default, "A–Z"), {}, { open = false })
         }
-        page.check(text(R.string.iptv_od_sort_button, "A–Z"), "$language od sort")
+        page.check(text(R.string.iptv_od_sort_button, "A–Z"), "$language od sort", saved = language == "en")
     }
 
     @Config(application = CopiesTestApp::class)
@@ -255,7 +255,7 @@ open class PageMenusTest {
         coEvery { vm.repository.info(any()) } returns VodInfo("A plot that runs for a line or two, as they do.", null, null, "Drama", null, "1h 52m")
         coEvery { vm.repository.versions(any(), any()) } returns listOf("4K" to "Playlist One", "1080p" to long, "720p" to "").map { OnDemandRepository.Version(item, it.first, it.second) }
         page.show { Box(Modifier.fillMaxSize(), Alignment.Center) { MuiProviderTitle(item, vm, {}, { _, _, _, _, _, _, _ -> }, {}, {}, "Remove From Home") } }
-        page.check(text(R.string.mui_od_playing_from), "$language od copies")
+        page.check(text(R.string.mui_od_playing_from), "$language od copies", saved = language == "en")
     }
 }
 

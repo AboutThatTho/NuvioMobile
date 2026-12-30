@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.googleCodeLink
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.R
 import android.content.Context
@@ -35,11 +36,13 @@ data class YouTubeAccountState(
     val accounts: List<YtAccount> = emptyList(),
     /** The code to enter at [url] while a sign-in is waiting. */
     val code: String? = null,
+    /** [code] was approved; the account itself is still being read. */
+    val approved: Boolean = false,
     val url: String = "youtube.com/activate",
     val error: String? = null
 ) {
     /** What a phone should open to enter the code; the code is filled in when YouTube allows it. */
-    val activateLink: String? get() = code?.let { "https://www.$url?user_code=${it.replace(" ", "-")}" }
+    val activateLink: String? get() = code?.let(::googleCodeLink)
 }
 
 /** Signs in to YouTube with the TV device-code flow, switches between accounts and profiles, and signs out. */
@@ -115,22 +118,29 @@ class YouTubeAccountViewModel @Inject constructor(
             val currentName = current?.name?.takeIf(String::isNotBlank)
                 ?: current?.email?.takeIf(String::isNotBlank)
             _state.update { it.copy(signedIn = signed, checked = true, accountName = currentName, accounts = items) }
+            NuTubeLastAccount.keep(context, signed, items.firstOrNull { it.selected }?.avatar)
         }
     }
 
     fun startSignIn() {
         signIn?.dispose()
-        _state.update { it.copy(error = null, code = null) }
+        _state.update { it.copy(error = null, code = null, approved = false) }
         signIn = signInService.signInObserve()
             .subscribeOn(Schedulers.io())
             .subscribe(
-                { code -> _state.update { it.copy(code = code) } },
+                { code ->
+                    if (code == com.liskovsoft.youtubeapi.service.YouTubeSignInService.APPROVED) {
+                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
+                        _state.update { it.copy(approved = true) }
+                    } else _state.update { it.copy(code = code) }
+                },
                 { e ->
                     Log.e(TAG, "sign-in failed", e)
-                    _state.update { it.copy(code = null, error = com.nuvio.tv.livetv.ui.plainError(context, e, context.withAppLocale().getString(R.string.nutube_sign_in_start_failed))) }
+                    com.nuvio.tv.mobile.SignInPage.comeBack(context)
+                    _state.update { it.copy(code = null, approved = false, error = com.nuvio.tv.livetv.ui.plainError(context, e, context.withAppLocale().getString(R.string.nutube_sign_in_start_failed))) }
                 },
                 {
-                    // Approved on the other device. The new account is in this part's own set; keep a saved copy of it.
+                    // The new account is in this part's own set; keep a saved copy of it.
                     _state.update { it.copy(code = null) }
                     runCatching { YouTubeAccountScopes.save(context, scope) }
                         .onFailure { Log.e(TAG, "couldn't save the new sign-in", it) }
@@ -139,9 +149,14 @@ class YouTubeAccountViewModel @Inject constructor(
             )
     }
 
+    /** Back in the app while the code waits: see at once whether it was approved. */
+    fun checkSignIn() {
+        com.liskovsoft.youtubeapi.auth.V2.AuthService.instance().checkNow()
+    }
+
     fun cancelSignIn() {
         signIn?.dispose()
-        _state.update { it.copy(code = null) }
+        _state.update { it.copy(code = null, approved = false) }
     }
 
     /**

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.data
 
+import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.GUIDE_COLLAPSE_ACCEPT_AFTER
 import com.nuvio.tv.R
 import android.util.Log
 import com.nuvio.tv.livetv.model.EpgSource
@@ -17,12 +18,12 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
-internal suspend fun LiveTvRepository.addPlaylist(name: String, url: String, userAgent: String = "", epgUrl: String = "", importVod: Boolean = true, sportsOnly: Boolean = false): String {
+internal suspend fun LiveTvRepository.addPlaylist(name: String, url: String, userAgent: String = "", epgUrl: String = "", importVod: Boolean = true, sportsOnly: Boolean = false, useEmbeddedEpg: Boolean = true): String {
     val id = UUID.randomUUID().toString()
     prefs.updatePlaylists {
         it + PlaylistSource(
             id = id, name = name.ifBlank { statusText(R.string.iptv_settings_support_playlist_fallback) }, url = url.trim(), userAgent = userAgent.trim(),
-            importVod = importVod, vodSwitchSet = !importVod, sportsOnly = sportsOnly
+            importVod = importVod, vodSwitchSet = !importVod, sportsOnly = sportsOnly, useEmbeddedEpg = useEmbeddedEpg
         )
     }
     val guideId = addGuideForNewPlaylist(id, name.ifBlank { "Playlist" }, epgUrl)
@@ -112,7 +113,9 @@ suspend fun LiveTvRepository.addXtream(
     importLive: Boolean = true,
     epgUrl: String = "",
     backupHosts: List<String> = emptyList(),
-    sportsOnly: Boolean = false
+    sportsOnly: Boolean = false,
+    userAgent: String = "",
+    useEmbeddedEpg: Boolean = true
 ): String {
     val id = UUID.randomUUID().toString()
     // Accept a pasted full link: keep just the server, and take the login from it if needed.
@@ -126,6 +129,8 @@ suspend fun LiveTvRepository.addXtream(
             xtreamUsername = user, xtreamPassword = pass,
             xtreamBackupHosts = backupHosts,
             sportsOnly = sportsOnly,
+            userAgent = userAgent.trim(),
+            useEmbeddedEpg = useEmbeddedEpg,
             importVod = importVod,
             importLive = importLive
         )
@@ -228,7 +233,7 @@ suspend fun LiveTvRepository.removePlaylist(id: String) {
     dropPlaylistNow(id)
     // Its hidden groups, favorites, custom groups' channels, reminders and so on go with it.
     runCatching {
-        val n = prefs.forgetDeletedPlaylists(prefs.currentPlaylists().mapTo(HashSet()) { it.id })
+        val n = prefs.forgetDeletedPlaylists(setOf(id))
         if (n > 0) LIVE_REPORT.add("Playlist deleted: took out $n saved settings for its channels and groups")
     }.onFailure { Log.w(TAG, "Clean-up of deleted playlist failed", it) }
     scope.launch { rebuild() }
@@ -272,6 +277,9 @@ suspend fun LiveTvRepository.addEpg(name: String, url: String, userAgent: String
     return id
 }
 suspend fun LiveTvRepository.updateEpg(source: EpgSource) {
+    // Another guide at the new link: a smaller one isn't a copy still being filled in, so its first download is used.
+    val before = prefs.currentEpgSources().firstOrNull { it.id == source.id }
+    if (before != null && guideKey(before.url) != guideKey(source.url)) writeGuideShrunk(source.id, "", GUIDE_COLLAPSE_ACCEPT_AFTER - 1)
     prefs.updateEpgSources { list ->
         list.map { old ->
             if (old.id != source.id) old

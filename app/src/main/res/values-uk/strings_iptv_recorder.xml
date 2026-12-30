@@ -30,7 +30,7 @@
     <string name="iptv_recorder_already_set">"Запис «%1$s» уже заплановано"</string>
     <string name="iptv_recorder_series_new">"Запис нових серій «%1$s» на %2$s"</string>
     <string name="iptv_recorder_series_every">"Запис усіх «%1$s» на %2$s"</string>
-    <string name="iptv_recorder_missed_off">"«%1$s» пропущено (приставка була вимкнена або в режимі сну)"</string>
+    <string name="iptv_recorder_missed_off">"«%1$s» пропущено (пристрій був вимкнений або в режимі сну)"</string>
     <string name="iptv_recorder_missed">"«%1$s» пропущено"</string>
     <string name="iptv_recorder_lost_portal">"Не вдалося зберегти «%1$s»: змінився ідентифікатор порталу"</string>
     <string name="iptv_recorder_lost_archive">"Не вдалося зберегти «%1$s»: недоступний ідентифікатор архіву порталу"</string>
@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">Назву збережено в мережевій папці, але тут вона не оновилася. Відкрийте «Записи» знову</string>
     <string name="iptv_drive_folder_save_downloads">Зберігати завантаження сюди</string>
     <string name="iptv_drive_folder_pick_for_downloads">Виберіть накопичувач і папку для завантажень.</string>
+    <string name="iptv_rec_schedule_save_failed">Не вдалося зберегти розклад записів. Перевірте вільне місце та спробуйте ще раз.</string>
+    <string name="iptv_rec_schedule_saving">Збереження розкладу записів…</string>
 </resources>

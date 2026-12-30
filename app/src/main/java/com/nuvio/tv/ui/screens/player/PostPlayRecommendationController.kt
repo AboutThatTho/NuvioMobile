@@ -241,8 +241,8 @@ internal class PostPlayRecommendationController(
     }
 
     private fun evaluate(snapshot: PlaybackSnapshot) {
-        // A Discover Mix picks what plays next itself.
-        if (playbackController.isInMix()) {
+        // The queue or a Discover Mix has something to play next.
+        if (playbackController.isInMix() || playbackController.queuedNext() != null) {
             clearRecommendationState()
             return
         }

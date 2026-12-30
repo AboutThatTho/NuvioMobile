@@ -7,6 +7,8 @@ import android.graphics.Bitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
+import com.nuvio.tv.core.performance.PerformanceMode
+import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.server.StreamBadgeConfigServer
@@ -18,6 +20,7 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.TrailerSettingsDataStore
+import com.nuvio.tv.domain.model.BackgroundMode
 import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
@@ -29,14 +32,17 @@ import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
+import com.nuvio.tv.domain.model.SidebarGlass
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -49,7 +55,12 @@ data class LayoutSettingsUiState(
     val heroCatalogKeys: List<String> = emptyList(),
     val sidebarCollapsedByDefault: Boolean = false,
     val modernSidebarEnabled: Boolean = false,
+    /** Switched on, but turned off by Performance Mode: their own fields read as they act, off. */
+    val heldBack: Set<PerformanceMode.Effect> = emptySet(),
     val modernSidebarBlurEnabled: Boolean = false,
+    val modernSidebarGlass: SidebarGlass = SidebarGlass.DARK,
+    val homeBackgroundMode: BackgroundMode = BackgroundMode.NORMAL,
+    val detailBackgroundMode: BackgroundMode = BackgroundMode.NORMAL,
     val modernLandscapePostersEnabled: Boolean = false,
     val modernHeroFullScreenBackdropEnabled: Boolean = false,
     val modernHeroLandingEnabled: Boolean = true,
@@ -61,6 +72,7 @@ data class LayoutSettingsUiState(
     val modernPosterLabelsEnabled: Boolean = false,
     val catalogAddonNameEnabled: Boolean = true,
     val catalogTypeSuffixEnabled: Boolean = true,
+    val collectionItemPreviewEnabled: Boolean = false,
     val classicFocusGradientEnabled: Boolean = false,
     val focusedPosterBackdropExpandEnabled: Boolean = true,
     val focusedPosterBackdropExpandDelaySeconds: Int = 3,
@@ -104,7 +116,10 @@ data class LayoutSettingsUiState(
         com.nuvio.tv.core.poster.CustomPosterScreen.ALL,
     val alwaysShowLandscapeClearlogo: Boolean = false,
     val heroDescriptionAutoScrollEnabled: Boolean = false,
-)
+) {
+    /** The side menu's glass as it acts: none while Performance Mode holds the blur back. */
+    val shownSidebarGlass: SidebarGlass get() = if (modernSidebarBlurEnabled) modernSidebarGlass else SidebarGlass.NONE
+}
 
 data class CatalogInfo(
     val key: String,
@@ -117,17 +132,20 @@ sealed class LayoutSettingsEvent {
     data class ToggleHeroCatalog(val catalogKey: String) : LayoutSettingsEvent()
     data class SetSidebarCollapsed(val collapsed: Boolean) : LayoutSettingsEvent()
     data class SetModernSidebarEnabled(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetModernSidebarBlurEnabled(val enabled: Boolean) : LayoutSettingsEvent()
+    data class SetModernSidebarGlass(val glass: SidebarGlass) : LayoutSettingsEvent()
     data class SetModernLandscapePostersEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetModernHeroFullScreenBackdropEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetModernHeroLandingEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetHeroLandingCentredRowEnabled(val enabled: Boolean) : LayoutSettingsEvent()
+    data class SetHomeBackgroundMode(val mode: BackgroundMode) : LayoutSettingsEvent()
+    data class SetDetailBackgroundMode(val mode: BackgroundMode) : LayoutSettingsEvent()
     data class SetHeroSectionEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetDiscoverLocation(val location: DiscoverLocation) : LayoutSettingsEvent()
     data class SetPosterLabelsEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetModernPosterLabelsEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetCatalogAddonNameEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetCatalogTypeSuffixEnabled(val enabled: Boolean) : LayoutSettingsEvent()
+    data class SetCollectionItemPreviewEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetClassicFocusGradientEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetFocusedPosterBackdropExpandEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetFocusedPosterBackdropExpandDelaySeconds(val seconds: Int) : LayoutSettingsEvent()
@@ -214,6 +232,15 @@ class LayoutSettingsViewModel @Inject constructor(
         }
     }
 
+    /** Follows [chosen] as it acts, and notes in heldBack when Performance Mode is what turns it off. */
+    private suspend fun collectEffect(
+        chosen: Flow<Boolean>,
+        effect: PerformanceMode.Effect,
+        shown: LayoutSettingsUiState.(Boolean) -> LayoutSettingsUiState
+    ) = combine(chosen, chosen.unlessPerformanceMode(effect), ::Pair).distinctUntilChanged().collectLatest { (enabled, acts) ->
+        updateUiStateIfChanged { it.shown(acts).copy(heldBack = if (enabled && !acts) it.heldBack + effect else it.heldBack - effect) }
+    }
+
     init {
         viewModelScope.launch {
             streamBadgeSettingsDataStore.settings.collectLatest { settings ->
@@ -246,8 +273,23 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.modernSidebarBlurEnabled.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(modernSidebarBlurEnabled = enabled) }
+            collectEffect(layoutPreferenceDataStore.modernSidebarBlurEnabled, PerformanceMode.Effect.MENU_BLUR) {
+                copy(modernSidebarBlurEnabled = it)
+            }
+        }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.modernSidebarGlass.distinctUntilChanged().collectLatest { glass ->
+                updateUiStateIfChanged { it.copy(modernSidebarGlass = glass) }
+            }
+        }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.homeBackgroundMode.distinctUntilChanged().collectLatest { mode ->
+                updateUiStateIfChanged { it.copy(homeBackgroundMode = mode) }
+            }
+        }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.detailBackgroundMode.distinctUntilChanged().collectLatest { mode ->
+                updateUiStateIfChanged { it.copy(detailBackgroundMode = mode) }
             }
         }
         viewModelScope.launch {
@@ -306,13 +348,18 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
+            layoutPreferenceDataStore.collectionItemPreviewEnabled.distinctUntilChanged().collectLatest { enabled ->
+                updateUiStateIfChanged { it.copy(collectionItemPreviewEnabled = enabled) }
+            }
+        }
+        viewModelScope.launch {
             layoutPreferenceDataStore.classicFocusGradientEnabled.distinctUntilChanged().collectLatest { enabled ->
                 updateUiStateIfChanged { it.copy(classicFocusGradientEnabled = enabled) }
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(focusedPosterBackdropExpandEnabled = enabled) }
+            collectEffect(layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled, PerformanceMode.Effect.EXPAND_POSTERS) {
+                copy(focusedPosterBackdropExpandEnabled = it)
             }
         }
         viewModelScope.launch {
@@ -321,8 +368,8 @@ class LayoutSettingsViewModel @Inject constructor(
             }
         }
         viewModelScope.launch {
-            layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled.distinctUntilChanged().collectLatest { enabled ->
-                updateUiStateIfChanged { it.copy(focusedPosterBackdropTrailerEnabled = enabled) }
+            collectEffect(layoutPreferenceDataStore.focusedPosterBackdropTrailerEnabled, PerformanceMode.Effect.HOME_TRAILERS) {
+                copy(focusedPosterBackdropTrailerEnabled = it)
             }
         }
         viewModelScope.launch {
@@ -519,10 +566,16 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.ToggleHeroCatalog -> toggleHeroCatalog(event.catalogKey)
             is LayoutSettingsEvent.SetSidebarCollapsed -> setSidebarCollapsed(event.collapsed)
             is LayoutSettingsEvent.SetModernSidebarEnabled -> setModernSidebarEnabled(event.enabled)
-            is LayoutSettingsEvent.SetModernSidebarBlurEnabled -> setModernSidebarBlurEnabled(event.enabled)
+            is LayoutSettingsEvent.SetModernSidebarGlass -> setModernSidebarGlass(event.glass)
             is LayoutSettingsEvent.SetModernLandscapePostersEnabled -> setModernLandscapePostersEnabled(event.enabled)
             is LayoutSettingsEvent.SetModernHeroFullScreenBackdropEnabled -> setModernHeroFullScreenBackdropEnabled(event.enabled)
             is LayoutSettingsEvent.SetModernHeroLandingEnabled -> setModernHeroLandingEnabled(event.enabled)
+            is LayoutSettingsEvent.SetHomeBackgroundMode -> viewModelScope.launch {
+                layoutPreferenceDataStore.setHomeBackgroundMode(event.mode)
+            }
+            is LayoutSettingsEvent.SetDetailBackgroundMode -> viewModelScope.launch {
+                layoutPreferenceDataStore.setDetailBackgroundMode(event.mode)
+            }
             is LayoutSettingsEvent.SetHeroLandingCentredRowEnabled -> viewModelScope.launch {
                 layoutPreferenceDataStore.setHeroLandingCentredRowEnabled(event.enabled)
             }
@@ -532,6 +585,9 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.SetModernPosterLabelsEnabled -> setModernPosterLabelsEnabled(event.enabled)
             is LayoutSettingsEvent.SetCatalogAddonNameEnabled -> setCatalogAddonNameEnabled(event.enabled)
             is LayoutSettingsEvent.SetCatalogTypeSuffixEnabled -> setCatalogTypeSuffixEnabled(event.enabled)
+            is LayoutSettingsEvent.SetCollectionItemPreviewEnabled -> viewModelScope.launch {
+                layoutPreferenceDataStore.setCollectionItemPreviewEnabled(event.enabled)
+            }
             is LayoutSettingsEvent.SetClassicFocusGradientEnabled -> setClassicFocusGradientEnabled(event.enabled)
             is LayoutSettingsEvent.SetFocusedPosterBackdropExpandEnabled -> setFocusedPosterBackdropExpandEnabled(event.enabled)
             is LayoutSettingsEvent.SetFocusedPosterBackdropExpandDelaySeconds -> setFocusedPosterBackdropExpandDelaySeconds(event.seconds)
@@ -605,7 +661,7 @@ class LayoutSettingsViewModel @Inject constructor(
             _streamBadgeUiState.update { it.copy(serverError = context.getString(R.string.error_server_ports_unavailable)) }
             return
         }
-        val url = "http://$ip:${server.listeningPort}"
+        val url = server.address(ip)
         _streamBadgeUiState.update {
             it.copy(
                 isQrModeActive = true,
@@ -685,10 +741,11 @@ class LayoutSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun setModernSidebarBlurEnabled(enabled: Boolean) {
-        if (_uiState.value.modernSidebarBlurEnabled == enabled) return
+    private fun setModernSidebarGlass(glass: SidebarGlass) {
+        if (_uiState.value.shownSidebarGlass == glass) return
+        PerformanceMode.keep(PerformanceMode.Effect.MENU_BLUR, glass != SidebarGlass.NONE)
         viewModelScope.launch {
-            layoutPreferenceDataStore.setModernSidebarBlurEnabled(enabled)
+            layoutPreferenceDataStore.setModernSidebarGlass(glass)
         }
     }
 
@@ -764,6 +821,7 @@ class LayoutSettingsViewModel @Inject constructor(
 
     private fun setFocusedPosterBackdropExpandEnabled(enabled: Boolean) {
         if (_uiState.value.focusedPosterBackdropExpandEnabled == enabled) return
+        PerformanceMode.keep(PerformanceMode.Effect.EXPAND_POSTERS, enabled)
         viewModelScope.launch {
             layoutPreferenceDataStore.setFocusedPosterBackdropExpandEnabled(enabled)
         }
@@ -778,6 +836,7 @@ class LayoutSettingsViewModel @Inject constructor(
 
     private fun setFocusedPosterBackdropTrailerEnabled(enabled: Boolean) {
         if (_uiState.value.focusedPosterBackdropTrailerEnabled == enabled) return
+        PerformanceMode.keep(PerformanceMode.Effect.HOME_TRAILERS, enabled)
         viewModelScope.launch {
             layoutPreferenceDataStore.setFocusedPosterBackdropTrailerEnabled(enabled)
         }
@@ -1121,7 +1180,7 @@ class LayoutSettingsViewModel @Inject constructor(
             _customPosterQrState.update { it.copy(serverError = context.getString(com.nuvio.tv.R.string.error_server_ports_unavailable)) }
             return
         }
-        val url = "http://$ip:${server.listeningPort}"
+        val url = server.address(ip)
         _customPosterQrState.update {
             it.copy(
                 isActive = true,

@@ -685,7 +685,6 @@
     <string name="layout_modern_sidebar">நவீன பக்கப்பட்டி</string>
     <string name="layout_modern_sidebar_sub">மிதக்கும் பக்கப்பட்டி வழிசெலுத்தலை இயக்கு.</string>
     <string name="layout_modern_sidebar_blur">நவீன பக்கப்பட்டி மங்கல்</string>
-    <string name="layout_modern_sidebar_blur_sub">நவீன பக்கப்பட்டி மேற்பரப்புகளுக்கான மங்கல் விளைவை மாற்று.</string>
     <string name="layout_fullscreen_hero_backdrop">முழுத்திரை ஹீரோ பின்னணி</string>
     <string name="layout_fullscreen_hero_backdrop_sub">ஹீரோ பின்னணியை முழு திரைக்கும் விரிவாக்கு.</string>
     <string name="layout_classic_focus_gradient">கவனிக்கப்பட்ட உருப்படி கிரேடியன்ட்</string>
@@ -706,6 +705,8 @@
     <string name="layout_addon_name_sub">பட்டியல் தலைப்புகளின் கீழ் மூலப் பெயரைக் காட்டு.</string>
     <string name="layout_catalog_type">பட்டியல் வகையைக் காட்டு</string>
     <string name="layout_catalog_type_sub">பட்டியல் பெயருக்கு அருகில் வகை பின்னொட்டு காட்டு (படம்/தொடர்).</string>
+    <string name="layout_collection_item_preview">தொகுப்பு உருப்படி முன்னோட்டம்</string>
+    <string name="layout_collection_item_preview_sub">தொகுப்பில் தாவல்கள் பயன்படுத்தப்படும்போது சிறப்பிக்கப்பட்ட தலைப்பின் தகவலைக் கட்டத்தின் அருகில் காட்டவும்.</string>
     <string name="layout_hide_unreleased">வெளியிடாத உள்ளடக்கத்தை மறை</string>
     <string name="layout_hide_unreleased_sub">இன்னும் வெளியிடப்படாத படங்கள் மற்றும் தொடர்களை மறை.</string>
     <string name="layout_section_detail">விவரப் பக்கம்</string>
@@ -832,7 +833,7 @@
     <!-- TraktScreen -->
     <string name="trakt_description">உங்கள் பார்க்கப்பட்டியல், பார்வை முன்னேற்றம், தொடர்ந்து பார்ப்பது, ஸ்க்ரோபிள்கள் மற்றும் தனிப்பட்ட பட்டியல்களை ட்ராக்ட் உடன் ஒத்திசைக்கவும்.</string>
     <string name="trakt_connected_as">%1$s ஆக இணைக்கப்பட்டுள்ளது</string>
-    <string name="trakt_awaiting_instruction">trakt.tv/activate க்கு சென்று இந்த குறியீட்டை உள்ளிடவும்:</string>
+    <string name="trakt_awaiting_instruction">auth.trakt.tv/activate க்கு சென்று இந்த குறியீட்டை உள்ளிடவும்:</string>
     <string name="trakt_waiting_approval">அனுமதிக்காக காத்திருக்கிறது…</string>
     <string name="qr_login_approved">உள்நுழைவு அனுமதிக்கப்பட்டது. உள்நுழைவு முடிக்கப்படுகிறது…</string>
     <string name="qr_login_pending">உங்கள் தொலைபேசியில் அனுமதிக்க காத்திருக்கிறது…</string>
@@ -891,13 +892,6 @@
     <string name="debug_account_tab_subtitle">அமைப்புகள் வழிசெலுத்தலில் கணக்கு தாவலை காட்டு</string>
     <string name="debug_sync_code_title">ஒத்திசைவு குறியீட்டு அம்சங்கள்</string>
     <string name="debug_sync_code_subtitle">கணக்கு அமைப்புகளில் குறியீடு உருவாக்கு/உள்ளிடு பொத்தான்களை காட்டு</string>
-    <string name="debug_section_account">கணக்கு</string>
-    <string name="debug_manual_signin_title">கைமுறை உள்நுழைவு</string>
-    <string name="debug_manual_signin_subtitle">மின்னஞ்சல் மற்றும் கடவுச்சொல்லுடன் உள்நுழைக (சூப்பாபேஸ் அங்கீகாரம்)</string>
-    <string name="debug_email_placeholder">மின்னஞ்சல்</string>
-    <string name="debug_password_placeholder">கடவுச்சொல்</string>
-    <string name="debug_signing_in">உள்நுழைகிறது…</string>
-    <string name="debug_sign_in">உள்நுழை</string>
     <string name="debug_error_dialog_title">இயக்கப் பிழை</string>
     <string name="debug_error_dialog_subtitle">இயக்கத்தின் போது ஒரு பிழை ஏற்பட்டது.\n\nபிழை: சோதனைக்காக உருவாக்கப்பட்ட பிழை - இது உண்மையான தோல்வி அல்ல. மூலம் HTTP 503 (சேவை கிடைக்கவில்லை) என்பதை திருப்பியது.</string>
     <string name="debug_dismiss">மூடு</string>
@@ -1283,7 +1277,7 @@
     <string name="auth_qr_scan_instruction">க்யூஆரை ஸ்கேன் செய்து, உலாவியில் ஒப்புதல் அளித்து, பின்னர் இங்கு திரும்பவும்.</string>
     <string name="auth_qr_refresh">க்யூஆர் புதுப்பி</string>
     <string name="auth_qr_continue_without_account">கணக்கு இல்லாமல் தொடர்க</string>
-    <string name="auth_qr_connected">இந்த தொலைக்காட்சியில் உங்கள் கணக்கு இணைக்கப்பட்டுள்ளது.</string>
+    <string name="auth_qr_connected">இந்த சாதனத்தில் உங்கள் கணக்கு இணைக்கப்பட்டுள்ளது.</string>
     <string name="auth_qr_synced_data">உங்கள் ஒத்திசைக்கப்பட்ட தரவு</string>
     <string name="auth_qr_generating">க்யூஆர் உருவாக்கப்படுகிறது\u2026</string>
     <string name="auth_qr_unavailable">க்யூஆர் கிடைக்கவில்லை. மீண்டும் முயல புதுப்பிக்கவும்.</string>
@@ -1454,7 +1448,7 @@
     <string name="trakt_error_public_request_failed">டிராக்ட் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="trakt_error_list_not_found_or_private">டிராக்ட் பட்டியல் கிடைக்கவில்லை அல்லது பொதுவானது அல்ல</string>
     <string name="trakt_error_rate_limit_reached">டிராக்ட் வரம்பு எட்டப்பட்டது</string>
-    <string name="trakt_status_enter_activation_code">trakt.tv/activate இல் குறியீட்டை உள்ளிடவும்</string>
+    <string name="trakt_status_enter_activation_code">auth.trakt.tv/activate இல் குறியீட்டை உள்ளிடவும்</string>
     <string name="trakt_status_syncing">ஒத்திசைக்கப்படுகிறது...</string>
     <string name="trakt_status_sync_completed">ஒத்திசைவு முடிந்தது</string>
     <string name="trakt_status_disconnected">டிராக்டிலிருந்து துண்டிக்கப்பட்டது</string>
@@ -1533,7 +1527,6 @@
     <string name="cd_qr_login">க்யூஆர் உள்நுழைவு குறியீடு</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">வெற்றிகரமாக உள்நுழைந்தது</string>
     <string name="debug_generate_description">டீபக் உருவாக்கிய %1$s உருப்பு #%2$d</string>
     <string name="debug_generate_result_failed">தோல்வி: %1$s</string>
     <string name="debug_generate_library_result_added">நூலகத்தில் %1$d உருப்படிகள் சேர்க்கப்பட்டன</string>
@@ -2090,7 +2083,7 @@
     <string name="appearance_launcher_artwork">"லாஞ்சர் படக்கலை"</string>
     <string name="appearance_launcher_artwork_subtitle">"உங்கள் TV முகப்புத் திரையில் Nuvio எப்படித் தோன்ற வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
     <string name="ambient_mode_title">"சூழல் பயன்முறை"</string>
-    <string name="ambient_mode_subtitle">TV சும்மா இருக்கும்போது உங்கள் பட்டியல்களின் படங்கள் அல்லது உங்கள் சொந்தப் புகைப்படங்களைக் காட்டு</string>
+    <string name="ambient_mode_subtitle">தொலைக்காட்சி செயலற்று இருக்கும்போது திரைப்படம் மற்றும் தொலைக்காட்சி படங்கள் அல்லது உங்கள் படங்களைக் காட்டவும்</string>
     <string name="ambient_mode_enabled_subtitle">"சிறிது நேரம் ரிமோட் உள்ளீடு இல்லையெனில் திரையைப் பின்னணிப் படங்களால் நிரப்பு"</string>
     <string name="ambient_mode_timeout">"தொடங்கும் நேரம்"</string>
     <string name="ambient_mode_timeout_subtitle">"சூழல் பயன்முறை தொடங்கும் முன் காத்திருக்கும் நேரம்"</string>
@@ -2103,6 +2096,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"3 பட்டியல்கள் வரை தேர்ந்தெடுக்கவும்"</string>
     <string name="ambient_mode_catalogs_default">"hero போலவே"</string>
     <string name="ambient_mode_catalogs_count">"%2$d இல் %1$d"</string>
+    <string name="ambient_allow_tv_sleep">தொலைக்காட்சியை உறக்கநிலைக்குச் செல்ல அனுமதிக்கவும்</string>
+    <string name="ambient_allow_tv_sleep_subtitle">தொலைக்காட்சியின் வழக்கமான திரைக்காப்பான் மற்றும் காத்திருப்பு நேரத்தைப் பயன்படுத்தவும்</string>
+    <string name="ambient_slide_duration">ஒவ்வொரு பின்னணியின் காட்சி நேரம்</string>
+    <string name="ambient_slide_duration_subtitle">மறைவதற்கு முன் ஒவ்வொரு பின்னணியும் திரையில் இருக்கும் நேரம்</string>
+    <string name="ambient_slide_seconds">"%1$d வி"</string>
+    <string name="ambient_artwork_from">படங்கள் எங்கிருந்து</string>
+    <string name="ambient_artwork_from_subtitle">திரைப்பட மற்றும் தொலைக்காட்சிப் படங்கள் எங்கிருந்து வருகின்றன. ஒன்றுக்கு மேற்பட்டவற்றைத் தேர்ந்தெடுக்கலாம்.</string>
+    <string name="ambient_include_catalogs">பட்டியல்களின் படங்கள்</string>
+    <string name="ambient_continue_watching">தொடர்ந்து பார்க்கும் படங்கள்</string>
+    <string name="ambient_watchlist">பார்க்க வேண்டிய பட்டியலின் படங்கள்</string>
+    <string name="ambient_tmdb_movies">TMDB பிரபலமான திரைப்படங்கள்</string>
+    <string name="ambient_tmdb_tv">TMDB பிரபலமான தொலைக்காட்சி நிகழ்ச்சிகள்</string>
     <string name="appearance_app_icon_and_banner">"செயலி ஐகான் &amp; பேனர்"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"செயலி ஐகானையும் பேனரையும் மாற்று"</string>
     <string name="appearance_app_icon_picker_title">"செயலி ஐகான் &amp; பேனரைத் தேர்ந்தெடு"</string>
@@ -2379,7 +2384,7 @@
     <string name="sub_font_serif">"Serif"</string>
     <string name="sub_font_mono">"Monospace"</string>
     <string name="sub_font_import">"ஃபோனில் இருந்து இறக்குமதி"</string>
-    <string name="sub_font_import_desc">"10 MB வரையிலான .ttf அல்லது .otf எழுத்துருவைச் சேர்க்கவும். இறக்குமதி செய்தவை இந்த TV யிலேயே இருக்கும்."</string>
+    <string name="sub_font_import_desc">"10 MB வரையிலான .ttf அல்லது .otf எழுத்துருவைச் சேர்க்கவும். இறக்குமதி செய்தவை இந்த சாதனம் யிலேயே இருக்கும்."</string>
     <string name="sub_font_import_qr">".ttf அல்லது .otf எழுத்துருவைச் சேர்க்க ஃபோனால் ஸ்கேன் செய்யவும்"</string>
     <string name="sub_font_missing">"இந்தச் சாதனத்தில் எழுத்துரு இல்லை. இயல்புநிலை எழுத்துரு பயன்படுத்தப்படுகிறது."</string>
     <string name="sub_font_remove">"%1$s ஐ அகற்று"</string>
@@ -2885,7 +2890,6 @@
     <string name="library_status_on_hold">"நிறுத்தி வைத்தது"</string>
     <string name="library_status_completed">"முடித்தது"</string>
     <string name="library_status_dropped">"கைவிட்டது"</string>
-    <string name="library_empty_title">"காட்ட எதுவும் இல்லை"</string>
     <string name="library_empty_local_hint">"வடிகட்டிகளை மாற்றவும், அல்லது பிடித்தவற்றைச் சேமித்து இங்கே காணவும்"</string>
     <string name="library_empty_trakt_hint">"வடிகட்டிகளை மாற்றவும், அல்லது விவரங்களில் + மூலம் பார்க்க வேண்டிய பட்டியலிலோ பட்டியல்களிலோ சேர்க்கவும்"</string>
     <string name="library_empty_simkl_hint">"வடிகட்டிகளை மாற்றவும், அல்லது விவரங்களில் + மூலம் Simkl நிலையில் சேர்க்கவும்"</string>
@@ -3361,14 +3365,14 @@
     <string name="debrid_stream_min_quality_title">"குறைந்தபட்சத் தரம்"</string>
     <string name="player_mark_link_not_working">"செயலிழந்த இணைப்பாகக் குறி"</string>
     <string name="player_mark_dead_title">"செயலிழந்த இணைப்பாகக் குறிக்கவா?"</string>
-    <string name="player_mark_dead_message">"இந்த இணைப்பு இந்த TV இல் செயலிழந்ததாகக் குறிக்கப்படும். அது மூலப் பட்டியலில் இருந்து நீங்கும்; சிறந்த தரத் தானியங்கி இயக்கம் இனி அதைத் தவிர்க்கும். இந்த TV இல் இதைச் செயல்தவிர்க்க முடியாது."</string>
+    <string name="player_mark_dead_message">"இந்த இணைப்பு இந்த சாதனத்தில் செயலிழந்ததாகக் குறிக்கப்படும். அது மூலப் பட்டியலில் இருந்து நீங்கும்; சிறந்த தரத் தானியங்கி இயக்கம் இனி அதைத் தவிர்க்கும். இந்த சாதனத்தில் இதைச் செயல்தவிர்க்க முடியாது."</string>
     <string name="player_mark_dead_confirm">"செயலிழந்ததாகக் குறி"</string>
     <string name="dead_link_title">"இந்த இணைப்பு வேலை செய்யவில்லை"</string>
     <string name="dead_link_body">"தலைப்பு இருக்க வேண்டியதை விட இந்த வீடியோ மிகக் குறுகியது, எனவே இது ஒரு நிரப்பி போலத் தெரிகிறது. இது மீண்டும் தேர்ந்தெடுக்கப்படாது."</string>
     <string name="dead_link_play_next_best">"அடுத்த சிறந்ததை இயக்கு"</string>
     <string name="dead_link_keep_watching">"தொடர்ந்து பார்"</string>
     <string name="stream_play_best">சிறந்த மூலம்  ·  %1$s</string>
-    <string name="stream_picked_for_tv">இந்த டிவிக்காகத் தேர்வு: %1$s இயக்கும்</string>
+    <string name="stream_picked_for_tv">இந்த சாதனத்திற்காகத் தேர்வு: %1$s இயக்கும்</string>
     <string name="stream_picked_speed">%1$s · இணையம் சுமார் %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">1080p வரை</string>
     <string name="stream_picked_and">%1$s மற்றும் %2$s</string>
@@ -3380,8 +3384,6 @@
     <string name="cw_dialog_not_today_desc">நாளை மீண்டும் முகப்பில் வரும்.</string>
     <string name="search_still_searching">இன்னும் தேடுகிறது…</string>
     <string name="search_looking_on_demand">உங்கள் On Demand திரைப்படங்களும் தொடர்களும் தேடப்படுகின்றன</string>
-    <string name="auth_qr_or">அல்லது</string>
-    <string name="auth_qr_sign_in_link">இணைப்பு மூலம் உள்நுழை</string>
     <string name="player_no_previous_video">முந்தைய வீடியோ இல்லை</string>
     <string name="player_no_next_video">அடுத்த வீடியோ இல்லை</string>
     <string name="setup_adb_connect_intro">டெவலப்பர் விருப்பங்கள் → வயர்லெஸ் பிழைத்திருத்தம் → இணைத்தல் குறியீடு மூலம் சாதனத்தை இணை என்பதில் உள்ள இணைத்தல் முகவரியையும் குறியீட்டையும் பயன்படுத்தவும்; பிறகு வயர்லெஸ் பிழைத்திருத்தத்தின் முதன்மைத் திரையில் உள்ள முகவரியுடன் இணைக்கவும் (அதன் போர்ட் வேறு). கீழே PORT என்பதை அந்த இணைப்பு போர்ட்டால் மாற்றவும்.</string>
@@ -3395,4 +3397,8 @@
     <string name="subtitle_on">இயக்கத்தில்</string>
     <string name="livetv_guide_filter_unknown_help">மொழிக் குறி இல்லாத ஊட்டங்களைக் காட்ட சேனல் வடிகட்டிகளில் \'தெரியாத மொழிகளையும் சேர்\' என்பதை இயக்கவும்.</string>
     <string name="settings_integrations_subtitle">உங்கள் கண்காணிப்புக் கணக்குகள் மற்றும் Nuvio இணைந்து செயல்படும் சேவைகள்</string>
+    <string name="playback_recognize_openings">ஒலியால் தொடக்க இசையை அறிதல்</string>
+    <string name="playback_recognize_openings_sub">நீங்கள் இயக்கும் கோப்பில் தொடக்கத்தை அதன் இசையால் கண்டறிகிறது; சீசனின் எபிசோடுகளை ஒன்றோடொன்றும் GitHub-இல் உள்ள nuvio-openings திறந்த தரவுத்தளத்துடனும் ஒப்பிடுகிறது. ஒலி இந்தச் சாதனத்தை விட்டு ஒருபோதும் வெளியேறாது.</string>
+    <string name="playback_share_openings">கண்டறிந்த தொடக்கங்களைப் பகிர்</string>
+    <string name="playback_share_openings_sub">நேரங்களையும் தொடக்கத்தின் கைரேகையையும் அந்தப் பொதுத் தரவுத்தளத்துக்கு அனுப்புகிறது, எபிசோடு மற்றும் கோப்பின் அளவு, நீளம், ஹாஷ் செய்த பெயருடன். உங்களைப் பற்றியோ உங்கள் துணை நிரல்களைப் பற்றியோ எதுவும் இல்லை.</string>
 </resources>

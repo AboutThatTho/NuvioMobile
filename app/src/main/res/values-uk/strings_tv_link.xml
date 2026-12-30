@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Дозволити %1$s відтворювати на цьому телевізорі?</string>
+    <string name="tv_link_ask_text">Він зможе запускати тут відео та бути пультом. Перевірте, що на ньому таке саме число.</string>
+    <string name="tv_link_allow">Дозволити</string>
+    <string name="tv_link_play_on_tv">Дивитися на ТВ</string>
+    <string name="tv_link_choose_allow">Виберіть «Дозволити» на телевізорі. На ньому таке саме число.</string>
+    <string name="tv_link_playing_on">Відтворюється на %1$s</string>
+    <string name="tv_link_connect_to">Підключити до %1$s</string>
+    <string name="tv_link_connected_to">Підключено до %1$s</string>
+    <string name="tv_link_denied">%1$s: цьому телефону відмовлено.</string>
+    <string name="tv_link_not_open">Відкрийте Nuvio Launcher на %1$s і спробуйте знову.</string>
+    <string name="tv_link_no_answer">%1$s не відповідає.</string>
+    <string name="tv_link_other_app">На телевізорі відкрито інший застосунок. Кнопка «Додому» поверне Nuvio.</string>
+    <string name="tv_link_up">Вгору</string>
+    <string name="tv_link_down">Вниз</string>
+    <string name="tv_link_left">Ліворуч</string>
+    <string name="tv_link_right">Праворуч</string>
+    <string name="tv_link_rewind">Перемотати назад</string>
+    <string name="tv_link_forward">Перемотати вперед</string>
+    <string name="tv_link_found_title">%1$s поруч</string>
+    <string name="tv_link_found_text">Запускайте на ньому відео звідси або використовуйте цей телефон як пульт.</string>
+    <string name="tv_link_remote">Пульт</string>
+    <string name="tv_link_add_songs">Додати пісні</string>
+    <string name="tv_link_watch_on_phone">Дивитися на телефоні</string>
+    <string name="tv_link_open_on_phone">Відкрийте Nuvio на телефоні й спробуйте ще раз.</string>
+    <string name="tv_link_party_open">Гості можуть додавати пісні</string>
+    <string name="tv_link_party_ask">Спочатку схвалювати пісні</string>
+    <string name="tv_link_switch">Змінити телевізор</string>
+    <string name="tv_link_not_listed">Не бачите свій телевізор? Відкрийте на ньому Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s у режимі очікування. Натисніть будь-яку кнопку, щоб увімкнути.</string>
+    <string name="tv_link_box_start">Керувати іншими застосунками</string>
+    <string name="tv_link_box_code">Введіть код, показаний на телевізорі.</string>
+    <string name="tv_link_box_wrong">Це не той код, що на телевізорі. Спробуйте знову.</string>
+    <string name="tv_link_dont_allow">Не дозволяти</string>
+    <string name="tv_link_not_now">На %1$s ніхто не відповів. Виберіть його, щоб запитати знову.</string>
+    <string name="tv_link_bar">Панель підключення до ТВ</string>
+    <string name="tv_link_bar_sub">Унизу екрана, коли поруч є телевізор. Якщо її вимкнено, «Дивитися на ТВ» міститься в розділі «Ще».</string>
+    <string name="tv_link_bar_hidden">«Дивитися на ТВ» тепер у розділі «Ще». Повернути панель можна тут: Налаштування › Панель меню.</string>
+</resources>

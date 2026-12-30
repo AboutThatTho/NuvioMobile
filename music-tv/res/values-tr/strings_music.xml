@@ -82,7 +82,6 @@
     <string name="music_p2_download_this_track">Bu parçayı indir</string>
     <string name="music_p2_downloaded">İndirildi</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_exit_canvas">Tuvalden çık</string>
     <string name="music_p2_featured">Öne çıkan</string>
     <string name="music_p2_finding_the_tv_s_network">TV\'nin ağ adresi bulunuyor…</string>
     <string name="music_p2_google_drive_connected">Google Drive bağlandı</string>
@@ -127,7 +126,7 @@
     <string name="music_p2_popular">Popüler</string>
     <string name="music_p2_preparing">Hazırlanıyor…</string>
     <string name="music_p2_previous">Önceki</string>
-    <string name="music_p2_radio">Radyo</string>
+    <string name="music_p2_radio">Şarkı Radyosunu Başlat</string>
     <string name="music_p2_refresh_youtube_music">Yenile YouTube Music</string>
     <string name="music_p2_refreshing">Yenileniyor…</string>
     <string name="music_p2_repeat">Tekrarla</string>
@@ -160,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">Bu sayfada herhangi bir parça listelenmedi.</string>
     <string name="music_p2_tracks_you_play_will_appear">Çaldığınız parçalar burada görünecek.</string>
     <string name="music_p2_transfer_to_a_computer">Bir bilgisayara aktarma</string>
-    <string name="music_p2_up_next">Sıradaki</string>
     <string name="music_p2_upload">Yükle</string>
     <string name="music_p2_upload_local_music">Yerel müzik yükle</string>
     <string name="music_p2_uploads_local_tracks_to_a">Yerel parçaları kendi Drive klasörünüzdeki “Nuvio Music” klasörüne yükler.</string>
@@ -236,7 +234,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome’u aç"</string>
     <string name="music_integrations_open_webdav">"WebDAV’ı aç"</string>
     <string name="music_link_with_phone">"Telefonla bağla"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, müzik kaynakları ve kendi sunucunuz."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, müzik kaynakları ve kendi sunucunuz."</string>
     <string name="music_settings_detail_radio">"Sıra bittiğinde bir radyo karışımı başlatır."</string>
     <string name="music_settings_detail_skip_silence">"Bir parçadaki uzun sessiz bölümleri atlar."</string>
     <string name="music_account_scan_or_go">"Kodu telefonunuzla tarayın veya %1$s adresine gidip şunu girin:"</string>
@@ -299,8 +297,10 @@
     <string name="music_party_lock">"Kilitle"</string>
     <string name="music_party_no_network">"Ağ adresi yok"</string>
     <string name="music_party_step_scan_help">"Telefon kamerasını televizyona doğrultun."</string>
+    <string name="music_party_step_scan_help_touch">"Başka bir telefonun kamerasını bu telefona doğrultun."</string>
     <string name="music_party_locked_status">"Eklemeler kilitli"</string>
     <string name="music_party_start_help">"Konuklar bir QR kodunu tarar, telefonlarında müzik kataloğunda arar ve bu televizyonun sırasına şarkı ekler. Uygulama veya hesap gerekmez."</string>
+    <string name="music_party_start_help_touch">"Konuklar bu telefondaki kodu tarar, kendi telefonlarında müzik kataloğunda arar ve sıraya şarkı ekler. Uygulama veya hesap gerekmez."</string>
     <string name="music_party_approve_decline">"Onayla veya reddet"</string>
     <string name="music_party_scan_join">"Katılmak için tara"</string>
     <string name="music_party_skip">"Atla"</string>
@@ -532,7 +532,6 @@
     <string name="music_progress_count">%1$s (%2$s/%3$s)…</string>
     <string name="music_mix_because">%1$s dinlediğiniz için</string>
     <string name="music_mix_daily">Günlük Mix %1$s</string>
-    <string name="music_integrations_import_failed">"Oynatma listesi içe aktarılamadı."</string>
     <string name="music_tab_discover">Keşfet</string>
     <string name="music_discover_learning">"Keşfet hâlâ öğreniyor"</string>
     <string name="music_discover_subtitle">"Sevdiklerinizden seçilmiş, sizin için yeni olan müzik"</string>

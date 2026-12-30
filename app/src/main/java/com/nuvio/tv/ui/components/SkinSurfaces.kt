@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.components.artwork.CONTROL_ALPHA
+import androidx.compose.ui.graphics.BlendMode
+import com.nuvio.tv.LIGHT_GLASS_LIMIT
+import com.nuvio.tv.LIGHT_GLASS_DIM
 import com.nuvio.tv.mobile.pageBackground
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -28,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -51,6 +56,8 @@ enum class SkinPanelKind {
     FLOATING,
     /** Stays over a page that moves under it (the side menu's pill): see-through, nothing blurred. */
     RESTING,
+    /** The side menu while it is open: the blurred page where the theme blurs, else the colour it has while closed. */
+    SIDE_MENU,
     /** Opens beside a playing picture (the player's side panels): see-through but dark, as there is no copy of a video. */
     OVER_VIDEO,
     /** Part of its page (Settings' frame): the page's own paint shows through. */
@@ -76,16 +83,38 @@ fun Modifier.skinPanel(
     }
     // Pure Black Surfaces: black stays black, only the rim is the theme's.
     if (NuvioTheme.colors.blackSurfaces) return this.clip(shape).background(fill, shape).border(borderWidth, panel.rim, shape)
-    if (kind != SkinPanelKind.FLOATING) {
+    if (kind != SkinPanelKind.FLOATING && !(kind == SkinPanelKind.SIDE_MENU && panel.frost)) {
         val still = when (kind) {
-            SkinPanelKind.RESTING -> panel.fillResting
+            SkinPanelKind.RESTING, SkinPanelKind.SIDE_MENU -> panel.fillResting
             SkinPanelKind.IN_PAGE -> panel.fillInPage
             else -> panel.fill
         }
         return this.clip(shape).background(still, shape).then(panel.sheen?.let { Modifier.background(it, shape) } ?: Modifier).border(borderWidth, panel.rim, shape)
     }
 
-    val frost by rememberFrost(enabled = panel.frost && !PerformanceMode.active.value)
+    return frostedPanel(shape, panel.fill, panel.fillOverFrost, panel.rim, borderWidth, panel.sheen, blurs = panel.frost && !PerformanceMode.active.value)
+}
+
+/**
+ * A pop-up as dark, see-through glass over the blurred page, like the side menu with its blur on. A theme with panels of
+ * its own draws those. [light]: the side menu's bright glass instead. Nearly solid where nothing is blurred ([blurs] off, before Android 8), so its text stays easy to read.
+ */
+@Composable
+fun Modifier.darkGlassPanel(shape: Shape, blurs: Boolean = !PerformanceMode.active.value, light: Boolean = false): Modifier {
+    if (NuvioTheme.skin.panel != null) return skinPanel(shape)
+    val dark = if (NuvioTheme.colors.blackSurfaces) Color.Black else Color(0xFF161618) // theme-check: ok: the side menu's own dark (ModernSidebarBlurPanel)
+    return frostedPanel(
+        shape, SolidColor(dark.copy(alpha = 0.97f)), if (light) SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = CONTROL_ALPHA)) else SolidColor(dark.copy(alpha = 0.65f)),
+        SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f)), NuvioTheme.spacing.hairline, blurs = blurs, dimmed = light
+    )
+}
+
+/** [fill], or [fillOverFrost] on a blurred copy of the page once there is one, inside a [rim]. [dimmed]: the copy itself is made just dark enough for white text. */
+@Composable
+private fun Modifier.frostedPanel(
+    shape: Shape, fill: Brush, fillOverFrost: Brush, rim: Brush, rimWidth: Dp, sheen: Brush? = null, blurs: Boolean, dimmed: Boolean = false
+): Modifier {
+    val frost by rememberFrost(enabled = blurs)
     val fade = remember { Animatable(0f) }
     LaunchedEffect(frost) { if (frost != null) fade.animateTo(1f, tween(FROST_FADE_MS)) else fade.snapTo(0f) }
     var position by remember { mutableStateOf(Offset.Zero) }
@@ -95,17 +124,21 @@ fun Modifier.skinPanel(
         .drawBehind {
             val behind = frost
             val shown = if (behind == null) 0f else fade.value
-            if (shown < 1f) drawRect(panel.fill)
+            if (shown < 1f) drawRect(fill)
             if (behind != null && shown > 0f) {
                 // The part of the copy that is under the panel, so it lines up with the page around it.
                 translate(behind.origin.x - position.x, behind.origin.y - position.y) {
                     drawImage(behind.image, dstOffset = IntOffset.Zero, dstSize = behind.size, alpha = shown)
                 }
-                drawRect(panel.fillOverFrost, alpha = shown)
+                if (dimmed) {
+                    drawRect(LIGHT_GLASS_DIM, alpha = shown, blendMode = BlendMode.Modulate)
+                    drawRect(LIGHT_GLASS_LIMIT, alpha = shown, blendMode = BlendMode.Darken)
+                }
+                drawRect(fillOverFrost, alpha = shown)
             }
-            panel.sheen?.let { drawRect(it) }
+            sheen?.let { drawRect(it) }
         }
-        .border(borderWidth, panel.rim, shape)
+        .border(rimWidth, rim, shape)
 }
 
 /**

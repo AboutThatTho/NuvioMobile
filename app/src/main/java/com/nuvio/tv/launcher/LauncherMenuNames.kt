@@ -33,7 +33,7 @@ import com.nuvio.tv.ui.util.textBoxKeys
 
 /**
  * A pinned app's name in the side menu only (Sidebar → Pages → the pencil), so a long name such as
- * "Send files to TV" can be shortened there without renaming the app everywhere. Kept on this device.
+ * "Send files to TV" can be shortened there without renaming the app everywhere.
  */
 object LauncherMenuNames {
     private const val PREFS = "launcher_menu_names"
@@ -50,7 +50,7 @@ object LauncherMenuNames {
     fun names(context: Context): StateFlow<Map<String, String>> {
         if (!loaded) synchronized(this) {
             if (!loaded) {
-                _names.value = prefs(context).all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap()
+                _names.value = prefs(context).all.mapNotNull { (k, v) -> (v as? String)?.takeIf { it.isNotEmpty() }?.let { k to it } }.toMap()
                 loaded = true
             }
         }
@@ -61,9 +61,8 @@ object LauncherMenuNames {
     fun set(context: Context, packageName: String, name: String?) {
         names(context)
         val clean = name?.trim()?.takeIf { it.isNotEmpty() }
-        val edit = prefs(context).edit()
-        if (clean == null) edit.remove(packageName) else edit.putString(packageName, clean)
-        edit.apply()
+        // Kept empty rather than removed: Settings Sync can't tell a removed name from one it hasn't got yet.
+        prefs(context).edit().putString(packageName, clean.orEmpty()).apply()
         _names.value = if (clean == null) _names.value - packageName else _names.value + (packageName to clean)
     }
 }

@@ -13,7 +13,7 @@
     <string name="iptv_network_username">यूज़रनेम</string>
     <string name="iptv_network_username_hint">अतिथि पहुँच के लिए खाली छोड़ें</string>
     <string name="iptv_network_password">पासवर्ड</string>
-    <string name="iptv_network_tips">कंप्यूटर के IP पते का उपयोग करें (नाम अक्सर नहीं मिलते)। Windows पर, फ़ोल्डर को उस यूज़र के लिए Read/Write के साथ शेयर करें और नेटवर्क को Private पर सेट करें। अगर इस बॉक्स का VPN चालू है, तो आपके होम नेटवर्क को अनुमति देनी पड़ सकती है।</string>
+    <string name="iptv_network_tips">कंप्यूटर के IP पते का उपयोग करें (नाम अक्सर नहीं मिलते)। Windows पर, फ़ोल्डर को उस यूज़र के लिए Read/Write के साथ शेयर करें और नेटवर्क को Private पर सेट करें। अगर इस डिवाइस का VPN चालू है, तो आपके होम नेटवर्क को अनुमति देनी पड़ सकती है।</string>
     <string name="iptv_network_test_save">टेस्ट करें और सहेजें</string>
     <string name="iptv_network_save_anyway">फिर भी सहेजें</string>
     <string name="iptv_network_remove">हटाएँ</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">आपके होम नेटवर्क को खोजा जा रहा है…</string>
     <string name="iptv_network_find_pick">रिकॉर्डिंग सहेजने के लिए कंप्यूटर या NAS चुनें।</string>
     <string name="iptv_network_find_none">कुछ नहीं मिला। जाँचें कि कंप्यूटर या NAS चालू है, उसी नेटवर्क पर है, और फ़ाइल साझाकरण चालू है, फिर फिर से खोजें। या उसका पता लिखें।</string>
-    <string name="iptv_network_find_no_network">यह टीवी होम नेटवर्क (Wi-Fi या Ethernet) पर नहीं है, इसलिए खोजने के लिए कुछ नहीं है।</string>
-    <string name="iptv_network_find_vpn">इस बॉक्स का VPN चालू है, इसलिए कुछ कंप्यूटर नहीं दिख सकते। अगर आपका सूची में नहीं है, तो उसका पता टाइप करें।</string>
+    <string name="iptv_network_find_no_network">यह डिवाइस होम नेटवर्क (Wi-Fi या Ethernet) पर नहीं है, इसलिए खोजने के लिए कुछ नहीं है।</string>
+    <string name="iptv_network_find_vpn">इस डिवाइस का VPN चालू है, इसलिए कुछ कंप्यूटर नहीं दिख सकते। अगर आपका सूची में नहीं है, तो उसका पता टाइप करें।</string>
     <string name="iptv_network_find_again">फिर से खोजें</string>
     <string name="iptv_network_find_back">वापस</string>
     <string name="iptv_network_find_login_subtitle">%1$s में साइन इन करें।</string>

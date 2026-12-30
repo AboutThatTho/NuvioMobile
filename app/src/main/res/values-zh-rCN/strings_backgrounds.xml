@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">背景模式</string>
+    <string name="layout_background_mode_sub">选择图片如何为其后的页面着色。</string>
+    <string name="layout_background_mode_normal">普通</string>
+    <string name="layout_background_mode_normal_desc">主题自带的背景。</string>
+    <string name="layout_background_mode_cinematic">影院</string>
+    <string name="layout_background_mode_cinematic_desc">柔和模糊的图片铺满整个页面。</string>
+    <string name="layout_background_mode_dominant_color">主色调</string>
+    <string name="layout_background_mode_dominant_color_desc">页面采用图片的主要颜色。</string>
+    <string name="layout_modern_sidebar_glass_sub">选择侧边栏在页面上的外观。</string>
+    <string name="layout_modern_sidebar_glass_none_desc">不透明，无模糊。</string>
+    <string name="layout_modern_sidebar_glass_dark">深色玻璃</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">模糊并压暗侧边栏后面的页面。</string>
+    <string name="layout_modern_sidebar_glass_light">浅色玻璃</string>
+    <string name="layout_modern_sidebar_glass_light_desc">更明亮的玻璃，能看到更多页面内容。</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">首页背景</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">影片页面背景</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">侧边栏玻璃</string>
+</resources>

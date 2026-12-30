@@ -40,6 +40,7 @@ another TV's remote. A deliberate file or Drive backup includes the layout for a
 | **OK** on an earlier time with nothing listed (catch-up channels) | Play that hour from catch-up |
 | **◀** (tap) on what's on now | Open the groups |
 | **◀** (hold) | Scroll back through earlier shows (catch-up channels) |
+| **◀** with **Hold Left for Groups** on | Tap on what's on now: the side menu · hold on any show: the groups |
 | **▲ / ▼** · **CH+ / CH−** | Channels · page up / down |
 | **0–9** | Jump to a channel number |
 | **Long-press OK** | Channel menu: favorites, **Remind me**, **Add to Multiview**, **Choose stream** (a station with several copies, when **Group duplicate channels** is on), **Record**, **Watch from the beginning**, find & stream, **Fix match** (wrong poster or title: pick the right show or movie), hide, **Manage visibility**, **Reorder**, **Copy**, rename, renumber, **Assign EPG** |
@@ -70,12 +71,12 @@ In the guide's **Gear** (Guide display), the arrows move between the switches an
 
 ### Live TV with the Modern Interface
 
-Live TV opens on the **Guide** (Settings › Live TV › Opening Live TV › **Open Live TV on tab**: Guide, Channels or the one used last).
+Live TV opens on the **Guide** (Settings › Live TV › Opening Live TV › **Starting Page**: Guide, Channels or the one used last).
 
 | Button | Guide tab |
 |---|---|
 | **Back** on a show that isn't on now (later, earlier or another day) | Back to what's on now on the same channel and the guide returns to its normal start, dropping the earlier hours that holding ◀ loaded (another day: back to today first) |
-| **Browse by channel name** on (Settings › Live TV) | **▲ / ▼** move between channel names · **▶** goes to the show on now · **◀** (tap) or **Back** from the shows goes back to the name · **OK** on a name plays the channel · Hold **OK** on a name: channel options |
+| **Change Channel From the Names List** on (Settings › Live TV) | **▲ / ▼** move between channel names · **▶** goes to the show on now · **◀** (tap) or **Back** from the shows goes back to the name · **OK** on a name plays the channel · Hold **OK** on a name: channel options |
 | **◀** (tap) on the show that's on now (on any channel), on the first show of a row, or **Back** on a show that's on now | The group list slides in on the left and pushes the guide over, with the highlight on the group you are in. A tap never goes back into earlier shows |
 | **▲ / ▼** in the group list | One group at a time; the guide shows each group as you pass it (an empty group, such as an empty Favorites, only shows when you press **OK** on it). **▲** from the first group reaches **Search** (above the groups, level with the times) |
 | **OK** on **Search** | Type a channel name or number: the guide shows only the channels that match, then the channels showing a show by that name now or in the next day (**Back** returns to your group) |
@@ -156,6 +157,8 @@ Turn on **Simple Live TV** in **Settings → Live TV → Playback → Opening & 
 **Remote buttons** shows **Open recent channels** as the default short OK action in Simple Live TV. You can also assign it to another button on the Live TV screen.
 
 ### Overlay mode
+(**Channel List Over the Picture** in Settings › Live TV.)
+
 | Button | Action |
 |---|---|
 | **▲ / ▼** | Channels (in a show's info, read the whole description) |
@@ -381,8 +384,9 @@ With **Keep Lists Open When Changing Channel** on, **OK** on a channel or game p
 | **Down** from the top bar | Goes to the first row of the page |
 | **Back** in a row | Like Home: first back to the row's first card, then the side menu, then Home. The top bar stays on screen while you scroll |
 | **OK** on ⚙ | Opens the settings panel (NuTube: includes Send debug report; Music: includes Integrations) |
-| Hold **OK** on a Music song anywhere (Home and Explore cards, search, albums, playlists, Library, Local, Now playing's Up next) | Its menu: **Play**, **Download** (or Cancel / Retry / Remove download), **Save songs to** |
+| Hold **OK** on a Music song anywhere (Home and Explore cards, search, albums, playlists, Library, Local) | Its menu: **Play**, **Download** (or Cancel / Retry / Remove download), **Save songs to** |
 | Hold **OK** on a Music album or playlist (Home, Explore, Search, Library) | Its menu: **Open**, **Download all** (Library also has **Play**). Artists have no menu |
+| Music **Queue** in Now Playing | **OK** on a song plays it, hold **OK** takes it out of the queue. **Add Songs** under the list shows similar songs and a search in the same place: **OK** adds a song, **OK** again takes it out, **Back** returns to the queue |
 | Music **Library** tab | Chips **Playlists · Songs · Albums · Artists** (OK again shows everything), then sort, grid/list and **+** new playlist. **Liked songs** and **History** open one song list (Play, Shuffle, Download all, Search, Sort, and All / YouTube Music / This TV / Downloaded); **Back** returns. **Downloaded** opens the Local tab |
 | Downloads page **Music** tab | Albums on the left; **OK** moves onto its songs. **OK** on a saved song plays the album from it, **OK** on a grey song downloads it, hold **OK**: the song's menu. **Left** goes back to the albums |
 | Music **Local** tab | **Downloaded** comes first: an album's downloaded songs sit under one album line (**OK** opens or closes it), songs on their own as rows. The highlighted album or song shows on the right with **Play**, **Move To** and **Remove download**. Music found on this TV and USB drives follows below |
@@ -403,6 +407,7 @@ With **Keep Lists Open When Changing Channel** on, **OK** on a channel or game p
 | **OK** on a button | Play / Pause, back 10 s / forward 30 s, next video, live chat on/off, chat appearance, captions, audio, download, quality, speed, loop, details & comments |
 | **OK** on **Download** | A side menu with the qualities and their sizes (OK on one adds it to Downloads) and **Save to** (with your other downloads, or a folder of their own). Shows **Downloaded** once the video is saved |
 | **Up** from the buttons | Selects the seek line (videos only) |
+| **Down** from the buttons | The row of other videos under them, while this one plays on. **Left / Right** go through it, **OK** plays one, hold **OK** for its menu, **Up** goes back to the buttons |
 | **Left / Right** on the seek line | Moves the marker 10 s a press; held, 30 s and then 1 min at a time. A picture of that spot shows above it |
 | **OK** on the seek line | Jumps to the marker |
 | **Down** on the seek line | Back to the buttons without jumping |
@@ -426,10 +431,11 @@ Shorts (the Shorts tab, Shorts shelves, and any card YouTube marks as a Short) o
 | **Right** on the Short | Highlights Subscribe |
 | **Down** from Subscribe | The Like / Comments / Download / More row |
 | **Up** from the row | Back to Subscribe |
-| **Up** from Subscribe, **Down** from the row | Previous / next Short (the highlight stays) |
+| **Up** from Subscribe | The channel's name; **OK** opens the channel |
+| **Up** from the channel, **Down** from the row | Previous / next Short (the highlight stays) |
 | **Left / Right** on the row | Move between Like, Comments, Download and More |
 | **Left** from Subscribe or Like | Back to the Short |
-| **OK** on a button | Subscribe / unsubscribe, like / unlike, open the comments, Download (the sizes, or the quality set in Settings › Downloads), open More (dislike, save to playlist, hide channel, related) |
+| **OK** on a button | Subscribe / unsubscribe, like / unlike, open the comments, Download (the sizes, or the quality set in Settings › Downloads), open More (save to playlist, dislike, playback speed, description, never show this channel) |
 | **Info** or **Menu** | Opens More |
 | **Back** on a button | Back to the Short |
 | **Back** on the Short | Closes Shorts, back on the card you opened them from |

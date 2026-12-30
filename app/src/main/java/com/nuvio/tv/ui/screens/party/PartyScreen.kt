@@ -55,6 +55,7 @@ import com.nuvio.tv.core.party.PartyPreview
 import com.nuvio.tv.core.party.PartyRepository
 import com.nuvio.tv.core.party.isValidPartyCode
 import com.nuvio.tv.core.party.normalizePartyCode
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
@@ -65,6 +66,7 @@ import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.screens.settings.settingsHeaderInset
 import com.nuvio.tv.ui.screens.stream.StreamBackdrop
 import com.nuvio.tv.ui.theme.NuvioMotion
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
@@ -306,7 +308,7 @@ private fun MediaHeader(media: PartyMedia) {
 
 @Composable
 private fun MediaTitle(media: PartyMedia, centered: Boolean = false) {
-    var logoFailed by remember(media.logo) { mutableStateOf(false) }
+    var logoFailed by remember(media.logo) { mutableStateOf(DarkLogos.known(media.logo)) }
     val logo = media.logo?.takeIf { it.isNotBlank() && !logoFailed }
     val textAlign = if (centered) TextAlign.Center else TextAlign.Start
     Column(
@@ -320,6 +322,7 @@ private fun MediaTitle(media: PartyMedia, centered: Boolean = false) {
                 contentScale = ContentScale.Fit,
                 alignment = if (centered) Alignment.Center else Alignment.CenterStart,
                 onError = { logoFailed = true },
+                onSuccess = { if (DarkLogos.check(media.logo, it.result.image)) logoFailed = true },
                 modifier = Modifier
                     .fillMaxWidth(0.85f)
                     .height(100.dp),
@@ -381,6 +384,7 @@ private fun PartyContent(
     party: ActiveParty,
     onWatch: (PartyMedia) -> Unit,
 ) {
+    val onTv = !rememberIsPhoneDevice()
     val listState = rememberLazyListState()
     val watchFocusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { watchFocusRequester.requestFocusAfterFrames() }
@@ -396,7 +400,8 @@ private fun PartyContent(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl),
         ) {
             MediaHeader(party.media)
-            CodeSection(
+            if (onTv) ScanToChat(party, rememberPartyChatAddress(repository, party))
+            else CodeSection(
                 code = party.code,
                 connected = party.connected,
                 slotHeight = 52.dp,
@@ -409,7 +414,7 @@ private fun PartyContent(
         ) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
+                modifier = Modifier.settingsArrowRoom(listState).fillMaxSize(),
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.md),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
             ) {
@@ -424,6 +429,7 @@ private fun PartyContent(
                         )
                         PartyActions(
                             party = party,
+                            onTv = onTv,
                             onLeave = repository::leave,
                             onEnd = repository::end,
                         )

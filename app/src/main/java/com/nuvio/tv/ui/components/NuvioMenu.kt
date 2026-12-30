@@ -84,10 +84,12 @@ fun NuvioMenuDialog(
         suppressFirstKeyUp = suppressFirstKeyUp
     ) {
         details?.invoke(this)
+        val scroll = rememberScrollState()
         Column(
             modifier = Modifier
                 .weight(1f, fill = false)
-                .verticalScroll(rememberScrollState())
+                .listEdgeFade(scroll)
+                .verticalScroll(scroll)
                 // Room for the focused button, which grows a little: the scroll clips at its edges.
                 .padding(vertical = NuvioTheme.spacing.sm)
                 .then(onKey),
@@ -136,6 +138,7 @@ fun NuvioMenuRow(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
+        interactionSource = rememberFocusFromStart(),
         // TV buttons take no touch: a finger on the phone goes through mobileTap.
         modifier = modifier.fillMaxWidth()
             .onSizeChanged { width = with(density) { it.width.toDp() } }
@@ -155,7 +158,7 @@ fun NuvioMenuRow(
                 Box(Modifier.padding(end = NuvioTheme.spacing.md)) { leading() }
             }
             Column(Modifier.weight(1f)) {
-                Text(label, maxLines = 2, overflow = TextOverflow.Ellipsis) // Two lines: a phone is too narrow for the longer ones
+                Text(com.nuvio.tv.sidebarLabelText(label), inlineContent = com.nuvio.tv.sidebarLabelInline(LocalContentColor.current), maxLines = 2, overflow = TextOverflow.Ellipsis) // Two lines: a phone is too narrow for the longer ones
                 if (description != null) {
                     Text(
                         description,
@@ -167,7 +170,8 @@ fun NuvioMenuRow(
             }
             if (value != null) {
                 Text(
-                    value,
+                    com.nuvio.tv.sidebarLabelText(value),
+                    inlineContent = com.nuvio.tv.sidebarLabelInline(LocalContentColor.current.copy(alpha = 0.7f)),
                     style = MaterialTheme.typography.labelMedium,
                     color = LocalContentColor.current.copy(alpha = 0.7f),
                     maxLines = 1,
@@ -177,6 +181,16 @@ fun NuvioMenuRow(
         }
     }
 }
+
+/** The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel. */
+internal class MenuBar(val place: Rect, val buttons: @Composable () -> Unit)
+
+/** A drop-down round a whole row of buttons ([bar]), which stay where they were; the [title] goes under them. */
+@Composable
+internal fun NuvioMenuDropDown(title: String, bar: MenuBar, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) = DropDownPanel(
+    title, bar.place, onDismiss, titleUnder = true,
+    button = { with(LocalDensity.current) { Box(Modifier.size(bar.place.width.toDp(), bar.place.height.toDp())) { bar.buttons() } } },
+) { DropDownRows(content = content) }
 
 /** A page's quick settings, dropping down from the round picture that opens them ([anchor], its place on the screen in pixels). */
 @Composable

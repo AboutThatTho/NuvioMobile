@@ -66,11 +66,11 @@ fun TraktSourcePickerContent(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = traktListState,
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(traktListState),
+            modifier = Modifier.settingsArrowRoom(traktListState).fillMaxSize(),
             contentPadding = PaddingValues(
-                top = NuvioTheme.spacing.xxxl,
-                start = NuvioTheme.spacing.xxxl,
-                end = NuvioTheme.spacing.xxxl,
+                top = collectionTop(),
+                start = collectionEdge(),
+                end = collectionEdge(),
                 bottom = NuvioTheme.spacing.xxxl
             ),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)

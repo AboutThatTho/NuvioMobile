@@ -1,5 +1,6 @@
 package com.nuvio.tv.radio
 
+import com.nuvio.tv.music.musicEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -126,9 +127,9 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
                 val genreRow = rememberLazyListState()
                 LazyRow(
                     state = genreRow,
-                    modifier = Modifier.rowEdgeFade(genreRow, 26.dp),
+                    modifier = Modifier.rowEdgeFade(genreRow, musicEdge()),
                     // Room at the ends and above for the highlighted genre, which is drawn bigger.
-                    contentPadding = PaddingValues(horizontal = 26.dp, vertical = 8.dp),
+                    contentPadding = PaddingValues(horizontal = musicEdge(), vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(genres, key = { it.key }) { tag ->

@@ -4,7 +4,7 @@ name: Genre file
 # The monthly run only happens once this file is on the default branch.
 on:
   push:
-    branches: ["1.3.0"]
+    branches: ["1.3.0", "1.3.0-brock"]
     paths: ["backend/genres/**", ".github/workflows/genre-file.yml"]
   schedule:
     - cron: "17 4 3 * *"

@@ -791,7 +791,6 @@
     <string name="layout_modern_sidebar">Shiriti anësor modern</string>
     <string name="layout_modern_sidebar_sub">Aktivizo navigimin me shirit anësor lundrues.</string>
     <string name="layout_modern_sidebar_blur">Turbullimi i shiritit anësor modern</string>
-    <string name="layout_modern_sidebar_blur_sub">Aktivizo ose çaktivizo efektin e turbullimit për sipërfaqet e shiritit anësor modern.</string>
     <string name="layout_fullscreen_hero_backdrop">Sfond hero në ekran të plotë</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Zgjero sfondin e hero-s për të mbushur gjithë ekranin.</string>
     <string name="layout_classic_focus_gradient">Gradienti i artikullit të fokusuar</string>
@@ -812,6 +811,8 @@
     <string name="layout_addon_name_sub">Shfaq emrin e burimit nën titujt e katalogëve.</string>
     <string name="layout_catalog_type">Shfaq llojin e katalogut</string>
     <string name="layout_catalog_type_sub">Shfaq prapashtesën e llojit pranë emrit të katalogut (Film/Serial).</string>
+    <string name="layout_collection_item_preview">Pamja Paraprake e Elementit të Koleksionit</string>
+    <string name="layout_collection_item_preview_sub">Shfaq informacionin për titullin e theksuar pranë rrjetës kur koleksioni përdor skeda.</string>
     <string name="layout_hide_unreleased">Fshih përmbajtjen e papublikuar</string>
     <string name="layout_hide_unreleased_sub">Fshih filmat dhe serialet që ende nuk janë publikuar.</string>
     <string name="layout_section_detail">Faqja e detajeve</string>
@@ -1091,7 +1092,7 @@
     <string name="tmdb_language_dialog_title">Gjuha TMDB</string>
     <string name="trakt_description">Sinkronizo listën e shikimit, progresin e shikimit, Vazhdo shikimin, scrobble-t dhe listat personale me Trakt.</string>
     <string name="trakt_connected_as">Lidhur si %1$s</string>
-    <string name="trakt_awaiting_instruction">Shko te trakt.tv/activate dhe shkruaj këtë kod:</string>
+    <string name="trakt_awaiting_instruction">Shko te auth.trakt.tv/activate dhe shkruaj këtë kod:</string>
     <string name="trakt_waiting_approval">Në pritje të miratimit…</string>
     <string name="qr_login_approved">Hyrja u miratua. Duke përfunduar hyrjen…</string>
     <string name="qr_login_pending">Në pritje të miratimit në telefonin tuaj…</string>
@@ -1161,13 +1162,6 @@
     <string name="debug_member_tier_two">Mbështetës+</string>
     <string name="debug_buffer_logs_title">Aktivizo regjistrat BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Shkruaj periodikisht diagnostikime të buffer-it të luajtësit në logcat (çaktivizuar si parazgjedhje)</string>
-    <string name="debug_section_account">Llogaria</string>
-    <string name="debug_manual_signin_title">Hyrje manuale</string>
-    <string name="debug_manual_signin_subtitle">Hyr me email dhe fjalëkalim (autentifikim Supabase)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Fjalëkalimi</string>
-    <string name="debug_signing_in">Duke u kyçur\u2026</string>
-    <string name="debug_sign_in">Hyr</string>
     <string name="debug_error_dialog_title">Gabim riprodhimi</string>
     <string name="debug_error_dialog_subtitle">Ndodhi një gabim gjatë riprodhimit.\n\nGabim: Gabim testues i simuluar - ky nuk është një dështim real. Burimi ktheu HTTP 503 (Shërbimi nuk është i disponueshëm).</string>
     <string name="debug_dismiss">Mbyll</string>
@@ -1659,7 +1653,7 @@
     <string name="auth_qr_scan_instruction">Skano QR-në, miratoje në shfletues, pastaj kthehu këtu.</string>
     <string name="auth_qr_refresh">Rifresko QR-në</string>
     <string name="auth_qr_continue_without_account">Vazhdo pa llogari</string>
-    <string name="auth_qr_connected">Llogaria jote është lidhur në këtë TV.</string>
+    <string name="auth_qr_connected">Llogaria jote është lidhur në këtë pajisje.</string>
     <string name="auth_qr_synced_data">Të dhënat e tua të sinkronizuara</string>
     <string name="auth_qr_generating">Duke gjeneruar QR-në\u2026</string>
     <string name="auth_qr_unavailable">QR-ja nuk është e disponueshme. Rifresko për të provuar përsëri.</string>
@@ -1802,7 +1796,7 @@
     <string name="trakt_error_public_request_failed">Kërkesa Trakt dështoi</string>
     <string name="trakt_error_list_not_found_or_private">Lista Trakt nuk u gjet ose nuk është publike</string>
     <string name="trakt_error_rate_limit_reached">U arrit kufiri i kërkesave Trakt</string>
-    <string name="trakt_status_enter_activation_code">Shkruaj kodin në trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Shkruaj kodin në auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Duke sinkronizuar...</string>
     <string name="trakt_status_sync_completed">Sinkronizimi përfundoi</string>
     <string name="trakt_status_disconnected">U shkëput nga Trakt</string>
@@ -1860,7 +1854,6 @@
     <string name="cd_expand">Zgjero %1$s</string>
     <string name="cd_collapse">Palos %1$s</string>
     <string name="cd_qr_login">Kodi i hyrjes QR</string>
-    <string name="debug_signin_success">U kyçët me sukses</string>
     <string name="debug_generate_description">Artikulli %1$s #%2$d i gjeneruar për debug</string>
     <string name="debug_generate_result_failed">Dështoi: %1$s</string>
     <string name="debug_generate_library_result_added">U shtuan %1$d artikuj në bibliotekë</string>
@@ -2614,7 +2607,7 @@
     <string name="appearance_launcher_artwork">"Figura e nisësit"</string>
     <string name="appearance_launcher_artwork_subtitle">"Zgjidh si shfaqet Nuvio në ekranin kryesor të televizorit"</string>
     <string name="ambient_mode_title">"Mënyra Ambient"</string>
-    <string name="ambient_mode_subtitle">Shfaq figura nga katalogët ose fotot e tua kur televizori rri pa punë</string>
+    <string name="ambient_mode_subtitle">Shfaq pamje filmash dhe serialesh ose fotot e tua kur televizori është joaktiv</string>
     <string name="ambient_mode_enabled_subtitle">"Mbush ekranin me sfonde pas njëfarë kohe pa prekur telekomandën"</string>
     <string name="ambient_mode_timeout">"Nis pas"</string>
     <string name="ambient_mode_timeout_subtitle">"Sa të pritet para se të nisë mënyra Ambient"</string>
@@ -2627,6 +2620,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"Zgjidh deri në 3 katalogë"</string>
     <string name="ambient_mode_catalogs_default">"Si te kryefaqja"</string>
     <string name="ambient_mode_catalogs_count">"%1$d nga %2$d"</string>
+    <string name="ambient_allow_tv_sleep">Lejo televizorin të kalojë në gjumë</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Lejo televizorin të përdorë kohëmatësit e zakonshëm të mbrojtësit të ekranit dhe gatishmërisë</string>
+    <string name="ambient_slide_duration">Kohëzgjatja e çdo sfondi</string>
+    <string name="ambient_slide_duration_subtitle">Sa kohë shfaqet çdo sfond para se të zbehet</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Pamjet merren nga</string>
+    <string name="ambient_artwork_from_subtitle">Nga vijnë pamjet e filmave dhe serialeve. Mund të zgjedhësh më shumë se një.</string>
+    <string name="ambient_include_catalogs">Pamje nga katalogët</string>
+    <string name="ambient_continue_watching">Pamje nga Vazhdo shikimin</string>
+    <string name="ambient_watchlist">Pamje nga lista e shikimit</string>
+    <string name="ambient_tmdb_movies">Filma në trend në TMDB</string>
+    <string name="ambient_tmdb_tv">Seriale në trend në TMDB</string>
     <string name="appearance_app_icon_and_banner">"Ikona dhe banderola"</string>
     <string name="appearance_app_icon_and_banner_subtitle">"Ndrysho ikonën dhe banderolën e aplikacionit"</string>
     <string name="appearance_app_icon_picker_title">"Zgjidh ikonën dhe banderolën"</string>
@@ -2790,7 +2795,7 @@
     <string name="sub_font_serif">"Me serifë"</string>
     <string name="sub_font_mono">"Me gjerësi të njëjtë"</string>
     <string name="sub_font_import">"Importo nga telefoni"</string>
-    <string name="sub_font_import_desc">"Shto një font .ttf ose .otf deri në 10 MB. Fontet e importuara mbeten në këtë televizor."</string>
+    <string name="sub_font_import_desc">"Shto një font .ttf ose .otf deri në 10 MB. Fontet e importuara mbeten në këtë pajisje."</string>
     <string name="sub_font_import_qr">"Skano me telefon për të shtuar një font .ttf ose .otf"</string>
     <string name="sub_font_missing">"Fonti nuk gjendet në këtë pajisje. Po përdoret fonti parazgjedhur."</string>
     <string name="sub_font_remove">"Hiq %1$s"</string>
@@ -3081,7 +3086,6 @@
     <string name="library_sort_released_desc">"Publikimi ↓"</string>
     <string name="library_sort_released_asc">"Publikimi ↑"</string>
     <string name="library_error_sort_failed">"Radha e renditjes nuk u ngarkua dot. Po shfaqet radha e ofruesit."</string>
-    <string name="library_empty_title">"S\'ka elemente për t\'u shfaqur"</string>
     <string name="library_empty_local_hint">"Ndrysho filtrat ose fillo të ruash të preferuarat për t\'i parë këtu"</string>
     <string name="library_empty_trakt_hint">"Ndrysho filtrat ose përdor + te detajet për të shtuar te lista e shikimit ose listat"</string>
     <string name="library_empty_simkl_hint">"Ndrysho filtrat ose përdor + te detajet për të shtuar te një status Simkl"</string>
@@ -3230,14 +3234,14 @@
     <string name="debrid_stream_min_quality_title">"Cilësia minimale"</string>
     <string name="player_mark_link_not_working">"Shëno si lidhje e vdekur"</string>
     <string name="player_mark_dead_title">"Të shënohet si lidhje e vdekur?"</string>
-    <string name="player_mark_dead_message">"Lidhja do të shënohet si e vdekur në këtë televizor. Del nga lista e burimeve dhe luajtja automatike me cilësinë më të mirë do ta kapërcejë. Kjo nuk mund të zhbëhet në këtë televizor."</string>
+    <string name="player_mark_dead_message">"Lidhja do të shënohet si e vdekur në këtë pajisje. Del nga lista e burimeve dhe luajtja automatike me cilësinë më të mirë do ta kapërcejë. Kjo nuk mund të zhbëhet në këtë pajisje."</string>
     <string name="player_mark_dead_confirm">"Shëno si e vdekur"</string>
     <string name="dead_link_title">"Kjo lidhje nuk punon"</string>
     <string name="dead_link_body">"Kjo video është shumë më e shkurtër se sa duhet të jetë titulli, ndaj duket si zëvendësuese. Nuk do të zgjidhet më."</string>
     <string name="dead_link_play_next_best">"Luaj përputhjen tjetër"</string>
     <string name="dead_link_keep_watching">"Vazhdo shikimin"</string>
     <string name="stream_play_best">Burimi më i mirë  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Zgjedhur për këtë televizor: luan %1$s</string>
+    <string name="stream_picked_for_tv">Zgjedhur për këtë pajisje: luan %1$s</string>
     <string name="stream_picked_speed">%1$s · internet rreth %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">deri në 1080p</string>
     <string name="stream_picked_and">%1$s dhe %2$s</string>
@@ -3249,8 +3253,6 @@
     <string name="cw_dialog_not_today_desc">Nesër kthehet te Kreu.</string>
     <string name="search_still_searching">Ende po kërkohet…</string>
     <string name="search_looking_on_demand">Po shihen filmat dhe serialet e tua On Demand</string>
-    <string name="auth_qr_or">ose</string>
-    <string name="auth_qr_sign_in_link">Hyr me lidhje</string>
     <string name="player_no_previous_video">Nuk ka video të mëparshme</string>
     <string name="player_no_next_video">Nuk ka video tjetër</string>
     <string name="setup_adb_connect_intro">Përdor adresën dhe kodin e çiftimit te Opsionet e zhvilluesit → Korrigjimi me valë → Çifto pajisjen me kod çiftimi, pastaj lidhu me adresën në ekranin kryesor të Korrigjimit me valë (porta është tjetër). Zëvendëso PORT më poshtë me atë portë lidhjeje.</string>
@@ -3264,4 +3266,8 @@
     <string name="subtitle_on">Aktiv</string>
     <string name="livetv_guide_filter_unknown_help">Aktivizo “Përfshi gjuhët e panjohura” te filtrat e kanaleve për të parë transmetimet pa etiketë gjuhe.</string>
     <string name="settings_integrations_subtitle">Llogaritë e tua të ndjekjes dhe shërbimet me të cilat punon Nuvio</string>
+    <string name="playback_recognize_openings">Njih hyrjet nga tingulli</string>
+    <string name="playback_recognize_openings_sub">Gjen hyrjen nga muzika e saj në skedarin që luani, duke krahasuar episodet e sezonit me njëri-tjetrin dhe me bazën e hapur nuvio-openings në GitHub. Tingulli nuk del kurrë nga kjo pajisje.</string>
+    <string name="playback_share_openings">Ndaj hyrjet e gjetura</string>
+    <string name="playback_share_openings_sub">Dërgon kohët dhe gjurmën e hyrjes te ajo bazë publike, bashkë me episodin dhe madhësinë, kohëzgjatjen dhe emrin e hash-uar të skedarit. Asgjë për ju ose shtesat tuaja.</string>
 </resources>

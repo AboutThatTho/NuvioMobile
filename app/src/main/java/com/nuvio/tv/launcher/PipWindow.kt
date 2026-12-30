@@ -71,7 +71,7 @@ object PipWindow {
     private var pressed = 0
     /** Does the buttons' work ([PipWindowHost]). */
     var onControl: (PipControl) -> Unit = {}
-    /** The OK that pressed a Picture-in-Picture button is still down: its release isn't a click on the next page. */
+    /** An OK that already did its work is still down ([swallowHeldOk]): its release isn't a click on what comes next. */
     private var swallowOk = false
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -106,7 +106,7 @@ object PipWindow {
         leave()
     }
 
-    /** A Picture-in-Picture button that acts while OK is still down was pressed (Live TV's play bar). */
+    /** Something acted while OK is still down and its button is going away (a hold that stops, removes or opens): the rest of this press does nothing in the app's window. */
     fun swallowHeldOk() { swallowOk = true }
 
     /** Puts the highlight on the window, on its first button. */

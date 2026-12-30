@@ -126,7 +126,8 @@ class SportsGuideTextTest {
                 rows.forEach { row -> it.add(row) }; it.finish()
             }
             assertEquals(expected(rows), out)
-            assertEquals(if (words.size == 1 && words.single() == "alpha") 1 else 0, opened)
+            // Words in other alphabets are left out of the native list: only plain rows go there.
+            assertEquals(if (words.filter { w -> w.all { it.code < 128 } } == listOf("alpha")) 1 else 0, opened)
         }
     }
 

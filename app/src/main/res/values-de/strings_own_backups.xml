@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Ersatzsender</string>
+    <string name="own_backups_hint">Eigene hinzufügen oder falsche Treffer entfernen</string>
+    <string name="own_backups_add">Ersatzsender hinzufügen</string>
+    <string name="own_backups_added">Von dir hinzugefügt</string>
+    <string name="own_backups_automatic">Nach Namen gefunden</string>
+    <string name="own_backups_not_same">Nicht derselbe Sender</string>
+    <string name="own_backups_remove">Auswählen, um ihn zu entfernen</string>
+    <string name="own_backups_wrong">Auswählen, wenn es nicht derselbe Sender ist</string>
+    <string name="own_backups_restore">Auswählen, um ihn wieder zu verwenden</string>
+    <string name="own_backups_search_hint">Sendername, Gruppe oder Playlist</string>
+    <string name="own_backups_looking">Ähnlichste Namen werden gesucht…</string>
+    <string name="own_backups_none">Keine Sender gefunden</string>
+</resources>

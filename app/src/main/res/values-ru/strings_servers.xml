@@ -66,7 +66,7 @@
     <string name="library_servers_empty_message">"Выберите библиотеки в настройках: «Контент и обзор», затем «Медиасерверы»."</string>
     <string name="library_server_load_failed">"Не удалось загрузить %1$s"</string>
     <string name="plex_add_description">"Вход по коду на plex.tv/link."</string>
-    <string name="plex_sign_in_subtitle">"Свяжите этот телевизор с аккаунтом Plex. Пароль Plex здесь не вводится."</string>
+    <string name="plex_sign_in_subtitle">"Свяжите это устройство с аккаунтом Plex. Пароль Plex здесь не вводится."</string>
     <string name="servers_code_starting">"Получение кода…"</string>
     <string name="plex_code_instructions">"На телефоне или компьютере откройте %1$s, войдите в Plex и введите этот код."</string>
     <string name="plex_code_waiting">"Ожидаем ввода кода…"</string>
@@ -83,7 +83,7 @@
     <string name="plex_reach_remote">"Интернет"</string>
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_relay_detail">"Plex Relay ограничивает качество видео"</string>
-    <string name="plex_reach_offline_detail">"Недоступен с этого телевизора"</string>
+    <string name="plex_reach_offline_detail">"Недоступен с этого устройства"</string>
     <string name="plex_users_title">"Выберите пользователя Plex Home"</string>
     <string name="plex_users_subtitle">"Кто смотрит на %1$s?"</string>
     <string name="plex_user_admin">"Администратор"</string>
@@ -94,7 +94,7 @@
     <string name="silo_address_subtitle">"Введите адрес, по которому открываете Silo в браузере."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Поиск Silo…"</string>
-    <string name="silo_code_subtitle">"Подтвердите этот телевизор на %1$s с телефона или компьютера."</string>
+    <string name="silo_code_subtitle">"Подтвердите это устройство на %1$s с телефона или компьютера."</string>
     <string name="silo_code_instructions">"Отсканируйте код или откройте этот адрес на устройстве, где выполнен вход, и введите код."</string>
     <string name="silo_code_waiting">"Ожидание подтверждения…"</string>
     <string name="silo_code_denied">"Вход отклонён."</string>

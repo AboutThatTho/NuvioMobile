@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Canais de reserva</string>
+    <string name="own_backups_hint">Adicione os seus ou retire uma correspondência errada</string>
+    <string name="own_backups_add">Adicionar canal de reserva</string>
+    <string name="own_backups_added">Adicionados por si</string>
+    <string name="own_backups_automatic">Encontrados pelo nome</string>
+    <string name="own_backups_not_same">Não é o mesmo canal</string>
+    <string name="own_backups_remove">Selecione para o remover</string>
+    <string name="own_backups_wrong">Selecione se não for o mesmo canal</string>
+    <string name="own_backups_restore">Selecione para o voltar a usar</string>
+    <string name="own_backups_search_hint">Nome do canal, grupo ou lista</string>
+    <string name="own_backups_looking">A procurar os nomes mais próximos…</string>
+    <string name="own_backups_none">Nenhum canal encontrado</string>
+</resources>

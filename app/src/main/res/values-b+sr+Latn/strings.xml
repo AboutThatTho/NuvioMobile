@@ -381,7 +381,7 @@
     <string name="appearance_launcher_artwork">Grafika pokretača</string>
     <string name="appearance_launcher_artwork_subtitle">Izaberite kako se Nuvio prikazuje na početnom ekranu vašeg TV-a</string>
     <string name="ambient_mode_title">Ambijentalni režim</string>
-    <string name="ambient_mode_subtitle">Prikazuj slike iz tvojih kataloga ili tvoje fotografije dok TV miruje</string>
+    <string name="ambient_mode_subtitle">Prikazuje slike filmova i serija ili sopstvene fotografije dok je TV neaktivan</string>
     <string name="ambient_mode_enabled_subtitle">Ispuni ekran pozadinskim slikama nakon perioda bez korišćenja daljinskog</string>
     <string name="ambient_mode_timeout">Pokreni nakon</string>
     <string name="ambient_mode_timeout_subtitle">Koliko čekati pre nego što se ambijentalni režim pokrene</string>
@@ -395,6 +395,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Izaberite do 3 kataloga</string>
     <string name="ambient_mode_catalogs_default">Isto kao glavna sekcija</string>
     <string name="ambient_mode_catalogs_count">%1$d od %2$d</string>
+    <string name="ambient_allow_tv_sleep">Dozvoli mirovanje TV-a</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Dozvoli TV-u da koristi uobičajene tajmere čuvara ekrana i režima mirovanja</string>
+    <string name="ambient_slide_duration">Trajanje prikaza svake pozadine</string>
+    <string name="ambient_slide_duration_subtitle">Koliko dugo se svaka pozadina prikazuje pre postepenog nestanka</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Izvor slika filmova i serija</string>
+    <string name="ambient_artwork_from_subtitle">Odakle dolaze slike filmova i serija. Možete izabrati više izvora.</string>
+    <string name="ambient_include_catalogs">Slike iz kataloga</string>
+    <string name="ambient_continue_watching">Slike iz Nastavi gledanje</string>
+    <string name="ambient_watchlist">Slike sa liste za gledanje</string>
+    <string name="ambient_tmdb_movies">Popularni filmovi na TMDB-u</string>
+    <string name="ambient_tmdb_tv">Popularne serije na TMDB-u</string>
     <string name="appearance_app_icon_and_banner">Ikonica i baner aplikacije</string>
     <string name="appearance_app_icon_and_banner_subtitle">Promenite ikonice i baner aplikacije</string>
     <string name="appearance_app_icon_picker_title">Izaberite ikonicu i baner aplikacije</string>
@@ -954,7 +966,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospace</string>
     <string name="sub_font_import">Uvezi sa telefona</string>
-    <string name="sub_font_import_desc">Dodajte .ttf ili .otf font do 10 MB. Uvezeni fontovi ostaju na ovom TV-u.</string>
+    <string name="sub_font_import_desc">Dodajte .ttf ili .otf font do 10 MB. Uvezeni fontovi ostaju na ovom uređaju.</string>
     <string name="sub_font_import_qr">Skenirajte telefonom da biste dodali .ttf ili .otf font</string>
     <string name="sub_font_missing">Font nije dostupan na ovom uređaju. Koristi se podrazumevani font.</string>
     <string name="sub_font_remove">Ukloni %1$s</string>
@@ -1066,7 +1078,6 @@
     <string name="layout_modern_sidebar">Moderna bočna traka</string>
     <string name="layout_modern_sidebar_sub">Omogući plutajuću navigaciju u bočnoj traci.</string>
     <string name="layout_modern_sidebar_blur">Zamućenje moderne bočne trake</string>
-    <string name="layout_modern_sidebar_blur_sub">Uključi/isključi efekat zamućenja za moderne površine bočne trake.</string>
     <string name="layout_fullscreen_hero_backdrop">Pozadina glavne sekcije preko celog ekrana</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Proširi pozadinu glavne sekcije tako da ispuni ceo ekran.</string>
     <string name="layout_classic_focus_gradient">Gradijent fokusirane stavke</string>
@@ -1088,6 +1099,8 @@
     <string name="layout_addon_name_sub">Prikaži naziv izvora ispod naslova kataloga.</string>
     <string name="layout_catalog_type">Prikaži tip kataloga</string>
     <string name="layout_catalog_type_sub">Prikaži sufiks tipa pored naziva kataloga (Film/Serija).</string>
+    <string name="layout_collection_item_preview">Pregled Stavke Kolekcije</string>
+    <string name="layout_collection_item_preview_sub">Prikaži informacije o označenom naslovu pored mreže kada kolekcija koristi kartice.</string>
     <string name="layout_hide_unreleased">Sakrij neobjavljeni sadržaj</string>
     <string name="layout_hide_unreleased_sub">Sakrij filmove i serije koji još nisu objavljeni.</string>
     <string name="layout_section_detail">Stranica sa detaljima</string>
@@ -1500,7 +1513,7 @@
 
     <string name="trakt_description">Sinhronizujte vašu listu gledanja, napredak gledanja, nastavak gledanja, skrobove i lične liste sa Trakt-om.</string>
     <string name="trakt_connected_as">Povezan kao %1$s</string>
-    <string name="trakt_awaiting_instruction">Idite na trakt.tv/activate i unesite ovaj kod:</string>
+    <string name="trakt_awaiting_instruction">Idite na auth.trakt.tv/activate i unesite ovaj kod:</string>
     <string name="trakt_waiting_approval">Čeka se odobrenje…</string>
     <string name="qr_login_approved">Prijava odobrena. Završavanje prijave…</string>
     <string name="qr_login_pending">Čeka se odobrenje na vašem telefonu…</string>
@@ -1572,13 +1585,6 @@
     <string name="debug_member_tier_two">Podrška+</string>
     <string name="debug_buffer_logs_title">Omogući BUFFER dnevnike</string>
     <string name="debug_buffer_logs_subtitle">Emituj povremenu dijagnostiku bafera plejera u logcat (onemogućeno po podrazumevanoj vrednosti)</string>
-    <string name="debug_section_account">Nalog</string>
-    <string name="debug_manual_signin_title">Ručna prijava</string>
-    <string name="debug_manual_signin_subtitle">Prijavite se putem email-a i lozinke (Supabase auth)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Lozinka</string>
-    <string name="debug_signing_in">Prijavljivanje\u2026</string>
-    <string name="debug_sign_in">Prijavi se</string>
     <string name="debug_error_dialog_title">Greška u reprodukciji</string>
     <string name="debug_error_dialog_subtitle">Došlo je do greške tokom reprodukcije.\n\nGreška: Test simulirane greške - ovo nije stvarni otkaz. Izvor je vratio HTTP 503 (Usluga nedostupna).</string>
     <string name="debug_dismiss">Odbaci</string>
@@ -2110,7 +2116,6 @@
     <string name="library_status_dropped">Napušteno</string>
     <string name="library_syncing_library">Sinhronizacija biblioteke\u2026</string>
     <string name="library_type_all">Sve</string>
-    <string name="library_empty_title">Nema stavki za prikaz</string>
     <string name="library_empty_local_hint">Promenite filtere ili počnite da čuvate omiljene naslove da biste ih videli ovde</string>
     <string name="library_empty_trakt_hint">Promenite filtere ili koristite + u detaljima da biste dodali stavke na listu za gledanje ili u liste</string>
     <string name="library_empty_simkl_hint">Promenite filtere ili koristite + u detaljima da biste dodali stavke u Simkl status</string>
@@ -2222,7 +2227,7 @@
     <string name="auth_qr_manual_instruction">Ili idite na %1$s i unesite</string>
     <string name="auth_qr_refresh">Osveži QR</string>
     <string name="auth_qr_continue_without_account">Nastavi bez naloga</string>
-    <string name="auth_qr_connected">Vaš nalog je povezan na ovom TV-u.</string>
+    <string name="auth_qr_connected">Vaš nalog je povezan na ovom uređaju.</string>
     <string name="auth_qr_synced_data">Vaši sinhronizovani podaci</string>
     <string name="auth_qr_generating">Generisanje QR koda\u2026</string>
     <string name="auth_qr_unavailable">QR kod nije dostupan. Osvežite da biste pokušali ponovo.</string>
@@ -2409,7 +2414,7 @@
     <string name="trakt_error_public_request_failed">Trakt zahtev nije uspeo</string>
     <string name="trakt_error_list_not_found_or_private">Trakt lista nije pronađena ili nije javna</string>
     <string name="trakt_error_rate_limit_reached">Dostignuto je Trakt ograničenje zahteva</string>
-    <string name="trakt_status_enter_activation_code">Unesite kod na trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Unesite kod na auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Sinhronizacija...</string>
     <string name="trakt_status_sync_completed">Sinhronizacija je završena</string>
     <string name="trakt_status_disconnected">Prekinuta veza sa Trakt-om</string>
@@ -2487,7 +2492,6 @@
     <string name="cd_collapse">Skupi %1$s</string>
     <string name="cd_qr_login">QR kod za prijavu</string>
 
-    <string name="debug_signin_success">Uspešna prijava</string>
     <string name="debug_generate_description">Debug generisana %1$s stavka #%2$d</string>
     <string name="debug_generate_result_failed">Nije uspelo: %1$s</string>
     <string name="debug_generate_library_result_added">Dodato %1$d stavki u biblioteku</string>
@@ -3341,7 +3345,7 @@
     <string name="debrid_stream_min_quality_title">"Minimalni kvalitet"</string>
     <string name="player_mark_link_not_working">"Označi kao mrtav link"</string>
     <string name="player_mark_dead_title">"Označiti kao mrtav link?"</string>
-    <string name="player_mark_dead_message">"Ovaj link će biti označen kao mrtav na ovom televizoru. Nestaje sa liste izvora, a automatsko puštanje najboljeg kvaliteta će ga od sada preskakati. Ovo se na ovom televizoru ne može poništiti."</string>
+    <string name="player_mark_dead_message">"Ovaj link će biti označen kao mrtav na ovom uređaju. Nestaje sa liste izvora, a automatsko puštanje najboljeg kvaliteta će ga od sada preskakati. Ovo se na ovom uređaju ne može poništiti."</string>
     <string name="player_mark_dead_confirm">"Označi kao mrtav"</string>
     <string name="dead_link_title">"Ovaj link ne radi"</string>
     <string name="dead_link_body">"Ovaj video je mnogo kraći nego što bi naslov trebalo da bude, pa izgleda da je zamenski snimak. Neće biti ponovo izabran."</string>
@@ -3375,7 +3379,7 @@
     <string name="player_subtitles_turned_on">"Titlovi uključeni"</string>
     <string name="player_subtitles_turned_off">"Titlovi isključeni"</string>
     <string name="stream_play_best">Najbolji izvor  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Izabrano za ovaj televizor: pušta %1$s</string>
+    <string name="stream_picked_for_tv">Izabrano za ovaj uređaj: pušta %1$s</string>
     <string name="stream_picked_speed">%1$s · internet oko %2$s Mb/s</string>
     <string name="stream_picked_up_to_1080p">do 1080p</string>
     <string name="stream_picked_and">%1$s i %2$s</string>
@@ -3387,8 +3391,6 @@
     <string name="cw_dialog_not_today_desc">Sutra se vraća na početni ekran.</string>
     <string name="search_still_searching">Još tražim…</string>
     <string name="search_looking_on_demand">Pretraga vaših On Demand filmova i serija</string>
-    <string name="auth_qr_or">ili</string>
-    <string name="auth_qr_sign_in_link">Prijava linkom</string>
     <string name="player_no_previous_video">Nema prethodnog videa</string>
     <string name="player_no_next_video">Nema sledećeg videa</string>
     <string name="setup_adb_connect_intro">Upotrebite adresu i kôd za uparivanje iz Opcije za programere → Bežično otklanjanje grešaka → Upari uređaj pomoću koda za uparivanje, a zatim se povežite adresom sa glavnog ekrana Bežičnog otklanjanja grešaka (port je drugačiji). Ispod zamenite PORT tim portom za povezivanje.</string>
@@ -3402,4 +3404,8 @@
     <string name="subtitle_on">Uključeno</string>
     <string name="livetv_guide_filter_unknown_help">Uključi „Uključi nepoznate jezike” u filtrima kanala za prikaz prenosa bez oznake jezika.</string>
     <string name="settings_integrations_subtitle">Tvoji nalozi za praćenje i usluge sa kojima Nuvio radi</string>
+    <string name="playback_recognize_openings">Prepoznaj uvodne špice po zvuku</string>
+    <string name="playback_recognize_openings_sub">Pronalazi uvodnu špicu po muzici u datoteci koju puštate, poređenjem epizoda sezone međusobno i sa otvorenom bazom nuvio-openings na GitHub-u. Zvuk nikada ne napušta ovaj uređaj.</string>
+    <string name="playback_share_openings">Deli pronađene špice</string>
+    <string name="playback_share_openings_sub">Šalje vremena i otisak špice u tu javnu bazu, uz epizodu i veličinu, trajanje i heširano ime datoteke. Ništa o vama ili vašim dodacima.</string>
 </resources>

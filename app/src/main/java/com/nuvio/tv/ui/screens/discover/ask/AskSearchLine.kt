@@ -88,7 +88,7 @@ fun AskSearchLine(query: String, onClick: () -> Unit, modifier: Modifier = Modif
         )
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = com.nuvio.tv.mobile.PHONE_EDGE, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {

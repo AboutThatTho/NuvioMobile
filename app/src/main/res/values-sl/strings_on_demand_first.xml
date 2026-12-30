@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Najprej predvajaj iz On Demand"</string>
+    <string name="on_demand_first_sub">"Predvajanje zažene kopijo tvojega ponudnika, če ima naslov, drugi viri pa so rezerva. Če je samodejna izbira toka na Ročno, jo preklopi na Najboljšo kakovost."</string>
+</resources>

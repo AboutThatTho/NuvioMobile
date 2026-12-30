@@ -57,20 +57,20 @@ class NuvioSettingsDropTest {
         assertEquals(round, endCircle(round, rtl = false))
     }
 
-    /** A tablet's density that no gap comes out whole at: rounding must not put the button a pixel beside the page's. */
+    /** A tablet's density that no gap comes out whole at: rounding must not put the buttons a pixel beside the page's. */
     @Test @Config(qualifiers = "w960dp-h600dp-land-340dpi")
-    fun `the panel's copy of the button never leaves its place, opening or closing`() {
+    fun `the panel's copy of the buttons never leaves their place, opening or closing`() {
         val open = mutableStateOf(false)
         var page = Rect.Zero
         val copies = mutableSetOf<Rect>()
         compose.setContent {
             NuvioTheme {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopEnd) {
-                    Box(Modifier.padding(top = 13.dp, end = 21.dp).size(41.dp).onGloballyPositioned { page = Rect(it.positionOnScreen(), it.size.toSize()) })
+                    Box(Modifier.padding(top = 13.dp, end = 21.dp).size(151.dp, 41.dp).onGloballyPositioned { page = Rect(it.positionOnScreen(), it.size.toSize()) })
                 }
-                if (open.value) NuvioMenuDropDown("Settings", page, onDismiss = { open.value = false }, picture = {
+                if (open.value) NuvioMenuDropDown("Settings", MenuBar(page) {
                     Box(Modifier.fillMaxSize().onGloballyPositioned { copies += it.boundsInWindow() })
-                }) { NuvioMenuRow("Autoplay", onClick = {}) }
+                }, onDismiss = { open.value = false }) { NuvioMenuRow("Autoplay", onClick = {}) }
             }
         }
         compose.waitForIdle()

@@ -8,14 +8,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
@@ -28,15 +30,23 @@ private const val NU_ID = "nu"
 private const val NU_HEIGHT_EM = 0.54f
 private const val NU_ASPECT = 300f / 128f
 private const val NU_GAP_EM = 0.07f
+private const val LTR_FROM = '\u2066'
+private const val LTR_TO = '\u2069'
 
 /** A label as text: the "nu" of nuTube in it becomes the Nuvio logo's lettering (see [sidebarLabelInline]). */
+@Composable
 internal fun sidebarLabelText(text: String): AnnotatedString {
     val at = text.indexOf(NUTUBE_LABEL)
     if (at < 0) return AnnotatedString(text)
+    // A picture has no direction of its own: in Arabic and Hebrew the name read "Tubenu" without these marks.
+    val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     return buildAnnotatedString {
         append(text.take(at))
+        if (rightToLeft) append(LTR_FROM)
         appendInlineContent(NU_ID, "nu")
-        append(text.drop(at + "nu".length))
+        append(NUTUBE_LABEL.drop("nu".length))
+        if (rightToLeft) append(LTR_TO)
+        append(text.drop(at + NUTUBE_LABEL.length))
     }
 }
 
@@ -50,7 +60,7 @@ internal fun sidebarLabelInline(color: Color): Map<String, InlineTextContent> = 
             placeholderVerticalAlign = PlaceholderVerticalAlign.AboveBaseline
         )
     ) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterStart) {
+        Box(Modifier.fillMaxSize(), contentAlignment = AbsoluteAlignment.CenterLeft) {
             Image(
                 painter = rememberRawSvgPainter(R.raw.sidebar_nutube_nu, 64.dp),
                 contentDescription = null,

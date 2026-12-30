@@ -110,7 +110,7 @@ class OnDemandSourceMatchTest {
         assertEquals(setOf("Juego de Tronos"), episodes("Game of Thrones", tmdbId = "1399"))
     }
 
-    @Test fun `an Arabic film opened under its English name is found, before and after its keys`() {
+    @Test fun `an Arabic film is found by its English name, before and after its keys`() {
         save(movie("1", "حدوتة 2026", 2026), movie("2", "حدوتة مصرية", 1982), keys = false)
         coEvery { languages.names(VodKind.MOVIE, 1658555) } returns OnDemandLanguages.Names(listOf("Hadoota", "حدوتة"), 2026)
         assertEquals(setOf("حدوتة 2026"), movies("Hadoota", 2026, tmdbId = "1658555"))
@@ -118,7 +118,7 @@ class OnDemandSourceMatchTest {
         assertEquals(setOf("حدوتة 2026"), movies("Hadoota", 2026, tmdbId = "1658555"))
     }
 
-    @Test fun `a saved Fix Match pick is offered with no remembered link, also after a refresh, unless hidden`() {
+    @Test fun `a saved Fix Match pick is offered, also after a refresh, unless hidden`() {
         val odd = movie("1", "حكاية")
         save(odd)
         fixes.value = org.json.JSONObject().put("vod:${odd.uid}",
@@ -130,6 +130,12 @@ class OnDemandSourceMatchTest {
         assertEquals(setOf("حكاية"), movies("Hadoota", 2026, videoId = "tt43638234"))
         user.value = LiveUserState(vodHiddenCategories = setOf("movie:one:a"))
         assertEquals(emptySet<String>(), movies("Hadoota", 2026, videoId = "tt43638234"))
+    }
+
+    @Test fun `a daily show is found under a tag and country, with no TMDB id and no year`() {
+        save(show("EN - Morning Teacup Daily (US)"), show("Evening Teacup Daily"))
+        for (tmdbId in listOf(null, "555")) assertEquals("$tmdbId", setOf("EN - Morning Teacup Daily (US)"), episodes("Morning Teacup Daily", tmdbId = tmdbId))
+        assertEquals(setOf("Evening Teacup Daily"), episodes("Evening Teacup Daily", year = null, tmdbId = "556"))
     }
 
     @Test fun `accents and ampersands are found from the index`() {
@@ -167,7 +173,7 @@ class OnDemandSourceMatchTest {
         assertEquals(setOf("4K - You (Latino)"), movies("You", 2018))
     }
 
-    @Test fun `remakes with different years stay apart, also from Continue Watching which has no year`() {
+    @Test fun `remakes with different years stay apart, also from Continue Watching`() {
         save(movie("1", "Dune (1984)", 1984), movie("2", "Dune (2021)", 2021))
         assertEquals(setOf("Dune (2021)"), movies("Dune", 2021))
         coEvery { languages.names(VodKind.MOVIE, 438631) } returns OnDemandLanguages.Names(listOf("Dune"), 2021)
@@ -190,7 +196,7 @@ class OnDemandSourceMatchTest {
         assertEquals(setOf("Pelicula 77"), movies("Heat", videoId = "nuviovod:${odd.uid}"))
     }
 
-    @Test fun `Find in On Demand lists the copies by any of the title's names, and a picked one is offered until reset`() = runBlocking {
+    @Test fun `Find in On Demand lists copies by any name and keeps the pick until reset`() = runBlocking {
         val film = movie("1", "حدوتة 2026", 2026)
         val odd = movie("2", "Pelicula 77")
         save(film, odd, movie("3", "Pelicula 78", group = "hidden"))
@@ -213,7 +219,7 @@ class OnDemandSourceMatchTest {
         assertEquals(setOf("حدوتة 2026"), movies("Hadoota", 2026, tmdbId = "1658555", videoId = "tt43638234"))
     }
 
-    @Test fun `a copy moved to another title, or whose id was reused, is no longer offered for the first`() = runBlocking {
+    @Test fun `a copy moved to another title, or whose id was reused, isn't offered`() = runBlocking {
         val odd = movie("1", "Pelicula 77")
         save(odd)
         repository.rememberCopy(odd, setOf("tt1", "tmdb:1"))
@@ -263,7 +269,7 @@ class OnDemandSourceMatchTest {
         assertNull(repository.resumeItem(tmdb, "tt0113277", "movie", null))
     }
 
-    @Test fun `Continue Watching resumes by another id of the title, by its own id, and only the right season`() = runBlocking {
+    @Test fun `Continue Watching resumes by any id of the title, only the right season`() = runBlocking {
         val first = show("Game of Thrones S01")
         save(first)
         coEvery { tmdb.ensureTmdbId("tvdb:121361", any(), any()) } returns "1399"

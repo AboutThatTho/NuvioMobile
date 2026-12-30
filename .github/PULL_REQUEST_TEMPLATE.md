@@ -75,6 +75,15 @@
 ## Screenshots / Video
 
 <!-- Required for any UI change. Write "Not a UI change" only if no UI changed. -->
+<!-- One picture, before and after, for each screen the change can be seen on; write "same" or "doesn't have it" for the others. -->
+
+| Screen | Before | After |
+| --- | --- | --- |
+| TV | | |
+| Phone upright | | |
+| Phone sideways | | |
+| Tablet upright | | |
+| Tablet sideways | | |
 
 ## Breaking changes
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_lyrics_source">Στίχοι: %1$s</string>
+    <string name="music_lyrics_try_another">Δοκιμή άλλης πηγής</string>
+    <string name="music_lyrics_captions">Υπότιτλοι YouTube</string>
+    <string name="music_clean_view">Καθαρή προβολή</string>
+</resources>

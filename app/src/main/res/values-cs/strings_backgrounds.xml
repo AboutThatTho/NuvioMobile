@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Režim pozadí</string>
+    <string name="layout_background_mode_sub">Vyberte, jak obrázek obarví stránku za sebou.</string>
+    <string name="layout_background_mode_normal">Normální</string>
+    <string name="layout_background_mode_normal_desc">Vlastní pozadí motivu.</string>
+    <string name="layout_background_mode_cinematic">Filmový</string>
+    <string name="layout_background_mode_cinematic_desc">Stránku vyplní jemná, rozostřená verze obrázku.</string>
+    <string name="layout_background_mode_dominant_color">Převládající barva</string>
+    <string name="layout_background_mode_dominant_color_desc">Stránka převezme hlavní barvu obrázku.</string>
+    <string name="layout_modern_sidebar_glass_sub">Vyberte, jak postranní panel vypadá nad stránkou.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Plný, bez rozostření.</string>
+    <string name="layout_modern_sidebar_glass_dark">Tmavé sklo</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Rozostří a ztmaví stránku za postranním panelem.</string>
+    <string name="layout_modern_sidebar_glass_light">Světlé sklo</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Jasnější sklo, přes které je stránka lépe vidět.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Pozadí domovské stránky</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Pozadí stránky titulu</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Sklo postranního panelu</string>
+</resources>

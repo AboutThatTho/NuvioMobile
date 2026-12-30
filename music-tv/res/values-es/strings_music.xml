@@ -78,7 +78,6 @@
     <string name="music_p2_download_this_track">Descargar esta pista</string>
     <string name="music_p2_downloaded">Descargado</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_exit_canvas">Salir de Canvas</string>
     <string name="music_p2_featured">Destacado</string>
     <string name="music_p2_finding_the_tv_s_network">Buscando la dirección de red del TV...</string>
     <string name="music_p2_google_drive_connected">Google Drive conectado</string>
@@ -122,7 +121,7 @@
     <string name="music_p2_popular">Popular</string>
     <string name="music_p2_preparing">Preparando…</string>
     <string name="music_p2_previous">Anterior</string>
-    <string name="music_p2_radio">Radio</string>
+    <string name="music_p2_radio">Iniciar radio de la canción</string>
     <string name="music_p2_refresh_youtube_music">Actualizar YouTube Music</string>
     <string name="music_p2_refreshing">Actualizando…</string>
     <string name="music_p2_repeat">Repetir</string>
@@ -155,7 +154,6 @@
     <string name="music_p2_this_page_didn_t_list">Esta página no incluye ninguna pista.</string>
     <string name="music_p2_tracks_you_play_will_appear">Las pistas que reproduzcas aparecerán aquí.</string>
     <string name="music_p2_transfer_to_a_computer">Transferir a una computadora</string>
-    <string name="music_p2_up_next">A continuación</string>
     <string name="music_p2_upload">Subir</string>
     <string name="music_p2_upload_local_music">Subir música local</string>
     <string name="music_p2_uploads_local_tracks_to_a">Carga pistas locales a una carpeta “Nuvio Music” en su propio Drive.</string>
@@ -231,7 +229,7 @@
     <string name="music_integrations_open_navidrome">"Abrir Navidrome"</string>
     <string name="music_integrations_open_webdav">"Abrir WebDAV"</string>
     <string name="music_link_with_phone">"Vincular con el teléfono"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, fuentes de música y tu propio servidor."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, fuentes de música y tu propio servidor."</string>
     <string name="music_settings_detail_radio">"Inicia una mezcla de radio cuando termina la cola."</string>
     <string name="music_settings_detail_skip_silence">"Salta los pasajes largos de silencio dentro de una pista."</string>
     <string name="music_account_scan_or_go">"Escanea el código con tu teléfono o ve a %1$s e introduce:"</string>
@@ -293,8 +291,10 @@
     <string name="music_party_lock">"Bloquear"</string>
     <string name="music_party_no_network">"Sin dirección de red"</string>
     <string name="music_party_step_scan_help">"Apunta la cámara del teléfono al televisor."</string>
+    <string name="music_party_step_scan_help_touch">"Apunta la cámara de otro teléfono a este."</string>
     <string name="music_party_locked_status">"Adiciones bloqueadas"</string>
     <string name="music_party_start_help">"Los invitados escanean un código QR, buscan el catálogo de música en su teléfono y añaden canciones a la cola de este televisor. No hace falta app ni cuenta."</string>
+    <string name="music_party_start_help_touch">"Los invitados escanean el código de este teléfono, buscan en el catálogo de música desde el suyo y añaden canciones a la cola. No hace falta app ni cuenta."</string>
     <string name="music_party_approve_decline">"Aprobar o rechazar"</string>
     <string name="music_party_scan_join">"Escanea para unirte"</string>
     <string name="music_party_skip">"Saltar"</string>
@@ -381,7 +381,6 @@
     <string name="music_integrations_lastfm_rejected">"Last.fm rechazó el inicio de sesión."</string>
     <string name="music_integrations_addons_connected">"Complementos conectados: %1$d"</string>
     <string name="music_integrations_addons_off">"Complementos desactivados: %1$d"</string>
-    <string name="music_integrations_matched_tracks">"%1$d de %2$d pistas encontradas…"</string>
     <string name="music_search_no_match">"Nada coincide con &quot;%1$s&quot;. Pruebe con otra ortografía."</string>
     <string name="music_search_top_result">"RESULTADO SUPERIOR"</string>
     <string name="music_search_show_all">"Mostrar todo"</string>
@@ -437,7 +436,6 @@
     <string name="music_navidrome_playlist_failed">"No se pudo cargar esa lista de reproducción."</string>
     <string name="music_navidrome_connect_failed">"No se pudo conectar."</string>
     <string name="music_youtube_music_busy">"YouTube Music está ocupado; esperando 20 segundos."</string>
-    <string name="music_youtube_music_limited">"YouTube Music está limitando temporalmente las solicitudes. Espera unos minutos y vuelve a sincronizar. Las pistas ya añadidas están a salvo."</string>
     <string name="music_account_fallback">"Cuenta"</string>
     <string name="music_optional">"opcional"</string>
     <plurals name="music_share_track_count">
@@ -535,7 +533,6 @@
     <string name="music_settings_title">Ajustes</string>
     <string name="music_p2_playing_from_this_device">JUGAR DESDE ESTE DISPOSITIVO</string>
     <string name="music_settings_applied">"Aplicado al reproductor de música."</string>
-    <string name="music_integrations_import_failed">"No se pudo importar la lista."</string>
     <string name="music_tab_discover">Descubrir</string>
     <string name="music_discover_learning">"Descubrir aún está aprendiendo"</string>
     <string name="music_discover_subtitle">"Música nueva para ti, elegida a partir de lo que te encanta"</string>

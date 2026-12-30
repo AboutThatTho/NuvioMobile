@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Raskt kanalbytte</string>
+    <string name="live_tv_channels_ahead_sub">Når du bytter kanal, åpnes den neste i bakgrunnen i et halvt minutt, slik at neste bytte går raskere: 1 i retningen du blar, eller 2, den over og den under. Bruker bare strømmer som er ledige i abonnementet ditt (minst 2 kreves) og mer data. Virker ikke mens %1$s er på. Hvis listen ikke kan finne ut hvor mange som er ledige, gjelder valget ditt.</string>
+</resources>

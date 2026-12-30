@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">השם נשמר בתיקיית הרשת, אבל לא ניתן היה לעדכן אותו כאן. פתחו שוב את ההקלטות</string>
     <string name="iptv_drive_folder_save_downloads">שמירת ההורדות כאן</string>
     <string name="iptv_drive_folder_pick_for_downloads">בחרו כונן ותיקייה להורדות.</string>
+    <string name="iptv_rec_schedule_save_failed">שמירת לוח ההקלטות נכשלה. יש לבדוק את שטח האחסון ולנסות שוב.</string>
+    <string name="iptv_rec_schedule_saving">לוח ההקלטות נשמר כעת…</string>
 </resources>

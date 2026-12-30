@@ -2,6 +2,7 @@ package com.nuvio.tv.core.discover
 
 import android.content.Context
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.discover.ask.AskCandidate
 import com.nuvio.tv.core.discover.ask.AskKeyVault
@@ -24,7 +25,6 @@ private const val RETRY_AFTER_MS = 24L * 60 * 60 * 1000
 private const val VERDICT_MAX_AGE_MS = 14L * 24 * 60 * 60 * 1000
 private const val MOOD_PAGES = 2
 private const val MOOD_CANDIDATES = 80
-private const val PAUSE_MS = 3_000L
 private const val MAX_FAILURES = 3
 private const val KEEP_AT_LEAST_ONE_IN = 4
 private const val DOCUMENTARY_KEY = "doc"
@@ -114,6 +114,9 @@ class DiscoverMoodCheck @Inject constructor(
     private val profileManager: ProfileManager,
     private val mixes: dagger.Lazy<DiscoverReadyMixBuilder>
 ) {
+    /** Between two questions to the AI. Only tests shorten it. */
+    @VisibleForTesting internal var pauseMs = 3_000L
+
     private fun meaning(mood: DiscoverMood?): String? = when (mood) {
         DiscoverMood.FEEL_GOOD -> "Feel-good: warm and uplifting"
         DiscoverMood.LAUGH -> "Laugh out loud: comedy that is really funny"
@@ -170,11 +173,11 @@ class DiscoverMoodCheck @Inject constructor(
                 Log.i(TAG, "Mood $key not checked")
                 store.save(profileId, key, DiscoverMoodAiEntry(entry?.checkedAt ?: 0L, entry?.rejected.orEmpty(), now))
                 if (++failures >= MAX_FAILURES) return
-                delay(PAUSE_MS)
+                delay(pauseMs)
                 continue
             }
             store.save(profileId, key, DiscoverMoodAiEntry(now, rejected))
-            delay(PAUSE_MS)
+            delay(pauseMs)
         }
     }
 

@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -34,6 +35,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.settings.settingsRowsAreSoft
+import com.nuvio.tv.ui.theme.NuvioButtonColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.util.spokenHeading
@@ -43,18 +45,24 @@ import com.nuvio.tv.ui.util.spokenHeading
  * shows when it has nothing, the look of a text box and of a list's row, and the heading of a page's section. The loading spinner is LoadingIndicator.
  */
 
-/** An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch). */
+/**
+ * An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch).
+ * [ink]: the knob's colour; in a button, which can turn white when highlighted, the colour of its text.
+ */
 @Composable
-fun NuvioSwitch(on: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun NuvioSwitch(on: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true, ink: Color = Color.White) { // theme-check: ok: the switch's knob
     val part = if (enabled) 1f else OFF_PART
     val soft = settingsRowsAreSoft()
     val accent = NuvioTheme.colors.Secondary
+    val onWhite = ink.luminance() < 0.5f
     val track = when {
+        on && onWhite && accent.luminance() > 0.5f -> ink.copy(alpha = 0.45f * part) // A white accent was gone on a white button
         soft && on -> accent.copy(alpha = 0.9f * part)
         on -> accent.copy(alpha = 0.35f * part)
+        onWhite -> ink.copy(alpha = 0.25f * part) // On a white button the dark track hid the dark knob
         else -> NuvioTheme.colors.Border.faded(part)
     }
-    val knob = if (soft && on) NuvioTheme.colors.OnSecondary.copy(alpha = part) else Color.White.copy(alpha = part) // theme-check: ok: the switch's knob
+    val knob = if (soft && on) NuvioTheme.colors.OnSecondary.copy(alpha = part) else ink.copy(alpha = part)
     Box(
         modifier
             .width(46.dp).height(NuvioTheme.spacing.xl)
@@ -123,9 +131,10 @@ fun NuvioMessage(
 private val MESSAGE_ICON = 64.dp
 private val MESSAGE_WIDTH = 560.dp
 
-/** How a text box looks: its fill, corner and edge, and the theme's highlight while [focused]. The text's padding is the caller's. */
+/** How a text box looks: its fill, corner and edge, and the theme's highlight while [focused]. The text's padding is the caller's. Glass ([LocalGlassButtons]): as the page's buttons, with `NuvioButtonColors.focusedContent` on it while focused. */
 @Composable
 fun Modifier.nuvioFieldLook(focused: Boolean): Modifier {
+    if (LocalGlassButtons.current) return nuvioRowLook(focused, skinControlShape(), buttonRest(NuvioTheme.colors.BackgroundCard), frosted = true)
     val shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
     val rest = NuvioTheme.colors.BackgroundElevated
     return clip(shape)
@@ -137,23 +146,33 @@ fun Modifier.nuvioFieldLook(focused: Boolean): Modifier {
  * How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused]. One row in a list has
  * the highlight at a time; a chosen row says so with [rest]. [edge] is a line round it at rest, for rows drawn as cards.
  * The height and the padding are the caller's. The redesigned pages' rows are `MuiFocusBox(row = true)`.
+ * [frosted]: over a picture, where the highlight is a focused button's white with a faint accent edge; what is on it is
+ * drawn in `NuvioButtonColors.focusedContent` then.
  */
 @Composable
 fun Modifier.nuvioRowLook(
     focused: Boolean,
     shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner),
     rest: Color = Color.Transparent,
-    edge: BorderStroke? = null
+    edge: BorderStroke? = null,
+    frosted: Boolean = false
 ): Modifier {
     // A row filled at rest is a card, with the theme's light edge (skinCard).
     val rim = NuvioTheme.skin.controlRim?.takeIf { rest != Color.Transparent }?.let { BorderStroke(NuvioTheme.spacing.hairline, it) }
     return clip(shape)
-        .background(if (focused) NuvioTheme.colors.FocusBackground else rest)
-        .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs) else edge ?: rim ?: BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+        .background(if (!focused) rest else if (frosted) NuvioButtonColors.focusedContainer.copy(alpha = 0.88f) else NuvioTheme.colors.FocusBackground)
+        .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs, if (frosted) 0.5f else 1f) else edge ?: rim ?: BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
 }
 
 /** The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there. */
 val LocalNuvioDensity = compositionLocalOf<Density?> { null }
+
+/** [content] at Nuvio's own size, on a page that is laid out at another ([LocalNuvioDensity]): the same button on both kinds of page. */
+@Composable
+fun AtNuvioSize(content: @Composable () -> Unit) {
+    val own = LocalNuvioDensity.current ?: LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides own, com.nuvio.tv.mobile.touchSizeAt(own), content = content)
+}
 
 /**
  * The heading over a row or a section of a page, with an optional line under it. [small] is for pages with many short
@@ -161,7 +180,7 @@ val LocalNuvioDensity = compositionLocalOf<Density?> { null }
  */
 @Composable
 fun NuvioSectionHeading(text: String, modifier: Modifier = Modifier, subtitle: String? = null, small: Boolean = false, maxLines: Int = 1) {
-    CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current)) {
+    CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current), com.nuvio.tv.mobile.touchSizeAt(LocalNuvioDensity.current ?: LocalDensity.current)) {
         Column(modifier) {
             Text(
                 text = text,

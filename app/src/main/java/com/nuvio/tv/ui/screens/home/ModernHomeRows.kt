@@ -6,7 +6,8 @@ import com.nuvio.tv.ui.util.SafePinning
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Row
 import com.nuvio.tv.ui.components.ROW_FADE
-import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.components.pageRowFade
+import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.core.AnimationSpec
@@ -239,14 +240,17 @@ internal fun ModernRowSection(
             Modifier.padding(start = titleStart, bottom = rowTitleBottom)
         }
         Row(modifier = textModifier, verticalAlignment = Alignment.CenterVertically) {
-            val rowTitleStyleWithDir = remember(rowTitle, rowTitleStyle) {
-                rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection())
+            val titleAlign = com.nuvio.tv.ui.util.pageStartTextAlign()
+            val rowTitleStyleWithDir = remember(rowTitle, rowTitleStyle, titleAlign) {
+                rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection(), textAlign = titleAlign)
             }
             NuvioFastText(
                 text = rowTitle,
                 style = rowTitleStyleWithDir,
                 color = textColor,
-                modifier = Modifier.spokenHeading()
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = com.nuvio.tv.mobile.rememberIsMobileView()).spokenHeading() // The phone's ">" stands at the edge
             )
             com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
             // "Live TV ▲" hint when this is the top row.
@@ -334,6 +338,7 @@ internal fun ModernRowSection(
                     .distinctUntilChanged()
                     .collect { (lastVisible, total) ->
                         if (total <= 0) return@collect
+                        if (lastVisible >= total - 4) com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
                         val rowState = currentRowState.value
                         val isNearEnd = lastVisible >= total - 4
                         if (!isNearEnd) {
@@ -378,6 +383,7 @@ internal fun ModernRowSection(
         ) {
             if (!isActiveRow() || isVerticalRowsScrollingState.value) return@LaunchedEffect
             delay(150) // Wait before spamming image requests to survive rapid vertical D-pad scrolls!
+            com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
             val cwWidthPx = with(density) {
                 continueWatchingArtworkWidth(
                     continueWatchingCardStyle, continueWatchingCardWidth, continueWatchingCardHeight
@@ -605,7 +611,7 @@ internal fun ModernRowSection(
                 modifier = Modifier
                     .recompositionHighlighter()
                     .centredUnderHero(rowListState)
-                    .rowEdgeFade(rowListState, rowStartPadding)
+                    .pageRowFade(rowListState, rowStartPadding)
                     .then(appsRow.moveKeysModifier(rowListState))
                     .focusRequester(rowFocusRequester)
                     .focusProperties {

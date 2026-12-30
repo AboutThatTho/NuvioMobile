@@ -69,11 +69,11 @@
     <string name="iptv_multiview_error_gone">"Ez a stream nem érhető el. Próbálj másik csatornát."</string>
     <string name="iptv_multiview_error_provider_trouble">"A szolgáltatónál gond van. Próbáld újra később."</string>
     <string name="iptv_multiview_error_provider_failed">"A szolgáltató nem tudta megnyitni ezt a streamet. Próbáld újra."</string>
-    <string name="iptv_multiview_error_decode">"Ez a TV nem tudja ezt a streamet a többivel együtt dekódolni. Zárj be egy ablakot, vagy válassz másik csatornát."</string>
+    <string name="iptv_multiview_error_decode">"Ez az eszköz nem tudja ezt a streamet a többivel együtt dekódolni. Zárj be egy ablakot, vagy válassz másik csatornát."</string>
     <string name="iptv_multiview_error_drm">"Ezt a védett csatornát nem sikerült feloldani. Próbálj másikat."</string>
     <string name="iptv_multiview_error_unreachable">"Ez a stream nem érhető el. Ellenőrizd a kapcsolatot, vagy próbáld újra."</string>
     <string name="iptv_multiview_error_failed">"Nem sikerült lejátszani ezt a streamet. Próbáld újra, vagy válassz másik csatornát."</string>
     <string name="iptv_multiview_error_lost">"Megszakadt a kapcsolat a streammel. Próbáld újra, vagy válassz másik csatornát."</string>
-    <string name="iptv_multiview_error_start">"Ez a TV nem tudta elindítani a streamet. Próbálj másik csatornát."</string>
+    <string name="iptv_multiview_error_start">"Ez az eszköz nem tudta elindítani a streamet. Próbálj másik csatornát."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

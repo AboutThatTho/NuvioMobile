@@ -87,5 +87,5 @@ internal fun HomeSizeScope(content: @Composable () -> Unit) {
             screenHeightDp = size.screenDp(baseConfiguration.screenHeightDp)
         }
     }
-    CompositionLocalProvider(LocalDensity provides density, LocalConfiguration provides configuration, content = content)
+    CompositionLocalProvider(LocalDensity provides density, com.nuvio.tv.mobile.touchSizeAt(density), LocalConfiguration provides configuration, content = content)
 }

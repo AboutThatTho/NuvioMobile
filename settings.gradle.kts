@@ -27,8 +27,11 @@ rootProject.name = "My Application"
 include(":app")
 include(":vpn-core")
 include(":vpn-android")
+include(":opening-sound")
 include(":baselineprofile")
 include(":ffmpeg-decoder-downmix")
+// YouTube's SABR streams for the player, from SmartTube. See sabr-source/README.md.
+include(":sabr-source")
 
 // SmartTube's YouTube engine (MediaServiceCore, MIT). See mediaservicecore/LICENSE-*.
 include(":mediaservicecore:mediaserviceinterfaces")

@@ -110,8 +110,8 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
 
     val album = openAlbum
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
-            MusicPageHeader(
+        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, musicEdge()), vertical = mobileDp(20.dp, 12.dp))) {
+            MusicNamed { MusicPageHeader(
                 title = album?.name ?: stringResource(R.string.music_emby_page_title),
                 subtitle = when {
                     album != null -> album.artist
@@ -122,8 +122,9 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
                 backFocus = backFocus,
                 actions = {
                     when {
-                        album != null -> if (songs.isNotEmpty()) {
+                        album != null -> if (songs.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                             MusicButton(stringResource(R.string.music_play_album), { onPlay(songs, 0) }, icon = Icons.Default.PlayArrow)
+                            if (songs.size > 1) MusicShuffleButton { onPlay(songs.shuffled(), 0) }
                         }
                         !config.configured -> MusicButton(stringResource(R.string.music_mx_connect), { showSetup = true }, icon = Icons.Default.Settings)
                         else -> Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
@@ -132,7 +133,7 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
                         }
                     }
                 }
-            )
+            ) }
             Spacer(Modifier.height(14.dp))
             val albumList = rememberLazyListState()
             when {

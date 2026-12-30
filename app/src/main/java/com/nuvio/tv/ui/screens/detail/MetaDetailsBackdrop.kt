@@ -1,6 +1,15 @@
 package com.nuvio.tv.ui.screens.detail
 
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.awaitCancellation
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.runtime.SideEffect
+import com.nuvio.tv.domain.model.BackgroundMode
+import com.nuvio.tv.mobile.MobileDetailPicture
+import com.nuvio.tv.mobile.MobileDetailShade
 import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.rememberBackdropFocusState
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.navigation.LocalDetailChildOverlayVisible
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -167,12 +176,17 @@ internal fun BackdropLayer(
     onTrailerProgressChanged: (Long, Long) -> Unit,
     onTrailerEnded: () -> Unit,
     isScrolledPastHero: Boolean,
-    leftGradient: ImageBitmap,
+    pageScroll: () -> Int = { 0 },
     bottomGradient: ImageBitmap,
 ) {
+    val background = LocalDetailBackground.current ?: rememberDetailBackground(BackgroundMode.NORMAL, null)
     var showHeroBackdropUnderlay by remember(heroBackdropRequest, backdropRequest) {
         mutableStateOf(heroBackdropRequest != null)
     }
+    // Upright, the picture stands at the top of the page and moves up with it, so it needn't dim once the page is scrolled.
+    val upright = rememberIsMobileView()
+    val pictureDims = isScrolledPastHero && !upright
+    val focus = rememberBackdropFocusState(if (upright) backdropRequest.data as? String else null)
     val isBackgroundTrailerPaused =
         isBackgroundTrailerPlaying && pauseBackgroundTrailerOnScroll && isScrolledPastHero
     val isBackgroundTrailerVisible = isBackgroundTrailerPlaying && !isBackgroundTrailerPaused
@@ -194,12 +208,32 @@ internal fun BackdropLayer(
         targetValue = when {
             isTrailerPlaying && isTrailerShown -> 0f
             isBackgroundTrailerVisible && isTrailerShown -> 0f
-            isScrolledPastHero -> 0.15f
+            pictureDims -> background.scrolledArtworkAlpha
             else -> 1f
         },
         animationSpec = tween(durationMillis = if (isScrolledPastHero) 300 else 800),
         label = "backdropFade"
     )
+    SideEffect { background.glass?.artworkAlpha = backdropAlphaState }
+    val blendsWithArtwork = background.blendsWithArtwork && !isTrailerShown
+    val artworkLayer = Modifier
+        .fillMaxSize()
+        .graphicsLayer {
+            val artworkAlpha = backdropAlphaState.value
+            alpha = if (blendsWithArtwork && artworkAlpha > 0f) 1f else artworkAlpha
+            compositingStrategy = CompositingStrategy.ModulateAlpha
+        }
+    var isArtworkLoaded by remember(backdropRequest) { mutableStateOf(false) }
+    LaunchedEffect(background, blendsWithArtwork, isArtworkLoaded) {
+        if (!blendsWithArtwork || !isArtworkLoaded) return@LaunchedEffect
+        delay(BACKDROP_CROSSFADE_MS.toLong())
+        try {
+            background.coveringArtworkAlpha = backdropAlphaState
+            awaitCancellation()
+        } finally {
+            background.coveringArtworkAlpha = null
+        }
+    }
     val trailerAlphaState = animateFloatAsState(
         targetValue = when {
             isTrailerPlaying -> 1f
@@ -211,37 +245,55 @@ internal fun BackdropLayer(
         label = "trailerFade"
     )
     val gradientAlphaState = animateFloatAsState(
-        targetValue = if ((isTrailerPlaying && isTrailerShown) || isScrolledPastHero) 0f else 1f,
+        targetValue = if ((isTrailerPlaying && isTrailerShown) || pictureDims) 0f else 1f,
         animationSpec = tween(durationMillis = if (isScrolledPastHero) 300 else 800),
         label = "gradientFade"
     )
+    val isTrailerDrawn = { isAnyTrailerPlaying && backgroundTrailerController?.isRendering(trailerUrl) == true }
+    val coveredTrailerAlpha = {
+        trailerAlphaState.value.takeIf {
+            it < 1f && gradientAlphaState.value > 0f && backdropAlphaState.value <= 0f && isTrailerDrawn()
+        }
+    }
     Box(modifier = Modifier.fillMaxSize()) {
+        background.painter?.let { painter ->
+            Spacer(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .drawBehind {
+                        if (isTrailerDrawn() && coveredTrailerAlpha() == null) {
+                            with(painter) { drawBase(alpha = 1f - trailerAlphaState.value) }
+                        }
+                    }
+            )
+        }
         // Show hero backdrop from previous screen as persistent underlay
         // to prevent flash/re-render during navigation transition
-        if (showHeroBackdropUnderlay && heroBackdropRequest != null) {
+        if (upright) {
+            val visible = { backdropAlphaState.value }
+            // The one from the page before stays until this one is framed.
+            if (heroBackdropRequest != null && (showHeroBackdropUnderlay || !focus.isResolved)) {
+                MobileDetailPicture(heroBackdropRequest, visible = visible, scroll = pageScroll)
+            }
+            MobileDetailPicture(backdropRequest, focus, visible, pageScroll, onLoaded = { showHeroBackdropUnderlay = false })
+        } else if (showHeroBackdropUnderlay && heroBackdropRequest != null) {
             AsyncImage(
                 model = heroBackdropRequest,
                 contentDescription = null,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer {
-                        alpha = backdropAlphaState.value
-                        compositingStrategy = CompositingStrategy.ModulateAlpha
-                    },
+                modifier = artworkLayer,
                 contentScale = ContentScale.Crop,
                 alignment = Alignment.TopEnd
             )
         }
-        AsyncImage(
+        if (!upright) AsyncImage(
             model = backdropRequest,
             contentDescription = null,
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    alpha = backdropAlphaState.value
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                },
-            onSuccess = { showHeroBackdropUnderlay = false },
+            modifier = artworkLayer,
+            onSuccess = {
+                showHeroBackdropUnderlay = false
+                isArtworkLoaded = true
+                background.onArtworkLoaded(backdropRequest)
+            },
             contentScale = ContentScale.Crop,
             alignment = Alignment.TopEnd
         )
@@ -259,7 +311,10 @@ internal fun BackdropLayer(
                     autoCropLetterbox = isBackgroundTrailerPlaying,
                     seekRequestToken = if (showTrailerControls) trailerSeekToken else 0,
                     seekDeltaMs = if (showTrailerControls) trailerSeekDeltaMs else 0L,
-                    alpha = { trailerAlphaState.value },
+                    alpha = {
+                        val trailerAlpha = trailerAlphaState.value
+                        if (background.painter != null && trailerAlpha > 0f) 1f else trailerAlpha
+                    },
                     onEnded = { latestOnTrailerEnded() },
                     onFirstFrameRendered = { isTrailerRendered = true },
                     onProgressChanged = { position, duration -> latestOnTrailerProgressChanged(position, duration) },
@@ -295,35 +350,12 @@ internal fun BackdropLayer(
                     }
             )
         }
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .drawWithCache {
-                    onDrawBehind {
-                        if (gradientAlphaState.value > 0f) {
-                            val srcWidth = kotlin.math.ceil(leftGradient.width * LEFT_GRADIENT_FADE_FRACTION).toInt()
-                                .coerceIn(1, leftGradient.width)
-                            val dstWidth = kotlin.math.ceil(size.width * srcWidth / leftGradient.width).toInt()
-                            val rtl = layoutDirection == LayoutDirection.Rtl
-                            drawImage(
-                                leftGradient,
-                                srcOffset = androidx.compose.ui.unit.IntOffset(
-                                    if (rtl) leftGradient.width - srcWidth else 0,
-                                    0
-                                ),
-                                srcSize = androidx.compose.ui.unit.IntSize(srcWidth, leftGradient.height),
-                                dstOffset = androidx.compose.ui.unit.IntOffset(
-                                    if (rtl) size.width.toInt() - dstWidth else 0,
-                                    0
-                                ),
-                                dstSize = androidx.compose.ui.unit.IntSize(dstWidth, size.height.toInt()),
-                                alpha = gradientAlphaState.value,
-                                filterQuality = androidx.compose.ui.graphics.FilterQuality.Low
-                            )
-                        }
-                    }
-                }
-        )
+        if (upright) MobileDetailShade({ gradientAlphaState.value }, pageScroll)
+        else DetailBackdropFade(
+            background = background,
+            blendedArtworkAlpha = backdropAlphaState.takeIf { blendsWithArtwork },
+            trailerAlpha = coveredTrailerAlpha
+        ) { gradientAlphaState.value }
     }
 }
 
@@ -446,7 +478,7 @@ private fun PeopleSectionTabButton(
                 selected -> NuvioTheme.colors.TextPrimary.copy(alpha = 0.92f)
                 else -> NuvioTheme.colors.TextPrimary.copy(alpha = 0.55f)
             },
-            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxs, vertical = NuvioTheme.spacing.xxs)
+            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxs, vertical = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxs, NuvioTheme.spacing.sm))
         )
     }
 }

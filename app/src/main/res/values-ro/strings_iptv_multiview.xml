@@ -68,12 +68,12 @@
     <string name="iptv_multiview_error_gone">"Acest stream nu este disponibil. Încearcă alt canal."</string>
     <string name="iptv_multiview_error_provider_trouble">"Furnizorul are probleme. Încearcă mai târziu."</string>
     <string name="iptv_multiview_error_provider_failed">"Furnizorul nu a putut deschide acest stream. Încearcă din nou."</string>
-    <string name="iptv_multiview_error_decode">"Acest TV nu poate decoda streamul împreună cu celelalte. Elimină un panou sau alege alt canal."</string>
+    <string name="iptv_multiview_error_decode">"Acest dispozitiv nu poate decoda streamul împreună cu celelalte. Elimină un panou sau alege alt canal."</string>
     <string name="iptv_multiview_error_drm">"Acest canal protejat nu a putut fi deblocat. Încearcă alt canal."</string>
     <string name="iptv_multiview_error_unreachable">"Streamul nu poate fi accesat. Verifică conexiunea sau încearcă din nou."</string>
     <string name="iptv_multiview_error_failed">"Acest stream nu a putut fi redat. Reîncearcă sau alege alt canal."</string>
     <string name="iptv_multiview_error_lost">"S-a pierdut conexiunea la acest stream. Reîncearcă sau alege alt canal."</string>
-    <string name="iptv_multiview_error_start">"Acest TV nu a putut porni streamul. Încearcă alt canal."</string>
+    <string name="iptv_multiview_error_start">"Acest dispozitiv nu a putut porni streamul. Încearcă alt canal."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
 </resources>

@@ -81,6 +81,9 @@
     <string name="mui_leagues">リーグ</string>
     <string name="mui_follow_more">もっとフォロー</string>
     <string name="mui_sports_card_design">試合カードのデザイン</string>
+    <string name="mui_sports_card_fade">フェード</string>
+    <string name="mui_sports_card_stacked">積み重ね</string>
+    <string name="mui_sports_card_tiles">タイル</string>
     <string name="mui_sports_card_design_hint">スポーツページの試合カードの見た目</string>
     <string name="mui_sports_card_gradient">グラデーション</string>
     <string name="mui_sports_card_split">分割</string>

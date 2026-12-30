@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Autoriser %1$s à lire sur cette TV ?</string>
+    <string name="tv_link_ask_text">Il peut lancer des vidéos ici et servir de télécommande. Vérifiez qu\'il affiche aussi ce numéro.</string>
+    <string name="tv_link_allow">Autoriser</string>
+    <string name="tv_link_play_on_tv">Lire sur la TV</string>
+    <string name="tv_link_choose_allow">Choisissez Autoriser sur la TV. Elle affiche aussi ce numéro.</string>
+    <string name="tv_link_playing_on">Lecture sur %1$s</string>
+    <string name="tv_link_connect_to">Se connecter à %1$s</string>
+    <string name="tv_link_connected_to">Connecté à %1$s</string>
+    <string name="tv_link_denied">%1$s n\'a pas autorisé ce téléphone.</string>
+    <string name="tv_link_not_open">Ouvrez Nuvio Launcher sur %1$s, puis réessayez.</string>
+    <string name="tv_link_no_answer">%1$s ne répond pas.</string>
+    <string name="tv_link_other_app">Une autre application est ouverte sur la TV. Accueil ramène Nuvio.</string>
+    <string name="tv_link_up">Haut</string>
+    <string name="tv_link_down">Bas</string>
+    <string name="tv_link_left">Gauche</string>
+    <string name="tv_link_right">Droite</string>
+    <string name="tv_link_rewind">Retour rapide</string>
+    <string name="tv_link_forward">Avance rapide</string>
+    <string name="tv_link_found_title">%1$s est à proximité</string>
+    <string name="tv_link_found_text">Lancez-y vos vidéos d\'ici, ou utilisez ce téléphone comme télécommande.</string>
+    <string name="tv_link_remote">Télécommande</string>
+    <string name="tv_link_add_songs">Ajouter des titres</string>
+    <string name="tv_link_watch_on_phone">Regarder sur le téléphone</string>
+    <string name="tv_link_open_on_phone">Ouvrez Nuvio sur votre téléphone, puis réessayez.</string>
+    <string name="tv_link_party_open">Autoriser les invités à ajouter des titres</string>
+    <string name="tv_link_party_ask">Approuver les titres d\'abord</string>
+    <string name="tv_link_switch">Changer de TV</string>
+    <string name="tv_link_not_listed">Vous ne voyez pas votre TV ? Ouvrez-y Nuvio Launcher.</string>
+    <string name="tv_link_asleep">%1$s est en veille. Appuyez sur un bouton pour l\'allumer.</string>
+    <string name="tv_link_box_start">Contrôler les autres applications</string>
+    <string name="tv_link_box_code">Saisissez le code affiché sur la TV.</string>
+    <string name="tv_link_box_wrong">Ce n\'est pas le code affiché sur la TV. Réessayez.</string>
+    <string name="tv_link_dont_allow">Ne pas autoriser</string>
+    <string name="tv_link_not_now">Personne n\'a répondu sur %1$s. Choisissez-la pour redemander.</string>
+    <string name="tv_link_bar">Barre de connexion à la TV</string>
+    <string name="tv_link_bar_sub">En bas de l’écran quand une TV est à proximité. Si elle est désactivée, « Lire sur la TV » se trouve dans Plus.</string>
+    <string name="tv_link_bar_hidden">« Lire sur la TV » se trouve maintenant dans Plus. Pour rétablir la barre, allez dans Paramètres › Barre de menu.</string>
+</resources>

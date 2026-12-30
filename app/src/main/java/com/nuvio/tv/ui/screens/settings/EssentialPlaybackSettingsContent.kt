@@ -52,7 +52,7 @@ fun EssentialPlaybackSettingsContent(
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
+            modifier = Modifier.settingsArrowRoom(listState).fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             item(key = "header") {
@@ -171,7 +171,15 @@ fun EssentialPlaybackSettingsContent(
                     icon = Icons.Default.Download,
                     expanded = downloadsOpen,
                     onToggle = { downloadsOpen = !downloadsOpen }
-                ) { DownloadsSettingsSection() }
+                ) {
+                    DownloadsSettingsSection(
+                        showDownloadButtons = settings?.showDownloadButtons ?: true,
+                        onShowDownloadButtonsChange = { enabled ->
+                            coroutineScope.launch { viewModel.setShowDownloadButtons(enabled) }
+                        },
+                        showDownloadButtonsEnabled = settings != null
+                    )
+                }
             }
         }
         SettingsVerticalScrollIndicators(state = listState)

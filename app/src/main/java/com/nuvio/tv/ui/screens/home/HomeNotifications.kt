@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
+import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.ui.theme.NuvioButtonColors
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
@@ -200,7 +201,7 @@ internal fun QuickSettingsNotifications(
 internal fun ClearNotificationsButton(onClick: () -> Unit, modifier: Modifier = Modifier) = Surface(
     onClick = onClick,
     modifier = modifier,
-    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.sm)),
+    shape = ClickableSurfaceDefaults.shape(skinControlShape()),
     colors = ClickableSurfaceDefaults.colors(
         containerColor = NuvioTheme.colors.BackgroundCard,
         contentColor = NuvioButtonColors.content,

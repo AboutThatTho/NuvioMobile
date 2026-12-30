@@ -21,5 +21,5 @@
     <string name="live_showing_it">משדר</string>
     <string name="live_maybe_showing">אולי</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_no_picker">לטלוויזיה הזו אין בורר קבצים. נסו ״בטלוויזיה הזו״.</string>
+    <string name="music_source_no_picker">למכשיר הזה אין בורר קבצים. נסו ״במכשיר הזה״.</string>
 </resources>

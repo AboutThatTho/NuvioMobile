@@ -39,9 +39,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
@@ -88,7 +88,6 @@ internal fun MusicHomeScreen(
     /** How many songs are liked, on this TV and in the account. */
     likedCount: Int = 0,
     onOpenLiked: () -> Unit = {},
-    likedFocus: FocusRequester = remember { FocusRequester() },
     onOpenPin: (MusicHomePin) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -128,7 +127,6 @@ internal fun MusicHomeScreen(
             onOpenAccountPlaylist = onOpenAccountPlaylist,
             likedCount = likedCount,
             onOpenLiked = onOpenLiked,
-            likedFocus = likedFocus,
             onOpenPin = onOpenPin,
             modifier = modifier
         )
@@ -168,7 +166,6 @@ private fun MusicHomeFeed(
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
     likedCount: Int,
     onOpenLiked: () -> Unit,
-    likedFocus: FocusRequester,
     onOpenPin: (MusicHomePin) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -237,8 +234,13 @@ private fun MusicHomeFeed(
         }.collect { if (it != null) firstRowPx = it }
     }
 
-    BoxWithConstraints(modifier.fillMaxSize()) {
-        val heroPx = with(density) { maxOf(constraints.maxHeight - firstRowPx - FEED_TOP.roundToPx() - FEED_BOTTOM.roundToPx(), HERO_MIN_HEIGHT.roundToPx()) }
+    val feedTopPx = with(density) { FEED_TOP.toPx() }
+    BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { hero.feedTop = it.positionInRoot().y + feedTopPx }) {
+        val tablet = com.nuvio.tv.mobile.rememberIsMobileView() && androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp >= 600
+        val heroPx = with(density) {
+            val left = maxOf(constraints.maxHeight - firstRowPx - FEED_TOP.roundToPx() - FEED_BOTTOM.roundToPx(), HERO_MIN_HEIGHT.roundToPx())
+            if (tablet) minOf(left, (constraints.maxHeight * TABLET_HERO).toInt()) else left // More than one row under it
+        }
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
@@ -349,7 +351,7 @@ private fun MusicHomeFeed(
                     }
                     MusicHomeRow.PLAYLISTS -> if (hasPlaylists) {
                         item(key = "curated-playlists") {
-                            MusicPlaylistsRow(likedCount, onOpenLiked, likedFocus, localPlaylists, onOpenLocalPlaylist, accountPlaylists, onOpenAccountPlaylist, spotifyPlaylists, onOpenSpotifyPlaylist)
+                            MusicPlaylistsRow(likedCount, onOpenLiked, localPlaylists, onOpenLocalPlaylist, accountPlaylists, onOpenAccountPlaylist, spotifyPlaylists, onOpenSpotifyPlaylist)
                         }
                     }
                 }
@@ -360,7 +362,7 @@ private fun MusicHomeFeed(
                         text = stringResource(R.string.music_gemini_generating),
                         color = MusicPalette.textSecondary,
                         fontSize = MusicType.Tiny,
-                        modifier = Modifier.padding(horizontal = 26.dp)
+                        modifier = Modifier.padding(horizontal = musicEdge())
                     )
                 }
             }
@@ -370,7 +372,7 @@ private fun MusicHomeFeed(
                         text = stringResource(R.string.music_home_building),
                         color = MusicPalette.textSecondary,
                         fontSize = MusicType.Tiny,
-                        modifier = Modifier.padding(horizontal = 26.dp)
+                        modifier = Modifier.padding(horizontal = musicEdge())
                     )
                 }
             }
@@ -382,7 +384,7 @@ private fun MusicHomeFeed(
                         fontSize = MusicType.Tiny,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = MusicType.LabelSpacing,
-                        modifier = Modifier.padding(horizontal = 26.dp, vertical = 2.dp)
+                        modifier = Modifier.padding(horizontal = musicEdge(), vertical = 2.dp)
                     )
                 }
             }
@@ -482,7 +484,6 @@ private fun MusicCuratedMixesRow(
 internal fun MusicPlaylistsRow(
     likedCount: Int,
     onOpenLiked: () -> Unit,
-    likedFocus: FocusRequester,
     playlists: List<StoredPlaylist>,
     onOpen: (StoredPlaylist) -> Unit,
     accountPlaylists: List<MusicAccountPlaylist>,
@@ -497,10 +498,10 @@ internal fun MusicPlaylistsRow(
             item(key = "liked") {
                 val name = stringResource(R.string.music_p2_liked_songs)
                 MusicCard(
-                    modifier = first.focusRequester(likedFocus),
+                    modifier = first,
                     item = ShelfItem(name, pluralStringResource(R.plurals.music_song_count, likedCount, likedCount), null, videoId = null, browseId = null),
                     picture = { size -> MusicCollectionCover(size, name, url = null, icon = Icons.Default.Favorite) },
-                    onHold = onOpenLiked,
+                    onHold = { com.nuvio.tv.launcher.PipWindow.swallowHeldOk(); onOpenLiked() },
                     onClick = onOpenLiked
                 )
             }
@@ -546,3 +547,6 @@ private fun Song.toCuratedShelfItem(): ShelfItem = ShelfItem(
     browseId = null,
     isVideo = isVideo
 )
+
+/** The most of an upright tablet the picture takes. */
+private const val TABLET_HERO = 0.45f

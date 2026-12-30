@@ -22,7 +22,7 @@
     <string name="discover_picks_words_sub">Written by your AI from the titles you rated. You can edit it. Ask and AI sorting both use it.</string>
     <string name="discover_picks_words_empty">Nothing yet. Write your own, or let your AI write it from the titles you rated.</string>
     <string name="discover_picks_words_edit">Edit</string>
-    <string name="discover_picks_words_write">Write it again</string>
+    <string name="discover_picks_words_write">Write It Again</string>
     <string name="discover_picks_words_writing">Writing…</string>
     <string name="discover_picks_words_remove">Remove</string>
     <string name="discover_picks_sort_title">Let AI sort my picks</string>

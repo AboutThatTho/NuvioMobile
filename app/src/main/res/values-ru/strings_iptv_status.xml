@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Срок действия кода истёк. Попробуйте ещё раз."</string>
     <string name="iptv_status_google_no_sign_in">"Google не вернул данные для входа. Попробуйте ещё раз."</string>
     <string name="iptv_status_drive_disconnected">"Отключено. Резервная копия остаётся на Google Диске."</string>
-    <string name="iptv_status_updated_other_tv">"Обновлено с другого вашего телевизора."</string>
+    <string name="iptv_status_updated_other_tv">"Обновлено с другого вашего устройства."</string>
     <string name="iptv_status_timed_out">"тайм-аут"</string>
     <string name="iptv_status_google_lookup_failed">"не удалось найти адрес Google"</string>
     <string name="iptv_status_secure_connection_refused">"защищённое соединение отклонено"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Слишком много попыток. Подождите минуту и попробуйте снова."</string>
     <string name="iptv_status_google_sign_in_failed">"Не удалось войти в Google (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Всё актуально."</string>
-    <string name="iptv_status_sync_deleted">"Сохранённые настройки прямого эфира удалены из облака. Этот телевизор сохраняет свои настройки."</string>
+    <string name="iptv_status_sync_deleted">"Сохранённые настройки прямого эфира удалены из облака. Это устройство сохраняет свои настройки."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Предыдущей копии пока нет."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Предыдущая копия восстановлена."</string>
     <string name="iptv_status_sync_saved_unreachable">"Не удалось связаться с сохранёнными настройками. Попробуйте ещё раз."</string>
@@ -42,15 +42,15 @@
     <string name="iptv_status_sync_restored">"Настройки прямого эфира восстановлены."</string>
     <string name="iptv_status_sync_saved">"Настройки прямого эфира сохранены."</string>
     <string name="iptv_status_sync_incomplete">"Не удалось завершить синхронизацию. Будет повторная попытка."</string>
-    <string name="iptv_status_sync_conflict">"Сохранённые настройки изменились на другом телевизоре. Попробуйте ещё раз."</string>
+    <string name="iptv_status_sync_conflict">"Сохранённые настройки изменились на другом устройстве. Попробуйте ещё раз."</string>
     <string name="iptv_status_sync_too_big">"Настройки прямого эфира слишком большие для сохранения в облаке."</string>
     <string name="iptv_status_sync_unreachable">"Не удалось связаться с синхронизацией. Будет повторная попытка."</string>
     <string name="iptv_setup_sync_heading">"Синхронизация настроек"</string>
     <string name="iptv_setup_sync_keep_question">"Сохранить настройки Nuvio на всех ваших устройствах?"</string>
     <string name="iptv_setup_sync_save">"Сохранить мои настройки"</string>
     <string name="iptv_setup_sync_not_now">"Не сейчас"</string>
-    <string name="iptv_setup_sync_saved_title">"У вас есть сохранённая настройка Nuvio"</string>
-    <string name="iptv_setup_sync_saved_body">"У этого устройства тоже есть своя настройка. «Объединить» сохраняет плейлисты и гиды из обеих. «Использовать сохранённую» заменяет то, что на этом устройстве."</string>
+    <string name="iptv_setup_sync_saved_title">Мы нашли сохранённую настройку</string>
+    <string name="iptv_setup_sync_saved_body">"Ваши настройки, плейлисты и гиды были сохранены с другого устройства или из прежней установки. У этого устройства тоже есть своя настройка. Выберите, что оставить."</string>
     <string name="iptv_setup_sync_combine">"Объединить обе"</string>
     <string name="iptv_setup_sync_use_saved">"Использовать сохранённую настройку"</string>
     <string name="iptv_live_notice_switched_backup">%1$s сейчас не работает. Переключено на %2$s с %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Ищу «%1$s» в Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Этого канала больше нет в этой группе, поэтому его нельзя переместить.</string>
     <string name="iptv_live_notice_not_restarted">Live TV закрылся, когда %1$s запускался в прошлый раз, поэтому он не был запущен снова. Выберите его, чтобы попробовать ещё раз.</string>
-    <string name="iptv_setup_sync_keep_body">"Сохраняются ваши плейлисты (вместе с логинами), телегиды, избранное, выбор в Спорте и Календаре и настройки Live TV, поэтому на каждом телевизоре, где вы вошли, всё одинаково. Телефон сохраняет свой вид. Изменить состав или выключить это можно в любое время: Настройки → Live TV → Синхронизация настроек."</string>
 </resources>

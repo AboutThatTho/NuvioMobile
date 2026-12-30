@@ -13,6 +13,7 @@ import io.mockk.spyk
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import retrofit2.Response
 
@@ -57,6 +58,16 @@ class TraktAuthServiceTest {
         coVerify(exactly = 2) { traktApi.refreshToken(any()) }
         coVerify(exactly = 0) { authSessionNoticeDataStore.markTraktReconnectRequired() }
         coVerify(exactly = 0) { traktAuthDataStore.clearAuth() }
+    }
+
+    @Test
+    fun `only an ended sign-in clears credentials`() {
+        assertTrue(traktSignInEnded(400, """{"error":"invalid_grant"}"""))
+        assertTrue(traktSignInEnded(401, """{"error":"invalid_grant"}"""))
+        assertFalse(traktSignInEnded(401, """{"error":"invalid_client"}"""))
+        assertFalse(traktSignInEnded(403, "<html>blocked</html>"))
+        assertFalse(traktSignInEnded(400, null))
+        assertFalse(traktSignInEnded(503, "invalid_grant"))
     }
 
     /** The build's Trakt client ID is unset in CI and local test runs, so the tests supply one. */

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Reservkanaler</string>
+    <string name="own_backups_hint">Lägg till egna eller ta bort en felaktig träff</string>
+    <string name="own_backups_add">Lägg till reservkanal</string>
+    <string name="own_backups_added">Tillagda av dig</string>
+    <string name="own_backups_automatic">Hittade efter namn</string>
+    <string name="own_backups_not_same">Inte samma kanal</string>
+    <string name="own_backups_remove">Välj för att ta bort den</string>
+    <string name="own_backups_wrong">Välj om det inte är samma kanal</string>
+    <string name="own_backups_restore">Välj för att använda den igen</string>
+    <string name="own_backups_search_hint">Kanalnamn, grupp eller spellista</string>
+    <string name="own_backups_looking">Söker efter de närmaste namnen…</string>
+    <string name="own_backups_none">Inga kanaler hittades</string>
+</resources>

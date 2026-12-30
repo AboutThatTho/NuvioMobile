@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Afspeelvolgorde"</string>
+    <string name="playback_order_short">"Volgorde"</string>
+    <string name="playback_order_setting_sub">"Bekijk een serie in een andere afleveringsvolgorde, zoals die van de dvd of het verhaal. Kies die met de knop Afspeelvolgorde op de pagina van de serie, als er meer dan één is."</string>
+    <string name="playback_order_original">"Oorspronkelijke volgorde"</string>
+    <string name="playback_order_air_date">"Oorspronkelijke uitzenddatum"</string>
+    <string name="playback_order_absolute">"Absolute volgorde"</string>
+    <string name="playback_order_dvd">"Dvd-volgorde"</string>
+    <string name="playback_order_digital">"Digitale volgorde"</string>
+    <string name="playback_order_story">"Volgorde van het verhaal"</string>
+    <string name="playback_order_production">"Productievolgorde"</string>
+    <string name="playback_order_tv">"Tv-volgorde"</string>
+    <string name="playback_order_original_note">"De gewone seizoenen"</string>
+    <string name="playback_order_air_date_note">"Zoals eerst uitgezonden"</string>
+    <string name="playback_order_absolute_note">"Eén lange lijst, zonder seizoenen"</string>
+    <string name="playback_order_dvd_note">"Zoals op de dvd’s"</string>
+    <string name="playback_order_digital_note">"Zoals op streamingdiensten"</string>
+    <string name="playback_order_story_note">"Gegroepeerd per verhaallijn"</string>
+    <string name="playback_order_production_note">"Zoals ze zijn gemaakt"</string>
+    <string name="playback_order_tv_note">"Zoals op tv uitgezonden"</string>
+    <string name="playback_order_shuffle_note">"Afleveringen in willekeurige volgorde"</string>
+</resources>

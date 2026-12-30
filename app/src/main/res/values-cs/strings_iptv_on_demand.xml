@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Ukládání do %1$s</string>
     <string name="iptv_od_saving_to_free">Ukládání do %1$s · volno %2$s</string>
     <string name="iptv_od_choose_dl_folder">Vybrat složku pro stahování</string>
-    <string name="iptv_od_no_downloads">Zatím nic staženo</string>
     <string name="iptv_od_no_downloads_folder">Vyberte složku pro stahování a pak stahujte filmy a díly z On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Zde se zobrazí filmy a díly stažené z On Demand.</string>
     <string name="iptv_od_more_waiting">Ve frontě: %1$d</string>
@@ -103,11 +102,11 @@
     <string name="iptv_od_dl_folder">Složka pro stahování</string>
     <string name="iptv_od_dl_folder_hint">Vyberte, kam ukládat nové filmy a díly.</string>
     <string name="iptv_od_choose_folder">Vybrat složku</string>
-    <string name="iptv_od_use_browse">Na této televizi použijte Procházet disky.</string>
-    <string name="iptv_od_no_picker">Tato televize nenabízí výběr složky.</string>
+    <string name="iptv_od_use_browse">Na tomto zařízení použijte Procházet disky.</string>
+    <string name="iptv_od_no_picker">Toto zařízení nenabízí výběr složky.</string>
     <string name="iptv_od_browse_drives">Procházet disky</string>
     <string name="iptv_od_browse_drives_hint">Interní úložiště, SD karta nebo USB disk</string>
-    <string name="iptv_od_no_file_settings">Tato televize neotevřela nastavení přístupu k souborům.</string>
+    <string name="iptv_od_no_file_settings">Toto zařízení neotevřelo nastavení přístupu k souborům.</string>
     <string name="iptv_od_err_choose_episode">Vyberte díl ke stažení.</string>
     <string name="iptv_od_err_episode_playlist">Vyberte díl z tohoto playlistu.</string>
     <string name="iptv_od_err_choose_folder">Nejprve vyberte složku pro stahování.</string>

@@ -164,7 +164,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
         LazyColumn(
             state = listState,
             // Fork: the notes under the last row can be scrolled into view.
-            modifier = Modifier.fillMaxWidth().weight(1f).scrollPastLastFocus(listState),
+            modifier = Modifier.fillMaxWidth().weight(1f).settingsScrollArrows(listState).scrollPastLastFocus(listState),
             contentPadding = PaddingValues(bottom = 56.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
@@ -197,7 +197,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         leadingIcon = Icons.Default.Add,
                         onClick = { choose(openVpn = true) }
                     )
-                    SettingsActionRow(
+                    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) SettingsActionRow(
                         title = stringResource(R.string.vpn_phone_add),
                         subtitle = stringResource(R.string.vpn_phone_add_detail),
                         leadingIcon = Icons.Default.PhoneAndroid,

@@ -234,11 +234,21 @@ internal fun PlayerRuntimeController.updateAudioControlAvailability(
     gainAudioProcessor.setGainDb(
         if (isAudioAmplificationAvailable) clampedDb else AUDIO_AMPLIFICATION_MIN_DB
     )
+    val isBluetooth = currentAudioOutputRoute?.isBluetooth == true ||
+        AudioOutputRouteDetector.isBluetoothMediaOutput(context)
+    val isAudioTranscodingAvailable =
+        _exoPlayer != null &&
+            !isUsingMpvEngine() &&
+            !isBluetooth &&
+            currentPlayerSettingsForReport.decoderPriority != 0
     _uiState.update { state ->
         state.copy(
             isAudioAmplificationAvailable = isAudioAmplificationAvailable,
             isCenterMixAvailable = isCenterMixAvailable,
-            isNightModeAvailable = _exoPlayer != null && !isUsingMpvEngine()
+            isNightModeAvailable = _exoPlayer != null && !isUsingMpvEngine(),
+            audioTranscodingMode = currentPlayerSettingsForReport.audioTranscodingMode,
+            isAudioTranscodingAvailable = isAudioTranscodingAvailable,
+            isEac3TranscodingAvailable = Eac3TranscodingSupport.available
         )
     }
 }

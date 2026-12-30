@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Datei auswählen</string>
     <string name="my_themes_web_wrong">Das ist keine Designdatei.</string>
     <string name="my_themes_web_make">Eigenes erstellen</string>
-    <string name="my_themes_web_make_about">Dein Fernseher ändert sich, sobald du auf „Zu Nuvio hinzufügen“ drückst. Drücke mit demselben Namen erneut, um es weiter zu ändern.</string>
+    <string name="my_themes_web_make_about">Dein Fernseher zeigt jede Änderung sofort. Drücke auf „Zu Nuvio hinzufügen“, um das Design zu behalten. Drücke mit demselben Namen erneut, um es weiter zu ändern.</string>
     <string name="my_themes_web_start">Ausgehen von</string>
     <string name="my_themes_web_name">Name des Designs</string>
     <string name="my_themes_web_maker">Erstellt von</string>

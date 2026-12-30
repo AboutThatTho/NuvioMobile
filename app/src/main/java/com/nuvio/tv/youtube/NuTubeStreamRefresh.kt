@@ -17,12 +17,21 @@ object NuTubeStreamRefresh {
         /** Drops the cached links for [videoId], so the next play looks the video up again. */
         fun forget(videoId: String)
 
+        /** Drops the kept answer with [videoId]'s SABR stream, not its plain streams. */
+        fun forgetSabr(videoId: String) {}
+
+        /** Starts looking up [videoId]'s plain streams, for a [lookup] to come. */
+        fun prepare(videoId: String) {}
+
         /** Looks [videoId] up again, after dropping its cached links. Null when nothing playable came back. */
         suspend fun refresh(videoId: String): YtPlayable?
 
-        /** Looks [videoId] up, using the cached links when they are still fresh. */
-        suspend fun lookup(videoId: String): Result<YtPlayable> =
+        /** Looks [videoId] up, using the cached links when they are still fresh. [plain] for a player that can't play SABR. */
+        suspend fun lookup(videoId: String, plain: Boolean): Result<YtPlayable> =
             refresh(videoId)?.let { Result.success(it) } ?: Result.failure(IllegalStateException("No stream for $videoId"))
+
+        /** The qualities [videoId] can be downloaded in, with new links. */
+        suspend fun downloadChoices(videoId: String): List<YtDownloadChoice> = emptyList()
     }
 
     /** How many times one video may be refreshed within [ATTEMPT_WINDOW_MS]. */
@@ -59,12 +68,12 @@ object NuTubeStreamRefresh {
         sources.forEach { it.forget(videoId) }
     }
 
-    /**
-     * Marks the client that served [videoId] as refused, without looking anything up. Music's
-     * background player does its own lookup, and skips refused clients like nuTube does.
-     */
-    fun refuseClientOf(videoId: String) {
-        lastClient[videoId]?.let { refusedClients += it }
+    /** Marks the client that served [videoId] as refused, without looking anything up. */
+    fun refuseClientOf(videoId: String) = refuse(clientFor(videoId))
+
+    /** Marks [clientName] as refused. Music's background player looks its tracks up itself, and skips refused clients like nuTube does. */
+    fun refuse(clientName: String?) {
+        if (!clientName.isNullOrBlank()) refusedClients += clientName
     }
 
     /**
@@ -87,13 +96,49 @@ object NuTubeStreamRefresh {
      */
     suspend fun refresh(videoId: String): YtPlayable? {
         refuseClientOf(videoId)
+        return lookAgain(videoId)
+    }
+
+    /**
+     * [videoId]'s SABR stream failed while the player still has some of it to play: its plain streams are looked up now, so
+     * [leaveSabr] finds them ready.
+     */
+    fun prepareToLeaveSabr(videoId: String) {
+        sources.lastOrNull()?.prepare(videoId)
+    }
+
+    /** [videoId]'s SABR stream failed: its plain streams, and for a while the plain streams of every video. */
+    suspend fun leaveSabr(videoId: String): YtPlayable? {
+        NuTubeSabr.turnOffForAWhile()
+        sources.forEach { it.forgetSabr(videoId) }
+        return lookup(videoId, plain = true)?.getOrNull()
+    }
+
+    private suspend fun lookAgain(videoId: String): YtPlayable? {
         forget(videoId)
         // The newest view model; every one skips the refused client, so any of them will do.
         return sources.lastOrNull()?.refresh(videoId)
     }
 
-    /** Looks [videoId] up through the newest view model, without marking any client refused. Null when none is open. */
-    suspend fun lookup(videoId: String): Result<YtPlayable>? = sources.lastOrNull()?.lookup(videoId)
+    /**
+     * Looks [videoId] up through the newest view model, without marking any client refused. Null when none is open.
+     * [plain] for a player that can't play SABR ([NuTubeSabr]).
+     */
+    suspend fun lookup(videoId: String, plain: Boolean): Result<YtPlayable>? = sources.lastOrNull()?.lookup(videoId, plain)
+
+    /** New download links for [videoId]; null when no view model is open or YouTube gave none. */
+    suspend fun downloadChoices(videoId: String): List<YtDownloadChoice>? {
+        val source = sources.lastOrNull() ?: return null
+        forget(videoId)
+        return try {
+            source.downloadChoices(videoId)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            android.util.Log.w("NuTubeStreamRefresh", "no new download links for $videoId", e)
+            null
+        }
+    }
 
     /** The line added under a nuTube playback error, naming the client, so a screenshot says which one failed. */
     fun errorDetail(videoId: String): String? = clientFor(videoId)?.let { "nuTube client: $it" }

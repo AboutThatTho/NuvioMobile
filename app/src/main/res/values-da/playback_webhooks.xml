@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">Webhooks for afspilning</string>
     <string name="webhook_summary">Send afspilningshændelser til Home Assistant eller en anden automatiseringstjeneste.</string>
-    <string name="webhook_local">Kun på dette tv. Gælder alle profiler. Brug en betroet adresse.</string>
+    <string name="webhook_local">Kun på denne enhed. Gælder alle profiler. Brug en betroet adresse.</string>
     <string name="webhook_enable">Send afspilningshændelser</string>
     <string name="webhook_privacy">Deler titler, afspilningstider og oplysninger om udvalgte kapitler. Ryd URL\'en for at afbryde.</string>
     <string name="webhook_url">Webhook-URL</string>
     <string name="webhook_prompt">Indtast din private webhook-URL</string>
-    <string name="webhook_configured">Gemt på dette tv. Vælg for at erstatte eller rydde.</string>
+    <string name="webhook_configured">Gemt på denne enhed. Vælg for at erstatte eller rydde.</string>
     <string name="webhook_invalid">Brug HTTPS eller en lokal HTTP-adresse som http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">Film</string>
     <string name="webhook_episodes">Serieafsnit</string>

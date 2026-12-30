@@ -2,12 +2,12 @@
 <resources>
     <string name="webhook_title">प्लेबैक वेबहुक</string>
     <string name="webhook_summary">प्लेबैक इवेंट Home Assistant या किसी अन्य ऑटोमेशन सेवा को भेजें।</string>
-    <string name="webhook_local">केवल इस टीवी पर। सभी प्रोफ़ाइल पर लागू। भरोसेमंद पता इस्तेमाल करें।</string>
+    <string name="webhook_local">केवल इस डिवाइस पर। सभी प्रोफ़ाइल पर लागू। भरोसेमंद पता इस्तेमाल करें।</string>
     <string name="webhook_enable">प्लेबैक इवेंट भेजें</string>
     <string name="webhook_privacy">शीर्षक, प्लेबैक समय और कुछ अध्याय जानकारी साझा करता है। डिस्कनेक्ट करने के लिए URL हटाएँ।</string>
     <string name="webhook_url">वेबहुक URL</string>
     <string name="webhook_prompt">अपना निजी वेबहुक URL डालें</string>
-    <string name="webhook_configured">इस टीवी पर सहेजा गया। बदलने या हटाने के लिए चुनें।</string>
+    <string name="webhook_configured">इस डिवाइस पर सहेजा गया। बदलने या हटाने के लिए चुनें।</string>
     <string name="webhook_invalid">HTTPS या कोई लोकल HTTP पता इस्तेमाल करें, जैसे http://homeassistant.local:8123/api/webhook/…</string>
     <string name="webhook_movies">फ़िल्में</string>
     <string name="webhook_episodes">सीरीज़ के एपिसोड</string>

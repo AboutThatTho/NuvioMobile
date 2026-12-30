@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"Acak"</string>
     <string name="music_p2_stop">"Berhenti"</string>
     <string name="music_p2_this_device">"Perangkat ini"</string>
-    <string name="music_p2_up_next">"Berikutnya"</string>
     <string name="music_p2_waiting_for_approval">"Menunggu persetujuan…"</string>
     <string name="music_p2_downloading_pct">"Mengunduh · %1$d%%"</string>
     <string name="music_p2_connected_as">"Terhubung sebagai %1$s"</string>
@@ -41,10 +40,8 @@
     <string name="music_gemini_cancel">"Batal"</string>
     <string name="music_gemini_playlists">"Playlist"</string>
     <string name="music_integrations_connected_to">"Terhubung ke %1$s"</string>
-    <string name="music_integrations_playlist_link">"Tautan playlist"</string>
     <string name="music_integrations_username">"Nama pengguna"</string>
     <string name="music_integrations_password">"Kata sandi"</string>
-    <string name="music_integrations_importing">"Mengimpor…"</string>
     <string name="music_party_step_add">"Tambah"</string>
     <string name="music_party_skip">"Lewati"</string>
     <string name="music_done">"Selesai"</string>
@@ -109,7 +106,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"Sumber musik"</string>
-    <string name="music_integrations_spotify">"Playlist Spotify"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"Masuk"</string>
     <string name="music_account_sign_out">"Keluar"</string>
@@ -147,7 +143,6 @@
     <string name="music_p2_download_rest">"Unduh sisanya"</string>
     <string name="music_p2_download_this_track">"Unduh lagu ini"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_exit_canvas">"Keluar dari Canvas"</string>
     <string name="music_p2_featured">"Unggulan"</string>
     <string name="music_p2_finding_the_tv_s_network">"Mencari alamat jaringan TV…"</string>
     <string name="music_p2_google_drive_connected">"Google Drive terhubung"</string>
@@ -186,7 +181,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Colokkan drive USB berisi file audio, lalu tekan Pindai."</string>
     <string name="music_p2_preparing">"Menyiapkan…"</string>
     <string name="music_p2_previous">"Sebelumnya"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_radio">"Mulai Radio Lagu"</string>
     <string name="music_p2_refresh_youtube_music">"Segarkan YouTube Music"</string>
     <string name="music_p2_refreshing">"Menyegarkan..."</string>
     <string name="music_p2_repeat_all">"Ulangi semua"</string>
@@ -267,18 +262,16 @@
     <string name="music_integrations_setup_webdav">"Siapkan WebDAV"</string>
     <string name="music_integrations_add_source">"Tambah sumber"</string>
     <string name="music_integrations_lastfm_username">"Nama pengguna Last.fm"</string>
-    <string name="music_integrations_or_import">"Atau impor playlist publik"</string>
     <string name="music_integrations_close">"Tutup integrasi"</string>
     <string name="music_integrations_addons_help">"Tambahkan addon bergaya BitChord untuk mencari katalognya."</string>
-    <string name="music_integrations_spotify_sign_in_help">"TV membuka halaman masuk Spotify yang asli. Cookie sesi tetap terenkripsi di TV ini."</string>
+    <string name="music_integrations_spotify_sign_in_help">"Kamu masuk di halaman Spotify sendiri. Nuvio tidak pernah melihat kata sandimu."</string>
+    <string name="music_spotify_synced">"Playlist: %1$d · Lagu yang Disukai: %2$d"</string>
+    <string name="music_spotify_both_ways">"Lagu yang kamu sukai atau batal sukai di Nuvio juga berubah di Spotify, dan sebaliknya."</string>
     <string name="music_integrations_link_navidrome">"Tautkan Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Masuk dengan akun Last.fm Anda untuk scrobbling."</string>
     <string name="music_integrations_relink">"Tautkan ulang"</string>
-    <string name="music_integrations_import_playlist">"Impor playlist"</string>
-    <string name="music_integrations_paste_spotify_link">"Tempel dulu tautan playlist Spotify."</string>
     <string name="music_integrations_lastfm_password">"Kata sandi Last.fm"</string>
     <string name="music_integrations_webdav_help">"Putar folder musik dari server Anda sendiri."</string>
-    <string name="music_integrations_import_failed">"Playlist tidak dapat diimpor."</string>
     <string name="music_integrations_navidrome_help">"Tautkan server musik Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Masuk"</string>
     <string name="music_integrations_turn_scrobbling_on">"Aktifkan scrobbling"</string>
@@ -289,7 +282,7 @@
     <string name="music_integrations_open_navidrome">"Buka Navidrome"</string>
     <string name="music_integrations_open_webdav">"Buka WebDAV"</string>
     <string name="music_link_with_phone">"Tautkan dengan ponsel"</string>
-    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, impor playlist, dan server Anda sendiri."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm, ListenBrainz, impor playlist, dan server Anda sendiri."</string>
     <string name="music_settings_detail_radio">"Memulai campuran radio saat antrean habis."</string>
     <string name="music_settings_detail_skip_silence">"Melewati bagian hening yang panjang dalam lagu."</string>
     <string name="music_account_scan_or_go">"Pindai kode dengan ponsel, atau buka %1$s lalu masukkan:"</string>
@@ -411,6 +404,7 @@
     <string name="music_spotify_cursor_off_hint">"Kursor nonaktif. Tekan Kembali atau Batal."</string>
     <string name="music_spotify_dpad_hint">"D-pad menggerakkan kursor · OK mengklik · Kembali menyembunyikan"</string>
     <string name="music_spotify_waiting">"Menunggu masuk Spotify."</string>
+    <string name="music_spotify_not_google">"Masuk dengan Google tidak bisa di sini. Gunakan email Spotify Anda."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Unduh semua (.zip)"</string>
     <string name="music_share_footer">"Hanya perangkat di jaringan ini yang bisa membuka halaman ini. Hentikan berbagi dari TV untuk menutupnya."</string>
@@ -438,9 +432,6 @@
     <string name="music_integrations_signed_out">"Sudah keluar dari Last.fm."</string>
     <string name="music_integrations_signed_in_scrobbling">"Masuk sebagai %1$s. Scrobbling aktif."</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm menolak proses masuk."</string>
-    <string name="music_integrations_reading_playlist">"Membaca playlist…"</string>
-    <string name="music_integrations_matched_tracks">"%1$d dari %2$d lagu dicocokkan…"</string>
-    <string name="music_integrations_imported_tracks">"%1$d dari %2$d lagu diimpor ke “%3$s”."</string>
     <string name="music_search_no_match">"Tidak ada yang cocok dengan “%1$s”. Coba ejaan lain."</string>
     <string name="music_search_top_result">"HASIL TERATAS"</string>
     <string name="music_local_open_phone">"Di ponsel, buka %1$s"</string>
@@ -491,7 +482,6 @@
     <string name="music_navidrome_playlist_failed">"Tidak dapat memuat playlist itu."</string>
     <string name="music_navidrome_connect_failed">"Tidak dapat terhubung."</string>
     <string name="music_youtube_music_busy">"YouTube Music sibuk; menunggu 20 detik."</string>
-    <string name="music_youtube_music_limited">"YouTube Music sementara membatasi permintaan. Tunggu beberapa menit lalu sinkronkan lagi. Lagu yang sudah ditambahkan aman."</string>
     <string name="music_optional">"opsional"</string>
     <string name="music_err_addon_manifest">Manifes addon tidak dapat dibaca.</string>
     <string name="music_err_addon_url">Itu bukan URL addon yang valid.</string>

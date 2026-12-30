@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"Tento stream není dostupný. Zkuste jiný kanál."</string>
     <string name="iptv_multiview_error_provider_trouble">"Poskytovatel má potíže. Zkuste to později."</string>
     <string name="iptv_multiview_error_provider_failed">"Poskytovateli se nepodařilo stream otevřít. Zkuste to znovu."</string>
-    <string name="iptv_multiview_error_decode">"Tato TV nedokáže dekódovat tento stream spolu s ostatními. Odeberte panel nebo vyberte jiný kanál."</string>
+    <string name="iptv_multiview_error_decode">"Toto zařízení nedokáže dekódovat tento stream spolu s ostatními. Odeberte panel nebo vyberte jiný kanál."</string>
     <string name="iptv_multiview_error_drm">"Tento chráněný kanál se nepodařilo odemknout. Zkuste jiný kanál."</string>
     <string name="iptv_multiview_error_unreachable">"Stream není dosažitelný. Zkontrolujte připojení nebo to zkuste znovu."</string>
     <string name="iptv_multiview_error_failed">"Tento stream nelze přehrát. Zkuste to znovu nebo vyberte jiný kanál."</string>
     <string name="iptv_multiview_error_lost">"Spojení se streamem se přerušilo. Zkuste to znovu nebo vyberte jiný kanál."</string>
-    <string name="iptv_multiview_error_start">"Této TV se nepodařilo stream spustit. Zkuste jiný kanál."</string>
+    <string name="iptv_multiview_error_start">"Tomuto zařízení se nepodařilo stream spustit. Zkuste jiný kanál."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_playlist">"Playlist"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>

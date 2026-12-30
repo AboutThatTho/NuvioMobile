@@ -8,7 +8,11 @@ package com.nuvio.tv.music.spotifyweb
 
 import com.music.bitchord.data.Http
 import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -45,15 +49,30 @@ internal data class SpotifyTrack(
 /** One answer: what was kept of it, how many there are in all, and how many this page held. */
 internal class SpotifyPage<T>(val items: List<T>, val total: Int, val read: Int)
 
-/** Reads the signed-in listener's playlists and Liked Songs the way Spotify's web player does. */
+/** Reads and changes the signed-in listener's library the way Spotify's web player does. */
 internal class SpotifyLibrary(private val token: SpotifyToken) {
     /** Every playlist, those in folders too. Liked Songs isn't one of them. */
     suspend fun playlists(): List<SpotifyPlaylist> = allPages { offset -> parsePlaylists(ask(Query.LIBRARY, libraryVariables(offset))) }
 
     /** Every track of a playlist, or of Liked Songs ([SPOTIFY_LIKED]); [onPage] gets those read so far. */
     suspend fun tracks(playlistId: String, onPage: suspend (List<SpotifyTrack>) -> Unit): List<SpotifyTrack> = allPages(onPage) { offset ->
-        if (playlistId == SPOTIFY_LIKED) parseLiked(ask(Query.LIKED, buildJsonObject { put("offset", offset); put("limit", 100) }))
+        if (playlistId == SPOTIFY_LIKED) likedPage(offset)
         else parseTracks(ask(Query.PLAYLIST, playlistVariables(playlistId, offset)))
+    }
+
+    /** All of Liked Songs, newest first. Fails when Spotify gave only a part of them: the rest would look unliked. */
+    suspend fun liked(): List<SpotifyTrack> = allPages(orFail = failed(Query.LIKED), page = ::likedPage)
+
+    private suspend fun likedPage(offset: Int) = parseLiked(ask(Query.LIKED, buildJsonObject { put("offset", offset); put("limit", 100) }))
+
+    /** The songs Spotify finds for [words]. */
+    suspend fun search(words: String): List<SpotifyTrack> = parseSearch(ask(Query.SEARCH, searchVariables(words)))
+
+    /** Puts the tracks [ids] in Liked Songs, or takes them out. */
+    suspend fun setLiked(ids: List<String>, liked: Boolean) {
+        val query = if (liked) Query.LIKE else Query.UNLIKE
+        val answer = ask(query, buildJsonObject { putJsonArray("libraryItemUris") { ids.forEach { add("spotify:track:$it") } } })
+        check(changedLibrary(answer)) { failed(query) }
     }
 
     suspend fun accountName(): String? =
@@ -64,7 +83,7 @@ internal class SpotifyLibrary(private val token: SpotifyToken) {
         return try {
             spotifyQuery(query, variables, headers)
         } catch (_: SignInRefused) { // The token ended early: once more with a new one.
-            token.invalidate()
+            token.invalidate(headers)
             spotifyQuery(query, variables, token.headers() ?: throw IllegalStateException(EXPIRED))
         } catch (e: QueryMoved) {
             // Spotify's web player was updated and its queries have new ids: read them from the player itself.
@@ -88,28 +107,41 @@ internal class SpotifyLibrary(private val token: SpotifyToken) {
     }
 }
 
-/** The web player's queries, with the ids BitChord Desktop Revived had on 2026-12-23. */
+/**
+ * The web player's queries, with the ids BitChord Desktop Revived had on 2026-12-23. Searching and changing the library are
+ * as Spotifly (https://github.com/ralph/Spotifly, MIT) had them until 2026-12-21.
+ */
 internal enum class Query(val operation: String, val id: String) {
     LIBRARY("libraryV3", "973e511ca44261fda7eebac8b653155e7caee3675abb4fb110cc1b8c78b091c3"),
     PLAYLIST("fetchPlaylist", "346811f856fb0b7e4f6c59f8ebea78dd081c6e2fb01b77c954b26259d5fc6763"),
     LIKED("fetchLibraryTracks", "087278b20b743578a6262c2b0b4bcd20d879c503cc359a2285baf083ef944240"),
-    PROFILE("profileAttributes", "08ffb4730af3746e04a8301396f20875dbbce10c75243803091a9274eacc8ac0")
+    PROFILE("profileAttributes", "08ffb4730af3746e04a8301396f20875dbbce10c75243803091a9274eacc8ac0"),
+    SEARCH("searchTracks", "b02683192a98dde7966b5e6655a79eeb62713eab703eda9902c932818dd52751"),
+    LIKE("addToLibrary", "896ebcb47815681340860d121cb5d494e157e2a78d3950385cd54e0393c67148"),
+    UNLIKE("removeFromLibrary", "896ebcb47815681340860d121cb5d494e157e2a78d3950385cd54e0393c67148")
 }
 
+private fun failed(query: Query) = "Spotify's ${query.operation} query failed."
+
 private class SignInRefused : IllegalStateException(SpotifyLibrary.EXPIRED)
-private class QueryMoved(operation: String) : IllegalStateException("Spotify's $operation query failed.")
+internal class TooManyRequests(val waitSeconds: Long?) : IllegalStateException("Spotify returned HTTP 429.")
+private class QueryMoved(query: Query) : IllegalStateException(failed(query))
 
 /** Newer ids than [Query]'s own, once they had to be looked up. */
 private val queryIds = ConcurrentHashMap<Query, String>()
 private val json = Json { ignoreUnknownKeys = true; isLenient = true }
+private const val PAGES_AT_ONCE = 4
+/** How often a request is made again when it was too much at once, and the longest wait for that. */
+private const val RETRIES = 3
+private const val LONGEST_WAIT_S = 30L
 private const val QUERY_URL = "https://api-partner.spotify.com/pathfinder/v2/query"
 
 internal fun queryIdsIn(script: String): Map<Query, String> = Query.entries.mapNotNull { query ->
-    Regex("\"${query.operation}\",\"query\",\"([0-9a-f]{64})\"").find(script)?.let { query to it.groupValues[1] }
+    Regex("\"${query.operation}\",\"(?:query|mutation)\",\"([0-9a-f]{64})\"").find(script)?.let { query to it.groupValues[1] }
 }.toMap()
 
 /** Asks the service behind Spotify's web player. [headers] carry the token. */
-internal suspend fun spotifyQuery(query: Query, variables: JsonObject, headers: Map<String, String>): JsonObject = withContext(Dispatchers.IO) {
+internal suspend fun spotifyQuery(query: Query, variables: JsonObject, headers: Map<String, String>): JsonObject = patiently { withContext(Dispatchers.IO) {
     val body = buildJsonObject {
         put("variables", variables)
         put("operationName", query.operation)
@@ -127,27 +159,62 @@ internal suspend fun spotifyQuery(query: Query, variables: JsonObject, headers: 
     Http.client.newCall(request).execute().use { response ->
         val text = response.body?.string().orEmpty()
         when {
-            "PersistedQueryNotFound" in text -> throw QueryMoved(query.operation)
+            "PersistedQueryNotFound" in text -> throw QueryMoved(query)
             response.code == 401 -> throw SignInRefused()
+            response.code == 429 -> throw TooManyRequests(response.header("Retry-After")?.toLongOrNull())
             !response.isSuccessful -> throw IllegalStateException("Spotify returned HTTP ${response.code}.")
         }
         val root = json.parseToJsonElement(text).jsonObject
-        if (root["data"] !is JsonObject) throw IllegalStateException("Spotify's ${query.operation} query failed.")
+        if (root["data"] !is JsonObject) throw IllegalStateException(failed(query))
         root
     }
+} }
+
+/** Runs [ask], and again after the wait Spotify asks for when it was too much at once. */
+internal suspend fun <T> patiently(ask: suspend () -> T): T {
+    repeat(RETRIES) { before ->
+        try {
+            return ask()
+        } catch (e: TooManyRequests) {
+            val wait = e.waitSeconds ?: (2L shl before)
+            if (wait > LONGEST_WAIT_S) throw e
+            delay(wait * 1000)
+        }
+    }
+    return ask()
 }
 
-/** [page] after page, from [start] on, until all are read. */
-internal suspend fun <T> allPages(onPage: suspend (List<T>) -> Unit = {}, start: Int = 0, page: suspend (Int) -> SpotifyPage<T>): List<T> {
+/**
+ * Every page, in order. The first says how many there are; the others are asked for [PAGES_AT_ONCE] at a time, as a long
+ * library is dozens of them. [onPage] gets everything read so far. When Spotify gives only a part, that is all there is, or
+ * it fails with the words [orFail].
+ */
+internal suspend fun <T> allPages(onPage: suspend (List<T>) -> Unit = {}, orFail: String? = null, page: suspend (Int) -> SpotifyPage<T>): List<T> = coroutineScope {
     val all = ArrayList<T>()
-    var offset = start
+    var next = page(0)
+    val size = next.read
+    var offset = 0
+    val coming = ArrayDeque<Pair<Int, Deferred<SpotifyPage<T>>>>()
     while (true) {
-        val next = page(offset)
         all += next.items
         offset += next.read
         onPage(all.toList())
-        if (next.read == 0 || offset >= next.total) return all
+        if (next.read == 0 || offset >= next.total) break
+        // A page came back shorter than the others: the ones asked for don't follow on it.
+        if (coming.isNotEmpty() && coming.first().first != offset) {
+            coming.forEach { it.second.cancel() }
+            coming.clear()
+        }
+        while (coming.size < PAGES_AT_ONCE) {
+            val from = (coming.lastOrNull()?.first?.plus(size)) ?: offset
+            if (from >= next.total) break
+            coming += from to async { page(from) }
+        }
+        next = coming.removeFirst().second.await()
     }
+    coming.forEach { it.second.cancel() }
+    check(orFail == null || offset >= next.total) { orFail.orEmpty() }
+    all
 }
 
 private fun libraryVariables(offset: Int) = buildJsonObject {
@@ -163,12 +230,34 @@ private fun libraryVariables(offset: Int) = buildJsonObject {
     put("includeFoldersWhenFlattening", false)
 }
 
-internal fun playlistVariables(playlistId: String, offset: Int) = buildJsonObject {
+private fun playlistVariables(playlistId: String, offset: Int) = buildJsonObject {
     put("uri", "spotify:playlist:$playlistId")
     put("offset", offset)
     put("limit", 100)
     put("enableWatchFeedEntrypoint", false)
 }
+
+private fun searchVariables(words: String) = buildJsonObject {
+    put("searchTerm", words)
+    put("offset", 0)
+    put("limit", 10)
+    put("numberOfTopResults", 10)
+    put("includePreReleases", true)
+    put("includeArtistHasConcertsField", false)
+    put("includeAudiobooks", true)
+    put("includeAuthors", true)
+    put("includeEpisodeContentRatingsV2", false)
+}
+
+internal fun parseSearch(root: JsonObject): List<SpotifyTrack> {
+    val tracks = root.at("data", "searchV2", "tracksV2") ?: throw IllegalStateException(failed(Query.SEARCH))
+    return tracks.page { entry -> entry.at("item")?.let(::track) }.items
+}
+
+/** Whether Spotify changed the library: it answers a refusal like a success, only by another name. */
+internal fun changedLibrary(root: JsonObject): Boolean =
+    root.at("data", "addLibraryItems")?.text("__typename") == "AddLibraryItemsResponse" ||
+        root.at("data", "removeLibraryItems")?.text("__typename") == "RemoveLibraryItemsResponse"
 
 internal fun parsePlaylists(root: JsonObject): SpotifyPage<SpotifyPlaylist> {
     val library = root.at("data", "me", "libraryV3") ?: throw IllegalStateException("Spotify's libraryV3 query failed.")

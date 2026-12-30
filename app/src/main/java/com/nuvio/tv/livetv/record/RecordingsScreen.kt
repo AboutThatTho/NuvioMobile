@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.map
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
@@ -76,6 +77,8 @@ fun RecordingsScreen(
     viewModel: RecordingsViewModel = hiltViewModel()
 ) {
     val recordings by viewModel.recordings.collectAsStateWithLifecycle()
+    val lockedCount by viewModel.lockedCount.collectAsStateWithLifecycle()
+    var askPin by remember { mutableStateOf(false) }
     val schedules by viewModel.schedules.collectAsStateWithLifecycle()
     val seriesRules by viewModel.series.collectAsStateWithLifecycle()
     val keywordRuleIds = remember(seriesRules) { seriesRules.filter { it.matchKeyword }.map { it.id }.toSet() }
@@ -124,6 +127,7 @@ fun RecordingsScreen(
     var menuFor by remember { mutableStateOf<LiveTvRecording?>(null) }
     var renameFor by remember { mutableStateOf<LiveTvRecording?>(null) }
     LaunchedEffect(Unit) { viewModel.refreshRecordingTitles() }
+    LaunchedEffect(lifecycleOwner) { lifecycleOwner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { viewModel.keepLibraryFresh() } }
     // Fix match: the show's name, and whether it's surely a show (null = don't know).
     var fixMatchFor by remember { mutableStateOf<Pair<String, Boolean?>?>(null) }
     var confirmDelete by remember { mutableStateOf<LiveTvRecording?>(null) }
@@ -264,6 +268,17 @@ fun RecordingsScreen(
                 stringResource(R.string.iptv_place_free, sizeLabel(storage.freeBytes)), Modifier.padding(top = 6.dp, start = 2.dp), size = 13, color = com.nuvio.tv.livetv.mui.Mui.Dim
             )
             Spacer(Modifier.height(if (upright) 10.dp else 18.dp))
+            if (lockedCount > 0 && com.nuvio.tv.livetv.parental.ParentalControls.enabled(liveSettings)) {
+                PillButton(
+                    androidx.compose.ui.res.stringResource(R.string.iptv_guide_locked) + " ($lockedCount) · " +
+                        androidx.compose.ui.res.stringResource(R.string.profile_pin_unlock_action),
+                    primary = false,
+                    onFocus = {},
+                    onClick = { askPin = true },
+                    onMenu = { askPin = true }
+                )
+                Spacer(Modifier.height(16.dp))
+            }
             if (recordings.isEmpty() && schedules.isEmpty() && seriesRules.isEmpty() && repeatRules.isEmpty()) {
                 com.nuvio.tv.ui.components.NuvioMessage(
                     stringResource(R.string.iptv_recordings_no_recordings_yet),
@@ -765,6 +780,19 @@ fun RecordingsScreen(
                 recContext.getString(R.string.iptv_recui_delete_all) to { confirmDeleteShow = null; show.episodes.forEach { viewModel.delete(it) } }
             ),
             onDismiss = { confirmDeleteShow = null }
+        )
+    }
+    if (askPin) {
+        var wrongPins by remember { mutableStateOf(0) }
+        val pageName = androidx.compose.ui.res.stringResource(R.string.home_rows_recordings_title)
+        com.nuvio.tv.livetv.mui.MuiPinDialog(
+            title = androidx.compose.ui.res.stringResource(R.string.iptv_guide_pin_locked_title, pageName),
+            confirmLabel = androidx.compose.ui.res.stringResource(R.string.profile_pin_unlock_action),
+            wrongCount = wrongPins,
+            onDone = { pin ->
+                if (com.nuvio.tv.livetv.parental.ParentalControls.unlockRecordings(pin, liveSettings)) askPin = false else wrongPins++
+            },
+            onClose = { askPin = false },
         )
     }
     if (pickingChannel) ManualRecordingChannelPicker(

@@ -29,6 +29,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 import com.nuvio.tv.livetv.data.catchupLinkForms
+import com.nuvio.tv.livetv.data.playlistAccountKey
+import kotlinx.coroutines.flow.first
 import com.nuvio.tv.livetv.data.forgetLearnedCatchupHlsOnce
 import com.nuvio.tv.livetv.data.setCatchupLinkForm
 import com.nuvio.tv.livetv.data.setChannelAudio
@@ -63,6 +65,18 @@ class LiveTvPlayerHooks @Inject constructor(
 
     @Volatile private var backupIndex: BackupIndex? = null
 
+    /** Your own backup picks and wrong matches, and the locks they have to respect. */
+    @Volatile internal var ownBackups = com.nuvio.tv.livetv.model.OwnBackups()
+    @Volatile private var lockedGroups: Set<String> = emptySet()
+    @Volatile private var settingsNow = com.nuvio.tv.livetv.model.LiveTvSettings()
+
+    /** [automatic] (the copies found by name) with your own picks in front and the wrong matches left out. */
+    internal fun withOwnBackups(ch: LiveChannel, automatic: List<LiveChannel>): List<LiveChannel> =
+        ownBackups.apply(ch.key, automatic) { key ->
+            channelStore.displayedChannel(key)
+                ?.takeIf { !com.nuvio.tv.livetv.parental.ParentalControls.isLocked(it.groupId, it.group, settingsNow, lockedGroups) }
+        }
+
     internal fun backupCandidates(channelName: String): List<LiveChannel> {
         val index = backupIndex?.takeIf { it.source === repository.guideChannels.value } ?: return emptyList()
         val name = backupName(channelName)
@@ -72,7 +86,7 @@ class LiveTvPlayerHooks @Inject constructor(
     }
 
     /** Playlist id -> the kind of catch-up link that last worked there (this session only). */
-    val catchupForms = java.util.concurrent.ConcurrentHashMap<String, String>()
+    val catchupForms: java.util.concurrent.ConcurrentMap<String, String> = java.util.concurrent.ConcurrentHashMap()
 
     private val playlistNoHls: StateFlow<Map<String, Long>> = prefs.playlists
         .map { l -> l.associate { it.id to it.catchupNoHlsSince } }
@@ -153,6 +167,7 @@ class LiveTvPlayerHooks @Inject constructor(
         playback.onAudioChosen = { key, audio -> scope.launch { prefs.setChannelAudio(key, audio) } }
         // Same for captions: on or off, as you left them on that channel.
         playback.onCaptionsChosen = { key, captions -> scope.launch { prefs.setChannelCaptions(key, captions) } }
+        playback.onCaptionsRemembered = { on -> scope.launch { prefs.updateSettings { it.copy(captionsByDefault = on) } } }
         // A provider whose catch-up only works as TS: ask for TS for a day (saves a failed HLS
         // try, about a second, on every replay), then try HLS again. Only after HLS failed on two
         // different shows: one failure (a hiccup, the provider turning away a second connection
@@ -220,9 +235,22 @@ class LiveTvPlayerHooks @Inject constructor(
                 backupIndex = index
             }
         }
-        scope.launch { prefs.userState.collect { playback.channelAudio = it.channelAudio; playback.channelCaptions = it.channelCaptions } }
+        ChannelAhead.room = { channel, playing ->
+            val lists = prefs.playlists.first()
+            val account = lists.firstOrNull { it.id == channel.sourceId }
+            val key = account?.playlistAccountKey()
+            val usage = account?.let { repository.readPlaylistConnectionUsage(it) }
+            // The provider may not have counted the channel being watched yet: count it anyway.
+            val watched = if (lists.firstOrNull { it.id == playing.sourceId }?.playlistAccountKey() == key) 1 else 0
+            // A plain link has no login to ask with: the number chosen in Settings is what there is.
+            if (key == null) channel.sourceId?.let { ChannelAhead.Room(it, ChannelAhead.howMany) }
+            else if (usage == null) null
+            else ChannelAhead.Room(key, usage.maxConnections - maxOf(watched, usage.activeConnections))
+        }
+        scope.launch { prefs.userState.collect { ownBackups = it.ownBackups; lockedGroups = it.lockedGroups; playback.channelAudio = it.channelAudio; playback.channelCaptions = it.channelCaptions } }
         scope.launch {
             prefs.settings.collect {
+                settingsNow = it
                 playback.autoReconnect = it.autoReconnect
                 playback.catchupCache = it.catchupCache
                 playback.audioPassthrough = it.audioPassthrough
@@ -231,8 +259,11 @@ class LiveTvPlayerHooks @Inject constructor(
                 playback.timeshiftEnabled = it.timeshiftEnabled
                 playback.timeshiftMinutes = it.timeshiftMinutes
                 playback.rewindAlways = it.timeshiftEnabled && it.rewindAlways
+                ChannelAhead.howMany = it.channelsAhead
+                if (it.channelsAhead == 0) ChannelAhead.letGo()
                 playback.setBufferStorage(it.recordingStorage)
                 playback.captionsByDefault = it.captionsByDefault
+                playback.replaySpeed = it.replaySpeedPercent / 100f
             }
         }
     }
@@ -254,7 +285,8 @@ internal class BackupIndex(val source: List<LiveChannel>) {
         val name = source[position].name
         // For plain ASCII labels the normalized key is lowercase with spaces removed.
         // Compute its String hash directly, without creating two strings per channel.
-        val hash = if (plainStationLabel(name)) {
+        // A number in front may be the provider's channel number, which the full way leaves out.
+        val hash = if (plainStationLabel(name) && name[0] !in '0'..'9') {
             if (name.length < 2) return
             var value = 0
             for (c in name) if (c != ' ') value = 31 * value + c.lowercaseChar().code

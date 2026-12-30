@@ -857,7 +857,6 @@
     <string name="layout_modern_sidebar">Barra laterale Moderna</string>
     <string name="layout_modern_sidebar_sub">Abilita la navigazione con barra laterale fluttuante.</string>
     <string name="layout_modern_sidebar_blur">Sfocatura barra laterale Moderna</string>
-    <string name="layout_modern_sidebar_blur_sub">Attiva/disattiva l\'effetto sfocatura per le superfici della barra laterale moderna.</string>
     <string name="layout_fullscreen_hero_backdrop">Sfondo Hero a schermo intero</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Espandi lo sfondo hero per riempire tutto lo schermo.</string>
     <string name="layout_classic_focus_gradient">Sfumatura elemento selezionato</string>
@@ -878,6 +877,8 @@
     <string name="layout_addon_name_sub">Mostra il nome della sorgente sotto i titoli dei cataloghi.</string>
     <string name="layout_catalog_type">Mostra tipo di catalogo</string>
     <string name="layout_catalog_type_sub">Mostra il suffisso del tipo accanto al nome del catalogo (Film/Serie).</string>
+    <string name="layout_collection_item_preview">Anteprima Elementi della Raccolta</string>
+    <string name="layout_collection_item_preview_sub">Mostra le informazioni sul titolo evidenziato accanto alla griglia quando una raccolta usa le schede.</string>
     <string name="layout_hide_unreleased">Nascondi Contenuti non disponibili</string>
     <string name="layout_hide_unreleased_sub">Nascondi Film e Serie TV che non sono ancora stati resi pubblici.</string>
     <string name="layout_section_detail">Pagina Dettagli</string>
@@ -1175,7 +1176,7 @@
     <string name="tmdb_language_dialog_title">Lingua TMDB</string>
     <string name="trakt_description">Sincronizza la tua watchlist, l\'avanzamento della visione, il "continua a guardare", gli scrobble e le liste personali con Trakt.</string>
     <string name="trakt_connected_as">Connesso come %1$s</string>
-    <string name="trakt_awaiting_instruction">Vai su trakt.tv/activate e inserisci questo codice:</string>
+    <string name="trakt_awaiting_instruction">Vai su auth.trakt.tv/activate e inserisci questo codice:</string>
     <string name="trakt_waiting_approval">In attesa di approvazione\u2026</string>
     <string name="qr_login_approved">Login Eseguito. Completamento accesso…</string>
     <string name="qr_login_pending">In attesa di approvazione dal tuo telefono…</string>
@@ -1245,13 +1246,6 @@
     <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Attiva log BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Emetti diagnostica periodica del buffer del player su logcat (disattivato per impostazione predefinita)</string>
-    <string name="debug_section_account">Account</string>
-    <string name="debug_manual_signin_title">Accesso manuale</string>
-    <string name="debug_manual_signin_subtitle">Accedi con email e password (autenticazione Supabase)</string>
-    <string name="debug_email_placeholder">Indirizzo email</string>
-    <string name="debug_password_placeholder">Password</string>
-    <string name="debug_signing_in">Accesso in corso\u2026</string>
-    <string name="debug_sign_in">Accedi</string>
     <string name="debug_error_dialog_title">Errore di riproduzione</string>
     <string name="debug_error_dialog_subtitle">Si è verificato un errore durante la riproduzione.\n\nErrore: Errore simulato di test - questo non è un vero guasto. La sorgente ha restituito HTTP 503 (Servizio non disponibile).</string>
     <string name="debug_dismiss">Chiudi</string>
@@ -1794,7 +1788,7 @@
     <string name="auth_qr_manual_instruction">Oppure vai su %1$s e inserisci</string>
     <string name="auth_qr_refresh">Aggiorna QR</string>
     <string name="auth_qr_continue_without_account">Continua senza account</string>
-    <string name="auth_qr_connected">Il tuo account è ora connesso a questa TV.</string>
+    <string name="auth_qr_connected">Il tuo account è ora connesso a questo dispositivo.</string>
     <string name="auth_qr_synced_data">I tuoi dati sincronizzati</string>
     <string name="auth_qr_generating">Generando QR Code\u2026</string>
     <string name="auth_qr_unavailable">QR Code non disponibile. Aggiorna per riprovare.</string>
@@ -1960,7 +1954,7 @@
     <string name="trakt_error_public_request_failed">Richiesta Trakt fallita</string>
     <string name="trakt_error_list_not_found_or_private">Lista Trakt non trovata o non pubblica</string>
     <string name="trakt_error_rate_limit_reached">Limite di richieste Trakt raggiunto</string>
-    <string name="trakt_status_enter_activation_code">Inserisci il codice su trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Inserisci il codice su auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Sincronizzazione in corso…</string>
     <string name="trakt_status_sync_completed">Sincronizzazione completata</string>
     <string name="trakt_status_disconnected">Disconnesso da Trakt</string>
@@ -2021,7 +2015,6 @@
     <string name="cd_expand">Espandi %1$s</string>
     <string name="cd_collapse">Riduci %1$s</string>
     <string name="cd_qr_login">Codice QR login</string>
-    <string name="debug_signin_success">Accesso eseguito correttamente</string>
     <string name="debug_generate_description">Debug-generato %1$s elemento #%2$d</string>
     <string name="debug_generate_result_failed">Fallito: %1$s</string>
     <string name="debug_generate_library_result_added">Aggiunti %1$d elementi alla libreria</string>
@@ -2758,7 +2751,7 @@
     <string name="appearance_startup_splash">Schermata di avvio</string>
     <string name="appearance_startup_splash_subtitle">Mostra il logo e l\'indicatore di caricamento dopo la selezione di un profilo.</string>
     <string name="ambient_mode_title">Modalità ambientale</string>
-    <string name="ambient_mode_subtitle">Mostra le immagini dei tuoi cataloghi o le tue foto quando la TV è inattiva</string>
+    <string name="ambient_mode_subtitle">Mostra immagini di film e serie TV o le tue foto quando la TV è inattiva</string>
     <string name="ambient_mode_enabled_subtitle">Riempi lo schermo con gli sfondi dopo un periodo di inattività del telecomando.</string>
     <string name="ambient_mode_timeout">Avvia dopo</string>
     <string name="ambient_mode_timeout_subtitle">Attendi questo intervallo prima di avviare la modalità ambientale.</string>
@@ -2771,6 +2764,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Scegli fino a 3 cataloghi</string>
     <string name="ambient_mode_catalogs_default">Come nell\'hero</string>
     <string name="ambient_mode_catalogs_count">%1$d di %2$d</string>
+    <string name="ambient_allow_tv_sleep">Consenti lo standby della TV</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Lascia che la TV usi i normali timer del salvaschermo e dello standby</string>
+    <string name="ambient_slide_duration">Durata di ogni sfondo</string>
+    <string name="ambient_slide_duration_subtitle">Per quanto tempo viene mostrato ogni sfondo prima della dissolvenza</string>
+    <string name="ambient_slide_seconds">"%1$d s"</string>
+    <string name="ambient_artwork_from">Origine delle immagini</string>
+    <string name="ambient_artwork_from_subtitle">Da dove provengono le immagini di film e serie TV. Puoi sceglierne più di una.</string>
+    <string name="ambient_include_catalogs">Immagini dei cataloghi</string>
+    <string name="ambient_continue_watching">Immagini di Continua a guardare</string>
+    <string name="ambient_watchlist">Immagini della lista da guardare</string>
+    <string name="ambient_tmdb_movies">Film di tendenza TMDB</string>
+    <string name="ambient_tmdb_tv">Serie TV di tendenza TMDB</string>
     <string name="licenses_attributions_section_ui">LIBRERIE DELL\'INTERFACCIA</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Usato per gli effetti di sfocatura dello sfondo. Creato da Chris Banes. Distribuito con licenza Apache 2.0.</string>
@@ -3032,7 +3037,7 @@
     <string name="sub_font_serif">Serif</string>
     <string name="sub_font_mono">Monospaziato</string>
     <string name="sub_font_import">Importa dal telefono</string>
-    <string name="sub_font_import_desc">Aggiungi un font .ttf o .otf fino a 10 MB. I font importati restano su questa TV.</string>
+    <string name="sub_font_import_desc">Aggiungi un font .ttf o .otf fino a 10 MB. I font importati restano su questo dispositivo.</string>
     <string name="sub_font_import_qr">Scansiona con il telefono per aggiungere un font .ttf o .otf</string>
     <string name="sub_font_missing">Font non disponibile su questo dispositivo. Viene usato il font predefinito.</string>
     <string name="sub_font_remove">Rimuovi %1$s</string>
@@ -3112,7 +3117,6 @@
     <string name="subtitle_style_text_color_hdr">Colore del testo (HDR)</string>
     <string name="subtitle_style_text_opacity_hdr">Opacità del testo (HDR)</string>
     <string name="subtitle_style_brightness_hdr">Luminosità (HDR)</string>
-    <string name="library_empty_title">Nessun elemento da mostrare</string>
     <string name="library_empty_local_hint">Cambia i filtri o inizia a salvare i tuoi preferiti per vederli qui</string>
     <string name="library_empty_trakt_hint">Cambia i filtri o usa il tasto + nei dettagli per aggiungere elementi alla lista da guardare o alle tue liste</string>
     <string name="library_empty_simkl_hint">Cambia i filtri o usa il tasto + nei dettagli per aggiungere elementi a uno stato Simkl</string>
@@ -3237,14 +3241,14 @@
     <string name="debrid_stream_min_quality_title">"Qualità minima"</string>
     <string name="player_mark_link_not_working">"Segna come link morto"</string>
     <string name="player_mark_dead_title">"Segnare come link morto?"</string>
-    <string name="player_mark_dead_message">"Questo link verrà segnato come morto su questa TV. Sparisce dall’elenco delle fonti e la riproduzione automatica alla migliore qualità lo salterà d’ora in poi. L’operazione non si può annullare su questa TV."</string>
+    <string name="player_mark_dead_message">"Questo link verrà segnato come morto su questo dispositivo. Sparisce dall’elenco delle fonti e la riproduzione automatica alla migliore qualità lo salterà d’ora in poi. L’operazione non si può annullare su questo dispositivo."</string>
     <string name="player_mark_dead_confirm">"Segna come morto"</string>
     <string name="dead_link_title">"Questo link non funziona"</string>
     <string name="dead_link_body">"Questo video è molto più corto di quanto dovrebbe essere il titolo, quindi sembra un riempitivo. Non verrà più scelto."</string>
     <string name="dead_link_play_next_best">"Riproduci il successivo"</string>
     <string name="dead_link_keep_watching">"Continua a guardare"</string>
     <string name="stream_play_best">Fonte migliore  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Scelta per questa TV: riproduce %1$s</string>
+    <string name="stream_picked_for_tv">Scelta per questo dispositivo: riproduce %1$s</string>
     <string name="stream_picked_speed">%1$s · internet circa %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">fino a 1080p</string>
     <string name="stream_picked_and">%1$s e %2$s</string>
@@ -3256,8 +3260,6 @@
     <string name="cw_dialog_not_today_desc">Domani tornerà nella Home.</string>
     <string name="search_still_searching">Ricerca ancora in corso…</string>
     <string name="search_looking_on_demand">Controllo dei tuoi film e serie On Demand</string>
-    <string name="auth_qr_or">oppure</string>
-    <string name="auth_qr_sign_in_link">Accedi con un link</string>
     <string name="player_no_previous_video">Nessun video precedente</string>
     <string name="player_no_next_video">Nessun video successivo</string>
     <string name="setup_adb_connect_intro">Usa indirizzo e codice di accoppiamento in Opzioni sviluppatore → Debug wireless → Accoppia dispositivo con codice di accoppiamento, poi collegati con l\'indirizzo nella schermata principale di Debug wireless (la porta è diversa). Sostituisci PORT qui sotto con quella porta di connessione.</string>
@@ -3271,4 +3273,8 @@
     <string name="subtitle_on">Attivo</string>
     <string name="livetv_guide_filter_unknown_help">Attiva Includi lingue sconosciute nei filtri dei canali per vedere i flussi senza lingua indicata.</string>
     <string name="settings_integrations_subtitle">I tuoi account di tracciamento e i servizi con cui funziona Nuvio</string>
+    <string name="playback_recognize_openings">Riconosci le sigle dal suono</string>
+    <string name="playback_recognize_openings_sub">Trova la sigla dalla sua musica nel file che riproduci, confrontando gli episodi della stagione tra loro e con il database aperto nuvio-openings su GitHub. L\'audio non lascia mai questo dispositivo.</string>
+    <string name="playback_share_openings">Condividi le sigle trovate</string>
+    <string name="playback_share_openings_sub">Invia i tempi e l\'impronta della sigla a quel database pubblico, con l\'episodio e la dimensione, la durata e il nome cifrato (hash) del file. Nulla su di te o sui tuoi componenti aggiuntivi.</string>
 </resources>

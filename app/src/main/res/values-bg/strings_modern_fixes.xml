@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Икони на групите</string>
     <string name="mui_set_group_icons">Икони на групите</string>
     <string name="mui_set_group_icons_summary">Знамето или иконата пред всяка група в новия вид.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Раздел при отваряне на ТВ на живо</string>
-    <string name="mui_set_open_tab">Отваряне на ТВ на живо в раздел</string>
+    <string name="mui_set_open_tab">Начална страница</string>
     <string name="mui_set_open_tab_summary">Разделът, в който се отваря новият вид: Програмата, списъкът с Канали или последно използвания.</string>
     <string name="mui_set_open_tab_last">Последно използван</string>
     <string name="mui_groups">Групи</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Групи, канали, програма и вид</string>
     <string name="mui_disp_tab_groups">Групи и канали</string>
     <string name="mui_disp_tab_look">Вид и филтри</string>
-    <string name="mui_disp_open_group">Отваряне в група</string>
+    <string name="mui_disp_open_group">Начална група</string>
     <string name="mui_disp_group_list">Списък с групи</string>
     <string name="mui_disp_both_tabs">и двата раздела</string>
     <string name="mui_disp_group_icons_note">Знамена и икони отляво</string>

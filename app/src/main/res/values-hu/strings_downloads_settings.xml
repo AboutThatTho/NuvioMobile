@@ -22,4 +22,6 @@
     <string name="dls_backup">Biztonsági mentés</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Letöltött dalok feltöltése a Zene › Helyi részből</string>
+    <string name="dls_show_download_buttons">Letöltés gombok megjelenítése</string>
+    <string name="dls_show_download_buttons_hint">Letöltési lehetőségek megjelenítése a filmek és sorozatok oldalain, valamint a kezdőképernyő menüiben.</string>
 </resources>

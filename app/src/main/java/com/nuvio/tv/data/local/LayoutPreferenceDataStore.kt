@@ -18,6 +18,7 @@ import com.nuvio.tv.core.sync.homeCollectionKey
 import com.nuvio.tv.core.sync.isLocalOnlyHomeKey
 import com.nuvio.tv.core.sync.withLocalServerKeys
 import com.nuvio.tv.domain.model.Addon
+import com.nuvio.tv.domain.model.BackgroundMode
 import com.nuvio.tv.domain.model.CalendarViewMode
 import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CardDepthSurface
@@ -34,6 +35,7 @@ import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
+import com.nuvio.tv.domain.model.SidebarGlass
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -81,12 +83,14 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val modernSidebarEnabledKey = booleanPreferencesKey("modern_sidebar_enabled")
     private val legacyModernSidebarEnabledKey = booleanPreferencesKey("glass_sidepanel_enabled")
     private val modernSidebarBlurEnabledKey = booleanPreferencesKey("modern_sidebar_blur_enabled")
+    private val modernSidebarGlassKey = stringPreferencesKey("modern_sidebar_glass")
     private val modernLandscapePostersEnabledKey = booleanPreferencesKey("modern_landscape_posters_enabled")
     private val heroSectionEnabledKey = booleanPreferencesKey("hero_section_enabled")
     private val posterLabelsEnabledKey = booleanPreferencesKey("poster_labels_enabled")
     private val modernPosterLabelsEnabledKey = booleanPreferencesKey("modern_poster_labels_enabled")
     private val catalogAddonNameEnabledKey = booleanPreferencesKey("catalog_addon_name_enabled")
     private val catalogTypeSuffixEnabledKey = booleanPreferencesKey("catalog_type_suffix_enabled")
+    private val collectionItemPreviewEnabledKey = booleanPreferencesKey("collection_item_preview_enabled")
     private val classicFocusGradientEnabledKey = booleanPreferencesKey("classic_focus_gradient_enabled")
     private val focusedPosterBackdropExpandEnabledKey = booleanPreferencesKey("focused_poster_backdrop_expand_enabled")
     private val focusedPosterBackdropExpandDelaySecondsKey = intPreferencesKey("focused_poster_backdrop_expand_delay_seconds")
@@ -133,6 +137,8 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val modernHeroFullScreenBackdropKey = booleanPreferencesKey("modern_hero_full_screen_backdrop")
     private val modernHeroLandingKey = booleanPreferencesKey("modern_hero_landing")
     private val heroLandingCentredRowKey = booleanPreferencesKey("hero_landing_centred_row")
+    private val homeBackgroundModeKey = stringPreferencesKey("home_background_mode")
+    private val detailBackgroundModeKey = stringPreferencesKey("detail_background_mode")
     private val hideUnreleasedContentKey = booleanPreferencesKey("hide_unreleased_content")
     private val showFullReleaseDateKey = booleanPreferencesKey("show_full_release_date")
     private val memoryOnlyVerticalScrollKey = booleanPreferencesKey("memory_only_vertical_scroll")
@@ -148,6 +154,10 @@ class LayoutPreferenceDataStore @Inject constructor(
         profileManager.activeProfileId.flatMapLatest { pid ->
             factory.get(pid, FEATURE).data.map { prefs -> extract(prefs) }
         }
+
+    private fun backgroundModeFlow(key: Preferences.Key<String>): Flow<BackgroundMode> = profileFlow { prefs ->
+        BackgroundMode.entries.find { it.name == prefs[key] } ?: BackgroundMode.NORMAL
+    }
 
     private fun Preferences.getStringOrMigrateSet(key: Preferences.Key<String>): String? {
         return try {
@@ -249,11 +259,20 @@ class LayoutPreferenceDataStore @Inject constructor(
     }
 
     val modernSidebarEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[modernSidebarEnabledKey] ?: prefs[legacyModernSidebarEnabledKey] ?: false
+        prefs[modernSidebarEnabledKey] ?: prefs[legacyModernSidebarEnabledKey] ?: true
     }
 
     val modernSidebarBlurEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[modernSidebarBlurEnabledKey] ?: false
+        prefs[modernSidebarBlurEnabledKey] ?: true
+    }
+
+    /** Which glass the modern side menu is drawn as; [modernSidebarBlurEnabled] says only whether it is glass. */
+    val modernSidebarGlass: Flow<SidebarGlass> = profileFlow { prefs ->
+        if (prefs[modernSidebarBlurEnabledKey] ?: true) {
+            SidebarGlass.entries.find { it.name == prefs[modernSidebarGlassKey] } ?: SidebarGlass.DARK
+        } else {
+            SidebarGlass.NONE
+        }
     }
 
     val modernLandscapePostersEnabled: Flow<Boolean> = profileFlow { prefs ->
@@ -273,6 +292,10 @@ class LayoutPreferenceDataStore @Inject constructor(
     val heroLandingCentredRowEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[heroLandingCentredRowKey] ?: false
     }
+
+    val homeBackgroundMode: Flow<BackgroundMode> = backgroundModeFlow(homeBackgroundModeKey)
+
+    val detailBackgroundMode: Flow<BackgroundMode> = backgroundModeFlow(detailBackgroundModeKey)
 
     val heroSectionEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[heroSectionEnabledKey] ?: true
@@ -308,6 +331,10 @@ class LayoutPreferenceDataStore @Inject constructor(
 
     val catalogTypeSuffixEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[catalogTypeSuffixEnabledKey] ?: true
+    }
+
+    val collectionItemPreviewEnabled: Flow<Boolean> = profileFlow { prefs ->
+        prefs[collectionItemPreviewEnabledKey] ?: false
     }
 
     val classicFocusGradientEnabled: Flow<Boolean> = profileFlow { prefs ->
@@ -636,6 +663,13 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
+    suspend fun setModernSidebarGlass(glass: SidebarGlass) {
+        store().edit { prefs ->
+            prefs[modernSidebarBlurEnabledKey] = glass != SidebarGlass.NONE
+            if (glass != SidebarGlass.NONE) prefs[modernSidebarGlassKey] = glass.name
+        }
+    }
+
     suspend fun setModernLandscapePostersEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[modernLandscapePostersEnabledKey] = enabled
@@ -657,6 +691,18 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setHeroLandingCentredRowEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[heroLandingCentredRowKey] = enabled
+        }
+    }
+
+    suspend fun setHomeBackgroundMode(mode: BackgroundMode) {
+        store().edit { prefs ->
+            prefs[homeBackgroundModeKey] = mode.name
+        }
+    }
+
+    suspend fun setDetailBackgroundMode(mode: BackgroundMode) {
+        store().edit { prefs ->
+            prefs[detailBackgroundModeKey] = mode.name
         }
     }
 
@@ -698,6 +744,12 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setCatalogTypeSuffixEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[catalogTypeSuffixEnabledKey] = enabled
+        }
+    }
+
+    suspend fun setCollectionItemPreviewEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[collectionItemPreviewEnabledKey] = enabled
         }
     }
 

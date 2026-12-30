@@ -2,9 +2,11 @@ package com.nuvio.tv.ui.screens.home
 
 import android.os.SystemClock
 import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
+import com.nuvio.tv.core.util.parseEpisodeReleaseLocalDate
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.ui.util.formatEpisodeAirDateLabel
 import com.nuvio.tv.ui.util.parseEpisodeReleaseDate
+import java.time.Clock
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -183,30 +185,31 @@ internal suspend fun HomeViewModel.findNextUpEpisodeFromMetaSeed(
     return resolution
 }
 
-internal fun resolveNextUpVideoFromMeta(
-    progress: WatchProgress,
-    meta: CwMetaSummary
-): CwVideoSummary? = resolveNextUpVideoFromMeta(progress, meta, showUnairedNextUp = true)
-
 // Shared with the detail screen run offer, so both read the same window.
 internal const val CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS = 7
 
-// An episode with no date is no more watchable than one dated ahead, so a missing date counts as unaired and stays under the same setting instead of passing as aired.
-internal fun isNextUpEpisodeUnaired(releaseDate: LocalDate?, today: LocalDate): Boolean =
-    releaseDate == null || releaseDate.isAfter(today)
+internal fun isNextUpEpisodeUnaired(released: String?, clock: Clock): Boolean {
+    val releaseDate = parseEpisodeReleaseLocalDate(released, clock.zone) ?: return true
+    val today = LocalDate.now(clock)
+    if (releaseDate != today) return releaseDate.isAfter(today)
+
+    // A plain date is eligible all day. A timestamp must reach its actual airtime.
+    return parseTimedEpisodeReleaseInstant(released, clock.zone)?.isAfter(clock.instant()) == true
+}
 
 internal fun resolveNextUpVideoFromMeta(
     progress: WatchProgress,
     meta: CwMetaSummary,
-    showUnairedNextUp: Boolean
+    showUnairedNextUp: Boolean,
+    clock: Clock = Clock.systemDefaultZone()
 ): CwVideoSummary? {
     val episodes = meta.videos
         .filter { video ->
             val season = video.season
             val episode = video.episode
-            season != null && episode != null && season != 0
+            season != null && episode != null && video.listSeason != 0
         }
-        .sortedWith(compareBy<CwVideoSummary>({ it.season ?: Int.MAX_VALUE }, { it.episode ?: Int.MAX_VALUE }))
+        .sortedWith(compareBy<CwVideoSummary>({ it.listSeason ?: Int.MAX_VALUE }, { it.listEpisode ?: Int.MAX_VALUE }))
 
     if (episodes.isEmpty()) return null
 
@@ -245,40 +248,18 @@ internal fun resolveNextUpVideoFromMeta(
         return null
     }
 
-    val todayLocal = LocalDate.now(ZoneId.systemDefault())
-    val watchedEpisodeSeason = episodes[watchedIndex].season
+    val watchedEpisodeSeason = episodes[watchedIndex].listSeason
     val nextVideo = episodes.drop(watchedIndex + 1).firstOrNull { video ->
         if (video.season in progress.excludedNextUpSeasons) return@firstOrNull false
-        val releaseDate = parseEpisodeReleaseDate(video.released)
-        val isSeasonRollover = video.season != watchedEpisodeSeason
-        if (isSeasonRollover) {
-            if (releaseDate == null) {
-                logNextUpDecision(
-                    "skip contentId=${progress.contentId} name=${progress.name} reason=unaired-next-season-missing-date " +
-                        "seed=${seedSeason}x${seedEpisode} next=${video.season}x${video.episode}"
-                )
-                return@firstOrNull false
-            }
-            if (!releaseDate.isAfter(todayLocal)) {
-                return@firstOrNull true
-            }
-            // Match mobile: show unaired next-season episodes within 7-day window
-            if (showUnairedNextUp) {
-                val daysUntil = java.time.temporal.ChronoUnit.DAYS.between(todayLocal, releaseDate)
-                if (daysUntil <= CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS) {
-                    return@firstOrNull true
-                }
-            }
-            return@firstOrNull false
-        }
+        if (!showUnairedNextUp) return@firstOrNull !isNextUpEpisodeUnaired(video.released, clock)
 
-        if (!isNextUpEpisodeUnaired(releaseDate, todayLocal)) {
-            return@firstOrNull true
+        val releaseDate = parseEpisodeReleaseLocalDate(video.released, clock.zone)
+        if (video.listSeason == watchedEpisodeSeason) {
+            return@firstOrNull releaseDate != null || video.available != false
         }
-        if (releaseDate == null && video.available == false) {
-            return@firstOrNull false
-        }
-        showUnairedNextUp
+        // A season premiere needs a known date within the seven-day preview window.
+        releaseDate != null &&
+            ChronoUnit.DAYS.between(LocalDate.now(clock), releaseDate) <= CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS
     }
 
     if (nextVideo == null) {

@@ -38,6 +38,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import com.nuvio.tv.ui.components.NuvioPlayerCard
 import com.nuvio.tv.ui.components.PlayerCardRing
+import com.nuvio.tv.ui.components.listEdgeFade
 
 @Composable
 internal fun SubtitleStyleRail(
@@ -78,7 +79,7 @@ internal fun SubtitleStyleRail(
             state = listState,
             verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
-            modifier = Modifier
+            modifier = Modifier.listEdgeFade(listState)
                 .heightIn(max = 720.dp)
         ) {
             item {

@@ -41,6 +41,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.ContinueWatchingCard
 import com.nuvio.tv.ui.components.EmptyScreenState
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.screens.home.NextUpInfo
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.dpadRepeatThrottle
@@ -168,7 +169,7 @@ private fun AgendaDayRow(
         )
         LazyRow(
             state = rowState,
-            modifier = Modifier
+            modifier = Modifier.rowEdgeFade(rowState)
                 .weight(1f)
                 .restoreFocus(rowMemory),
             contentPadding = PaddingValues(start = NuvioTheme.spacing.md, end = NuvioTheme.spacing.xxxl),

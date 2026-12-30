@@ -97,7 +97,7 @@ fun PlaybackSettingsContent(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.playback_title),
+            title = stringResource(R.string.settings_playback), // The name it has in the list, as every section
             subtitle = stringResource(R.string.playback_subtitle)
         )
 

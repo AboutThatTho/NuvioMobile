@@ -27,8 +27,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.MuiReturnFocusOnClose
+import com.nuvio.tv.ui.components.MenuBar
+import com.nuvio.tv.ui.components.NuvioMenuDropDown
 import com.nuvio.tv.ui.components.NuvioMenuRow
-import com.nuvio.tv.ui.components.NuvioSettingsDropDown
+import com.nuvio.tv.ui.screens.player.PLAYBACK_SPEEDS
+import com.nuvio.tv.ui.screens.player.playbackSpeedLabel
 import com.nuvio.tv.ui.screens.settings.AllSettingsRow
 import com.nuvio.tv.core.media.SleepTimer
 import com.nuvio.tv.core.media.rememberSleepTimerMinutesLeft
@@ -39,11 +42,17 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
- * What people change most in Music, in the small panel every page's settings button opens; the rest is in Settings › Music.
+ * What people change most in Music, dropping down round the top [bar]'s buttons, as nuTube's do; the rest is in Settings › Music.
  * Left/Right (or OK, or a tap) change a value, Up/Down move between rows, Back closes.
  */
 @Composable
-internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> Unit) = MusicNuvioSize {
+internal fun MusicSettingsScreen(
+    bar: MenuBar,
+    onClose: () -> Unit,
+    onOpenIntegrations: () -> Unit,
+    /** Party and the account ([MusicPartyAndAccount]), on an upright phone, which has no buttons of theirs. */
+    first: (@Composable () -> Unit)? = null
+) = MusicNuvioSize {
     val runtime = MusicRuntime.current ?: return@MusicNuvioSize
     val firstFocus = remember { FocusRequester() }
     MuiReturnFocusOnClose()
@@ -51,7 +60,8 @@ internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> 
         kotlinx.coroutines.delay(120)
         runCatching { firstFocus.requestFocus() }
     }
-    NuvioSettingsDropDown(title = stringResource(R.string.music_settings_screen_title), onDismiss = onClose) {
+    NuvioMenuDropDown(title = stringResource(R.string.music_settings_screen_title), bar = bar, onDismiss = onClose) {
+        first?.invoke()
         // Last.fm, music sources and your own server (Navidrome, WebDAV).
         NuvioMenuRow(
             stringResource(R.string.music_integrations_title), onClick = onOpenIntegrations,
@@ -74,6 +84,15 @@ internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> 
     }
 }
 
+/** Party and the account as rows of the quick settings: an upright phone's top line has room for the gear only. */
+@Composable
+internal fun MusicPartyAndAccount(partyRunning: Boolean, accountName: String?, onOpenParty: () -> Unit, onOpenAccount: () -> Unit) {
+    val (running, open) = rememberPartyButton(partyRunning, onOpenParty)
+    NuvioMenuRow(stringResource(R.string.music_sidebar_party), onClick = open, value = if (running) stringResource(R.string.music_mx_on) else null)
+    if (accountName == null) NuvioMenuRow(stringResource(R.string.music_p2_sign_in_to_youtube_music), onClick = onOpenAccount)
+    else NuvioMenuRow(stringResource(R.string.music_account_fallback), onClick = onOpenAccount, value = accountName)
+}
+
 @Composable
 private fun Group(content: @Composable ColumnScope.() -> Unit) =
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), content = content)
@@ -93,7 +112,8 @@ private fun ChoiceRow(title: String, options: List<String>, selected: Int, onSel
         true
     }
     NuvioMenuRow(
-        title, onClick = { step(1) }, value = options.getOrElse(at) { "" }, modifier = keys,
+        title, onClick = { step(1) }, value = options.getOrElse(at) { "" },
+        modifier = keys,
     )
 }
 
@@ -105,6 +125,8 @@ internal object MusicLaunch {
     /** Show Now Playing: the pill on Home, a song a link started. The Music page takes it back to false. */
     val nowPlaying = MutableStateFlow(false)
     fun openNowPlaying() { nowPlaying.value = true }
+    /** Show the party, started from a phone. The Music page takes it back to false. */
+    val party = MutableStateFlow(false)
     /** Words to search for, and an album, artist or playlist to open, on the Music page. It takes them back to null. */
     val search = MutableStateFlow<String?>(null)
     val page = MutableStateFlow<com.music.bitchord.data.model.BrowseItem?>(null)
@@ -153,7 +175,7 @@ internal fun MusicSettingsBody(
     val equalizerPreset by settings.equalizerPreset.collectAsState()
     val equalizerAvailable = runtime?.musicEqualizer?.available?.collectAsState()?.value == true
 
-    Column(verticalArrangement = if (quick) Arrangement.spacedBy(NuvioTheme.spacing.md) else Arrangement.Top) {
+    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         group(stringResource(R.string.music_mx_h_playback)) {
             choice(
                 stringResource(R.string.music_settings_audio_quality), stringResource(audioQuality.detailRes),
@@ -188,12 +210,11 @@ internal fun MusicSettingsBody(
             )
         }
 
-        val speeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
         if (!quick || equalizerAvailable) group(stringResource(R.string.music_mx_h_sound)) {
             if (!quick) choice(
                 stringResource(R.string.music_settings_playback_speed), stringResource(R.string.music_settings_detail_lyrics_speed),
-                speeds.map(::speedLabel), speeds.indexOf(playbackSpeed).coerceAtLeast(0),
-                { player()?.setPlaybackSpeed(speeds[it]) ?: settings.setPlaybackSpeed(speeds[it]) }
+                PLAYBACK_SPEEDS.map { playbackSpeedLabel(it) }, PLAYBACK_SPEEDS.indexOf(playbackSpeed).coerceAtLeast(0),
+                { player()?.setPlaybackSpeed(PLAYBACK_SPEEDS[it]) ?: settings.setPlaybackSpeed(PLAYBACK_SPEEDS[it]) }
             )
             choice(
                 stringResource(R.string.music_settings_equalizer),
@@ -208,7 +229,7 @@ internal fun MusicSettingsBody(
 
         // Download quality moved to Settings › Downloads.
 
-        if (!quick) group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(action, choice) }
+        if (!quick) group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(profile, action, choice) }
 
         if (!quick) MusicHomeRowSettings(profile, choice, action, group)
 
@@ -227,6 +248,3 @@ internal fun MusicSettingsBody(
         }
     }
 }
-
-private fun speedLabel(speed: Float): String =
-    if (speed % 1f == 0f) "${speed.toInt()}x" else "${speed}x"

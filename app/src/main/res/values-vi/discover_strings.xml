@@ -24,14 +24,14 @@
     <string name="discover_row_mixes_sub">Các bản trộn bạn đã lưu và bản trộn ngày lễ theo mùa</string>
     <string name="discover_ratings_enabled">Đánh giá phim</string>
     <string name="discover_ratings_enabled_sub">Hiện nút Đánh giá, ngón tay cái trong menu nhấn giữ và câu hỏi sau khi xem phim</string>
-    <string name="discover_ratings_off_note">Ẩn nút Đánh giá bằng ngón tay cái, ngón tay cái trong menu và câu hỏi sau khi xem phim. Đánh giá của bạn vẫn được tính.</string>
+    <string name="discover_ratings_off_note">Ẩn các ngón tay cái trong menu, câu hỏi sau khi xem phim và, trừ khi có trình theo dõi lưu đánh giá của bạn, nút Đánh giá. Đánh giá của bạn vẫn được tính.</string>
     <string name="discover_ask_enabled">Hỏi cảm nhận sau khi xem phim</string>
     <string name="discover_ask_enabled_sub">Không hợp, thích hoặc rất thích khi bạn rời trình phát</string>
     <string name="discover_send_ratings">Gửi đánh giá của tôi tới dịch vụ theo dõi</string>
-    <string name="discover_send_ratings_sub">Không hợp với tôi, Tôi thích và Rất thích được gửi tới Trakt, Simkl và MDBList dưới dạng 3, 7 và 10 trên 10. Điểm bạn tự chấm trên dịch vụ theo dõi sẽ không bao giờ bị thay đổi. Simkl chỉ nhận các phim bạn đã xem.</string>
+    <string name="discover_send_ratings_sub">Không hợp với tôi, Tôi thích và Rất thích được gửi tới Trakt, Simkl và MDBList dưới dạng 3, 7 và 10 trên 10. Điểm bạn tự chấm trên dịch vụ theo dõi sẽ không bao giờ bị thay đổi. Simkl chỉ nhận các phim bạn đã xem. Điểm bạn chấm bằng sao được gửi nguyên như vậy.</string>
     <string name="discover_send_ratings_none">Chưa có dịch vụ theo dõi nào được đăng nhập trên hồ sơ này, nên chưa có gì được gửi.</string>
     <string name="discover_use_ratings">Dùng điểm từ dịch vụ theo dõi của tôi</string>
-    <string name="discover_use_ratings_sub">Điểm bạn chấm trên các dịch vụ theo dõi sẽ thành đánh giá tại đây: 9 hoặc 10 là Rất thích, 6 đến 8 là Tôi thích, 1 đến 4 là Không hợp với tôi. Đánh giá bạn bấm trong Nuvio luôn được ưu tiên.</string>
+    <string name="discover_use_ratings_sub">Điểm bạn chấm trên các dịch vụ theo dõi sẽ thành đánh giá tại đây: 8 đến 10 là Rất thích, 4 đến 7 là Tôi thích, 1 đến 3 là Không hợp với tôi. Đánh giá bạn bấm trong Nuvio luôn được ưu tiên.</string>
     <string name="discover_thumb_from">Từ %1$s</string>
     <string name="discover_your_thumbs">Đánh giá của bạn</string>
     <plurals name="discover_your_thumbs_sub">

@@ -27,19 +27,21 @@ import com.nuvio.tv.youtube.NuTubeSheetRow
 import com.nuvio.tv.youtube.VideoFolderSetting
 
 /**
- * Hold OK on a song: Play, Like, Add to Playlist, Pin to Your Music, Download (or where its download is), and where songs are saved. A side menu like
+ * Hold OK on a song: Play, Play Next, Add to Queue, Like, Add to Playlist, Download (or where its download is), and where songs are saved. A side menu like
  * NuTube's, in the app's theme. Downloaded songs show in Music › Local.
  */
 @Composable
 internal fun MusicSongMenu(
-    song: Song,
+    picked: Song,
     onPlay: () -> Unit,
     onClose: () -> Unit,
     /** From Home: opens the song in Music's Now Playing. */
     onOpenMusic: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
-    val liked by MusicLibrary.liked.collectAsState()
+    val found by MusicSpotify.found.collectAsState()
+    val song = found[picked.pendingSpotifyId] ?: picked
+    val liked = library.rememberLiked(song.videoId)
     var picking by remember { mutableStateOf(false) }
     if (picking) {
         MusicPlaylistPicker(onPick = { MusicLibrary.addToPlaylist(it, song); onClose() }, onClose = onClose)
@@ -59,12 +61,14 @@ internal fun MusicSongMenu(
     ) { first ->
         NuTubeSheetRow(stringResource(R.string.iptv_od_play), requester = first, onClick = { onClose(); onPlay() })
         if (song.videoId.isNotBlank()) {
+            MusicQueueRows(song, onClose)
             NuTubeSheetRow(
-                stringResource(if (liked.any { it.videoId == song.videoId }) R.string.music_menu_unlike else R.string.music_menu_like),
+                stringResource(if (liked) R.string.music_menu_unlike else R.string.music_menu_like),
                 onClick = { onClose(); MusicLikes.toggle(song) }
             )
             NuTubeSheetRow(stringResource(R.string.music_p2_add_to_playlist), onClick = { picking = true })
-            MusicPinRow(MusicHomePin.of(song), onClose)
+            // Songs can't be pinned any more; one that was can still be taken off.
+            MusicPinRow(MusicHomePin.of(song), onClose, onlyUnpin = true)
         }
         if (onOpenMusic != null) NuTubeSheetRow(stringResource(R.string.music_menu_open_in_music), onClick = { onClose(); onOpenMusic() })
         if (canDownload) {

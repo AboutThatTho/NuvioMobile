@@ -136,6 +136,8 @@ private suspend fun PlayerRuntimeController.restoreLibassOriginalSubtitle(subtit
 }
 
 internal fun PlayerRuntimeController.selectInternalSubtitleByUser(index: Int) {
+    _uiState.value.run { serverSubtitleTracks.ifEmpty { subtitleTracks } }.firstOrNull { it.index == index }
+        .let { rememberSubtitlesOn(it?.language, it?.isForced == true) }
     autoSubtitleSelected = true
     pendingAddonSubtitleLanguage = null
     pendingAddonSubtitleTrackId = null
@@ -152,6 +154,7 @@ internal fun PlayerRuntimeController.selectInternalSubtitleByUser(index: Int) {
 }
 
 internal fun PlayerRuntimeController.disableSubtitlesByUser() {
+    rememberSubtitlesOff()
     autoSubtitleSelected = true
     pendingAddonSubtitleLanguage = null
     pendingAddonSubtitleTrackId = null
@@ -165,6 +168,7 @@ internal fun PlayerRuntimeController.disableSubtitlesByUser() {
 }
 
 internal fun PlayerRuntimeController.selectAddonSubtitleByUser(subtitle: Subtitle) {
+    rememberSubtitlesOn(subtitle.lang, addonSubtitleIsForced(subtitle))
     invalidateAutomaticSubtitleSyncUserIntent() // AutoSync hook
     autoSubtitleSelected = true
     rememberAddonSubtitleSelection(subtitle)

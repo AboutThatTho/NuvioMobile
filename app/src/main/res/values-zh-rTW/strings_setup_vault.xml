@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_vault_about">讓您所有裝置上的 Nuvio 設定保持一致。設定在儲存前會加密，只有您的 Nuvio 帳號能開啟。</string>
+    <string name="setup_sync_use_saved_note">替換本裝置上的內容。</string>
+    <string name="setup_sync_combine_note">合併兩者。如有不同，以已儲存的為準。</string>
+    <string name="setup_sync_later_note">不做任何變更。可稍後在「設定」中開啟同步。</string>
+    <string name="setup_sync_on_note">儲存設定、收藏、播放清單和登入資訊。</string>
+    <string name="setup_vault_needs_nuvio">請先登入 Nuvio，以便找到您儲存的設定。</string>
+    <string name="setup_vault_join_title">核准此裝置</string>
+    <string name="setup_vault_join_body">在您最先設定的裝置上開啟最新版 Nuvio Launcher，儲存的設定就會自動來到這裡。</string>
+    <string name="setup_vault_wait_title">您儲存的設定暫時無法開啟</string>
+    <string name="setup_vault_use_drive">使用 Google 雲端硬碟備份</string>
+    <string name="setup_vault_use_drive_note">無法使用那台裝置？登入 Google 使用較早的備份。</string>
+    <string name="setup_vault_drive_none">此 Google 雲端硬碟中沒有 Nuvio 備份。</string>
+    <string name="setup_vault_later_note">此裝置會繼續檢查，並在可以時自動加入。</string>
+    <string name="setup_vault_compare">請確認兩部裝置都顯示此號碼，然後在兩部裝置上確認。</string>
+    <string name="setup_vault_match">相符</string>
+    <string name="setup_vault_no_match">不相符</string>
+    <string name="setup_vault_confirm_there">現在請在另一部裝置上確認。</string>
+    <string name="setup_vault_start_over">重新開始</string>
+    <string name="setup_vault_start_over_body">僅在您沒有其他裝置時使用。此裝置的設定將成為儲存的設定，舊副本會在 7 天後刪除。</string>
+    <string name="setup_vault_refused">裝置未獲核准。請再試一次。</string>
+    <string name="setup_vault_add">新增裝置</string>
+    <string name="setup_vault_add_note">允許您的另一部裝置開啟儲存的設定</string>
+    <string name="setup_vault_looking">在新裝置上開啟設定同步。用於比對的號碼會顯示在這裡。</string>
+    <string name="setup_vault_added">您的新裝置現在可以開啟您的設定了。</string>
+    <string name="setup_vault_turn_off">關閉設定同步</string>
+    <string name="setup_vault_turn_off_note">此裝置停止同步。儲存的設定會為您的其他裝置保留。</string>
+    <string name="setup_vault_removed">此裝置已被移除，或儲存的設定已被刪除，因此此裝置上的設定同步已關閉。此裝置保留其設定。</string>
+    <string name="setup_vault_replaced">有人登入您的 Nuvio 帳戶並重新開始了設定同步。此儲存的副本將於 %1$s 刪除。</string>
+    <string name="setup_vault_keep">保留此副本</string>
+    <string name="setup_vault_delete_body">儲存的副本會被刪除，所有裝置上的設定同步都會關閉。每部裝置保留各自的設定。</string>
+    <string name="setup_vault_account">用於儲存您設定的 Nuvio 帳戶</string>
+    <string name="setup_vault_moved_title">您的設定現已加密</string>
+    <string name="setup_vault_moved_body">您的設定儲存在新的位置，並已加密，只有您的 Nuvio 帳號能開啟。</string>
+    <string name="setup_vault_devices">您的裝置</string>
+    <string name="setup_vault_devices_note">查看哪些裝置在同步，並移除遺失的裝置</string>
+    <string name="setup_vault_devices_body">此裝置是 %1$s。選擇其他裝置即可移除。</string>
+    <string name="setup_vault_devices_alone">目前還沒有其他裝置與您儲存的設定同步。</string>
+    <string name="setup_vault_devices_added">%1$s，新增於 %2$s</string>
+    <string name="setup_vault_remove">移除裝置</string>
+    <string name="setup_vault_remove_title">移除 %1$s？</string>
+    <string name="setup_vault_remove_body">它將無法再開啟您儲存的設定。裝置上已有的內容會保留，因此請變更您擔心的登入資訊。如果裝置已遺失，請同時變更您的 Nuvio 密碼。</string>
+    <string name="setup_vault_remove_done">%1$s 已無法再開啟您儲存的設定。</string>
+    <string name="setup_vault_approve_again">此裝置需要重新核准。請開啟同步，然後在已同步的裝置上核准。</string>
+</resources>

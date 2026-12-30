@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import kotlinx.coroutines.isActive
 import android.util.Log
 import com.nuvio.tv.R
 import androidx.lifecycle.viewModelScope
@@ -57,6 +58,7 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
                             val firstEver = !got
                             got = true
                             _state.update { s ->
+                                if (!isActive) return@update s // Another page or tab was opened meanwhile: this answer isn't its
                                 val rows = if (firstEver) batch else s.rows + batch
                                 s.copy(
                                     loading = false,
@@ -76,7 +78,7 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
                     } catch (e: Throwable) {
                         lastError = e
                         if (got) break // what's already shown stays
-                        if (attempt == 0) runCatching { service.refreshCacheIfNeeded() }
+                        if (attempt == 0) runCatching { service.warmUpCacheIfNeeded() }
                         if (attempt < 2) Thread.sleep(1500L * (attempt + 1))
                     }
                 }
@@ -119,7 +121,7 @@ internal fun <T> YouTubeViewModel.withRetry(block: () -> T): T {
             return block()
         } catch (e: Throwable) {
             last = e
-            if (attempt == 0) runCatching { service.refreshCacheIfNeeded() }
+            if (attempt == 0) runCatching { service.warmUpCacheIfNeeded() }
             if (attempt < 2) Thread.sleep(1500L * (attempt + 1))
         }
     }

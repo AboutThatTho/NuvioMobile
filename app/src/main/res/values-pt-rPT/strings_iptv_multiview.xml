@@ -67,12 +67,12 @@
     <string name="iptv_multiview_error_gone">"Este stream não está disponível. Tente outro canal."</string>
     <string name="iptv_multiview_error_provider_trouble">"O fornecedor está com problemas. Tente mais tarde."</string>
     <string name="iptv_multiview_error_provider_failed">"O fornecedor não conseguiu abrir este stream. Tente de novo."</string>
-    <string name="iptv_multiview_error_decode">"Esta TV não consegue descodificar este stream juntamente com os outros. Remova um painel ou escolha outro canal."</string>
+    <string name="iptv_multiview_error_decode">"Este dispositivo não consegue descodificar este stream juntamente com os outros. Remova um painel ou escolha outro canal."</string>
     <string name="iptv_multiview_error_drm">"Não foi possível desbloquear este canal protegido. Tente outro canal."</string>
     <string name="iptv_multiview_error_unreachable">"Não é possível aceder a este stream. Verifique a ligação ou tente de novo."</string>
     <string name="iptv_multiview_error_failed">"Não foi possível reproduzir este stream. Tente de novo ou escolha outro canal."</string>
     <string name="iptv_multiview_error_lost">"A ligação a este stream perdeu-se. Tente de novo ou escolha outro canal."</string>
-    <string name="iptv_multiview_error_start">"Esta TV não conseguiu iniciar este stream. Tente outro canal."</string>
+    <string name="iptv_multiview_error_start">"Este dispositivo não conseguiu iniciar este stream. Tente outro canal."</string>
     <string name="iptv_multiview_multiview">"MULTIVISTA"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>

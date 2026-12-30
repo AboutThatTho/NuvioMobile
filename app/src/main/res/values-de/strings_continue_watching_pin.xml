@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"An erster Stelle anpinnen"</string>
+    <string name="cw_action_unpin">"Lösen"</string>
+    <string name="cw_pinned">"Angepinnt"</string>
+</resources>

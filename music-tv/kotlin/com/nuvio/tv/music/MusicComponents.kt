@@ -7,6 +7,9 @@
 package com.nuvio.tv.music
 
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.NuvioSectionHeading
@@ -127,6 +130,7 @@ internal fun MusicCardRow(
     square: Boolean = true,
     content: androidx.compose.foundation.lazy.LazyListScope.(first: Modifier) -> Unit,
 ) {
+    val edge = musicEdge() // Under its heading
     val first = remember { FocusRequester() }
     val rowState = androidx.compose.foundation.lazy.rememberLazyListState()
     var focused by remember { mutableStateOf(false) }
@@ -136,12 +140,12 @@ internal fun MusicCardRow(
     androidx.compose.runtime.LaunchedEffect(resetKey) {
         if (!focused && rowState.firstVisibleItemIndex + rowState.firstVisibleItemScrollOffset > 0) rowState.scrollToItem(0)
     }
-    com.nuvio.tv.livetv.mui.MuiRowScroll(27.dp) {
+    com.nuvio.tv.livetv.mui.MuiRowScroll(edge) {
       androidx.compose.runtime.CompositionLocalProvider(LocalMusicEvenRow provides square) {
         LazyRow(
             state = rowState,
             modifier = Modifier
-                .rowEdgeFade(rowState, 27.dp)
+                .rowEdgeFade(rowState, edge)
                 .onFocusChanged {
                     // On the next layout: scrolling at once crashes when the row has just left the page.
                     if (focused && !it.hasFocus && !used) rowState.requestScrollToItem(0)
@@ -150,7 +154,7 @@ internal fun MusicCardRow(
                 .onPreviewKeyEvent { used = true; false }
                 .muiRememberFocus(first)
                 .muiBackRow(),
-            contentPadding = PaddingValues(horizontal = 27.dp),
+            contentPadding = PaddingValues(horizontal = edge),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) { content(Modifier.focusRequester(first)) }
       }
@@ -236,7 +240,7 @@ internal fun MusicTag(text: String, color: Color = MusicPalette.textSecondary) {
     Box(
         Modifier
             .clip(RoundedCornerShape(50))
-            .background(MusicPalette.surfaceRaised.copy(alpha = 0.8f))
+            .background(MusicLook.Shade.copy(alpha = 0.8f)) // Over a picture: dark in every theme
             .border(1.dp, MusicPalette.border, RoundedCornerShape(50))
             .padding(horizontal = 8.dp, vertical = 4.dp)
     ) {
@@ -256,7 +260,12 @@ internal fun MusicTag(text: String, color: Color = MusicPalette.textSecondary) {
  * The whole section runs at [MusicScreen]'s density scale, so these keep the
  * mockup's 1.5x television proportions rather than its CSS pixel values.
  */
-internal val MusicScreenPadding = PaddingValues(horizontal = 26.dp)
+internal val MusicScreenPadding: PaddingValues
+    @Composable get() = PaddingValues(horizontal = musicEdge())
+
+/** Where Music's pages start and end: on an upright phone, where every page does. */
+@Composable
+internal fun musicEdge(): androidx.compose.ui.unit.Dp = if (com.nuvio.tv.mobile.rememberIsMobileView()) com.nuvio.tv.mobile.phoneEdge() else 26.dp
 
 @Composable
 internal fun MusicArtwork(
@@ -267,6 +276,8 @@ internal fun MusicArtwork(
     artworkPx: Int = 480,
     /** What the picture is of: without one, or if it doesn't load, a music note in this name's colour stands in. */
     name: String? = null,
+    /** Shows that note until the picture is there too, where a blank one would look broken. */
+    noteWhileLoading: Boolean = false,
     /** Gets the picture's own colour once it has loaded ([rememberArtTint]). */
     onArtColor: ((Color) -> Unit)? = null
 ) {
@@ -305,6 +316,7 @@ internal fun MusicArtwork(
             AsyncImage(
                 model = imageUrl,
                 contentDescription = null,
+                placeholder = note.takeIf { noteWhileLoading },
                 error = note,
                 contentScale = ContentScale.Crop,
                 onSuccess = { loaded ->
@@ -324,13 +336,16 @@ internal fun MusicCard(
     onHold: (() -> Unit)? = null,
     /** Drawn at the card's size in place of a cover (Liked Songs). */
     picture: (@Composable (Dp) -> Unit)? = null,
+    /** Another cover size than the other pages' (Now Playing's Info, where the ring is [frosted] too). */
+    coverSize: Dp? = null,
+    frosted: Boolean = false,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu, or an album/playlist's (Open, Download all).
     val holdKeys = if (onHold != null) rememberHoldKeys(onHold) else rememberShelfItemHold(item.title, item.subtitle, item.thumbnailUrl, item.videoId, item.browseId, item.isVideo, onClick)
     val artShape = com.nuvio.tv.ui.components.pageCardShape(12.dp)
-    val cover = rememberMusicCoverSize()
+    val cover = coverSize ?: rememberMusicCoverSize()
     Column(
         modifier
             .width(if (item.isVideo) rememberMusicVideoWidth() else cover)
@@ -350,7 +365,7 @@ internal fun MusicCard(
                 .aspectRatio(if (item.isVideo) 16f / 9f else 1f)
                 // Only the picture lifts: a card that grew made the taller square cards in a mixed row count as
                 // "below" it, so Down jumped along the row instead of to the next row.
-                .nuvioTileLook(focused, artShape)
+                .nuvioTileLook(focused, artShape, frosted = frosted)
         ) {
             if (picture != null) Box(Modifier.clip(artShape)) { picture(cover) } else MusicArtwork(
                 url = item.thumbnailUrl,
@@ -412,7 +427,7 @@ internal fun MusicShelfRow(
     onItemHold: ((ShelfItem, Int) -> Unit)? = null
 ) {
     Column(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(horizontal = 26.dp)) {
+        Column(Modifier.padding(horizontal = musicEdge())) {
             Text(
                 text = shelf.title,
                 color = MusicPalette.text,
@@ -468,7 +483,7 @@ internal fun MusicTrackRow(
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu (Play, Download, Save songs to).
     var menu by remember { mutableStateOf(false) }
-    val openMenu = { if (!song.isUnmatchedSpotify) menu = true }
+    val openMenu = { menu = true }
     val holdScope = androidx.compose.runtime.rememberCoroutineScope()
     val hold = remember { MusicHold() }
     Row(
@@ -664,7 +679,7 @@ internal fun MusicBrowseRow(
 @Composable
 internal fun MusicSectionHeader(title: String, modifier: Modifier = Modifier, subtitle: String? = null) =
     // The margin is Music's, outside the heading: inside it is laid out at Nuvio's size, a little wider than the rows'.
-    Box(modifier.fillMaxWidth().padding(horizontal = 26.dp)) { NuvioSectionHeading(title, subtitle = subtitle) }
+    Box(modifier.fillMaxWidth().padding(horizontal = musicEdge())) { NuvioSectionHeading(title, subtitle = subtitle) }
 
 @Composable
 internal fun MusicLoading(modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.LoadingIndicator(modifier)
@@ -795,20 +810,24 @@ internal fun MusicTextField(
     val phone = rememberIsPhoneDevice()
     LaunchedEffect(editing) { if (editing && phone) keyboard?.show() }
 
+    // On Now Playing it is glass like the buttons there, and its label is only spoken.
+    val glass = LocalGlassButtons.current
+    val ink = if (glass) musicInk(focused) else MusicPalette.text
+
     Column(modifier) {
-        Text(
+        if (!glass) Text(
             text = label,
             color = MusicPalette.textMuted,
             fontSize = MusicType.Tiny,
             letterSpacing = MusicType.LabelSpacing,
             fontWeight = FontWeight.Bold
         )
-        Spacer(Modifier.height(5.dp))
+        if (!glass) Spacer(Modifier.height(5.dp))
         Box(
             Modifier
                 .fillMaxWidth()
                 .nuvioFieldLook(focused)
-                .padding(horizontal = 12.dp, vertical = 11.dp)
+                .padding(horizontal = if (glass) 16.dp else 12.dp, vertical = 11.dp)
         ) {
             BasicTextField(
                 value = value,
@@ -816,11 +835,11 @@ internal fun MusicTextField(
                 singleLine = true,
                 readOnly = !editing,
                 textStyle = TextStyle(
-                    color = MusicPalette.text,
+                    color = ink,
                     fontSize = fontSize,
                     fontFamily = MusicSans
                 ),
-                cursorBrush = SolidColor(MusicPalette.accent),
+                cursorBrush = SolidColor(if (glass) ink else MusicPalette.accent),
                 visualTransformation = if (password) {
                     PasswordVisualTransformation()
                 } else {
@@ -834,6 +853,7 @@ internal fun MusicTextField(
                 }),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .then(if (glass) Modifier.semantics { contentDescription = label } else Modifier)
                     .onFocusChanged {
                         focused = it.isFocused
                         if (!it.isFocused) {
@@ -887,8 +907,8 @@ internal fun MusicTextField(
                     if (value.isEmpty()) {
                         Text(
                             text = placeholder,
-                            color = MusicPalette.textMuted,
-                            fontSize = MusicType.Small
+                            color = if (glass) ink.copy(alpha = 0.7f) else MusicPalette.textMuted,
+                            fontSize = if (glass) fontSize else MusicType.Small
                         )
                     }
                     inner()

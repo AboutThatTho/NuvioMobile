@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.tmdb
 
 import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -83,7 +84,6 @@ import com.nuvio.tv.ui.components.EmptyScreenState
 import com.nuvio.tv.ui.components.ErrorState
 import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.LoadingIndicator
-import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.util.spokenHeading
@@ -191,7 +191,7 @@ private fun TmdbEntityBrowseContent(
         }
     }
 
-    val posterCardStyle = PosterCardDefaults.Style.copy(
+    val posterCardStyle = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle().copy(
         cornerRadius = posterCardCornerRadiusDp.dp
     )
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
@@ -570,7 +570,7 @@ private fun EntityRailRow(
         }
         CompositionLocalProvider(LocalBringIntoViewSpec provides rowBringIntoViewSpec) {
             LazyRow(
-                modifier = Modifier
+                modifier = Modifier.pageRowFade(rowListState)
                     .fillMaxWidth()
                     .focusRestorer {
                         if (restorePending) {

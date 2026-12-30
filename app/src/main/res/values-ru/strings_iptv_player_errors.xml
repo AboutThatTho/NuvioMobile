@@ -8,7 +8,7 @@
     <string name="iptv_player_err_unreachable">Сейчас нет связи с провайдером</string>
     <string name="iptv_player_err_no_stream">У провайдера сейчас нет потока этого канала</string>
     <string name="iptv_player_err_protected">Этот канал защищён, разблокировать его не удалось</string>
-    <string name="iptv_player_err_cant_play">Этот телевизор не смог воспроизвести изображение или звук канала</string>
+    <string name="iptv_player_err_cant_play">Это устройство не смогло воспроизвести изображение или звук канала</string>
     <string name="iptv_player_err_not_playing">Этот канал сейчас не работает</string>
     <string name="iptv_player_err_ended">Поток завершился</string>
     <string name="iptv_player_err_catchup_nothing">Архив не запустился: провайдер ничего не прислал для этой передачи</string>
@@ -16,8 +16,8 @@
     <string name="iptv_player_err_recording_stopped">Воспроизведение этой записи прервалось</string>
     <string name="iptv_player_err_addon_damaged">Данные аддона для этого канала повреждены. Обновите плейлист.</string>
     <string name="iptv_player_err_addon_no_link">Для %1$s сейчас нет ссылки. Попробуйте позже или выберите другой канал.</string>
-    <string name="iptv_player_err_addon_unreachable">Нет связи с аддоном для %1$s. Если это приложение на этом телевизоре (например, CNCVerse Bridge), откройте его и попробуйте ещё раз.</string>
-    <string name="iptv_player_err_addon_no_answer">Аддон для %1$s не ответил. Если это приложение на этом телевизоре (например, CNCVerse Bridge), убедитесь, что оно запущено, и попробуйте ещё раз.</string>
+    <string name="iptv_player_err_addon_unreachable">Нет связи с аддоном для %1$s. Если это приложение на этом устройстве (например, CNCVerse Bridge), откройте его и попробуйте ещё раз.</string>
+    <string name="iptv_player_err_addon_no_answer">Аддон для %1$s не ответил. Если это приложение на этом устройстве (например, CNCVerse Bridge), убедитесь, что оно запущено, и попробуйте ещё раз.</string>
     <string name="iptv_player_err_list_gone">Этого канала больше нет</string>
     <string name="iptv_player_err_list_empty">Из его списков не удалось загрузить ничего</string>
     <string name="iptv_player_err_list_no_stream">Не найден поток, который можно воспроизвести, для %1$s</string>

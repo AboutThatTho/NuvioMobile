@@ -475,6 +475,41 @@ internal fun PlayerRuntimeController.tryAudioTrackPcmFallback(
 }
 
 /**
+ * Retries the current stream once with E-AC-3 constrained to 5.1 when the 7.1 encoder
+ * rejects an unsupported input channel layout.
+ */
+@androidx.annotation.OptIn(UnstableApi::class)
+internal fun PlayerRuntimeController.tryEac3FiveOneFallback(error: PlaybackException): Boolean {
+    if (currentInternalPlayerEngine != com.nuvio.tv.data.local.InternalPlayerEngine.EXOPLAYER) return false
+    if (!Eac3TranscodingSupport.isLayoutMismatch(error)) return false
+    if (currentStreamUrl.isBlank() || retryEac3AtFiveOneForStreamUrl == currentStreamUrl) return false
+    val settings = currentPlayerSettingsForReport
+    if (settings.audioTranscodingMode != com.nuvio.tv.data.local.AudioTranscodingMode.EAC3 ||
+        settings.limitEac3ToFiveOne
+    ) {
+        return false
+    }
+
+    retryEac3AtFiveOneForStreamUrl = currentStreamUrl
+    val savedPosition = _exoPlayer?.currentPosition?.takeIf { it > 0L } ?: 0L
+    val paused = userPausedManually
+    Log.w(
+        PlayerRuntimeController.TAG,
+        "E-AC-3 7.1 layout mismatch; retrying stream at E-AC-3 5.1 (position=${savedPosition}ms)"
+    )
+    showRecoveryOverlay()
+    errorRetryJob?.cancel()
+    errorRetryJob = scope.launch {
+        releasePlayer(flushPlaybackState = false)
+        if (savedPosition > 0L) {
+            _uiState.update { it.copy(pendingSeekPosition = savedPosition) }
+        }
+        reinitializeCurrentStream(startPaused = paused)
+    }
+    return true
+}
+
+/**
  * Takes the next step of [PlayerAudioFallbackPolicy] for an audio failure on the current stream.
  * Returns false once every step is in force, so the caller falls through to the rest of the chain.
  */
@@ -560,6 +595,8 @@ internal fun PlayerRuntimeController.tryParsingErrorProbeFallback(
 ): Boolean {
     // Generic probes cannot carry a portal's per-request credential policy.
     if (com.nuvio.tv.core.player.isStalkerPlaybackAddress(currentStreamUrl) || mediaSourceFactory.stalkerMediaPolicy != null) return false
+    // Nothing to probe at a SABR stream's address (tryNuTubeStreamRefresh).
+    if (com.nuvio.tv.youtube.NuTubeSabr.videoIdOf(currentStreamUrl) != null) return false
     if (currentVideoTrackIsLikelyVc1 ||
         Vc1VideoFormatHeuristics.isLikelyVc1(streamName = _uiState.value.currentStreamName ?: streamName)
     ) {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"釘選到第一位"</string>
+    <string name="cw_action_unpin">"取消釘選"</string>
+    <string name="cw_pinned">"已釘選"</string>
+</resources>

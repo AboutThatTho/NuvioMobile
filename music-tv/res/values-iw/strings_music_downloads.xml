@@ -12,4 +12,6 @@
         <item quantity="two">%d שירים</item>
         <item quantity="other">%d שירים</item>
     </plurals>
+    <string name="music_dl_on_this_device">במכשיר הזה</string>
+    <string name="music_dl_local_subtitle_device">שירים שהורדתם ומוזיקה במכשיר הזה</string>
 </resources>

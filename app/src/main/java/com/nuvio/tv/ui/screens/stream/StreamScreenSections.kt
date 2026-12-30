@@ -9,6 +9,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -74,6 +75,7 @@ import kotlinx.coroutines.launch as coroutineLaunch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileSourcesPadding
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.util.spokenHeading
 import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.HazeState
@@ -93,7 +95,7 @@ internal fun LeftContentSection(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    var logoLoadFailed by remember(logo) { mutableStateOf(false) }
+    var logoLoadFailed by remember(logo) { mutableStateOf(DarkLogos.known(logo)) }
     val density = LocalDensity.current
     val logoModel = remember(context, logo) {
         logo?.let { image ->
@@ -120,6 +122,7 @@ internal fun LeftContentSection(
                     model = logoModel,
                     contentDescription = title,
                     onError = { logoLoadFailed = true },
+                    onSuccess = { if (DarkLogos.check(logo, it.result.image)) logoLoadFailed = true },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(com.nuvio.tv.mobile.mobileDp(120.dp, 72.dp)),
@@ -198,6 +201,7 @@ internal fun RightStreamSection(
     availableAddons: List<String>,
     sourceChips: List<SourceChipItem>,
     selectedAddonFilter: String?,
+    listControls: StreamListControls? = null,
     showFileSizeBadges: Boolean,
     showAddonLogo: Boolean,
     badgePlacement: StreamBadgePlacement,
@@ -206,6 +210,7 @@ internal fun RightStreamSection(
     onRefresh: () -> Unit,
     sharedStream: SharedStream?,
     partySource: PartySource?,
+    lastUsedStreamIndex: Int = -1,
     onSharedStreamSelected: (Stream) -> Unit,
     onStreamSelected: (Stream) -> Unit,
     focusedStreamIndex: Int,
@@ -281,6 +286,14 @@ internal fun RightStreamSection(
             firstStreamFocusRequestId += 1
         }
     }
+    // Best Quality First and late add-ons reorder the list just after it took the highlight, which then lands on the
+    // buttons above. Until a key is pressed it goes back to the first source.
+    var keyPressed by remember { mutableStateOf(false) }
+    LaunchedEffect(firstStreamKey, listHasFocus, isLoading, keyPressed, firstResultFocusAssigned) {
+        if (isLoading || firstStreamKey == null || listHasFocus || keyPressed || userMovedFromFirstResult || !firstResultFocusAssigned) return@LaunchedEffect
+        kotlinx.coroutines.delay(300)
+        firstStreamFocusRequestId += 1
+    }
     var trackedFirstStreamKey by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(firstStreamKey, selectedAddonFilter, listHasFocus) {
         if (selectedAddonFilter != null) {
@@ -309,6 +322,7 @@ internal fun RightStreamSection(
 
     Column(
         modifier = modifier
+            .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) keyPressed = true; false }
             .then(Modifier.mobileSourcesPadding(NuvioTheme.spacing.xxxl))
     ) {
         androidx.compose.animation.AnimatedVisibility(
@@ -383,7 +397,8 @@ internal fun RightStreamSection(
                         enter = fadeIn(animationSpec = tween(300)),
                         exit = fadeOut(animationSpec = tween(300))
                     ) {
-                        AddonFilterChips(
+                        SourceChipsRow(listControls) { toFilter -> AddonFilterChips(
+                            onStartEdge = toFilter,
                             addons = availableAddons,
                             sourceChips = sourceChips,
                             selectedAddon = selectedAddonFilter,
@@ -391,6 +406,7 @@ internal fun RightStreamSection(
                             onRefresh = {
                                 userMovedFromFirstResult = false
                                 firstResultFocusAssigned = false
+                                keyPressed = false
                                 onRefresh()
                             },
                             onAddonSelected = { onAddonFilterSelected(it) },
@@ -398,7 +414,7 @@ internal fun RightStreamSection(
                             externalOrderedNames = orderedAddonNames,
                             chipListState = chipListState,
                             debugTag = "StreamScreen"
-                        )
+                        ) }
                     }
                 }
 
@@ -442,13 +458,14 @@ internal fun RightStreamSection(
                             )
                         }
                         sharedStream == null && streams.isEmpty() -> {
-                            EmptyState(downloadMode)
+                            if (listControls?.choice?.filtering == true) NoStreamMatches() else EmptyState(downloadMode)
                         }
                         else -> {
                             StreamsList(
                                 streams = streams,
                                 sharedStream = sharedStream,
                                 partySource = partySource,
+                                lastUsedStreamIndex = lastUsedStreamIndex,
                                 onSharedStreamSelected = onSharedStreamSelected,
                                 onStreamSelected = onStreamSelected,
                                 focusedStreamIndex = focusedStreamIndex,
@@ -457,6 +474,7 @@ internal fun RightStreamSection(
                                 firstStreamFocusRequestId = firstStreamFocusRequestId,
                                 availableAddons = availableAddons,
                                 selectedAddonFilter = selectedAddonFilter,
+                                listChoice = listControls?.choice,
                                 showFileSizeBadges = showFileSizeBadges,
                                 showAddonLogo = showAddonLogo,
                                 badgePlacement = badgePlacement,

@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinRestFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -55,6 +58,7 @@ import java.util.Date
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.DarkLogos
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
@@ -180,7 +184,7 @@ private fun PauseMetadataView(
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
             if (!logo.isNullOrBlank()) {
-                var logoFailed by remember(logo) { mutableStateOf(false) }
+                var logoFailed by remember(logo) { mutableStateOf(DarkLogos.known(logo)) }
                 if (!logoFailed) {
                     val context = LocalContext.current
                     val logoRequest = remember(context, logo) {
@@ -196,7 +200,8 @@ private fun PauseMetadataView(
                         contentScale = ContentScale.Fit,
                         alignment = Alignment.BottomStart,
                         modifier = Modifier.height(96.dp),
-                        onError = { logoFailed = true }
+                        onError = { logoFailed = true },
+                        onSuccess = { if (DarkLogos.check(logo, it.result.image)) logoFailed = true }
                     )
                 } else {
                     Text(
@@ -275,7 +280,10 @@ private fun PauseMetadataView(
 
                 // Scrolls each name well inside the row: brought only to its edge, it would lose its lift there.
                 CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
+                    val castRow = rememberLazyListState()
                     LazyRow(
+                        modifier = Modifier.offset(x = -NUVIO_TAB_LIFT_ROOM).rowEdgeFade(castRow), // The first name under the heading, its room outside
+                        state = castRow,
                         contentPadding = PaddingValues(horizontal = NUVIO_TAB_LIFT_ROOM),
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                         content = {

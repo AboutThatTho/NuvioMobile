@@ -78,7 +78,7 @@ class FastRewindControllerTest {
         session = LiveTvTimeshift.Session(LiveTvTimeshift.Kind.TS, 10_000L,
             Uri.fromFile(File(dir, "index.m3u8")), dir, mockk())
         every { recorder.session } returns session
-        every { recorder.start(channel.url, channel.headers, controller.timeshiftMinutes, fastTs = true) } returns session
+        every { recorder.start(channel.url, channel.headers, controller.timeshiftMinutes, fastTs = true, onPlaylist = any()) } returns session
         every { recorder.isRecording } returns true
         every { recorder.historyAvailable } returns true
         every { recorder.savedMs } answers { saved }
@@ -209,7 +209,7 @@ class FastRewindControllerTest {
         every { player.stop() } answers { state = Player.STATE_IDLE }
         val next = channel.copy(key = "next", url = "https://example.invalid/next.ts")
         every { recorder.start(next.url, next.headers, controller.timeshiftMinutes,
-            fastTs = true, fastTsHandoff = any()) } returns session
+            fastTs = true, fastTsHandoff = any(), onPlaylist = any()) } returns session
         return next
     }
 
@@ -224,15 +224,48 @@ class FastRewindControllerTest {
         tracked.open(mockk<DataSpec>())
         controller.play(next)
         shadowOf(Looper.getMainLooper()).idleFor(3, TimeUnit.SECONDS)
-        verify(exactly = 0) { recorder.start(next.url, any(), any(), fastTs = true, fastTsHandoff = any()) }
+        verify(exactly = 0) { recorder.start(next.url, any(), any(), fastTs = true, fastTsHandoff = any(), onPlaylist = any()) }
         tracked.close()
         shadowOf(Looper.getMainLooper()).idleFor(LIVE_PROVIDER_SETTLE_MS + 1, TimeUnit.MILLISECONDS)
-        verify(exactly = 1) { recorder.start(next.url, any(), any(), fastTs = true, fastTsHandoff = false) }
+        verify(exactly = 1) { recorder.start(next.url, any(), any(), fastTs = true, fastTsHandoff = false, onPlaylist = any()) }
+    }
+
+    /** The channel playing straight from the provider, without Rewind Anytime; its open connection. */
+    private fun directConnection(): HttpDataSource {
+        controller.rewindAlways = false
+        val build = controller.javaClass.declaredKotlinMethod("buildMediaSource", String::class.java, Map::class.java,
+            Boolean::class.javaPrimitiveType).apply { isAccessible = true }
+        build.invoke(controller, channel.url, channel.headers, true)
+        val owner = field("directResponse").get(controller) as DirectTsHandoff
+        val http = mockk<HttpDataSource>(relaxed = true)
+        return owner.wrap(mockk { every { createDataSource() } returns http }).createDataSource().also { it.open(mockk<DataSpec>()) }
+    }
+
+    @Test fun `without the rewind buffer too the old stream closes before the next one opens`() {
+        val next = startFromDirect()
+        val old = directConnection()
+        controller.play(next)
+        shadowOf(Looper.getMainLooper()).idleFor(3, TimeUnit.SECONDS)
+        verify(atLeast = 1) { player.stop() }
+        verify(exactly = 1) { player.setMediaSource(any<MediaSource>()) } // The first channel's, from the setup
+        old.close()
+        shadowOf(Looper.getMainLooper()).idleFor(LIVE_PROVIDER_SETTLE_MS + 1, TimeUnit.MILLISECONDS)
+        verify(exactly = 2) { player.setMediaSource(any<MediaSource>()) }
+        assertEquals("next", controller.state.value.channelKey)
+    }
+
+    @Test fun `choosing the channel that already plays keeps its stream open`() {
+        startFromDirect()
+        directConnection()
+        controller.play(channel)
+        shadowOf(Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
+        verify(exactly = 0) { player.stop() }
+        assertNotNull(field("directResponse").get(controller))
     }
 
     @Test fun `untracked active direct source retains conservative handoff`() {
         val next = startFromDirect()
         controller.play(next)
-        verify(exactly = 1) { recorder.start(next.url, any(), any(), fastTs = true, fastTsHandoff = true) }
+        verify(exactly = 1) { recorder.start(next.url, any(), any(), fastTs = true, fastTsHandoff = true, onPlaylist = any()) }
     }
 }

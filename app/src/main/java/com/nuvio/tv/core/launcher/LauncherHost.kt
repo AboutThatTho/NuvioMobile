@@ -51,6 +51,9 @@ class LauncherHost(
     internal val pendingMappedRouteRequest = MutableStateFlow<String?>(null)
     internal val pendingMappedRouteNonce = MutableStateFlow(0)
 
+    /** Set when a mapped Previous Channel was pressed where no channel is on. */
+    internal val pendingLastChannel = MutableStateFlow(false)
+
     /**
      * Incremented on every HOME request (the Home key via the Home app role or the launcher's
      * accessibility service, or a plain HOME-category launch). Navigation observes it and returns to the
@@ -175,6 +178,7 @@ class LauncherHost(
         if (mapper != null && mapper.captureController.isListening()) {
             if (forwardToMapper(mapper, event)) return true
         }
+        if (com.nuvio.tv.launcher.TvLinkQuestionKeys.onKey(event)) return true // A question over a video
         // Picture-in-picture: holding Back goes to the small window, and the arrows move it while it's being moved.
         if (!ambient().isShowing.value && com.nuvio.tv.launcher.PipWindow.onKey(event)) return true
         // The remote's Apps button opens the launcher's own Apps page instead of the TV's app list.
@@ -290,6 +294,10 @@ class LauncherHost(
                 true
             }
             ButtonAction.OpenTvGuide -> { openMappedRoute(Screen.LiveTv.route); true }
+            ButtonAction.PreviousChannel -> {
+                if (!PreviousChannelButton.press(activity)) pendingLastChannel.value = true
+                true
+            }
             ButtonAction.OpenLiveTv -> {
                 com.nuvio.tv.livetv.calendar.CalendarNav.openLiveTv()
                 true
@@ -303,6 +311,10 @@ class LauncherHost(
             }
             ButtonAction.OpenQuickSettings -> {
                 pendingGearPanel.value = true
+                true
+            }
+            ButtonAction.ToggleCamera -> {
+                com.nuvio.tv.cameras.CameraButton.press(activity)
                 true
             }
             ButtonAction.OpenNowPlaying -> {

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"पहले On Demand से चलाएँ"</string>
+    <string name="on_demand_first_sub">"आपके प्रोवाइडर के पास टाइटल होने पर उसकी कॉपी चलती है और बाकी सोर्स बैकअप रहते हैं। स्ट्रीम का अपने-आप चयन मैन्युअल पर हो, तो यह उसे सबसे अच्छी क्वालिटी पर कर देता है।"</string>
+</resources>

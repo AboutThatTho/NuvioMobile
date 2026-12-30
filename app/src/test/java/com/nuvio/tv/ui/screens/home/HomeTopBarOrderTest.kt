@@ -142,7 +142,7 @@ class HomeTopBarOrderTest {
         assertTrue(CLOCK !in shown())
     }
 
-    @Test fun `the time ends in line with the fourth Continue Watching card`() {
+    @Test @Config(qualifiers = "w960dp-h540dp-land-television") fun `the time ends in line with the fourth Continue Watching card`() {
         showBar(profile)
         // 52 dp to the first card, then four stock cards (126 dp posters) with 12 dp between them.
         assertEquals(52f + 4 * 126f * 1.24f * 1.34f + 3 * 12f, bounds(clock).right.value, 1f)
@@ -163,7 +163,7 @@ class HomeTopBarOrderTest {
     private val clock = hasText(":", substring = true)
     private fun bounds(matcher: androidx.compose.ui.test.SemanticsMatcher) = compose.onNode(matcher).getUnclippedBoundsInRoot()
 
-    @Test fun `the bar follows the order, with the clock closer than a button and no hole where nothing is playing`() {
+    @Test @Config(qualifiers = "w960dp-h540dp-land-television") fun `the bar follows the order, with the clock closer than a button and no hole where nothing is playing`() {
         HomeTopBarOrder.set(context, listOf(CLOCK, NOW_PLAYING, SETTINGS, NOTIFICATIONS) + (stock - setOf(CLOCK, NOW_PLAYING, SETTINGS, NOTIFICATIONS)))
         LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON, true)
         showBar(profile)
@@ -173,6 +173,23 @@ class HomeTopBarOrderTest {
         compose.runOnIdle { HomeTopBarOrder.set(context, stock) }
         compose.waitForIdle()
         assertTrue(bounds(settings).right < bounds(clock).left)
+    }
+
+    @Test fun `a phone near a TV has the TV button before the others`() {
+        val tv = com.nuvio.tv.mobile.NearbyTv("a", "Living Room", "", 1)
+        val button = hasClickAction() and androidx.compose.ui.test.hasAnyDescendant(hasContentDescription("Play on TV")).or(hasContentDescription("Play on TV"))
+        com.nuvio.tv.mobile.PhoneTvLink.pretend(com.nuvio.tv.mobile.PhoneTvState(listOf(tv)))
+        val pictures = com.nuvio.tv.ui.testing.TabletPill()
+        try {
+            com.nuvio.tv.mobile.MobileMode.touchscreen = true
+            showBar(profile)
+            listOf(clock, settings).forEach { assertTrue(bounds(it).left - bounds(button).right >= 13.dp) }
+            pictures.picture(compose, "tv-top-bar")
+        } finally {
+            com.nuvio.tv.mobile.PhoneTvLink.pretend(com.nuvio.tv.mobile.PhoneTvState())
+            com.nuvio.tv.mobile.MobileMode.touchscreen = null
+            com.nuvio.tv.mobile.MobileMode.phoneDevice = false
+        }
     }
 
     @Test fun `the weather sits as close to the settings button as the clock does`() {

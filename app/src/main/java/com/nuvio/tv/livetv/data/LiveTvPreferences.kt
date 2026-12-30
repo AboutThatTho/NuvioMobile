@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
@@ -95,7 +96,7 @@ class LiveTvPreferences @Inject internal constructor(
     internal suspend fun close() = background.coroutineContext.job.cancelAndJoin()
 
     internal val rawStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        scope = background,
+        scope = background + com.nuvio.tv.core.util.settingsThreads,
         produceFile = { context.preferencesDataStoreFile("live_tv") }
     )
 
@@ -106,7 +107,7 @@ class LiveTvPreferences @Inject internal constructor(
      * kept apart so saving it doesn't rewrite and re-read the main settings every time.
      */
     internal val deviceStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(
-        scope = background,
+        scope = background + com.nuvio.tv.core.util.settingsThreads,
         produceFile = { context.preferencesDataStoreFile("live_tv_device") }
     )
 
@@ -114,6 +115,7 @@ class LiveTvPreferences @Inject internal constructor(
         val playlists = stringPreferencesKey("playlists")
         val epgs = stringPreferencesKey("epg_sources")
         val listChannels = stringPreferencesKey("list_channels") // Our own channel lists
+        val listChannelSchedules = stringPreferencesKey(com.nuvio.tv.livetv.lists.ListChannelSharing.KEY)
 
         val showInSidebar = booleanPreferencesKey("show_in_sidebar")
         val showImportProgress = booleanPreferencesKey("show_import_progress")
@@ -224,6 +226,7 @@ class LiveTvPreferences @Inject internal constructor(
         val onDemandInStreams = booleanPreferencesKey("on_demand_in_streams")
         val onDemandStreamsPosition = stringPreferencesKey("on_demand_streams_position")
         val onDemandAutoPlay = booleanPreferencesKey("on_demand_auto_play")
+        val onDemandFirst = booleanPreferencesKey("on_demand_first")
         val onDemandPlayDirect = booleanPreferencesKey("on_demand_play_direct")
         val searchOrder = stringPreferencesKey("search_order")
         val searchPreview = booleanPreferencesKey("search_preview")
@@ -290,7 +293,9 @@ class LiveTvPreferences @Inject internal constructor(
         val timeshiftEnabled = booleanPreferencesKey("timeshift_enabled")
         val timeshiftMinutes = intPreferencesKey("timeshift_minutes")
         val rewindAlways = booleanPreferencesKey("rewind_always")
+        val channelsAhead = intPreferencesKey("channels_ahead")
         val captionsByDefault = booleanPreferencesKey("captions_by_default")
+        val replaySpeedPercent = intPreferencesKey("replay_speed_percent")
         val subtitleSizePercent = intPreferencesKey("subtitle_size_percent")
         val subtitleVerticalOffsetPercent = intPreferencesKey("subtitle_vertical_offset_percent")
         val clockMode = stringPreferencesKey("clock_mode")
@@ -524,6 +529,7 @@ class LiveTvPreferences @Inject internal constructor(
         com.nuvio.tv.livetv.model.LiveTvLoadReport.settingsSource = {
             val profile = profileManager.activeProfile?.name?.takeIf { it.isNotBlank() }
                 ?: "profile ${profileManager.activeProfileId.value}"
+            com.nuvio.tv.livetv.player.Mpeg2Report.lines(context) +
             com.nuvio.tv.livetv.model.LiveTvLoadReport.describeSettings(
                 profile, playlists.first(), userState.first(), settings.first()
             )
@@ -536,6 +542,14 @@ class LiveTvPreferences @Inject internal constructor(
         }
         background.launch {
             profileManager.activeProfileId.collect { id -> runCatching { seedProfile(id) } }
+        }
+        // What was opened with the PIN locks again on another profile or after a new PIN.
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            com.nuvio.tv.livetv.parental.ParentalControls.relockOnChange(
+                kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p, id ->
+                    id to p[Keys.parentalPin].orEmpty()
+                }
+            )
         }
         // Keeps the matched-profiles list current (it also arrives with a cloud restore).
         background.launch {
@@ -658,7 +672,7 @@ class LiveTvPreferences @Inject internal constructor(
         noteRemovedSources(removed)
     }
 
-    suspend fun updateEpgSources(transform: (List<EpgSource>) -> List<EpgSource>) {
+    suspend fun updateEpgSources(transform: (List<EpgSource>) -> List<EpgSource>) = sourceMutations.withLock {
         var removed = emptySet<String>()
         store.edit { p ->
             val before = decodeEpgs(p[Keys.epgs])
@@ -707,6 +721,10 @@ class LiveTvPreferences @Inject internal constructor(
      */
     val listChannelDefs: Flow<String> =
         kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p, id -> p[my(Keys.listChannels, id)] ?: "" }
+            .distinctUntilChanged()
+    /** The list channels' schedules, shared by the account's devices ([com.nuvio.tv.livetv.lists.ListChannelSharing]). */
+    val listChannelSchedules: Flow<String> =
+        kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p, id -> p[my(Keys.listChannelSchedules, id)] ?: "" }
             .distinctUntilChanged()
 
 
@@ -876,14 +894,14 @@ class LiveTvPreferences @Inject internal constructor(
     // ---------- Channels renamed in the playlist ----------
     // Everything kept per channel key, in every profile: favorites, recents, last channels,
     // hidden channels, groups you made, channel order and copies, reminders, and the per-channel
-    // renames, logos, numbers, guide choices, picture shapes, audio and quality.
+    // renames, logos, numbers, guide choices, picture shapes, audio, quality and captions.
 
     internal val keyLists = setOf("favorites", "recent")
     internal val keySingles = setOf("last_channel", "previous_channel")
     internal val keyListMaps = setOf("channel_order", "channel_copies")
     internal val keyMaps = setOf(
         "channel_names", "channel_logos", "channel_numbers", "epg_overrides",
-        "picture_shapes", "channel_audio", "channel_quality"
+        "picture_shapes", "channel_audio", "channel_quality", "channel_captions", "recent_groups"
     )
 
     suspend fun renamedChannelsChecked(): Boolean = deviceStore.data.first()[Keys.renamedChannelsChecked] == true
@@ -901,6 +919,7 @@ class LiveTvPreferences @Inject internal constructor(
                 in keyListMaps -> decodeListMap(v as? String).values.forEach { list -> list.forEach { out += ChannelPlacement.baseKeyOf(it) } }
                 "reminders" -> decodeReminders(v as? String).forEach { out += ChannelPlacement.baseKeyOf(it.channelKey) }
                 in keyMaps -> decodeStringMap(v as? String).keys.forEach { out += ChannelPlacement.baseKeyOf(it) }
+                in BackupChoiceKeys.names -> decodeListMap(v as? String).forEach { (key, list) -> out += key; out += list }
             }
         }
         collect(store.data.first())
@@ -926,8 +945,13 @@ class LiveTvPreferences @Inject internal constructor(
         }
     }
 
-    /** [addToRecent] false: adult channels, which never go in Recently watched. */
-    suspend fun recordWatched(key: String, addToRecent: Boolean = true) {
+    /**
+     * [addToRecent] false: adult channels, which never go in Recently watched. [backupOf]: the
+     * channel this one is a backup of (it wouldn't play, or the copy was picked from Backups).
+     * The channel before stays the one watched before that, so Last Channel doesn't go back to
+     * the channel that was just left for its backup.
+     */
+    suspend fun recordWatched(key: String, addToRecent: Boolean = true, backupOf: String? = null) {
         // Last/previous/recent are kept on the original channel, whichever spot was watched.
         val base = ChannelPlacement.baseKeyOf(key)
         // A game must not replace the last/previous Live TV channel, even for auto-resume.
@@ -935,7 +959,8 @@ class LiveTvPreferences @Inject internal constructor(
         if (currentPlaylists().any { it.id == sourceId && it.sportsOnly }) return
         store.edit { p ->
             val last = p[my(Keys.lastChannel)]
-            if (last != null && last != base) p[my(Keys.previousChannel)] = last
+            val stoodInFor = backupOf?.let { ChannelPlacement.baseKeyOf(it) }
+            if (last != null && last != base && last != stoodInFor) p[my(Keys.previousChannel)] = last
             p[my(Keys.lastChannel)] = base
             if (addToRecent) {
                 val recent = decodeStringList(p[my(Keys.recent)]).filter { it != base }
@@ -997,7 +1022,9 @@ class LiveTvPreferences @Inject internal constructor(
         }
     }
 
-    suspend fun exportForSync(): JSONObject {
+    suspend fun exportForSync(): JSONObject = com.nuvio.tv.settings.sharing.SharingTransactions.whenQuiet { exportForSyncOnce() }
+
+    private suspend fun exportForSyncOnce(): JSONObject {
         val sharingStamp=com.nuvio.tv.settings.sharing.SharingTransactions.snapshot()
         migrateLegacyUsenet()
         val p = rawStore.data.first()
@@ -1038,9 +1065,12 @@ class LiveTvPreferences @Inject internal constructor(
     }
 
     /** A deliberate backup also includes playback choices that automatic sync keeps on each TV. */
-    suspend fun exportForBackup(includeNetworkFolder: Boolean = true): JSONObject {
+    suspend fun exportForBackup(includeNetworkFolder: Boolean = true): JSONObject =
+        com.nuvio.tv.settings.sharing.SharingTransactions.whenQuiet { exportForBackupOnce(includeNetworkFolder) }
+
+    private suspend fun exportForBackupOnce(includeNetworkFolder: Boolean): JSONObject {
         val sharingStamp=com.nuvio.tv.settings.sharing.SharingTransactions.snapshot()
-        val data = exportForSync()
+        val data = exportForSyncOnce().also(com.nuvio.tv.livetv.sync.MusicListMerge::dropSignIns)
         val sharingValues=JSONObject();sharingExport(sharingValues,true)
         data.put(com.nuvio.tv.settings.sharing.SharingBackup.KEY,JSONObject(com.nuvio.tv.settings.sharing.SharingBackup.encode((kotlinx.serialization.json.Json.parseToJsonElement(sharingValues.toString()) as kotlinx.serialization.json.JsonObject)).toString()))
         data.put(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,JSONObject().put("t","str").put("v",com.nuvio.tv.settings.sharing.SharingPolicy.current.encode()))
@@ -1095,6 +1125,7 @@ class LiveTvPreferences @Inject internal constructor(
             }
         } else data
         preferenceSettings.combineBackup(setup)
+        com.nuvio.tv.livetv.sync.MusicListMerge.combineBackup(context, setup)
         val changed = importFromSync(com.nuvio.tv.livetv.sync.projectXtreamBackupHosts(setup, currentPlaylists()))
         DeviceSettingsBackup.networkFolder(device)?.let { folder ->
             check(kotlinx.coroutines.withContext(Dispatchers.IO) { NetworkFolderStore.restoreFromBackup(context, folder) }) {
@@ -1264,8 +1295,6 @@ class LiveTvPreferences @Inject internal constructor(
             "remote_buttons_v1" // From the removed per-screen remote buttons: a TV that saved one never syncs it
         )
         internal val PROFILE_SUFFIX = Regex("""_p\d+$""")
-        /** A playlist id (they are random UUIDs). */
-        internal val PLAYLIST_ID = Regex("""[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}""")
         /** Also matches each profile's own copy ("recent_p2"). */
         val SYNC_EXCLUDED = object : AbstractSet<String>() {
             override val size get() = SYNC_EXCLUDED_BASE.size

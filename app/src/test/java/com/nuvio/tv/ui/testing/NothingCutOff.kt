@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.testing
 
+import android.graphics.Insets
+import android.view.WindowInsets
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.isRoot
 import android.app.Application
 import android.content.pm.PackageManager
 import androidx.compose.ui.geometry.Rect
@@ -20,6 +24,13 @@ import kotlin.math.abs
 /** Makes the test's device a television, as Compose scrolls the highlighted item differently there. Call it before drawing the page. */
 fun asTelevision() = shadowOf(ApplicationProvider.getApplicationContext<Application>().packageManager)
     .setSystemFeature(PackageManager.FEATURE_LEANBACK, true)
+
+/** Gives the window opened last a phone's clock and camera at the top, [height] pixels tall, as Android tells it. */
+fun ComposeContentTestRule.phoneClock(height: Int) {
+    val view = (onAllNodes(isRoot()).fetchSemanticsNodes().last().root as ViewRootForTest).view
+    val bars = WindowInsets.Builder().setInsets(WindowInsets.Type.statusBars(), Insets.of(0, height, 0, 0)).build()
+    runOnUiThread { view.dispatchApplyWindowInsets(bars) }
+}
 
 private const val SLACK = 1.5f // Rounding, in pixels
 
@@ -67,7 +78,7 @@ fun ComposeContentTestRule.assertNothingCutOff(skip: (String) -> Boolean = { fal
 
 /**
  * The same for a phone, where nothing is highlighted: everything that takes a tap fits across the screen (a row that
- * scrolls sideways may run on), covers nothing else that does, and is not squashed. [page] is called for each part of a
+ * scrolls sideways may run on), covers nothing else that does, is not squashed, and takes a tap on 48 x 48 dp. [page] is called for each part of a
  * long page: scroll on and say whether there was more.
  */
 fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
@@ -75,7 +86,8 @@ fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
     val problems = linkedSetOf<String>()
     var checked = 0
     do {
-        val all = onAllNodes(tappable).fetchSemanticsNodes(atLeastOneRootRequired = false).filter { it.boundsInRoot.height > SLACK }
+        val all = onAllNodes(tappable).fetchSemanticsNodes(atLeastOneRootRequired = false)
+            .filter { it.layoutInfo.isPlaced && it.boundsInRoot.height > SLACK } // A list keeps a row or two it has scrolled away, for reuse
         for (node in all) {
             checked++
             val whole = node.drawn(cut = false)
@@ -83,16 +95,27 @@ fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
             val runsOn = generateSequence(node.parent) { it.parent }.any { it.config.getOrNull(SemanticsProperties.HorizontalScrollAxisRange) != null }
             if (!runsOn && (seen.left - whole.left > SLACK || whole.right - seen.right > SLACK)) problems += "\"${node.name()}\" does not fit across: $seen of $whole"
             if (whole.width < MIN_TAP * density.density || whole.height < MIN_TAP * density.density) problems += "\"${node.name()}\" is too small to tap: $whole"
+            // What a finger hits: Compose gives a small control 48 dp by itself, unless its page is drawn smaller or its row cuts it.
+            val touch = node.touchBoundsInRoot
+            val shownWhole = node.shownWhole()
+            if (shownWhole && (touch.width < FINGER * density.density - SLACK || touch.height < FINGER * density.density - SLACK))
+                problems += "\"${node.name()}\" takes taps on ${(touch.width / density.density).toInt()} x ${(touch.height / density.density).toInt()} dp, less than $FINGER"
             val family = node.family()
             all.filter { it.id !in family && it.root === node.root && it.drawn().overlaps(seen) }
                 .forEach { problems += "\"${node.name()}\" covers part of \"${it.name()}\": $seen and ${it.drawn()}" }
+            // Small ones side by side share their 48 dp, and a tap meant for one lands on the other.
+            all.filter { it.id !in family && it.root === node.root && it.id > node.id && it.shownWhole() && shownWhole }
+                .filter { val both = touch.intersect(it.touchBoundsInRoot); both.width > SHARED * density.density && both.height > SHARED * density.density }
+                .forEach { problems += "\"${node.name()}\" and \"${it.name()}\" are too close to tap: $seen and ${it.drawn()}" }
         }
     } while (page())
     assertTrue("Nothing on the screen takes a tap, so nothing was checked", checked > 0)
     assertTrue("Cut off, covered or too small (docs/THEME.md):\n" + problems.joinToString("\n"), problems.isEmpty())
 }
 
-private const val MIN_TAP = 24 // dp, the least that can be hit with a finger
+private const val SHARED = 8 // dp of their 48 that two small neighbours may share: at least 40 stay each one's own
+private const val MIN_TAP = 24 // dp, the least a control may be drawn
+private const val FINGER = 48 // dp, the area that takes the tap (docs/THEME.md)
 
 private fun Rect.overlaps(other: Rect) = intersect(other).let { it.width > SLACK && it.height > SLACK }
 
@@ -143,3 +166,9 @@ private fun SemanticsNode.name(): String =
     config.getOrNull(SemanticsProperties.Text)?.joinToString(" ") { it.text }?.takeIf { it.isNotBlank() }
         ?: config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(" ")?.takeIf { it.isNotBlank() }
         ?: "unnamed $id"
+
+private fun SemanticsNode.shownWhole(): Boolean {
+    val whole = drawn(cut = false)
+    val seen = drawn()
+    return seen.width >= whole.width - SLACK && seen.height >= whole.height - SLACK
+}

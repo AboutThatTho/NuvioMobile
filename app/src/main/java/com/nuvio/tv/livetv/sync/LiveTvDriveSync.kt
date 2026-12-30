@@ -1,7 +1,12 @@
 package com.nuvio.tv.livetv.sync
 
+import com.nuvio.tv.livetv.data.forgetDeletedPlaylists
+import com.nuvio.tv.settings.sharing.SharedLists
+import com.nuvio.tv.settings.sharing.SharingTransfer
+import com.nuvio.tv.ui.components.googleCodeLink
 import android.content.Context
 import androidx.annotation.StringRes
+import com.nuvio.tv.livetv.lists.ListChannelSharing
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import android.os.Build
@@ -23,6 +28,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import okhttp3.FormBody
 import okhttp3.Request
 import org.json.JSONObject
@@ -61,7 +68,7 @@ class LiveTvDriveSync @Inject constructor(
     @ApplicationContext private val context: Context,
     private val prefs: LiveTvPreferences,
     private val repository: LiveTvRepository
-) {
+) : SetupStore {
     private fun text(@StringRes id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -78,7 +85,7 @@ class LiveTvDriveSync @Inject constructor(
     private val clientSecret = BuildConfig.GOOGLE_DRIVE_CLIENT_SECRET
 
     private val _state = MutableStateFlow(loadState())
-    val state: StateFlow<DriveSyncState> = _state.asStateFlow()
+    override val state: StateFlow<DriveSyncState> = _state.asStateFlow()
 
     private var signInJob: Job? = null
     // A late Drive response belongs only to the sign-in that started the operation.
@@ -92,8 +99,7 @@ class LiveTvDriveSync @Inject constructor(
     )
 
     private val _account = MutableStateFlow(savedAccount())
-    /** The connected account, or null. */
-    val account: StateFlow<DriveAccount?> = _account.asStateFlow()
+    override val account: StateFlow<DriveAccount?> = _account.asStateFlow()
 
     private fun savedAccount(): DriveAccount? {
         if (!_state.value.available || store.getString(KEY_REFRESH, null) == null) return null
@@ -101,12 +107,11 @@ class LiveTvDriveSync @Inject constructor(
         return DriveAccount("drive_" + sha(email ?: store.getString(KEY_NO_EMAIL_ID, null).orEmpty()).take(24), email)
     }
 
-    /** Called with the account when someone has just signed in here, before [account] changes. */
-    @Volatile var onNewSignIn: ((DriveAccount) -> Unit)? = null
+    @Volatile override var onNewSignIn: ((DriveAccount) -> Unit)? = null
 
     // ------------------------------------------------------------------ sign-in
 
-    fun beginSignIn() {
+    override fun beginSignIn() {
         if (!_state.value.available) return
         signInJob?.cancel()
         signInJob = scope.launch {
@@ -136,7 +141,7 @@ class LiveTvDriveSync @Inject constructor(
                 return@launch
             }
             val url = codes.optString("verification_url").ifBlank { "https://www.google.com/device" }
-            val qrUrl = codes.optString("verification_uri_complete").ifBlank { url }
+            val qrUrl = codes.optString("verification_uri_complete").ifBlank { googleCodeLink(userCode) }
             val expiresAt = System.currentTimeMillis() + codes.optLong("expires_in", 1800) * 1000
             var interval = codes.optLong("interval", 5).coerceAtLeast(5)
             _state.value = _state.value.copy(busy = false, signIn = SignInPrompt(userCode, url, qrUrl, expiresAt))
@@ -154,6 +159,7 @@ class LiveTvDriveSync @Inject constructor(
                         )
                     )
                 }.getOrNull() ?: continue
+                if (token.optString("error") !in setOf("authorization_pending", "slow_down")) com.nuvio.tv.mobile.SignInPage.comeBack(context)
                 when (token.optString("error")) {
                     "" -> {
                         store.edit().putString(KEY_MODE, mode).apply()
@@ -177,7 +183,7 @@ class LiveTvDriveSync @Inject constructor(
         }
     }
 
-    fun cancelSignIn() {
+    override fun cancelSignIn() {
         signInJob?.cancel()
         _state.value = _state.value.copy(signIn = null, busy = false)
     }
@@ -224,7 +230,7 @@ class LiveTvDriveSync @Inject constructor(
         _account.value = null
     }
 
-    fun disconnect() {
+    override fun disconnect() {
         val refresh = store.getString(KEY_REFRESH, null)
         cancelSignIn()
         resetConnection()
@@ -244,10 +250,9 @@ class LiveTvDriveSync @Inject constructor(
         send = ::send
     )
 
-    internal suspend fun savedCopy(): DriveCopy? = file.read()
+    override suspend fun savedCopy(): DriveCopy? = file.read()
 
-    /** Saves [data] over the copy [from]; false when another device saved since. */
-    internal suspend fun saveCopy(from: String?, data: JSONObject): DriveSave {
+    override suspend fun saveCopy(from: String?, data: JSONObject): DriveSave {
         val content = JSONObject()
             .put("format", 1)
             .put("savedAt", System.currentTimeMillis())
@@ -258,9 +263,9 @@ class LiveTvDriveSync @Inject constructor(
         return if (file.save(from, content)) DriveSave.SAVED else DriveSave.CONFLICT
     }
 
-    internal suspend fun earlierCopy(): JSONObject? = file.earlier()
+    override suspend fun earlierCopy(): JSONObject? = file.earlier()
 
-    internal suspend fun deleteCopy() = file.delete()
+    override suspend fun deleteCopy() = file.delete()
 
     /** Makes a Drive request with this connection's sign-in. A change of account meanwhile fails it. */
     private suspend fun send(request: Request.Builder): String {
@@ -272,12 +277,20 @@ class LiveTvDriveSync @Inject constructor(
 
     // ------------------------------------------------------------------ writing a setup here
 
+    /** Playlists this setup took away (deleted on another device): what was kept for their channels goes too. */
+    private suspend fun forgetPlaylistsGoneSince(before: List<com.nuvio.tv.livetv.model.PlaylistSource>) {
+        val now = prefs.currentPlaylists().mapTo(HashSet()) { it.id }
+        val gone = before.mapTo(HashSet()) { it.id } - now
+        if (now.isNotEmpty() && gone.isNotEmpty()) prefs.forgetDeletedPlaylists(gone)
+    }
+
     internal suspend fun applyLocally(data: JSONObject, includeDeviceSettings: Boolean = false) {
         run {
             val before = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             val playlistsBefore = prefs.currentPlaylists()
             val changed = if (includeDeviceSettings) prefs.importFromBackup(data)
                 else prefs.importFromSync(projectXtreamBackupHosts(data, playlistsBefore))
+            forgetPlaylistsGoneSince(playlistsBefore)
             val after = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             com.nuvio.tv.livetv.model.PlaylistServerChanges.lines(playlistsBefore, prefs.currentPlaylists())
                 .forEach { com.nuvio.tv.livetv.model.LiveTvLoadReport.add(it) }
@@ -333,12 +346,13 @@ class LiveTvDriveSync @Inject constructor(
             // one side's list replacing the other's: signing in on a TV that already had groups
             // used to lose them (or the saved copy's) on the first sync.
             HashSet<String>().apply { local.keys().forEach { add(it) }; remote.keys().forEach { add(it) } }.forEach { k ->
-                (NuTubeListMerge.merge(k, null, local, remote) ?: DiscoverSync.merge(k, null, local, remote))?.let { out.put(k, it) }
+                (NuTubeListMerge.merge(k, null, local, remote) ?: DiscoverSync.merge(k, null, local, remote) ?: MusicListMerge.merge(k, null, local, remote))?.let { out.put(k, it) }
                 if (k.replace(PROFILE_SUFFIX, "") !in ITEM_KEYS) return@forEach
                 val l = local.optJSONObject(k); val r = remote.optJSONObject(k)
                 if (l == null || r == null) { (l ?: r)?.let { out.put(k, it) }; return@forEach }
                 runCatching { mergeItems(k, null, l, r) }.getOrNull()?.let { out.put(k, it) }
             }
+            combineSharedLists(out, null, local, remote)
             return DeviceSettingsBackup.withoutRecordingOptimization(out)
         }
         val out = JSONObject(remote.toString())
@@ -347,7 +361,7 @@ class LiveTvDriveSync @Inject constructor(
             base.keys().forEach { add(it) }
         }
         keys.forEach { k ->
-            (NuTubeListMerge.merge(k, base, local, remote) ?: DiscoverSync.merge(k, base, local, remote))?.let { out.put(k, it); return@forEach }
+            (NuTubeListMerge.merge(k, base, local, remote) ?: DiscoverSync.merge(k, base, local, remote) ?: MusicListMerge.merge(k, base, local, remote))?.let { out.put(k, it); return@forEach }
             if (UsenetBackup.isKey(k) || PlaybackSettingsBackup.isKey(k) || TvSharedSettingsSync.isFamily(k) || k == DeviceSettingsBackup.KEY) {
                 // An older app omits settings it cannot store. Explicit empty source
                 // configurations reset them; absence alone is never a credential deletion.
@@ -398,7 +412,22 @@ class LiveTvDriveSync @Inject constructor(
                 }
             }
         }
+        combineSharedLists(out, base, local, remote)
         return DeviceSettingsBackup.withoutRecordingOptimization(out)
+    }
+
+    /** The item lists someone picked "who is it for" for (see SharedLists). */
+    private fun combineSharedLists(out: JSONObject, base: JSONObject?, local: JSONObject, remote: JSONObject) {
+        fun has(data: JSONObject) = data.keys().asSequence().any { it.startsWith(SharingTransfer.PREFIX + "tv_") }
+        if (!has(local) && !has(remote)) return
+        fun json(data: JSONObject) = Json.parseToJsonElement(data.toString()) as JsonObject
+        SharedLists.combine(base?.let(::json), json(local), json(remote),
+            read = { k -> out.optJSONObject(k)?.let(::json) },
+            write = { k, v -> out.put(k, JSONObject(v.toString())) },
+            isList = { it in ITEM_KEYS },
+            merge = { name, b, l, r ->
+                mergeItems(name, b?.let { JSONObject(it.toString()) }, JSONObject(l.toString()), JSONObject(r.toString()))?.let(::json)
+            })
     }
 
     /** An older client omits the setting. An explicit empty string still clears it. */
@@ -483,7 +512,7 @@ class LiveTvDriveSync @Inject constructor(
                 fun list(e: JSONObject?) = strings(e?.optString("v"))
                 shell.put("v", org.json.JSONArray(mergeList(list(b), list(l), list(r))).toString())
             }
-            "channel_copies" -> {
+            "channel_copies", "channel_backups", "channel_not_backups" -> {
                 fun map(e: JSONObject?): Map<String, List<String>> {
                     val raw = e?.optString("v"); if (raw.isNullOrBlank()) return emptyMap()
                     val o = JSONObject(raw)
@@ -494,6 +523,23 @@ class LiveTvDriveSync @Inject constructor(
                 mergeList(bm.keys.toList(), lm.keys.toList(), rm.keys.toList()).forEach { g ->
                     val v = mergeList(bm[g].orEmpty(), lm[g].orEmpty(), rm[g].orEmpty())
                     if (v.isNotEmpty()) out.put(g, org.json.JSONArray(v))
+                }
+                shell.put("v", out.toString())
+            }
+            "epg_overrides" -> {
+                // Guides picked in Assign EPG, channel by channel: a pick made, changed or taken back
+                // on this device since the last sync is kept, the others come from the other device.
+                fun map(e: JSONObject?) = JSONObject(e?.optString("v").orEmpty().ifBlank { "{}" })
+                val bm = map(b); val lm = map(l)
+                val out = map(r)
+                (bm.keys().asSequence() + lm.keys().asSequence()).toSet().forEach { channel ->
+                    val here = lm.optString(channel)
+                    when {
+                        here == bm.optString(channel) -> Unit
+                        here.isEmpty() -> out.remove(channel)
+                        // Nothing synced before: a pick the other device has too stays as it is there.
+                        b != null || !out.has(channel) -> out.put(channel, here)
+                    }
                 }
                 shell.put("v", out.toString())
             }
@@ -518,6 +564,8 @@ class LiveTvDriveSync @Inject constructor(
             // What you follow in Sports: teams, leagues, names and reminders combined one by one (SportsFollowsSync).
             SportsFollowsSync.KEY -> SportsFollowsSync.merge(b?.optString("v"), l?.optString("v"), r.optString("v"))
                 ?.let { shell.put("v", it) }
+            // The list channels' schedules: per channel, the one all devices keep.
+            ListChannelSharing.KEY -> ListChannelSharing.merge(l?.optString("v"), r.optString("v"))?.let { shell.put("v", it) }
             "recording_watched" -> {
                 // Where you'd got to in each recording: per recording, whichever side changed it last
                 // wins (each entry ends with the time it changed; see RecordingResume).
@@ -729,8 +777,8 @@ class LiveTvDriveSync @Inject constructor(
         const val TAG = "LiveTvDriveSync"
         /** Settings that are lists of sources, merged source by source. */
         val SOURCE_LISTS = setOf("playlists", "epg_sources")
-        val SET_ITEM_KEYS = setOf("hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
-        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "recording_watched", SportsFollowsSync.KEY)
+        val SET_ITEM_KEYS = setOf("locked_groups", "hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
+        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "channel_backups", "channel_not_backups", "epg_overrides", "recording_watched", SportsFollowsSync.KEY, ListChannelSharing.KEY)
         val PROFILE_SUFFIX = Regex("""_p\d+$""")
         const val MODE_APPDATA = "appdata"
         const val MODE_FILE = "file"

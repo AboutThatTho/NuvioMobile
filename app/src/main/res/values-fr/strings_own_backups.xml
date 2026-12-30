@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Chaînes de secours</string>
+    <string name="own_backups_hint">Ajoutez les vôtres ou retirez une mauvaise correspondance</string>
+    <string name="own_backups_add">Ajouter une chaîne de secours</string>
+    <string name="own_backups_added">Ajoutées par vous</string>
+    <string name="own_backups_automatic">Trouvées par nom</string>
+    <string name="own_backups_not_same">Pas la même chaîne</string>
+    <string name="own_backups_remove">Sélectionnez pour la retirer</string>
+    <string name="own_backups_wrong">Sélectionnez si ce n’est pas la même chaîne</string>
+    <string name="own_backups_restore">Sélectionnez pour la réutiliser</string>
+    <string name="own_backups_search_hint">Nom de chaîne, groupe ou playlist</string>
+    <string name="own_backups_looking">Recherche des noms les plus proches…</string>
+    <string name="own_backups_none">Aucune chaîne trouvée</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"優先從 On Demand 播放"</string>
+    <string name="on_demand_first_sub">"供應商有該影片時播放其版本，其他來源作為備用。如果自動選擇串流為手動，將改為最佳畫質。"</string>
+</resources>

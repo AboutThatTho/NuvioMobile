@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cw_action_pin">"Закачане на първо място"</string>
+    <string name="cw_action_unpin">"Откачане"</string>
+    <string name="cw_pinned">"Закачено"</string>
+</resources>

@@ -57,7 +57,6 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.ui.components.PosterCardDefaults
-import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.home.HomeEvent
 import com.nuvio.tv.ui.screens.home.HomeViewModel
@@ -68,9 +67,9 @@ import com.nuvio.tv.domain.model.legacyKey
 import com.nuvio.tv.domain.model.stableItemKeys
 import com.nuvio.tv.domain.model.stableKey
 import com.nuvio.tv.ui.components.fittedTo
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlin.math.roundToInt
 
 /** Stable focus key for a catalog poster (survives list reloads; not a grid index). */
 private fun catalogItemFocusKey(item: MetaPreview): String = "${item.apiType}:${item.id}"
@@ -92,14 +91,8 @@ fun CatalogSeeAllScreen(
     val fullCatalogRows by viewModel.fullCatalogRows.collectAsState()
     val focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp) // No highlight on a phone
     val usualCardStyle = remember(uiState.posterCardWidthDp, uiState.posterCardCornerRadiusDp, focusedBorderWidth) {
-        val computedHeightDp = (uiState.posterCardWidthDp * 1.5f).roundToInt()
-        PosterCardStyle(
-            width = uiState.posterCardWidthDp.dp,
-            height = computedHeightDp.dp,
-            cornerRadius = uiState.posterCardCornerRadiusDp.dp,
-            focusedBorderWidth = focusedBorderWidth,
-            focusedScale = PosterCardDefaults.Style.focusedScale
-        )
+        com.nuvio.tv.livetv.ui.homePosterCardStyle(uiState.posterCardWidthDp, uiState.posterCardCornerRadiusDp.dp)
+            .copy(focusedBorderWidth = focusedBorderWidth)
     }
 
     BackHandler { onBackPress() }
@@ -210,11 +203,18 @@ fun CatalogSeeAllScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(vertical = NuvioTheme.spacing.xl)
+            .pageBackground()
+            // A phone's title has its own room. The posters run on to the foot of the page.
+            .padding(top = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp))
     ) {
-        com.nuvio.tv.mobile.MobileBackArrow(onBackPress) // Back arrow on the phone
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)),
+        val addonLine = catalogRow?.addonName?.takeIf { uiState.catalogAddonNameEnabled }?.let { stringResource(R.string.catalog_see_all_from, it) }
+        val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+        if (upright) com.nuvio.tv.ui.components.NuvioPageTop(
+            catalogRow?.catalogName ?: stringResource(R.string.catalog_see_all_title_fallback),
+            Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm), subtitle = addonLine,
+            leading = { com.nuvio.tv.mobile.MobileTitleBack(onBackPress) }
+        ) else Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xxxl),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -225,18 +225,14 @@ fun CatalogSeeAllScreen(
             )
         }
 
-        if (uiState.catalogAddonNameEnabled) {
-            catalogRow?.addonName?.let { addonName ->
-                Text(
-                    modifier = Modifier.padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)),
-                    text = stringResource(R.string.catalog_see_all_from, addonName),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = NuvioTheme.colors.TextSecondary
-                )
-            }
-        }
+        if (addonLine != null && !upright) Text(
+            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),
+            text = addonLine,
+            style = MaterialTheme.typography.bodyMedium,
+            color = NuvioTheme.colors.TextSecondary
+        )
 
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+        if (!upright) Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
         val hasItems = catalogRow?.items?.isNotEmpty() == true
         // A row that never arrives (its request failed) is given up on, with Retry, rather than loading forever.
@@ -259,14 +255,15 @@ fun CatalogSeeAllScreen(
             }
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                 val landscapeCards = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
-                val gridStart = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 12.dp)
-                val gridEnd = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 12.dp)
+                val gridStart = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)
+                val gridEnd = gridStart
                 val posterCardStyle = if (com.nuvio.tv.mobile.rememberIsMobileView()) usualCardStyle else usualCardStyle.fittedTo(maxWidth - gridStart - gridEnd, NuvioTheme.spacing.md, landscapeCards)
                 LazyVerticalGrid(
                     state = gridState,
-                    columns = GridCells.Adaptive(
-                        minSize = com.nuvio.tv.mobile.mobileDp(if (landscapeCards) posterCardStyle.height else posterCardStyle.width, 100.dp) // Three across on a phone
-                    ),
+                    columns = (if (landscapeCards) posterCardStyle.landscapeWidth else posterCardStyle.width).let { card ->
+                        if (com.nuvio.tv.mobile.rememberIsMobileView()) com.nuvio.tv.mobile.PhonePosterCells(com.nuvio.tv.mobile.phonePosterCell(landscapeCards), card)
+                        else GridCells.Adaptive(minSize = card)
+                    },
                     modifier = Modifier.dpadRepeatThrottle(),
                     contentPadding = PaddingValues(
                         start = gridStart,
@@ -274,7 +271,7 @@ fun CatalogSeeAllScreen(
                         top = NuvioTheme.spacing.md,
                         bottom = NuvioTheme.spacing.xxl
                     ),
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+                    horizontalArrangement = com.nuvio.tv.mobile.phonePosterGaps(NuvioTheme.spacing.md),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
                 ) {
                     itemsIndexed(

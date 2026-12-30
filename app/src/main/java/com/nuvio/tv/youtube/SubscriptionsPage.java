@@ -35,7 +35,7 @@ import java.util.Set;
  * revision is moved, so check this file when updating it.
  */
 public final class SubscriptionsPage {
-    /** One subscribed channel: the item that opens its uploads, and its channel id (for Subscribe). */
+    /** One subscribed channel: the item that opens its uploads, and its channel id (for Subscribe), null when YouTube leaves it out. */
     public static final class Channel {
         public final MediaItem item;
         public final String channelId;
@@ -112,10 +112,10 @@ public final class SubscriptionsPage {
         // has a top part: everything before the last (number of channels) entries.
         List<TabRenderer> channelTabs = new ArrayList<>();
         for (TabRenderer tab : tabs) {
-            if (BrowseHelperKt.getThumbnails(tab) != null && BrowseHelperKt.getBrowseId(tab) != null) channelTabs.add(tab);
+            if (BrowseHelperKt.getThumbnails(tab) != null && key(tab) != null) channelTabs.add(tab);
         }
         Set<String> ids = new HashSet<>();
-        for (TabRenderer tab : channelTabs) ids.add(BrowseHelperKt.getBrowseId(tab));
+        for (TabRenderer tab : channelTabs) ids.add(key(tab));
         int distinct = ids.size();
         List<Channel> top = new ArrayList<>();
         List<Channel> az = new ArrayList<>();
@@ -123,10 +123,10 @@ public final class SubscriptionsPage {
         int split = channelTabs.size() - distinct;
         for (int i = 0; i < channelTabs.size(); i++) {
             TabRenderer tab = channelTabs.get(i);
-            Channel channel = new Channel(new TabMediaItem(tab, MediaGroup.TYPE_CHANNEL_UPLOADS), BrowseHelperKt.getBrowseId(tab));
+            Channel channel = new Channel(new TabMediaItem(tab, MediaGroup.TYPE_CHANNEL_UPLOADS), channelId(BrowseHelperKt.getBrowseId(tab)));
             if (i < split) {
                 top.add(channel);
-            } else if (seen.add(channel.channelId)) {
+            } else if (seen.add(key(tab))) {
                 az.add(channel);
             }
         }
@@ -136,13 +136,28 @@ public final class SubscriptionsPage {
             az.clear();
             seen.clear();
             for (TabRenderer tab : channelTabs) {
-                String id = BrowseHelperKt.getBrowseId(tab);
-                if (seen.add(id)) az.add(new Channel(new TabMediaItem(tab, MediaGroup.TYPE_CHANNEL_UPLOADS), id));
+                if (seen.add(key(tab))) az.add(new Channel(new TabMediaItem(tab, MediaGroup.TYPE_CHANNEL_UPLOADS), channelId(BrowseHelperKt.getBrowseId(tab))));
             }
         }
         Collections.sort(az, (a, b) -> name(a).compareTo(name(b)));
         if (relevant.isEmpty() && shorts.isEmpty() && az.isEmpty()) return null;
         return new SubscriptionsPage(relevant, relevantTitle, shorts, top, az);
+    }
+
+    /**
+     * YouTube can give every channel's line the Subscriptions page's own id. Taken for the channel's, it made one
+     * channel of them all, and that one opened everybody's videos.
+     */
+    static String channelId(String browseId) {
+        return browseId != null && browseId.startsWith("UC") ? browseId : null;
+    }
+
+    /** What tells one channel's line from another's: its id, or its name when the line has none. */
+    private static String key(TabRenderer tab) {
+        String id = channelId(BrowseHelperKt.getBrowseId(tab));
+        if (id != null) return id;
+        String title = BrowseHelperKt.getTitle(tab);
+        return title == null || title.trim().isEmpty() ? null : title.trim().toLowerCase(Locale.ROOT);
     }
 
     private static String name(Channel c) {

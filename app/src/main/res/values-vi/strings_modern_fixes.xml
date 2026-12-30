@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Biểu tượng nhóm</string>
     <string name="mui_set_group_icons">Biểu tượng nhóm</string>
     <string name="mui_set_group_icons_summary">Cờ hoặc biểu tượng trước mỗi nhóm trong giao diện mới.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Tab khi mở TV trực tiếp</string>
-    <string name="mui_set_open_tab">Mở TV trực tiếp ở tab</string>
+    <string name="mui_set_open_tab">Trang mở đầu</string>
     <string name="mui_set_open_tab_summary">Tab mà giao diện mới mở ra: Lịch phát sóng, danh sách Kênh hoặc tab bạn dùng gần nhất.</string>
     <string name="mui_set_open_tab_last">Dùng gần nhất</string>
     <string name="mui_groups">Nhóm</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Nhóm, kênh, lịch và giao diện</string>
     <string name="mui_disp_tab_groups">Nhóm &amp; kênh</string>
     <string name="mui_disp_tab_look">Giao diện &amp; bộ lọc</string>
-    <string name="mui_disp_open_group">Mở ở nhóm</string>
+    <string name="mui_disp_open_group">Nhóm mở đầu</string>
     <string name="mui_disp_group_list">Danh sách nhóm</string>
     <string name="mui_disp_both_tabs">cả hai tab</string>
     <string name="mui_disp_group_icons_note">Cờ và biểu tượng bên trái</string>

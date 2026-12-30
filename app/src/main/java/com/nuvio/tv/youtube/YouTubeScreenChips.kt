@@ -1,8 +1,10 @@
 package com.nuvio.tv.youtube
 
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import com.nuvio.tv.ui.components.NuvioRoundButton
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -15,15 +17,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -31,10 +28,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import com.nuvio.tv.ui.components.distanceToEnd
-import com.nuvio.tv.ui.components.distanceToStart
 
 /** Room round a header button, for its lift. */
 internal val CHIP_FOCUS_GAP = 3.dp
@@ -66,7 +60,14 @@ internal fun TabChip(
     // A hold is the OK key's long-press repeat; its release must not also select the tab.
     var held by remember { mutableStateOf(false) }
     var longFired by remember { mutableStateOf(false) }
+    // The open tab can be past the strip's edge as the page opens (nuTube remembers it), or after a tap in a menu.
+    val inView = remember { BringIntoViewRequester() }
+    if (selected) LaunchedEffect(Unit) {
+        withFrameNanos { }
+        inView.bringIntoView()
+    }
     val wired = modifier
+            .bringIntoViewRequester(inView)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties {
                 if (upFocusRequester != null) up = upFocusRequester
@@ -129,41 +130,9 @@ internal fun IconChip(
                     model = picture,
                     contentDescription = label,
                     contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                    modifier = Modifier.size(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND - CHIP_FOCUS_GAP * 2).clip(CircleShape)
+                    modifier = Modifier.size(com.nuvio.tv.ui.components.NUVIO_ROUND_PICTURE).clip(CircleShape)
                 )
             }
         },
     )
 }
-
-/** Fades the tab strip's edge on each side that has more tabs beyond it, by how far it can still scroll that way. */
-internal fun Modifier.tabStripEdgeFade(state: ScrollState): Modifier =
-    tabStripEdgeFade(before = { state.value.toFloat() }, after = { (state.maxValue - state.value).toFloat() })
-
-/** The same fade for a lazy row, at full strength once the row's end padding is used up: from there on a tab is cut by the edge. */
-internal fun Modifier.tabStripEdgeFade(state: LazyListState): Modifier =
-    tabStripEdgeFade(before = state::distanceToStart, after = state::distanceToEnd, full = {
-        state.layoutInfo.afterContentPadding.toFloat().takeIf { it > 0f } ?: TAB_FADE_WIDTH.toPx()
-    })
-
-/** [before] and [after]: how far the strip can still scroll each way, in pixels. From [full] pixels on, the edge is fully faded. */
-private fun Modifier.tabStripEdgeFade(before: () -> Float, after: () -> Float, full: Density.() -> Float = { TAB_FADE_WIDTH.toPx() }): Modifier =
-    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-        .drawWithContent {
-            drawContent()
-            val width = TAB_FADE_WIDTH.toPx()
-            val start = (before() / full()).coerceIn(0f, 1f)
-            val end = (after() / full()).coerceIn(0f, 1f)
-            if (start <= 0f && end <= 0f) return@drawWithContent
-            val edge = (width / size.width).coerceAtMost(0.5f)
-            val opaque = NuTubeColors.Shade // theme-check: ok (a mask, not a colour on screen)
-            drawRect(
-                Brush.horizontalGradient(
-                    0f to opaque.copy(alpha = 1f - start),
-                    edge to opaque,
-                    1f - edge to opaque,
-                    1f to opaque.copy(alpha = 1f - end)
-                ),
-                blendMode = BlendMode.DstIn
-            )
-        }

@@ -420,9 +420,12 @@ internal fun GameProgress(fraction: Float, modifier: Modifier = Modifier) {
     }
 }
 
-/** The status column on the right of a game card: badge, clock, the down and distance, the bar. */
+/** The status column on the right of a game card: badge, clock, the down and distance, the [spread], the bar. */
 @Composable
-internal fun StatusColumn(ev: SportsEvent, playing: Boolean, now: Long, use24h: Boolean, hideScores: Boolean, modifier: Modifier = Modifier) {
+internal fun StatusColumn(
+    ev: SportsEvent, playing: Boolean, now: Long, use24h: Boolean, hideScores: Boolean, modifier: Modifier = Modifier,
+    spread: com.nuvio.tv.livetv.mui.SpreadText? = null,
+) {
     val context = androidx.compose.ui.platform.LocalContext.current
     Column(
         modifier
@@ -437,7 +440,7 @@ internal fun StatusColumn(ev: SportsEvent, playing: Boolean, now: Long, use24h: 
             GameState.LIVE -> cornerStatus(context, ev, use24h, hideScores)
             GameState.POST -> if (ev.statusCode in setOf("final", "ft") || ev.status in setOf("Final", "FT")) {
                 if (ev.hasTime) formatClock(ev.startMs, use24h) else ""
-            } else displayStatus(context, ev) ?: if (ev.hasTime) formatClock(ev.startMs, use24h) else ""
+            } else displayStatus(context, ev, hideScores) ?: if (ev.hasTime) formatClock(ev.startMs, use24h) else ""
             GameState.PRE -> (if (ev.hasTime && ev.startMs - now < 6 * 3_600_000L) untilLabel(context, ev.startMs, now, Long.MAX_VALUE) else "").ifBlank { displayNote(context, ev).orEmpty() }
             GameState.OFF -> ""
         }
@@ -445,8 +448,9 @@ internal fun StatusColumn(ev: SportsEvent, playing: Boolean, now: Long, use24h: 
         ev.situation?.takeIf { ev.state == GameState.LIVE && !hideScores }?.let {
             LiveText(it.substringAfter(" · ", it), color = SportsLook.Soft, size = SportsType.Tiny, maxLines = 1)
         }
+        if (spread != null) LiveText(spread.short, color = spread.color, size = SportsType.Tiny, weight = FontWeight.Bold, maxLines = 1)
         if (ev.state == GameState.LIVE) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(if (spread != null) 3.dp else 6.dp))
             GameProgress(progressOf(ev, now))
         }
     }
@@ -1225,6 +1229,7 @@ internal object ChannelNameTags {
     private const val EDGE = "[](){}|/•·,:;*-–— "
     private val EMPTY_BRACKETS = Regex("[(\\[{]\\s*[)\\]}]")
     private val SPACES = Regex("\\s+")
+    private val EMPTY_FIELDS = Regex("([·•|])(?: [·•|])+")
 
     /** The name without its picture-quality words; unchanged when that would leave under 2 letters. */
     fun withoutQualityWords(name: String): String {
@@ -1253,7 +1258,9 @@ internal object ChannelNameTags {
         val out = kept.joinToString(" ")
             .replace(EMPTY_BRACKETS, " ")      // brackets left empty
             .replace(SPACES, " ")
+            .replace(EMPTY_FIELDS, "$1")       // "a · 720p · b" keeps one dot
             .trim { it in EDGE }
+            .let { if (it.count { c -> c == '(' } > it.count { c -> c == ')' }) "$it)" else it } // "ESPN (US)" ends in one
         return if (out.count { it.isLetterOrDigit() } >= 2) out else name.trim()
     }
 

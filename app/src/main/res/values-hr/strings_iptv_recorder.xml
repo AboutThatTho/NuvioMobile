@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">Naziv je spremljen u mrežnoj mapi, ali ga ovdje nije bilo moguće ažurirati. Ponovno otvorite Snimke</string>
     <string name="iptv_drive_folder_save_downloads">Spremaj preuzimanja ovdje</string>
     <string name="iptv_drive_folder_pick_for_downloads">Odaberite pogon i mapu za preuzimanja.</string>
+    <string name="iptv_rec_schedule_save_failed">Raspored snimanja nije spremljen. Provjerite prostor za pohranu i pokušajte ponovno.</string>
+    <string name="iptv_rec_schedule_saving">Spremanje rasporeda snimanja…</string>
 </resources>

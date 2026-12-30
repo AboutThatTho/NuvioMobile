@@ -82,7 +82,6 @@
     <string name="music_p2_download_this_track">تنزيل هذا المقطع</string>
     <string name="music_p2_downloaded">تم التنزيل</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_exit_canvas">الخروج من القماش</string>
     <string name="music_p2_featured">مميز</string>
     <string name="music_p2_finding_the_tv_s_network">جارٍ البحث عن عنوان شبكة TV\...</string>
     <string name="music_p2_google_drive_connected">Google Drive متصل</string>
@@ -127,7 +126,7 @@
     <string name="music_p2_popular">شائع</string>
     <string name="music_p2_preparing">جارٍ التحضير…</string>
     <string name="music_p2_previous">السابق</string>
-    <string name="music_p2_radio">راديو</string>
+    <string name="music_p2_radio">تشغيل راديو الأغنية</string>
     <string name="music_p2_refresh_youtube_music">تحديث YouTube Music</string>
     <string name="music_p2_refreshing">جارٍ التحديث…</string>
     <string name="music_p2_repeat">تكرار</string>
@@ -160,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">هذه الصفحة لم تدرج أي مسارات.</string>
     <string name="music_p2_tracks_you_play_will_appear">ستظهر المسارات التي تقوم بتشغيلها هنا.</string>
     <string name="music_p2_transfer_to_a_computer">نقل إلى جهاز كمبيوتر</string>
-    <string name="music_p2_up_next">التالي</string>
     <string name="music_p2_upload">رفع</string>
     <string name="music_p2_upload_local_music">رفع الموسيقى المحلية</string>
     <string name="music_p2_uploads_local_tracks_to_a">يقوم بتحميل المسارات المحلية إلى مجلد "Nuvio Music" في Drive الخاص بك.</string>
@@ -236,7 +234,7 @@
     <string name="music_integrations_open_navidrome">"فتح Navidrome"</string>
     <string name="music_integrations_open_webdav">"فتح WebDAV"</string>
     <string name="music_link_with_phone">"الربط بالهاتف"</string>
-    <string name="music_integrations_subtitle">"Last.fm وListenBrainz ومصادر الموسيقى وخادمك الخاص."</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm وListenBrainz ومصادر الموسيقى وخادمك الخاص."</string>
     <string name="music_settings_detail_radio">"يبدأ مزيجًا إذاعيًا عند انتهاء قائمة الانتظار."</string>
     <string name="music_settings_detail_skip_silence">"يتخطى فترات الصمت الطويلة داخل المقطع."</string>
     <string name="music_account_scan_or_go">"امسح الرمز بهاتفك، أو انتقل إلى %1$s وأدخل:"</string>
@@ -299,8 +297,10 @@
     <string name="music_party_lock">"قفل"</string>
     <string name="music_party_no_network">"لا يوجد عنوان شبكة"</string>
     <string name="music_party_step_scan_help">"وجّه كاميرا الهاتف نحو التلفاز."</string>
+    <string name="music_party_step_scan_help_touch">"وجّه كاميرا هاتف آخر نحو هذا الهاتف."</string>
     <string name="music_party_locked_status">"الإضافات مقفلة"</string>
     <string name="music_party_start_help">"يمسح الضيوف رمز QR واحدًا، ويبحثون في كتالوج الموسيقى على هواتفهم، ويضيفون أغانٍ إلى قائمة هذا التلفاز. لا حاجة لتطبيق أو حساب."</string>
+    <string name="music_party_start_help_touch">"يمسح الضيوف الرمز المعروض على هذا الهاتف، ويبحثون في كتالوج الموسيقى على هواتفهم، ويضيفون أغانٍ إلى القائمة. لا حاجة لتطبيق أو حساب."</string>
     <string name="music_party_approve_decline">"وافق أو ارفض"</string>
     <string name="music_party_scan_join">"مسح للانضمام"</string>
     <string name="music_party_skip">"تخطي"</string>
@@ -532,7 +532,6 @@
     <string name="music_progress_count">%1$s (%2$s من %3$s)…</string>
     <string name="music_mix_because">لأنك استمعت إلى %1$s</string>
     <string name="music_mix_daily">المزيج اليومي %1$s</string>
-    <string name="music_integrations_import_failed">"تعذّر استيراد قائمة التشغيل."</string>
     <string name="music_tab_discover">استكشاف</string>
     <string name="music_discover_learning">"اكتشف لا يزال يتعلم"</string>
     <string name="music_discover_subtitle">"موسيقى جديدة بالنسبة لك، منتقاة مما تحب"</string>

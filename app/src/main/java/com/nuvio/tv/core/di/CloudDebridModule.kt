@@ -2,6 +2,7 @@ package com.nuvio.tv.core.di
 
 import com.nuvio.tv.data.remote.api.AllDebridApi
 import com.nuvio.tv.data.remote.api.RealDebridSignInApi
+import com.nuvio.tv.data.remote.dto.withAllDebridMagnets
 import com.squareup.moshi.Moshi
 import dagger.Module
 import dagger.Provides
@@ -20,7 +21,7 @@ object CloudDebridModule {
     @Provides
     @Singleton
     fun provideAllDebridApi(@Named("directDebrid") client: OkHttpClient, moshi: Moshi): AllDebridApi =
-        retrofit("https://api.alldebrid.com/", client, moshi).create(AllDebridApi::class.java)
+        retrofit("https://api.alldebrid.com/", client, moshi.withAllDebridMagnets()).create(AllDebridApi::class.java)
 
     @Provides
     @Singleton

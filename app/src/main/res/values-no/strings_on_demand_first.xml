@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Spill fra On Demand først"</string>
+    <string name="on_demand_first_sub">"Avspilling starter leverandørens kopi når den har tittelen, med de andre kildene som reserve. Står automatisk strømmevalg på Manuell, settes det til Beste kvalitet."</string>
+</resources>

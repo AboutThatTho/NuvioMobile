@@ -65,7 +65,7 @@
     <string name="library_servers_empty_message">"Zgjidh cilat biblioteka të shfaqen te Cilësimet, te Përmbajtja dhe zbulimi, pastaj Serverët media."</string>
     <string name="library_server_load_failed">"%1$s nuk u ngarkua dot"</string>
     <string name="plex_add_description">"Hyr me një kod te plex.tv/link."</string>
-    <string name="plex_sign_in_subtitle">"Lidhe këtë televizor me llogarinë Plex. Fjalëkalimi i Plex nuk futet kurrë këtu."</string>
+    <string name="plex_sign_in_subtitle">"Lidhe këtë pajisje me llogarinë Plex. Fjalëkalimi i Plex nuk futet kurrë këtu."</string>
     <string name="servers_code_starting">"Po merret një kod…"</string>
     <string name="plex_code_instructions">"Në telefon ose kompjuter, hap %1$s, hyr në Plex dhe fut këtë kod."</string>
     <string name="plex_code_waiting">"Po pritet futja e kodit…"</string>
@@ -82,7 +82,7 @@
     <string name="plex_reach_remote">"Interneti"</string>
     <string name="plex_reach_relay">"Plex Relay"</string>
     <string name="plex_reach_relay_detail">"Plex Relay e kufizon cilësinë e videos"</string>
-    <string name="plex_reach_offline_detail">"Nuk arrihet nga ky televizor"</string>
+    <string name="plex_reach_offline_detail">"Nuk arrihet nga kjo pajisje"</string>
     <string name="plex_users_title">"Zgjidh një përdorues të Plex Home"</string>
     <string name="plex_users_subtitle">"Kush po shikon në %1$s?"</string>
     <string name="plex_user_admin">"Administrator"</string>
@@ -95,7 +95,7 @@
     <string name="silo_address_subtitle">"Fut adresën ku e hap Silo-n në shfletues."</string>
     <string name="silo_address_hint">"https://silo.example.com"</string>
     <string name="silo_finding">"Po kërkohet Silo…"</string>
-    <string name="silo_code_subtitle">"Miratoje këtë televizor në %1$s nga telefoni ose kompjuteri."</string>
+    <string name="silo_code_subtitle">"Miratoje këtë pajisje në %1$s nga telefoni ose kompjuteri."</string>
     <string name="silo_code_instructions">"Skano kodin, ose hape këtë adresë në një pajisje ku ke hyrë dhe fut kodin."</string>
     <string name="silo_code_denied">"Kjo hyrje u refuzua."</string>
     <string name="silo_code_unavailable">"Ky server nuk ofron hyrje me kod."</string>

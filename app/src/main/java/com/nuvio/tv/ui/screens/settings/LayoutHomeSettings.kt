@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -43,6 +45,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.components.ClassicLayoutPreview
@@ -98,6 +101,10 @@ internal fun LayoutHomeLayoutSection(
                 onEvent(LayoutSettingsEvent.SetModernHeroFullScreenBackdropEnabled(!uiState.modernHeroFullScreenBackdropEnabled))
             }
         )
+        if (!com.nuvio.tv.mobile.rememberTouchHome()) BackgroundModeRow( // By touch the hero scrolls away with the rows
+            mode = uiState.homeBackgroundMode,
+            onModeSelected = { onEvent(LayoutSettingsEvent.SetHomeBackgroundMode(it)) }
+        )
     }
 
     if (uiState.selectedLayout == HomeLayout.CLASSIC) {
@@ -130,8 +137,10 @@ internal fun LayoutHomeLayoutSection(
                 color = NuvioTheme.colors.TextTertiary
             )
             val firstHeroCatalogFocusRequester = remember { FocusRequester() }
+            val catalogRow = rememberLazyListState()
             LazyRow(
-                modifier = Modifier.settingsOptionRow(firstHeroCatalogFocusRequester),
+                modifier = Modifier.rowEdgeFade(catalogRow).settingsOptionRow(firstHeroCatalogFocusRequester),
+                state = catalogRow,
                 contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
@@ -198,6 +207,16 @@ private fun HomeSizeRows() {
 }
 
 @Composable
+internal fun CollectionItemPreviewSetting(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+    SettingsToggleRow(
+        title = stringResource(R.string.layout_collection_item_preview),
+        subtitle = stringResource(R.string.layout_collection_item_preview_sub),
+        checked = uiState.collectionItemPreviewEnabled,
+        onToggle = { onEvent(LayoutSettingsEvent.SetCollectionItemPreviewEnabled(!uiState.collectionItemPreviewEnabled)) }
+    )
+}
+
+@Composable
 internal fun LayoutHomeContentSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
@@ -219,6 +238,9 @@ internal fun LayoutHomeContentSection(
         )
     }
     LayoutRowNamesSection(uiState, onEvent)
+    if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
+        CollectionItemPreviewSetting(uiState, onEvent)
+    }
     SettingsToggleRow(
         title = stringResource(R.string.layout_hide_unreleased),
         subtitle = stringResource(R.string.layout_hide_unreleased_sub),
@@ -274,12 +296,11 @@ internal fun LayoutSidebarSection(
         onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarEnabled(!uiState.modernSidebarEnabled)) }
     )
     if (uiState.modernSidebarEnabled || touch) {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-            SettingsToggleRow(
-                title = stringResource(R.string.layout_modern_sidebar_blur),
-                subtitle = stringResource(R.string.layout_modern_sidebar_blur_sub),
-                checked = uiState.modernSidebarBlurEnabled,
-                onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarBlurEnabled(!uiState.modernSidebarBlurEnabled)) }
+        if (com.nuvio.tv.mobile.rememberMenuBlurs()) {
+            SidebarGlassRow(
+                glass = uiState.shownSidebarGlass,
+                heldBack = PerformanceMode.Effect.MENU_BLUR in uiState.heldBack,
+                onGlassSelected = { onEvent(LayoutSettingsEvent.SetModernSidebarGlass(it)) }
             )
         }
         if (!touch) SettingsToggleRow(

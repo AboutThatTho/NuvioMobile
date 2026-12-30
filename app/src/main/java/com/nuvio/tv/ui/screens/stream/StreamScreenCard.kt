@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.LocalDensity
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.livetv.ondemand.shownSourceName
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import androidx.tv.material3.Border
@@ -55,6 +56,7 @@ import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.ui.components.StreamBadgeChips
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -71,7 +73,8 @@ internal fun StreamCard(
     onFocusChanged: ((Boolean) -> Unit)? = null,
     onUpKey: (() -> Unit)? = null,
     outlined: Boolean = false,
-    label: String? = null
+    label: String? = null,
+    lastUsed: Boolean = false
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
@@ -180,6 +183,7 @@ internal fun StreamCard(
                             maxLines = 1
                         )
                     }
+                    if (lastUsed) LastUsedStreamBadge()
                 }
 
                 streamDescription?.let { description ->
@@ -231,12 +235,13 @@ internal fun StreamCard(
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
 
                     Text(
-                        text = stream.addonName,
+                        text = shownSourceName(stream.addonName),
                         style = MaterialTheme.typography.labelSmall.copy(
                             textDirection = stream.addonName.contentTextDirection()
                         ),
                         color = NuvioTheme.extendedColors.textTertiary,
-                        maxLines = 1
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }

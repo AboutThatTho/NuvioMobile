@@ -111,8 +111,7 @@ fun AboutSettingsContent(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .settingsArrowRoom(aboutScrollState)
-                            .verticalScroll(aboutScrollState),
+                            .settingsArrowRoom(aboutScrollState).verticalScroll(aboutScrollState),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {

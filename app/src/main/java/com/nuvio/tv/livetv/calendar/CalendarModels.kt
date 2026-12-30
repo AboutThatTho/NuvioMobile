@@ -141,18 +141,6 @@ data class CalendarGuideHit(
     val confirmed: Boolean = false
 )
 
-/** A team in a game on the Calendar. */
-@Immutable
-data class CalendarTeam(
-    val name: String,
-    /** Short name ("NYY"). */
-    val abbr: String?,
-    val logo: String?,
-    /** The team's colour (0xAARRGGBB), when Sports knows it. */
-    val color: Long? = null,
-    val score: String? = null
-)
-
 /**
  * A Live TV plan made on the Calendar, for an episode that isn't in your guide yet:
  *  - [RECORD] / [REMIND]: that episode, set the moment it shows up in your guide;
@@ -279,8 +267,9 @@ data class CalendarEntry(
     val league: String? = null,
     val score: String? = null,
     val live: Boolean = false,
-    /** Games: both teams, in the order they're written (away first for most sports). */
-    val teams: List<CalendarTeam> = emptyList()
+    /** Games: the Sports page's id for the league, and both teams in the order they're written (away first for most sports). */
+    val leagueId: String? = null,
+    val teams: List<com.nuvio.tv.livetv.sports.TeamInfo> = emptyList()
 ) {
     val episodeCode: String?
         get() = if (season == null || episode == null) null else buildString {
@@ -344,6 +333,9 @@ object SideMenuPages {
     const val NUVITAR = "nuvitar"
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"
+
+    /** Whether the menu shows Settings: also when taken off it, while Home and its gear can't be reached. */
+    fun settingsInMenu(hidden: Set<String>, homeHidden: Boolean): Boolean = SETTINGS !in hidden || homeHidden
 
     val DEFAULT_ORDER = listOf(
         HOME, DOSE, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, ANIME, YOUTUBE, MUSIC, RADIO, NUVITAR

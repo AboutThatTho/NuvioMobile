@@ -183,7 +183,7 @@ internal fun SportsFeeds.Companion.matchesOf(ev: JSONObject, mainFirst: Boolean 
         val line = when (state) {
             "post" -> Standing(round.orEmpty(), if (aw || bw) "$first def. $second" else "$first v $second", score.ifBlank { st?.str("shortDetail") })
             "in" -> Standing("LIVE", "$an v $bn", score.ifBlank { st?.str("shortDetail") })
-            else -> Standing(round.orEmpty(), "$an v $bn", if (at > 0) SimpleDateFormat("EEE", Locale.getDefault()).format(java.util.Date(at)) + " " + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(at)) else null)
+            else -> Standing(round.orEmpty(), "$an v $bn", if (at > 0) SimpleDateFormat("EEE", Locale.getDefault()).format(java.util.Date(at)) + " " + com.nuvio.tv.livetv.ui.formatClock(at, com.nuvio.tv.livetv.ui.LiveClock.use24h) else null)
         }
         M(state, at, line)
     }

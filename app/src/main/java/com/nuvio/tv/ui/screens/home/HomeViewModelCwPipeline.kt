@@ -3,7 +3,9 @@ package com.nuvio.tv.ui.screens.home
 import android.os.SystemClock
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.player.PlayerSessionTracker
+import com.nuvio.tv.data.local.mixPlayKey
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.WatchProgress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
@@ -127,7 +129,13 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                 // the seed it is given, and with the run as the seed that is the next step of the
                 // run. A run whose series has no local seed at all is added as a seed, because with
                 // a provider owning the completed history there is nothing else to carry it.
-                val nextUpSeeds = applyRewatchRunPositions(seedsOutsideMixes, snapshot.rewatchRuns)
+                val orderedSeeds = if (EpisodeOrders.active.value.isEmpty()) seedsOutsideMixes else seedsInChosenOrder(
+                    seedsOutsideMixes,
+                    watchProgressRepository.watchedItems.first()
+                        .filterNot { mixPlayKey(it.contentId, it.season, it.episode) in mixPlayed },
+                    snapshot.nextUpFromFurthestEpisode
+                )
+                val nextUpSeeds = applyRewatchRunPositions(orderedSeeds, snapshot.rewatchRuns)
                 val daysCap = snapshot.daysCap
                 // Closing a run used to leave a dismissal under the card's content id. A new run of
                 // the same title opened on Simkl is a running run, so it outranks that dismissal.
@@ -144,17 +152,20 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                     daysCap = daysCap,
                     nowEpochMs = System.currentTimeMillis()
                 )
+                val pinnedId = pinnedContinueWatchingId() // Stays in however long ago it was watched
+                if (pinnedId != null && pinnedFilmFinished(items, pinnedId)) unpinContinueWatching(pinnedId)
+                cwPinnedContentId = pinnedId
                 val recentItems = items
                     .asSequence()
-                    .filter { progress -> cutoffMs == null || progress.lastWatched >= cutoffMs }
-                    .sortedByDescending { it.lastWatched }
+                    .filter { progress -> cutoffMs == null || progress.lastWatched >= cutoffMs || progress.contentId == pinnedId }
+                    .sortedWith(pinnedThenNewest(pinnedId))
                     .take(CW_MAX_RECENT_PROGRESS_ITEMS)
                     .toList()
 
                 val recentNextUpSeeds = nextUpSeeds
                     .asSequence()
-                    .filter { progress -> cutoffMs == null || progress.lastWatched >= cutoffMs }
-                    .sortedByDescending { it.lastWatched }
+                    .filter { progress -> cutoffMs == null || progress.lastWatched >= cutoffMs || progress.contentId == pinnedId }
+                    .sortedWith(pinnedThenNewest(pinnedId))
                     .take(CW_MAX_RECENT_PROGRESS_ITEMS)
                     .toList()
                 val completedSeedsByContent = nextUpSeeds
@@ -210,8 +221,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                     // A cancelled read ends this cycle. Swallowed, a cycle cancelled by a profile
                     // switch went on to publish its rows and claim the seeds for its profile.
                     val storedNoNextUp = readOrDefault(emptyMap()) { cwEnrichmentCache.getNoNextUpSeeds(pipelineProfileId) }
-                    cwNoNextUpSeeds.clear()
-                    cwNoNextUpSeeds.putAll(storedNoNextUp)
+                    cwNoNextUpSeeds.value = storedNoNextUp
                     cwNoNextUpSeedsProfileId = pipelineProfileId
                 }
                 // Build enrichment lookup from cached snapshots (replaces old CwEnrichmentEntry)
@@ -568,63 +578,127 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                 // Uses getWatchedShowEpisodes() as the single source of truth.
                 launch(Dispatchers.IO) {
                     val allWatchedEpisodes = watchProgressRepository.getWatchedShowEpisodes()
-
-                    // Skip badge evaluation if watched episodes haven't changed since
-                    // last cycle (e.g. position save triggered pipeline restart).
-                    val currentKeys = allWatchedEpisodes.keys
-                    if (currentKeys == cwLastBadgeEpisodeKeys) {
-                        // Keys unchanged — just re-run publishBadgeUpdate with cached data
-                        // in case in-memory badge episode cache was populated by a prior cycle.
-                        publishBadgeUpdate(allWatchedEpisodes, pipelineProfileId)
-                        return@launch
-                    }
-                    cwLastBadgeEpisodeKeys = currentKeys.toSet()
-
                     val showIdSiblings = watchProgressRepository.getShowIdSiblings()
                     cwLastShowIdSiblings = showIdSiblings
 
-                    // Deduplicate IDs using Trakt's sibling mapping (IMDB ↔ TMDB from
-                    // the same show). Resolve meta once per show, then cross-cache the
-                    // result under all sibling IDs. When multiple TMDB shows share the
-                    // same IMDB (e.g. Trakt season splits), they have separate Trakt
-                    // entries with distinct sibling sets, so they won't collide.
-                    val resolvableIds = allWatchedEpisodes.keys.filter { contentId ->
-                        if (contentId.startsWith("trakt:")) return@filter false
-                        val cacheKey = "series:$contentId"
-                        synchronized(cwBadgeEpisodeCache) {
-                            !cwBadgeEpisodeCache.containsKey(cacheKey) &&
-                                !cwBadgeEpisodeCache.containsKey("tv:$contentId")
+                    // Immediately mirror any already-confirmed fully-watched badges across
+                    // non-ambiguous sibling IDs (e.g. IMDB ↔ TMDB) so catalogs using alternate
+                    // IDs don't wait for a network resolve.
+                    val mirroredSiblingIds = buildSet {
+                        val existingBadges = fullyWatchedSeriesIds.fullyWatchedSeriesIds.value
+                        for (id in existingBadges) {
+                            val siblings = showIdSiblings[id] ?: continue
+                            if ("__ambiguous__" in siblings) continue
+                            siblings.forEach { sibling ->
+                                if (sibling !in existingBadges && !sibling.startsWith("__") && !sibling.startsWith("trakt:")) {
+                                    add(sibling)
+                                }
+                            }
                         }
                     }
-                    // Build groups from sibling map: cluster IDs that belong to the same show.
-                    val visited = mutableSetOf<String>()
-                    // IDs with ambiguous siblings (shared IMDB across multiple shows)
-                    // must not be pulled into other groups via cross-caching.
+                    if (mirroredSiblingIds.isNotEmpty()) {
+                        fullyWatchedSeriesIds.updateIds(profileId = pipelineProfileId) { ids ->
+                            ids + mirroredSiblingIds
+                        }
+                    }
+
+                    val watchedFingerprints = allWatchedEpisodes.mapValues { (_, eps) ->
+                        com.nuvio.tv.data.local.WatchedSeriesStateHolder.watchedEpisodesFingerprint(eps)
+                    }
+
+                    // Build groups from sibling map: cluster non-trakt IDs belonging to the same show.
+                    val nonTraktIds = allWatchedEpisodes.keys.filterNot { it.startsWith("trakt:") }
                     val ambiguousIds = showIdSiblings.entries
                         .filter { "__ambiguous__" in it.value }
                         .map { it.key }
                         .toSet()
-                    val idGroups = mutableListOf<List<String>>()
-                    for (id in resolvableIds) {
+                    val visited = mutableSetOf<String>()
+                    val allIdGroups = mutableListOf<List<String>>()
+                    for (id in nonTraktIds) {
                         if (id in visited) continue
                         val siblings = showIdSiblings[id]
                         val group = if (siblings != null && "__ambiguous__" !in siblings) {
                             val cluster = (siblings + id)
-                                .filter { it in resolvableIds && !it.startsWith("trakt:") && it !in ambiguousIds }
+                                .filter { it in allWatchedEpisodes && !it.startsWith("trakt:") && it !in ambiguousIds }
                             if (cluster.isEmpty()) listOf(id)
                             else cluster.sortedBy { if (it.startsWith("tt")) 0 else 1 }
                         } else {
                             listOf(id)
                         }
                         visited.addAll(group)
-                        idGroups.add(group)
+                        allIdGroups.add(group)
                     }
-                    val staleGroups = idGroups.filter { group ->
-                        fullyWatchedSeriesIds.filterStaleIds(setOf(group.first())).isNotEmpty()
+
+                    // Evaluate any series whose aired episodes are already in memory (e.g. from
+                    // buildLightweightNextUpItems) right away before starting network lookups.
+                    publishBadgeUpdate(allWatchedEpisodes, pipelineProfileId)
+
+                    val staleGroups = allIdGroups.filter { group ->
+                        val hasCached = synchronized(cwBadgeEpisodeCache) {
+                            group.any { id ->
+                                cwBadgeEpisodeCache["series:$id"] != null ||
+                                    cwBadgeEpisodeCache["tv:$id"] != null
+                            }
+                        }
+                        if (hasCached) return@filter false
+                        fullyWatchedSeriesIds.filterStaleIds(group.toSet(), watchedFingerprints).isNotEmpty()
                     }
-                    // Split into first-time (never validated) vs revalidation (expired deadline).
-                    val (firstTimeGroups, revalidationGroups) = staleGroups.partition { group ->
-                        !fullyWatchedSeriesIds.hasBeenValidated(group.first())
+
+                    // Skip network work only when watched episodes haven't changed since the last
+                    // COMPLETED run AND nothing is stale.
+                    if (watchedFingerprints == cwLastCompletedBadgeSignature && staleGroups.isEmpty()) {
+                        return@launch
+                    }
+
+                    val nowMs = SystemClock.elapsedRealtime()
+                    val eligibleStaleGroups = staleGroups.filterNot { group ->
+                        isBadgeGroupInNegativeCooldown(group, nowMs)
+                    }
+
+                    // Split into first-time (never validated) vs revalidation (expired deadline or
+                    // changed watched episodes).
+                    val (firstTimeGroups, revalidationGroups) = eligibleStaleGroups.partition { group ->
+                        group.any { !fullyWatchedSeriesIds.hasBeenValidated(it) }
+                    }
+
+                    var hadTransientFailure = eligibleStaleGroups.size < staleGroups.size
+                    val batchLock = Mutex()
+                    val pendingResolvedEpisodes = mutableMapOf<String, Set<Pair<Int, Int>>>()
+                    val pendingResolvedIds = mutableSetOf<String>()
+                    val batchFlushSize = 8
+
+                    suspend fun flushResolvedBatch(force: Boolean = false) {
+                        val snapshotEpisodes: Map<String, Set<Pair<Int, Int>>>
+                        val snapshotIds: Set<String>
+                        batchLock.withLock {
+                            if (!force && pendingResolvedIds.size < batchFlushSize) return
+                            if (pendingResolvedIds.isEmpty()) return
+                            snapshotEpisodes = pendingResolvedEpisodes.toMap()
+                            snapshotIds = pendingResolvedIds.toSet()
+                            pendingResolvedEpisodes.clear()
+                            pendingResolvedIds.clear()
+                        }
+                        publishBadgeUpdate(
+                            allWatchedEpisodes = allWatchedEpisodes,
+                            pipelineProfileId = pipelineProfileId,
+                            resolvedEpisodesOverride = snapshotEpisodes,
+                            subsetIds = snapshotIds
+                        )
+                    }
+
+                    suspend fun resolveAndQueue(group: List<String>) {
+                        val resolved = resolveBadgeGroup(group)
+                        if (resolved == null) {
+                            hadTransientFailure = true
+                            return
+                        }
+                        batchLock.withLock {
+                            group.forEach { id ->
+                                pendingResolvedEpisodes[id] = resolved
+                                pendingResolvedIds.add(id)
+                            }
+                        }
+                        flushResolvedBatch(force = false)
                     }
 
                     // First-time: resolve as fast as possible so badges appear quickly.
@@ -633,22 +707,28 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                         firstTimeGroups.map { group ->
                             async {
                                 metaSemaphore.withPermit {
-                                    resolveBadgeGroup(group)
+                                    resolveAndQueue(group)
                                 }
                             }
                         }.awaitAll()
+                        flushResolvedBatch(force = true)
                     }
 
-                    // Revalidation: process gently to avoid CPU/memory spikes.
+                    // Revalidation: process gently to avoid CPU/memory spikes, publishing
+                    // incrementally so LRU eviction in cwBadgeEpisodeCache never drops results.
                     if (revalidationGroups.isNotEmpty()) {
                         for (group in revalidationGroups) {
-                            resolveBadgeGroup(group)
+                            resolveAndQueue(group)
                             kotlinx.coroutines.yield()
                         }
+                        flushResolvedBatch(force = true)
                     }
 
-                    // Single badge evaluation after all meta is resolved.
-                    publishBadgeUpdate(allWatchedEpisodes, pipelineProfileId)
+                    // Only mark this watched-episode signature complete after all stale groups
+                    // resolved cleanly (if cancelled mid-flight or failed transiently, next cycle retries).
+                    if (!hadTransientFailure) {
+                        cwLastCompletedBadgeSignature = watchedFingerprints
+                    }
                 }
 
                 // --- CW next-up injection ---
@@ -822,15 +902,6 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                                                 pipelineProfileId = pipelineProfileId,
                                                 persistSnapshot = false
                                             )
-                                            val nextContentMs = cwBadgeNextSeasonMs[seed.contentId]
-                                            val deadline = nextContentMs
-                                                ?: (System.currentTimeMillis() + 7L * 24 * 60 * 60 * 1000)
-                                            fullyWatchedSeriesIds.updateIdsWithValidation(
-                                                validatedIds = setOf(seed.contentId),
-                                                profileId = pipelineProfileId,
-                                                revalidateAt = mapOf(seed.contentId to deadline),
-                                                forceValidation = true
-                                            ) { ids -> ids }
                                         }
                                     }
                                     kotlinx.coroutines.yield()

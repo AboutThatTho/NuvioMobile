@@ -22,6 +22,7 @@ import com.nuvio.tv.livetv.parental.ParentalControls
 import com.nuvio.tv.livetv.stalker.StalkerGateway
 import com.nuvio.tv.livetv.stalker.StalkerPlayback
 import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.youtube.NuTubeDownloadLinks
 import com.nuvio.vpn.android.VpnHttpClient
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
@@ -1058,9 +1059,30 @@ class VodDownloads @Inject constructor(
 
     /**
      * A NuTube video: YouTube's picture file and sound file are each downloaded next to where the video
-     * will be saved (picking up where they stopped), then put together into one MP4 and given its name.
+     * will be saved (picking up where they stopped), then put together into one MP4 and given its name. Links YouTube
+     * refuses are replaced by new ones, and it goes on from there.
      */
     private suspend fun transferVideo(row: SavedVod, source: CatalogDownloadSource.YouTube, files: VodDownloadFiles, checkRunning: () -> Unit) {
+        var links = source
+        var renewals = 0
+        while (true) {
+            try {
+                return transferVideoFrom(row, links, files, checkRunning)
+            } catch (e: VodDownloadError) {
+                if (e.text != R.string.nutube_dl_err_expired || renewals++ >= NuTubeDownloadLinks.MAX_RENEWALS) throw e
+                val fresh = NuTubeDownloadLinks.renew(links) ?: throw e
+                checkRunning()
+                reportDownload("links refused, going on with new ones")
+                val staged = row.copy(extension = "mp4")
+                if (!NuTubeDownloadLinks.sameFile(links.video, fresh.video)) files.streamPart(staged, VodDownloadFiles.VIDEO_PART)?.let(files::deleteNamed)
+                if (!NuTubeDownloadLinks.sameFile(links.audio, fresh.audio)) files.streamPart(staged, VodDownloadFiles.AUDIO_PART)?.let(files::deleteNamed)
+                store.edit { lib -> lib.replace(row.view.id) { it.copy(catalog = fresh) } }
+                links = fresh
+            }
+        }
+    }
+
+    private suspend fun transferVideoFrom(row: SavedVod, source: CatalogDownloadSource.YouTube, files: VodDownloadFiles, checkRunning: () -> Unit) {
         val id = row.view.id
         val staged = row.copy(extension = "mp4")
         if (row.extension != "mp4") store.edit { lib -> lib.replace(id) { it.copy(extension = "mp4") } }
@@ -1157,17 +1179,14 @@ class VodDownloads @Inject constructor(
             if (offset > 0) files.append(target, offset) else files.output(target)
         } catch (e: VodDownloadError) { throw e } catch (e: IOException) { throw VodWriteFailure(e) }
         var lastUpdate = 0L
+        var address = part.url // Where YouTube sent the first request on to; the rest go straight there.
         output.use { out ->
             while (size < 0 || offset < size) {
                 checkRunning()
                 val end = (if (size > 0) minOf(offset + VIDEO_CHUNK, size) else offset + VIDEO_CHUNK) - 1
-                val request = okhttp3.Request.Builder().url(part.url)
-                    .header("Range", "bytes=$offset-$end")
-                    .apply { if (userAgent.isNotBlank()) header("User-Agent", userAgent) }
-                    .build()
-                val call = calls.newCall(request)
-                activeCalls[id] = call
-                try { vodRead { call.execute() }.use { r ->
+                var call: Call? = null
+                try { openStreamPart(calls, address, userAgent, offset, end) { call = it; activeCalls[id] = it; checkRunning() }.use { r ->
+                    address = r.request.url.toString()
                     // YouTube's links stop working after a few hours: looking it up again in NuTube is the way back.
                     if (r.code == 403 || r.code == 410) throw VodDownloadError(R.string.nutube_dl_err_expired)
                     // Asked past the end of a file whose size wasn't given: it's all here.
@@ -1194,7 +1213,7 @@ class VodDownloads @Inject constructor(
                     offset += got
                     if (whole) size = offset
                     Unit
-                } } finally { activeCalls.remove(id, call) }
+                } } finally { call?.let { activeCalls.remove(id, it) } }
                 // YouTube didn't say how big the file is: a short answer is its end.
                 if (size < 0 && (offset % VIDEO_CHUNK) != 0L) size = offset
             }

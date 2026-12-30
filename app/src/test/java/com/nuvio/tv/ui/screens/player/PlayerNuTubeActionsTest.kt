@@ -54,7 +54,7 @@ class PlayerNuTubeActionsTest {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         PlayerNuTubeActions(
                             live = false, actionsFocusRequester = first, down = FocusRequester(),
-                            onShowSpeedDialog = press, onShowYouTubeRecommendations = press, onShowYouTubeDescription = press,
+                            onShowSpeedDialog = press, onShowYouTubeDescription = press,
                             youtubeSubscribed = true, onYouTubeSubscribe = press, youtubeLiked = false, youtubeDisliked = false,
                             onYouTubeLike = press, onYouTubeDislike = press, onYouTubeComments = press, onYouTubeDownload = press,
                             onYouTubeChannel = press, onYouTubeHideChannel = press, youtubeChannelHidden = false, youtubeChannelImage = null,
@@ -76,7 +76,7 @@ class PlayerNuTubeActionsTest {
     private fun press(key: Key, times: Int = 1) = repeat(times) { compose.onRoot().performKeyInput { pressKey(key) }; compose.waitForIdle() }
 
     private val always = listOf(
-        "Channel", "Like", "Dislike", "Comments", "Subscribed", "Playback speed", "Play Audio in Background", "Picture-in-Picture"
+        "Channel", "Like", "Dislike", "Comments", "Subscribed", "Playback Speed", "Play Audio in Background", "Picture-in-Picture"
     )
 
     @Test fun `a single video has no previous and next, and the rest is behind More Actions`() {
@@ -85,7 +85,7 @@ class PlayerNuTubeActionsTest {
         press(Key.DirectionRight, times = always.size - 1)
         assertEquals("More Actions", focused())
         press(Key.DirectionCenter)
-        val extra = listOf("Video Quality", "Chapters and Related", "Description", "Download", "Play the Next Video", "Hide This Channel")
+        val extra = listOf("Video Quality", "Description", "Download", "Play the Next Video", "Hide This Channel")
         assertEquals(always + extra + "Close More Actions", buttons())
         press(Key.DirectionLeft, times = extra.size)
         assertEquals("Video Quality", focused())

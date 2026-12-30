@@ -46,6 +46,7 @@ ON_PURPOSE = {
     "ui/screens/detail/SharedTrailerOverlay.kt": "A full-screen video.",
     "ui/screens/profile/ProfileSelectionPin.kt": "A full page in the profile's own colours.",
     "ui/screens/settings/SettingsLockGate.kt": "The PIN page, full screen.",
+    "youtube/NuTubeRelatedPage.kt": "A full page over the playing video, in the page's own colour.",
     "youtube/ShortsPlayer.kt": "A full-screen video.",
 }
 
@@ -55,7 +56,7 @@ CARD_FILL = re.compile(r"\.?clip\((?P<shape>(?:[^()]|\([^()]*\))*)\)\s*\.backgro
 CARD_COLOUR = re.compile(r"\b(?:Mui\.(?:Card|Raised|Sheer|Panel)|BackgroundCard|BackgroundElevated|SurfaceVariant|SportsLook\.Card(?:Raised)?|ModernLook\.Card(?:Raised)?)\b")
 SMALL = re.compile(r"RoundedCornerShape\((?:[1-8]\.dp|(?:NuvioTheme\.)?radii\.(?:xxs|xs|sm))\)")
 # Many small cells on one glass panel: an edge on each would be busy, and drawn for every cell while scrolling.
-PLAIN_CARDS = {"livetv/mui/MuiGuide.kt"}
+PLAIN_CARDS = {"livetv/mui/MuiGuide.kt", "livetv/mui/MuiGuideInfoPanel.kt"}
 
 
 # A card or edge colour can be see-through already (Glass: white at 9%), so copy(alpha = ...) makes it nearly white.
@@ -72,6 +73,9 @@ TABS_ON_PURPOSE = {
     "MainSidebarLegacy.kt": "The side menu's entries.",
     "ModernSidebarBlurPanel.kt": "The side menu's entries.",
     "mobile/MobileScaffold.kt": "The phone's bottom bar.",
+    "mobile/MobileBarStyle.kt": "The phone's bottom bar, and its preview.",
+    "mobile/MobileAppBar.kt": "The phone's bottom bar.",
+    "mobile/MobileTvCompanion.kt": "The phone's two-way switch and chips about what the TV plays, as their mock-up draws them.",
     "livetv/mui/MuiGamePanel.kt": "The panel over a playing game: its tabs are moved by the panel.",
     "youtube/NuTubeComments.kt": "The comments' sort, in YouTube's own look over the video.",
     "ui/components/AvatarPickerGrid.kt": "Nuvio's own.",

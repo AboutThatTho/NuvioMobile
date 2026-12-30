@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Прилагане на копието</string>
     <string name="sharing_managed_separately">Управлява се отделно</string>
     <string name="sharing_use_for">Използвайте тази настройка за</string>
-    <string name="sharing_use_for_device_wide">Вече е еднаква за всеки профил на този телевизор.</string>
+    <string name="sharing_use_for_device_wide">Вече е еднаква за всеки профил на това устройство.</string>
     <string name="sharing_use_for_note">Всички профили споделят една стойност. Профил, зададен на Този профил, запазва своята.</string>
     <string name="sharing_all_profiles">Всички профили</string>
     <string name="sharing_this_profile">Този профил</string>
-    <string name="sharing_kept_on_device">Запазено на този телевизор</string>
+    <string name="sharing_kept_on_device">Запазено на това устройство</string>
     <string name="sharing_sync_devices">Синхронизиране с други устройства</string>
     <string name="sharing_sync_performance_note">Изключено, освен ако не го включите: може да повлияе на скоростта, паметта, мястото за съхранение или какво може да възпроизвежда този телевизор.</string>
     <string name="sharing_sync_note">Изпратете тази настройка на същия профил на другите ви телевизори и телефони.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Намерете настройка по име.</string>
     <string name="sharing_search_hint">Име на настройката</string>
     <string name="sharing_search_confirm">Търсене</string>
-    <string name="sharing_device_only">Само този телевизор</string>
+    <string name="sharing_device_only">Само това устройство</string>
     <string name="sharing_syncs">Синхронизира се</string>
     <string name="sharing_no_sync">Не се синхронизира</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Настройка</string>
     <string name="sharing_group_sync">Синхронизиране с другите ви устройства</string>
     <string name="sharing_group_sync_off">Синхронизацията на настройките е изключена. Включете я в настройките на Live TV, за да синхронизирате между устройствата.</string>
-    <string name="sharing_group_profiles">Профили на този телевизор</string>
+    <string name="sharing_group_profiles">Профили на това устройство</string>
     <string name="sharing_group_settings">Всички настройки</string>
     <string name="sharing_part_open">Избор на отделни настройки</string>
     <string name="sharing_part_whole">Синхронизиране на всички тези</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">Акаунтът или профилът се промени по време на копирането.</string>
     <string name="sharing_err_busy">Настройките се възстановяват или копират. Опитайте отново.</string>
     <string name="sharing_err_try_again">Изборите ви се промениха междувременно. Опитайте отново.</string>
-    <string name="sharing_err_not_saved_device">Изборите ви не можаха да се запазят на този телевизор.</string>
+    <string name="sharing_err_not_saved_device">Изборите ви не можаха да се запазят на това устройство.</string>
     <string name="sharing_selected_count">%1$d избрани</string>
     <string name="sharing_parts_on">%1$d от %2$d включени</string>
     <string name="sharing_cat_profiles">Профили и родителски контрол</string>
@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Ред на плейлистите на резервните канали</string>
     <string name="sharing_f_live_banner_seconds">Време на информационния банер (секунди)</string>
     <string name="sharing_f_live_bar_hidden">Скрити бутони на лентата за възпроизвеждане</string>
-    <string name="sharing_f_live_browse_by_channel_name">Преглед по име на канала</string>
     <string name="sharing_f_live_channel_audio">Аудио пътека за всеки канал</string>
     <string name="sharing_f_live_channel_copies">Копия на каналите в групите</string>
     <string name="sharing_f_live_channel_logos">Потребителски лога на каналите</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Изключени източници на лога</string>
     <string name="sharing_f_live_mark_playing_channel">Отбелязване на възпроизвеждащия се канал</string>
     <string name="sharing_f_live_overlay_keep_open">Списъкът да остане отворен</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Показване на подробности в панела</string>
     <string name="sharing_f_live_panel_background">Фон на панела</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Бързи канали: последен списък</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Форми на картината</string>
     <string name="sharing_f_live_playlist_refresh_hours">Актуализиране на плейлиста на всеки (часове)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV се отваря на група</string>
     <string name="sharing_f_live_resume_in_preview">Възпроизвеждането да продължи в прегледа</string>
     <string name="sharing_f_live_reverse_zap">Обръщане на каналите нагоре/надолу</string>
     <string name="sharing_f_live_search_order">Ред на резултатите от търсенето</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Предпочитани групи канали</string>
     <string name="sharing_f_live_sports_leaguechannels">Предпочитани канали на лиги</string>
     <string name="sharing_f_live_sports_teamchannels">Предпочитани канали на отбори</string>
-    <string name="sharing_f_live_sports_region">Регион</string>
     <string name="sharing_f_live_sports_remindminutes">Напомняне преди (минути)</string>
     <string name="sharing_f_live_sports_remindmyteams">Напомняне за моите отбори</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Забавяне на резултата (секунди)</string>
@@ -677,7 +672,7 @@
         <item quantity="one">%d настройка</item>
         <item quantity="other">%d настройки</item>
     </plurals>
-    <string name="sharing_page_subtitle">Профилите на този телевизор, синхронизирането с другите ви устройства и резервните копия на едно място.</string>
+    <string name="sharing_page_subtitle">Профилите на това устройство, синхронизирането с другите ви устройства и резервните копия на едно място.</string>
     <string name="sharing_section_profiles">Профили</string>
     <string name="sharing_section_profiles_summary">Управлявайте профили и копирайте настройки между тях</string>
     <string name="sharing_manage_profiles_summary">Добавяйте, редактирайте, изтривайте и заключвайте профили.</string>
@@ -698,7 +693,7 @@
     <string name="sharing_err_dest_profile_removed">Профил за дестинация беше премахнат.</string>
     <string name="sharing_err_playback_backup_restore">Архивът с настройки за възпроизвеждане не можа да се възстанови. Проверете настройките му.</string>
     <string name="sharing_group_all">Всички настройки в тази група</string>
-    <string name="sharing_group_all_note">Променя всички настройки в групата наведнъж. Настройките, които остават на този телевизор, не се променят.</string>
+    <string name="sharing_group_all_note">Променя всички настройки в групата наведнъж. Настройките, които остават на това устройство, не се променят.</string>
     <string name="sharing_value_mixed">Смесено</string>
     <string name="sharing_sec_playlists">Плейлисти</string>
     <string name="sharing_sec_backup_channels">Резервни канали</string>

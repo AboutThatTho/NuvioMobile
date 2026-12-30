@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Режим фона</string>
+    <string name="layout_background_mode_sub">Выберите, как изображение окрашивает страницу за ним.</string>
+    <string name="layout_background_mode_normal">Обычный</string>
+    <string name="layout_background_mode_normal_desc">Собственный фон темы.</string>
+    <string name="layout_background_mode_cinematic">Кинематографичный</string>
+    <string name="layout_background_mode_cinematic_desc">Мягкая размытая версия изображения заполняет страницу.</string>
+    <string name="layout_background_mode_dominant_color">Основной цвет</string>
+    <string name="layout_background_mode_dominant_color_desc">Страница принимает главный цвет изображения.</string>
+    <string name="layout_modern_sidebar_glass_sub">Выберите, как боковая панель выглядит поверх страницы.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Сплошная, без размытия.</string>
+    <string name="layout_modern_sidebar_glass_dark">Тёмное стекло</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Размывает и затемняет страницу за боковой панелью.</string>
+    <string name="layout_modern_sidebar_glass_light">Светлое стекло</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Более яркое стекло, через которое лучше видна страница.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Фон главной</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Фон страницы тайтла</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Стекло боковой панели</string>
+</resources>

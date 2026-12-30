@@ -25,7 +25,7 @@ import okio.buffer
 /** Only duplicate memberships are reusable. Display rows, stream URLs and ranking always use today's channels. */
 internal object GuideStationCache {
     // Bump when station identity or matchStations rules change.
-    private const val VERSION = 2
+    private const val VERSION = 3
 
     fun fileIn(directory: File) = File(directory, "guide-station-groups")
 

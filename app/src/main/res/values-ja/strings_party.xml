@@ -74,5 +74,4 @@
     <string name="party_invite_scan">スマートフォンでスキャンして参加</string>
     <string name="party_invite_share">またはコードを共有してください。友達はどの Nuvio アプリでも「ウォッチパーティー」でコードを入力できます。</string>
     <string name="party_invite_qr">ウォッチパーティー招待用 QR コード</string>
-    <string name="party_phone_chat_note">チャットするには、スマートフォンでこのプロフィールの「ウォッチパーティー」を開いてください。</string>
 </resources>

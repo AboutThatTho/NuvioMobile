@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Gruppensymbole</string>
     <string name="mui_set_group_icons">Gruppensymbole</string>
     <string name="mui_set_group_icons_summary">Die Flagge oder das Symbol vor jeder Gruppe im neuen Design.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Live-TV öffnet auf Tab</string>
-    <string name="mui_set_open_tab">Live-TV öffnen auf Tab</string>
+    <string name="mui_set_open_tab">Startseite</string>
     <string name="mui_set_open_tab_summary">Der Tab, auf dem das neue Design öffnet: der Guide, die Senderliste oder der zuletzt genutzte.</string>
     <string name="mui_set_open_tab_last">Zuletzt genutzt</string>
     <string name="mui_groups">Gruppen</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Gruppen, Sender, Guide und Aussehen</string>
     <string name="mui_disp_tab_groups">Gruppen &amp; Sender</string>
     <string name="mui_disp_tab_look">Aussehen &amp; Filter</string>
-    <string name="mui_disp_open_group">Öffnen in Gruppe</string>
+    <string name="mui_disp_open_group">Startgruppe</string>
     <string name="mui_disp_group_list">Gruppenliste</string>
     <string name="mui_disp_both_tabs">beide Tabs</string>
     <string name="mui_disp_group_icons_note">Flaggen und Symbole links</string>

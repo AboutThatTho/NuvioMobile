@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Kod je istekao. Pokušajte ponovo."</string>
     <string name="iptv_status_google_no_sign_in">"Google nije vratio prijavu. Pokušajte ponovo."</string>
     <string name="iptv_status_drive_disconnected">"Prekinuta veza. Vaša rezervna kopija ostaje u Vašem Google Drive-u."</string>
-    <string name="iptv_status_updated_other_tv">"Ažurirano s Vašeg drugog TV-a."</string>
+    <string name="iptv_status_updated_other_tv">"Ažurirano s Vašeg drugog uređaja."</string>
     <string name="iptv_status_timed_out">"isteklo vrijeme"</string>
     <string name="iptv_status_google_lookup_failed">"nije moguće pronaći Google adresu"</string>
     <string name="iptv_status_secure_connection_refused">"sigurna veza odbijena"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Previše pokušaja. Sačekajte minutu i pokušajte ponovo."</string>
     <string name="iptv_status_google_sign_in_failed">"Google prijava nije uspjela (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"Ažurirano."</string>
-    <string name="iptv_status_sync_deleted">"Izbrisana je Vaša spremljena Live TV postavka iz oblaka. Ovaj TV zadržava vlastitu postavku."</string>
+    <string name="iptv_status_sync_deleted">"Izbrisana je Vaša spremljena Live TV postavka iz oblaka. Ovaj uređaj zadržava vlastitu postavku."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Još nema ranije kopije."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Ranija kopija je vraćena."</string>
     <string name="iptv_status_sync_saved_unreachable">"Nije moguće doseći Vašu spremljenu postavku. Pokušajte ponovo."</string>
@@ -42,15 +42,15 @@
     <string name="iptv_status_sync_restored">"Vaša Live TV postavka je vraćena."</string>
     <string name="iptv_status_sync_saved">"Vaša Live TV postavka je spremljena."</string>
     <string name="iptv_status_sync_incomplete">"Nije moguće završiti sinhronizaciju. Pokušat će ponovo."</string>
-    <string name="iptv_status_sync_conflict">"Vaša spremljena postavka se promijenila na drugom TV-u. Pokušajte ponovo."</string>
+    <string name="iptv_status_sync_conflict">"Vaša spremljena postavka se promijenila na drugom uređaju. Pokušajte ponovo."</string>
     <string name="iptv_status_sync_too_big">"Vaša Live TV postavka je prevelika za spremanje u oblak."</string>
     <string name="iptv_status_sync_unreachable">"Nije moguće doseći sinhronizaciju. Pokušat će ponovo."</string>
     <string name="iptv_setup_sync_heading">"Sinhronizacija postavki"</string>
     <string name="iptv_setup_sync_keep_question">Zadržati vaše Nuvio podešavanje na svim uređajima?</string>
     <string name="iptv_setup_sync_save">Spremi moje podešavanje</string>
     <string name="iptv_setup_sync_not_now">Ne sada</string>
-    <string name="iptv_setup_sync_saved_title">Imate spremljeno Nuvio podešavanje</string>
-    <string name="iptv_setup_sync_saved_body">Ovaj uređaj također ima vlastito podešavanje. Kombinuj zadržava liste i vodiče iz oba. Koristi spremljeno podešavanje zamjenjuje ono što je na ovom uređaju.</string>
+    <string name="iptv_setup_sync_saved_title">Pronašli smo spremljeno podešavanje</string>
+    <string name="iptv_setup_sync_saved_body">Vaše postavke, liste i vodiči spremljeni su s drugog uređaja ili ranije instalacije. Ovaj uređaj također ima vlastito podešavanje. Odaberite šta želite zadržati.</string>
     <string name="iptv_setup_sync_combine">Kombinuj oba</string>
     <string name="iptv_setup_sync_use_saved">Koristi spremljeno podešavanje</string>
     <string name="iptv_live_notice_switched_backup">%1$s trenutno ne radi. Prebačeno na %2$s iz %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Tražim \"%1$s\" u Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Taj kanal više nije u ovoj grupi, pa se ne može premjestiti.</string>
     <string name="iptv_live_notice_not_restarted">Live TV se zatvorio dok je %1$s prošli put počinjao, pa nije ponovo pokrenut. Odaberite ga da pokušate ponovo.</string>
-    <string name="iptv_setup_sync_keep_body">"Čuvaju se tvoje plejliste (s podacima za prijavu), vodiči, omiljeni, izbori za Sport i Kalendar i postavke za Live TV, pa je svaki TV na koji se prijaviš isto podešen. Telefon zadržava svoj izgled i raspored. Šta je uključeno možeš promijeniti ili isključiti bilo kad u Postavke → Live TV → Sinhronizacija postavki."</string>
 </resources>

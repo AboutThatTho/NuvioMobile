@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import android.content.Context
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.R
 import androidx.compose.foundation.focusGroup
@@ -35,6 +36,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.ui.plainProblem
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.text.DateFormat
 import java.util.Date
@@ -68,9 +70,11 @@ internal fun LiveTabRow(selected: LiveTvPage, first: FocusRequester?, onSelect: 
     // Coming up from the page below lands on the tab you're on, not whichever one is nearest.
     // Only the tab you're on can take focus from outside the row; once focus is in the row, all can.
     var rowHasFocus by remember { mutableStateOf(false) }
+    val scroll = rememberScrollState()
     androidx.compose.foundation.layout.Row(
         Modifier.fillMaxWidth()
-            .horizontalScroll(androidx.compose.foundation.rememberScrollState())
+            .rowEdgeFade(scroll, com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM / 2)
+            .horizontalScroll(scroll)
             .onFocusChanged { rowHasFocus = it.hasFocus }
             .focusGroup()
             // Room for a focused tab to lift without being cut off by the scrolling row.

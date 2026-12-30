@@ -320,16 +320,18 @@ class HomeLiveRowsViewModel @Inject constructor(
             sportsRepo.wantAllSavedScores()
         }
         viewModelScope.launch(Dispatchers.Default) {
-            // Nothing to do until a row is added.
-            rows.first { list -> list.any { it.kind == HomeLiveRow.KIND_CHANNELS } }
-            repository.ensureLoaded()
-            while (true) {
-                com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
-                _now.value = System.currentTimeMillis()
-                repository.loadHomeGuide(selectedKeys(selections.value, rows.value))
-                repository.ensureRange(_now.value - 3 * 3_600_000L, _now.value + 12 * 3_600_000L)
-                delay(30_000)
-                com.nuvio.tv.livetv.data.BackgroundWork.awaitRemoteStill()
+            // Nothing to do until a row is added, or once the last one goes.
+            rows.map { list -> list.any { it.kind == HomeLiveRow.KIND_CHANNELS } }.distinctUntilChanged().collectLatest { any ->
+                if (!any) return@collectLatest
+                repository.ensureLoaded()
+                while (true) {
+                    com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
+                    _now.value = System.currentTimeMillis()
+                    repository.loadHomeGuide(selectedKeys(selections.value, rows.value))
+                    repository.ensureRange(_now.value - 3 * 3_600_000L, _now.value + 12 * 3_600_000L)
+                    delay(30_000)
+                    com.nuvio.tv.livetv.data.BackgroundWork.awaitRemoteStill()
+                }
             }
         }
         // The rows' channels: their listings straight away, if they aren't loaded yet.
@@ -344,10 +346,7 @@ class HomeLiveRowsViewModel @Inject constructor(
     fun play(channel: LiveChannel, groupId: String?) {
         if (groupId != null) session.currentGroupId.value = groupId
         // Another channel from a provider that's recording: the recording holds a connection.
-        recorder.recordings.value.firstOrNull {
-            it.isRecording && it.channelKey != channel.key &&
-                repository.channels.value.firstOrNull { c -> c.key == it.channelKey }?.sourceId == channel.sourceId
-        }?.let { rec ->
+        recordingElsewhere(recorder.recordings.value, channel, repository.channels.value)?.let { rec ->
             if (playback.playingChannel?.key != channel.key) {
                 com.nuvio.tv.livetv.record.LiveTvNotice.showOnce(
                     "rec-connection:${rec.id}",

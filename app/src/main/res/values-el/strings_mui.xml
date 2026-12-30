@@ -81,6 +81,9 @@
     <string name="mui_leagues">Λίγκες</string>
     <string name="mui_follow_more">Ακολούθηση περισσότερων</string>
     <string name="mui_sports_card_design">Σχεδίαση καρτών αγώνων</string>
+    <string name="mui_sports_card_fade">Ξεθώριασμα</string>
+    <string name="mui_sports_card_stacked">Σε στοίβα</string>
+    <string name="mui_sports_card_tiles">Πλακίδια</string>
     <string name="mui_sports_card_design_hint">Η εμφάνιση των καρτών αγώνων στη σελίδα Σπορ</string>
     <string name="mui_sports_card_gradient">Διαβάθμιση</string>
     <string name="mui_sports_card_split">Διαχωρισμένο</string>

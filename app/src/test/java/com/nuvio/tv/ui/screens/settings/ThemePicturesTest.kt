@@ -68,7 +68,11 @@ class ThemePicturesTest {
             view = LocalView.current
             NuvioTheme { ThemeSamplePage({}, id) }
         }
-        compose.mainClock.advanceTimeBy(600)
+        // Glass blurs its copy of the window on another thread and then fades it in: give it real time as well,
+        // or the picture depends on how busy the machine is.
+        // The clock still ends at 600 ms, where the saved pictures have the spinner.
+        repeat(15) { Thread.sleep(20); compose.mainClock.advanceTimeBy(16) }
+        compose.mainClock.advanceTimeBy(360)
         return compose.runOnIdle { Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) } }
     }
 

@@ -7,6 +7,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import com.nuvio.tv.domain.model.DiscoverProfile
@@ -41,10 +43,12 @@ import com.nuvio.tv.core.discover.ask.AskSpend
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.domain.model.DiscoverRatingEntry
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.discover.DiscoverRateRow
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
 import com.nuvio.tv.ui.discover.labelRes
+import com.nuvio.tv.ui.theme.NuvioTheme
 
 private const val DISCOVER_ENTRY_FOCUS_FRAMES = 10
 
@@ -65,6 +69,7 @@ internal fun DiscoverSettingsContent(
     val ready = loadedProfile != null && askKeyKnown != null
     val trackerSignedIn by viewModel.trackerSignedIn.collectAsStateWithLifecycle()
     val settings = profile.settings
+    val on = com.nuvio.tv.ui.screens.discover.rememberDiscoverOn()
     var showThumbs by rememberSaveable { mutableStateOf(false) }
     var showLeaveOut by remember { mutableStateOf(false) }
     var showLeaveOutLanguages by remember { mutableStateOf(false) }
@@ -133,13 +138,13 @@ internal fun DiscoverSettingsContent(
     }
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().settingsScrollArrows(listState),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item(key = "header") {
             SettingsDetailHeader(
                 title = stringResource(R.string.nav_discover),
-                subtitle = stringResource(R.string.discover_settings_subtitle)
+                subtitle = if (on) stringResource(R.string.discover_settings_subtitle) else com.nuvio.tv.mobile.menuSettingsPath(R.string.discover_settings_off_note)
             )
         }
         if (!ready) {
@@ -148,7 +153,7 @@ internal fun DiscoverSettingsContent(
             }
             return@LazyColumn
         }
-        item(key = "start") {
+        if (on) item(key = "start") {
             SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
                 SettingsActionRow(
                     title = stringResource(R.string.discover_your_taste),
@@ -176,7 +181,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "home") {
+        if (on) item(key = "home") {
             SettingsGroupCard(title = stringResource(R.string.discover_settings_on_home)) {
                 SettingsToggleRow(
                     title = stringResource(R.string.discover_row_picked),
@@ -216,7 +221,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "tune") {
+        if (on) item(key = "tune") {
             SettingsGroupCard(title = stringResource(R.string.discover_settings_tune)) {
                 SettingsActionRow(
                     title = stringResource(R.string.discover_leave_out),
@@ -235,7 +240,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "question") {
+        if (on) item(key = "question") {
             SettingsGroupCard(title = stringResource(R.string.discover_question_title)) {
                 SettingsActionRow(
                     title = stringResource(if (askHasKey) R.string.discover_question_settings_change else R.string.discover_question_settings_add),
@@ -252,10 +257,11 @@ internal fun DiscoverSettingsContent(
                     title = stringResource(R.string.discover_ratings_enabled),
                     subtitle = stringResource(R.string.discover_ratings_enabled_sub),
                     checked = settings.ratingsEnabled,
-                    onToggle = { viewModel.updateSettings { it.copy(ratingsEnabled = !it.ratingsEnabled) } }
+                    onToggle = { viewModel.updateSettings { it.copy(ratingsEnabled = !it.ratingsEnabled) } },
+                    modifier = if (!on && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
                 )
                 if (settings.ratingsEnabled) {
-                    SettingsToggleRow(
+                    if (on) SettingsToggleRow(
                         title = stringResource(R.string.discover_ask_enabled),
                         subtitle = stringResource(R.string.discover_ask_enabled_sub),
                         checked = settings.askAfterFilm,
@@ -339,7 +345,9 @@ private fun DiscoverLeaveOutDialog(
 internal fun DiscoverThumbsPage(
     entries: List<DiscoverRatingEntry>,
     onRate: (DiscoverRatingEntry, DiscoverRating?) -> Unit,
-    titleModifier: Modifier = Modifier
+    titleModifier: Modifier = Modifier,
+    /** Adds Start Fresh beside the title. */
+    onStartFresh: (() -> Unit)? = null
 ) {
     var editing by remember { mutableStateOf<DiscoverRatingEntry?>(null) }
     val first = remember { FocusRequester() }
@@ -354,11 +362,14 @@ internal fun DiscoverThumbsPage(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        SettingsDetailHeader(
-            title = stringResource(R.string.discover_your_thumbs),
-            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.discover_your_thumbs_page_sub, R.string.touch_thumbs_sub)),
-            modifier = titleModifier
-        )
+        Row(titleModifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            SettingsDetailHeader(
+                title = stringResource(R.string.discover_your_thumbs),
+                subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.discover_your_thumbs_page_sub, R.string.touch_thumbs_sub)),
+                modifier = Modifier.weight(1f)
+            )
+            if (onStartFresh != null) NuvioActionButton(stringResource(R.string.discover_taste_start_fresh), onStartFresh)
+        }
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -404,6 +415,7 @@ private fun trackerName(source: String): String =
         com.nuvio.tv.core.tracking.TrackingProviderId.TRAKT -> "Trakt"
         com.nuvio.tv.core.tracking.TrackingProviderId.SIMKL -> "Simkl"
         com.nuvio.tv.core.tracking.TrackingProviderId.MDBLIST -> "MDBList"
+        com.nuvio.tv.core.tracking.TrackingProviderId.WETRAKR -> "WeTrakr"
         null -> source
     }
 

@@ -270,7 +270,7 @@ fun CatalogRowSection(
     val catalogTitle = remember(catalogRow.catalogName, typeLabel, showCatalogTypeSuffix) {
         val formattedName = catalogRow.catalogName.replaceFirstChar { it.uppercase() }
         if (formattedName.isBlank()) ""
-        else if (showCatalogTypeSuffix && typeLabel.isNotEmpty() && !com.nuvio.tv.livetv.home.SavedHomeIds.isSavedRow(catalogRow.addonId)) "$formattedName - $typeLabel" else formattedName
+        else if (showCatalogTypeSuffix && typeLabel.isNotEmpty() && !com.nuvio.tv.core.catalog.BuiltInCatalogs.namesItself(catalogRow.addonId)) "$formattedName - $typeLabel" else formattedName
     }
 
     Column(modifier = modifier.fillMaxWidth().then(
@@ -284,7 +284,7 @@ fun CatalogRowSection(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md),
+                .padding(start = com.nuvio.tv.mobile.LocalRowStart.current, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -304,7 +304,7 @@ fun CatalogRowSection(
                     com.nuvio.tv.livetv.home.LiveTvHomeHint()
                 }
                 if (showAddonName) {
-                    val addonText = if (catalogTitle.isBlank()) " " else stringResource(R.string.catalog_from_addon, catalogRow.addonName)
+                    val addonText = if (catalogTitle.isBlank() || catalogRow.addonName.isBlank()) " " else stringResource(R.string.catalog_from_addon, catalogRow.addonName)
                     Text(
                         text = addonText,
                         style = MaterialTheme.typography.labelMedium.copy(
@@ -320,8 +320,9 @@ fun CatalogRowSection(
         val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
         val layoutDirection = LocalLayoutDirection.current
         val isRtl = layoutDirection == LayoutDirection.Rtl
-        val horizontalBringIntoViewSpec = remember(density, defaultBringIntoViewSpec, isRtl) {
-            val startPx = with(density) { NuvioTheme.spacing.xxxl.roundToPx() }
+        val rowStart = com.nuvio.tv.mobile.LocalRowStart.current // Closer to the edge in Search on a phone
+        val horizontalBringIntoViewSpec = remember(density, defaultBringIntoViewSpec, isRtl, rowStart) {
+            val startPx = with(density) { rowStart.roundToPx() }
             @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
             object : BringIntoViewSpec {
                 override val scrollAnimationSpec: AnimationSpec<Float> =
@@ -357,17 +358,17 @@ fun CatalogRowSection(
         }
 
         CompositionLocalProvider(LocalBringIntoViewSpec provides horizontalBringIntoViewSpec) {
+        val focusIndices = rememberVisibleFocusIndices(listState)
         LazyRow(
             state = listState,
             modifier = Modifier
                 .fillMaxWidth()
-                .rowEdgeFade(listState, NuvioTheme.spacing.xxxl)
+                .rowEdgeFade(listState, rowStart)
                 .onFocusChanged { rowHasFocusRef.value = it.hasFocus }
                 .focusRequester(resolvedRowFocusRequester)
                 .focusRestorer {
                     if (enableRowFocusRestorer) {
-                        val visibleIndices = listState.layoutInfo.visibleItemsInfo
-                            .map { it.index }
+                        val visibleIndices = focusIndices.value
                             .filter { it in catalogRow.items.indices }
                         val preferredIndex = if (lastFocusedItemIndex.intValue >= 0) {
                             lastFocusedItemIndex.intValue
@@ -387,7 +388,7 @@ fun CatalogRowSection(
                     }
                 }
                 .focusGroup(),
-            contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = 200.dp),
+            contentPadding = PaddingValues(start = rowStart, end = 200.dp),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {
             itemsIndexed(
@@ -478,8 +479,8 @@ fun CatalogRowSection(
                 item(key = "${catalogRow.type}_${catalogRow.catalogId}_loading") {
                     val cardDepthStyle = LocalCardDepthStyle.current
                     val globalLandscape = LocalLandscapePosterMode.current
-                    val loadingCardWidth = if (globalLandscape) posterCardStyle.height else posterCardStyle.width
-                    val loadingCardHeight = if (globalLandscape) posterCardStyle.height / PosterShape.LANDSCAPE.aspectRatio() else posterCardStyle.height
+                    val loadingCardWidth = if (globalLandscape) posterCardStyle.landscapeWidth else posterCardStyle.width
+                    val loadingCardHeight = if (globalLandscape) posterCardStyle.landscapeWidth / PosterShape.LANDSCAPE.aspectRatio() else posterCardStyle.height
                     Box(
                         modifier = Modifier
                             .width(loadingCardWidth)
@@ -507,8 +508,8 @@ fun CatalogRowSection(
                 item(key = "${catalogRow.type}_${catalogRow.catalogId}_see_all") {
                     val cardDepthStyle = LocalCardDepthStyle.current
                     val globalLandscape = LocalLandscapePosterMode.current
-                    val seeAllCardWidth = if (globalLandscape) posterCardStyle.height else posterCardStyle.width
-                    val seeAllCardHeight = if (globalLandscape) posterCardStyle.height / PosterShape.LANDSCAPE.aspectRatio() else posterCardStyle.height
+                    val seeAllCardWidth = if (globalLandscape) posterCardStyle.landscapeWidth else posterCardStyle.width
+                    val seeAllCardHeight = if (globalLandscape) posterCardStyle.landscapeWidth / PosterShape.LANDSCAPE.aspectRatio() else posterCardStyle.height
                     NuvioTile(
                         onClick = onSeeAll,
                         modifier = Modifier

@@ -5,11 +5,10 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -61,6 +60,7 @@ import com.nuvio.tv.ui.components.SourceChipStatus
 import com.nuvio.tv.ui.components.SourceStatusFilterChip
 import com.nuvio.tv.ui.components.StreamBadgeChips
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.livetv.ondemand.shownSourceName
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import androidx.compose.ui.res.stringResource
@@ -78,6 +78,7 @@ internal fun StreamItem(
     focusRequester: FocusRequester? = null,
     requestInitialFocus: Boolean = true,
     isCurrentStream: Boolean = false,
+    lastUsed: Boolean = false,
     showFileSizeBadges: Boolean = true,
     showAddonLogo: Boolean = true,
     badgePlacement: StreamBadgePlacement = StreamBadgePlacement.BOTTOM,
@@ -152,6 +153,7 @@ internal fun StreamItem(
                     ) {
                         Text(
                             text = streamName,
+                            modifier = Modifier.weight(1f, fill = false),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 textDirection = streamName.contentTextDirection()
                             ),
@@ -159,19 +161,9 @@ internal fun StreamItem(
                         )
 
                         if (isCurrentStream) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .background(NuvioTheme.colors.Secondary.copy(alpha = 0.2f))
-                                    .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.sources_playing),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = NuvioTheme.colors.Secondary
-                                )
-                            }
+                            com.nuvio.tv.ui.screens.stream.StreamBadge(stringResource(R.string.sources_playing))
                         }
+                        if (lastUsed && !isCurrentStream) com.nuvio.tv.ui.screens.stream.LastUsedStreamBadge()
                     }
                 }
 
@@ -218,7 +210,7 @@ internal fun StreamItem(
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
 
                     Text(
-                        text = stream.addonName,
+                        text = shownSourceName(stream.addonName),
                         style = MaterialTheme.typography.labelSmall.copy(
                             textDirection = stream.addonName.contentTextDirection()
                         ),
@@ -257,6 +249,8 @@ internal fun AddonFilterChips(
     externalFocusRequesters: List<FocusRequester>? = null,
     externalOrderedNames: List<String>? = null,
     onUpKey: (() -> Unit)? = null,
+    /** The arrow towards the row's start, on its first chip. */
+    onStartEdge: (() -> Unit)? = null,
     onFocusIndexChanged: (Int) -> Unit = {},
     chipListState: LazyListState = rememberLazyListState(),
     debugTag: String = "AddonFilterChips"
@@ -366,7 +360,7 @@ internal fun AddonFilterChips(
         state = chipListState,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs),
-        modifier = Modifier
+        modifier = Modifier.rowEdgeFade(chipListState)
             .onFocusChanged { focusState ->
                 val hasFocus = focusState.hasFocus
                 if (hasFocus && !chipRowHasFocus && isRtl) {
@@ -399,12 +393,12 @@ internal fun AddonFilterChips(
                         if (isRtl) {
                             if (currentIdx < lastIndex) { moveFocusTo(currentIdx + 1); true } else true
                         } else {
-                            if (currentIdx > 0) { moveFocusTo(currentIdx - 1); true } else true
+                            if (currentIdx > 0) { moveFocusTo(currentIdx - 1); true } else { onStartEdge?.invoke(); true }
                         }
                     }
                     androidx.compose.ui.input.key.Key.DirectionRight -> {
                         if (isRtl) {
-                            if (currentIdx > 0) { moveFocusTo(currentIdx - 1); true } else true
+                            if (currentIdx > 0) { moveFocusTo(currentIdx - 1); true } else { onStartEdge?.invoke(); true }
                         } else {
                             if (currentIdx < lastIndex) { moveFocusTo(currentIdx + 1); true } else true
                         }
@@ -459,7 +453,7 @@ internal fun AddonFilterChips(
             val isSelectable = addon in addons && chipStatus == SourceChipStatus.SUCCESS
             val requesterIdx = if (hasRefresh) i + 2 else i + 1
             SourceStatusFilterChip(
-                name = addon,
+                name = shownSourceName(addon),
                 isSelected = selectedAddon == addon,
                 status = chipStatus,
                 isSelectable = isSelectable,

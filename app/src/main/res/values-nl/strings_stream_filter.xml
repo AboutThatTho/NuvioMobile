@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">Filteren en sorteren</string>
+    <string name="stream_filter_clear">Filters wissen</string>
+    <string name="stream_filter_words">Trefwoorden</string>
+    <string name="stream_filter_add_word">Trefwoord toevoegen</string>
+    <string name="stream_filter_words_hint">Woorden in de naam van een bron, zoals Extended of Upscaled.</string>
+    <string name="stream_filter_words_remove">Houd een trefwoord ingedrukt om het te verwijderen.</string>
+    <string name="stream_filter_no_match">Geen bronnen passen bij je filters.</string>
+    <string name="stream_filter_words_shared">Trefwoorden van de bronnenlijst</string>
+</resources>

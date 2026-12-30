@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Snabba kanalbyten</string>
+    <string name="live_tv_channels_ahead_sub">När du byter kanal öppnas nästa i bakgrunden i en halv minut så att nästa byte går snabbare: 1 i den riktning du bläddrar, eller 2, den ovanför och den under. Använder bara strömmar som är lediga i ditt abonnemang (minst 2 krävs) och mer data. Har ingen effekt när %1$s är på. Om listan inte kan ta reda på hur många som är lediga gäller ditt val.</string>
+</resources>

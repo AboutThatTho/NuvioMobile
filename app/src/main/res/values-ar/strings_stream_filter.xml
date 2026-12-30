@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stream_filter_menu">تصفية وترتيب</string>
+    <string name="stream_filter_clear">مسح عوامل التصفية</string>
+    <string name="stream_filter_words">كلمات مفتاحية</string>
+    <string name="stream_filter_add_word">إضافة كلمة مفتاحية</string>
+    <string name="stream_filter_words_hint">كلمات في اسم المصدر، مثل Extended أو Upscaled.</string>
+    <string name="stream_filter_words_remove">اضغط مطولًا على كلمة لإزالتها.</string>
+    <string name="stream_filter_no_match">لا توجد مصادر تطابق عوامل التصفية.</string>
+    <string name="stream_filter_words_shared">الكلمات المفتاحية لقائمة المصادر</string>
+</resources>

@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"कोड समाप्त हो गया। फिर से कोशिश करें।"</string>
     <string name="iptv_status_google_no_sign_in">"Google ने साइन इन नहीं लौटाया। फिर से कोशिश करें।"</string>
     <string name="iptv_status_drive_disconnected">"डिस्कनेक्ट हो गया। आपका बैकअप आपके Google Drive में रहता है।"</string>
-    <string name="iptv_status_updated_other_tv">"आपके दूसरे टीवी से अपडेट किया गया।"</string>
+    <string name="iptv_status_updated_other_tv">"आपके दूसरे डिवाइस से अपडेट किया गया।"</string>
     <string name="iptv_status_timed_out">"समय समाप्त हो गया"</string>
     <string name="iptv_status_google_lookup_failed">"Google का पता नहीं खोजा जा सका"</string>
     <string name="iptv_status_secure_connection_refused">"सुरक्षित कनेक्शन अस्वीकार किया गया"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"बहुत ज़्यादा कोशिशें। एक मिनट प्रतीक्षा करें और फिर से कोशिश करें।"</string>
     <string name="iptv_status_google_sign_in_failed">"Google साइन-इन विफल (%1$s)।%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"अप टू डेट।"</string>
-    <string name="iptv_status_sync_deleted">"क्लाउड से आपका सहेजा गया Live TV सेटअप हटाया गया। यह टीवी अपना सेटअप बनाए रखता है।"</string>
+    <string name="iptv_status_sync_deleted">"क्लाउड से आपका सहेजा गया Live TV सेटअप हटाया गया। यह डिवाइस अपना सेटअप बनाए रखता है।"</string>
     <string name="iptv_status_sync_no_earlier_copy">"अभी तक कोई पिछली कॉपी नहीं है।"</string>
     <string name="iptv_status_sync_restored_earlier_copy">"पिछली कॉपी रीस्टोर की गई।"</string>
     <string name="iptv_status_sync_saved_unreachable">"आपका सहेजा सेटअप नहीं मिल सका। फिर से कोशिश करें।"</string>
@@ -42,15 +42,15 @@
     <string name="iptv_status_sync_restored">"आपका Live TV सेटअप रिस्टोर किया गया।"</string>
     <string name="iptv_status_sync_saved">"आपका Live TV सेटअप सहेजा गया है।"</string>
     <string name="iptv_status_sync_incomplete">"सिंक पूरा नहीं कर सके। फिर से कोशिश करेंगे।"</string>
-    <string name="iptv_status_sync_conflict">"आपका सहेजा सेटअप दूसरे टीवी पर बदल गया। फिर से कोशिश करें।"</string>
+    <string name="iptv_status_sync_conflict">"आपका सहेजा सेटअप दूसरे डिवाइस पर बदल गया। फिर से कोशिश करें।"</string>
     <string name="iptv_status_sync_too_big">"आपका Live TV सेटअप क्लाउड पर सहेजने के लिए बहुत बड़ा है।"</string>
     <string name="iptv_status_sync_unreachable">"सिंक तक नहीं पहुँच सके। फिर से कोशिश करेंगे।"</string>
     <string name="iptv_setup_sync_heading">"सिंक सेटअप"</string>
-    <string name="iptv_setup_sync_keep_question">"अपना Live TV सेटअप अपने सभी डिवाइस पर रखना है?"</string>
+    <string name="iptv_setup_sync_keep_question">"अपना Nuvio सेटअप अपने सभी डिवाइस पर रखना है?"</string>
     <string name="iptv_setup_sync_save">"मेरा सेटअप सहेजें"</string>
     <string name="iptv_setup_sync_not_now">"अभी नहीं"</string>
-    <string name="iptv_setup_sync_saved_title">"आपका सहेजा हुआ Live TV सेटअप है"</string>
-    <string name="iptv_setup_sync_saved_body">"इस डिवाइस का अपना सेटअप भी है। दोनों मिलाने से दोनों की प्लेलिस्ट और गाइड रहते हैं। सहेजा हुआ सेटअप इस्तेमाल करने से इस डिवाइस पर जो है वह बदल जाता है।"</string>
+    <string name="iptv_setup_sync_saved_title">सहेजा हुआ सेटअप मिला</string>
+    <string name="iptv_setup_sync_saved_body">"आपकी सेटिंग्स, प्लेलिस्ट और गाइड किसी दूसरे डिवाइस या पिछले इंस्टॉल से सहेजे गए थे। इस डिवाइस का अपना सेटअप भी है। चुनें कि क्या रखना है।"</string>
     <string name="iptv_setup_sync_combine">"दोनों मिलाएँ"</string>
     <string name="iptv_setup_sync_use_saved">"सहेजा हुआ सेटअप इस्तेमाल करें"</string>
     <string name="iptv_live_notice_switched_backup">%1$s अभी ठीक से काम नहीं कर रहा। %3$s से %2$s पर बदल दिया गया।</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Nuvio में \"%1$s\" ढूँढ रहे हैं…</string>
     <string name="iptv_live_notice_not_in_group">वह चैनल अब इस ग्रुप में नहीं है, इसलिए उसे ले जाया नहीं जा सकता।</string>
     <string name="iptv_live_notice_not_restarted">पिछली बार %1$s शुरू होते हुए Live TV बंद हो गया था, इसलिए यह फिर से शुरू नहीं हुआ। फिर कोशिश करने के लिए इसे चुनें।</string>
-    <string name="iptv_setup_sync_keep_body">"आपकी प्लेलिस्ट (लॉगिन सहित), गाइड, पसंदीदा, स्पोर्ट्स और कैलेंडर के विकल्प और Live TV सेटिंग्स सहेजी जाती हैं, ताकि जिस भी टीवी पर आप साइन इन करें उसका सेटअप एक जैसा हो। फ़ोन अपना रूप और लेआउट अलग रखता है। क्या शामिल हो, यह आप कभी भी सेटिंग्स → Live TV → सिंक सेटअप में बदल या बंद कर सकते हैं।"</string>
 </resources>

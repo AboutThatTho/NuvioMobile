@@ -1,5 +1,6 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.domain.model.SidebarGlass
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Alignment
@@ -10,7 +11,6 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Apps
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.util.Log
@@ -60,7 +60,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.mobile.escapeIsBack
 import com.nuvio.tv.mobile.hiddenWhileTurning
+import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
 import com.nuvio.tv.ui.screens.ambient.AmbientModeHost
@@ -110,19 +112,13 @@ import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.data.remote.supabase.AvatarRepository
 import com.nuvio.tv.data.simkl.SimklRewatchConsentRepository
-import com.nuvio.tv.domain.model.AppFont
-import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
-import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.AuthState
-import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CosmeticEntitlement
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.ExperienceMode
-import com.nuvio.tv.domain.model.MemberAccess
 import com.nuvio.tv.domain.model.ProfileBackgroundSelection
 import com.nuvio.tv.domain.model.resolveProfileBackgroundSelection
-import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.domain.model.resolveAppTheme
 import com.nuvio.tv.domain.model.resolveCustomThemeColors
 import com.nuvio.tv.domain.deeplink.AppDeepLink
@@ -166,6 +162,8 @@ import com.nuvio.tv.core.player.dismissAutoNextOverlay
 import com.nuvio.tv.core.player.onActivityResult
 import com.nuvio.tv.core.player.onExternalPlayerCoveredApp
 import com.nuvio.tv.core.player.raiseAutoNextOverlayOnReturn
+import com.nuvio.tv.core.util.useAppLocaleForFormats
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.calendar.start
 import android.view.ViewTreeObserver
 import com.nuvio.tv.livetv.record.LiveTvRecordingService
@@ -237,32 +235,6 @@ internal const val APP_SHORTCUT_ROUTE_PREFIX = "launcher_app:"
 /** The menu entry that holds Guide, On Demand and Recordings. */
 internal const val LIVE_TV_GROUP_ROUTE = "livetv_menu_group"
 
-private data class MainUiPrefs(
-    val theme: AppTheme = AppTheme.WHITE,
-    val customThemeColors: CustomThemeColors = CustomThemeColors.Default,
-    val memberAccess: MemberAccess = MemberAccess.None,
-    val font: AppFont = AppFont.INTER,
-    val amoledMode: Boolean = false,
-    val amoledSurfacesMode: Boolean = false,
-    val hasChosenLayout: Boolean? = null,
-    val experienceMode: ExperienceMode? = null,
-    val experienceModeLoaded: Boolean = false,
-    val addonSetupSkipped: Boolean = false,
-    val sidebarCollapsed: Boolean = false,
-    val modernSidebarEnabled: Boolean = false,
-    val modernSidebarBlurPref: Boolean = false,
-    val discoverLocation: DiscoverLocation? = null,
-    val hideCalendar: Boolean = false,
-    val smoothBringIntoViewEnabled: Boolean = true,
-    val fastHorizontalNavigationEnabled: Boolean = false,
-    val composeHighlighterEnabled: Boolean = false,
-    val settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
-    val launcherSkin: com.nuvio.tv.domain.model.ThemeChoice = AppSkin.CLASSIC, val settingsSkin: com.nuvio.tv.domain.model.ThemeChoice = AppSkin.CLASSIC,
-    val cardDepthStyle: CardDepthStyle = CardDepthStyle(),
-    val landscapePosterMode: Boolean = false,
-    val alwaysBackdropWithLogo: Boolean = false
-)
-
 @AndroidEntryPoint
 open class MainActivity : ComponentActivity() {
 
@@ -308,8 +280,8 @@ open class MainActivity : ComponentActivity() {
     @Inject
     lateinit var addonRepository: AddonRepository
 
-    @Inject
-    lateinit var trackingProgressRefreshCoordinator: TrackingProgressRefreshCoordinator
+    @Inject lateinit var trackingProgressRefreshCoordinator: TrackingProgressRefreshCoordinator
+    @Inject lateinit var sourceNetworkRecovery: com.nuvio.tv.core.network.SourceNetworkRecovery
 
     @Inject
     lateinit var startupSyncService: dagger.Lazy<StartupSyncService>
@@ -384,25 +356,20 @@ open class MainActivity : ComponentActivity() {
 
     /** True until the first onResume after onCreate completes. */
     private var isFirstResumeAfterCreate = false
+    private var lastPausedAtElapsedMs = 0L
     private var launchAnimation: LaunchAnimationState? = null
 
     @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
     override fun getResources(): android.content.res.Resources = com.nuvio.tv.core.util.LanguagePacks.attach(this, super.getResources())
     override fun attachBaseContext(newBase: Context) {
-        val tag = LocaleCache.localeTag.takeIf { it != LocaleCache.UNSET }
+        // Without a language yet (a very early cold start, before Application.onCreate has read it), the system's is used until the next launch.
+        useAppLocaleForFormats()
+        super.attachBaseContext(newBase.withAppLocale())
+    }
 
-        if (!tag.isNullOrEmpty()) {
-            val locale = Locale.forLanguageTag(tag)
-            Locale.setDefault(locale)
-            val config = Configuration(newBase.resources.configuration)
-            config.setLocale(locale)
-            super.attachBaseContext(newBase.createConfigurationContext(config))
-        } else {
-            // Cache not ready yet (very early cold start) — use system locale
-            // The IO coroutine in Application.onCreate will finish before any activity
-            // is usually created, but if not, we just use system locale until next launch
-            super.attachBaseContext(newBase)
-        }
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        useAppLocaleForFormats()
+        super.onConfigurationChanged(newConfig)
     }
 
     @OptIn(ExperimentalFoundationApi::class)
@@ -635,18 +602,23 @@ open class MainActivity : ComponentActivity() {
                     layoutPreferenceDataStore.hasChosenLayout,
                     layoutPreferenceDataStore.sidebarCollapsedByDefault,
                     layoutPreferenceDataStore.modernSidebarEnabled,
-                    layoutPreferenceDataStore.modernSidebarBlurEnabled.unlessPerformanceMode(),
+                    combine(
+                        layoutPreferenceDataStore.modernSidebarBlurEnabled.unlessPerformanceMode(PerformanceMode.Effect.MENU_BLUR),
+                        layoutPreferenceDataStore.modernSidebarGlass,
+                        ::Pair
+                    ),
                     combine(
                         layoutPreferenceDataStore.discoverLocation,
                         layoutPreferenceDataStore.hideCalendar,
                         ::Pair
                     ),
-                ) { hasChosenLayout, sidebarCollapsed, modernSidebarEnabled, modernSidebarBlurPref, (discoverLocation, hideCalendar) ->
+                ) { hasChosenLayout, sidebarCollapsed, modernSidebarEnabled, (modernSidebarBlurPref, sidebarGlass), (discoverLocation, hideCalendar) ->
                     MainUiPrefs(
                         hasChosenLayout = hasChosenLayout,
                         sidebarCollapsed = sidebarCollapsed,
                         modernSidebarEnabled = modernSidebarEnabled,
                         modernSidebarBlurPref = modernSidebarBlurPref,
+                        modernSidebarLightGlass = sidebarGlass == SidebarGlass.LIGHT,
                         discoverLocation = discoverLocation,
                         hideCalendar = hideCalendar,
                     )
@@ -684,6 +656,7 @@ open class MainActivity : ComponentActivity() {
                         sidebarCollapsed = layoutPrefs.sidebarCollapsed,
                         modernSidebarEnabled = layoutPrefs.modernSidebarEnabled,
                         modernSidebarBlurPref = layoutPrefs.modernSidebarBlurPref,
+                        modernSidebarLightGlass = layoutPrefs.modernSidebarLightGlass,
                         discoverLocation = layoutPrefs.discoverLocation,
                         hideCalendar = layoutPrefs.hideCalendar,
                         addonSetupSkipped = extraPrefs.addonSetupSkipped,
@@ -810,7 +783,7 @@ open class MainActivity : ComponentActivity() {
                     LocalFastHorizontalNavigationEnabled provides mainUiPrefs.fastHorizontalNavigationEnabled,
                     LocalRecompositionHighlighterEnabled provides highlighterEnabled,
                     LocalCardDepthStyle provides mainUiPrefs.cardDepthStyle,
-                    LocalLandscapePosterMode provides (mainUiPrefs.landscapePosterMode && !com.nuvio.tv.mobile.rememberIsMobileView()), // Posters are always vertical on the phone,
+                    LocalLandscapePosterMode provides mainUiPrefs.landscapePosterMode,
                     LocalAlwaysBackdropWithLogo provides mainUiPrefs.alwaysBackdropWithLogo,
                     LocalMemberAccess provides mainUiPrefs.memberAccess,
                     LocalAmbientIdleController provides ambientIdleController,
@@ -856,7 +829,7 @@ open class MainActivity : ComponentActivity() {
                     }
                     if (!surfaceContentReady) {
                         // Still loading auth state; nothing to show yet.
-                    } else if (LauncherSetupGate(this@MainActivity, needsOnboardingSignIn, finishOnboardingSignIn)) {
+                    } else if (LauncherSetupGate(this@MainActivity, needsOnboardingSignIn, { authManager.authState.value is AuthState.FullAccount }, finishOnboardingSignIn)) {
                         startupDestination = StartupDestination.Setup
                     } else if (needsOnboardingSignIn) {
                         startupDestination = StartupDestination.Setup
@@ -955,8 +928,7 @@ open class MainActivity : ComponentActivity() {
                     val (modernSidebarEnabled, sidebarCollapsed) = // A phone or tablet held sideways always has the pill
                         com.nuvio.tv.mobile.menuLook(mainUiPrefs.modernSidebarEnabled, mainUiPrefs.sidebarCollapsed)
                     val modernSidebarBlurEnabled =
-                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && // Glass: no live blur
-                            android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && com.nuvio.tv.mobile.rememberMenuBlurs() // Glass, phones: no live blur
                     val hideBuiltInHeadersForFloatingPill = modernSidebarEnabled && !sidebarCollapsed
 
                     // "Open the App On": that page is the first screen, in place of
@@ -1129,14 +1101,13 @@ open class MainActivity : ComponentActivity() {
                         when (val deepLink = DeepLinkParser.parse(url)) {
                             is AppDeepLink.Meta -> {
                                 pendingDeepLinkUrl.value = null
+                                com.nuvio.tv.launcher.AreaLinks.closeVideo(navController)
                                 navController.navigate(
                                     Screen.Detail.createRoute(
                                         itemId = deepLink.id,
                                         itemType = deepLink.type
                                     )
-                                ) {
-                                    launchSingleTop = true
-                                }
+                                ) { launchSingleTop = true }
                             }
                             AppDeepLink.DiscoverAsk -> navController.navigate(Screen.DiscoverAsk.route) { launchSingleTop = true }.also { pendingDeepLinkUrl.value = null }
                             is AppDeepLink.Party -> {
@@ -1352,9 +1323,9 @@ open class MainActivity : ComponentActivity() {
                                 add(if (line) item.copy(sectionStart = true) else item)
                             }
                             launcherMenu.unpinnedPlaying?.let { add(it) } // The app playing, if not pinned
-                            // Settings can be taken off the menu (Settings → Sidebar); the gear at the top
-                            // of Home still opens it.
-                            if (pages.SETTINGS !in hiddenPages) add(
+                            // Settings can be taken off the menu (Settings → Sidebar): Home's gear still opens
+                            // it, so it stays in the menu while Home is hidden too.
+                            if (pages.settingsInMenu(hiddenPages, homeHidden)) add(
                                 DrawerItem(
                                     route = Screen.Settings.route,
                                     label = strNavSettings,
@@ -1382,7 +1353,9 @@ open class MainActivity : ComponentActivity() {
                         }
                     }
                     val handleExitApp: () -> Unit = {
-                        if (!confirmExitEnabled || backPressedOnce) {
+                        // Closing would take the music with it.
+                        if (com.nuvio.tv.mediaextras.musicPlaysOn() || com.nuvio.tv.mobile.backKeepsPhoneOpen(confirmExitEnabled)) moveTaskToBack(true)
+                        else if (!confirmExitEnabled || backPressedOnce) {
                             finishAffinity()
                             finishAndRemoveTask()
                             // Full exit can close the UI, but the DVR shares this process.
@@ -1479,6 +1452,7 @@ open class MainActivity : ComponentActivity() {
                                         selectedDrawerItem = selectedDrawerItem,
                                         sidebarCollapsed = sidebarCollapsed,
                                         modernSidebarBlurEnabled = modernSidebarBlurEnabled,
+                                        modernSidebarLightGlass = mainUiPrefs.modernSidebarLightGlass,
                                         hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
                                         activeProfileName = activeProfile?.name ?: "",
                                         activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",
@@ -1562,7 +1536,7 @@ open class MainActivity : ComponentActivity() {
                                     autoNextOverlay == null &&
                                     !isTrailerPlaying &&
                                     liveTvPlaying == null && mediaWatching == 0 && !com.nuvio.tv.launcher.PipWindow.showing && com.nuvio.tv.cameras.CameraView.camera == null,
-                                musicActive = musicActive,
+                                musicActive = musicActive, homeNavController = navController,
                                 onShown = { trailerPlayerPool.stop() }
                             )
                         }
@@ -1671,6 +1645,7 @@ open class MainActivity : ComponentActivity() {
         // Live TV fork: a fresh open of the app (not a rebuild of the same screen), so "Start in
         // Full Screen" runs again even if Android kept the app running in the background.
         if (freshOpen) com.nuvio.tv.livetv.ui.LiveTvAppOpens.count++
+        if (freshOpen) com.nuvio.tv.livetv.parental.ParentalControls.relockAll()
         // Keep the existing guide preload schedule relative to Home readiness.
         lifecycleScope.launch { runCatching { com.nuvio.tv.livetv.startup.LiveTvPreload.start(this@MainActivity) } }
         // Live TV fork: Home drawn (see AppSettled): Sports' first scores round and the Calendar's
@@ -1751,14 +1726,9 @@ open class MainActivity : ComponentActivity() {
         } else {
             runForegroundResumeSync()
         }
-        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.Default) {
-            val refreshIntent = if (firstResume) {
-                TrackingRefreshIntent.INVALIDATED
-            } else {
-                TrackingRefreshIntent.AUTOMATIC
-            }
-            trackingProgressRefreshCoordinator.refreshConnected(refreshIntent)
-        }
+        val resumedAfterStandbyOrBackground = lastPausedAtElapsedMs > 0L && (android.os.SystemClock.elapsedRealtime() - lastPausedAtElapsedMs) >= 15_000L
+        lastPausedAtElapsedMs = 0L
+        trackingProgressRefreshCoordinator.onForegroundResume(lifecycleScope, lifecycle, profileManager, sourceNetworkRecovery, firstResume || resumedAfterStandbyOrBackground)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -1796,6 +1766,7 @@ open class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        lastPausedAtElapsedMs = android.os.SystemClock.elapsedRealtime()
         launcher.onPause()
         LiveTvRecordingService.onAppLeaving(applicationContext)
         super.onPause()
@@ -1847,7 +1818,7 @@ open class MainActivity : ComponentActivity() {
             return true
         }
         if (launcher.onMappedKeyEvent(event)) return true
-        return super.dispatchKeyEvent(event).also { com.nuvio.tv.core.launcher.NavigationSounds.onKeyDispatched(this, event, it) }
+        return escapeIsBack(event, super.dispatchKeyEvent(event)).also { com.nuvio.tv.core.launcher.NavigationSounds.onKeyDispatched(this, event, it) }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

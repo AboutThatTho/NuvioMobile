@@ -85,6 +85,7 @@ class DiscoverEngineTest {
             every { allProgress } returns flowOf(started)
         }
         val store = mockk<DiscoverStore> { coEvery { current() } returns profile }
+        every { store.on } returns discoverOn
         io.mockk.every { store.profile } returns kotlinx.coroutines.flow.flowOf(profile)
         val profiles = mockk<ProfileManager> { every { activeProfileId } returns activeProfile }
         val support = mockk<DiscoverFolderSupport> { coEvery { listed() } returns listed }
@@ -93,8 +94,7 @@ class DiscoverEngineTest {
             coEvery { ageCeiling(any(), any(), any()) } returns ceiling
             every { knownAgeLevels(any()) } returns levels
         }
-        return DiscoverEngine(context, tmdb, service, settings, dagger.Lazy { progress }, mockk(relaxed = true), dagger.Lazy { mockk(relaxed = true) }, store, profiles, support, picks, dagger.Lazy { mockk<DiscoverMoodCheck>(relaxed = true) }, dagger.Lazy { gate }, dagger.Lazy { mockk<DiscoverAiTags>(relaxed = true) },
-            dagger.Lazy { mockk { every { discoverLocation } returns flowOf(discoverAt) } })
+        return DiscoverEngine(context, tmdb, service, settings, dagger.Lazy { progress }, mockk(relaxed = true), dagger.Lazy { mockk(relaxed = true) }, store, profiles, support, picks, dagger.Lazy { mockk<DiscoverMoodCheck>(relaxed = true) }, dagger.Lazy { gate }, dagger.Lazy { mockk<DiscoverAiTags>(relaxed = true) })
     }
 
     private fun watched(id: String, name: String, at: Long, year: String? = "2019") =
@@ -277,26 +277,7 @@ class DiscoverEngineTest {
         while (pool.value?.picked?.firstOrNull()?.name != title) delay(10)
     }
 
-    private var discoverAt = com.nuvio.tv.domain.model.DiscoverLocation.IN_SEARCH
-
-    private val hiddenEverywhere = DiscoverSettings(
-        pickedRow = false, genreRows = false, becauseRow = false,
-        gemsRow = false, tilesRow = false, mixesRow = false
-    )
-
-    @Test
-    fun `picks count as shown while the Discover page or any Discover row is on`() {
-        assertFalse(discoverPicksShown(hiddenEverywhere, discoverOn = false))
-        assertTrue(discoverPicksShown(hiddenEverywhere, discoverOn = true))
-        listOf(
-            hiddenEverywhere.copy(pickedRow = true),
-            hiddenEverywhere.copy(genreRows = true),
-            hiddenEverywhere.copy(becauseRow = true),
-            hiddenEverywhere.copy(gemsRow = true),
-            hiddenEverywhere.copy(tilesRow = true),
-            hiddenEverywhere.copy(mixesRow = true)
-        ).forEach { assertTrue(discoverPicksShown(it, discoverOn = false)) }
-    }
+    private val discoverOn = MutableStateFlow(true)
 
     @Test
     fun `picks are not rebuilt in the background while something plays`() = runBlocking {
@@ -317,16 +298,23 @@ class DiscoverEngineTest {
     }
 
     @Test
-    fun `picks are not rebuilt in the background while Discover is hidden everywhere`() = runBlocking {
-        discoverAt = com.nuvio.tv.domain.model.DiscoverLocation.OFF
+    fun `with Discover off no picks are built, and switched on again they come at once`() = runBlocking {
+        discoverOn.value = false
         stubDiscover((1..30).map { disc(it) })
-        val e = engine(emptyList(), profile = DiscoverProfile(settings = hiddenEverywhere))
+        val e = engine(emptyList())
         val job = launch(Dispatchers.Default) { e.followProfiles(checkEveryMs = 60_000) }
-        delay(300)
-        assertNull(e.pool.value)
-        job.cancel()
-        e.refreshIfDue(now)
-        assertNotNull(e.pool.value)
+        try {
+            delay(300)
+            assertNull(e.pool.value)
+            discoverOn.value = true
+            withTimeout(5_000) { while (e.pool.value == null) delay(10) }
+            discoverOn.value = false
+            withTimeout(5_000) { while (e.pool.value != null) delay(10) } // Let go of, not kept in memory
+            e.refreshIfDue(now) // A page that was opened anyway still gets its picks
+            assertNotNull(e.pool.value)
+        } finally {
+            job.cancel()
+        }
     }
 
     @Test

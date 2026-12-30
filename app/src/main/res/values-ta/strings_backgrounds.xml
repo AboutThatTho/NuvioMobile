@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">பின்னணி முறை</string>
+    <string name="layout_background_mode_sub">படம் தன் பின்னுள்ள பக்கத்தை எப்படி வண்ணமாக்க வேண்டும் என்பதைத் தேர்வுசெய்க.</string>
+    <string name="layout_background_mode_normal">இயல்பு</string>
+    <string name="layout_background_mode_normal_desc">தீமின் சொந்தப் பின்னணி.</string>
+    <string name="layout_background_mode_cinematic">சினிமாட்டிக்</string>
+    <string name="layout_background_mode_cinematic_desc">படத்தின் மென்மையான, மங்கலான வடிவம் பக்கத்தை நிரப்பும்.</string>
+    <string name="layout_background_mode_dominant_color">முதன்மை நிறம்</string>
+    <string name="layout_background_mode_dominant_color_desc">பக்கம் படத்தின் முக்கிய நிறத்தைப் பெறும்.</string>
+    <string name="layout_modern_sidebar_glass_sub">பக்கத்தின் மேல் பக்கப்பட்டி எப்படித் தோன்ற வேண்டும் என்பதைத் தேர்வுசெய்க.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">திடமானது, மங்கல் இல்லை.</string>
+    <string name="layout_modern_sidebar_glass_dark">அடர் கண்ணாடி</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">பக்கப்பட்டிக்குப் பின்னுள்ள பக்கத்தை மங்கலாக்கி இருட்டாக்கும்.</string>
+    <string name="layout_modern_sidebar_glass_light">வெளிர் கண்ணாடி</string>
+    <string name="layout_modern_sidebar_glass_light_desc">பக்கத்தை அதிகமாகக் காட்டும் பிரகாசமான கண்ணாடி.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">முகப்புப் பின்னணி</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">தலைப்புப் பக்கப் பின்னணி</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">பக்கப்பட்டியின் கண்ணாடி</string>
+</resources>

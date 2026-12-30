@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">允许 %1$s 在这台电视上播放？</string>
+    <string name="tv_link_ask_text">它可以在这里播放视频，也可以当作遥控器。请确认它也显示这个数字。</string>
+    <string name="tv_link_allow">允许</string>
+    <string name="tv_link_play_on_tv">在电视上播放</string>
+    <string name="tv_link_choose_allow">请在电视上选择“允许”。电视也显示这个数字。</string>
+    <string name="tv_link_playing_on">正在 %1$s 上播放</string>
+    <string name="tv_link_connect_to">连接到 %1$s</string>
+    <string name="tv_link_connected_to">已连接到 %1$s</string>
+    <string name="tv_link_denied">%1$s 没有允许这部手机。</string>
+    <string name="tv_link_not_open">请在 %1$s 上打开 Nuvio Launcher，然后重试。</string>
+    <string name="tv_link_no_answer">%1$s 没有响应。</string>
+    <string name="tv_link_other_app">电视上打开了其他应用。按主页可回到 Nuvio。</string>
+    <string name="tv_link_up">上</string>
+    <string name="tv_link_down">下</string>
+    <string name="tv_link_left">左</string>
+    <string name="tv_link_right">右</string>
+    <string name="tv_link_rewind">快退</string>
+    <string name="tv_link_forward">快进</string>
+    <string name="tv_link_found_title">%1$s 就在附近</string>
+    <string name="tv_link_found_text">可以从这里在它上面播放，也可以把这部手机当作遥控器。</string>
+    <string name="tv_link_remote">遥控器</string>
+    <string name="tv_link_add_songs">添加歌曲</string>
+    <string name="tv_link_watch_on_phone">在手机上观看</string>
+    <string name="tv_link_open_on_phone">请在手机上打开 Nuvio，然后重试。</string>
+    <string name="tv_link_party_open">允许客人添加歌曲</string>
+    <string name="tv_link_party_ask">先批准歌曲</string>
+    <string name="tv_link_switch">切换电视</string>
+    <string name="tv_link_not_listed">没看到您的电视？请在电视上打开 Nuvio Launcher。</string>
+    <string name="tv_link_asleep">%1$s 处于待机状态。按任意按钮唤醒。</string>
+    <string name="tv_link_box_start">控制其他应用</string>
+    <string name="tv_link_box_code">输入电视上显示的代码。</string>
+    <string name="tv_link_box_wrong">这不是电视上的代码。请重试。</string>
+    <string name="tv_link_dont_allow">不允许</string>
+    <string name="tv_link_not_now">%1$s 上无人回应。选择它可再次询问。</string>
+    <string name="tv_link_bar">连接电视栏</string>
+    <string name="tv_link_bar_sub">附近有电视时显示在屏幕底部。关闭后，“在电视上播放”在“更多”中。</string>
+    <string name="tv_link_bar_hidden">“在电视上播放”现在位于“更多”中。要恢复此栏，请前往 设置 › 菜单栏。</string>
+</resources>

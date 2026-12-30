@@ -147,6 +147,7 @@ data class LibraryUiState(
     val isSourceAvailable: Boolean = false,
     val posterCardWidthDp: Int = 126,
     val posterCardCornerRadiusDp: Int = 12,
+    val showImdbRatings: Boolean = true,
     val isLoading: Boolean = true,
     val isSyncing: Boolean = false,
     val errorMessage: String? = null,
@@ -240,20 +241,26 @@ class LibraryViewModel @Inject constructor(
     private val metaPrefetchedIds: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
     private var metaPrefetchJob: Job? = null
 
+    /** The full details of the highlighted title once they are in, for the preview beside the posters. */
+    private val _focusedMeta = MutableStateFlow<com.nuvio.tv.domain.model.Meta?>(null)
+    val focusedMeta: StateFlow<com.nuvio.tv.domain.model.Meta?> = _focusedMeta.asStateFlow()
+
     /**
      * Prefetch meta from addons in background when an item receives focus.
      * Warms the MetaRepository cache so the detail screen loads instantly.
      * Debounced to avoid flooding the network during rapid scrolling.
      */
     fun prefetchMetaOnFocus(id: String, type: String) {
-        if (id.isBlank() || id in metaPrefetchedIds) return
+        if (id.isBlank()) return
         metaPrefetchJob?.cancel()
+        _focusedMeta.value = metaRepository.getCachedMeta(type, id)
+        if (id in metaPrefetchedIds) return
         metaPrefetchJob = viewModelScope.launch {
             delay(150)
-            if (id in metaPrefetchedIds) return@launch
-            metaPrefetchedIds.add(id)
-            metaRepository.getMetaFromAllAddons(type = type, id = id)
+            val result = metaRepository.getMetaFromAllAddons(type = type, id = id)
                 .first { it !is com.nuvio.tv.core.network.NetworkResult.Loading }
+            metaPrefetchedIds.add(id) // Only now: one that was passed over is asked for again
+            if (result is com.nuvio.tv.core.network.NetworkResult.Success) _focusedMeta.value = result.data
             watchProgressRepository.getAllEpisodeProgress(id.substringBefore(":")).first()
         }
     }
@@ -301,6 +308,15 @@ class LibraryViewModel @Inject constructor(
             val updated = current.copy(selectedWatchedFilter = filter)
             updated.withVisibleItems()
         }
+    }
+
+    /** Type, genre, year and watched back to all of them, in one go. */
+    fun onClearFilters() {
+        val allTypes = _uiState.value.availableTypeTabs.firstOrNull { it.key == LibraryTypeTab.ALL_KEY } ?: LibraryTypeTab.All
+        _uiState.update {
+            it.copy(selectedTypeTab = allTypes, selectedGenre = null, selectedYear = null, selectedWatchedFilter = LibraryWatchedFilter.ALL).withVisibleItems()
+        }
+        viewModelScope.launch { libraryPreferences.setLastSelectedType(allTypes.key) }
     }
 
     fun onSelectSortOption(option: LibrarySortOption) {
@@ -787,6 +803,11 @@ class LibraryViewModel @Inject constructor(
                         )
                     }
                 }
+            }
+        }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.homeImdbRatingsVisibility.collectLatest { visibility ->
+                _uiState.update { it.copy(showImdbRatings = visibility.showRatings) }
             }
         }
         viewModelScope.launch {

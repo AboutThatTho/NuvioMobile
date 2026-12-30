@@ -302,14 +302,14 @@ fun FolderEditorContent(
             onMoveBy = viewModel::moveSourceDuringDrag,
             onConfirmMove = { viewModel.confirmSourceMove() },
             onCancelMove = viewModel::cancelSourceMove,
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(sourcesScrollState),
+            modifier = Modifier.settingsArrowRoom(sourcesScrollState).fillMaxSize(),
             scrollState = sourcesScrollState,
             ensureComposedKey = ensureComposedSourceKey,
             rowHeightCache = sourceRowHeightCache,
             contentPadding = PaddingValues(
-                top = NuvioTheme.spacing.xxxl,
-                start = NuvioTheme.spacing.xxxl,
-                end = NuvioTheme.spacing.xxxl,
+                top = collectionTop(),
+                start = collectionEdge(),
+                end = collectionEdge(),
                 bottom = NuvioTheme.spacing.xxxl
             ),
             header = {

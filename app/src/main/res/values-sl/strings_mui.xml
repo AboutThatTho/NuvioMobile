@@ -81,6 +81,9 @@
     <string name="mui_leagues">Lige</string>
     <string name="mui_follow_more">Spremljaj več</string>
     <string name="mui_sports_card_design">Oblika kartic tekem</string>
+    <string name="mui_sports_card_fade">Preliv</string>
+    <string name="mui_sports_card_stacked">Naloženo</string>
+    <string name="mui_sports_card_tiles">Ploščice</string>
     <string name="mui_sports_card_design_hint">Videz kartic tekem na strani Šport</string>
     <string name="mui_sports_card_gradient">Preliv</string>
     <string name="mui_sports_card_split">Razdeljeno</string>

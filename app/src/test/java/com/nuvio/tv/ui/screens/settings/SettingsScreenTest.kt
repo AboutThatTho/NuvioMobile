@@ -17,6 +17,8 @@ import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
+import com.nuvio.tv.domain.model.AmbientArtworkSource
+import com.nuvio.tv.domain.model.AmbientModeSettings
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import androidx.test.core.app.ApplicationProvider
@@ -102,6 +104,16 @@ class SettingsScreenTest {
         compose.onNode(box).assertIsFocused()
     }
 
+    @Test fun `a tap on search types there, whatever section was open`() {
+        open(SettingsCategory.LAYOUT)
+        compose.onNode(box).performSemanticsAction(SemanticsActions.OnClick) // no key was pressed, as on a phone held sideways
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onNode(hasSetTextAction()).assertIsFocused().performTextInput("accen")
+        compose.waitForIdle()
+        compose.onNode(hasText("Accent Color")).assertExists()
+    }
+
     @Test fun `search works among the tabs of the top bar style`() {
         openOnSearch(SettingsScreenHarness(SettingsUiStyle.HORIZON), pressesToRail = 0)
         press(Key.DirectionCenter)
@@ -131,14 +143,14 @@ class SettingsScreenTest {
         open(SettingsCategory.PLAYBACK, section = PlaybackSection.DOWNLOADS)
         compose.onNode(isFocused()).assert(hasText("Downloads"))
         press(Key.DirectionDown)
-        compose.onNode(isFocused()).assert(hasText("Movies & TV"))
+        compose.onNode(isFocused()).assert(hasText("Show Download Buttons"))
     }
 
     @Test fun `Essential mode has Downloads in Playback too`() {
         open(SettingsCategory.PLAYBACK, SettingsScreenHarness(mode = ExperienceMode.ESSENTIAL), PlaybackSection.DOWNLOADS)
         compose.onNode(isFocused()).assert(hasText("Downloads"))
         press(Key.DirectionDown)
-        compose.onNode(isFocused()).assert(hasText("Movies & TV"))
+        compose.onNode(isFocused()).assert(hasText("Show Download Buttons"))
     }
 
     /** Highlights everything on the page. The rail is left out: resting on a section there opens its page. */
@@ -156,6 +168,14 @@ class SettingsScreenTest {
 
     @Test fun `nothing on Appearance is cut off`() {
         open(SettingsCategory.APPEARANCE)
+        nothingCutOff()
+    }
+
+    @Test fun `nothing on Appearance is cut off with every Ambient Mode source on`() {
+        val ambient = AmbientModeSettings(slideHoldSeconds = 180, allowTvSleep = true, artworkFrom = AmbientArtworkSource.entries.toSet())
+        open(SettingsCategory.APPEARANCE, SettingsScreenHarness(ambient = AmbientModeSettingsUiState(settings = ambient)))
+        nothingCutOff()
+        compose.onNode(hasText("Artwork From") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
         nothingCutOff()
     }
 

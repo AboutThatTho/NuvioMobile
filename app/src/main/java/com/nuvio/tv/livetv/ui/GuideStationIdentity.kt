@@ -55,11 +55,13 @@ internal class GuideStationIdentities(private val matchers: ChannelNameMatchers)
     private val groups = HashMap<String, Group>()
 
     fun from(channel: LiveChannel): GuideStationIdentity? {
-        var label = fold(channel.name)
+        var label = withoutChannelNumber(fold(channel.name))
         val labelCountry = if (':' in label || '|' in label || '[' in label || '-' in label) {
             val tag = matchers.forText(countryTag, label)
             if (tag.find()) country(tag)?.also { label = label.substring(tag.end()) } else null
         } else null
+
+        if (labelCountry != null) label = withoutChannelNumber(label)
 
         val group = groups[channel.group] ?: groupFor(channel.group).also {
             if (groups.size < MAX_CACHED_GROUPS) groups[channel.group] = it

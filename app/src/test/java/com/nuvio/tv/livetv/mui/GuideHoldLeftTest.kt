@@ -8,6 +8,7 @@ import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.livetv.model.CatchupInfo
@@ -118,5 +119,21 @@ class GuideHoldLeftTest {
         assertEquals(false to 1, groupsShown() to menus)
         left(2_000)
         assertEquals(true to 1, groupsShown() to menus)
+    }
+
+    @Test fun `on, a hold opens the groups from a later show too`() {
+        guide(LiveTvSettings(groupsOnHoldLeft = true), catchup = true)
+        repeat(3) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; compose.waitForIdle() }
+        left(2_000)
+        assertEquals(true to 0, groupsShown() to menus)
+    }
+
+    @Test fun `on, a tap still steps back through later shows`() {
+        guide(LiveTvSettings(groupsOnHoldLeft = true))
+        repeat(2) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; compose.waitForIdle() }
+        repeat(2) { left(50) }
+        assertEquals(false to 0, groupsShown() to menus)
+        left(50)
+        assertEquals(false to 1, groupsShown() to menus)
     }
 }

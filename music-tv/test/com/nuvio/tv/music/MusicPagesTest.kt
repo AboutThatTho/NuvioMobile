@@ -10,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.focus.FocusDirection
@@ -43,6 +42,9 @@ import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
+import io.mockk.every
+import io.mockk.mockkObject
+import io.mockk.unmockkAll
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -147,8 +149,9 @@ class MusicPagesTest {
     }
 
     @Test fun new() = check { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), {}, { _, _ -> }, {}) }
-    @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}, {}, remember { FocusRequester() }, "https://example.invalid/cover") }
-    @Test fun `discover while it is still learning`() = check { MusicDiscoverScreen(MusicCuration(), false, {}, {}, {}, {}, remember { FocusRequester() }, null) }
+    @Test fun discover() = check { MusicDiscoverScreen(curation, false, false, {}, {}, {}, {}, {}, "https://example.invalid/cover") }
+    @Test fun `discover while it is still learning`() = check { MusicDiscoverScreen(MusicCuration(), false, false, {}, {}, {}, {}, {}, null) }
+    @Test fun `discover when nothing answered`() = check { MusicDiscoverScreen(MusicCuration(), false, true, {}, {}, {}, {}, {}, null) }
     @Test fun moods() = check { MusicMoodBrowser(listOf(MoodGenreSection("Moods", moods), MoodGenreSection("Genres", moods)), {}) }
 
     private val songs = (1..5).map { song(it).copy(albumName = "Album $it", durationText = "3:0$it") }
@@ -171,7 +174,7 @@ class MusicPagesTest {
     private val spotify = listOf(SpotifyPlaylist("liked", "Liked Songs")) + (1..6).map { SpotifyPlaylist("p$it", if (it % 3 == 0) long else "Playlist $it", if (it == 6) long else "Artist $it") }
 
     @Test fun `home's playlists with Spotify's`() = check {
-        MusicPlaylistsRow(3, {}, remember { FocusRequester() }, emptyList(), {}, listOf(MusicAccountPlaylist("a", long, null)), {}, spotify, {})
+        MusicPlaylistsRow(3, {}, emptyList(), {}, listOf(MusicAccountPlaylist("a", long, null)), {}, spotify, {})
     }
 
     private fun librarySort(picture: String) {
@@ -182,7 +185,7 @@ class MusicPagesTest {
                 MusicLibraryScreen(
                     liked = songs, recents = songs, playlists = (1..6).map { StoredPlaylist("p$it", "Playlist $it", songs.map { song -> song.toStored() }) }, accountName = null, accountLiked = emptyList(),
                     accountPlaylists = emptyList(), spotifyPlaylists = emptyList(), onOpenSpotifyPlaylist = {}, accountLoading = false, onRefreshAccount = {},
-                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenAlbum = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> },
+                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenGroup = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> }, onOpenLiked = {}, onOpenHistory = {},
                 )
             } } } }
         }
@@ -206,7 +209,35 @@ class MusicPagesTest {
     }
 
     @Test fun `the library with Spotify's playlists`() = check {
-        MusicLibraryScreen(emptyList(), emptyList(), emptyList(), null, emptyList(), emptyList(), spotify, {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> })
+        MusicLibraryScreen(emptyList(), emptyList(), emptyList(), null, emptyList(), emptyList(), spotify, {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {})
+    }
+
+    private val likedOnSpotify = (1..6).map { Song("sp:$it", "Song $it", if (it == 6) long else "Artist ${it % 3}", "https://a.invalid/$it", albumName = if (it == 5) long else "Album ${it % 3}") }
+
+    private fun likedLibrary(chip: String) {
+        asTelevision()
+        compose.setContent {
+            NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { Box(Modifier.padding(top = 60.dp)) {
+                MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {})
+            } } } }
+        }
+        settle()
+        compose.onNodeWithText(chip).performSemanticsAction(SemanticsActions.OnClick)
+        repeat(20) { Thread.sleep(20); settle() } // They are sorted out beside the main thread.
+        compose.onNodeWithText(long).assertExists()
+        compose.picture("music library $chip")
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `the library's artists from Spotify's songs`() = likedLibrary("Artists")
+    @Test fun `the library's albums from Spotify's songs`() = likedLibrary("Albums")
+
+    @Test fun `your own songs by an artist`(): Unit = ownPage(byArtist(likedOnSpotify).first())
+    @Test fun `your own songs from an album`(): Unit = ownPage(byAlbum(likedOnSpotify).first { it.name == long })
+    private fun ownPage(group: MusicGroup) {
+        val (songs, sections) = libraryPage(group.pageId, likedOnSpotify, "Albums")
+        check { MusicDetailScreen(MusicDetailState(open = true, browseId = group.pageId, title = group.name, type = group.type, songs = songs, sections = sections), {}, {}, {}, {}, { _, _ -> }, {}) }
+        compose.picture("music own ${group.type}")
     }
 
     private fun spotifySession(cookie: String?) {
@@ -215,14 +246,56 @@ class MusicPagesTest {
         if (cookie != null) MusicSpotifyWebSession.save(ApplicationProvider.getApplicationContext(), cookie)
     }
 
-    @Test fun `the Spotify card, signed out`() { spotifySession(null); check { MusicSpotifyCard {} } }
-    @Test fun `the Spotify card, linked`() { spotifySession("cookie"); MusicSpotifyWebSession.setName(long); check { MusicSpotifyCard {} } }
+    @Test fun `the Spotify card, signed out`() { spotifySession(null); check { MusicSpotifyCard() } }
+    @Test fun `the Spotify card, linked`() { spotifySession("cookie"); MusicSpotifyWebSession.setName(long); check { MusicSpotifyCard() } }
+
+    private fun syncing(name: String, state: MusicSpotifyState) {
+        spotifySession("cookie")
+        MusicSpotifyWebSession.setName(long)
+        val shown = MusicSpotifyStore::class.java.getDeclaredField("_state").apply { isAccessible = true }.get(MusicSpotify)
+        // Its own reading doesn't start: it takes this one to be going on.
+        MusicSpotifyStore::class.java.getDeclaredField("reading").apply { isAccessible = true }.set(MusicSpotify, kotlinx.coroutines.Job())
+        @Suppress("UNCHECKED_CAST")
+        (shown as kotlinx.coroutines.flow.MutableStateFlow<MusicSpotifyState>).value = state
+        check { MusicSpotifyCard() }
+        compose.picture("spotify $name")
+    }
+    @Test fun `the Spotify card, reading`() = syncing("reading", MusicSpotifyState(spotify, loading = true))
+    @Test fun `the Spotify card, in sync`() = syncing("done", MusicSpotifyState(spotify, liked = 1412))
+    @Test fun `the Spotify card, failed`() = syncing("failed", MusicSpotifyState(spotify, error = "Spotify sign-in expired. Link your account again."))
+
+    @Test fun `Integrations, with Spotify first`() {
+        // Android's key store isn't here.
+        mockkObject(MusicSecurePreferencesStore.Companion)
+        every { MusicSecurePreferencesStore.create(any(), any()) } answers { ApplicationProvider.getApplicationContext<Context>().getSharedPreferences(secondArg(), Context.MODE_PRIVATE) }
+        check { MusicIntegrationsScreen({}, {}, {}, {}, {}) }
+        compose.onAllNodes(hasClickAction() and hasText("Sign In to Spotify", ignoreCase = true))[0].performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.picture("tv integrations")
+        unmockkAll()
+    }
 
     @Test fun `the ListenBrainz card`() {
         // Its own file needs Android's key store, which there is none of here.
         val prefs = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("listenbrainz", Context.MODE_PRIVATE)
         MusicListenBrainz.javaClass.getDeclaredField("prefs").apply { isAccessible = true }.set(MusicListenBrainz, prefs)
         check { MusicListenBrainzCard {} }
+    }
+
+    @Test fun `now playing, with only the artist under the name`() {
+        val field = MusicPlayerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        (field.get(MusicPlayer) as kotlinx.coroutines.flow.MutableStateFlow<MusicPlayerStore.State>).value =
+            MusicPlayerStore.State(song = song(3).copy(albumId = "MPRE3", albumName = "The Album"), queue = (3..9).map(::song), index = 0, isPlaying = true, positionMs = 22_000, durationMs = 225_000)
+        var shown by mutableStateOf(true)
+        asTelevision()
+        compose.setContent { NuvioTheme { if (shown) MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { MusicNowPlayingScreen(remember { NowPlayingPanels() }, {}, {}, null, { _, _ -> }, {}, {}) } } } }
+        settle()
+        compose.picture("tv now playing")
+        assertEquals(0, compose.onAllNodes(hasText("The Album")).fetchSemanticsNodes().size)
+        compose.onNodeWithText("Artist 3").assertExists()
+        shown = false // It leaves the page before Music closes
+        settle()
     }
 
     @Test

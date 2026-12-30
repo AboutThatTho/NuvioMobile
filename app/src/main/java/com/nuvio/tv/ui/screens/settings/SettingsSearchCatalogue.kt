@@ -8,6 +8,11 @@ import com.nuvio.vpn.android.R as VpnR
 internal fun settingsSearchCatalogue(
     categories: Map<SettingsCategory, String>,
     essentialMode: Boolean,
+    phone: Boolean = false,
+    /** Off: Settings > Discover shows ratings only. */
+    discoverOn: Boolean = true,
+    /** Modern Sidebar Blur is offered on this device. */
+    menuBlurs: Boolean = true,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -42,6 +47,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.sharing_copy_title, R.string.sharing_copy_row_summary)
         row(R.string.profile_idle_title, R.string.profile_idle_subtitle)
         row(R.string.profile_standby_title, R.string.profile_standby_subtitle)
+        row(R.string.private_pin_title, R.string.private_pin_subtitle)
     }
     group(SettingsCategory.SHARING, SharingSections.SYNC, string(R.string.sharing_group_sync)) {
         row(R.string.iptv_settings_connect_google_drive, R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on)
@@ -54,13 +60,13 @@ internal fun settingsSearchCatalogue(
     group(SettingsCategory.SHARING, SharingSections.BACKUPS, string(R.string.sharing_section_backups)) {
         row(R.string.iptv_backup_save_on_tv, R.string.iptv_backup_save_on_tv_description)
         row(R.string.iptv_backup_restore_on_tv, R.string.iptv_backup_restore_on_tv_description)
-        row(R.string.iptv_backup_with_phone, R.string.iptv_backup_with_phone_description)
+        if (!phone) row(R.string.iptv_backup_with_phone, R.string.iptv_backup_with_phone_description)
     }
     group(SettingsCategory.SHARING, SharingSections.CHOICES, string(R.string.sharing_section_choices)) {
         row(R.string.sharing_section_choices, R.string.sharing_section_choices_summary)
     }
     live(SettingsCategory.LIVE_TV, LiveTvPage.MAIN, "sources") {
-        row(R.string.iptv_settings_add_from_your_phone, R.string.iptv_settings_scan_a_qr_code_then_paste_your_playlist)
+        if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.iptv_settings_add_from_your_phone, R.string.iptv_settings_scan_a_qr_code_then_paste_your_playlist)
         row(R.string.iptv_settings_add_m3u_playlist, R.string.iptv_settings_a_channel_list_from_the_m3u_link_your)
         row(R.string.iptv_settings_add_xtream_codes_login, R.string.iptv_settings_sign_in_with_the_server_username_and_password)
         row(R.string.iptv_settings_add_stalker_ministra_portal, R.string.iptv_settings_use_the_portal_url_and_mac_address_supplied)
@@ -118,6 +124,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_show_category, R.string.iptv_settings_like_drama_or_sports)
         row(R.string.iptv_settings_show_progress_bar, R.string.iptv_settings_how_far_into_the_show_you_are)
         row(R.string.iptv_settings_show_description, R.string.iptv_settings_the_text_about_the_show)
+        row(R.string.mui_disp_artwork, R.string.mui_disp_artwork_note)
         row(R.string.iptv_settings_show_channel_names, R.string.iptv_settings_off_just_numbers_and_logos_which_leaves_more)
         row(R.string.iptv_settings_two_line_channel_names, R.string.iptv_settings_two_line_channel_names_desc)
         row(R.string.iptv_settings_detailed_guide_rows, R.string.iptv_settings_detailed_guide_rows_desc)
@@ -145,6 +152,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_land_on_channel_names_like_a_cable_box, R.string.iptv_settings_picking_a_group_lands_on_the_channel_names)
         row(R.string.iptv_settings_groups_on_hold_left, R.string.iptv_settings_groups_on_hold_left_hint)
         row(R.string.iptv_settings_overlay_mode, R.string.iptv_settings_left_while_watching_shows_channels_and_schedules_over)
+        row(R.string.iptv_settings_overlay_keep_list_open_when_changing_channel, R.string.iptv_settings_ok_on_another_channel_switches_to_it_and)
+        row(R.string.iptv_settings_overlay_show_schedule_and_details_beside_the_list, R.string.iptv_settings_the_highlighted_channel_s_upcoming_shows_and_what)
         row(R.string.iptv_settings_channel_up_down_moves_within, R.string.iptv_settings_which_channels_up_and_down_or_ch_and)
         row(R.string.iptv_settings_channel_surfing_browse_before_switching, R.string.iptv_settings_up_down_and_ch_ch_show_what_s)
         row(R.string.iptv_settings_reverse_channel_up_down, R.string.iptv_settings_up_goes_to_the_previous_channel_instead_of)
@@ -158,7 +167,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_captions_on_by_default, R.string.iptv_settings_turns_captions_on_when_a_channel_has_them)
         row(R.string.iptv_audio_sync_settings, R.string.iptv_audio_sync_settings_hint)
         row(R.string.iptv_settings_audio_passthrough, R.string.iptv_settings_sends_dolby_audio_untouched_to_your_tv_or)
-        row(R.string.iptv_settings_match_frame_rate, R.string.iptv_settings_switches_the_tv_to_the_video_s_frame)
+        if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.iptv_settings_match_frame_rate, R.string.iptv_settings_switches_the_tv_to_the_video_s_frame)
         row(R.string.iptv_settings_pause_and_rewind_live_tv, R.string.iptv_settings_on_channels_without_catch_up_pausing_records_the)
         row(R.string.iptv_settings_faster_catch_up_skipping, R.string.iptv_settings_saves_a_replay_to_the_device_while_you)
         row(R.string.iptv_settings_prefer_hls_for_catch_up, R.string.iptv_settings_asks_xtream_providers_for_replays_in_hls_m3u8)
@@ -178,6 +187,7 @@ internal fun settingsSearchCatalogue(
     }
     live(SettingsCategory.LIVE_TV, LiveTvPage.INTEGRATION, "search_streams") {
         row(R.string.iptv_settings_preview_channels_behind_search, R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the)
+        row(R.string.on_demand_first, R.string.on_demand_first_sub)
         row(R.string.iptv_settings_on_demand_in_streams, R.string.iptv_settings_your_provider_s_copy_offered_with_your_addon)
         row(R.string.iptv_settings_on_demand_tab_position, R.string.iptv_settings_where_its_tab_goes_in_the_stream_list)
         row(R.string.iptv_settings_let_auto_play_pick_on_demand, R.string.iptv_settings_only_when_its_tab_is_first_and_auto)
@@ -220,6 +230,9 @@ internal fun settingsSearchCatalogue(
         row(R.string.ambient_mode_source, R.string.ambient_mode_source_subtitle)
         row(R.string.ambient_mode_album, R.string.ambient_mode_album_subtitle)
         row(R.string.ambient_mode_catalogs, R.string.ambient_mode_catalogs_subtitle)
+        row(R.string.ambient_allow_tv_sleep, R.string.ambient_allow_tv_sleep_subtitle)
+        row(R.string.ambient_slide_duration, R.string.ambient_slide_duration_subtitle)
+        row(R.string.ambient_artwork_from, R.string.ambient_artwork_from_subtitle)
     }
     group(SettingsCategory.DEFAULT_LAUNCHER) {
         row(R.string.launcher_settings_home_button)
@@ -252,7 +265,7 @@ internal fun settingsSearchCatalogue(
         row("Anime-Skip", string(R.string.settings_animeskip_subtitle))
         row(R.string.webhook_title, R.string.webhook_summary)
     }
-    group(SettingsCategory.DISCOVER) {
+    if (discoverOn) group(SettingsCategory.DISCOVER) {
         row(R.string.discover_your_taste, R.string.discover_your_taste_sub)
         row(R.string.discover_picks_quick_title, R.string.discover_picks_quick_row_sub)
         row(R.string.discover_country_setting, R.string.discover_country_setting_sub)
@@ -264,6 +277,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.discover_row_mixes, R.string.discover_row_mixes_sub)
         row(R.string.discover_leave_out, R.string.discover_leave_out_sub)
         row(R.string.discover_leave_out_languages, R.string.discover_leave_out_languages_sub)
+    }
+    group(SettingsCategory.DISCOVER) {
         row(R.string.discover_ratings_enabled, R.string.discover_ratings_enabled_sub)
     }
     group(SettingsCategory.VPN) {
@@ -279,6 +294,8 @@ internal fun settingsSearchCatalogue(
         row("Arrange My Sports", "The order of your teams' and leagues' rows on My Sports")
         row("Your Region", "All Events shows your region's leagues, plus anything you follow")
         row("Hide Scores", "For when you're watching on catch-up or later. Games show who's playing and when, but not the score")
+        row("Match Card Design", "The look of the game cards on the Sports page")
+        row("Point Spread", "Shows the favorite and the betting line on games, like KC -3.5")
         row("Score on the Info Bar", "Shows the live score on Live TV's info bar while you watch a game")
         row("Pinned Scoreboards", "Pin up to 3 live games (from the info bar or a game's page) and their scores stay in the top-left corner while you watch. Off: the pin button is hidden")
         row("Score Pop-ups While Watching", "When the game you're watching full screen scores, a card shows the new score and where the team now sits in the live table. OK on it opens the game panel")
@@ -299,6 +316,7 @@ internal fun settingsSearchCatalogue(
     // Both kinds of Playback page have the section, under the same name.
     group(SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS.name, string(R.string.dls_title)) {
         row(R.string.dls_title, R.string.dls_subtitle)
+        row(R.string.dls_show_download_buttons, R.string.dls_show_download_buttons_hint)
         row(R.string.dls_movies, R.string.dls_movies_hint)
         row(R.string.dls_videos, R.string.dls_videos_hint)
         row(R.string.dl_music_tab, R.string.dls_music_hint)
@@ -329,14 +347,19 @@ internal fun settingsSearchCatalogue(
     val phone = com.nuvio.tv.mobile.MobileMode.phoneDevice
     group(SettingsCategory.SIDE_MENU, label = string(if (phone) R.string.side_menu_startup_sync else R.string.iptv_side_menu_when_the_app_starts)) {
         row(string(R.string.iptv_settings_open_the_app_on), string(R.string.phone_menu_start_hint) + " When the App Starts, opening page")
-        if (phone) row(string(R.string.phone_same_menu), string(R.string.phone_same_menu_on) + " Same Menu as the Launcher")
+        if (phone) row(string(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.phone_sync_menu_bar else R.string.phone_same_menu), string(R.string.phone_same_menu_on) + " Same Menu as the Launcher, Sidebar")
+        if (phone && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
+            row(string(R.string.phone_bar_style), "Bottom Bar Style, Adaptive, Always Expanded, Always Compact, Classic")
+            row(R.string.phone_app_bar, R.string.phone_app_bar_sub)
+            row(R.string.tv_link_bar, R.string.tv_link_bar_sub)
+        }
     }
     group(SettingsCategory.SIDE_MENU, label = string(R.string.iptv_settings_look)) {
         val before = " How the Menu Looks, Sidebar & Navigation"
         fun look(title: Int, description: Int) = row(string(title), string(description) + before)
         if (!essentialMode) { // As LayoutSidebarSection
             if (!phone) look(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
-            look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
+            if (menuBlurs) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_glass_sub)
             if (!phone) look(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
             if (!phone) look(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
         }
@@ -344,6 +367,12 @@ internal fun settingsSearchCatalogue(
         if (!phone) look(R.string.side_menu_line_above_nutube, R.string.side_menu_line_above_nutube_desc)
         if (!phone) look(R.string.side_menu_logo, R.string.side_menu_logo_desc)
         look(R.string.iptv_side_menu_shrink_the_menu_to_fit, R.string.iptv_side_menu_when_there_are_more_pages_than_fit_on)
+    }
+    group(SettingsCategory.NOTIFICATIONS) {
+        row(R.string.alerts_allow, R.string.alerts_allow_sub)
+        com.nuvio.tv.alerts.AlertKind.entries.forEach { row(it.title, it.detail) }
+        row(R.string.alerts_channels, R.string.alerts_channels_sub)
+        row(R.string.alerts_quiet, R.string.alerts_quiet_sub)
     }
     group(SettingsCategory.CALENDAR) {
         row("New Episode Cards", "A card in Continue Watching when a new episode of a show whose bell you rang is out. OK finds its sources.")
@@ -378,6 +407,8 @@ internal fun settingsSearchCatalogue(
         }
         playback(PlaybackSection.SKIP_SEGMENTS) {
             row(R.string.playback_skip_intro, R.string.playback_skip_intro_sub)
+            row(R.string.playback_recognize_openings, R.string.playback_recognize_openings_sub)
+            row(R.string.playback_share_openings, R.string.playback_share_openings_sub)
         }
         playback(PlaybackSection.PLAYER_INTERFACE) {
             row(R.string.playback_loading_overlay, R.string.playback_loading_overlay_sub)
@@ -397,8 +428,14 @@ internal fun settingsSearchCatalogue(
             row(R.string.audio_decoder_priority)
             row(R.string.audio_enable_downmix_title, R.string.audio_enable_downmix_subtitle)
             row(R.string.audio_number_of_channels)
-            row(R.string.audio_tunneled, R.string.audio_tunneled_sub)
-            row(R.string.audio_force_optical_passthrough, R.string.audio_force_optical_passthrough_sub)
+            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.audio_tunneled, R.string.audio_tunneled_sub)
+            row(R.string.audio_transcoding_title, R.string.audio_transcoding_sub)
+            row(R.string.audio_transcoding_codec_truehd, R.string.audio_transcoding_codec_truehd_sub)
+            row(R.string.audio_transcoding_codec_dts, R.string.audio_transcoding_codec_dts_sub)
+            row(R.string.audio_transcoding_codec_dts_hd, R.string.audio_transcoding_codec_dts_hd_sub)
+            row(R.string.audio_transcoding_codec_eac3, R.string.audio_transcoding_codec_eac3_sub)
+            row(R.string.audio_transcoding_codec_other, R.string.audio_transcoding_codec_other_sub)
+            row(R.string.audio_transcoding_limit_eac3_51, R.string.audio_transcoding_limit_eac3_51_sub)
         }
         playback(PlaybackSection.SUBTITLES) {
             row(R.string.sub_preferred_lang)
@@ -420,13 +457,13 @@ internal fun settingsSearchCatalogue(
             row(R.string.iptv_thumbs_clear, R.string.iptv_thumbs_clear_desc)
         }
         playback(PlaybackSection.VIDEO) {
-            row(R.string.playback_afr_mode)
-            row(R.string.playback_resolution_matching)
+            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.playback_afr_mode)
+            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.playback_resolution_matching)
             row(R.string.dv7_handling_title)
             row(R.string.audio_dv5_to_dv81_title, R.string.audio_dv5_to_dv81_sub)
             row(R.string.audio_zero_dovi_l5_title, R.string.audio_zero_dovi_l5_sub)
             row(R.string.audio_strip_hdr10plus_title, R.string.audio_strip_hdr10plus_sub)
-            row(R.string.playback_true_black_letterbox, R.string.playback_true_black_letterbox_sub)
+            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.playback_true_black_letterbox, R.string.playback_true_black_letterbox_sub)
             row(R.string.audio_mpv_hwdec_title)
             row(R.string.audio_mpv_hi10p_gnext_sw_title, R.string.audio_mpv_hi10p_gnext_sw_subtitle)
         }
@@ -438,6 +475,8 @@ internal fun settingsSearchCatalogue(
         }
         playback(PlaybackSection.STREAM_SELECTION) {
             row(R.string.best_match_title, R.string.best_match_sub)
+            row(R.string.load_before_play_title, R.string.load_before_play_sub)
+            row(R.string.switch_sources_that_stop_title, R.string.switch_sources_that_stop_sub)
             row(R.string.autoplay_stream_selection)
             row(R.string.autoplay_regex_title)
             row(R.string.autoplay_fallback_next_source)
@@ -453,6 +492,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.autoplay_prefer_binge_group, R.string.autoplay_prefer_binge_group_sub)
             row(R.string.autoplay_reuse_binge_group, R.string.autoplay_reuse_binge_group_sub)
             row(R.string.autoplay_post_play_recommendations, R.string.autoplay_post_play_recommendations_sub)
+            row(R.string.playback_order_title, R.string.playback_order_setting_sub)
         }
         playback(PlaybackSection.TV_SETUP) {
             row(R.string.tv_setup_apply_title)
@@ -462,6 +502,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
             row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
             row(R.string.layout_fullscreen_hero_backdrop, R.string.layout_fullscreen_hero_backdrop_sub)
+            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
             row(R.string.layout_classic_focus_gradient, R.string.layout_classic_focus_gradient_sub)
             row(R.string.layout_show_hero, R.string.layout_show_hero_sub)
     }
@@ -487,6 +528,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_always_show_landscape_clearlogo, R.string.layout_always_show_landscape_clearlogo_sub)
     }
     if (!essentialMode) layout(LayoutSection.DETAIL_PAGE) {
+            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
             row(R.string.layout_episode_options_overlay, R.string.layout_episode_options_overlay_sub)
             row(R.string.layout_season_posters, R.string.layout_season_posters_sub)
             row(R.string.layout_blur_unwatched, R.string.layout_blur_unwatched_sub)

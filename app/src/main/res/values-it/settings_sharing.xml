@@ -14,11 +14,11 @@
     <string name="sharing_apply_copy">Applica copia</string>
     <string name="sharing_managed_separately">Gestito separatamente</string>
     <string name="sharing_use_for">Usa questa impostazione per</string>
-    <string name="sharing_use_for_device_wide">Già uguale per ogni profilo su questa TV.</string>
+    <string name="sharing_use_for_device_wide">Già uguale per ogni profilo su questo dispositivo.</string>
     <string name="sharing_use_for_note">Tutti i profili condividono un valore. Un profilo impostato su Questo profilo mantiene il proprio.</string>
     <string name="sharing_all_profiles">Tutti i profili</string>
     <string name="sharing_this_profile">Questo profilo</string>
-    <string name="sharing_kept_on_device">Conservato su questa TV</string>
+    <string name="sharing_kept_on_device">Conservato su questo dispositivo</string>
     <string name="sharing_sync_devices">Sincronizza con altri dispositivi</string>
     <string name="sharing_sync_performance_note">Disattivato a meno che tu non lo attivi: può influire su velocità, memoria, spazio o su cosa questa TV può riprodurre.</string>
     <string name="sharing_sync_note">Invia questa impostazione allo stesso profilo sulle tue altre TV e telefoni.</string>
@@ -27,7 +27,7 @@
     <string name="sharing_search_summary">Trova un\'impostazione per nome.</string>
     <string name="sharing_search_hint">Nome impostazione</string>
     <string name="sharing_search_confirm">Cerca</string>
-    <string name="sharing_device_only">Solo questa TV</string>
+    <string name="sharing_device_only">Solo questo dispositivo</string>
     <string name="sharing_syncs">Si sincronizza</string>
     <string name="sharing_no_sync">Non si sincronizza</string>
     <string name="sharing_value_pair">%1$s · %2$s</string>
@@ -39,7 +39,7 @@
     <string name="sharing_unknown_setting">Impostazione</string>
     <string name="sharing_group_sync">Sincronizza con gli altri tuoi dispositivi</string>
     <string name="sharing_group_sync_off">Setup Sync è disattivato. Attivalo nelle impostazioni Live TV per sincronizzare tra dispositivi.</string>
-    <string name="sharing_group_profiles">Profili su questa TV</string>
+    <string name="sharing_group_profiles">Profili su questo dispositivo</string>
     <string name="sharing_group_settings">Tutte le impostazioni</string>
     <string name="sharing_part_open">Scegli singole impostazioni</string>
     <string name="sharing_part_whole">Sincronizza tutte queste</string>
@@ -59,7 +59,7 @@
     <string name="sharing_err_changed_during_copy">L\'account o il profilo è cambiato durante la copia.</string>
     <string name="sharing_err_busy">Le impostazioni sono in fase di ripristino o copia. Riprova.</string>
     <string name="sharing_err_try_again">Nel frattempo le tue scelte sono cambiate. Riprova.</string>
-    <string name="sharing_err_not_saved_device">Impossibile salvare le tue scelte su questa TV.</string>
+    <string name="sharing_err_not_saved_device">Impossibile salvare le tue scelte su questo dispositivo.</string>
     <string name="sharing_selected_count">%1$d scelti</string>
     <string name="sharing_parts_on">%1$d di %2$d attivi</string>
     <string name="sharing_cat_profiles">Profili e controlli parentali</string>
@@ -182,7 +182,6 @@
     <string name="sharing_f_live_backup_source_order">Ordine playlist riserve</string>
     <string name="sharing_f_live_banner_seconds">Tempo banner info (secondi)</string>
     <string name="sharing_f_live_bar_hidden">Pulsanti barra riproduzione nascosti</string>
-    <string name="sharing_f_live_browse_by_channel_name">Sfoglia per nome canale</string>
     <string name="sharing_f_live_channel_audio">Traccia audio per canale</string>
     <string name="sharing_f_live_channel_copies">Copie canali nei gruppi</string>
     <string name="sharing_f_live_channel_logos">Loghi canali personalizzati</string>
@@ -213,8 +212,6 @@
     <string name="sharing_f_live_logo_sources_off">Fonti loghi disattivate</string>
     <string name="sharing_f_live_mark_playing_channel">Contrassegna canale in riproduzione</string>
     <string name="sharing_f_live_overlay_keep_open">Mantieni elenco aperto</string>
-    <string name="sharing_f_live_overlay_mode">@string/iptv_settings_overlay_mode</string>
-    <string name="sharing_f_live_overlay_show_details">Mostra dettagli in overlay</string>
     <string name="sharing_f_live_panel_background">Sfondo pannello</string>
     <string name="sharing_f_live_panel_row">@string/iptv_settings_quick_channels</string>
     <string name="sharing_f_live_panel_row_last">Canali rapidi: ultimo elenco</string>
@@ -223,7 +220,6 @@
     <string name="sharing_f_live_picture_shapes">Forme immagine</string>
     <string name="sharing_f_live_playlist_refresh_hours">Aggiornamento playlist ogni (ore)</string>
     <string name="sharing_f_live_playlists">@string/iptv_settings_playlists</string>
-    <string name="sharing_f_live_open_group">Live TV si apre su gruppo</string>
     <string name="sharing_f_live_resume_in_preview">Continua a riprodurre in anteprima</string>
     <string name="sharing_f_live_reverse_zap">Inverti canale su/giù</string>
     <string name="sharing_f_live_search_order">Ordine risultati ricerca</string>
@@ -659,7 +655,6 @@
     <string name="sharing_f_live_sports_preferredgroups">Gruppi canali preferiti</string>
     <string name="sharing_f_live_sports_leaguechannels">Canali lega preferiti</string>
     <string name="sharing_f_live_sports_teamchannels">Canali squadra preferiti</string>
-    <string name="sharing_f_live_sports_region">Regione</string>
     <string name="sharing_f_live_sports_remindminutes">Ricordamelo prima (minuti)</string>
     <string name="sharing_f_live_sports_remindmyteams">Ricordamelo per le mie squadre</string>
     <string name="sharing_f_live_sports_scoredelayseconds">Ritardo risultati (secondi)</string>
@@ -678,7 +673,7 @@
         <item quantity="many">%d impostazioni</item>
         <item quantity="other">%d impostazioni</item>
     </plurals>
-    <string name="sharing_page_subtitle">I profili di questa TV, la sincronizzazione con gli altri dispositivi e i backup, tutto in un unico posto.</string>
+    <string name="sharing_page_subtitle">I profili di questo dispositivo, la sincronizzazione con gli altri dispositivi e i backup, tutto in un unico posto.</string>
     <string name="sharing_section_profiles">Profili</string>
     <string name="sharing_section_profiles_summary">Gestisci i profili e copia le impostazioni tra di loro</string>
     <string name="sharing_manage_profiles_summary">Aggiungi, modifica, elimina e blocca i profili.</string>
@@ -699,7 +694,7 @@
     <string name="sharing_err_dest_profile_removed">È stato rimosso un profilo di destinazione.</string>
     <string name="sharing_err_playback_backup_restore">Non è stato possibile ripristinare il backup delle impostazioni di riproduzione. Controlla le sue impostazioni.</string>
     <string name="sharing_group_all">Tutte le impostazioni di questo gruppo</string>
-    <string name="sharing_group_all_note">Cambia tutte le impostazioni di questo gruppo in una volta. Le impostazioni tenute su questa TV non cambiano.</string>
+    <string name="sharing_group_all_note">Cambia tutte le impostazioni di questo gruppo in una volta. Le impostazioni tenute su questo dispositivo non cambiano.</string>
     <string name="sharing_value_mixed">Misto</string>
     <string name="sharing_sec_playlists">Playlist</string>
     <string name="sharing_sec_backup_channels">Canali di riserva</string>

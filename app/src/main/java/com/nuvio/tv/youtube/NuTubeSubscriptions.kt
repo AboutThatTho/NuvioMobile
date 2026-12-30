@@ -10,11 +10,9 @@ package com.nuvio.tv.youtube
 import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.skinCard
-import kotlin.math.roundToInt
 import com.nuvio.tv.LocalSidebarExpanded
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -81,18 +79,19 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.stopHeldLeft
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** The channel list's width while the highlight is in it, and otherwise (just the pictures). */
+/** The channel list's width while the highlight is in it, and otherwise (just the pictures, in the middle of their highlight). */
 private val LIST_WIDTH = 260.dp
-private val LIST_WIDTH_SMALL = 60.dp
+private val LIST_WIDTH_SMALL @Composable get() = PICTURE + NuvioTheme.spacing.sm * 2
 
 /** A Short's card is this much of a video card's width. */
-private const val SHORT_CARD_SHARE = 0.56f
+internal const val SHORT_CARD_SHARE = 0.56f
 
 /** The channel list's "All" line. */
 private const val ALL = "all"
@@ -288,12 +287,10 @@ private fun SubsVideos(
             (info.visibleItemsInfo.lastOrNull()?.index ?: 0) >= info.totalItemsCount - 8
         }.collect { nearEnd -> if (nearEnd && canLoadMore) { if (channel == null) viewModel.loadMore() else viewModel.previewMore() } }
     }
-    val usualWidth = rememberNuTubeCardWidth(LIST_WIDTH_SMALL)
-    // As many as nearly fit, sized to fill the line. A row's cards are nuTube's usual ones, running off under its fade.
+    val rowCardWidth = rememberNuTubeCardWidth(LIST_WIDTH_SMALL)
     val across = width - FOCUS_ROOM * 2
-    val columns = ((across + CARD_GAP) / (usualWidth + CARD_GAP)).roundToInt().coerceAtLeast(1)
-    val cardWidth = (across - CARD_GAP * (columns - 1)) / columns
-    val rowCardWidth = rememberNuTubeCardWidth(LIST_WIDTH_SMALL, inRow = true)
+    val cardWidth = com.nuvio.tv.ui.components.fittedCardWidth(across, rowCardWidth, CARD_GAP)
+    val columns = nuTubeGridColumns(across, cardWidth)
     val shortsTitle = stringResource(R.string.nutube_tab_shorts)
     val latestTitle = stringResource(if (channel == null) R.string.nutube_subs_latest else R.string.nutube_subs_latest_videos)
     val relevantTitle = subs.relevantTitle ?: stringResource(R.string.nutube_subs_most_relevant)
@@ -310,18 +307,18 @@ private fun SubsVideos(
         }
         LazyVerticalGrid(
             state = gridState,
-            columns = GridCells.Fixed(columns),
+            columns = nuTubeGridCells(columns, cardWidth, toEdge = true),
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = FOCUS_ROOM, end = FOCUS_ROOM, top = FOCUS_ROOM, bottom = NuvioTheme.spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
-            verticalArrangement = Arrangement.spacedBy(CARD_GAP)
+            verticalArrangement = Arrangement.spacedBy(CARD_LINE_GAP)
         ) {
             fun cards(from: Int, to: Int) {
                 for (index in from until to) {
                     val v = videos[index]
                     item(key = "v:" + index + v.uniqueKey()) {
                         ItemCard(
-                            v, viewModel, Modifier.fillMaxWidth(),
+                            v, viewModel, Modifier.wrapContentWidth(Alignment.Start).width(cardWidth), // The last cell of a line is wider
                             requestInitialFocus = v.uniqueKey() == returnKey,
                             upFocusRequester = if (relevant.isEmpty() && (shorts.isEmpty() || channel != null) && index < columns) upFocus else null,
                             externalFocusRequester = if (index == 0 && relevant.isEmpty() && (shorts.isEmpty() || channel != null)) firstCard else null,
@@ -338,7 +335,7 @@ private fun SubsVideos(
             }
             fun row(key: String, title: String, of: List<YtItem>, tall: Boolean, first: Boolean) {
                 item(key = key, span = whole) {
-                    SubsRow(title, of, viewModel, onPlay, if (first) firstRowState else rememberLazyListState(), if (tall) rowCardWidth * SHORT_CARD_SHARE else rowCardWidth, tall, firstCard.takeIf { first }, returnKey, upFocus.takeIf { first }, { onRowFocused(if (first) 0 else 1) }, onInitialFocus)
+                    SubsRow(title, of, viewModel, onPlay, if (first) firstRowState else rememberLazyListState(), if (tall) rowCardWidth * SHORT_CARD_SHARE else cardWidth, tall, firstCard.takeIf { first }, returnKey, upFocus.takeIf { first }, { onRowFocused(if (first) 0 else 1) }, onInitialFocus)
                 }
             }
             if (relevant.isNotEmpty()) row("relevant", relevantTitle, relevant, tall = false, first = true)
@@ -383,14 +380,14 @@ private fun SubsRow(
     Column {
         SubsHeading(title)
         LazyRow(
-            modifier = Modifier.nuTubeRowEndFade(rowState),
+            modifier = Modifier.rowEdgeFade(rowState, startPadding = 0.dp),
             state = rowState,
             contentPadding = PaddingValues(vertical = FOCUS_ROOM),
             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
         ) {
             itemsIndexed(items, key = { i, v -> "$i${v.uniqueKey()}" }) { i, v ->
                 ItemCard(
-                    v, viewModel, Modifier.width(cardWidth),
+                    v, viewModel, Modifier.wrapContentWidth(Alignment.Start).width(cardWidth), // The last cell of a line is wider
                     requestInitialFocus = v.uniqueKey() == returnKey,
                     upFocusRequester = upFocus,
                     externalFocusRequester = firstCard.takeIf { i == 0 },

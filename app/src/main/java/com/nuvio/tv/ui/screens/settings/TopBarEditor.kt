@@ -2,9 +2,13 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.ui.platform.LocalDensity
+import com.nuvio.tv.ui.components.clearOfFades
+import com.nuvio.tv.ui.components.ROW_FADE
 import com.nuvio.tv.ui.components.overlayEdge
 import com.nuvio.tv.ui.components.overlayShape
 import com.nuvio.tv.ui.components.NUVIO_OVERLAY_HEIGHT
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.screens.home.HomeProfile
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -122,11 +126,8 @@ internal fun TopBarEditor(onDone: () -> Unit) {
     val list = rememberLazyListState()
     LaunchedEffect(Unit) { focus.requestFocusAfterFrames() }
     // The strip follows the chosen piece where the bar is wider than the window (a phone).
-    LaunchedEffect(at) {
-        val info = list.layoutInfo
-        val piece = info.visibleItemsInfo.firstOrNull { it.index == at }
-        if (piece == null || piece.offset < 0 || piece.offset + piece.size > info.viewportEndOffset) list.animateScrollToItem(at)
-    }
+    val fade = with(LocalDensity.current) { ROW_FADE.roundToPx() }
+    LaunchedEffect(at) { if (at !in list.clearOfFades(fade)) list.animateScrollToItem(at, -fade) }
 
     fun moveTo(index: Int) {
         val neighbour = pieces.getOrNull(index) ?: return
@@ -157,6 +158,7 @@ internal fun TopBarEditor(onDone: () -> Unit) {
                 .fillMaxWidth()
                 .background(NuvioTheme.colors.Background, RoundedCornerShape(NuvioTheme.radii.lg))
                 .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(NuvioTheme.radii.lg))
+                .rowEdgeFade(list)
                 .onFocusChanged {
                     stripFocused = it.isFocused
                     if (!it.isFocused) grabbed = false

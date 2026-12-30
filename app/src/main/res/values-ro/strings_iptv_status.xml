@@ -18,7 +18,7 @@
     <string name="iptv_status_sign_in_code_expired">"Codul a expirat. Încearcă din nou."</string>
     <string name="iptv_status_google_no_sign_in">"Google nu a returnat o conectare. Încearcă din nou."</string>
     <string name="iptv_status_drive_disconnected">"Deconectat. Backupul tău rămâne în Google Drive."</string>
-    <string name="iptv_status_updated_other_tv">"Actualizat de pe celălalt televizor al tău."</string>
+    <string name="iptv_status_updated_other_tv">"Actualizat de pe celălalt dispozitiv al tău."</string>
     <string name="iptv_status_timed_out">"timp expirat"</string>
     <string name="iptv_status_google_lookup_failed">"nu s-a putut căuta adresa Google"</string>
     <string name="iptv_status_secure_connection_refused">"conexiune sigură refuzată"</string>
@@ -33,7 +33,7 @@
     <string name="iptv_status_google_rate_limited">"Prea multe încercări. Așteaptă un minut și încearcă din nou."</string>
     <string name="iptv_status_google_sign_in_failed">"Conectarea Google a eșuat (%1$s).%2$s"</string>
     <string name="iptv_status_sync_up_to_date">"La zi."</string>
-    <string name="iptv_status_sync_deleted">"Am șters configurarea Live TV salvată din cloud. Acest televizor își păstrează propria configurare."</string>
+    <string name="iptv_status_sync_deleted">"Am șters configurarea Live TV salvată din cloud. Acest dispozitiv își păstrează propria configurare."</string>
     <string name="iptv_status_sync_no_earlier_copy">"Nu există încă o copie anterioară."</string>
     <string name="iptv_status_sync_restored_earlier_copy">"Am restaurat copia anterioară."</string>
     <string name="iptv_status_sync_saved_unreachable">"Nu s-a putut ajunge la configurarea salvată. Încearcă din nou."</string>
@@ -42,15 +42,15 @@
     <string name="iptv_status_sync_restored">"Configurarea Live TV a fost restaurată."</string>
     <string name="iptv_status_sync_saved">"Configurarea ta Live TV este salvată."</string>
     <string name="iptv_status_sync_incomplete">"Sincronizarea nu s-a putut termina. Va încerca din nou."</string>
-    <string name="iptv_status_sync_conflict">"Configurarea salvată s-a schimbat pe alt televizor. Încearcă din nou."</string>
+    <string name="iptv_status_sync_conflict">"Configurarea salvată s-a schimbat pe alt dispozitiv. Încearcă din nou."</string>
     <string name="iptv_status_sync_too_big">"Configurarea ta Live TV este prea mare ca să fie salvată în cloud."</string>
     <string name="iptv_status_sync_unreachable">"Nu s-a putut ajunge la sincronizare. Va încerca din nou."</string>
     <string name="iptv_setup_sync_heading">"Sincronizarea configurării"</string>
     <string name="iptv_setup_sync_keep_question">Păstrezi configurarea Nuvio pe toate dispozitivele tale?</string>
     <string name="iptv_setup_sync_save">Salvează configurarea mea</string>
     <string name="iptv_setup_sync_not_now">Nu acum</string>
-    <string name="iptv_setup_sync_saved_title">Ai o configurare Nuvio salvată</string>
-    <string name="iptv_setup_sync_saved_body">Acest dispozitiv are și propria configurare. Combinarea păstrează listele de redare și ghidurile din ambele. Folosirea configurării salvate înlocuiește ce este pe acest dispozitiv.</string>
+    <string name="iptv_setup_sync_saved_title">Am găsit o configurare salvată</string>
+    <string name="iptv_setup_sync_saved_body">Setările, listele de redare și ghidurile tale au fost salvate de pe alt dispozitiv sau dintr-o instalare anterioară. Acest dispozitiv are și propria configurare. Alege ce păstrezi.</string>
     <string name="iptv_setup_sync_combine">Combină ambele</string>
     <string name="iptv_setup_sync_use_saved">Folosește configurarea salvată</string>
     <string name="iptv_live_notice_switched_backup">%1$s nu funcționează acum. S-a comutat la %2$s din %3$s.</string>
@@ -58,5 +58,4 @@
     <string name="iptv_live_notice_finding_in_nuvio">Se caută „%1$s” în Nuvio…</string>
     <string name="iptv_live_notice_not_in_group">Canalul respectiv nu mai este în acest grup, așa că nu poate fi mutat.</string>
     <string name="iptv_live_notice_not_restarted">Live TV s-a închis în timp ce %1$s pornea data trecută, așa că n-a mai fost pornit. Alege-l pentru a încerca din nou.</string>
-    <string name="iptv_setup_sync_keep_body">"Playlisturile (cu tot cu datele de conectare), ghidurile, favoritele, alegerile din Sport și Calendar și setările Live TV se salvează, ca fiecare TV pe care te conectezi să fie la fel. Telefonul își păstrează propriul aspect. Poți schimba ce este inclus sau poți opri oricând din Setări → Live TV → Sincronizarea configurării."</string>
 </resources>

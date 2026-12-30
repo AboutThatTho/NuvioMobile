@@ -27,6 +27,10 @@ fun LiveTvPlaybackController.captionsOn(): Boolean {
     return tracksOf(C.TRACK_TYPE_TEXT).any { it.selected }
 }
 internal fun LiveTvPlaybackController.saveCaptionChoice(option: LiveTrackOption?) {
+    if (captionsByDefault != (option != null)) {
+        captionsByDefault = option != null
+        onCaptionsRemembered?.invoke(captionsByDefault)
+    }
     // A stream choice, shared by every spot the channel appears in: kept on the original.
     val key = currentChannel?.key?.let { ChannelPlacement.baseKeyOf(it) } ?: return
     val saved = when {

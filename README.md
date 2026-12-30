@@ -39,6 +39,8 @@ It's a media player. It doesn't host, provide or link to any content, and it shi
 
 **With Downloader, no computer needed:** install **Downloader** by AFTVnews on your TV, enter the code **`2057622`** and select **Go**. It always downloads the newest stable release.
 
+**Fire TV:** use the newest beta from the [releases page](https://github.com/Br0ck25/NuvioTVLauncher/releases) (marked **Pre-release**, `armeabi-v7a`) until the next stable release. The stable 1.2.5 can't set up the Home button from the TV on newer Fire OS versions.
+
 Needs **Android 7.0 or newer** (Fire OS 6 or later). It has its own app ID, so it installs **alongside** the official Nuvio app and Nuvio + IPTV. Updates appear **inside the app** (Settings → About). Beta builds are marked **Pre-release** on the [releases page](https://github.com/Br0ck25/NuvioTVLauncher/releases) and are only offered to people who choose the beta channel.
 
 More detail, including troubleshooting for making it your Home app and the manual ADB fallback: **[Install and set up](guide/setup.md)**.

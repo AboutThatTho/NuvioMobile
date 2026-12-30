@@ -5,6 +5,10 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.domain.model.EpisodeOrders
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
@@ -69,6 +73,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.ui.theme.NuvioPrimitives
+import com.nuvio.tv.ui.screens.stream.rememberLastUsedStreamIndex
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.FocusScrollingText
 import com.nuvio.tv.ui.components.LoadingIndicator
@@ -103,6 +108,7 @@ import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.ui.components.skinTabFill
 import com.nuvio.tv.ui.components.skinTabInk
 import androidx.compose.foundation.shape.CircleShape
+import com.nuvio.tv.ui.components.listEdgeFade
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -236,6 +242,8 @@ private fun EpisodeStreamsView(
         }
     }
     val firstStreamKey = streamKeys.firstOrNull()
+    val lastUsedStreamIndex =
+        rememberLastUsedStreamIndex(uiState.episodeFilteredStreams, uiState.contentType, uiState.episodeStreamsForVideoId)
     val streamFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
     streamKeys.forEach { key ->
         streamFocusRequesters.getOrPut(key) { FocusRequester() }
@@ -354,8 +362,7 @@ private fun EpisodeStreamsView(
                 }
         )
 
-        val season = uiState.episodeStreamsSeason
-        val episode = uiState.episodeStreamsEpisode
+        val (season, episode) = EpisodeOrders.shown(uiState.contentId, uiState.episodeStreamsSeason, uiState.episodeStreamsEpisode)
         val title = uiState.episodeStreamsTitle
         Text(
             text = buildString {
@@ -442,7 +449,7 @@ private fun EpisodeStreamsView(
                 state = streamListState,
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 contentPadding = PaddingValues(top = NuvioTheme.spacing.xs),
-                modifier = Modifier
+                modifier = Modifier.listEdgeFade(streamListState)
                     .fillMaxHeight()
                     .onFocusChanged { listHasFocus = it.hasFocus }
                     .onKeyEvent { event ->
@@ -502,6 +509,7 @@ private fun EpisodeStreamsView(
                     StreamItem(
                         stream = stream,
                         focusRequester = streamFocusRequesters.getValue(streamKeys[index]),
+                        lastUsed = index == lastUsedStreamIndex,
                         showFileSizeBadges = uiState.showFileSizeBadges,
                         showAddonLogo = uiState.showAddonLogo,
                         badgePlacement = uiState.streamBadgePlacement,
@@ -630,7 +638,7 @@ private fun EpisodesListView(
                     state = episodesListState,
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = NuvioTheme.spacing.xs),
-                    modifier = Modifier
+                    modifier = Modifier.listEdgeFade(episodesListState)
                         .fillMaxHeight()
                         .focusProperties { up = seasonTabFocusRequester }
                 ) {
@@ -732,7 +740,7 @@ private fun EpisodesSeasonTabs(
 
     LazyRow(
         state = seasonTabsListState,
-        modifier = Modifier
+        modifier = Modifier.rowEdgeFade(seasonTabsListState)
             .fillMaxWidth()
             .focusRestorer(selectedTabFocusRequester),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
@@ -761,7 +769,7 @@ private fun EpisodesSeasonTabs(
                 shape = skinControlShape(),
                 fill = if (!isSelected) NuvioTheme.colors.BackgroundCard else if (ownTab) skinTabFill() else NuvioPrimitives.neutral100,
                 themeFocusFill = if (isSelected && !ownTab) Color.White else skinAccentFocusFill(),
-                edge = BorderStroke(NuvioTheme.spacing.hairline, if (isSelected) Color.Transparent else NuvioTheme.colors.Border)
+                edge = BorderStroke(NuvioTheme.spacing.hairline, if (!isSelected) NuvioTheme.colors.Border else if (NuvioTheme.skin.outlinedTabs) NuvioTheme.colors.FocusRing else Color.Transparent)
             ) {
                 Text(
                     text = if (season == 0) stringResource(R.string.episodes_specials) else stringResource(R.string.episodes_season, season),
@@ -803,9 +811,9 @@ private fun EpisodeItem(
     val formattedDate = remember(episode.released) {
         episode.released?.let { formatReleaseDate(it) }?.takeIf { it.isNotBlank() }
     }
-    val episodeCode = remember(episode.season, episode.episode) {
-        val s = episode.season
-        val e = episode.episode
+    val episodeCode = remember(episode.listSeason, episode.listEpisode) {
+        val s = episode.listSeason
+        val e = episode.listEpisode
         if (s != null && e != null) {
             context.getString(R.string.season_episode_format, s, e)
         } else {

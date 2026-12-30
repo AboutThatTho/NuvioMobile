@@ -13,6 +13,10 @@ import com.nuvio.tv.R
  */
 internal object KnownText {
     val messages: List<Pair<String, Int>> = listOf(
+        // What a login's details say (xtreamLoginProblem)
+        "Login failed: check the username and password" to R.string.iptv_repository_xtream_login_failed,
+        "Account expired on %s" to R.string.iptv_repository_xtream_account_expired,
+        "Account %s" to R.string.iptv_repository_xtream_account_status,
         "The addon's manifest couldn't be read." to R.string.music_err_addon_manifest,
         "That isn't a valid addon URL." to R.string.music_err_addon_url,
         "This addon requires BitChord app verification, which Nuvio can't provide." to R.string.music_err_addon_bitchord,
@@ -85,6 +89,7 @@ internal object KnownText {
         "%s; it carried on from where it got to" to R.string.iptv_problem_carried_on,
         "%s; it reconnected where it could" to R.string.iptv_problem_reconnected,
         "%s while this box was playing another channel from the same provider (many accounts allow only one connection at a time)" to R.string.iptv_problem_other_channel,
+        "%s while this device was playing another channel from the same provider (many accounts allow only one connection at a time)" to R.string.iptv_problem_other_channel,
         "The portal archive download ended before the whole programme was saved." to R.string.iptv_problem_archive_short,
         "This channel's stream couldn't be read" to R.string.iptv_problem_unreadable,
         "This channel is encrypted and can't be recorded" to R.string.iptv_problem_encrypted,
@@ -119,7 +124,6 @@ internal object KnownText {
         "Couldn't connect." to R.string.music_navidrome_connect_failed,
         "Couldn't start the radio." to R.string.music_player_radio_failed,
         "No radio tracks were found." to R.string.music_player_no_radio,
-        "The playlist couldn't be imported." to R.string.music_integrations_import_failed,
         "Discover Weekly" to R.string.music_discover_weekly,
         "Liked Songs" to R.string.music_p2_liked_songs,
         "Add a Gemini API key first." to R.string.music_gemini_add_first,

@@ -34,14 +34,17 @@ fun LiveTvViewModel.zap(currentKey: String?, direction: Int): LiveChannel? {
     val all = settings.value.zapMode == ZapMode.ALL || ui.channels.isEmpty()
     val anchor = if (all) null else backupReturn(currentKey, ui)?.takeIf { it.group == ui.selectedGroupId }
     val key = anchor?.row ?: ui.rowKey(currentKey, if (all) ui.allRows else ui.selectedRows)
-    val found = list.indexOfFirst { it.key == key }
-    // Playing from one spot, zapping in another spot's group: start from that channel's spot here.
-    val idx = if (found >= 0) found else list.indexOfFirst {
-        key != null && ChannelPlacement.baseKeyOf(it.key) == ChannelPlacement.baseKeyOf(key)
-    }
-    val next = if (idx < 0) 0 else Math.floorMod(idx + dir, list.size)
-    return list[next]
+    // The channel playing isn't in the group on screen (reached by its number, Last Channel, a
+    // backup's Switch, or after only looking at another group in the channel list): the
+    // channels next to it in the whole lineup, where Up and Down both used to tune that
+    // group's first channel.
+    return if (all) zapTarget(list, key, dir)
+    else zapTarget(list, key, dir, ui.allRows?.channels ?: ui.allVisibleChannels, ui.rowKey(currentKey, ui.allRows))
 }
+/** Going up or down led to [channel]: the ones next to it are made ready (Fast channel changes). */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+internal fun LiveTvViewModel.readyAhead(channel: LiveChannel, direction: Int) =
+    com.nuvio.tv.livetv.player.ChannelAhead.flipped(playback, channel) { zap(channel.key, direction * it) }
 /** The channel with this number, looking in the current group first (numbers can repeat). */
 fun LiveTvViewModel.channelByNumber(number: Int): LiveChannel? =
     uiState.value.channels.firstOrNull { it.number == number }
@@ -50,8 +53,10 @@ fun LiveTvViewModel.channelByNumber(number: Int): LiveChannel? =
 // ------------------------------------------------------------ reorder / copy
 internal fun LiveTvViewModel.previousChannel(): LiveChannel? =
     uiState.value.resolvePreviousChannel(userState.value.previousChannelKey, ::channelByKey)
+        ?.takeUnless { channelNeedsPin(it, settings.value, userState.value) }
 /** The channel to start in the preview when Live TV opens ("Resume last channel in preview"). */
 suspend fun LiveTvViewModel.resumeCandidate(): LiveChannel? {
+    if (com.nuvio.tv.mobile.PhoneTvLink.state.value.connected) return null
     val s = prefs.currentSettings()
     if (!s.resumeLastInPreview || !s.showPreview) return null
     val profile = prefs.currentProfile
@@ -78,6 +83,7 @@ internal fun LiveTvViewModel.skipCrashed(key: String): Boolean {
 }
 /** The last watched channel, once each time the app is opened, when "Start in Full Screen" is on. */
 internal suspend fun LiveTvViewModel.autoPlayCandidate(waitForChannelsMs: Long = 15_000L, consumeOnMiss: Boolean = true): LiveChannel? {
+    if (com.nuvio.tv.mobile.PhoneTvLink.state.value.connected) return null // Nothing starts by itself on the TV
     val open = LiveTvAppOpens.count
     if (session.autoPlayedForOpen == open) return null
     if (consumeOnMiss) session.autoPlayedForOpen = open

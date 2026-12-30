@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_tv_channels_ahead">Fast Channel Changes</string>
+    <string name="live_tv_channels_ahead_sub">Opens the next channel ahead for half a minute while you change channels: 1 opens the way you are going, 2 opens the one above and the one below. Choose no more than your plan has spare: some playlists can\'t tell the app. Uses more data. Has no effect while %1$s is on.</string>
+</resources>

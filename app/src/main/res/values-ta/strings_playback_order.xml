@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"இயக்க வரிசை"</string>
+    <string name="playback_order_short">"வரிசை"</string>
+    <string name="playback_order_setting_sub">"DVD அல்லது கதை வரிசை போன்ற வேறு எபிசோடு வரிசையில் ஒரு தொடரைப் பாருங்கள். ஒன்றுக்கு மேல் இருந்தால், தொடரின் பக்கத்தில் உள்ள இயக்க வரிசை பொத்தானில் தேர்ந்தெடுக்கவும்."</string>
+    <string name="playback_order_original">"அசல் வரிசை"</string>
+    <string name="playback_order_air_date">"முதல் ஒளிபரப்பு தேதி"</string>
+    <string name="playback_order_absolute">"முழுமையான வரிசை"</string>
+    <string name="playback_order_dvd">"DVD வரிசை"</string>
+    <string name="playback_order_digital">"டிஜிட்டல் வரிசை"</string>
+    <string name="playback_order_story">"கதை வரிசை"</string>
+    <string name="playback_order_production">"தயாரிப்பு வரிசை"</string>
+    <string name="playback_order_tv">"டிவி வரிசை"</string>
+    <string name="playback_order_original_note">"தொடரின் வழக்கமான சீசன்கள்"</string>
+    <string name="playback_order_air_date_note">"முதலில் ஒளிபரப்பானபடி"</string>
+    <string name="playback_order_absolute_note">"சீசன்கள் இல்லாத ஒரே பட்டியல்"</string>
+    <string name="playback_order_dvd_note">"DVD-களில் உள்ளபடி"</string>
+    <string name="playback_order_digital_note">"ஸ்ட்ரீமிங்கில் உள்ளபடி"</string>
+    <string name="playback_order_story_note">"கதைப்போக்கின்படி தொகுக்கப்பட்டது"</string>
+    <string name="playback_order_production_note">"தயாரிக்கப்பட்டபடி"</string>
+    <string name="playback_order_tv_note">"டிவியில் காட்டப்பட்டபடி"</string>
+    <string name="playback_order_shuffle_note">"எபிசோடுகள் சீரற்ற வரிசையில்"</string>
+</resources>

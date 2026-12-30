@@ -30,7 +30,7 @@
     <string name="iptv_recorder_already_set">"«%1$s» er allerede satt til opptak"</string>
     <string name="iptv_recorder_series_new">"Tar opp nye episoder av «%1$s» på %2$s"</string>
     <string name="iptv_recorder_series_every">"Tar opp alle «%1$s» på %2$s"</string>
-    <string name="iptv_recorder_missed_off">"«%1$s» ble ikke tatt opp (boksen var av eller i dvale)"</string>
+    <string name="iptv_recorder_missed_off">"«%1$s» ble ikke tatt opp (enheten var av eller i dvale)"</string>
     <string name="iptv_recorder_missed">"«%1$s» ble ikke tatt opp"</string>
     <string name="iptv_recorder_lost_portal">"«%1$s» kunne ikke lagres: portalens identitet er endret"</string>
     <string name="iptv_recorder_lost_archive">"«%1$s» kunne ikke lagres: portalens arkiv-ID er ikke tilgjengelig"</string>
@@ -79,4 +79,6 @@
     <string name="iptv_problem_name_save_net">Navnet ble lagret i nettverksmappen, men kunne ikke oppdateres her. Åpne Opptak på nytt</string>
     <string name="iptv_drive_folder_save_downloads">Lagre nedlastinger her</string>
     <string name="iptv_drive_folder_pick_for_downloads">Velg en disk og mappe for nedlastinger.</string>
+    <string name="iptv_rec_schedule_save_failed">Kunne ikke lagre opptaksplanen. Sjekk lagringsplassen og prøv igjen.</string>
+    <string name="iptv_rec_schedule_saving">Lagrer opptaksplan…</string>
 </resources>

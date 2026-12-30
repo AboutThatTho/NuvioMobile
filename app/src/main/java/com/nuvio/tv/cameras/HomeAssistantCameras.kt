@@ -2,6 +2,7 @@ package com.nuvio.tv.cameras
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import com.nuvio.tv.core.network.SharedHttp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -17,7 +18,6 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.put
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.WebSocket
@@ -32,7 +32,7 @@ internal object HomeAssistantCameras {
     private const val STREAM_MS = 12_000L
     private val json = Json { ignoreUnknownKeys = true }
     private val client by lazy {
-        OkHttpClient.Builder().connectTimeout(6, TimeUnit.SECONDS).readTimeout(10, TimeUnit.SECONDS).build()
+        SharedHttp.builder().connectTimeout(6, TimeUnit.SECONDS).readTimeout(10, TimeUnit.SECONDS).build()
     }
 
     /** [address] as typed ("homeassistant.local:8123"), made whole; null when it is no address. */

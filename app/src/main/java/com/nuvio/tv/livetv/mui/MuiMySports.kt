@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.livetv.sports.displayStatus
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.aspectRatio
 import com.nuvio.tv.mobile.rememberIsMobileView
@@ -151,6 +152,7 @@ internal fun rememberSpotlightTable(
         val kept = vm.repo.standings.value[league.id]?.takeIf { it.hasRows() }
         produceState(SpotlightTableState(kept, kept == null && vm.repo.mayHaveTable(league)), vm) {
             if (vm.repo.mayHaveTable(league)) {
+                com.nuvio.tv.core.image.RemoteScroll.awaitIdle() // Not for every game passed on the way
                 value = SpotlightTableState(runCatching { vm.repo.standings(league.id) }.getOrNull()?.takeIf { it.hasRows() } ?: kept, false)
             }
         }.value
@@ -185,7 +187,7 @@ private fun SpotlightCard(
         Column(room, verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 val status = when (ev.state) {
-                    GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), ev.status).filter { !it.isNullOrBlank() }.joinToString(" · ")
+                    GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), displayStatus(ctx, ev, hideScores)).filter { !it.isNullOrBlank() }.joinToString(" · ")
                     // The day too, always: "Today 3:00 PM", "Sat 26 Dec 3:00 PM", "FT · Sat 19 Dec".
                     else -> whenLabel(ctx, ev, now, use24h, hideScores)
                 }
@@ -200,10 +202,12 @@ private fun SpotlightCard(
             } else if (two && ev.state == GameState.LIVE && ev.hasScore && !hideScores) MuiText("", size = 14) // The scorers' line, still being read
             else if (sides.size != 2 && !ev.subtitle.isNullOrBlank()) MuiText(ev.subtitle, size = 14, color = Color(0xFFCFD5DF), maxLines = 1)
             val mine = channels.sortedByDescending { it.score }
-            if (mine.isNotEmpty() && ev.state != GameState.POST) {
+            val where = if (mine.isNotEmpty() && ev.state != GameState.POST) {
                 val first = stringResource(R.string.msp_on_channel, shortChannelName(mine[0].channel.name))
-                MuiText(if (mine.size > 1) "$first · " + stringResource(R.string.iptv_sports_network_plus_more, mine.size - 1) else first, size = 14, color = Color(0xFFCFD5DF), maxLines = 1)
-            } else if (ev.broadcasts.isNotEmpty()) MuiText(ev.broadcasts.joinToString(" · "), size = 14, color = Color(0xFFCFD5DF), maxLines = 1)
+                if (mine.size > 1) "$first · " + stringResource(R.string.iptv_sports_network_plus_more, mine.size - 1) else first
+            } else ev.broadcasts.joinToString(" · ")
+            val line = listOf(rememberSpread(ev, hideScores)?.words(ctx, ev.state == GameState.POST), where).filter { !it.isNullOrBlank() }.joinToString(" · ")
+            if (line.isNotEmpty()) MuiText(line, size = 14, color = Color(0xFFCFD5DF), maxLines = 1)
         }
     }
     val card = modifier.clip(TopCard).sportsGradient(c1, c2).padding(horizontal = 24.dp, vertical = 14.dp)
@@ -306,7 +310,7 @@ internal fun MuiMyNowPlaying(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     MuiText(stringResource(R.string.msp_now_playing).uppercase(Locale.getDefault()), size = 12, strong = true, color = Color(0xFFCFD5DF))
                     val status = when (ev.state) {
-                        GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), ev.status).filter { !it.isNullOrBlank() }.joinToString(" · ")
+                        GameState.LIVE -> listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), displayStatus(ctx, ev, hideScores)).filter { !it.isNullOrBlank() }.joinToString(" · ")
                         GameState.PRE -> startLabel(ctx, ev, use24h)
                         else -> cornerStatus(ctx, ev, use24h, hideScores).uppercase(Locale.getDefault())
                     }
@@ -325,7 +329,7 @@ internal fun MuiMyNowPlaying(
                         MuiText(title, size = 19, strong = true, maxLines = 1)
                         if (channelName != null) {
                             val q = match?.quality
-                            MuiText(stringResource(R.string.msp_on_channel, shortChannelName(channelName)) + (q?.let { " · $it" } ?: ""), size = 13, color = Color(0xFFCFD5DF), maxLines = 1)
+                            MuiText(stringResource(R.string.msp_on_channel, shortChannelName(channelName)) + (q?.let { " · $it" } ?: "") + (rememberSpread(ev, hideScores)?.let { " · " + it.words(ctx, ev.state == GameState.POST) } ?: ""), size = 13, color = Color(0xFFCFD5DF), maxLines = 1)
                         }
                     }
                 }

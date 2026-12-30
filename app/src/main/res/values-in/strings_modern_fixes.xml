@@ -3,8 +3,7 @@
     <string name="sharing_f_live_group_icons">Ikon grup</string>
     <string name="mui_set_group_icons">Ikon grup</string>
     <string name="mui_set_group_icons_summary">Bendera atau ikon di depan setiap grup dalam tampilan baru.</string>
-    <string name="sharing_f_live_open_live_tv_tab">Tab saat TV Langsung dibuka</string>
-    <string name="mui_set_open_tab">Buka TV Langsung di tab</string>
+    <string name="mui_set_open_tab">Halaman awal</string>
     <string name="mui_set_open_tab_summary">Tab tempat tampilan baru dibuka: Panduan, daftar Saluran, atau yang terakhir Anda gunakan.</string>
     <string name="mui_set_open_tab_last">Terakhir digunakan</string>
     <string name="mui_groups">Grup</string>
@@ -14,7 +13,7 @@
     <string name="mui_disp_hint">Grup, saluran, panduan, dan tampilan</string>
     <string name="mui_disp_tab_groups">Grup &amp; saluran</string>
     <string name="mui_disp_tab_look">Tampilan &amp; filter</string>
-    <string name="mui_disp_open_group">Buka di grup</string>
+    <string name="mui_disp_open_group">Grup awal</string>
     <string name="mui_disp_group_list">Daftar grup</string>
     <string name="mui_disp_both_tabs">kedua tab</string>
     <string name="mui_disp_group_icons_note">Bendera dan ikon di kiri</string>

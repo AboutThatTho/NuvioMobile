@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Ред на възпроизвеждане"</string>
+    <string name="playback_order_short">"Ред"</string>
+    <string name="playback_order_setting_sub">"Гледайте сериал в друг ред на епизодите, например по DVD или по историята. Изберете го с бутона „Ред на възпроизвеждане“ на страницата на сериала, когато има повече от един."</string>
+    <string name="playback_order_original">"Оригинален ред"</string>
+    <string name="playback_order_air_date">"Дата на първо излъчване"</string>
+    <string name="playback_order_absolute">"Абсолютен ред"</string>
+    <string name="playback_order_dvd">"Ред по DVD"</string>
+    <string name="playback_order_digital">"Дигитален ред"</string>
+    <string name="playback_order_story">"Ред по историята"</string>
+    <string name="playback_order_production">"Ред по продукция"</string>
+    <string name="playback_order_tv">"Телевизионен ред"</string>
+    <string name="playback_order_original_note">"Обичайните сезони на сериала"</string>
+    <string name="playback_order_air_date_note">"Както са излъчени"</string>
+    <string name="playback_order_absolute_note">"Един дълъг списък, без сезони"</string>
+    <string name="playback_order_dvd_note">"Както на DVD дисковете"</string>
+    <string name="playback_order_digital_note">"Както в стрийминг услугите"</string>
+    <string name="playback_order_story_note">"Групирани по сюжетна линия"</string>
+    <string name="playback_order_production_note">"По реда на заснемане"</string>
+    <string name="playback_order_tv_note">"Както е излъчван по телевизията"</string>
+    <string name="playback_order_shuffle_note">"Епизоди в случаен ред"</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Reproducir primero desde On Demand"</string>
+    <string name="on_demand_first_sub">"Reproducir inicia la copia de tu proveedor si tiene el título, con tus otras fuentes como respaldo. Si la selección automática de fuente está en Manual, la cambia a Mejor calidad."</string>
+</resources>

@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.discover.ask
 
 import com.nuvio.tv.ui.components.NuvioSectionHeading
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.solidCardColor
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.components.pageBackground
@@ -153,7 +154,7 @@ fun AskScreen(
 
 @Composable
 internal fun pagePadding(): PaddingValues = PaddingValues(
-    horizontal = (com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 20.dp) - ASK_FOCUS_ROOM).coerceAtLeast(0.dp),
+    horizontal = (com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, com.nuvio.tv.mobile.PHONE_EDGE) - ASK_FOCUS_ROOM).coerceAtLeast(0.dp),
     vertical = (com.nuvio.tv.mobile.discoverEdgeTall() - ASK_FOCUS_ROOM).coerceAtLeast(0.dp)
 )
 
@@ -446,9 +447,10 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
             Spacer(Modifier.height(NuvioTheme.spacing.sm))
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val width = if (upright) MOBILE_CARD else (maxWidth - NuvioTheme.spacing.md * (ASK_STARTERS - 1)) / ASK_STARTERS
+                val scroll = rememberScrollState()
                 Row(
                     // clip-check: ok: its cards keep their size when highlighted
-                    modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = ASK_FOCUS_ROOM / 2),
+                    modifier = Modifier.rowEdgeFade(scroll).horizontalScroll(scroll).padding(vertical = ASK_FOCUS_ROOM / 2),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
                     asked.forEachIndexed { index, item ->
@@ -818,8 +820,9 @@ private fun ResultsContent(state: AskUiState, viewModel: AskViewModel, onOpenTit
                 )
             }
         }
+        val poster = com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle()
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(com.nuvio.tv.mobile.mobileDp(150.dp, 100.dp)),
+            columns = GridCells.Adaptive(com.nuvio.tv.mobile.mobileDp(if (com.nuvio.tv.ui.components.LocalLandscapePosterMode.current) poster.landscapeWidth else poster.width, 100.dp)),
             state = gridState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
             contentPadding = PaddingValues(vertical = NuvioTheme.spacing.md, horizontal = NuvioTheme.spacing.xs),
@@ -829,6 +832,7 @@ private fun ResultsContent(state: AskUiState, viewModel: AskViewModel, onOpenTit
             itemsIndexed(items, key = { _, item -> item.meta.id }) { index, item ->
                 GridContentCard(
                     item = item.meta,
+                    posterCardStyle = poster,
                     isWatched = item.watched,
                     focusRequester = if (index == focusedIndex) first else null,
                     showReleaseInfo = true,

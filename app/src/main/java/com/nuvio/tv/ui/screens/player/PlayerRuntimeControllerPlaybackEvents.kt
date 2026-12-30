@@ -8,6 +8,7 @@ import androidx.media3.exoplayer.SeekParameters
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.BitrateAwareLoadControl
+import com.nuvio.tv.data.local.AudioTranscodingMode
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.repository.SkipInterval
 import kotlinx.coroutines.delay
@@ -17,6 +18,7 @@ import kotlinx.coroutines.launch
 import com.nuvio.tv.data.local.resetAssSubtitleAppearance
 import com.nuvio.tv.data.local.resetSubtitleAppearance
 import com.nuvio.tv.data.local.setAudioAmplificationDb
+import com.nuvio.tv.data.local.setAudioTranscodingMode
 import com.nuvio.tv.data.local.setCenterMixLevelDb
 import com.nuvio.tv.data.local.setNightMode
 import com.nuvio.tv.data.local.setPersistAudioAmplification
@@ -45,7 +47,7 @@ internal fun PlayerRuntimeController.skipInterval(interval: SkipInterval): Boole
     if (interval.type == "post-credits") return false
     val duration = currentPlaybackDurationMs().takeIf { it > 0 } ?: Long.MAX_VALUE
     val postCredits = interval.followingPostCreditsScene(skipIntervals, currentPlaybackDurationMs())
-    val targetTime = postCredits?.startTime ?: interval.endTime
+    val targetTime = postCredits?.startTime ?: com.nuvio.tv.ui.screens.player.openings.OpeningSound.skippableEnd(interval)
     val seekMs = if (targetTime == Double.MAX_VALUE) {
         duration
     } else {
@@ -78,7 +80,7 @@ internal fun PlayerRuntimeController.resetPostPlayStateAfterPlaybackEnded() {
     val autoPlayEligible = streamAutoPlayNextEpisodeEnabledSetting &&
         state.nextEpisode?.hasAired == true &&
         nextEpisodeVideo != null
-    if (autoPlayEligible && (state.postPlayDismissedForCurrentEpisode || state.postPlayMode == null)) {
+    if (autoPlayEligible && (state.postPlayDismissedForCurrentEpisode || state.postPlayMode == null || isNextEpisodeButtonOnly(state))) {
         playNextEpisode()
         return
     }
@@ -248,8 +250,7 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                         bufferedPosition = bufferedPosition.coerceAtLeast(displayPosition),
                         // A recording still being made looks live to the player (and its
                         // length keeps growing), but it's a recording: skipping back and forward stay on.
-                        playerReportsLive = ((view.isPositionFromRequestedMedia() && isLive) || mpvDurationGrowth.grew) &&
-                            !com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType),
+                        playerReportsLive = ((view.isPositionFromRequestedMedia() && isLive) || mpvDurationGrowth.grew) && !isGrowingRecording,
                         isPlaying = playingForWatchClock
                     )
                     if (fromRequestedMedia && isOnDemandForDiagnostics()) {
@@ -346,8 +347,8 @@ internal fun PlayerRuntimeController.startProgressUpdates() {
                     bufferedPosition = player.bufferedPosition.coerceAtLeast(displayPosition),
                     // A recording still being made looks live to the player, but
                     // it's a recording: skipping back and forward stay on.
-                    playerReportsLive = player.isCurrentMediaItemLive &&
-                        !com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType),
+                    playerReportsLive = player.isCurrentMediaItemLive && !isGrowingRecording,
+                    liveEdgeMs = player.liveEdgeMs(),
                     isPlaying = player.isPlaying
                 )
                 if (hasRenderedFirstFrame && player.playbackState == Player.STATE_READY) {
@@ -642,18 +643,18 @@ fun PlayerRuntimeController.onEvent(
             if (showPlaybackControls) showControlsTemporarily()
         }
         PlayerEvent.OnSeekForward -> {
-            if (_playbackTimeline.value.isLive) return
+            if (liveBlocksSeek()) return
             onEvent(PlayerEvent.OnSeekBy(deltaMs = PlayerScrubRates.STEP_SHORT_MS))
         }
         PlayerEvent.OnSeekBackward -> {
-            if (_playbackTimeline.value.isLive) return
+            if (liveBlocksSeek()) return
             onEvent(PlayerEvent.OnSeekBy(deltaMs = -PlayerScrubRates.STEP_SHORT_MS))
         }
         is PlayerEvent.OnSeekBy -> {
-            if (_playbackTimeline.value.isLive) return
+            if (liveBlocksSeek()) return
             pendingPreviewSeekPosition = null
             val current = currentPlaybackPositionMs() ?: 0L
-            val maxDuration = currentPlaybackDurationMs().takeIf { it >= 0 } ?: Long.MAX_VALUE
+            val maxDuration = furthestSeekMs()
             val requested = (current + event.deltaMs)
                 .coerceAtLeast(0L)
                 .coerceAtMost(maxDuration)
@@ -674,14 +675,8 @@ fun PlayerRuntimeController.onEvent(
             }
         }
         is PlayerEvent.OnPreviewSeekBy -> {
-            if (_playbackTimeline.value.isLive && !isYouTubeLive) return
-            // A live window can report no duration; leave the upper bound to the player, which
-            // clamps to the live edge, instead of clamping every step to zero.
-            val maxDuration = if (_playbackTimeline.value.isLive) {
-                currentPlaybackDurationMs().takeIf { it > 0 } ?: Long.MAX_VALUE
-            } else {
-                currentPlaybackDurationMs().takeIf { it >= 0 } ?: Long.MAX_VALUE
-            }
+            if (liveBlocksSeek()) return
+            val maxDuration = furthestSeekMs()
             val basePosition = pendingPreviewSeekPosition ?: currentPlaybackPositionMs()?.coerceAtLeast(0L) ?: 0L
             val target = (basePosition + event.deltaMs)
                 .coerceAtLeast(0L)
@@ -716,8 +711,9 @@ fun PlayerRuntimeController.onEvent(
                 }
             }
         }
+        PlayerEvent.OnGoLive -> goLive()
         is PlayerEvent.OnSeekTo -> {
-            if (_playbackTimeline.value.isLive && !isYouTubeLive) return
+            if (liveBlocksSeek()) return
             pendingPreviewSeekPosition = null
             val target = if (isPartyControlLocked) ownSeekTarget(event.position) ?: return else event.position
             seekPlaybackTo(target, SeekParameters.CLOSEST_SYNC)
@@ -799,6 +795,22 @@ fun PlayerRuntimeController.onEvent(
                 playerSettingsDataStore.setNightMode(event.mode)
             }
         }
+        is PlayerEvent.OnSetAudioTranscodingMode -> {
+            val updatedSettings = currentPlayerSettingsForReport.copy(
+                audioTranscodingMode = event.mode,
+                forceOpticalPassthrough = event.mode == AudioTranscodingMode.AC3
+            )
+            currentPlayerSettingsForReport = updatedSettings
+            _uiState.update { it.copy(audioTranscodingMode = event.mode) }
+            // Saved first: a player that is built again reads it from there. Then a moment, as each press of the button
+            // is the next choice and could start the video again.
+            audioTranscodingModeJob?.cancel()
+            audioTranscodingModeJob = scope.launch {
+                playerSettingsDataStore.setAudioTranscodingMode(event.mode)
+                delay(700)
+                applyAudioTranscodingModeInPlace(currentPlayerSettingsForReport)
+            }
+        }
         is PlayerEvent.OnSetCenterMixLevelDb -> {
             val clampedDb = event.db.coerceIn(CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB)
             applyCenterMixLevel(clampedDb)
@@ -831,6 +843,7 @@ fun PlayerRuntimeController.onEvent(
                 message = "selectedSubtitleIndex=${_uiState.value.selectedSubtitleTrackIndex}"
             )
             disableSubtitlesByUser()
+            rememberSecondSubtitleOff(true)
             stopSecondAddonSubtitle()
             _uiState.update {
                 it.copy(
@@ -882,13 +895,7 @@ fun PlayerRuntimeController.onEvent(
                     showSubtitleDelayOverlay = false
                 )
             }
-            contentId?.takeIf { it.isNotBlank() }?.let { id ->
-                scope.launch { trackPreferenceDataStore.savePlaybackSpeed(id, event.speed) }
-            }
-            // The next YouTube video starts at the speed you last picked.
-            if (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId)) {
-                com.nuvio.tv.youtube.YouTubeSettings.setPlaybackSpeed(context, event.speed)
-            }
+            scope.launch { rememberSpeed(event.speed) }
             publishPartyPlayback(rate = event.speed)
         }
         PlayerEvent.OnToggleControls -> {
@@ -910,23 +917,18 @@ fun PlayerRuntimeController.onEvent(
                 scheduleHideControls()
             }
         }
-        // The video's page (actions, recommendations, comments, playlists).
-        PlayerEvent.OnShowYouTubeRecommendations,
+        // The video's panels (comments, description, playlists).
         PlayerEvent.OnShowYouTubeComments,
         PlayerEvent.OnShowYouTubeDescription,
         PlayerEvent.OnShowYouTubePlaylists -> {
-            val recommendations = YouTubePageScrollUi.ENABLED &&
-                event is PlayerEvent.OnShowYouTubeRecommendations
             val comments = event is PlayerEvent.OnShowYouTubeComments
             val playlists = event is PlayerEvent.OnShowYouTubePlaylists
             _uiState.update {
                 it.copy(
                     showYouTubePanel = true,
-                    youTubePanelStartWithRecommendations = recommendations,
                     youTubePanelStartWithComments = comments,
                     youTubePanelStartWithPlaylists = playlists,
                     youTubePanelStartWithDescription = event is PlayerEvent.OnShowYouTubeDescription,
-                    youTubeScrollFraction = if (recommendations) 1f else 0f,
                     showAudioOverlay = false,
                     showSubtitleOverlay = false,
                     showSubtitleStylePanel = false,
@@ -935,11 +937,6 @@ fun PlayerRuntimeController.onEvent(
                     showSubtitleDelayOverlay = false,
                     showControls = true
                 )
-            }
-        }
-        is PlayerEvent.OnSetYouTubeScrollFraction -> {
-            _uiState.update {
-                it.copy(youTubeScrollFraction = if (YouTubePageScrollUi.ENABLED) event.fraction.coerceIn(0f, 1f) else 0f)
             }
         }
         PlayerEvent.OnShowAudioOverlay -> {

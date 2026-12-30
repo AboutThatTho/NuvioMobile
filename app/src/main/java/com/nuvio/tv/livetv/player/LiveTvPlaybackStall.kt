@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.player
 
 import androidx.media3.common.Player
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.livetv.player.LiveTvPlaybackController.Companion.STEADY_MS
 import com.nuvio.tv.livetv.stalker.StalkerPlayback
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -10,6 +11,7 @@ internal fun LiveTvPlaybackController.startStallWatch() {
     lastProgressAt = android.os.SystemClock.elapsedRealtime()
     lastPosition = -1L
     lastBuffered = -1L
+    steadySince = 0L
     if (stallJob?.isActive == true) return
     stallJob = scope.launch {
         while (true) {
@@ -18,6 +20,9 @@ internal fun LiveTvPlaybackController.startStallWatch() {
         }
     }
 }
+/** The channel has played without a stop for long enough to count as working ([steadySince]). */
+internal fun LiveTvPlaybackController.playedSteadily(now: Long): Boolean =
+    steadySince != 0L && now - steadySince >= STEADY_MS
 /** Catch-up moved on to the next show: update the title shown. */
 fun LiveTvPlaybackController.setCatchupTitle(title: String) {
     if (_state.value.catchupTitle != null) _state.value = _state.value.copy(catchupTitle = title)
@@ -35,7 +40,7 @@ internal fun LiveTvPlaybackController.disconnectForBackground() {
     val p = _player ?: return
     val ch = currentChannel ?: return
     // A recording on this device: nothing to let go of.
-    if (_recordingPlayback.value != null) return
+    if (_recordingPlayback.value != null || savedRecordingId != null) return
     if (resumeAfterBackground != null) return
     val wasPlaying = pausedForBackground
     val url = currentUrl
@@ -43,6 +48,7 @@ internal fun LiveTvPlaybackController.disconnectForBackground() {
     val start = archiveStartWallMs
     val pos = p.currentPosition
     val clip = playingClip()
+    val addon = activeAddonChannel?.takeIf { it.key == ch.key && title == null }
     val stoppedVideoMime = p.videoFormat?.sampleMimeType
     resumeAfterBackground = {
         if (decoderFallback.retryAfterBackgroundStop(ch.key, stoppedVideoMime)) {
@@ -58,7 +64,11 @@ internal fun LiveTvPlaybackController.disconnectForBackground() {
             }
         } else {
             currentUrl = null
-            play(ch, overrideUrl = url.takeIf { it != ch.url })
+            if (addon != null) {
+                // Its link may have expired while you were away: ask the add-on again.
+                com.nuvio.tv.livetv.data.AddonChannels.forget(addon)
+                play(addon)
+            } else play(ch, overrideUrl = url.takeIf { it != ch.url })
             // A replay or highlight: back where it was, and still paused if it was.
             if (clip) {
                 if (!wasPlaying) _player?.playWhenReady = false

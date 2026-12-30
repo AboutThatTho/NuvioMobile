@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Play From On Demand First"</string>
+    <string name="on_demand_first_sub">"Play starts your provider\'s copy when it has the title, with your other sources as backup. If Auto Stream Selection is on Manual, this sets it to Best quality."</string>
+</resources>

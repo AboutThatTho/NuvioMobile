@@ -153,6 +153,47 @@ class IconPackManagerTest {
     }
 
     @Test
+    fun `an app with a package the pack does not know is matched on its own name`() {
+        val xml = """<resources><item name="Some TV" drawable="some_tv" /><item package="com.app" name="Disney+" drawable="app" /><item package="a.k" name="Kids" drawable="kids" /><item package="a.t" name="Kids TV" drawable="kids_tv" /></resources>"""
+        val packContext = mockk<Context>(relaxed = true)
+        val assetManager = mockk<AssetManager>(relaxed = true)
+        every { context.createPackageContext("com.test.iconpack", Context.CONTEXT_IGNORE_SECURITY) } returns packContext
+        every { packContext.assets } returns assetManager
+        every { assetManager.open("appfilter.xml") } answers { ByteArrayInputStream(xml.toByteArray()) }
+        val names = mapOf("tv.some" to "Some TV", "tv.other" to "Some TV Plus", "com.app" to "Some TV",
+            "tv.longer" to "Some for Android TV", "other.store" to "Disney Plus", "x.kidstv" to "Kids TV", "x.kids" to "Kids App")
+        names.forEach { (pkg, label) ->
+            val info = android.content.pm.ApplicationInfo().apply { packageName = pkg }
+            every { packageManager.getApplicationInfo(pkg, 0) } returns info
+            every { packageManager.getApplicationLabel(info) } returns label
+        }
+
+        assertEquals("some_tv", iconPackManager.drawableForApp("tv.some", null, "com.test.iconpack"))
+        assertNull(iconPackManager.drawableForApp("tv.other", null, "com.test.iconpack"))
+        assertEquals("some_tv", iconPackManager.drawableForApp("tv.longer", null, "com.test.iconpack"))
+        assertEquals("app", iconPackManager.drawableForApp("other.store", null, "com.test.iconpack"))
+        assertEquals("kids_tv", iconPackManager.drawableForApp("x.kidstv", null, "com.test.iconpack"))
+        assertNull("could be either", iconPackManager.drawableForApp("x.kids", null, "com.test.iconpack"))
+        assertEquals("the package goes first", "app", iconPackManager.drawableForApp("com.app", null, "com.test.iconpack"))
+    }
+
+    @Test
+    fun `one pick gives each place its own picture, and other packs keep their only one`() = runBlocking {
+        val own = IconPackManager.DEFAULT_PACK
+        val spyManager = io.mockk.spyk(iconPackManager)
+        val pictures = listOf("netflix", "netflix_icon", "netflix_menu").associateWith { mockk<androidx.compose.ui.graphics.ImageBitmap>() }
+        every { spyManager.loadDrawableFromPack(any(), any()) } answers { pictures[secondArg()] }
+
+        for (picked in pictures.keys) {
+            assertEquals(pictures["netflix"], spyManager.loadSpecificIcon(own, picked))
+            assertEquals(pictures["netflix_icon"], spyManager.loadSpecificIcon(own, picked, PackPicture.ICON))
+            assertEquals(pictures["netflix_menu"], spyManager.loadMenuGlyph(own, picked))
+        }
+        assertEquals(pictures["netflix_icon"], spyManager.loadSpecificIcon("other", "netflix_icon"))
+        assertNull(spyManager.loadMenuGlyph("other", "netflix"))
+    }
+
+    @Test
     fun `loadDrawableFromPack returns null when resource is missing`() {
         val res = mockk<Resources>(relaxed = true)
         every { packageManager.getResourcesForApplication("com.test.iconpack") } returns res

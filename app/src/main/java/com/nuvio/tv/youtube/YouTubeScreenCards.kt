@@ -61,7 +61,7 @@ import kotlinx.coroutines.delay
 import coil3.compose.AsyncImage
 
 /** Separators YouTube puts between the parts of a card's second line. */
-private val YOUTUBE_INFO_SEPARATOR = Regex("\\s+[.·•|]\\s+|\\s*[•·|]\\s*|\\n")
+private val YOUTUBE_INFO_SEPARATOR = Regex("\\s+[.·•|]\\s+|\\s*[•·|]\\s*|\\n|\\s+\\u00A0\\s+")
 
 /** Bidi and zero-width marks the engine wraps around these parts; they stop "@" checks matching. */
 private val YOUTUBE_INVISIBLE = Regex("[\\u200B-\\u200F\\u202A-\\u202E\\u2066-\\u2069\\u061C\\uFEFF]")
@@ -138,12 +138,6 @@ internal fun ItemCard(
         }
     }
     val context = androidx.compose.ui.platform.LocalContext.current
-    // Where this device last left the video; the account's figure only when this device hasn't played it.
-    // Read again whenever a place is saved, so the bar moves after watching without reloading the page.
-    val progressChanges by YouTubeProgress.changes.collectAsState()
-    val watched = remember(item.videoId, item.percentWatched, progressChanges) {
-        YouTubeProgress.localPercentOrNull(context, item.videoId) ?: item.percentWatched
-    }
     // YouTube's look (owner, Dec 20): only the thumbnail is highlighted, with Nuvio's ring and a lift as on Home's
     // cards; the title and info stay on the page under it. Always padded, so nothing moves on focus.
     val thumbShape = com.nuvio.tv.ui.components.pageCardShape(NuvioTheme.radii.lg)
@@ -220,42 +214,7 @@ internal fun ItemCard(
             if (focused && !opened && !sidebarExpanded && item.kind == YtKind.VIDEO && previews) {
                 YouTubeThumbnailPreview(item, viewModel)
             }
-            // Started and not finished: how far you got, the same bar as Home's Continue Watching tiles (theme
-            // colour, 3 dp, rounded, inset from the edges) instead of YouTube's red strip on the bottom edge.
-            if (watched in 1..94 && item.kind == YtKind.VIDEO && !item.isLive) {
-                Box(
-                    Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(horizontal = 10.dp, vertical = NuvioTheme.spacing.xs)
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(1.5.dp))
-                        .height(3.dp)
-                        .background(NuTubeColors.Shade.copy(alpha = 0.3f))
-                ) {
-                    Box(
-                        Modifier.fillMaxWidth(watched / 100f).clip(RoundedCornerShape(1.5.dp)).height(3.dp)
-                            .background(NuvioTheme.colors.Secondary)
-                    )
-                }
-            }
-            val badge = when {
-                item.isLive -> stringResource(R.string.nutube_live_badge)
-                isChannel -> null
-                item.kind == YtKind.PLAYLIST -> stringResource(R.string.nutube_playlist_tag)
-                else -> item.badge
-            }
-            if (!badge.isNullOrBlank()) {
-                Text(
-                    badge,
-                    color = NuTubeColors.OnImage,
-                    style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(6.dp)
-                        .background(if (item.isLive) YtRed else NuTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(NuvioTheme.radii.xs))
-                        .padding(horizontal = 6.dp, vertical = 2.dp)
-                )
-            }
+            CardMarks(item)
         }
         }
         val textAlign = if (isChannel) androidx.compose.ui.text.style.TextAlign.Center else null
@@ -274,6 +233,54 @@ internal fun ItemCard(
                 CardLine(info.getOrNull(line).orEmpty(), androidx.tv.material3.MaterialTheme.typography.labelMedium, NuvioTheme.extendedColors.textSecondary, false, textAlign)
             }
         }
+    }
+}
+
+/** On a card's picture: how far you got, and its length (or LIVE, or that it's a playlist) in the corner. */
+@Composable
+internal fun BoxScope.CardMarks(item: YtItem) {
+    val context = LocalContext.current
+    // Where this device last left the video; the account's figure only when this device hasn't played it.
+    // Read again whenever a place is saved, so the bar moves after watching without reloading the page.
+    val progressChanges by YouTubeProgress.changes.collectAsState()
+    val watched = remember(item.videoId, item.percentWatched, progressChanges) {
+        YouTubeProgress.localPercentOrNull(context, item.videoId) ?: item.percentWatched
+    }
+    // Started and not finished: how far you got, the same bar as Home's Continue Watching tiles (theme
+    // colour, 3 dp, rounded, inset from the edges) instead of YouTube's red strip on the bottom edge.
+    if (watched in 1..94 && item.kind == YtKind.VIDEO && !item.isLive) {
+        Box(
+            Modifier
+                .align(Alignment.BottomStart)
+                .padding(horizontal = 10.dp, vertical = NuvioTheme.spacing.xs)
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(1.5.dp))
+                .height(3.dp)
+                .background(NuTubeColors.Shade.copy(alpha = 0.3f))
+        ) {
+            Box(
+                Modifier.fillMaxWidth(watched / 100f).clip(RoundedCornerShape(1.5.dp)).height(3.dp)
+                    .background(NuvioTheme.colors.Secondary)
+            )
+        }
+    }
+    val badge = when {
+        item.isLive -> stringResource(R.string.nutube_live_badge)
+        item.kind == YtKind.CHANNEL -> null
+        item.kind == YtKind.PLAYLIST -> stringResource(R.string.nutube_playlist_tag)
+        else -> item.badge
+    }
+    if (!badge.isNullOrBlank()) {
+        Text(
+            badge,
+            color = NuTubeColors.OnImage,
+            style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(6.dp)
+                .background(if (item.isLive) YtRed else NuTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(NuvioTheme.radii.xs))
+                .padding(horizontal = 6.dp, vertical = 2.dp)
+        )
     }
 }
 
@@ -309,6 +316,9 @@ internal fun shortPostTime(text: String): String = POST_TIME.replace(text) { m -
     m.groupValues[1] + unit + " ago"
 }
 
+/** All of a part is a post time ("1 day ago", "12d ago"): a channel's own page leaves its name out of the line. */
+private val AGO = Regex("\\d+\\s*\\p{L}+\\s+ago", RegexOption.IGNORE_CASE)
+
 private val POST_TIME = Regex("(\\d+)\\s+(second|minute|hour|day|week|month|year)s?\\s+ago", RegexOption.IGNORE_CASE)
 
 /**
@@ -316,12 +326,12 @@ private val POST_TIME = Regex("(\\d+)\\s+(second|minute|hour|day|week|month|year
  * "channel . @handle . channel . views" string in one field and add invisible bidi marks around
  * the parts, so both fields are cleaned and split together.
  */
-private fun cardInfoLines(item: YtItem): Pair<String?, String> {
+internal fun cardInfoLines(item: YtItem): Pair<String?, String> {
     val infoSegments = buildList {
         item.author?.let { addAll(youtubeInfoSegments(it)) }
         item.meta?.let { addAll(youtubeInfoSegments(it)) }
     }
-    val channel = infoSegments.firstOrNull { !it.startsWith("@") && !looksLikeYouTubeCount(it) }
+    val channel = infoSegments.firstOrNull { !it.startsWith("@") && !looksLikeYouTubeCount(it) && !AGO.matches(it) }
     val channelKey = channel?.let(::youtubeInfoKey)
     val details = infoSegments
         .filter { !it.startsWith("@") }

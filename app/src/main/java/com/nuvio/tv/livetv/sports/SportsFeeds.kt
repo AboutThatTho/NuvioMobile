@@ -122,6 +122,17 @@ internal class SportsFeeds(
         return JSONObject(get("$ESPN${league.espnPath}/summary?event=$espnId"))
     }
 
+    /** What the bookmakers gave for a game, before it and at its start; null when ESPN has nothing on it. */
+    fun gameOdds(league: League, espnId: String): JSONObject? {
+        val path = league.espnPath?.takeIf { league.kind == LeagueKind.TEAMS && !OtherFeeds.handles(it) } ?: return null
+        val address = "$ESPN_CORE${path.substringBefore('/')}/leagues/${path.substringAfter('/')}/events/$espnId/competitions/$espnId/odds"
+        return try {
+            JSONObject(get(address))
+        } catch (e: java.io.IOException) {
+            if (e.message?.startsWith("HTTP 404") == true) null else throw e
+        }
+    }
+
     /** A league table (ESPN's standings address, see [Standings.espnUrl]). */
     fun standingsRaw(url: String): String {
         // HockeyTech and Minor League Baseball: their own tables, in ESPN's shape.
@@ -391,6 +402,7 @@ internal class SportsFeeds(
     }.getOrNull()
 
     companion object {
+        private const val ESPN_CORE = "https://sports.core.api.espn.com/v2/sports/"
         internal const val ESPN = "https://site.api.espn.com/apis/site/v2/sports/"
         /** Nuvio One's public sports files: nuvio-data's are only served to builds with NPI's app key. */
         const val DATA_URL = "https://raw.githubusercontent.com/zoga2o3-ops/nuvioone-sports-data/data/"

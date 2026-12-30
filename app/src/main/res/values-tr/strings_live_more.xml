@@ -21,5 +21,5 @@
     <string name="live_showing_it">YAYINLIYOR</string>
     <string name="live_maybe_showing">BELKİ</string>
     <string name="live_youtube_short">YouTube Short</string>
-    <string name="music_source_no_picker">Bu TV\'de sistem dosya seçicisi yok. Bu TV\'de seçeneğini deneyin.</string>
+    <string name="music_source_no_picker">Bu cihazda sistem dosya seçicisi yok. Bu cihazda seçeneğini deneyin.</string>
 </resources>

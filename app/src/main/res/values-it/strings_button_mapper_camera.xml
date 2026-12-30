@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">Mostra o nascondi la telecamera</string>
+    <string name="button_mapper_camera_subtitle">Apre la telecamera in una piccola finestra e la chiude alla pressione successiva</string>
+    <string name="button_mapper_camera_none">Aggiungi prima una telecamera: Impostazioni rapide, poi Telecamere.</string>
+</resources>

@@ -355,6 +355,16 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         return (seconds * 1000.0).roundToLong().coerceAtLeast(0L)
     }
 
+    /** Frames the screen or the decoder had no time for, in this video; null when mpv doesn't say. */
+    fun droppedFrames(): Int? {
+        if (!initialized) return null
+        val counts = listOfNotNull(
+            runCatching { mpv.getPropertyInt("frame-drop-count") }.getOrNull(),
+            runCatching { mpv.getPropertyInt("decoder-frame-drop-count") }.getOrNull()
+        )
+        return if (counts.isEmpty()) null else counts.sum()
+    }
+
     /** Live HLS/DASH in mpv is typically reported as not seekable. VOD HLS is seekable. */
     fun isLiveStreamNow(): Boolean {
         if (!initialized) return false
@@ -890,6 +900,13 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
             val codec = mpv.getPropertyString("track-list/$i/codec")
                 ?.trim()
                 ?.takeIf { it.isNotBlank() }
+            val codecProfile = if (type == "audio") {
+                mpv.getPropertyString("track-list/$i/codec-profile")
+                    ?.trim()
+                    ?.takeIf { it.isNotBlank() }
+            } else {
+                null
+            }
             val external = mpv.getPropertyBoolean("track-list/$i/external") == true
 
             tracks += if (type == "audio") {
@@ -899,6 +916,7 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
                     name = title ?: language ?: context.getString(com.nuvio.tv.R.string.player_track_audio_fallback, id),
                     language = language,
                     codec = codec,
+                    codecProfile = codecProfile,
                     channelCount = mpv.getPropertyInt("track-list/$i/demux-channel-count")
                         ?: mpv.getPropertyInt("track-list/$i/audio-channels")
                         ?: mpv.getPropertyInt("track-list/$i/channels"),
@@ -1139,7 +1157,8 @@ data class MpvTrack(
     val channelCount: Int?,
     val isSelected: Boolean,
     val isForced: Boolean,
-    val isExternal: Boolean
+    val isExternal: Boolean,
+    val codecProfile: String? = null
 )
 
 /**

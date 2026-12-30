@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="own_backups_title">Saluran Cadangan</string>
+    <string name="own_backups_hint">Tambahkan sendiri, atau hapus kecocokan yang salah</string>
+    <string name="own_backups_add">Tambah Saluran Cadangan</string>
+    <string name="own_backups_added">Ditambahkan oleh Anda</string>
+    <string name="own_backups_automatic">Ditemukan dari Nama</string>
+    <string name="own_backups_not_same">Bukan Saluran yang Sama</string>
+    <string name="own_backups_remove">Pilih untuk menghapusnya</string>
+    <string name="own_backups_wrong">Pilih jika bukan saluran yang sama</string>
+    <string name="own_backups_restore">Pilih untuk memakainya lagi</string>
+    <string name="own_backups_search_hint">Nama saluran, grup, atau playlist</string>
+    <string name="own_backups_looking">Mencari nama yang paling mirip…</string>
+    <string name="own_backups_none">Saluran tidak ditemukan</string>
+</resources>

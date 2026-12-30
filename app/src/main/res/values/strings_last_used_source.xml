@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pill beside the source a film or episode last played from, in its list of sources -->
+    <string name="stream_last_used">Last Used</string>
+</resources>

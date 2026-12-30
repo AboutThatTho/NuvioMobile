@@ -19,7 +19,7 @@ class MenuIcon(val bitmap: Bitmap, val glyph: Boolean)
 /**
  * Side-menu icons for apps, made to sit with the menu's own icons: the logo alone (no tile or background),
  * transparent, trimmed and sized like a page icon. An icon the user chose in Apps (pack or picked image) is used
- * like the plain icon (3.). Otherwise, best first:
+ * like the plain icon (3.), unless the pack has a side menu picture of its own ([glyph]). Otherwise, best first:
  *  1. the adaptive icon's monochrome layer (Android 13+), one colour;
  *  2. the adaptive icon's foreground layer (the logo without its background), shown grey;
  *  3. the plain icon with a plain-coloured tile behind the logo cut away, shown grey.
@@ -50,6 +50,9 @@ object MenuIcons {
         }
         return shape(cutTile(render(icon, 192)))?.let { MenuIcon(it, false) }
     }
+
+    /** A one-colour picture from an icon pack, made for the side menu. */
+    fun glyph(src: Bitmap): MenuIcon? = shape(src)?.let { MenuIcon(it, true) }
 
     /** [src] scaled to fit a [px] square, centred (icon pack icons and picked images come in any size). */
     private fun fit(src: Bitmap, px: Int): Bitmap {

@@ -10,4 +10,6 @@
     <plurals name="music_dl_songs">
         <item quantity="other">%d bài hát</item>
     </plurals>
+    <string name="music_dl_on_this_device">Trên thiết bị này</string>
+    <string name="music_dl_local_subtitle_device">Bài hát bạn đã tải và nhạc trên thiết bị này</string>
 </resources>

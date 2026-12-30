@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Odaberi datoteku</string>
     <string name="my_themes_web_wrong">To nije datoteka teme.</string>
     <string name="my_themes_web_make">Izradite svoju</string>
-    <string name="my_themes_web_make_about">TV se mijenja kad pritisnete Dodaj. Pritisnite ponovno pod istim nazivom da je još mijenjate.</string>
+    <string name="my_themes_web_make_about">TV prikazuje svaku promjenu čim je napravite. Pritisnite Dodaj da zadržite temu. Pritisnite ponovno pod istim nazivom da je još mijenjate.</string>
     <string name="my_themes_web_start">Počni od</string>
     <string name="my_themes_web_name">Naziv teme</string>
     <string name="my_themes_web_maker">Autor</string>

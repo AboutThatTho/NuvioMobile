@@ -68,11 +68,17 @@ import com.nuvio.tv.core.discover.DiscoverMixRecipe
 import com.nuvio.tv.core.discover.DiscoverReadyMixBuilder
 import com.nuvio.tv.core.discover.DiscoverWidened
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.mobile.BACK_IN_LINE
+import com.nuvio.tv.mobile.LocalBackInTopLine
+import com.nuvio.tv.mobile.MOBILE_BACK_ROW
+import com.nuvio.tv.mobile.MobileInnerPage
 import com.nuvio.tv.mobile.MobileTwoLines
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.mobile.rememberIsCompact
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.youtube.tabStripEdgeFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -91,7 +97,8 @@ private const val SETTLE_MS = 500L
 private const val LINE_PREFIX = "own_"
 private const val FOCUS_MIX_IT = "own_mix_it"
 private val LABEL_MAX_WIDTH = 180.dp
-private val POSTER_HEIGHT = 186.dp
+internal val POSTER_HEIGHT = 186.dp
+private val POSTER_HEIGHT_TABLET = 260.dp
 
 data class DiscoverMixOwnState(
     val recipe: DiscoverMixRecipe = DiscoverMixRecipe(),
@@ -174,7 +181,7 @@ class DiscoverMixOwnViewModel @Inject constructor(
 internal fun discoverFamilyRecipe(recipe: DiscoverMixRecipe): DiscoverMixRecipe =
     recipe.copy(family = true, feel = if (recipe.feel in DISCOVER_NOT_FAMILY_FEELS) DiscoverMixFeel.ANY else recipe.feel)
 
-private data class OwnLine(val key: String, val label: Int, val options: List<Pair<String, Int>>, val chosen: String, val apply: (DiscoverMixRecipe, String) -> DiscoverMixRecipe)
+internal class OwnLine(val key: String, val label: Int, val options: List<Pair<String, Int>>, val chosen: String, val apply: (DiscoverMixRecipe, String) -> DiscoverMixRecipe)
 
 private fun ownLines(recipe: DiscoverMixRecipe): List<OwnLine> = listOf(
     OwnLine("decade", R.string.discover_premix_own_decade, DiscoverMixDecade.entries.map { it.code to it.labelRes }, recipe.decade.code) { r, c ->
@@ -245,15 +252,30 @@ fun DiscoverMixOwnScreen(
     fun requester(key: String) = requesters.getOrPut(key) { FocusRequester() }
     BackHandler { onBack() }
     LaunchedEffect(Unit) { viewModel.made.collect { onMade(it) } }
-    LaunchedEffect(Unit) { requester(LINE_PREFIX + "decade_" + state.recipe.decade.code).requestFocusAfterFrames() }
+    val upright = rememberIsMobileView()
+    // Sideways the Back button stands beside the title rather than in a line of its own above it.
+    MobileInnerPage(beside = !upright)
+    LaunchedEffect(Unit) { if (!upright) requester(LINE_PREFIX + "decade_" + state.recipe.decade.code).requestFocusAfterFrames() }
 
     val recipe = state.recipe
     val picks = state.preview?.picks.orEmpty().take(DISCOVER_READY_SHOWS)
     val name = ownMixName(recipe)
     val lines = ownLines(recipe)
+    if (upright) {
+        PhoneMixOwn(
+            lines, picks, ownNote(state), canCreate = picks.isNotEmpty() && !state.making,
+            onChoose = { line, code -> viewModel.change { line.apply(it, code) } }, onCreate = { viewModel.mixIt(name) },
+            onStartOver = viewModel::startOver.takeIf { recipe != DiscoverMixRecipe(family = recipe.family) }
+        )
+        return
+    }
     val labelStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
     val labelWidth = ownLabelWidth(lines.map { stringResource(it.label) }, labelStyle)
     val scrolls = rememberIsCompact()
+    val backInLine = LocalBackInTopLine.current
+    val edge = com.nuvio.tv.mobile.discoverEdge()
+    // A tablet is taller than a TV: the choices stand freer there and the posters grow.
+    val tablet = !scrolls && rememberIsPhoneDevice()
     Box(Modifier.fillMaxSize().pageBackground()) {
         DiscoverBackdrop(picks.firstNotNullOfOrNull { it.backdrop }, wide = true)
         Column(
@@ -261,14 +283,17 @@ fun DiscoverMixOwnScreen(
                 .fillMaxSize()
                 .mobilePageScroll()
                 .padding(
-                    start = com.nuvio.tv.mobile.discoverEdge() - DiscoverFocusRoom,
-                    end = com.nuvio.tv.mobile.discoverEdge() - DiscoverEndRoom,
-                    top = NuvioTheme.spacing.lg,
+                    start = edge - DiscoverFocusRoom,
+                    end = edge - DiscoverEndRoom,
+                    top = if (backInLine) NuvioTheme.spacing.sm else NuvioTheme.spacing.lg,
                     bottom = NuvioTheme.spacing.lg
                 )
         ) {
-            NuvioPageTop(stringResource(R.string.discover_premix_own), Modifier.padding(DiscoverRowRoom))
-            Spacer(Modifier.height(NuvioTheme.spacing.xl))
+            Box(
+                (if (backInLine) Modifier.heightIn(min = MOBILE_BACK_ROW).padding(start = (BACK_IN_LINE - edge).coerceAtLeast(0.dp)) else Modifier).padding(DiscoverRowRoom),
+                contentAlignment = Alignment.CenterStart
+            ) { NuvioPageTop(stringResource(R.string.discover_premix_own)) }
+            Spacer(Modifier.height(if (tablet) NuvioTheme.spacing.xxl else NuvioTheme.spacing.xl))
             lines.forEach { line ->
                 MobileTwoLines(Modifier, 0.dp, start = {
                     Text(
@@ -289,11 +314,11 @@ fun DiscoverMixOwnScreen(
                         onFocused = { item -> viewModel.change { line.apply(it, item.key.removePrefix(LINE_PREFIX + line.key + "_")) } },
                         onClick = { },
                         whole = true,
-                        room = NuvioTheme.spacing.xs
+                        room = if (tablet || scrolls) NuvioTheme.spacing.sm else NuvioTheme.spacing.xs
                     )
                 })
             }
-            Spacer(Modifier.height(NuvioTheme.spacing.xs))
+            Spacer(Modifier.height(if (tablet) NuvioTheme.spacing.lg else NuvioTheme.spacing.xs))
             Row(
                 modifier = Modifier.fillMaxWidth().padding(DiscoverRowRoom),
                 verticalAlignment = Alignment.CenterVertically,
@@ -320,13 +345,13 @@ fun DiscoverMixOwnScreen(
                     Text(note, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 }
             }
-            Spacer(Modifier.height(NuvioTheme.spacing.md))
+            Spacer(Modifier.height(if (tablet) NuvioTheme.spacing.xl else NuvioTheme.spacing.md))
             val strip = rememberLazyListState()
             LaunchedEffect(picks.map { it.key }) { strip.scrollToItem(0) }
             LazyRow(
                 state = strip,
                 // On a TV the posters take the height the choices leave, so they are always whole.
-                modifier = (if (scrolls) Modifier.height(POSTER_HEIGHT) else Modifier.weight(1f)).tabStripEdgeFade(strip),
+                modifier = (if (scrolls) Modifier.height(POSTER_HEIGHT) else Modifier.weight(1f)).rowEdgeFade(strip),
                 contentPadding = DiscoverRowRoom,
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 userScrollEnabled = !com.nuvio.tv.mobile.keyHintsShown
@@ -337,7 +362,7 @@ fun DiscoverMixOwnScreen(
                         contentDescription = pick.name,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .heightIn(max = POSTER_HEIGHT)
+                            .heightIn(max = if (tablet) POSTER_HEIGHT_TABLET else POSTER_HEIGHT)
                             .fillMaxHeight()
                             .aspectRatio(2f / 3f, matchHeightConstraintsFirst = true)
                             .skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.BackgroundCard)

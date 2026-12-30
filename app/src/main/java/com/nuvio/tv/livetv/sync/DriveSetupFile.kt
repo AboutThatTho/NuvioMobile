@@ -6,12 +6,6 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 
-/** How a save went. */
-internal enum class DriveSave { SAVED, CONFLICT, TOO_BIG }
-
-/** The saved setup as read from Google Drive. [version] changes with every save, by any device. */
-internal class DriveCopy(val version: String, val data: JSONObject)
-
 /**
  * The one file in the person's own Google Drive that Setup Sync keeps their setup in.
  *

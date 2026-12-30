@@ -30,6 +30,8 @@ data class StreamScreenUiState(
     val allStreams: List<Stream> = emptyList(),
     val selectedAddonFilter: String? = null, // null means "All"
     val filteredStreams: List<Stream> = emptyList(),
+    /** Filter & Sort (StreamListFilterMenu.kt). */
+    val listChoice: com.nuvio.tv.core.player.StreamListChoice = com.nuvio.tv.core.player.StreamListChoice(),
     val availableAddons: List<String> = emptyList(),
     val sourceChips: List<SourceChipItem> = emptyList(),
     val autoPlayStream: Stream? = null,

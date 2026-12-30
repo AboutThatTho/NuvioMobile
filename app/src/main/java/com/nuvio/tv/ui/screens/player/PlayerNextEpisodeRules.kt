@@ -5,6 +5,8 @@ import com.nuvio.tv.data.repository.SkipInterval
 import com.nuvio.tv.core.util.isEpisodeReleaseAired
 import com.nuvio.tv.core.util.parseEpisodeReleaseLocalDate
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import java.time.Clock
 import java.time.LocalDate
 
@@ -26,7 +28,7 @@ object PlayerNextEpisodeRules {
 
         val sortedEpisodes = videos
             .filter { it.season != null && it.episode != null }
-            .sortedWith(compareBy<Video> { it.season ?: Int.MAX_VALUE }.thenBy { it.episode ?: Int.MAX_VALUE })
+            .sortedWith(compareBy<Video> { it.listSeason ?: Int.MAX_VALUE }.thenBy { it.listEpisode ?: Int.MAX_VALUE })
 
         val currentIndex = sortedEpisodes.indexOfFirst {
             it.season == currentSeason && it.episode == currentEpisode
@@ -58,7 +60,7 @@ object PlayerNextEpisodeRules {
             if (durationMs <= 0L) return false
 
             // Use the same post-credits detection as the skip-credits button so
-            // the next-episode card never appears over a post-credits scene.
+            // the next-episode card never appears over a known post-credits scene.
             val latestOutro = outroSegments.maxByOrNull { it.endTime }
             val postCreditsScene = latestOutro?.followingPostCreditsScene(skipIntervals, durationMs)
 
@@ -68,18 +70,15 @@ object PlayerNextEpisodeRules {
                 val userTriggerMs = userThresholdPositionMs(
                     durationMs, thresholdMode, thresholdPercent, thresholdMinutesBeforeEnd
                 )
+                // A heuristic scene is only a guess: follow the user's threshold, but never
+                // before the outro ends. A known scene holds the card until it ends.
                 val isHeuristic = postCreditsScene.provider == "heuristic"
-                val sceneDurationMs = sceneEndMs - (postCreditsScene.startTime * 1_000.0).toLong()
-                val userThresholdFromEndMs = durationMs - userTriggerMs
-                return if (isHeuristic && sceneDurationMs < userThresholdFromEndMs) {
-                    // Short heuristic scene (shorter than user threshold window):
-                    // card is not needed - autoplay will handle it at playback end.
-                    false
-                } else if (isHeuristic) {
-                    positionMs >= userTriggerMs
+                val earliestCardMs = if (isHeuristic) {
+                    (postCreditsScene.startTime * 1_000.0).toLong()
                 } else {
-                    positionMs >= maxOf(sceneEndMs, userTriggerMs)
+                    sceneEndMs
                 }
+                return positionMs >= maxOf(earliestCardMs, userTriggerMs)
             }
 
             val latestOutroEndMs = (outroSegments.maxOf { it.endTime } * 1_000.0).toLong()
@@ -92,7 +91,7 @@ object PlayerNextEpisodeRules {
                     ((1.0 - clampedPercent / 100.0) * durationMs).toLong()
                 }
                 NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
-                    val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, 3.5f)
+                    val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, MAX_THRESHOLD_MINUTES)
                     (clampedMinutes * 60_000f).toLong()
                 }
             }
@@ -104,7 +103,7 @@ object PlayerNextEpisodeRules {
                         (positionMs.toDouble() / durationMs.toDouble()) >= (clampedPercent / 100.0)
                     }
                     NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
-                        val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, 3.5f)
+                        val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, MAX_THRESHOLD_MINUTES)
                         val remainingMs = durationMs - positionMs
                         remainingMs <= (clampedMinutes * 60_000f).toLong()
                     }
@@ -123,7 +122,7 @@ object PlayerNextEpisodeRules {
                 (positionMs.toDouble() / durationMs.toDouble()) >= (clampedPercent / 100.0)
             }
             NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
-                val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, 3.5f)
+                val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, MAX_THRESHOLD_MINUTES)
                 val remainingMs = durationMs - positionMs
                 remainingMs <= (clampedMinutes * 60_000f).toLong()
             }
@@ -170,12 +169,15 @@ object PlayerNextEpisodeRules {
 
     const val POST_OUTRO_AUTOPLAY_GAP_MS = 5_000L
 
+    /** The most minutes before the end the user can ask for Next Episode: end credits run longer than 3.5 minutes. */
+    const val MAX_THRESHOLD_MINUTES = 10f
+
     const val END_OF_VIDEO_EPSILON_MS = 1_000L
 
     /** How close to the duration MPV treats as the end of the file. */
     const val NEAR_END_MS = 500L
 
-    private fun userThresholdPositionMs(
+    internal fun userThresholdPositionMs(
         durationMs: Long,
         thresholdMode: NextEpisodeThresholdMode,
         thresholdPercent: Float,
@@ -186,7 +188,7 @@ object PlayerNextEpisodeRules {
             kotlin.math.ceil(durationMs * (clampedPercent / 100.0)).toLong()
         }
         NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
-            val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, 3.5f)
+            val clampedMinutes = thresholdMinutesBeforeEnd.coerceIn(0f, MAX_THRESHOLD_MINUTES)
             durationMs - (clampedMinutes * 60_000f).toLong()
         }
     }

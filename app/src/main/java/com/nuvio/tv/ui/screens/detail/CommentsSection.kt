@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.pageRowFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -87,6 +89,8 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.keepLtr
@@ -176,7 +180,7 @@ fun CommentsSection(
         commentsFocusTargetId?.let { commentFocusRequesters.getOrPut(it) { FocusRequester() } }
             ?: firstItemFocusRequester
     }
-    val pickerDefaultSeason = selectedEpisode?.season
+    val pickerDefaultSeason = selectedEpisode?.listSeason
         ?: selectedSeason
         ?: availableSeasons.firstOrNull()
     val pickerEpisodes = remember(allEpisodes, pickerSeason) {
@@ -185,8 +189,8 @@ fun CommentsSection(
             emptyList()
         } else {
             allEpisodes
-                .filter { it.season == season }
-                .sortedBy { it.episode }
+                .filter { it.listSeason == season }
+                .sortedBy { it.listEpisode }
         }
     }
     val upFocusModifier = if (upFocusRequester != null) {
@@ -197,8 +201,8 @@ fun CommentsSection(
     val subtitleText = if (commentsMode == CommentsMode.EPISODE && selectedEpisode != null) {
         stringResource(
             R.string.detail_comments_subtitle_episode,
-            selectedEpisode.season ?: 0,
-            selectedEpisode.episode ?: 0
+            selectedEpisode.listSeason ?: 0,
+            selectedEpisode.listEpisode ?: 0
         )
     } else {
         stringResource(R.string.detail_comments_subtitle)
@@ -396,7 +400,7 @@ fun CommentsSection(
 
             else -> {
                 LazyRow(
-                    modifier = Modifier
+                    modifier = Modifier.pageRowFade(listState)
                         .fillMaxWidth()
                         .onPreviewKeyEvent { event ->
                             if (
@@ -666,7 +670,7 @@ private fun EpisodeCommentPickerDialog(
         ) {
             if (seasons.isNotEmpty()) {
                 LazyRow(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.rowEdgeFade(seasonListState).fillMaxWidth(),
                     state = seasonListState,
                     contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
@@ -1067,8 +1071,8 @@ private fun formatCommentTimestamp(createdAt: String?, updatedAt: String?): Stri
 }
 
 private fun selectedEpisodeLabel(video: Video): String {
-    val season = video.season ?: 0
-    val episode = video.episode ?: 0
+    val season = video.listSeason ?: 0
+    val episode = video.listEpisode ?: 0
     return "S${season.toString().padStart(2, '0')}E${episode.toString().padStart(2, '0')}"
 }
 

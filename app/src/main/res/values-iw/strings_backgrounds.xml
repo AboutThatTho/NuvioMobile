@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">מצב רקע</string>
+    <string name="layout_background_mode_sub">בחרו איך התמונה צובעת את הדף שמאחוריה.</string>
+    <string name="layout_background_mode_normal">רגיל</string>
+    <string name="layout_background_mode_normal_desc">הרקע של ערכת הנושא.</string>
+    <string name="layout_background_mode_cinematic">קולנועי</string>
+    <string name="layout_background_mode_cinematic_desc">גרסה רכה ומטושטשת של התמונה ממלאת את הדף.</string>
+    <string name="layout_background_mode_dominant_color">צבע דומיננטי</string>
+    <string name="layout_background_mode_dominant_color_desc">הדף מקבל את הצבע העיקרי של התמונה.</string>
+    <string name="layout_modern_sidebar_glass_sub">בחרו איך סרגל הצד נראה מעל הדף.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">אטום, ללא טשטוש.</string>
+    <string name="layout_modern_sidebar_glass_dark">זכוכית כהה</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">מטשטש ומכהה את הדף שמאחורי סרגל הצד.</string>
+    <string name="layout_modern_sidebar_glass_light">זכוכית בהירה</string>
+    <string name="layout_modern_sidebar_glass_light_desc">זכוכית בהירה יותר שמראה יותר מהדף.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">רקע מסך הבית</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">רקע דף הכותר</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">זכוכית סרגל הצד</string>
+</resources>

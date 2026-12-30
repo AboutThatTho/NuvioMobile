@@ -12,4 +12,6 @@
         <item quantity="few">%d pjesme</item>
         <item quantity="other">%d pjesama</item>
     </plurals>
+    <string name="music_dl_on_this_device">Na ovom uređaju</string>
+    <string name="music_dl_local_subtitle_device">Preuzete pjesme i glazba na ovom uređaju</string>
 </resources>

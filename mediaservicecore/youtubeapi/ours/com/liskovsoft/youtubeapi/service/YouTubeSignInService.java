@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.Map;
 
 public class YouTubeSignInService implements SignInService {
+    /** What {@link #signInObserve} emits, instead of a code, when the sign-in was approved. */
+    public static final String APPROVED = "";
     private static final String TAG = YouTubeSignInService.class.getSimpleName();
     private static final long TOKEN_REFRESH_PERIOD_MS = 60 * 60 * 1_000; // NOTE: auth token max lifetime is 60 min
     private static YouTubeSignInService sInstance;

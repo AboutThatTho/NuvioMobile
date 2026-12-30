@@ -13,7 +13,7 @@
     <string name="iptv_network_username">"Kullanıcı adı"</string>
     <string name="iptv_network_username_hint">"Misafir erişimi için boş bırak"</string>
     <string name="iptv_network_password">"Şifre"</string>
-    <string name="iptv_network_tips">"Bilgisayarın IP adresini kullan (adlar çoğu zaman bulunmaz). Windows'ta klasörü o kullanıcı için okuma/yazma ile paylaş ve ağı Özel olarak ayarla. Bu kutunun VPN'i açıksa, ev ağının geçmesine izin vermek gerekebilir."</string>
+    <string name="iptv_network_tips">"Bilgisayarın IP adresini kullan (adlar çoğu zaman bulunmaz). Windows'ta klasörü o kullanıcı için okuma/yazma ile paylaş ve ağı Özel olarak ayarla. Bu cihazın VPN'i açıksa, ev ağının geçmesine izin vermek gerekebilir."</string>
     <string name="iptv_network_test_save">"Test et ve kaydet"</string>
     <string name="iptv_network_save_anyway">"Yine de kaydet"</string>
     <string name="iptv_network_remove">"Kaldır"</string>
@@ -30,8 +30,8 @@
     <string name="iptv_network_find_searching">"Ev ağı aranıyor…"</string>
     <string name="iptv_network_find_pick">"Kayıtların kaydedileceği bilgisayarı veya NAS'ı seç."</string>
     <string name="iptv_network_find_none">"Hiçbir şey bulunamadı. Bilgisayarın veya NAS'ın açık, aynı ağda ve dosya paylaşımının açık olduğunu kontrol edip tekrar ara. Ya da adresini yaz."</string>
-    <string name="iptv_network_find_no_network">"Bu TV bir ev ağında değil (Wi-Fi veya Ethernet), bu yüzden aranacak bir şey yok."</string>
-    <string name="iptv_network_find_vpn">"Bu kutunun VPN'i açık, bu yüzden bazı bilgisayarlar görünmeyebilir. Seninki listede yoksa adresini yaz."</string>
+    <string name="iptv_network_find_no_network">"Bu cihaz bir ev ağında değil (Wi-Fi veya Ethernet), bu yüzden aranacak bir şey yok."</string>
+    <string name="iptv_network_find_vpn">"Bu cihazın VPN'i açık, bu yüzden bazı bilgisayarlar görünmeyebilir. Seninki listede yoksa adresini yaz."</string>
     <string name="iptv_network_find_again">"Tekrar ara"</string>
     <string name="iptv_network_find_back">"Geri"</string>
     <string name="iptv_network_find_login_subtitle">"%1$s cihazına giriş yap."</string>

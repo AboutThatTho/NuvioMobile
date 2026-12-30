@@ -1,5 +1,6 @@
 package com.nuvio.tv.radio
 
+import com.nuvio.tv.music.musicEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
@@ -50,7 +51,7 @@ internal fun LazyListScope.radioStationList(
     if (stations.isEmpty()) return
     item(key = "$keyPrefix-header") { MusicSectionHeader(title = title()) }
     itemsIndexed(stations, key = { _, s -> "$keyPrefix-${s.id}" }) { index, station ->
-        Box(Modifier.padding(horizontal = 26.dp)) { RadioStationRow(stations, index, onPlayed) }
+        Box(Modifier.padding(horizontal = musicEdge())) { RadioStationRow(stations, index, onPlayed) }
     }
 }
 

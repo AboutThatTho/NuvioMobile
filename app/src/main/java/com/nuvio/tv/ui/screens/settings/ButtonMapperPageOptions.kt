@@ -30,6 +30,7 @@ internal fun extraButtonActionLabel(action: ButtonAction): String? = when (actio
     is ButtonAction.OpenPage -> stringResource(R.string.button_mapper_open_page, mappablePageName(action.page))
     ButtonAction.OpenQuickSettings -> stringResource(R.string.button_mapper_open_quick_settings)
     ButtonAction.OpenGoogleHome -> stringResource(R.string.button_mapper_open_google_home)
+    ButtonAction.ToggleCamera -> stringResource(R.string.button_mapper_camera)
     ButtonAction.OpenNowPlaying -> stringResource(R.string.button_mapper_open_now_playing)
     ButtonAction.BackgroundAudioPlayPause -> stringResource(R.string.button_mapper_background_audio_play_pause)
     ButtonAction.OpenRecentApps -> stringResource(R.string.button_mapper_open_recent_apps)
@@ -77,6 +78,14 @@ internal fun LazyListScope.gearMenuActionOptions(
             subtitle = stringResource(R.string.button_mapper_open_google_home_subtitle),
             selected = currentAction == ButtonAction.OpenGoogleHome,
             onClick = { onSelectAction(ButtonAction.OpenGoogleHome) }
+        )
+    }
+    item(key = "act_camera") {
+        DialogOptionCard(
+            title = stringResource(R.string.button_mapper_camera),
+            subtitle = stringResource(R.string.button_mapper_camera_subtitle),
+            selected = currentAction == ButtonAction.ToggleCamera,
+            onClick = { onSelectAction(ButtonAction.ToggleCamera) }
         )
     }
 }

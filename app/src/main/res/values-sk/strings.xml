@@ -719,7 +719,6 @@
     <string name="layout_modern_sidebar">Moderný bočný panel</string>
     <string name="layout_modern_sidebar_sub">Povoliť plávajúcu bočnú navigáciu.</string>
     <string name="layout_modern_sidebar_blur">Rozmazanie bočného panelu</string>
-    <string name="layout_modern_sidebar_blur_sub">Prepínať efekt rozmazania pre moderný bočný panel.</string>
     <string name="layout_fullscreen_hero_backdrop">Celostránkové pozadie hero sekcie</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Rozšíriť pozadie hero sekcie na celú obrazovku.</string>
     <string name="layout_classic_focus_gradient">Gradient zameranej položky</string>
@@ -740,6 +739,8 @@
     <string name="layout_addon_name_sub">Zobraziť názov zdroja pod katalógovými titulmi.</string>
     <string name="layout_catalog_type">Zobraziť typ katalógu</string>
     <string name="layout_catalog_type_sub">Zobraziť typ (Film/Seriál) vedľa názvu katalógu.</string>
+    <string name="layout_collection_item_preview">Náhľad Položky Kolekcie</string>
+    <string name="layout_collection_item_preview_sub">Zobrazuje informácie o zvýraznenom titule vedľa mriežky, keď kolekcia používa karty.</string>
     <string name="layout_hide_unreleased">Skryť nevydaný obsah</string>
     <string name="layout_hide_unreleased_sub">Skryť filmy a seriály, ktoré ešte neboli vydané.</string>
     <string name="layout_section_detail">Detailná stránka</string>
@@ -950,7 +951,7 @@
     
     <string name="trakt_description">Synchronizujte svoj watchlist, postup sledovania, pokračovanie v sledovaní, scrobbly a osobné zoznamy s Trakt.</string>
     <string name="trakt_connected_as">Pripojený ako %1$s</string>
-    <string name="trakt_awaiting_instruction">Prejdite na trakt.tv/activate a zadajte tento kód:</string>
+    <string name="trakt_awaiting_instruction">Prejdite na auth.trakt.tv/activate a zadajte tento kód:</string>
     <string name="trakt_waiting_approval">Čaká sa na schválenie…</string>
     <string name="qr_login_approved">Prihlásenie schválené. Dokončuje sa prihlásenie…</string>
     <string name="qr_login_pending">Čaká sa na schválenie na vašom telefóne…</string>
@@ -1009,13 +1010,6 @@
     <string name="debug_account_tab_subtitle">Zobraziť kartu Účet v navigácii Nastavenia</string>
     <string name="debug_sync_code_title">Funkcie Sync kódu</string>
     <string name="debug_sync_code_subtitle">Zobraziť tlačidlá Generovať/Zadať Sync kód v nastaveniach účtu</string>
-    <string name="debug_section_account">Účet</string>
-    <string name="debug_manual_signin_title">Manuálne prihlásenie</string>
-    <string name="debug_manual_signin_subtitle">Prihlásiť sa e-mailom a heslom (Supabase auth)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Heslo</string>
-    <string name="debug_signing_in">Prihlasovanie…</string>
-    <string name="debug_sign_in">Prihlásiť sa</string>
     <string name="debug_error_dialog_title">Chyba prehrávania</string>
     <string name="debug_error_dialog_subtitle">Počas prehrávania sa vyskytla chyba.\n\nChyba: Testovaná simulovaná chyba – nejde o reálne zlyhanie. Zdroj vrátil HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Zavrieť</string>
@@ -1438,7 +1432,7 @@
     <string name="auth_qr_scan_instruction">Naskenujte QR, schváľte v prehliadači a vráťte sa sem.</string>
     <string name="auth_qr_refresh">Obnoviť QR</string>
     <string name="auth_qr_continue_without_account">Pokračovať bez účtu</string>
-    <string name="auth_qr_connected">Váš účet je pripojený na tomto TV.</string>
+    <string name="auth_qr_connected">Váš účet je pripojený na tomto zariadení.</string>
     <string name="auth_qr_synced_data">Vaše synchronizované údaje</string>
     <string name="auth_qr_generating">Generuje sa QR…</string>
     <string name="auth_qr_unavailable">QR nie je dostupný. Obnovte pre opätovný pokus.</string>
@@ -1609,7 +1603,7 @@
     <string name="trakt_error_public_request_failed">Požiadavka Trakt zlyhala</string>
     <string name="trakt_error_list_not_found_or_private">Trakt zoznam sa nenašiel alebo nie je verejný</string>
     <string name="trakt_error_rate_limit_reached">Bol dosiahnutý limit požiadaviek Trakt</string>
-    <string name="trakt_status_enter_activation_code">Zadajte kód na trakt.tv/activate</string>
+    <string name="trakt_status_enter_activation_code">Zadajte kód na auth.trakt.tv/activate</string>
     <string name="trakt_status_syncing">Synchronizuje sa...</string>
     <string name="trakt_status_sync_completed">Synchronizácia dokončená</string>
     <string name="trakt_status_disconnected">Odpojené od Trakt</string>
@@ -1688,7 +1682,6 @@
     <string name="cd_qr_login">QR prihlasovací kód</string>
 
     
-    <string name="debug_signin_success">Úspešne prihlásený</string>
     <string name="debug_generate_description">Debugom vygenerovaná položka %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Zlyhalo: %1$s</string>
     <string name="debug_generate_library_result_added">Do knižnice bolo pridaných %1$d položiek</string>
@@ -3053,7 +3046,7 @@
     <string name="autosync_label_synced">Automaticky synchronizované</string>
 
     <string name="ambient_mode_title">Ambientný režim</string>
-    <string name="ambient_mode_subtitle">Zobrazovať obrázky z vašich katalógov alebo vlastné fotky, kým je TV nečinný</string>
+    <string name="ambient_mode_subtitle">Zobrazuje obrázky filmov a seriálov alebo vlastné fotografie, keď je televízor neaktívny</string>
     <string name="ambient_mode_enabled_subtitle">Fill the screen with backdrops after a period with no remote input</string>
     <string name="ambient_mode_timeout">Spustiť po</string>
     <string name="ambient_mode_timeout_subtitle">Ako dlho čakať na spustenie ambientného režimu</string>
@@ -3068,6 +3061,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">Vyberte až 3 katalógy</string>
     <string name="ambient_mode_catalogs_default">Rovnako ako v hlavnom paneli</string>
     <string name="ambient_mode_catalogs_count">%1$d z %2$d</string>
+    <string name="ambient_allow_tv_sleep">Povoliť uspatie televízora</string>
+    <string name="ambient_allow_tv_sleep_subtitle">Nechať televízor používať bežné časovače šetriča a pohotovostného režimu</string>
+    <string name="ambient_slide_duration">Trvanie zobrazenia každého pozadia</string>
+    <string name="ambient_slide_duration_subtitle">Ako dlho sa každé pozadie zobrazuje pred postupným zhasnutím</string>
+    <string name="ambient_slide_seconds">%1$d s</string>
+    <string name="ambient_artwork_from">Zdroje obrázkov filmov</string>
+    <string name="ambient_artwork_from_subtitle">Odkiaľ pochádzajú obrázky filmov a seriálov. Môžete vybrať viac zdrojov.</string>
+    <string name="ambient_include_catalogs">Obrázky z katalógov</string>
+    <string name="ambient_continue_watching">Obrázky z Pokračovať v sledovaní</string>
+    <string name="ambient_watchlist">Obrázky z Watchlistu</string>
+    <string name="ambient_tmdb_movies">Populárne filmy TMDB</string>
+    <string name="ambient_tmdb_tv">Populárne seriály TMDB</string>
     <string name="about_update_auto_install_title">Inštalovať aktualizácie automaticky</string>
     <string name="about_update_auto_install_subtitle">Sťahovať nové verzie na pozadí a inštalovať ich, kým je zariadenie neaktívne</string>
     <string name="about_update_auto_install_notice_title">Upozorniť po automatickej aktualizácii</string>
@@ -3159,7 +3164,7 @@
     <string name="sub_font_serif">S pätkou (Serif)</string>
     <string name="sub_font_mono">S pevnou šírkou (Monospace)</string>
     <string name="sub_font_import">Importovať z telefónu</string>
-    <string name="sub_font_import_desc">Pridať súbor písma .ttf alebo .otf s veľkosťou do 10 MB. Importované písma zostávajú v tomto televízore.</string>
+    <string name="sub_font_import_desc">Pridať súbor písma .ttf alebo .otf s veľkosťou do 10 MB. Importované písma zostávajú v tomto zariadení.</string>
     <string name="sub_font_import_qr">Naskenujte telefónom a pridajte súbor písma .ttf alebo .otf</string>
     <string name="sub_font_missing">Písmo nie je v tomto zariadení k dispozícii. Používa sa predvolené písmo.</string>
     <string name="sub_font_remove">Odstrániť %1$s</string>
@@ -3201,7 +3206,6 @@
     <string name="addon_tracking_consent_unchecked">Nezačiarknuté</string>
     <string name="addon_tracking_consent_cancel">Zrušiť</string>
     <string name="addon_tracking_consent_install">Inštalovať</string>
-    <string name="library_empty_title">Žiadne položky na zobrazenie</string>
     <string name="library_empty_local_hint">Zmeňte filtre alebo si začnite ukladať obľúbené položky, aby sa tu zobrazili</string>
     <string name="library_empty_trakt_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do zoznamu sledovaných alebo iných zoznamov</string>
     <string name="library_empty_simkl_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do stavu v službe Simkl</string>
@@ -3412,14 +3416,14 @@
     <string name="debrid_stream_min_quality_title">"Minimálna kvalita"</string>
     <string name="player_mark_link_not_working">"Označiť ako nefunkčný"</string>
     <string name="player_mark_dead_title">"Označiť ako nefunkčný odkaz?"</string>
-    <string name="player_mark_dead_message">"Tento odkaz bude na tomto televízore označený ako nefunkčný. Zmizne zo zoznamu zdrojov a automatické prehrávanie najlepšej kvality ho bude preskakovať. Na tomto televízore sa to nedá vrátiť."</string>
+    <string name="player_mark_dead_message">"Tento odkaz bude na tomto zariadení označený ako nefunkčný. Zmizne zo zoznamu zdrojov a automatické prehrávanie najlepšej kvality ho bude preskakovať. Na tomto zariadení sa to nedá vrátiť."</string>
     <string name="player_mark_dead_confirm">"Označiť"</string>
     <string name="dead_link_title">"Tento odkaz nefunguje"</string>
     <string name="dead_link_body">"Toto video je oveľa kratšie, než by titul mal byť, takže vyzerá ako náhradné. Znova sa nevyberie."</string>
     <string name="dead_link_play_next_best">"Prehrať ďalšiu najlepšiu zhodu"</string>
     <string name="dead_link_keep_watching">"Pozerať ďalej"</string>
     <string name="stream_play_best">Najlepší zdroj  ·  %1$s</string>
-    <string name="stream_picked_for_tv">Vybrané pre tento televízor: prehrá %1$s</string>
+    <string name="stream_picked_for_tv">Vybrané pre toto zariadenie: prehrá %1$s</string>
     <string name="stream_picked_speed">%1$s · internet približne %2$s Mb/s</string>
     <string name="stream_picked_up_to_1080p">až 1080p</string>
     <string name="stream_picked_and">%1$s a %2$s</string>
@@ -3431,8 +3435,6 @@
     <string name="cw_dialog_not_today_desc">Zajtra sa vráti na domovskú obrazovku.</string>
     <string name="search_still_searching">Stále sa hľadá…</string>
     <string name="search_looking_on_demand">Prehľadávajú sa vaše filmy a seriály On Demand</string>
-    <string name="auth_qr_or">alebo</string>
-    <string name="auth_qr_sign_in_link">Prihlásiť sa odkazom</string>
     <string name="player_no_previous_video">Žiadne predchádzajúce video</string>
     <string name="player_no_next_video">Žiadne ďalšie video</string>
     <string name="setup_adb_connect_intro">Použite párovaciu adresu a kód v ponuke Pre vývojárov → Bezdrôtové ladenie → Spárovať zariadenie pomocou párovacieho kódu a potom sa pripojte cez adresu na hlavnej obrazovke Bezdrôtového ladenia (port je iný). Nižšie nahraďte PORT týmto portom pripojenia.</string>
@@ -3446,4 +3448,8 @@
     <string name="subtitle_on">Zapnuté</string>
     <string name="livetv_guide_filter_unknown_help">Zapnite vo filtroch kanálov Zahrnúť neznáme jazyky, aby sa zobrazili streamy bez označenia jazyka.</string>
     <string name="settings_integrations_subtitle">Vaše účty na sledovanie a služby, s ktorými Nuvio pracuje</string>
+    <string name="playback_recognize_openings">Rozpoznávať úvodné zvučky podľa zvuku</string>
+    <string name="playback_recognize_openings_sub">Nájde zvučku podľa hudby v prehrávanom súbore tak, že porovná epizódy série medzi sebou a s otvorenou databázou nuvio-openings na GitHube. Zvuk nikdy neopustí toto zariadenie.</string>
+    <string name="playback_share_openings">Zdieľať nájdené zvučky</string>
+    <string name="playback_share_openings_sub">Odošle časy a odtlačok zvučky do tejto verejnej databázy spolu s epizódou a veľkosťou, dĺžkou a hašovaným názvom súboru. Nič o vás ani o vašich doplnkoch.</string>
 </resources>

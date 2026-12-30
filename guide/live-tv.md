@@ -69,6 +69,7 @@
 - **Player menu:** audio, **closed captions**, screen size, **picture shape**, stream info, **sleep timer**, record, find & stream, and watch from the beginning.
 - **Your audio choice is remembered for each channel** (a second language, or 5.1 over stereo).
 - **Rewind and fast-forward on the remote** skip 30 seconds in catch-up and paused live TV; hold to go faster.
+- **Playback speed** for catch-up and recordings, 0.25x to 2x, in the player menu. The speed you pick is used the next time too; live channels always play at normal speed.
 - **On-screen clock** in any corner, if you want one.
 - **Smooth playback:**
   - **Keeps the TV awake** while you watch (no screen saver).
@@ -89,7 +90,7 @@
   - **Your order:** choose which results come first.
   - **Preview behind search:** live channels play in the background while you search.
 - **Find & stream in Nuvio:** see a movie in the guide, and stream it through your own addons and debrid.
-- **Setup Sync** (through your own Google Drive): your setup on every TV and phone, combined correctly when you use more than one.
+- **Setup Sync** (encrypted, so only your Nuvio account can open it): your setup on every TV and phone, combined correctly when you use more than one.
 - **Settings in order:** Live TV, On Demand, Sports and Calendar sit together under Playback.
 
 ---

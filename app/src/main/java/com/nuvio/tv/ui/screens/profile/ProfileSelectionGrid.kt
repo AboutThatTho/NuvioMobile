@@ -145,6 +145,9 @@ internal fun ProfileSelectionMainContent(
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // An upright phone is tall: the profiles stay under the title, and all of it a little above the middle.
+        val together = phoneLook && !low
+        if (together) Spacer(modifier = Modifier.weight(0.6f, fill = true))
         LauncherLogo(modifier = Modifier.height(if (low) 48.dp else ProfileSelectionSpacing.LogoHeight))
 
         Spacer(modifier = Modifier.height(if (low) 8.dp else ProfileSelectionSpacing.LogoToHeading))
@@ -172,7 +175,7 @@ internal fun ProfileSelectionMainContent(
             )
         }
 
-        Spacer(modifier = Modifier.weight(1f, fill = true))
+        Spacer(modifier = if (together) Modifier.height(NuvioTheme.spacing.xxxl) else Modifier.weight(1f, fill = true))
 
         ProfileGrid(
             profiles = profiles,

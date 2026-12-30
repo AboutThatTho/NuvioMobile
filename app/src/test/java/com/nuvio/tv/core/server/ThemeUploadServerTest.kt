@@ -20,14 +20,22 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], application = android.app.Application::class)
 class ThemeUploadServerTest {
     private val got = mutableListOf<UserTheme>()
+    private val tried = mutableListOf<UserTheme>()
     private var room = true
-    private val server = ThemeUploadServer.start(ApplicationProvider.getApplicationContext(), { theme -> room.also { if (it) got += theme } }, { null })!!
+    private val server = ThemeUploadServer.start(ApplicationProvider.getApplicationContext(), { theme -> room.also { if (it) got += theme } }, { tried += it }, { null })!!
+
+    /** The page itself, whose address has the code in it. */
+    private val page = URL(server.address("127.0.0.1")).path
+
+    /** What opening it gives a phone. */
+    private val cookie = (URL(server.address("127.0.0.1")).openConnection() as HttpURLConnection).getHeaderField("Set-Cookie").substringBefore(';')
 
     @After
     fun stop() = server.stop()
 
     private fun ask(path: String, body: String? = null, header: Boolean = true): Pair<Int, String> {
         val c = URL("http://127.0.0.1:${server.listeningPort}$path").openConnection() as HttpURLConnection
+        c.setRequestProperty("Cookie", cookie)
         if (body != null) {
             c.doOutput = true
             if (header) c.setRequestProperty("X-Nuvio-Theme", "1")
@@ -48,6 +56,17 @@ class ThemeUploadServerTest {
         }
     }
 
+    @Test
+    fun `a theme being made is shown, not added`() {
+        val file = ThemeFile.write(UserTheme("Trying", "", NuvioSkins.spec(AppSkin.GLASS)))
+        assertEquals(200, ask("/api/try", file).first)
+        assertEquals("Trying", tried.single().name)
+        assertEquals("a page on another site can't show one", 404, ask("/api/try", file, header = false).first)
+        assertEquals(400, ask("/api/try", "not a theme").first)
+        assertEquals(1, tried.size)
+        assertTrue(got.isEmpty())
+    }
+
     /** The maker's script edits these by name. */
     @Test
     fun `the themes the maker starts from have the parts it changes`() {
@@ -62,7 +81,9 @@ class ThemeUploadServerTest {
     fun `what can't be added says why`() {
         val good = ThemeFile.write(UserTheme("One", "", SkinSpec()))
         assertEquals(400, ask("/api/theme", "not a theme").first)
-        assertTrue(ask("/api/theme", "x".repeat(ThemeFile.MAX_BYTES + 1)).first >= 400)
+        // The server may hang up before it has read all of one this large: also a no.
+        val large = try { ask("/api/theme", "x".repeat(ThemeFile.MAX_BYTES + 1)).first } catch (_: java.io.IOException) { 413 }
+        assertTrue("$large", large >= 400)
         assertEquals("a page on another site can't add one", 404, ask("/api/theme", good, header = false).first)
         assertTrue(got.isEmpty())
         room = false
@@ -72,15 +93,15 @@ class ThemeUploadServerTest {
     /** The page inside the app (MobileThemeMaker) hands a theme to be saved to `NuvioApp`; a browser downloads it. */
     @Test
     fun `saving asks the app first, then downloads`() {
-        val page = ask("/").second
-        val app = page.indexOf("if (window.NuvioApp) return NuvioApp.save(name, t);")
-        assertTrue(app > 0 && app < page.indexOf("a.download = name;"))
+        val html = ask(page).second
+        val app = html.indexOf("if (window.NuvioApp) return NuvioApp.save(name, t);")
+        assertTrue(app > 0 && app < html.indexOf("a.download = name;"))
     }
 
     @Test
     fun `the page has the samples and its texts`() {
-        val (code, page) = ask("/")
+        val (code, html) = ask(page)
         assertEquals(200, code)
-        for (part in listOf("Add or Make a Theme", "Highlighted menu row", "id=\"c-background\"", "\"Glass\":{", "/api/theme")) assertTrue(part, page.contains(part))
+        for (part in listOf("Add or Make a Theme", "Highlighted menu row", "id=\"c-background\"", "\"Glass\":{", "/api/theme")) assertTrue(part, html.contains(part))
     }
 }

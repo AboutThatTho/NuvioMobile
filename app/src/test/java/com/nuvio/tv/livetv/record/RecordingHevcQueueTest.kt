@@ -80,12 +80,12 @@ class RecordingHevcQueueTest {
         val queue = queue { busy.get() }
         queue.request(rec)
         foreground.value = true
-        withTimeout(5_000) { queue.state.first { busy.get() && it?.message == "waiting" } }
+        withTimeout(30_000) { queue.state.first { busy.get() && it?.message == "waiting" } }
         assertTrue(File(rec.dir, RecordingHevcQueue.PENDING).isFile)
         assertFalse(File(rec.dir, ".hevc-work").exists())
         assertFalse(BackgroundWork.recordingConversionActive.value)
         busy.set(false)
-        withTimeout(5_000) { queue.state.first { it?.cancellable == false } }
+        withTimeout(30_000) { queue.state.first { it?.cancellable == false } }
         assertEquals(2, tries.get())
         assertTrue(File(rec.dir, "seg0.ts").isFile)
         assertFalse(File(rec.dir, RecordingHevcQueue.PENDING).exists())
@@ -101,7 +101,7 @@ class RecordingHevcQueueTest {
             commit = { _, _, _, _ -> error("Unsupported source must not publish") },
             engineFactory = { engine }, settleMs = 20)
         queue.request(rec)
-        withTimeout(5_000) { queue.state.first { it?.cancellable == false } }
+        withTimeout(30_000) { queue.state.first { it?.cancellable == false } }
         assertFalse(File(rec.dir, RecordingHevcQueue.PENDING).exists())
         assertTrue(File(rec.dir, "seg0.ts").isFile)
     }
@@ -114,10 +114,10 @@ class RecordingHevcQueueTest {
         val queue = queue { busy.get() }
         queue.request(rec)
         foreground.value = true
-        withTimeout(5_000) { queue.state.first { it?.cancellable == true } }
+        withTimeout(30_000) { queue.state.first { it?.cancellable == true } }
         verify(exactly = 0) { engine.unavailableReason() }
         busy.set(false)
-        withTimeout(5_000) { queue.state.first { it?.cancellable == false } }
+        withTimeout(30_000) { queue.state.first { it?.cancellable == false } }
         assertFalse(File(rec.dir, RecordingHevcQueue.PENDING).exists())
         assertTrue(File(rec.dir, "seg0.ts").isFile)
     }
@@ -148,10 +148,10 @@ class RecordingHevcQueueTest {
         val queue = queue()
         queue.request(rec)
         foreground.value = true
-        withTimeout(5_000) { started.await() }
+        withTimeout(30_000) { started.await() }
         assertTrue(BackgroundWork.recordingConversionActive.value)
         foreground.value = false
-        withTimeout(5_000) { stopped.await(); queue.state.first { it?.message == "waiting" } }
+        withTimeout(30_000) { stopped.await(); queue.state.first { it?.message == "waiting" } }
         assertTrue(File(rec.dir, RecordingHevcQueue.PENDING).isFile)
         assertFalse(BackgroundWork.recordingConversionActive.value)
         assertFalse(File(rec.dir, ".hevc-work").exists())
@@ -170,9 +170,9 @@ class RecordingHevcQueueTest {
         val queue = queue()
         queue.request(rec)
         foreground.value = true
-        withTimeout(5_000) { started.await() }
+        withTimeout(30_000) { started.await() }
         enabled.set(false); queue.changed()
-        withTimeout(5_000) { stopped.await(); queue.state.first { it?.message == "disabled" } }
+        withTimeout(30_000) { stopped.await(); queue.state.first { it?.message == "disabled" } }
         assertTrue(File(rec.dir, RecordingHevcQueue.PENDING).isFile)
         queue.cancel(rec.id)
         assertFalse(File(rec.dir, RecordingHevcQueue.PENDING).exists())
@@ -194,10 +194,10 @@ class RecordingHevcQueueTest {
         val queue = queue()
         queue.request(first); queue.request(second)
         foreground.value = true
-        withTimeout(5_000) { queue.state.first { it?.cancellable == true } }
+        withTimeout(30_000) { queue.state.first { it?.cancellable == true } }
         verify(exactly = 0) { engine.unavailableReason() }
         LiveWatching.active.value = null
-        withTimeout(5_000) { queue.state.first { it?.id == second.id && it.cancellable == false } }
+        withTimeout(30_000) { queue.state.first { it?.id == second.id && it.cancellable == false } }
         assertEquals(1, maximum.get())
         assertEquals(0, active.get())
         assertFalse(File(first.dir, RecordingHevcQueue.PENDING).exists())

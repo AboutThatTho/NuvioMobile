@@ -8,7 +8,7 @@
     <string name="iptv_player_err_unreachable">अभी प्रोवाइडर से संपर्क नहीं हो पा रहा है</string>
     <string name="iptv_player_err_no_stream">प्रोवाइडर के पास अभी इस चैनल की स्ट्रीम नहीं है</string>
     <string name="iptv_player_err_protected">यह चैनल सुरक्षित है और अनलॉक नहीं हो सका</string>
-    <string name="iptv_player_err_cant_play">यह टीवी इस चैनल की तस्वीर या आवाज़ नहीं चला सका</string>
+    <string name="iptv_player_err_cant_play">यह डिवाइस इस चैनल की तस्वीर या आवाज़ नहीं चला सका</string>
     <string name="iptv_player_err_not_playing">यह चैनल अभी नहीं चल रहा है</string>
     <string name="iptv_player_err_ended">स्ट्रीम खत्म हो गई</string>
     <string name="iptv_player_err_catchup_nothing">कैच-अप शुरू नहीं हुआ: प्रोवाइडर ने इस शो के लिए कुछ नहीं भेजा</string>
@@ -16,8 +16,8 @@
     <string name="iptv_player_err_recording_stopped">यह रिकॉर्डिंग चलना बंद हो गई</string>
     <string name="iptv_player_err_addon_damaged">इस चैनल की ऐड-ऑन जानकारी खराब है। प्लेलिस्ट अपडेट करें।</string>
     <string name="iptv_player_err_addon_no_link">%1$s का अभी कोई लिंक नहीं है। बाद में फिर कोशिश करें या दूसरा चैनल चुनें।</string>
-    <string name="iptv_player_err_addon_unreachable">%1$s के ऐड-ऑन से संपर्क नहीं हो सका। अगर यह इस टीवी पर कोई ऐप है (जैसे CNCVerse Bridge), तो उसे खोलें और फिर कोशिश करें।</string>
-    <string name="iptv_player_err_addon_no_answer">%1$s के ऐड-ऑन ने जवाब नहीं दिया। अगर यह इस टीवी पर कोई ऐप है (जैसे CNCVerse Bridge), तो देखें कि वह चल रहा है, फिर कोशिश करें।</string>
+    <string name="iptv_player_err_addon_unreachable">%1$s के ऐड-ऑन से संपर्क नहीं हो सका। अगर यह इस डिवाइस पर कोई ऐप है (जैसे CNCVerse Bridge), तो उसे खोलें और फिर कोशिश करें।</string>
+    <string name="iptv_player_err_addon_no_answer">%1$s के ऐड-ऑन ने जवाब नहीं दिया। अगर यह इस डिवाइस पर कोई ऐप है (जैसे CNCVerse Bridge), तो देखें कि वह चल रहा है, फिर कोशिश करें।</string>
     <string name="iptv_player_err_list_gone">यह चैनल अब मौजूद नहीं है</string>
     <string name="iptv_player_err_list_empty">इसकी सूचियों से कोई टाइटल लोड नहीं हो सका</string>
     <string name="iptv_player_err_list_no_stream">%1$s के लिए चलने लायक कोई स्ट्रीम नहीं मिली</string>

@@ -10,4 +10,7 @@
     <string name="pip_size_small">Kicsi</string>
     <string name="pip_size_medium">Közepes</string>
     <string name="pip_size_large">Nagy</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">A lejátszott videó kis ablakba kerül, amikor kilépsz belőle, vagy csak a gombjával.</string>
+    <string name="pip_mode_button">Csak gombbal</string>
 </resources>

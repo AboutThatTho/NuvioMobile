@@ -791,8 +791,12 @@ class LiveTvPosterResolver @Inject constructor(
         fun searchTitleFor(program: EpgProgram, channel: LiveChannel?): String {
             val hint = typeHint(program, channel)
             if (hint?.kind == Kind.SERIES) showNameCandidates(program.title, hint).firstOrNull()?.let { return it }
-            return program.title
+            return program.title.replace(SEASON_MARK, "").trim().ifEmpty { program.title }
         }
+        /** "(Season 1)", "- Season 2" or "S01E02" in a listing's title: a show. "Open Season 2" is a film. */
+        private val SEASON_MARK = Regex("""(?i)\s*(?:[(\[]\s*(?:season|series)\s*\d{1,2}\s*[)\]]|[-–—:,]\s*season\s*\d{1,2}\b|\bs\d{1,2}\s?e\d{1,3}\b)""")
+        /** No film runs this long: a block of a show's episodes. */
+        private const val LONGEST_FILM_MIN = 5 * 60L
         private val movieWords = Regex("""\b(movie|movies|film|films|cinema|feature)\b""", RegexOption.IGNORE_CASE)
         private val seriesWords = Regex(
             """\b(series|sitcom|episode|episodes|soap|soap opera|talk show|reality|news|game show|drama series|comedy series)\b""",
@@ -972,12 +976,35 @@ class LiveTvPosterResolver @Inject constructor(
             return program.stopMs - program.startMs >= 6 * 60 * 60_000L
         }
 
+        /** A title that opens with an episode number: "S4.E26 · The Maid", "S04E26 - The Maid", "4x26 The Maid". */
+        private val EPISODE_FIRST = Regex(
+            """(?i)^\s*(?:(?:new|live|premiere|repeat)\s*[:!\-–]\s*)?(?:s\s*\d{1,3}\s*[.\-:,]?\s*ep?\.?\s*\d{1,4}|\d{1,2}x\d{2,3})\b"""
+        )
+
+        /**
+         * True when a listing's title starts with an episode number, so what follows is the
+         * episode's name and not the show's. Looking that name up finds some other title
+         * ("The Maid", an episode of My Wife and Kids, got the poster of a show called The Maid).
+         */
+        fun isEpisodeTitle(title: String): Boolean =
+            EPISODE_FIRST.containsMatchIn(com.nuvio.tv.livetv.ui.LiveTvSearchBridge.withoutSmallMarks(title))
+
+        /** The guide says it's a film, or it's as long as one with nothing saying it's an episode. */
+        fun looksLikeFilm(program: EpgProgram): Boolean {
+            if (!program.episode.isNullOrBlank() || isEpisodeTitle(program.title)) return false
+            program.category?.let { cat ->
+                if (movieWords.containsMatchIn(cat)) return true
+                if (seriesWords.containsMatchIn(cat)) return false
+            }
+            return program.stopMs - program.startMs >= 80 * 60_000L
+        }
+
         /** How much "it's a show" counts on 24/7 channels (enough to beat obscure same-named films). */
         const val SHOW_247_WEIGHT = 80.0
 
         fun typeHint(program: EpgProgram?, channel: LiveChannel?): TypeHint? {
             if (program == null) return null
-            if (!program.episode.isNullOrBlank()) return TypeHint(Kind.SERIES, strong = true)
+            if (!program.episode.isNullOrBlank() || SEASON_MARK.containsMatchIn(program.title)) return TypeHint(Kind.SERIES, strong = true)
             // 24/7 channels nearly always play a TV show around the clock, in blocks of any
             // length: lean strongly to shows, whatever the block length suggests.
             if (channel != null && is247(channel)) return TypeHint(Kind.SERIES, strong = false, weight = SHOW_247_WEIGHT)
@@ -991,6 +1018,9 @@ class LiveTvPosterResolver @Inject constructor(
             }
             return when {
                 minutes in 1..65 -> TypeHint(Kind.SERIES, strong = false)
+                minutes > LONGEST_FILM_MIN -> TypeHint(Kind.SERIES, strong = false)
+                // A game is as long as a film; films don't come with a LIVE tag.
+                com.nuvio.tv.livetv.ui.titleMarks(program.title).live || isSports(channel, program) -> null
                 minutes >= 80 -> TypeHint(Kind.MOVIE, strong = false)
                 else -> null
             }

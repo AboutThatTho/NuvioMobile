@@ -11,4 +11,6 @@
         <item quantity="one">%d गाना</item>
         <item quantity="other">%d गाने</item>
     </plurals>
+    <string name="music_dl_on_this_device">इस डिवाइस पर</string>
+    <string name="music_dl_local_subtitle_device">आपके डाउनलोड किए गाने और इस डिवाइस का संगीत</string>
 </resources>

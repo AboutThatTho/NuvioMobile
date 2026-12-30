@@ -3,16 +3,24 @@ package com.nuvio.tv.music
 import com.nuvio.tv.music.spotifyweb.Query
 import com.nuvio.tv.music.spotifyweb.SpotifyPage
 import com.nuvio.tv.music.spotifyweb.SpotifyToken
+import com.nuvio.tv.music.spotifyweb.TooManyRequests
 import com.nuvio.tv.music.spotifyweb.allPages
+import com.nuvio.tv.music.spotifyweb.changedLibrary
 import com.nuvio.tv.music.spotifyweb.parseLiked
 import com.nuvio.tv.music.spotifyweb.parsePlaylists
+import com.nuvio.tv.music.spotifyweb.parseSearch
 import com.nuvio.tv.music.spotifyweb.parseTracks
+import com.nuvio.tv.music.spotifyweb.patiently
 import com.nuvio.tv.music.spotifyweb.queryIdsIn
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Reading what Spotify's web player is sent. The first two answers are BitChord Desktop Revived's own test data. */
@@ -80,6 +88,45 @@ class SpotifyLibraryTest {
     }
 
     @Test
+    fun `a long library's pages are read four at a time, and kept in order`() = runTest {
+        var asking = 0
+        var most = 0
+        val all = allPages { offset ->
+            most = maxOf(most, ++asking)
+            delay(if (offset % 200 == 0) 300 else 100) // The later one of two answers first.
+            asking--
+            SpotifyPage((offset until minOf(offset + 100, 5_000)).toList(), 5_000, 100)
+        }
+        assertEquals((0 until 5_000).toList(), all)
+        assertEquals(4, most)
+        assertTrue("One after another it takes 10 seconds, not ${testScheduler.currentTime} ms", testScheduler.currentTime < 4_000)
+    }
+
+    @Test
+    fun `a page that comes back short leaves no gap`() = runTest {
+        val all = allPages { offset ->
+            val end = minOf(offset + if (offset == 200) 50 else 100, 730)
+            SpotifyPage((offset until end).toList(), 730, end - offset)
+        }
+        assertEquals((0 until 730).toList(), all)
+    }
+
+    @Test
+    fun `only a part of the likes is a failure`() = runTest {
+        val failure = runCatching { allPages(orFail = "Only a part") { offset -> SpotifyPage(List(if (offset < 300) 100 else 0) { it }, 1_000, if (offset < 300) 100 else 0) } }
+        assertEquals("Only a part", failure.exceptionOrNull()?.message)
+    }
+
+    @Test
+    fun `when Spotify says it is too much, it is asked again after the wait it names`() = runTest {
+        var asked = 0
+        assertEquals("ok", patiently { if (asked++ == 0) throw TooManyRequests(5) else "ok" })
+        assertEquals(5_000, testScheduler.currentTime)
+        assertTrue("Not after an hour", runCatching { patiently { throw TooManyRequests(3_600) } }.exceptionOrNull() is TooManyRequests)
+        assertEquals(5_000, testScheduler.currentTime)
+    }
+
+    @Test
     fun `a signed-out visitor's token isn't taken`() {
         assertNull(SpotifyToken.readAccessToken("""{"accessToken":"a","isAnonymous":true}""", 0))
         assertNull(SpotifyToken.readAccessToken("<html>", 0))
@@ -91,5 +138,23 @@ class SpotifyLibraryTest {
     fun `the queries' new ids are found in the web player's script`() {
         val id = "0123456789abcdef".repeat(4)
         assertEquals(mapOf(Query.LIBRARY to id), queryIdsIn("""x=new e.l("libraryV3","query","$id",null),y=new e.l("other","query","$id",null)"""))
+        assertEquals(mapOf(Query.LIKE to id), queryIdsIn("""x=new e.l("addToLibrary","mutation","$id",null)"""))
+    }
+
+    @Test
+    fun `a search's songs are read`() {
+        val found = parseSearch(json("""
+            {"data":{"searchV2":{"tracksV2":{"totalCount":1,"items":[{"item":{"data":{"__typename":"Track","name":"Song","uri":"spotify:track:t3",
+              "artists":{"items":[{"profile":{"name":"Artist"}}]},"duration":{"totalMilliseconds":60000}}}}]}}}}
+        """))
+        assertEquals(listOf("t3", "Song", "Artist"), found.single().let { listOf(it.id, it.title, it.artist) })
+    }
+
+    @Test
+    fun `a refused change isn't taken for a done one`() {
+        assertTrue(changedLibrary(json("""{"data":{"addLibraryItems":{"__typename":"AddLibraryItemsResponse"}}}""")))
+        assertTrue(changedLibrary(json("""{"data":{"removeLibraryItems":{"__typename":"RemoveLibraryItemsResponse"}}}""")))
+        assertFalse(changedLibrary(json("""{"data":{"addLibraryItems":{"__typename":"LibraryLimitReached"}}}""")))
+        assertFalse(changedLibrary(json("""{"errors":[{"message":"no"}]}""")))
     }
 }

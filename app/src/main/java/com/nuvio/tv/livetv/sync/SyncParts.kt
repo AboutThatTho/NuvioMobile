@@ -8,7 +8,7 @@ import org.json.JSONObject
 
 /** Groups of eligible settings controlled by Setup Sync. */
 enum class SyncPart(val label: String, val description: String, val defaultOn: Boolean) {
-    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords.", true),
+    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords. Your Spotify sign-in too.", true),
     VPN("VPN profiles and protection", "VPN configurations, selected profile and automatic protection scope.", true),
     FAVORITES("Favorites and groups", "Favorite channels, hidden channels and group order.", true),
     HOME_ROWS("Home rows", "Live TV, Sports and On Demand rows you added to Home. Shared with your phone too.", true),
@@ -16,7 +16,7 @@ enum class SyncPart(val label: String, val description: String, val defaultOn: B
     CALENDAR("Calendar", "Followed and hidden shows.", true),
     BEHAVIOR("Behavior and options", "Playback and seek preview settings, guide refresh, recording, sorting, search and Calendar. Compatible options are shared with your phone.", true),
     LOOK("Look and layout", "Themes, menu, card styles and other visual options, kept the same on your TVs. Turn off to keep each TV its own.", true),
-    LAUNCHER("Launcher, nuTube and Music", "App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and nuTube's and Music's settings. Sign-ins stay on each TV.", true),
+    LAUNCHER("Launcher, nuTube and Music", "App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and nuTube's and Music's settings. Your liked songs and playlists too. Other sign-ins stay on each TV.", true),
     DISCOVER("Discover", "Your ratings, the channels you made, saved questions and Discover's settings, for each profile. The AI key stays on each device.", true)
 }
 
@@ -25,15 +25,10 @@ enum class SyncPart(val label: String, val description: String, val defaultOn: B
 internal class SyncParts(private val store: SharedPreferences) {
 
     init {
-        // Launcher, nuTube and Music came with the Nuvio+IPTV base (1.2.5). A TV updating from before it (it has
-        // seen Behavior, but not the Home rows part) starts with it off: switched on, its first sync would take
-        // another TV's app order, hidden and pinned apps and the rest in place of this TV's own. Turning it on
-        // later takes the saved copy, as asked.
-        if (!store.getBoolean(HOME_ROWS_SEEN, false) && store.getBoolean(BEHAVIOR_SEEN, false) &&
-            !store.contains(KEY + SyncPart.LAUNCHER.name)
-        ) {
-            store.edit().putBoolean(KEY + SyncPart.LAUNCHER.name, false).apply()
-        }
+        // Up to 1.3.0-beta.2 a TV updating from before 1.2.5 had Launcher, nuTube and Music switched off here without
+        // anyone choosing it, so hidden Quick Settings and the like never synced. A person's own choice is an account
+        // switch and still counts. What the saved copy has wins the first time.
+        if (store.contains(KEY + SyncPart.LAUNCHER.name)) store.edit().remove(KEY + SyncPart.LAUNCHER.name).apply()
         // Behavior and options became their own part: the first time, take the saved copy's values for it.
         if (!store.getBoolean(BEHAVIOR_SEEN, false)) {
             store.edit().putBoolean(BEHAVIOR_SEEN, true).putBoolean(FRESH + SyncPart.BEHAVIOR.name, true).apply()
@@ -110,7 +105,7 @@ internal class SyncParts(private val store: SharedPreferences) {
         local.keys().forEach { k ->
             if (DeviceSettingsBackup.isRecordingOptimization(k)) return@forEach
             val base = k.replace(PROFILE_SUFFIX, "")
-            val takeSaved = !DiscoverSync.combines(k) && base != "playlists" && base != "epg_sources" &&
+            val takeSaved = !DiscoverSync.combines(k) && !MusicListMerge.combines(k) && base != "playlists" && base != "epg_sources" &&
                 partOf(k)?.let { it in fresh } == true && remote.has(k)
             out.put(k, when {
                 !takeSaved -> local.get(k)
@@ -157,7 +152,7 @@ internal class SyncParts(private val store: SharedPreferences) {
         private val LOGIN_KEYS = setOf("playlists", "epg_sources", "own_playlist_profiles", "playlist_accounts", "epg_overrides", "network_folder", "usenet_sources_v1")
         private val FAVORITE_KEYS = setOf(
             "favorites", "hidden_channels", "hidden_groups", "hidden_playlists", "channel_names", "channel_logos", "channel_numbers",
-            "group_names", "group_order", "custom_groups", "channel_order", "channel_copies", "channel_audio",
+            "group_names", "group_order", "custom_groups", "channel_order", "channel_copies", "channel_backups", "channel_not_backups", "channel_audio",
             "picture_shapes", "locked_groups", "favorite_groups", "own_order_lists", "name_removals", "reminders",
             "vod_hidden_categories", "vod_group_order", "vod_group_names", "vod_playlist", "vod_tidy", "vod_tidy_hidden", "vod_hidden_home", "title_match_fixes", "recording_watched"
         )
@@ -173,14 +168,15 @@ internal class SyncParts(private val store: SharedPreferences) {
             "playlist_refresh_hours", "epg_refresh_hours", "epg_future_days", "epg_past_hours", "epg_offset_minutes",
             "record_pre_minutes", "record_post_minutes", "recording_space_rule", "recording_keep_days", "show_commercial_skip", "auto_skip_commercials", "record_series_keep", "reminder_lead_minutes",
             "catchup_prefer_hls", "catchup_cache", "catchup_shift_minutes", "timeshift_enabled", "timeshift_minutes",
-            "auto_reconnect", "auto_backup_channel", "hide_stray_entries", "captions_by_default",
+            "auto_reconnect", "auto_backup_channel", "channels_ahead", "hide_stray_entries", "captions_by_default", "replay_speed_percent",
             "channel_sort", "group_sort", "group_duplicate_channels", "guide_filter_language", "guide_filter_include_unknown", "guide_filter_listings", "vod_default_sort", "vod_sorts", "vod_merge_duplicates", "vod_hide_non_english",
             "calendar_hide_spoilers", "calendar_hide_watched", "calendar_skip_news_talk", "calendar_sports", "calendar_new_episode_cards",
             "guide_search_catalog", "guide_search_live", "guide_search_ondemand",
             "vod_search_catalog", "vod_search_live", "vod_search_ondemand", "search_order", "logo_sources_off",
             "clean_group_names", "clean_vod_group_names", "browse_by_channel_name",
-            "on_demand_enabled", "on_demand_auto_play", "on_demand_addon_posters", "on_demand_streams_position",
+            "on_demand_enabled", "on_demand_auto_play", "on_demand_first", "on_demand_addon_posters", "on_demand_streams_position",
             "on_demand_in_streams", "on_demand_play_direct",
+            "backup_group_by", "backup_source_order", "backup_quality_order", "backup_group_order",
             "subtitle_sync_enabled", "subtitle_sync_aggressive_mode", "subtitle_sync_tolerance_ms",
             "subtitle_sync_audio_fallback_enabled", "subtitle_sync_audio_sampling_mode"
         )
@@ -193,6 +189,7 @@ internal class SyncParts(private val store: SharedPreferences) {
             val base = key.replace(PROFILE_SUFFIX, "")
             return when {
                 DeviceSettingsBackup.isRecordingOptimization(key) -> null
+                MusicListMerge.isSignIn(key) -> SyncPart.LOGINS
                 LauncherSettingsSync.isKey(key) -> SyncPart.LAUNCHER
                 DiscoverSync.isKey(key) -> SyncPart.DISCOVER
                 base == AccountSwitches.KEY -> null

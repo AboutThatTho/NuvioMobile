@@ -81,6 +81,9 @@
     <string name="mui_leagues">Liga</string>
     <string name="mui_follow_more">Ikuti lainnya</string>
     <string name="mui_sports_card_design">Desain Kartu Pertandingan</string>
+    <string name="mui_sports_card_fade">Memudar</string>
+    <string name="mui_sports_card_stacked">Bertumpuk</string>
+    <string name="mui_sports_card_tiles">Ubin</string>
     <string name="mui_sports_card_design_hint">Tampilan kartu pertandingan di halaman Olahraga</string>
     <string name="mui_sports_card_gradient">Gradasi</string>
     <string name="mui_sports_card_split">Terbagi</string>

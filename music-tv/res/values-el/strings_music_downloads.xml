@@ -11,4 +11,6 @@
         <item quantity="one">%d τραγούδι</item>
         <item quantity="other">%d τραγούδια</item>
     </plurals>
+    <string name="music_dl_on_this_device">Σε αυτή τη συσκευή</string>
+    <string name="music_dl_local_subtitle_device">Τραγούδια που λάβατε και μουσική σε αυτή τη συσκευή</string>
 </resources>

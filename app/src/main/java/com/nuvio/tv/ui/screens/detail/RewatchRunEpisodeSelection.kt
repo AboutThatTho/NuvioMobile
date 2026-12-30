@@ -1,10 +1,14 @@
 package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.core.tracking.RewatchRunPosition
+import com.nuvio.tv.core.util.parseEpisodeReleaseLocalDate
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.ui.screens.home.CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS
 import com.nuvio.tv.ui.screens.home.isNextUpEpisodeUnaired
 import com.nuvio.tv.ui.util.parseEpisodeReleaseDate
+import java.time.Clock
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -57,49 +61,42 @@ internal fun RewatchRunPosition.playActionFor(
  * episode after the run decides instead; an unaired step is offered again as soon as the user allows
  * unaired episodes. Airedness is the rule the Continue Watching Next Up row already applies, see
  * [isRunEpisodeOfferable], so the screen and the row cannot disagree about the same episode.
- *
- * @param today the day airedness is read against, so callers and tests decide the clock.
  */
 internal fun nextEpisodeAfterRun(
     episodes: List<Video>,
     run: RewatchRunPosition,
     showUnairedNextUp: Boolean = true,
-    today: LocalDate = LocalDate.now(ZoneId.systemDefault()),
-): Video? =
-    episodes
+    clock: Clock = Clock.systemDefaultZone(),
+): Video? {
+    // Where the show's playback order lists the episode the run sits at.
+    val at = episodes.firstOrNull { it.season == run.seasonNumber && it.episode == run.episodeNumber }
+    val runSeason = at?.listSeason ?: run.seasonNumber
+    val runEpisode = at?.listEpisode ?: run.episodeNumber
+    return episodes
         .filter { video -> video.season != null && video.episode != null }
-        .sortedWith(compareBy<Video>({ video -> video.season ?: 0 }, { video -> video.episode ?: 0 }))
+        .sortedWith(compareBy<Video>({ video -> video.listSeason ?: 0 }, { video -> video.listEpisode ?: 0 }))
         .firstOrNull { video ->
-            val season = video.season ?: return@firstOrNull false
-            val episode = video.episode ?: return@firstOrNull false
-            val afterRun = season > run.seasonNumber || (season == run.seasonNumber && episode > run.episodeNumber)
-            afterRun && isRunEpisodeOfferable(video, run.seasonNumber, showUnairedNextUp, today)
+            val season = video.listSeason ?: return@firstOrNull false
+            val episode = video.listEpisode ?: return@firstOrNull false
+            val afterRun = season > runSeason || (season == runSeason && episode > runEpisode)
+            afterRun && isRunEpisodeOfferable(video, runSeason, showUnairedNextUp, clock)
         }
+}
 
 /**
- * Whether a run step may be offered, decided the way the Continue Watching Next Up row decides the
- * same question.
- *
- * An episode counts as aired once its release date is today or earlier, and an episode with no date
- * at all counts as unaired, which is how the row treats a missing date: it is no more watchable than
- * one dated ahead. An unaired step is skipped while the user hides unaired episodes, and the same
- * setting allows it again when the user shows them. A dated step into the next season also has to
- * fall inside the same seven day window the row uses, so a next season that is still months away is
- * not offered even with unaired episodes allowed. A next season step without a date has no day count
- * to measure against, so the setting alone decides it, because most catalogues ship no air dates at
- * all and refusing the step would end the run there.
+ * Use the same airtime and seven-day preview window as Next Up. When previews are enabled,
+ * allow undated steps across seasons so a catalogue without air dates can continue a run.
  */
 private fun isRunEpisodeOfferable(
     video: Video,
     runSeasonNumber: Int,
     showUnairedNextUp: Boolean,
-    today: LocalDate,
+    clock: Clock,
 ): Boolean {
-    val season = video.season ?: return false
-    val releaseDate = parseEpisodeReleaseDate(video.released)
-    if (!isNextUpEpisodeUnaired(releaseDate, today)) return true
-    if (!showUnairedNextUp) return false
+    val season = video.listSeason ?: return false
+    if (!showUnairedNextUp) return !isNextUpEpisodeUnaired(video.released, clock)
     if (season == runSeasonNumber) return true
-    val daysUntilRelease = releaseDate?.let { date -> ChronoUnit.DAYS.between(today, date) } ?: return true
+    val releaseDate = parseEpisodeReleaseLocalDate(video.released, clock.zone) ?: return true
+    val daysUntilRelease = ChronoUnit.DAYS.between(LocalDate.now(clock), releaseDate)
     return daysUntilRelease <= CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS
 }

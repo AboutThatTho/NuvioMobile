@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_order_title">"Thứ tự phát"</string>
+    <string name="playback_order_short">"Thứ tự"</string>
+    <string name="playback_order_setting_sub">"Xem phim bộ theo thứ tự tập khác, chẳng hạn theo DVD hoặc theo cốt truyện. Chọn bằng nút Thứ tự phát trên trang của phim, khi phim có nhiều thứ tự."</string>
+    <string name="playback_order_original">"Thứ tự gốc"</string>
+    <string name="playback_order_air_date">"Ngày phát sóng gốc"</string>
+    <string name="playback_order_absolute">"Thứ tự tuyệt đối"</string>
+    <string name="playback_order_dvd">"Thứ tự DVD"</string>
+    <string name="playback_order_digital">"Thứ tự kỹ thuật số"</string>
+    <string name="playback_order_story">"Thứ tự cốt truyện"</string>
+    <string name="playback_order_production">"Thứ tự sản xuất"</string>
+    <string name="playback_order_tv">"Thứ tự TV"</string>
+    <string name="playback_order_original_note">"Các mùa thông thường của phim"</string>
+    <string name="playback_order_air_date_note">"Theo thứ tự phát sóng lần đầu"</string>
+    <string name="playback_order_absolute_note">"Một danh sách dài, không chia mùa"</string>
+    <string name="playback_order_dvd_note">"Như trên đĩa DVD"</string>
+    <string name="playback_order_digital_note">"Như trên dịch vụ trực tuyến"</string>
+    <string name="playback_order_story_note">"Nhóm theo mạch truyện"</string>
+    <string name="playback_order_production_note">"Theo thứ tự sản xuất các tập"</string>
+    <string name="playback_order_tv_note">"Như đã chiếu trên TV"</string>
+    <string name="playback_order_shuffle_note">"Các tập theo thứ tự ngẫu nhiên"</string>
+</resources>

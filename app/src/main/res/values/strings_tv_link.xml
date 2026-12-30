@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Playing on the TV from a phone, and the phone as its remote (core/tvlink, mobile/MobileTvRemote.kt). %1$s is the phone's or the TV's name. -->
+    <string name="tv_link_ask_title">Let %1$s Play on This TV?</string>
+    <string name="tv_link_ask_text">It can start videos here and be your remote. Check that it shows this number too.</string>
+    <string name="tv_link_allow">Allow</string>
+    <string name="tv_link_play_on_tv">Play on TV</string>
+    <string name="tv_link_choose_allow">Choose Allow on the TV. It shows this number too.</string>
+    <string name="tv_link_playing_on">Playing on %1$s</string>
+    <string name="tv_link_connect_to">Connect to %1$s</string>
+    <string name="tv_link_connected_to">Connected to %1$s</string>
+    <string name="tv_link_denied">%1$s didn\'t allow this phone.</string>
+    <string name="tv_link_not_open">Open Nuvio Launcher on %1$s, then try again.</string>
+    <string name="tv_link_no_answer">%1$s isn\'t answering.</string>
+    <string name="tv_link_other_app">Another app is open on the TV. Home brings Nuvio back.</string>
+    <string name="tv_link_up">Up</string>
+    <string name="tv_link_down">Down</string>
+    <string name="tv_link_left">Left</string>
+    <string name="tv_link_right">Right</string>
+    <string name="tv_link_rewind">Rewind</string>
+    <string name="tv_link_forward">Fast Forward</string>
+    <string name="tv_link_found_title">%1$s Is Nearby</string>
+    <string name="tv_link_found_text">Play on it from here, or use this phone as its remote.</string>
+    <string name="tv_link_remote">Remote</string>
+    <string name="tv_link_add_songs">Add Songs</string>
+    <string name="tv_link_watch_on_phone">Watch on Phone</string>
+    <string name="tv_link_open_on_phone">Open Nuvio on your phone, then try again.</string>
+    <string name="tv_link_party_open">Let Guests Add Songs</string>
+    <string name="tv_link_party_ask">Approve Songs First</string>
+    <string name="tv_link_switch">Switch TV</string>
+    <string name="tv_link_not_listed">Don\'t see your TV? Open Nuvio Launcher on it.</string>
+    <string name="tv_link_asleep">%1$s is in standby. Press any button to wake it.</string>
+    <!-- The remote for the TV's other apps, with the code the TV itself shows (PhoneBoxLink.kt): tv_link_box_*. -->
+    <string name="tv_link_box_start">Control Other Apps</string>
+    <string name="tv_link_box_code">Type the code shown on the TV.</string>
+    <string name="tv_link_box_wrong">That isn\'t the code on the TV. Try again.</string>
+    <string name="tv_link_dont_allow">Don\'t Allow</string>
+    <string name="tv_link_not_now">Nobody answered on %1$s. Choose it to ask again.</string>
+    <string name="tv_link_bar">Connect to TV Bar</string>
+    <string name="tv_link_bar_sub">At the bottom of the screen while a TV is nearby. When it\'s off, Play on TV is under More.</string>
+    <string name="tv_link_bar_hidden">Play on TV is under More now. To bring the bar back, go to Settings › Menu Bar.</string>
+</resources>

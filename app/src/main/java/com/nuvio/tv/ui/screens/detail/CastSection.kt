@@ -2,11 +2,13 @@ package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.ui.components.nuvioCardGlow
 import com.nuvio.tv.ui.components.nuvioTileRing
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
+import com.nuvio.tv.ui.screens.home.NuvioFastText
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
 
@@ -65,6 +67,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.onClick
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
@@ -240,7 +243,7 @@ fun CastSection(
         }
 
         LazyRow(
-            modifier = Modifier
+            modifier = Modifier.pageRowFade(listState)
                 .fillMaxWidth()
                 .then(if (sectionFocusRequester != null) Modifier.focusRequester(sectionFocusRequester) else Modifier)
                 .onFocusChanged { state ->
@@ -490,6 +493,7 @@ private fun CastMemberItem(
                 .clearAndSetSemantics {
                     contentDescription = cardDescription
                     role = Role.Button
+                    onClick { onClick(); true } // A phone's tap and a screen reader press it by this
                 },
             shape = CardDefaults.shape(
                 shape = CircleShape
@@ -533,7 +537,7 @@ private fun CastMemberItem(
                         modifier = Modifier.fillMaxSize().background(currentBgColor),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
+                        NuvioFastText(
                             text = member.name.firstGraphemeOrNull()?.uppercase() ?: "?",
                             style = initialsStyle,
                             color = NuvioTheme.colors.TextPrimary
@@ -550,7 +554,7 @@ private fun CastMemberItem(
                 .fillMaxWidth()
                 .height(labelAreaHeight)
         ) {
-            Text(
+            NuvioFastText(
                 text = member.name,
                 modifier = Modifier.align(member.name.contentTextDirection().toAbsoluteAlignment()),
                 style = nameStyle.copy(textDirection = member.name.contentTextDirection()),
@@ -568,7 +572,7 @@ private fun CastMemberItem(
                     else -> character
                 }
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-                Text(
+                NuvioFastText(
                     text = displayCharacter,
                     modifier = Modifier.align(displayCharacter.contentTextDirection().toAbsoluteAlignment()),
                     style = characterStyle.copy(

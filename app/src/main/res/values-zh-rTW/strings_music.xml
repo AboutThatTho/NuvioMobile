@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"隨機"</string>
     <string name="music_p2_stop">"停止"</string>
     <string name="music_p2_this_device">"此裝置"</string>
-    <string name="music_p2_up_next">"下一集"</string>
     <string name="music_p2_waiting_for_approval">"正在等待批准…"</string>
     <string name="music_p2_downloading_pct">"下載中 · %1$d%%"</string>
     <string name="music_p2_connected_as">"以 %1$s 身分連線"</string>
@@ -40,10 +39,8 @@
     <string name="music_gemini_cancel">"取消"</string>
     <string name="music_gemini_playlists">"播放清單"</string>
     <string name="music_integrations_connected_to">"已連線到 %1$s"</string>
-    <string name="music_integrations_playlist_link">"播放清單連結"</string>
     <string name="music_integrations_username">"使用者名稱"</string>
     <string name="music_integrations_password">"密碼"</string>
-    <string name="music_integrations_importing">"匯入中…"</string>
     <string name="music_server">"伺服器"</string>
     <string name="music_refresh">"重新整理"</string>
     <string name="music_party_unlock">"解鎖"</string>
@@ -112,7 +109,6 @@
     <string name="music_integrations_navidrome">"Navidrome"</string>
     <string name="music_integrations_lastfm">"Last.fm"</string>
     <string name="music_integrations_sources">"音樂來源"</string>
-    <string name="music_integrations_spotify">"Spotify 播放清單"</string>
     <string name="music_integrations_webdav">"WebDAV"</string>
     <string name="music_account_sign_in">"登入"</string>
     <string name="music_account_sign_out">"登出"</string>
@@ -150,7 +146,6 @@
     <string name="music_p2_download_rest">"下載其餘"</string>
     <string name="music_p2_download_this_track">"下載此曲目"</string>
     <string name="music_p2_drive">"雲端硬碟"</string>
-    <string name="music_p2_exit_canvas">"離開畫布"</string>
     <string name="music_p2_featured">"精選"</string>
     <string name="music_p2_finding_the_tv_s_network">"正在尋找電視的網路位址…"</string>
     <string name="music_p2_google_drive_connected">"Google 雲端硬碟已連接"</string>
@@ -190,7 +185,7 @@
     <string name="music_p2_popular">"熱門"</string>
     <string name="music_p2_preparing">"正在準備…"</string>
     <string name="music_p2_previous">"上一首"</string>
-    <string name="music_p2_radio">"電台"</string>
+    <string name="music_p2_radio">"播放歌曲電台"</string>
     <string name="music_p2_refresh_youtube_music">"重新整理 YouTube Music"</string>
     <string name="music_p2_refreshing">"正在重新整理…"</string>
     <string name="music_p2_repeat_all">"清單循環"</string>
@@ -271,18 +266,16 @@
     <string name="music_integrations_setup_webdav">"設定 WebDAV"</string>
     <string name="music_integrations_add_source">"新增來源"</string>
     <string name="music_integrations_lastfm_username">"Last.fm 使用者名稱"</string>
-    <string name="music_integrations_or_import">"或匯入公開播放清單"</string>
     <string name="music_integrations_close">"關閉整合"</string>
     <string name="music_integrations_addons_help">"新增 BitChord 類擴充套件以搜尋其曲庫。"</string>
-    <string name="music_integrations_spotify_sign_in_help">"電視會開啟 Spotify 的官方登入頁面。工作階段 Cookie 會加密保存在這台電視上。"</string>
+    <string name="music_integrations_spotify_sign_in_help">"你在 Spotify 自己的頁面登入。Nuvio 絕不會看到你的密碼。"</string>
+    <string name="music_spotify_synced">"播放清單：%1$d · 已按讚的歌曲：%2$d"</string>
+    <string name="music_spotify_both_ways">"你在 Nuvio 按讚或取消按讚的歌曲也會在 Spotify 變更，反之亦然。"</string>
     <string name="music_integrations_link_navidrome">"連結 Navidrome"</string>
     <string name="music_integrations_lastfm_help">"登入 Last.fm 帳戶以記錄收聽（scrobble）。"</string>
     <string name="music_integrations_relink">"重新連結"</string>
-    <string name="music_integrations_import_playlist">"匯入播放清單"</string>
-    <string name="music_integrations_paste_spotify_link">"請先貼上 Spotify 播放清單連結。"</string>
     <string name="music_integrations_lastfm_password">"Last.fm 密碼"</string>
     <string name="music_integrations_webdav_help">"從你自己的伺服器串流音樂資料夾。"</string>
-    <string name="music_integrations_import_failed">"無法匯入該播放清單。"</string>
     <string name="music_integrations_navidrome_help">"連結 Navidrome / Subsonic 音樂伺服器。"</string>
     <string name="music_integrations_log_in">"登入"</string>
     <string name="music_integrations_turn_scrobbling_on">"開啟 scrobble"</string>
@@ -293,7 +286,7 @@
     <string name="music_integrations_open_navidrome">"開啟 Navidrome"</string>
     <string name="music_integrations_open_webdav">"開啟 WebDAV"</string>
     <string name="music_link_with_phone">"用手機連結"</string>
-    <string name="music_integrations_subtitle">"Last.fm、ListenBrainz、播放清單匯入和自有伺服器。"</string>
+    <string name="music_integrations_subtitle">"Spotify, Last.fm、ListenBrainz、播放清單匯入和自有伺服器。"</string>
     <string name="music_settings_detail_radio">"佇列結束時開始電台混音。"</string>
     <string name="music_settings_detail_skip_silence">"略過曲目中較長的靜音段落。"</string>
     <string name="music_account_scan_or_go">"用手機掃描 QR 碼，或前往 %1$s 並輸入："</string>
@@ -411,6 +404,7 @@
     <string name="music_spotify_cursor_off_hint">"游標已關閉。按返回鍵或「取消」。"</string>
     <string name="music_spotify_dpad_hint">"方向鍵移動游標 · OK 點選 · 返回鍵隱藏"</string>
     <string name="music_spotify_waiting">"正在等待 Spotify 登入。"</string>
+    <string name="music_spotify_not_google">"此處無法使用 Google 登入。請使用你的 Spotify 電子郵件。"</string>
     <string name="music_share_page_title">"Nuvio 音樂"</string>
     <string name="music_share_download_all">"全部下載（.zip）"</string>
     <string name="music_share_footer">"只有這個網路上的裝置能開啟此頁面。在電視上停止分享即可關閉。"</string>
@@ -438,9 +432,6 @@
     <string name="music_integrations_signed_out">"已登出 Last.fm。"</string>
     <string name="music_integrations_signed_in_scrobbling">"已登入為 %1$s。Scrobble 已開啟。"</string>
     <string name="music_integrations_lastfm_rejected">"Last.fm 拒絕了登入。"</string>
-    <string name="music_integrations_reading_playlist">"正在讀取播放清單…"</string>
-    <string name="music_integrations_matched_tracks">"已比對 %1$d/%2$d 首曲目…"</string>
-    <string name="music_integrations_imported_tracks">"已將 %1$d/%2$d 首曲目匯入「%3$s」。"</string>
     <string name="music_search_no_match">"沒有與「%1$s」相符的內容。請試試其他拼法。"</string>
     <string name="music_search_top_result">"最佳結果"</string>
     <string name="music_local_open_phone">"在手機上開啟 %1$s"</string>
@@ -491,7 +482,6 @@
     <string name="music_navidrome_playlist_failed">"無法載入該播放清單。"</string>
     <string name="music_navidrome_connect_failed">"無法連線。"</string>
     <string name="music_youtube_music_busy">"YouTube Music 忙碌中；等待 20 秒。"</string>
-    <string name="music_youtube_music_limited">"YouTube Music 暫時限制了請求。請等幾分鐘後再次同步。已加入的曲目不受影響。"</string>
     <string name="music_optional">"選填"</string>
     <string name="music_err_addon_manifest">無法讀取擴充套件的資訊清單。</string>
     <string name="music_err_addon_url">這不是有效的擴充套件網址。</string>

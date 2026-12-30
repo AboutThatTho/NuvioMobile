@@ -36,7 +36,12 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.input.key.Key
+import com.nuvio.tv.ui.testing.phoneClock
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.test.hasText
@@ -47,14 +52,16 @@ import com.nuvio.tv.livetv.mui.MuiScale
 import com.nuvio.tv.livetv.mui.MuiSubTab
 import com.nuvio.tv.livetv.mui.MuiTheme
 import com.nuvio.tv.livetv.mui.MuiTopRound
-import com.nuvio.tv.livetv.ondemand.MuiPlaylistButton
+import com.nuvio.tv.ui.components.AtNuvioSize
+import com.nuvio.tv.livetv.ondemand.PlaylistButton
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.screens.library.FilterOption
 import com.nuvio.tv.ui.screens.library.LibrarySelectorsRow
 import com.nuvio.tv.ui.screens.library.LibrarySortOption
 import com.nuvio.tv.ui.screens.library.LibraryTypeTab
-import com.nuvio.tv.ui.screens.library.LibraryWatchedFilter
+import com.nuvio.tv.ui.screens.library.LibraryUiState
+import com.nuvio.tv.ui.screens.library.libraryFilters
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
@@ -153,6 +160,38 @@ class DropDownMenusTest {
         }
     }
 
+    @Test
+    @Config(qualifiers = "w360dp-h740dp-port-xhdpi")
+    fun `a long list that drops up on a phone stays under the clock, with its rows clear of the name`() {
+        MobileMode.touchscreen = true
+        MobileMode.phoneDevice = true
+        show { Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.BottomEnd) { Sort(60) } }
+        press("Open")
+        val clock = 90
+        compose.phoneClock(clock)
+        settle()
+        compose.onAllNodes(isRoot()).onLast().performTouchInput { swipeUp(centerY, centerY - 333f) }
+        settle()
+        compose.picture("phone long list up")
+        val name = compose.onNodeWithText("Sort").fetchSemanticsNode().boundsInRoot
+        assertTrue("$name", name.top > clock)
+        val rows = compose.onAllNodesWithText("Choice", substring = true).fetchSemanticsNodes().filter { it.boundsInRoot.height > 0f }
+        assertTrue("$name", rows.isNotEmpty() && rows.all { it.boundsInRoot.top >= name.bottom + 12f })
+        compose.assertTapsFit()
+    }
+
+    @Test fun `the highlighted row of a long list that has scrolled is whole`() {
+        show { Box(Modifier.fillMaxSize().padding(12.dp), contentAlignment = Alignment.BottomEnd) { Sort(60) } }
+        press("Open")
+        repeat(14) {
+            compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(Key.DirectionDown) }
+            settle()
+        }
+        compose.picture("long list scrolled")
+        compose.onNodeWithText("Choice 15").assertIsFocused()
+        compose.assertNothingCutOff { settle() }
+    }
+
     @Test fun `it goes where there is room and never off the screen`() {
         val size = 20
         for (x in 0..1880 step 94) for (y in 0..1040 step 52) for (wide in listOf(40, 200, 620)) {
@@ -167,6 +206,13 @@ class DropDownMenusTest {
             }
             assertTrue("$button has room", place.tallest >= 400)
         }
+    }
+
+    @Test fun `a menu that moves over to fit stays off the side of the screen`() {
+        // Rate on Discover, on an upright phone: neither side has room for the whole menu.
+        val place = DropDownPlace(Rect(400f, 1300f, 520f, 1420f), 1080, 2400, 32)
+        assertEquals(1080 - 32, place.left(735) + 735)
+        assertEquals(32, DropDownPlace(Rect(560f, 1300f, 680f, 1420f), 1080, 2400, 32).left(735))
     }
 
     /** The redesigned pages draw at their own scale; their menus open from tabs, pills, round and playlist buttons. */
@@ -191,21 +237,22 @@ class DropDownMenusTest {
         MuiTopRound(Icons.Default.SwapVert, "Guide Tools", modifier = place, requester = focus, onClick = press)
     }
     @Test fun `from a redesigned page's playlist button`() = redesigned(Alignment.TopCenter, "mui playlist") { place, focus, press ->
-        MuiPlaylistButton("All Playlists", place.focusRequester(focus), press)
+        AtNuvioSize { PlaylistButton("All Playlists", place.focusRequester(focus), press) }
     }
 
     @Test fun `Library's boxes`() {
         show {
             var open by remember { mutableStateOf<String?>(null) }
             Box(Modifier.padding(horizontal = 48.dp, vertical = 90.dp)) {
+                val state = LibraryUiState(
+                    availableTypeTabs = listOf(LibraryTypeTab.All), availableSortOptions = LibrarySortOption.entries,
+                    availableGenres = List(24) { FilterOption("Genre $it", "Genre $it", it) }, availableYears = List(50) { FilterOption("y$it", "${2026 - it}", it) },
+                    selectedTypeTab = LibraryTypeTab.All, selectedSortOption = LibrarySortOption.ADDED_DESC, selectedGenre = "Genre 12",
+                )
                 LibrarySelectorsRow(
-                    listTabs = emptyList(), typeTabs = listOf(LibraryTypeTab.All), sortOptions = LibrarySortOption.entries,
-                    genres = List(24) { FilterOption("Genre $it", "Genre $it", it) }, years = List(50) { FilterOption("y$it", "${2026 - it}", it) },
-                    selectedListKey = null, selectedTypeTab = LibraryTypeTab.All, selectedSortOption = LibrarySortOption.ADDED_DESC,
-                    selectedGenre = "Genre 12", selectedYear = null, selectedWatchedFilter = LibraryWatchedFilter.entries.first(),
+                    libraryFilters(state, {}, {}, {}, {}, {}, {}),
                     primaryFocusRequester = remember { FocusRequester() }, upFocusRequester = remember { FocusRequester() },
                     expandedPicker = open, onExpandedChange = { key, on -> open = key.takeIf { on } },
-                    onSelectList = {}, onSelectType = {}, onSelectSort = {}, onSelectGenre = {}, onSelectYear = {}, onSelectWatchedFilter = {},
                 )
             }
         }

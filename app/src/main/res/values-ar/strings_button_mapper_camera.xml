@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="button_mapper_camera">إظهار الكاميرا أو إخفاؤها</string>
+    <string name="button_mapper_camera_subtitle">فتح الكاميرا في نافذة صغيرة، وإغلاقها بالضغطة التالية</string>
+    <string name="button_mapper_camera_none">أضف كاميرا أولًا: الإعدادات السريعة ثم الكاميرات.</string>
+</resources>

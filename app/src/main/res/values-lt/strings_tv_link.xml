@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_link_ask_title">Leisti %1$s leisti vaizdą šiame televizoriuje?</string>
+    <string name="tv_link_ask_text">Jis galės čia paleisti vaizdo įrašus ir būti jūsų pulteliu. Patikrinkite, ar jis taip pat rodo šį skaičių.</string>
+    <string name="tv_link_allow">Leisti</string>
+    <string name="tv_link_play_on_tv">Leisti televizoriuje</string>
+    <string name="tv_link_choose_allow">Televizoriuje pasirinkite „Leisti“. Jis taip pat rodo šį skaičių.</string>
+    <string name="tv_link_playing_on">Leidžiama: %1$s</string>
+    <string name="tv_link_connect_to">Prisijungti prie: %1$s</string>
+    <string name="tv_link_connected_to">Prisijungta prie: %1$s</string>
+    <string name="tv_link_denied">%1$s neleido šio telefono.</string>
+    <string name="tv_link_not_open">Atidarykite „Nuvio Launcher“ įrenginyje %1$s ir bandykite dar kartą.</string>
+    <string name="tv_link_no_answer">%1$s neatsako.</string>
+    <string name="tv_link_other_app">Televizoriuje atidaryta kita programa. Pradžia grąžina „Nuvio“.</string>
+    <string name="tv_link_up">Aukštyn</string>
+    <string name="tv_link_down">Žemyn</string>
+    <string name="tv_link_left">Kairėn</string>
+    <string name="tv_link_right">Dešinėn</string>
+    <string name="tv_link_rewind">Atsukti</string>
+    <string name="tv_link_forward">Persukti pirmyn</string>
+    <string name="tv_link_found_title">%1$s yra netoliese</string>
+    <string name="tv_link_found_text">Leiskite jame iš čia arba naudokite šį telefoną kaip pultelį.</string>
+    <string name="tv_link_remote">Pultelis</string>
+    <string name="tv_link_add_songs">Pridėti dainų</string>
+    <string name="tv_link_watch_on_phone">Žiūrėti telefone</string>
+    <string name="tv_link_open_on_phone">Atidarykite „Nuvio“ telefone ir bandykite dar kartą.</string>
+    <string name="tv_link_party_open">Leisti svečiams pridėti dainų</string>
+    <string name="tv_link_party_ask">Pirmiausia patvirtinti dainas</string>
+    <string name="tv_link_switch">Keisti televizorių</string>
+    <string name="tv_link_not_listed">Nematote savo televizoriaus? Atidarykite jame „Nuvio Launcher“.</string>
+    <string name="tv_link_asleep">%1$s veikia budėjimo režimu. Paspauskite bet kurį mygtuką, kad pažadintumėte.</string>
+    <string name="tv_link_box_start">Valdyti kitas programas</string>
+    <string name="tv_link_box_code">Įveskite televizoriuje rodomą kodą.</string>
+    <string name="tv_link_box_wrong">Tai ne televizoriuje rodomas kodas. Bandykite dar kartą.</string>
+    <string name="tv_link_dont_allow">Neleisti</string>
+    <string name="tv_link_not_now">Niekas neatsakė įrenginyje %1$s. Pasirinkite jį, kad paklaustumėte dar kartą.</string>
+    <string name="tv_link_bar">Prisijungimo prie televizoriaus juosta</string>
+    <string name="tv_link_bar_sub">Ekrano apačioje, kai netoliese yra televizorius. Kai išjungta, „Leisti televizoriuje“ yra skiltyje Daugiau.</string>
+    <string name="tv_link_bar_hidden">„Leisti televizoriuje“ dabar yra skiltyje Daugiau. Juostą grąžinsite čia: Nustatymai › Meniu juosta.</string>
+</resources>

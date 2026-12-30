@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 
@@ -88,7 +89,7 @@ internal fun MusicListenBrainzCard(onLinkWithPhone: () -> Unit) {
                     },
                     modifier = Modifier.focusRequester(linkFocus)
                 )
-                MusicButton(stringResource(R.string.music_link_with_phone), onLinkWithPhone, icon = Icons.Default.QrCode2)
+                if (!rememberIsPhoneDevice()) MusicButton(stringResource(R.string.music_link_with_phone), onLinkWithPhone, icon = Icons.Default.QrCode2)
             }
         }
         CardLine(error, MusicPalette.error)

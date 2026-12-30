@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">Bestand kiezen</string>
     <string name="my_themes_web_wrong">Dat is geen themabestand.</string>
     <string name="my_themes_web_make">Maak je eigen</string>
-    <string name="my_themes_web_make_about">Je tv verandert als je op Toevoegen drukt. Druk nog eens met dezelfde naam om het verder aan te passen.</string>
+    <string name="my_themes_web_make_about">Je tv toont elke wijziging meteen. Druk op Toevoegen om het thema te bewaren. Druk nog eens met dezelfde naam om het verder aan te passen.</string>
     <string name="my_themes_web_start">Beginnen met</string>
     <string name="my_themes_web_name">Naam van het thema</string>
     <string name="my_themes_web_maker">Gemaakt door</string>

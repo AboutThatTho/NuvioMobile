@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">Server</string>
     <string name="iptv_phone_username_label">Brukernavn</string>
     <string name="iptv_phone_password_label">Passord</string>
-    <string name="iptv_phone_include_live">Inkluder TV-kanaler</string>
-    <string name="iptv_phone_include_vod">Inkluder filmer og serier (On Demand)</string>
     <string name="iptv_phone_epg_label">EPG-lenke</string>
     <string name="iptv_phone_send">Send til TV</string>
     <string name="iptv_phone_network_note">Virker bare på samme Wi‑Fi som TV-en din. Denne siden slutter å virke når du lukker skjermen på TV-en.</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">Lim inn EPG-lenken.</string>
     <string name="iptv_phone_kind_missing">Velg hva som skal legges til.</string>
     <string name="iptv_phone_sent">Sendt. Se på TV-en din.</string>
+    <string name="iptv_phone_mode_add">Legg til ny</string>
+    <string name="iptv_phone_mode_edit">Rediger eksisterende</string>
+    <string name="iptv_phone_edit_pick">Trykk på den du vil endre.</string>
+    <string name="iptv_phone_edit_locked">Innlogginger for spillelister er låst. Åpne en spilleliste for redigering på TV-en, skriv inn PIN-koden, og skann koden på nytt.</string>
+    <string name="iptv_phone_edit_gone">Den er ikke lenger på TV-en din.</string>
+    <string name="iptv_phone_keep_saved">La stå tomt for å beholde det lagrede</string>
+    <string name="iptv_phone_edit_saved">%1$s er lagret. TV-en oppdaterer nå.</string>
 </resources>

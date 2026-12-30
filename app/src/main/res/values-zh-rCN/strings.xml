@@ -900,7 +900,6 @@
     <string name="layout_modern_sidebar">现代侧边栏</string>
     <string name="layout_modern_sidebar_sub">启用浮动式侧边栏导航。</string>
     <string name="layout_modern_sidebar_blur">现代侧边栏模糊</string>
-    <string name="layout_modern_sidebar_blur_sub">切换现代侧边栏表面的模糊效果。</string>
     <string name="layout_fullscreen_hero_backdrop">全屏焦点区块背景</string>
     <string name="layout_fullscreen_hero_backdrop_sub">将焦点区块背景延伸到整个屏幕。</string>
     <string name="layout_classic_focus_gradient">焦点项目渐变</string>
@@ -921,6 +920,8 @@
     <string name="layout_addon_name_sub">在目录标题下方显示来源名称。</string>
     <string name="layout_catalog_type">显示目录类型</string>
     <string name="layout_catalog_type_sub">在目录名称旁显示类型后缀 (电影/剧集)。</string>
+    <string name="layout_collection_item_preview">合集内容预览</string>
+    <string name="layout_collection_item_preview_sub">当合集使用标签页布局时，在网格旁显示当前高亮作品的信息。</string>
     <string name="layout_hide_unreleased">隐藏未发行内容</string>
     <string name="layout_hide_unreleased_sub">隐藏尚未发行的电影和节目。</string>
     <string name="layout_section_detail">详情页面</string>
@@ -1266,7 +1267,7 @@
 
     <string name="trakt_description">使用 Trakt 同步您的观看列表、观看进度、继续观看、记录和个人列表。</string>
     <string name="trakt_connected_as">以 %1$s 身份连接</string>
-    <string name="trakt_awaiting_instruction">前往 trakt.tv/activate 并输入此代码：</string>
+    <string name="trakt_awaiting_instruction">前往 auth.trakt.tv/activate 并输入此代码：</string>
     <string name="trakt_waiting_approval">正在等待批准…</string>
     <string name="qr_login_approved">登录已批准。正在完成登录…</string>
     <string name="qr_login_pending">正在等待手机上的批准…</string>
@@ -1337,13 +1338,6 @@
     <string name="debug_member_tier_two">支持者+</string>
     <string name="debug_buffer_logs_title">启用 BUFFER 日志</string>
     <string name="debug_buffer_logs_subtitle">将周期性播放器缓冲诊断输出到 logcat (默认禁用)</string>
-    <string name="debug_section_account">账户</string>
-    <string name="debug_manual_signin_title">手动登录</string>
-    <string name="debug_manual_signin_subtitle">使用电子邮件和密码登录 (Supabase 验证)</string>
-    <string name="debug_email_placeholder">电子邮件</string>
-    <string name="debug_password_placeholder">密码</string>
-    <string name="debug_signing_in">登录中…</string>
-    <string name="debug_sign_in">登录</string>
     <string name="debug_error_dialog_title">播放错误</string>
     <string name="debug_error_dialog_subtitle">播放期间发生错误。\n\n错误：测试模拟错误 - 这不是真正的失败。来源返回 HTTP 503 (服务不可用)。</string>
     <string name="debug_dismiss">关闭</string>
@@ -1910,7 +1904,7 @@
     <string name="auth_qr_manual_instruction">或前往 %1$s 并输入</string>
     <string name="auth_qr_refresh">刷新 QR</string>
     <string name="auth_qr_continue_without_account">不使用账户继续</string>
-    <string name="auth_qr_connected">您的账户已在此电视上连接。</string>
+    <string name="auth_qr_connected">您的账户已在此设备上连接。</string>
     <string name="auth_qr_synced_data">您的同步数据</string>
     <string name="auth_qr_generating">正在生成 QR…</string>
     <string name="auth_qr_unavailable">QR 不可用。刷新以重试。</string>
@@ -2080,7 +2074,7 @@
     <string name="trakt_error_public_request_failed">Trakt 请求失败</string>
     <string name="trakt_error_list_not_found_or_private">Trakt 列表不存在或非公开</string>
     <string name="trakt_error_rate_limit_reached">已达 Trakt 速率限制</string>
-    <string name="trakt_status_enter_activation_code">在 trakt.tv/activate 输入代码</string>
+    <string name="trakt_status_enter_activation_code">在 auth.trakt.tv/activate 输入代码</string>
     <string name="trakt_status_syncing">同步中…</string>
     <string name="trakt_status_sync_completed">同步完成</string>
     <string name="trakt_status_disconnected">已断开 Trakt 连接</string>
@@ -2147,7 +2141,6 @@
     <string name="cd_collapse">折叠 %1$s</string>
     <string name="cd_qr_login">QR 码登录</string>
 
-    <string name="debug_signin_success">登录成功</string>
     <string name="debug_generate_description">调试生成的 %1$s 项目 #%2$d</string>
     <string name="debug_generate_result_failed">失败：%1$s</string>
     <string name="debug_generate_library_result_added">已将 %1$d 个项目添加至媒体库</string>
@@ -2922,7 +2915,7 @@
     <string name="detail_rewatch_not_recorded">"Simkl 未记录本次重看。"</string>
     <string name="detail_more_like_this_powered_by_simkl">"由 Simkl 提供支持"</string>
     <string name="ambient_mode_title">"氛围模式"</string>
-    <string name="ambient_mode_subtitle">电视闲置时展示目录中的精美图片或您自己的照片</string>
+    <string name="ambient_mode_subtitle">电视闲置时显示电影、电视剧图片或个人照片</string>
     <string name="ambient_mode_enabled_subtitle">"一段时间无遥控器操作后，用背景图铺满屏幕"</string>
     <string name="ambient_mode_timeout">"启动时间"</string>
     <string name="ambient_mode_timeout_subtitle">"闲置多久后进入氛围模式"</string>
@@ -2934,6 +2927,18 @@
     <string name="ambient_mode_catalogs_dialog_subtitle">"最多选择 3 个目录"</string>
     <string name="ambient_mode_catalogs_default">"与主推内容相同"</string>
     <string name="ambient_mode_catalogs_count">"%1$d/%2$d"</string>
+    <string name="ambient_allow_tv_sleep">允许电视休眠</string>
+    <string name="ambient_allow_tv_sleep_subtitle">使用电视正常的屏幕保护程序和待机计时器</string>
+    <string name="ambient_slide_duration">每张背景的显示时间</string>
+    <string name="ambient_slide_duration_subtitle">每张背景在淡出前停留在屏幕上的时间</string>
+    <string name="ambient_slide_seconds">"%1$d 秒"</string>
+    <string name="ambient_artwork_from">剧照来源</string>
+    <string name="ambient_artwork_from_subtitle">电影和电视剧图片的来源。可以选择多个。</string>
+    <string name="ambient_include_catalogs">目录图片</string>
+    <string name="ambient_continue_watching">继续观看图片</string>
+    <string name="ambient_watchlist">观看列表图片</string>
+    <string name="ambient_tmdb_movies">TMDB 热门电影</string>
+    <string name="ambient_tmdb_tv">TMDB 热门电视剧</string>
     <string name="appearance_app_icon_launcher_colour">"“LAUNCHER”随图标颜色"</string>
     <string name="appearance_app_icon_launcher_colour_on">"开启：启动动画中的 LAUNCHER 字样采用图标颜色"</string>
     <string name="appearance_app_icon_launcher_colour_off">"关闭：启动动画中的 LAUNCHER 字样为白色"</string>
@@ -3042,7 +3047,7 @@
     <string name="sub_font_serif">"衬线"</string>
     <string name="sub_font_mono">"等宽"</string>
     <string name="sub_font_import">"从手机导入"</string>
-    <string name="sub_font_import_desc">"添加最大 10 MB 的 .ttf 或 .otf 字体。导入的字体只保存在此电视上。"</string>
+    <string name="sub_font_import_desc">"添加最大 10 MB 的 .ttf 或 .otf 字体。导入的字体只保存在此设备上。"</string>
     <string name="sub_font_import_qr">"用手机扫描以添加 .ttf 或 .otf 字体"</string>
     <string name="sub_font_missing">"此设备上没有该字体。正在使用默认字体。"</string>
     <string name="sub_font_remove">"移除 %1$s"</string>
@@ -3222,7 +3227,6 @@
     <string name="library_sort_released_desc">"发布时间 ↓"</string>
     <string name="library_sort_released_asc">"发布时间 ↑"</string>
     <string name="library_error_sort_failed">"无法加载排序方式。按提供方顺序显示。"</string>
-    <string name="library_empty_title">"没有可显示的项目"</string>
     <string name="library_empty_local_hint">"更改筛选条件，或开始收藏，内容会显示在这里"</string>
     <string name="library_empty_trakt_hint">"更改筛选条件，或在详情页用 + 将项目添加到观看列表或其他列表"</string>
     <string name="library_empty_simkl_hint">"更改筛选条件，或在详情页用 + 将项目添加到某个 Simkl 状态"</string>
@@ -3360,14 +3364,14 @@
     <string name="debrid_stream_min_quality_title">"最低画质"</string>
     <string name="player_mark_link_not_working">"标记为失效链接"</string>
     <string name="player_mark_dead_title">"标记为失效链接？"</string>
-    <string name="player_mark_dead_message">"此链接将在此电视上标记为失效。它会从来源列表中移除，“最佳画质”自动播放今后会跳过它。在此电视上无法撤销。"</string>
+    <string name="player_mark_dead_message">"此链接将在此设备上标记为失效。它会从来源列表中移除，“最佳画质”自动播放今后会跳过它。在此设备上无法撤销。"</string>
     <string name="player_mark_dead_confirm">"标记为失效"</string>
     <string name="dead_link_title">"此链接无法使用"</string>
     <string name="dead_link_body">"此视频比该影片应有的时长短得多，看起来是占位内容。今后不会再选它。"</string>
     <string name="dead_link_play_next_best">"播放下一个最佳匹配"</string>
     <string name="dead_link_keep_watching">"继续观看"</string>
     <string name="stream_play_best">播放最佳源  ·  %1$s</string>
-    <string name="stream_picked_for_tv">为这台电视挑选：可播放 %1$s</string>
+    <string name="stream_picked_for_tv">为此设备挑选：可播放 %1$s</string>
     <string name="stream_picked_speed">%1$s · 网速约 %2$s Mbps</string>
     <string name="stream_picked_up_to_1080p">最高 1080p</string>
     <string name="stream_picked_and">%1$s 和 %2$s</string>
@@ -3379,8 +3383,6 @@
     <string name="cw_dialog_not_today_desc">明天会回到主页。</string>
     <string name="search_still_searching">仍在搜索…</string>
     <string name="search_looking_on_demand">正在查找你的点播电影和剧集</string>
-    <string name="auth_qr_or">或</string>
-    <string name="auth_qr_sign_in_link">使用链接登录</string>
     <string name="player_no_previous_video">没有上一个视频</string>
     <string name="player_no_next_video">没有下一个视频</string>
     <string name="setup_adb_connect_intro">使用“开发者选项 → 无线调试 → 使用配对码配对设备”中的配对地址和配对码，然后用无线调试主界面上的地址连接（端口不同）。将下面的 PORT 替换为该连接端口。</string>
@@ -3394,4 +3396,8 @@
     <string name="subtitle_on">开</string>
     <string name="livetv_guide_filter_unknown_help">在频道筛选中开启“包含未知语言”，即可显示没有语言标记的信号源。</string>
     <string name="settings_integrations_subtitle">您的追踪账户，以及与 Nuvio 配合使用的服务</string>
+    <string name="playback_recognize_openings">通过声音识别片头</string>
+    <string name="playback_recognize_openings_sub">在您播放的文件中根据音乐找到片头：将同一季的各集相互比较，并与 GitHub 上的开放数据库 nuvio-openings 比较。声音绝不会离开此设备。</string>
+    <string name="playback_share_openings">分享找到的片头</string>
+    <string name="playback_share_openings_sub">将时间和片头的指纹发送到该公共数据库，同时附上集数以及文件的大小、时长和哈希后的名称。不包含任何关于您或您的插件的信息。</string>
 </resources>

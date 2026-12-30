@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="on_demand_first">"Prvo pusti sa On Demand"</string>
+    <string name="on_demand_first_sub">"Reprodukcija pokreće kopiju tvog provajdera ako ima naslov, a ostali izvori su rezerva. Ako je automatski izbor izvora na Ručno, prebacuje ga na Najbolji kvalitet."</string>
+</resources>
