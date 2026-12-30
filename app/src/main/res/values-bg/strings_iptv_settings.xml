@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Въведете текущия си PIN"</string>
     <string name="iptv_settings_current_pin">"Текущ PIN"</string>
     <string name="iptv_settings_next">"Напред"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN трябва да е от 4 до 8 цифри"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Изберете PIN (4 до 8 цифри)"</string>
     <string name="iptv_settings_new_pin">"Нов PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Въведете PIN, за да изключите родителския контрол"</string>
     <string name="iptv_settings_turn_off">"Изключване"</string>

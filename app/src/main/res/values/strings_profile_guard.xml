@@ -19,4 +19,7 @@
     <string name="profile_guard_pin_add_support">Adding a profile needs the main profile\'s PIN.</string>
     <string name="profile_guard_pin_settings_support">Settings on this profile are locked. Enter the main profile\'s PIN to open them.</string>
     <string name="profile_guard_pin_change_support">Enter the main profile\'s PIN to turn this lock off.</string>
+    <string name="private_pin_title">Private PIN Keypad</string>
+    <string name="private_pin_subtitle">Enter PINs with Up and Down for the row, then Left, OK or Right for the number, so nobody watching the TV sees which one you pick.</string>
+    <string name="private_pin_hint">Up and Down choose a row. Left, OK or Right picks the number, and Down on the last row is 0. Back deletes.</string>
 </resources>

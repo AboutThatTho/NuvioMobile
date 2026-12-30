@@ -244,6 +244,7 @@ internal fun SharingSettingsContent(
                         if (!phone) {
                             item(key = "picker_after") { ProfilePickerAfterRow(indent) }
                             item(key = "picker_standby") { ProfilePickerStandbyRow(indent) }
+                            item(key = "private_pin") { com.nuvio.tv.ui.screens.profile.PrivatePinRow(indent) }
                         }
                     }
                     // ------------------------------------------------ Sync to your other devices
@@ -432,9 +433,9 @@ internal fun SharingSettingsContent(
     when (val d = dialog) {
         null -> Unit
         is SyncDialog.Confirm -> ConfirmDeleteDialog(title = d.title, message = d.message, onDismiss = close, onConfirm = { d.action(); close() }, confirmLabel = d.label)
-        is SyncDialog.LoginPin -> com.nuvio.tv.livetv.ui.TextInputDialog(
+        is SyncDialog.LoginPin -> com.nuvio.tv.ui.screens.profile.PinInputDialog(
             title = if (pinWrong) context.getString(R.string.iptv_settings_wrong_pin_try_again) else context.getString(R.string.iptv_settings_enter_pin_for_logins),
-            initial = "", hint = "PIN", confirmLabel = context.getString(R.string.iptv_settings_next), numeric = true,
+            hint = "PIN", confirmLabel = context.getString(R.string.iptv_settings_next), length = liveSettings.parentalPin.length, wrong = pinWrong,
             onDismiss = close,
             onConfirm = {
                 if (com.nuvio.tv.livetv.parental.ParentalControls.unlockLogins(it, liveSettings)) { pinWrong = false; close(); d.then() }

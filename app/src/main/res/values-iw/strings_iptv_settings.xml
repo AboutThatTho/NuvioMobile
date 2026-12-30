@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"הזינו את ה-PIN הנוכחי"</string>
     <string name="iptv_settings_current_pin">"PIN נוכחי"</string>
     <string name="iptv_settings_next">"הבא"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"ה-PIN צריך 4 עד 8 ספרות"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"בחרו PIN (4 עד 8 ספרות)"</string>
     <string name="iptv_settings_new_pin">"PIN חדש"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"הזינו את ה-PIN כדי לכבות את בקרת ההורים"</string>
     <string name="iptv_settings_turn_off">"כיבוי"</string>

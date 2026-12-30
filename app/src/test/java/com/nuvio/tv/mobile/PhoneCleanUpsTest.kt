@@ -88,11 +88,13 @@ class PhoneCleanUpsTest {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             NuvioTheme {
+                androidx.compose.foundation.layout.Column { // As the page has it
                 TabbedGridContent(
                     uiState = FolderDetailUiState(viewMode = FolderViewMode.TABBED_GRID, tabs = listOf("Movies", "Series", "Documentaries", "Stand-Up").map { FolderTab(label = it, isLoading = true) }),
                     folder = folder, tabFocusState = FolderDetailGridFocusState(), onSelectTab = {}, onRetry = {},
                     onNavigateToDetail = { _, _, _ -> }, onSaveFocusState = { _, _, _ -> }
                 )
+                }
             }
         }
         repeat(6) { compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }

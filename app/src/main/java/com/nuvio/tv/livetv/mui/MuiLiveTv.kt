@@ -764,7 +764,7 @@ internal fun MuiLiveTvScreen(
             var pinWrong by remember(g.id) { mutableStateOf(0) }
             MuiPinDialog(
                 title = stringResource(R.string.iptv_guide_pin_locked_title, g.title), subtitle = null, confirmLabel = stringResource(R.string.profile_pin_unlock_action),
-                wrongCount = pinWrong,
+                wrongCount = pinWrong, length = settings.parentalPin.length,
                 onDone = { pin ->
                     if (vm.unlockGroup(g, pin)) { vm.selectGroup(g.id); if (tab == 0) jumpGroup = g.id; pinFor = null }
                     else pinWrong++

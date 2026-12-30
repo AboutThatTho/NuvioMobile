@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"உங்கள் தற்போதைய PIN-ஐ உள்ளிடவும்"</string>
     <string name="iptv_settings_current_pin">"தற்போதைய PIN"</string>
     <string name="iptv_settings_next">"அடுத்து"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN-க்கு 4 முதல் 8 இலக்கங்கள் தேவை"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"PIN-ஐத் தேர்ந்தெடுக்கவும் (4 முதல் 8 இலக்கங்கள்)"</string>
     <string name="iptv_settings_new_pin">"புதிய PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"பெற்றோர் கட்டுப்பாடுகளை முடக்க உங்கள் PIN-ஐ உள்ளிடவும்"</string>
     <string name="iptv_settings_turn_off">"முடக்கவும்"</string>

@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Menambah profil memerlukan PIN profil utama."</string>
     <string name="profile_guard_pin_settings_support">"Pengaturan di profil ini terkunci. Masukkan PIN profil utama untuk membukanya."</string>
     <string name="profile_guard_pin_change_support">"Masukkan PIN profil utama untuk mematikan kunci ini."</string>
+    <string name="private_pin_title">"Keypad PIN Privat"</string>
+    <string name="private_pin_subtitle">"Masukkan PIN dengan Atas dan Bawah untuk baris, lalu Kiri, OK, atau Kanan untuk angkanya, sehingga orang yang melihat TV tidak tahu pilihan Anda."</string>
+    <string name="private_pin_hint">"Atas dan Bawah memilih baris. Kiri, OK, atau Kanan memilih angka, dan Bawah di baris terakhir adalah 0. Kembali menghapus."</string>
 </resources>

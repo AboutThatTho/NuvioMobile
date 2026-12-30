@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Za dodavanje profila potreban je PIN glavnog profila."</string>
     <string name="profile_guard_pin_settings_support">"Postavke na ovom profilu su zaključane. Unesi PIN glavnog profila da ih otvoriš."</string>
     <string name="profile_guard_pin_change_support">"Unesi PIN glavnog profila da isključiš ovo zaključavanje."</string>
+    <string name="private_pin_title">"Privatna PIN tipkovnica"</string>
+    <string name="private_pin_subtitle">"Unesite PIN tako da tipkama Gore i Dolje birate red, a zatim Lijevo, OK ili Desno znamenku, pa nitko tko gleda TV ne vidi što birate."</string>
+    <string name="private_pin_hint">"Gore i Dolje biraju red. Lijevo, OK ili Desno bira znamenku, a Dolje u zadnjem redu je 0. Natrag briše."</string>
 </resources>

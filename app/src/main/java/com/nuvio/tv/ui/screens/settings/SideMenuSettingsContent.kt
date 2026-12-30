@@ -241,7 +241,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                             // One panel each, so it's plain whose arrows they are.
                             if (upright) Column(
                                 Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.sm)
-                                    .skinCard(settingsTallRowShape(), NuvioTheme.colors.SurfaceVariant.copy(alpha = 0.35f)).padding(bottom = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm)
+                                    .skinCard(settingsTallRowShape(), NuvioTheme.colors.SurfaceVariant).padding(bottom = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm)
                             ) {
                                 page(start.fillMaxWidth())
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { arrows() }

@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Skriv inn nåværende PIN"</string>
     <string name="iptv_settings_current_pin">"Nåværende PIN"</string>
     <string name="iptv_settings_next">"Neste"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN-koden må ha 4 til 8 sifre"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Velg en PIN (4 til 8 sifre)"</string>
     <string name="iptv_settings_new_pin">"Ny PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Skriv inn PIN-koden for å slå av foreldrekontroll"</string>
     <string name="iptv_settings_turn_off">"Slå av"</string>

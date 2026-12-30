@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Saisissez votre code PIN actuel"</string>
     <string name="iptv_settings_current_pin">"Code PIN actuel"</string>
     <string name="iptv_settings_next">"Suivant"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"Le code PIN doit comporter 4 à 8 chiffres"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Choisissez un code PIN (4 à 8 chiffres)"</string>
     <string name="iptv_settings_new_pin">"Nouveau code PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Saisissez votre code PIN pour désactiver le contrôle parental"</string>
     <string name="iptv_settings_turn_off">"Désactiver"</string>

@@ -47,6 +47,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.sharing_copy_title, R.string.sharing_copy_row_summary)
         row(R.string.profile_idle_title, R.string.profile_idle_subtitle)
         row(R.string.profile_standby_title, R.string.profile_standby_subtitle)
+        row(R.string.private_pin_title, R.string.private_pin_subtitle)
     }
     group(SettingsCategory.SHARING, SharingSections.SYNC, string(R.string.sharing_group_sync)) {
         row(R.string.iptv_settings_connect_google_drive, R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on)

@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Įveskite dabartinį PIN"</string>
     <string name="iptv_settings_current_pin">"Dabartinis PIN"</string>
     <string name="iptv_settings_next">"Toliau"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN turi būti 4–8 skaitmenų"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Pasirinkite PIN (4–8 skaitmenų)"</string>
     <string name="iptv_settings_new_pin">"Naujas PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Įveskite PIN, kad išjungtumėte tėvų kontrolę"</string>
     <string name="iptv_settings_turn_off">"Išjungti"</string>

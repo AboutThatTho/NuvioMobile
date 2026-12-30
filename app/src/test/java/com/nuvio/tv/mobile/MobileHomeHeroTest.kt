@@ -67,6 +67,11 @@ class MobileHomeHeroTest {
             val meta = MetaPreview("tt$i", ContentType.MOVIE, name = names[i], poster = null, posterShape = PosterShape.POSTER, background = null, logo = null, description = null, releaseInfo = "1940", imdbRating = 8f, genres = listOf("Comedy"))
             ModernCarouselItem("picked$i", names[i], null, null, film(i), ModernPayload.Catalog("picked$i", "tt$i", "movie", "", names[i], null, "movie"), meta)
         }), catalogId = "picked", addonId = "discover", apiType = "movie"),
+        // Longer than the screen, so that there is something to scroll.
+        HeroCarouselRow("more", "More to Watch", 2, StableList(List(5) {
+            val meta = MetaPreview("more$it", ContentType.MOVIE, name = "Film $it", poster = null, posterShape = PosterShape.POSTER, background = null, logo = null, description = null, releaseInfo = "1940", imdbRating = 8f, genres = listOf("Comedy"))
+            ModernCarouselItem("more$it", "Film $it", null, null, HeroPreview("Film $it", null, null, null, yearText = null, imdbText = null, genres = StableList(), poster = null, backdrop = null, imageUrl = null), ModernPayload.Catalog("more$it", "more$it", "movie", "", "Film $it", null, "movie"), meta)
+        }), catalogId = "more", addonId = "more", apiType = "movie"),
     ))
 
     private fun settle(times: Int = 12) = repeat(times) { compose.mainClock.advanceTimeBy(60); Thread.sleep(25); compose.waitForIdle() }

@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"输入当前 PIN"</string>
     <string name="iptv_settings_current_pin">"当前 PIN"</string>
     <string name="iptv_settings_next">"下一步"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN 需要 4 到 8 位数字"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"设置 PIN（4 到 8 位数字）"</string>
     <string name="iptv_settings_new_pin">"新 PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"输入 PIN 以关闭家长控制"</string>
     <string name="iptv_settings_turn_off">"关闭"</string>

@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Para añadir un perfil se necesita el PIN del perfil principal."</string>
     <string name="profile_guard_pin_settings_support">"Los ajustes de este perfil están bloqueados. Introduce el PIN del perfil principal para abrirlos."</string>
     <string name="profile_guard_pin_change_support">"Introduce el PIN del perfil principal para quitar este bloqueo."</string>
+    <string name="private_pin_title">"Teclado de PIN privado"</string>
+    <string name="private_pin_subtitle">"Introduce los PIN con Arriba y Abajo para la fila y luego Izquierda, OK o Derecha para el número, para que nadie que mire la tele vea cuál eliges."</string>
+    <string name="private_pin_hint">"Arriba y Abajo eligen la fila. Izquierda, OK o Derecha elige el número, y Abajo en la última fila es 0. Atrás borra."</string>
 </resources>

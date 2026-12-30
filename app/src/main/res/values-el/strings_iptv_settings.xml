@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Εισάγετε το τρέχον PIN σας"</string>
     <string name="iptv_settings_current_pin">"Τρέχον PIN"</string>
     <string name="iptv_settings_next">"Επόμενο"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"Το PIN χρειάζεται 4 έως 8 ψηφία"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Επιλέξτε PIN (4 έως 8 ψηφία)"</string>
     <string name="iptv_settings_new_pin">"Νέο PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Εισάγετε το PIN σας για απενεργοποίηση του γονικού ελέγχου"</string>
     <string name="iptv_settings_turn_off">"Απενεργοποίηση"</string>

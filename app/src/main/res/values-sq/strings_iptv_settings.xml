@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Fut PIN-in tënd aktual"</string>
     <string name="iptv_settings_current_pin">"PIN-i aktual"</string>
     <string name="iptv_settings_next">"Më pas"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN-i duhet të ketë 4 deri në 8 shifra"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Zgjidh një PIN (4 deri në 8 shifra)"</string>
     <string name="iptv_settings_new_pin">"PIN-i i ri"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Fut PIN-in tënd për të çaktivizuar kontrollin prindëror"</string>
     <string name="iptv_settings_turn_off">"Çaktivizo"</string>

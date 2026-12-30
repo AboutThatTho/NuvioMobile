@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"添加个人资料需要主个人资料的 PIN。"</string>
     <string name="profile_guard_pin_settings_support">"此个人资料的设置已锁定。输入主个人资料的 PIN 即可打开。"</string>
     <string name="profile_guard_pin_change_support">"输入主个人资料的 PIN 以关闭此锁定。"</string>
+    <string name="private_pin_title">"私密 PIN 键盘"</string>
+    <string name="private_pin_subtitle">"用上下键选择行，再用左键、OK 或右键选择数字来输入 PIN，看电视的人不会知道您选了哪个。"</string>
+    <string name="private_pin_hint">"上下键选择行。左键、OK 或右键选择数字，在最后一行按下键为 0。返回键删除。"</string>
 </resources>

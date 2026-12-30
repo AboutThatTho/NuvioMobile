@@ -70,7 +70,13 @@ internal fun MuiPinDialog(
     onDone: (String) -> Unit,
     onClose: () -> Unit,
     subtitle: String? = null,
+    /** How many digits the PIN has, for the private keypad (Settings › Account & Profiles). */
+    length: Int = 4,
 ) {
+    if (com.nuvio.tv.ui.screens.profile.rememberPrivatePin()) {
+        com.nuvio.tv.ui.screens.profile.PrivatePinDialog(title, subtitle, length, wrongCount, onDone, onClose)
+        return
+    }
     var pin by remember { mutableStateOf("") }
     var clearedAt by remember { mutableStateOf(0) }
     val field = remember { FocusRequester() }

@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"プロフィールを追加するには、メインプロフィールのPINが必要です。"</string>
     <string name="profile_guard_pin_settings_support">"このプロフィールの設定はロックされています。開くにはメインプロフィールのPINを入力してください。"</string>
     <string name="profile_guard_pin_change_support">"このロックを解除するには、メインプロフィールのPINを入力してください。"</string>
+    <string name="private_pin_title">"プライベート PIN キーパッド"</string>
+    <string name="private_pin_subtitle">"上下で行を選び、左・OK・右で数字を選んで PIN を入力します。テレビを見ている人に選んだ数字は分かりません。"</string>
+    <string name="private_pin_hint">"上下で行を選びます。左・OK・右で数字を選び、最後の行で下を押すと 0 です。戻るで削除します。"</string>
 </resources>

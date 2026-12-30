@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Η προσθήκη προφίλ χρειάζεται το PIN του κύριου προφίλ."</string>
     <string name="profile_guard_pin_settings_support">"Οι Ρυθμίσεις σε αυτό το προφίλ είναι κλειδωμένες. Πληκτρολογήστε το PIN του κύριου προφίλ για να ανοίξουν."</string>
     <string name="profile_guard_pin_change_support">"Πληκτρολογήστε το PIN του κύριου προφίλ για να αφαιρέσετε το κλείδωμα."</string>
+    <string name="private_pin_title">"Ιδιωτικό πληκτρολόγιο PIN"</string>
+    <string name="private_pin_subtitle">"Εισαγάγετε τα PIN με Πάνω και Κάτω για τη σειρά και μετά Αριστερά, OK ή Δεξιά για το ψηφίο, ώστε όποιος βλέπει την τηλεόραση να μην ξέρει ποιο επιλέγετε."</string>
+    <string name="private_pin_hint">"Πάνω και Κάτω επιλέγουν σειρά. Αριστερά, OK ή Δεξιά επιλέγει το ψηφίο και Κάτω στην τελευταία σειρά είναι 0. Το Πίσω διαγράφει."</string>
 </resources>

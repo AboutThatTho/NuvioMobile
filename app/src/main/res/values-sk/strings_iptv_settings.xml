@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Zadajte svoj aktuálny PIN"</string>
     <string name="iptv_settings_current_pin">"Aktuálny PIN"</string>
     <string name="iptv_settings_next">"Ďalej"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN musí mať 4 až 8 číslic"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Vyberte si PIN (4 až 8 číslic)"</string>
     <string name="iptv_settings_new_pin">"Nový PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Zadajte svoj PIN na vypnutie rodičovskej kontroly"</string>
     <string name="iptv_settings_turn_off">"Vypnúť"</string>

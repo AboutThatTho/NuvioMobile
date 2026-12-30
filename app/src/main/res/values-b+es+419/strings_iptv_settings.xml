@@ -544,8 +544,6 @@
     <string name="iptv_settings_wrong_pin_try_again">"PIN incorrecto, inténtalo de nuevo"</string>
     <string name="iptv_settings_enter_your_current_pin">"Ingresa tu PIN actual"</string>
     <string name="iptv_settings_current_pin">"PIN actual"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"El PIN necesita de 4 a 8 dígitos"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Elige un PIN (de 4 a 8 dígitos)"</string>
     <string name="iptv_settings_new_pin">"PIN nuevo"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Ingresa tu PIN para desactivar los controles parentales"</string>
     <string name="iptv_settings_channels_in_the_row_2">"Canales en la fila"</string>

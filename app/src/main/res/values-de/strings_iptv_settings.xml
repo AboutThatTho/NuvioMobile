@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Gib deine aktuelle PIN ein"</string>
     <string name="iptv_settings_current_pin">"Aktuelle PIN"</string>
     <string name="iptv_settings_next">"Weiter"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"Die PIN braucht 4 bis 8 Ziffern"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Wähle eine PIN (4 bis 8 Ziffern)"</string>
     <string name="iptv_settings_new_pin">"Neue PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Gib deine PIN ein, um den Jugendschutz auszuschalten"</string>
     <string name="iptv_settings_turn_off">"Ausschalten"</string>

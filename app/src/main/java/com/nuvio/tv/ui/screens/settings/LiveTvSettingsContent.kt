@@ -2225,30 +2225,22 @@ internal fun LiveTvSettingsContent(
             ),
             onDismiss = close
         )
-        LiveDialog.PinCheck -> TextInputDialog(
+        LiveDialog.PinCheck -> com.nuvio.tv.ui.screens.profile.PinInputDialog(
             title = if (pinWrong) context.getString(R.string.iptv_settings_wrong_pin_try_again) else context.getString(R.string.iptv_settings_enter_your_current_pin),
-            initial = "", hint = context.getString(R.string.iptv_settings_current_pin), confirmLabel = context.getString(R.string.iptv_settings_next), numeric = true,
+            hint = context.getString(R.string.iptv_settings_current_pin), confirmLabel = context.getString(R.string.iptv_settings_next), length = s.parentalPin.length, wrong = pinWrong,
             onDismiss = close,
             onConfirm = { if (it.trim() == s.parentalPin) { pinWrong = false; dialog = LiveDialog.PinNew } else pinWrong = true }
         )
-        LiveDialog.PinNew -> TextInputDialog(
-            title = if (pinWrong) context.getString(R.string.iptv_settings_the_pin_needs_4_to_8_digits) else context.getString(R.string.iptv_settings_choose_a_pin_4_to_8_digits),
-            initial = "", hint = context.getString(R.string.iptv_settings_new_pin), confirmLabel = context.getString(R.string.action_save), numeric = true,
-            onDismiss = close,
-            onConfirm = { pin ->
-                val p = pin.trim()
-                if (p.length in 4..8 && p.all { it.isDigit() }) { update { it.copy(parentalPin = p) }; close() } else pinWrong = true
-            }
-        )
-        LiveDialog.PinRemove -> TextInputDialog(
+        LiveDialog.PinNew -> com.nuvio.tv.ui.screens.profile.NewPinDialog(onDismiss = close) { pin -> update { it.copy(parentalPin = pin) }; close() }
+        LiveDialog.PinRemove -> com.nuvio.tv.ui.screens.profile.PinInputDialog(
             title = if (pinWrong) context.getString(R.string.iptv_settings_wrong_pin_try_again) else context.getString(R.string.iptv_settings_enter_your_pin_to_turn_parental_controls_off),
-            initial = "", hint = "PIN", confirmLabel = context.getString(R.string.iptv_settings_turn_off), numeric = true,
+            hint = "PIN", confirmLabel = context.getString(R.string.iptv_settings_turn_off), length = s.parentalPin.length, wrong = pinWrong,
             onDismiss = close,
             onConfirm = { if (it.trim() == s.parentalPin) { update { st -> st.copy(parentalPin = "") }; close() } else pinWrong = true }
         )
-        is LiveDialog.LoginPin -> TextInputDialog(
+        is LiveDialog.LoginPin -> com.nuvio.tv.ui.screens.profile.PinInputDialog(
             title = if (pinWrong) context.getString(R.string.iptv_settings_wrong_pin_try_again) else context.getString(R.string.iptv_settings_enter_pin_for_logins),
-            initial = "", hint = "PIN", confirmLabel = context.getString(R.string.iptv_settings_next), numeric = true,
+            hint = "PIN", confirmLabel = context.getString(R.string.iptv_settings_next), length = s.parentalPin.length, wrong = pinWrong,
             onDismiss = close,
             onConfirm = {
                 if (com.nuvio.tv.livetv.parental.ParentalControls.unlockLogins(it, s)) { pinWrong = false; close(); d.then() }

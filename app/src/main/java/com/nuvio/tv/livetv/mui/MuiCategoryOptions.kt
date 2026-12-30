@@ -95,7 +95,7 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
             var wrongTries by remember { mutableStateOf(0) }
             MuiPinDialog(
                 title = stringResource(R.string.iptv_guide_pin_enter_remove_lock), subtitle = group.title, confirmLabel = stringResource(R.string.iptv_guide_remove_lock),
-                wrongCount = wrongTries,
+                wrongCount = wrongTries, length = settings.parentalPin.length,
                 onDone = { pin ->
                     if (vm.checkPin(pin)) { vm.setGroupLocked(group.id, false); LiveTvNotice.show(removed); onClose() }
                     else wrongTries++

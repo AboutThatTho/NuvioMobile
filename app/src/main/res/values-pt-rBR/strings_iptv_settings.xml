@@ -445,8 +445,6 @@
     <string name="iptv_settings_wrong_pin_try_again">"PIN errado, tente de novo"</string>
     <string name="iptv_settings_enter_your_current_pin">"Digite seu PIN atual"</string>
     <string name="iptv_settings_current_pin">"PIN atual"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"O PIN precisa ter de 4 a 8 dígitos"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Escolha um PIN (de 4 a 8 dígitos)"</string>
     <string name="iptv_settings_new_pin">"Novo PIN"</string>
     <string name="iptv_settings_channels_in_the_row_2">"Canais na fileira"</string>
     <string name="iptv_settings_home_row_title">"Título da fileira do Início"</string>
