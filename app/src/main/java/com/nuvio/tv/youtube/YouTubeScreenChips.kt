@@ -130,7 +130,7 @@ internal fun IconChip(
                     model = picture,
                     contentDescription = label,
                     contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                    modifier = Modifier.size(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND - CHIP_FOCUS_GAP * 2).clip(CircleShape)
+                    modifier = Modifier.size(com.nuvio.tv.ui.components.NUVIO_ROUND_PICTURE).clip(CircleShape)
                 )
             }
         },

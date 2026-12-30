@@ -132,6 +132,22 @@ open class MusicUprightTest {
         every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(it * 4000L, if (it % 4 == 1) "All this running around, I can't fight it much longer, something's trying to get out" else "It's always around me, all this noise $it") })), done = true))
     }
 
+    @Test fun `the title and top buttons are where nuTube has them`() {
+        compose.setContent {
+            NuvioTheme { MusicTextTheme { MusicTopNavigation(
+                MusicTab.HOME, {}, MusicPlayerStore.State(), null, null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), remember { FocusRequester() }, inBar = true
+            ) } }
+        }
+        settle()
+        val (party, account, gear) = listOf(R.string.music_sidebar_party, R.string.music_p2_sign_in_to_youtube_music, R.string.music_settings_content_description).map {
+            compose.onAllNodesWithContentDescription(ApplicationProvider.getApplicationContext<android.content.Context>().getString(it)).onFirst().getUnclippedBoundsInRoot()
+        }
+        assertEquals(8f, (account.left - party.right).value, 0.5f)
+        assertEquals(8f, (gear.left - account.right).value, 0.5f)
+        assertEquals(com.nuvio.tv.mobile.PHONE_LINE.value / 2, ((gear.top + gear.bottom) / 2).value, 0.5f)
+        assertEquals(com.nuvio.tv.mobile.NUTUBE_EDGE.value, compose.onAllNodesWithText("Music").onFirst().getUnclippedBoundsInRoot().left.value, 0.5f)
+    }
+
     @After fun closeMusic() {
         shown = false // It leaves the page before Music closes
         settle(3)

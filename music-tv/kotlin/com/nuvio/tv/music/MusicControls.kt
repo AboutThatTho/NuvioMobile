@@ -182,7 +182,7 @@ internal fun MusicRoundButton(
                 // The icon until the picture is there, so the button is never blank.
                 var loaded by remember(picture) { mutableStateOf(false) }
                 if (!loaded) Icon(icon, contentDescription = null, modifier = Modifier.size(NUVIO_ROUND_ICON))
-                AsyncImage(picture, label, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop, onSuccess = { loaded = true })
+                AsyncImage(picture, label, Modifier.size(com.nuvio.tv.ui.components.NUVIO_ROUND_PICTURE).clip(CircleShape), contentScale = ContentScale.Crop, onSuccess = { loaded = true })
             }
         }
     )

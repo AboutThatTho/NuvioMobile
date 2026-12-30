@@ -16,6 +16,7 @@ Everything since 1.3.0-beta.3.
 - Phones: choose how the bar at the bottom looks, in Settings > Menu Bar > Navigation Bar: Standard, or Adaptive, Always Expanded, Always Compact and Classic as in the Nuvio phone app. You can try each one right there.
 - Phones: Back stands beside a page's title instead of on a line of its own above it, so more of the page fits.
 - Phones: a collection's page slides up over its picture as you scroll.
+- Phones: nuTube has its settings gear at the top of the page, as Music does, and the top buttons on both are the same size, spacing and height.
 - Phones: the search box takes taps again after you turn the phone.
 - Phones: Back on Home now leaves the app open in the background, as the Home button does, so coming back from the recent apps no longer shows the start-up screen. With Full Exit on Close on, it still closes.
 - Phones: Music's pages no longer show two Back buttons.

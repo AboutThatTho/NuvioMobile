@@ -43,6 +43,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -366,7 +367,8 @@ fun YouTubeScreen(
             Row(
                 Modifier.fillMaxWidth().besideMenuPill(HEADER_TOP, com.nuvio.tv.mobile.PILL_GAP_NUTUBE).height(HEADER_LINE).padding(start = lineStart, end = CARD_EDGE - CHIP_FOCUS_GAP),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)
+                // Upright the buttons are as far apart as on the other pages, each with its own room for the highlight.
+                horizontalArrangement = Arrangement.spacedBy(if (upright) com.nuvio.tv.ui.theme.NuvioTheme.spacing.sm - CHIP_FOCUS_GAP * 2 else 12.dp, Alignment.End)
             ) {
                 val searchBox = @Composable {
                     // Upright it opens over the whole line, with room for the microphone.
@@ -434,21 +436,24 @@ fun YouTubeScreen(
                 if (upright && !searching && atTop.signedIn && state.subTitle == null) NuTubeBellButton(viewModel, account.checked, ::collapseSearch)
                 // Your YouTube profile picture shows who is signed in; the quick settings open round it.
                 val profilePicture = atTop.picture
-                // Upright it opens the You page, whose line has the gear for the settings.
+                // Upright it opens the You page, and the gear beside it the settings.
                 val opensYou = upright && atTop.signedIn && !state.isYou
                 LaunchedEffect(account.accountName) { viewModel.likes.use(account.accountName) }
                 var settingsOpen by remember { mutableStateOf(false) }
                 var profileBounds by remember { mutableStateOf(Rect.Zero) }
                 val ringRoom = with(contentDensity) { CHIP_FOCUS_GAP.toPx() }
+                if (!searching && opensYou) IconChip(
+                    Icons.Default.AccountCircle, stringResource(R.string.nutube_you), downFocusRequester = searchDownFocus, pictureUrl = profilePicture
+                ) { collapseSearch(); viewModel.openYours(YtYours.YOU) }
                 if (!searching) IconChip(
                     Icons.Default.Settings,
-                    stringResource(if (opensYou) R.string.nutube_you else R.string.nutube_settings_title),
+                    stringResource(R.string.nutube_settings_title),
                     downFocusRequester = searchDownFocus,
-                    pictureUrl = profilePicture.takeIf { !(upright && state.isYou) },
+                    pictureUrl = profilePicture.takeIf { !upright },
                     modifier = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
                 ) {
                     collapseSearch()
-                    if (opensYou) viewModel.openYours(YtYours.YOU) else settingsOpen = true
+                    settingsOpen = true
                 }
                 if (settingsOpen) NuTubePanel(profileBounds, profilePicture, accountViewModel, viewModel) { settingsOpen = false }
             }

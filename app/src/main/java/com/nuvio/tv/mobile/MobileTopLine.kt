@@ -9,8 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
+
+/** How high the line of a page is that starts at the status bar: its buttons are in the middle, level with the other pages'. */
+internal val PHONE_LINE = 58.dp
 
 /**
  * The top of a page on an upright phone, the same on every page (owner, Dec 23): one line, the tabs at the start,

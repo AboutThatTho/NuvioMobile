@@ -59,6 +59,9 @@ import io.mockk.mockkStatic
 import io.mockk.unmockkAll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -282,5 +285,17 @@ class MobileNuTubeTest {
         viewModel._state.value = page
         settle()
         assertEquals(before, compose.onNodeWithText(name, substring = true).getUnclippedBoundsInRoot().top)
+    }
+
+    @Test
+    fun `the settings are a tap away beside your picture, spaced and placed as on Music`() {
+        show(home())
+        val (bell, you, gear) = listOf("New Videos", "You", "nuTube Settings").map {
+            compose.onNode(hasContentDescription(it) and hasClickAction()).assertIsDisplayed().getUnclippedBoundsInRoot()
+        }
+        listOf(bell, you, gear).forEach { assertEquals(NUVIO_TAB_ROUND.value, (it.bottom - it.top).value, 0.5f) }
+        assertEquals(8f, (you.left - bell.right).value, 0.5f)
+        assertEquals(8f, (gear.left - you.right).value, 0.5f)
+        assertEquals(PHONE_LINE.value / 2, ((gear.top + gear.bottom) / 2).value, 0.5f)
     }
 }

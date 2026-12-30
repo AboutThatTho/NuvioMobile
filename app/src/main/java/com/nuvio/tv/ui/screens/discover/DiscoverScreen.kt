@@ -81,7 +81,6 @@ import com.nuvio.tv.livetv.mui.MuiStillScroll
 import com.nuvio.tv.livetv.ui.rememberHomePosterCardStyle
 import com.nuvio.tv.livetv.ui.rememberHomeWideCardSize
 import com.nuvio.tv.mobile.mobilePageScroll
-import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.components.NuvioPageTop
@@ -652,7 +651,7 @@ internal fun DiscoverTopRow(
             }
             val together = joined.isNotEmpty() || family
             val picture: (@Composable () -> Unit)? = active?.takeIf { !together }?.let { me ->
-                { ProfileAvatarCircle(me.name, me.avatarColorHex, size = NUVIO_TAB_ROUND - NuvioTheme.spacing.sm, avatarImageUrl = pictures[me.id]) }
+                { ProfileAvatarCircle(me.name, me.avatarColorHex, size = com.nuvio.tv.ui.components.NUVIO_ROUND_PICTURE, avatarImageUrl = pictures[me.id]) }
             }
             MenuButton(onWho) { place, open ->
                 NuvioRoundButton(Icons.Default.Groups, who, open, place.then(focus("word_who")).semantics { contentDescription = who }, selected = together, content = picture)
