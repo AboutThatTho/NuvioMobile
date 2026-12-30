@@ -18,6 +18,7 @@ import com.nuvio.tv.core.sync.homeCollectionKey
 import com.nuvio.tv.core.sync.isLocalOnlyHomeKey
 import com.nuvio.tv.core.sync.withLocalServerKeys
 import com.nuvio.tv.domain.model.Addon
+import com.nuvio.tv.domain.model.BackgroundMode
 import com.nuvio.tv.domain.model.CalendarViewMode
 import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CardDepthSurface
@@ -134,6 +135,8 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val modernHeroFullScreenBackdropKey = booleanPreferencesKey("modern_hero_full_screen_backdrop")
     private val modernHeroLandingKey = booleanPreferencesKey("modern_hero_landing")
     private val heroLandingCentredRowKey = booleanPreferencesKey("hero_landing_centred_row")
+    private val homeBackgroundModeKey = stringPreferencesKey("home_background_mode")
+    private val detailBackgroundModeKey = stringPreferencesKey("detail_background_mode")
     private val hideUnreleasedContentKey = booleanPreferencesKey("hide_unreleased_content")
     private val showFullReleaseDateKey = booleanPreferencesKey("show_full_release_date")
     private val memoryOnlyVerticalScrollKey = booleanPreferencesKey("memory_only_vertical_scroll")
@@ -149,6 +152,10 @@ class LayoutPreferenceDataStore @Inject constructor(
         profileManager.activeProfileId.flatMapLatest { pid ->
             factory.get(pid, FEATURE).data.map { prefs -> extract(prefs) }
         }
+
+    private fun backgroundModeFlow(key: Preferences.Key<String>): Flow<BackgroundMode> = profileFlow { prefs ->
+        BackgroundMode.entries.find { it.name == prefs[key] } ?: BackgroundMode.NORMAL
+    }
 
     private fun Preferences.getStringOrMigrateSet(key: Preferences.Key<String>): String? {
         return try {
@@ -274,6 +281,10 @@ class LayoutPreferenceDataStore @Inject constructor(
     val heroLandingCentredRowEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[heroLandingCentredRowKey] ?: false
     }
+
+    val homeBackgroundMode: Flow<BackgroundMode> = backgroundModeFlow(homeBackgroundModeKey)
+
+    val detailBackgroundMode: Flow<BackgroundMode> = backgroundModeFlow(detailBackgroundModeKey)
 
     val heroSectionEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[heroSectionEnabledKey] ?: true
@@ -662,6 +673,18 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setHeroLandingCentredRowEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[heroLandingCentredRowKey] = enabled
+        }
+    }
+
+    suspend fun setHomeBackgroundMode(mode: BackgroundMode) {
+        store().edit { prefs ->
+            prefs[homeBackgroundModeKey] = mode.name
+        }
+    }
+
+    suspend fun setDetailBackgroundMode(mode: BackgroundMode) {
+        store().edit { prefs ->
+            prefs[detailBackgroundModeKey] = mode.name
         }
     }
 

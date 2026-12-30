@@ -7,6 +7,7 @@ import com.nuvio.tv.ui.components.skinTabFill
 import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.ui.components.NuvioTile
 import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.artwork.artworkTabColor
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.focusGroup
@@ -205,7 +206,7 @@ fun EpisodeRatingsSection(
                                     selected = isSelected
                                 },
                             shape = skinControlShape(),
-                            fill = if (isSelected) skinTabFill() else NuvioTheme.colors.BackgroundCard
+                            fill = artworkTabColor(isSelected, skinTabFill())
                         ) {
                             Text(
                                 text = stringResource(R.string.ratings_season_label, season),

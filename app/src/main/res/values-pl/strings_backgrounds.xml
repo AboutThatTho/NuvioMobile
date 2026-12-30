@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Tryb tła</string>
+    <string name="layout_background_mode_sub">Wybierz, jak obraz barwi stronę za sobą.</string>
+    <string name="layout_background_mode_normal">Normalny</string>
+    <string name="layout_background_mode_normal_desc">Własne tło motywu.</string>
+    <string name="layout_background_mode_cinematic">Kinowy</string>
+    <string name="layout_background_mode_cinematic_desc">Miękka, rozmyta wersja obrazu wypełnia stronę.</string>
+    <string name="layout_background_mode_dominant_color">Dominujący kolor</string>
+    <string name="layout_background_mode_dominant_color_desc">Strona przejmuje główny kolor obrazu.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Tło strony głównej</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Tło strony tytułu</string>
+</resources>

@@ -470,6 +470,17 @@ internal fun MetaDetailsViewModel.observeSeasonPostersEnabled() {
             }
     }
 }
+internal fun MetaDetailsViewModel.observeBackgroundMode() {
+    viewModelScope.launch {
+        layoutPreferenceDataStore.detailBackgroundMode
+            .distinctUntilChanged()
+            .collectLatest { mode ->
+                _uiState.update { state ->
+                    if (state.backgroundMode == mode) state else state.copy(backgroundMode = mode)
+                }
+            }
+    }
+}
 internal fun MetaDetailsViewModel.observeEpisodeOptionsOverlayStyle() {
     viewModelScope.launch {
         layoutPreferenceDataStore.episodeOptionsOverlayStyle

@@ -58,9 +58,11 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.metrics.performance.PerformanceMetricsState
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.compose.ui.platform.LocalConfiguration
+import com.nuvio.tv.domain.model.BackgroundMode
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.MetaPreview
@@ -126,6 +128,8 @@ fun ModernHomeContent(
     onRowItemFocusedCallback: (String, Int, Boolean) -> Unit = { _, _, _ -> },
     blockLeftOnFirstExpandedItem: Boolean = false,
     onTopRowUp: (() -> Boolean)? = null,
+    artworkStartInset: Dp = 0.dp,
+    artworkMenuOverlap: Dp = 0.dp
 ) {
     val onRowItemFocusedPassedDown = rememberUpdatedState(onRowItemFocusedCallback)
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
@@ -1180,6 +1184,7 @@ fun ModernHomeContent(
                 }
             }
 
+            val artworkSpec = rememberHeroArtworkSpec(if (touchHome) BackgroundMode.NORMAL else uiState.homeBackgroundMode, fullScreenBackdrop, screenWidth, screenHeight, heroBackdropHeight, artworkStartInset)
             val onTrailerEndedLambda = remember(shouldPlayCollectionHeroVideoState, collectionHeroVideoPlaybackKeyState) {
                 {
                     val playbackKey = collectionHeroVideoPlaybackKeyState.value
@@ -1212,15 +1217,18 @@ fun ModernHomeContent(
             }
 
             if (!phoneNoHero && !uprightHero) Box(Modifier.fillMaxSize().graphicsLayer { if (touchHero) translationY = -verticalRowListState.heroScrolledPx() }.hiddenUnderHeroLanding(heroPeek)) { // The phone's hero scrolls up and away with the rows
-            if (livePreview?.active != true) Box(heroMediaModifier.then(if (fullScreenBackdrop) Modifier.underSideMenu() else Modifier.fadesWithItsShade(heroPeek))) { // Full-screen there is no edge to see
+            val besideMenu = heroMediaModifier.then(if (fullScreenBackdrop) Modifier.underSideMenu() else Modifier.fadesWithItsShade(heroPeek)) // Full-screen there is no edge to see
+            if (livePreview?.active != true) Box(if (artworkSpec == null) besideMenu else Modifier.fillMaxSize().fadesWithItsShade(heroPeek).hiddenUnderAppsRowBackdrop()) {
                 ModernHeroSection(
                     heroSceneState = heroSceneStateLambda,
                     isFullScreen = isFullScreenLambda,
                     heroMediaWidthPx = heroMediaWidthPx,
                     heroMediaHeightPx = heroMediaHeightPx,
-                    modifier = Modifier.fillMaxSize().hiddenUnderAppsRowBackdrop(),
+                    modifier = if (artworkSpec == null) Modifier.fillMaxSize().hiddenUnderAppsRowBackdrop() else heroMediaModifier,
                     onTrailerEnded = onTrailerEndedLambda,
-                    onFirstFrameRendered = onFirstFrameRenderedLambda
+                    onFirstFrameRendered = onFirstFrameRenderedLambda,
+                    artworkSpec = artworkSpec,
+                    artworkStartInset = artworkStartInset
                 )
             }
             // A highlighted Apps-row app replaces the hero picture with its own artwork, unless it keeps the hero.
@@ -1414,6 +1422,7 @@ fun ModernHomeContent(
                 isVerticalRowsScrollingState = isVerticalRowsScrollingState,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
+                    .clipBesideSidebar(if (artworkSpec == null) 0.dp else artworkMenuOverlap)
                     .onFocusChanged { contentHasFocus.value = it.hasFocus }
             )
 

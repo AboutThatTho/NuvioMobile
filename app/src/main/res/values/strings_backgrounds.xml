@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Background Mode</string>
+    <string name="layout_background_mode_sub">Choose how artwork colors the page behind it.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">The theme\'s own background.</string>
+    <string name="layout_background_mode_cinematic">Cinematic</string>
+    <string name="layout_background_mode_cinematic_desc">A soft, blurred version of the artwork fills the page.</string>
+    <string name="layout_background_mode_dominant_color">Dominant Color</string>
+    <string name="layout_background_mode_dominant_color_desc">The page takes the artwork\'s main color.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Home Background</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Title Page Background</string>
+</resources>

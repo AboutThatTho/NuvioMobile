@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">وضع الخلفية</string>
+    <string name="layout_background_mode_sub">اختر كيف تلوّن الصورة الصفحة خلفها.</string>
+    <string name="layout_background_mode_normal">عادي</string>
+    <string name="layout_background_mode_normal_desc">خلفية السمة نفسها.</string>
+    <string name="layout_background_mode_cinematic">سينمائي</string>
+    <string name="layout_background_mode_cinematic_desc">نسخة ناعمة ومموّهة من الصورة تملأ الصفحة.</string>
+    <string name="layout_background_mode_dominant_color">اللون السائد</string>
+    <string name="layout_background_mode_dominant_color_desc">تأخذ الصفحة اللون الرئيسي للصورة.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">خلفية الرئيسية</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">خلفية صفحة العنوان</string>
+</resources>

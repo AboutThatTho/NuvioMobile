@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Fono režimas</string>
+    <string name="layout_background_mode_sub">Pasirinkite, kaip paveikslėlis nuspalvina puslapį už jo.</string>
+    <string name="layout_background_mode_normal">Įprastas</string>
+    <string name="layout_background_mode_normal_desc">Paties apipavidalinimo fonas.</string>
+    <string name="layout_background_mode_cinematic">Kinematografinis</string>
+    <string name="layout_background_mode_cinematic_desc">Švelni, sulieta paveikslėlio versija užpildo puslapį.</string>
+    <string name="layout_background_mode_dominant_color">Vyraujanti spalva</string>
+    <string name="layout_background_mode_dominant_color_desc">Puslapis perima pagrindinę paveikslėlio spalvą.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Pradžios fonas</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Kūrinio puslapio fonas</string>
+</resources>

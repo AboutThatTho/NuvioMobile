@@ -33,7 +33,6 @@ internal class DetailPictures(
     val backdrop: ImageRequest,
     /** The picture the page opened with, shown until [backdrop] is there. Null when they are the same. */
     val underlay: ImageRequest?,
-    val leftGradient: ImageBitmap,
     val bottomGradient: ImageBitmap,
     val heightPx: Int
 )
@@ -85,13 +84,12 @@ internal fun rememberDetailPictures(meta: Meta, heroBackdropUrl: String?): Detai
         } else {
             ImageRequest.Builder(localContext)
                 .data(backdropDataUrl)
-                .apply { if (shouldShowSeedBackdropUnderlay) crossfade(400) else if (hasHeroBackdrop) crossfade(false) else crossfade(400) }
+                .apply { if (shouldShowSeedBackdropUnderlay || !hasHeroBackdrop) crossfade(BACKDROP_CROSSFADE_MS) else crossfade(false) }
                 .size(width = backdropWidthPx, height = backdropHeightPx)
                 .build()
         }
     }
 
-    val leftGradientBitmap = rememberLeftGradient(backdropWidthPx)
     val bottomGradientBitmap = remember(backgroundColor, backdropWidthPx, backdropHeightPx) {
         val w = backdropWidthPx.coerceAtLeast(1)
         val h = backdropHeightPx.coerceAtLeast(1)
@@ -123,11 +121,12 @@ internal fun rememberDetailPictures(meta: Meta, heroBackdropUrl: String?): Detai
     return DetailPictures(
         backdrop = backdropRequest,
         underlay = if (shouldShowSeedBackdropUnderlay) heroBackdropRequest else null,
-        leftGradient = leftGradientBitmap,
         bottomGradient = bottomGradientBitmap,
         heightPx = backdropHeightPx
     )
 }
+
+internal const val BACKDROP_CROSSFADE_MS = 400
 
 /** The shade from the side the words start on, [widthPx] wide. Also used while the page loads, so nothing changes when it's in. */
 @Composable

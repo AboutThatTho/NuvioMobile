@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Modaliteti i sfondit</string>
+    <string name="layout_background_mode_sub">Zgjidh si e ngjyros figura faqen pas saj.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">Sfondi i vetë temës.</string>
+    <string name="layout_background_mode_cinematic">Kinematografik</string>
+    <string name="layout_background_mode_cinematic_desc">Një version i butë dhe i turbullt i figurës mbush faqen.</string>
+    <string name="layout_background_mode_dominant_color">Ngjyra mbizotëruese</string>
+    <string name="layout_background_mode_dominant_color_desc">Faqja merr ngjyrën kryesore të figurës.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Sfondi i Kreut</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Sfondi i faqes së titullit</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Hintergrundmodus</string>
+    <string name="layout_background_mode_sub">Wähle, wie das Bild die Seite dahinter färbt.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">Der eigene Hintergrund des Designs.</string>
+    <string name="layout_background_mode_cinematic">Kinoreif</string>
+    <string name="layout_background_mode_cinematic_desc">Eine weiche, unscharfe Version des Bildes füllt die Seite.</string>
+    <string name="layout_background_mode_dominant_color">Dominante Farbe</string>
+    <string name="layout_background_mode_dominant_color_desc">Die Seite übernimmt die Hauptfarbe des Bildes.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Hintergrund der Startseite</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Hintergrund der Titelseite</string>
+</resources>

@@ -114,7 +114,7 @@ class MobileDetailHeroTest {
                 BackdropLayer(
                     backdropRequest = picture, trailerUrl = null, trailerAudioUrl = null, isTrailerPlaying = false, isBackgroundTrailerPlaying = false, pauseBackgroundTrailerOnScroll = false,
                     showTrailerControls = false, trailerSeekToken = 0, trailerSeekDeltaMs = 0, onTrailerControlKey = { _, _, _ -> false }, onTrailerProgressChanged = { _, _ -> }, onTrailerEnded = {},
-                    isScrolledPastHero = false, pageScroll = { if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset else 9999 }, leftGradient = shade, bottomGradient = shade
+                    isScrolledPastHero = false, pageScroll = { if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset else 9999 }, bottomGradient = shade
                 )
                 LazyColumn(Modifier.fillMaxSize(), list) {
                     item {

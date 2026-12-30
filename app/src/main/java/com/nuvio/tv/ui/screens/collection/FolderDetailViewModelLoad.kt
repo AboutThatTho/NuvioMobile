@@ -82,6 +82,7 @@ internal fun FolderDetailViewModel.loadFolder() {
         val showFullReleaseDate = layoutPreferenceDataStore.showFullReleaseDate.first()
         val modernLandscapePosters = layoutPreferenceDataStore.modernLandscapePostersEnabled.first()
         val modernFullScreenBackdrop = layoutPreferenceDataStore.modernHeroFullScreenBackdropEnabled.first()
+        val homeBackgroundMode = layoutPreferenceDataStore.homeBackgroundMode.first()
         val alwaysShowLandscapeClearlogo = layoutPreferenceDataStore.alwaysShowLandscapeClearlogo.first()
         val heroDescriptionAutoScrollEnabled = layoutPreferenceDataStore.heroDescriptionAutoScrollEnabled.first()
         val focusedPosterBackdropExpandEnabled = layoutPreferenceDataStore.focusedPosterBackdropExpandEnabled.unlessPerformanceMode(PerformanceMode.Effect.EXPAND_POSTERS).first()
@@ -185,6 +186,7 @@ internal fun FolderDetailViewModel.loadFolder() {
                 showFullReleaseDate = showFullReleaseDate,
                 modernLandscapePostersEnabled = modernLandscapePosters,
                 modernHeroFullScreenBackdropEnabled = modernFullScreenBackdrop,
+                homeBackgroundMode = homeBackgroundMode,
                 alwaysShowLandscapeClearlogo = alwaysShowLandscapeClearlogo,
                 heroDescriptionAutoScrollEnabled = heroDescriptionAutoScrollEnabled,
                 focusedPosterBackdropExpandEnabled = focusedPosterBackdropExpandEnabled,

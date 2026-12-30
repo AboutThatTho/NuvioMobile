@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Achtergrondmodus</string>
+    <string name="layout_background_mode_sub">Kies hoe de afbeelding de pagina erachter kleurt.</string>
+    <string name="layout_background_mode_normal">Normaal</string>
+    <string name="layout_background_mode_normal_desc">De eigen achtergrond van het thema.</string>
+    <string name="layout_background_mode_cinematic">Filmisch</string>
+    <string name="layout_background_mode_cinematic_desc">Een zachte, vervaagde versie van de afbeelding vult de pagina.</string>
+    <string name="layout_background_mode_dominant_color">Dominante kleur</string>
+    <string name="layout_background_mode_dominant_color_desc">De pagina krijgt de hoofdkleur van de afbeelding.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Achtergrond van Home</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Achtergrond van titelpagina</string>
+</resources>

@@ -50,6 +50,8 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.artwork.artworkContainerColor
+import com.nuvio.tv.ui.components.artwork.artworkGlass
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.ui.discover.labelRes
@@ -89,6 +91,7 @@ internal fun RatingActionButton(
         modifier = Modifier
             .showsName(if (rating != null) stringResource(R.string.rating_your_rating) else label)
             .mobileTap(onClick = onClick) // A finger tap in the mobile view
+            .artworkGlass()
             .onFocusChanged { state ->
                 focused = state.isFocused
                 if (state.isFocused) onFocused()
@@ -100,7 +103,7 @@ internal fun RatingActionButton(
             },
         shape = ClickableSurfaceDefaults.shape(shape = shape),
         colors = ClickableSurfaceDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
+            containerColor = artworkContainerColor(),
             focusedContainerColor = heroActionFocusFill(),
             contentColor = NuvioTheme.colors.TextPrimary,
             focusedContentColor = heroActionFocusInk()

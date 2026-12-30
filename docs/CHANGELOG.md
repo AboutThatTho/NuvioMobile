@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Settings: Background Mode, for Home and for title pages, colors the page from the artwork: Cinematic (soft and blurred) or Dominant Color. Normal stays the default. Home's big picture also stays up until the next one has loaded.
 - Classic layout: the color glow behind the highlighted poster follows you sooner, and waits only while you scroll fast.
 - Title pages: a trailer's card shows its description when the add-on sends one.
 - Player: Dolby Vision MKV files no longer get stuck when you resume or seek on devices with Dolby's own decoder.

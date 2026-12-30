@@ -95,6 +95,8 @@ import com.nuvio.tv.ui.components.ButtonNames
 import com.nuvio.tv.ui.components.LocalButtonNames
 import com.nuvio.tv.ui.components.showsName
 import androidx.compose.runtime.CompositionLocalProvider
+import com.nuvio.tv.ui.components.artwork.artworkContainerColor
+import com.nuvio.tv.ui.components.artwork.artworkGlass
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Casino
@@ -574,6 +576,7 @@ internal fun PlayButton(
         modifier = modifier
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
             .spokenMore(onLongPress)
+            .then(if (enabled) Modifier else Modifier.artworkGlass(tint = Color.Transparent))
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 if (it.isFocused) {
@@ -680,12 +683,13 @@ private fun ActionIconButtonPainter(
             .showsName(contentDescription)
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
+            .artworkGlass()
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }
             .focusProperties { up = FocusRequester.Cancel },
         colors = IconButtonDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
+            containerColor = artworkContainerColor(),
             focusedContainerColor = heroActionFocusFill(),
             contentColor = NuvioTheme.colors.TextPrimary,
             focusedContentColor = heroActionFocusInk()
@@ -743,6 +747,7 @@ private fun ActionIconButton(
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
             .spokenMore(onLongPress)
+            .then(if (selected) Modifier else Modifier.artworkGlass())
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }
@@ -786,7 +791,7 @@ private fun ActionIconButton(
                 }
             },
         colors = IconButtonDefaults.colors(
-            containerColor = if (selected) selectedContainerColor else NuvioTheme.colors.BackgroundCard,
+            containerColor = if (selected) selectedContainerColor else artworkContainerColor(),
             focusedContainerColor = heroActionFocusFill(),
             contentColor = if (selected) selectedContentColor else NuvioTheme.colors.TextPrimary,
             focusedContentColor = heroActionFocusInk()

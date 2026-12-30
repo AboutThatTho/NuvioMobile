@@ -1153,7 +1153,6 @@ internal fun MetaDetailsContent(
             onTrailerEnded = onTrailerEnded,
             isScrolledPastHero = isScrolledPastHero,
             pageScroll = { if (listState.firstVisibleItemIndex == 0) listState.firstVisibleItemScrollOffset else pictures.heightPx },
-            leftGradient = pictures.leftGradient,
             bottomGradient = pictures.bottomGradient,
         )
 

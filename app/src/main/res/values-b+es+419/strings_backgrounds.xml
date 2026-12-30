@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Modo de fondo</string>
+    <string name="layout_background_mode_sub">Elige cómo la imagen da color a la página detrás de ella.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">El fondo propio del tema.</string>
+    <string name="layout_background_mode_cinematic">Cinematográfico</string>
+    <string name="layout_background_mode_cinematic_desc">Una versión suave y desenfocada de la imagen llena la página.</string>
+    <string name="layout_background_mode_dominant_color">Color dominante</string>
+    <string name="layout_background_mode_dominant_color_desc">La página toma el color principal de la imagen.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Fondo de Inicio</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Fondo de la página del título</string>
+</resources>

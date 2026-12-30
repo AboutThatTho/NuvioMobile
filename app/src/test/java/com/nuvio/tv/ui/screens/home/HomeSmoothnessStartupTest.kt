@@ -388,6 +388,7 @@ class HomeSmoothnessStartupTest {
             every { alwaysShowLandscapeClearlogo } returns MutableStateFlow(false)
             every { detailImdbRatingsVisibility } returns MutableStateFlow(DetailImdbRatingsVisibility.SHOW_ALL)
             every { heroDescriptionAutoScrollEnabled } returns MutableStateFlow(false)
+            every { homeBackgroundMode } returns flowOf(com.nuvio.tv.domain.model.BackgroundMode.NORMAL)
             every { showUnairedNextUp } returns MutableStateFlow(true)
             every { showPremieresInCw } returns MutableStateFlow(false)
         }

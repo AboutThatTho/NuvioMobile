@@ -20,6 +20,7 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.TrailerSettingsDataStore
+import com.nuvio.tv.domain.model.BackgroundMode
 import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
@@ -56,6 +57,8 @@ data class LayoutSettingsUiState(
     /** Switched on, but turned off by Performance Mode: their own fields read as they act, off. */
     val heldBack: Set<PerformanceMode.Effect> = emptySet(),
     val modernSidebarBlurEnabled: Boolean = false,
+    val homeBackgroundMode: BackgroundMode = BackgroundMode.NORMAL,
+    val detailBackgroundMode: BackgroundMode = BackgroundMode.NORMAL,
     val modernLandscapePostersEnabled: Boolean = false,
     val modernHeroFullScreenBackdropEnabled: Boolean = false,
     val modernHeroLandingEnabled: Boolean = true,
@@ -129,6 +132,8 @@ sealed class LayoutSettingsEvent {
     data class SetModernHeroFullScreenBackdropEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetModernHeroLandingEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetHeroLandingCentredRowEnabled(val enabled: Boolean) : LayoutSettingsEvent()
+    data class SetHomeBackgroundMode(val mode: BackgroundMode) : LayoutSettingsEvent()
+    data class SetDetailBackgroundMode(val mode: BackgroundMode) : LayoutSettingsEvent()
     data class SetHeroSectionEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetDiscoverLocation(val location: DiscoverLocation) : LayoutSettingsEvent()
     data class SetPosterLabelsEnabled(val enabled: Boolean) : LayoutSettingsEvent()
@@ -265,6 +270,16 @@ class LayoutSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             collectEffect(layoutPreferenceDataStore.modernSidebarBlurEnabled, PerformanceMode.Effect.MENU_BLUR) {
                 copy(modernSidebarBlurEnabled = it)
+            }
+        }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.homeBackgroundMode.distinctUntilChanged().collectLatest { mode ->
+                updateUiStateIfChanged { it.copy(homeBackgroundMode = mode) }
+            }
+        }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.detailBackgroundMode.distinctUntilChanged().collectLatest { mode ->
+                updateUiStateIfChanged { it.copy(detailBackgroundMode = mode) }
             }
         }
         viewModelScope.launch {
@@ -545,6 +560,12 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.SetModernLandscapePostersEnabled -> setModernLandscapePostersEnabled(event.enabled)
             is LayoutSettingsEvent.SetModernHeroFullScreenBackdropEnabled -> setModernHeroFullScreenBackdropEnabled(event.enabled)
             is LayoutSettingsEvent.SetModernHeroLandingEnabled -> setModernHeroLandingEnabled(event.enabled)
+            is LayoutSettingsEvent.SetHomeBackgroundMode -> viewModelScope.launch {
+                layoutPreferenceDataStore.setHomeBackgroundMode(event.mode)
+            }
+            is LayoutSettingsEvent.SetDetailBackgroundMode -> viewModelScope.launch {
+                layoutPreferenceDataStore.setDetailBackgroundMode(event.mode)
+            }
             is LayoutSettingsEvent.SetHeroLandingCentredRowEnabled -> viewModelScope.launch {
                 layoutPreferenceDataStore.setHeroLandingCentredRowEnabled(event.enabled)
             }

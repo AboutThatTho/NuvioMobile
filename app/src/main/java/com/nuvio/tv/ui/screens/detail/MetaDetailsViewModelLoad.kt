@@ -15,6 +15,7 @@ import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.core.util.selectEpisodeReleaseValue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.coroutineScope
@@ -300,9 +301,12 @@ internal suspend fun MetaDetailsViewModel.applyMetaWithEnrichment(meta: Meta) {
     // Home rows usually fetched this title's ratings already. Showing them with the meta avoids a second
     // layout and draw of the hero when they would land a moment later, which froze a playing trailer.
     val cachedMdbListRatings = if (isServerItem) null else cachedMdbListRatings(enriched)
+    // The order may have been changed while the page loaded.
+    val detailMeta = EpisodeOrders.fill(withHandoffTrailer(enriched))
+    // Reads every episode's date, too slow for the main thread while the trailer grows into the page.
+    if (trailerHandoffActive) withContext(Dispatchers.Default) { detailMeta.watchableEpisodes() }
     applyMeta(
-        // The order may have been changed while the page loaded.
-        meta = EpisodeOrders.fill(withHandoffTrailer(enriched)),
+        meta = detailMeta,
         initialNextToWatch = cachedNextToWatch,
         cachedMdbListRatings = cachedMdbListRatings
     )

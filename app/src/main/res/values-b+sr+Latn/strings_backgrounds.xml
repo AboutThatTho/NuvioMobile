@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Režim pozadine</string>
+    <string name="layout_background_mode_sub">Izaberi kako slika boji stranicu iza sebe.</string>
+    <string name="layout_background_mode_normal">Normalno</string>
+    <string name="layout_background_mode_normal_desc">Pozadina same teme.</string>
+    <string name="layout_background_mode_cinematic">Bioskopski</string>
+    <string name="layout_background_mode_cinematic_desc">Meka, zamućena verzija slike ispunjava stranicu.</string>
+    <string name="layout_background_mode_dominant_color">Dominantna boja</string>
+    <string name="layout_background_mode_dominant_color_desc">Stranica preuzima glavnu boju slike.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Pozadina početne</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Pozadina stranice naslova</string>
+</resources>

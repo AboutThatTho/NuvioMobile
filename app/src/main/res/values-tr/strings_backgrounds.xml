@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Arka Plan Modu</string>
+    <string name="layout_background_mode_sub">Görselin arkasındaki sayfayı nasıl renklendireceğini seçin.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">Temanın kendi arka planı.</string>
+    <string name="layout_background_mode_cinematic">Sinematik</string>
+    <string name="layout_background_mode_cinematic_desc">Görselin yumuşak, bulanık bir hâli sayfayı doldurur.</string>
+    <string name="layout_background_mode_dominant_color">Baskın Renk</string>
+    <string name="layout_background_mode_dominant_color_desc">Sayfa, görselin ana rengini alır.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Ana Sayfa Arka Planı</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">İçerik Sayfası Arka Planı</string>
+</resources>

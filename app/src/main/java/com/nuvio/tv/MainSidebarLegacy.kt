@@ -1,5 +1,7 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.ui.screens.home.HeroArtworkState
+import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -123,6 +125,8 @@ internal fun LegacySidebarScaffold(
     val liveTvFullscreen by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
     val showSidebar = currentRoute in rootRoutes && !liveTvFullscreen &&
         !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending && !com.nuvio.tv.mobile.PhoneSmallWindow.outside
+    var sidebarRoute by remember { mutableStateOf(currentRoute) } // The page it was last on, while it slides away
+    if (showSidebar) sidebarRoute = currentRoute
     val legacySidebarPresence by animateFloatAsState(
         targetValue = if (showSidebar) 1f else 0f,
         animationSpec = tween(
@@ -251,6 +255,13 @@ internal fun LegacySidebarScaffold(
         drawerState = drawerState,
         drawerContent = { drawerValue ->
             if (showSidebar || legacySidebarPresence > 0.01f) {
+                val barColor = NuvioTheme.colors.Background
+                // Clear over Home's artwork background, which is painted under the menu too.
+                val barAlpha = animateFloatAsState(
+                    targetValue = if (drawerValue == DrawerValue.Closed && sidebarRoute == Screen.Home.route && HeroArtworkState.reachesUnderSidebar) 0f else 1f,
+                    animationSpec = tween(NuvioMotion.tokens.durations.medium),
+                    label = "legacySidebarBackground" // theme-check: ok: animation debug label
+                )
                 val drawerWidth = if (drawerValue == DrawerValue.Open) openDrawerWidth else closedDrawerWidth
                 Box(
                     modifier = Modifier
@@ -261,7 +272,7 @@ internal fun LegacySidebarScaffold(
                             translationX = -(1f - legacySidebarPresence) * 80.dp.toPx()
                         }
                         .then(
-                            if (!pill) Modifier.background(NuvioTheme.colors.Background)
+                            if (!pill) Modifier.drawBehind { drawRect(barColor, alpha = barAlpha.value) }
                             // One long pill, frosted while it is open over the page.
                             else Modifier
                                 .padding(vertical = SIDE_PILL_MARGIN)

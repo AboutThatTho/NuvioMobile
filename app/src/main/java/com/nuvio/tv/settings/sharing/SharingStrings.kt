@@ -285,6 +285,8 @@ internal object SharingStrings {
         "profile:layout_settings/home_catalog_order_keys" to R.string.sharing_f_profile_layout_settings_home_catalog_order_keys,
         "profile:layout_settings/home_imdb_ratings_visibility" to R.string.sharing_f_profile_layout_settings_home_imdb_ratings_visibility,
         "profile:layout_settings/memory_only_vertical_scroll" to R.string.sharing_f_profile_layout_settings_memory_only_vertical_scroll,
+        "profile:layout_settings/home_background_mode" to R.string.sharing_f_profile_layout_settings_home_background_mode,
+        "profile:layout_settings/detail_background_mode" to R.string.sharing_f_profile_layout_settings_detail_background_mode,
         "profile:layout_settings/modern_hero_full_screen_backdrop" to R.string.sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop,
         "profile:layout_settings/next_up_from_furthest_episode" to R.string.sharing_f_profile_layout_settings_next_up_from_furthest_episode,
         "profile:layout_settings/prefer_external_meta_addon_detail" to R.string.sharing_f_profile_layout_settings_prefer_external_meta_addon_detail,

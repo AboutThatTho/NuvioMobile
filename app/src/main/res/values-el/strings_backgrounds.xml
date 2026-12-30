@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Λειτουργία φόντου</string>
+    <string name="layout_background_mode_sub">Επιλέξτε πώς η εικόνα χρωματίζει τη σελίδα πίσω της.</string>
+    <string name="layout_background_mode_normal">Κανονικό</string>
+    <string name="layout_background_mode_normal_desc">Το φόντο του ίδιου του θέματος.</string>
+    <string name="layout_background_mode_cinematic">Κινηματογραφικό</string>
+    <string name="layout_background_mode_cinematic_desc">Μια απαλή, θολή εκδοχή της εικόνας γεμίζει τη σελίδα.</string>
+    <string name="layout_background_mode_dominant_color">Κυρίαρχο χρώμα</string>
+    <string name="layout_background_mode_dominant_color_desc">Η σελίδα παίρνει το κύριο χρώμα της εικόνας.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Φόντο Αρχικής</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Φόντο σελίδας τίτλου</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Režim pozadia</string>
+    <string name="layout_background_mode_sub">Vyberte, ako obrázok zafarbí stránku za sebou.</string>
+    <string name="layout_background_mode_normal">Normálny</string>
+    <string name="layout_background_mode_normal_desc">Vlastné pozadie motívu.</string>
+    <string name="layout_background_mode_cinematic">Filmový</string>
+    <string name="layout_background_mode_cinematic_desc">Stránku vyplní jemná, rozostrená verzia obrázka.</string>
+    <string name="layout_background_mode_dominant_color">Prevládajúca farba</string>
+    <string name="layout_background_mode_dominant_color_desc">Stránka prevezme hlavnú farbu obrázka.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Pozadie domovskej stránky</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Pozadie stránky titulu</string>
+</resources>

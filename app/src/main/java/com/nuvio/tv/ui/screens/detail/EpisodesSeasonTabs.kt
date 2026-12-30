@@ -84,6 +84,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.ui.components.MonochromePosterPlaceholder
 import com.nuvio.tv.ui.theme.NuvioMotion
+import com.nuvio.tv.ui.components.artwork.artworkTabColor
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
@@ -289,7 +290,7 @@ private fun SeasonTab(
     val label = if (season == 0) stringResource(R.string.episodes_specials) else stringResource(R.string.episodes_season, season)
     val isHighlighted = isFocused || (isSelected && !rowHasFocus)
     val containerColor by animateColorAsState(
-        targetValue = if (isSelected && NuvioTheme.skin.outlinedTabs) skinTabFill() else if (isSelected) NuvioTheme.colors.SurfaceVariant else NuvioTheme.colors.BackgroundCard,
+        targetValue = if (isSelected && NuvioTheme.skin.outlinedTabs) skinTabFill() else artworkTabColor(isSelected, NuvioTheme.colors.SurfaceVariant),
         animationSpec = NuvioMotion.mediumTween(),
         label = "seasonTabContainer"
     )

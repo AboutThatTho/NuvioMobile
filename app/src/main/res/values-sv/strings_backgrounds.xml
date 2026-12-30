@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Bakgrundsläge</string>
+    <string name="layout_background_mode_sub">Välj hur bilden färgar sidan bakom den.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">Temats egen bakgrund.</string>
+    <string name="layout_background_mode_cinematic">Filmisk</string>
+    <string name="layout_background_mode_cinematic_desc">En mjuk, oskarp version av bilden fyller sidan.</string>
+    <string name="layout_background_mode_dominant_color">Dominerande färg</string>
+    <string name="layout_background_mode_dominant_color_desc">Sidan får bildens huvudfärg.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Hems bakgrund</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Titelsidans bakgrund</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Háttérmód</string>
+    <string name="layout_background_mode_sub">Válaszd ki, hogyan színezze a kép a mögötte lévő oldalt.</string>
+    <string name="layout_background_mode_normal">Normál</string>
+    <string name="layout_background_mode_normal_desc">A téma saját háttere.</string>
+    <string name="layout_background_mode_cinematic">Filmszerű</string>
+    <string name="layout_background_mode_cinematic_desc">A kép lágy, elmosott változata tölti ki az oldalt.</string>
+    <string name="layout_background_mode_dominant_color">Uralkodó szín</string>
+    <string name="layout_background_mode_dominant_color_desc">Az oldal a kép fő színét veszi fel.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Kezdőlap háttere</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Címoldal háttere</string>
+</resources>

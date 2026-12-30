@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">背景モード</string>
+    <string name="layout_background_mode_sub">アートワークで背後のページをどう彩るかを選びます。</string>
+    <string name="layout_background_mode_normal">標準</string>
+    <string name="layout_background_mode_normal_desc">テーマ本来の背景です。</string>
+    <string name="layout_background_mode_cinematic">シネマティック</string>
+    <string name="layout_background_mode_cinematic_desc">アートワークを柔らかくぼかしてページ全体に広げます。</string>
+    <string name="layout_background_mode_dominant_color">メインカラー</string>
+    <string name="layout_background_mode_dominant_color_desc">ページがアートワークの主な色になります。</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">ホームの背景</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">作品ページの背景</string>
+</resources>

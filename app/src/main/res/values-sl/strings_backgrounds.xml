@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Način ozadja</string>
+    <string name="layout_background_mode_sub">Izberite, kako slika obarva stran za seboj.</string>
+    <string name="layout_background_mode_normal">Običajno</string>
+    <string name="layout_background_mode_normal_desc">Lastno ozadje teme.</string>
+    <string name="layout_background_mode_cinematic">Filmsko</string>
+    <string name="layout_background_mode_cinematic_desc">Mehka, zamegljena različica slike zapolni stran.</string>
+    <string name="layout_background_mode_dominant_color">Prevladujoča barva</string>
+    <string name="layout_background_mode_dominant_color_desc">Stran prevzame glavno barvo slike.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Ozadje domače strani</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Ozadje strani naslova</string>
+</resources>

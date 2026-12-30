@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">बैकग्राउंड मोड</string>
+    <string name="layout_background_mode_sub">चुनें कि आर्टवर्क अपने पीछे के पेज को कैसे रंगे।</string>
+    <string name="layout_background_mode_normal">सामान्य</string>
+    <string name="layout_background_mode_normal_desc">थीम का अपना बैकग्राउंड।</string>
+    <string name="layout_background_mode_cinematic">सिनेमैटिक</string>
+    <string name="layout_background_mode_cinematic_desc">आर्टवर्क का हल्का, धुंधला रूप पूरे पेज पर रहता है।</string>
+    <string name="layout_background_mode_dominant_color">मुख्य रंग</string>
+    <string name="layout_background_mode_dominant_color_desc">पेज आर्टवर्क का मुख्य रंग ले लेता है।</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">होम का बैकग्राउंड</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">टाइटल पेज का बैकग्राउंड</string>
+</resources>

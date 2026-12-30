@@ -502,6 +502,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
             row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
             row(R.string.layout_fullscreen_hero_backdrop, R.string.layout_fullscreen_hero_backdrop_sub)
+            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
             row(R.string.layout_classic_focus_gradient, R.string.layout_classic_focus_gradient_sub)
             row(R.string.layout_show_hero, R.string.layout_show_hero_sub)
     }
@@ -527,6 +528,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_always_show_landscape_clearlogo, R.string.layout_always_show_landscape_clearlogo_sub)
     }
     if (!essentialMode) layout(LayoutSection.DETAIL_PAGE) {
+            if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) row(R.string.layout_background_mode, R.string.layout_background_mode_sub)
             row(R.string.layout_episode_options_overlay, R.string.layout_episode_options_overlay_sub)
             row(R.string.layout_season_posters, R.string.layout_season_posters_sub)
             row(R.string.layout_blur_unwatched, R.string.layout_blur_unwatched_sub)

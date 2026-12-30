@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="layout_background_mode">Baggrundstilstand</string>
+    <string name="layout_background_mode_sub">Vælg, hvordan billedet farver siden bag det.</string>
+    <string name="layout_background_mode_normal">Normal</string>
+    <string name="layout_background_mode_normal_desc">Temaets egen baggrund.</string>
+    <string name="layout_background_mode_cinematic">Filmisk</string>
+    <string name="layout_background_mode_cinematic_desc">En blød, sløret udgave af billedet fylder siden.</string>
+    <string name="layout_background_mode_dominant_color">Dominerende farve</string>
+    <string name="layout_background_mode_dominant_color_desc">Siden får billedets hovedfarve.</string>
+    <string name="sharing_f_profile_layout_settings_home_background_mode">Baggrund på Hjem</string>
+    <string name="sharing_f_profile_layout_settings_detail_background_mode">Baggrund på titelsiden</string>
+</resources>

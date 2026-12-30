@@ -101,6 +101,10 @@ internal fun LayoutHomeLayoutSection(
                 onEvent(LayoutSettingsEvent.SetModernHeroFullScreenBackdropEnabled(!uiState.modernHeroFullScreenBackdropEnabled))
             }
         )
+        if (!com.nuvio.tv.mobile.rememberTouchHome()) BackgroundModeRow( // By touch the hero scrolls away with the rows
+            mode = uiState.homeBackgroundMode,
+            onModeSelected = { onEvent(LayoutSettingsEvent.SetHomeBackgroundMode(it)) }
+        )
     }
 
     if (uiState.selectedLayout == HomeLayout.CLASSIC) {
