@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Player: with Frame Rate Matching on, interlaced movies and shows (1080i) now run at 50 or 60 Hz, so the TV no longer drops every second picture.
 - Sports: games are now found on channels and in guides written in Hebrew, Arabic, Russian, Greek, Chinese, Japanese, Korean and other alphabets.
 - Home, TV Guide and Sports scroll more smoothly: previews, tables and pictures further ahead wait until you stop, and the graphics chip is woken the moment you press a button.
 - Title pages and folders open more smoothly: the page before stays until the new one is there, without a dark flash or a jump in the shading.

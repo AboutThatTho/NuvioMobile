@@ -13,6 +13,17 @@ import kotlin.math.min
 import com.nuvio.tv.core.player.FrameRateUtils.DisplayModeSpec
 import com.nuvio.tv.core.player.FrameRateUtils.DisplayModeSwitchResult
 
+/**
+ * Interlaced video is shown one picture per field once the decoder deinterlaces it, so 25 and 30 fps
+ * interlaced needs 50 and 60 Hz. At the frame rate every second picture is dropped.
+ */
+internal fun FrameRateUtils.displayRateFor(frameRate: Float, interlaced: Boolean): Float =
+    if (interlaced && frameRate in 24.9f..30.1f) frameRate * 2f else frameRate
+
+/** The display shows the frame rate of an interlaced 25 or 30 fps video instead of its field rate. */
+internal fun FrameRateUtils.isFrameRateNotFieldRate(refreshRate: Float, frameRate: Float): Boolean =
+    displayRateFor(frameRate, interlaced = true) != frameRate && matchesTargetRefresh(refreshRate, frameRate)
+
 internal fun FrameRateUtils.matchesTargetRefresh(refreshRate: Float, target: Float): Boolean {
     val tolerance = max(REFRESH_MATCH_MIN_TOLERANCE_HZ, target * 0.003f)
     return abs(refreshRate - target) <= tolerance

@@ -22,7 +22,9 @@ internal fun FrameRateUtils.detectFrameRateFromLocalFile(
     isCancelled: () -> Boolean = NEVER_CANCELLED
 ): FrameRateDetection? {
     if (isCancelled()) return null
-    detectFrameRateWithFfmpegFromLocalFile(file)?.let { return it }
+    detectFrameRateWithFfmpegFromLocalFile(file)?.let {
+        return if (localFileInterlaced(file)) it.copy(interlaced = true) else it
+    }
 
     return detectFrameRateWithExtractor(
         context = context,
@@ -32,6 +34,44 @@ internal fun FrameRateUtils.detectFrameRateFromLocalFile(
         isCancelled = isCancelled
     )
 }
+
+private const val INTERLACE_HEAD_BYTES = 4 * 1024 * 1024
+
+private fun FrameRateUtils.localFileInterlaced(file: java.io.File): Boolean {
+    if (hasEbmlHeader(file)) {
+        val fromHead = runCatching {
+            val size = minOf(file.length(), INTERLACE_HEAD_BYTES.toLong()).toInt()
+            val head = ByteArray(size)
+            java.io.RandomAccessFile(file, "r").use { it.readFully(head) }
+            MatroskaAfrProbe.videoInterlaceFromHead(head)
+        }.getOrNull()
+        if (fromHead != null) return fromHead
+    }
+    return runCatching {
+        val extractor = MediaExtractor()
+        try {
+            extractor.setDataSource(file.absolutePath)
+            (0 until extractor.trackCount).map { extractor.getTrackFormat(it) }
+                .firstOrNull { it.getString(android.media.MediaFormat.KEY_MIME)?.startsWith("video/") == true }
+                ?.let { mediaFormatInterlaced(it) } == true
+        } finally {
+            extractor.release()
+        }
+    }.getOrDefault(false)
+}
+
+private fun mediaFormatInterlaced(format: android.media.MediaFormat): Boolean {
+    val mime = format.getString(android.media.MediaFormat.KEY_MIME)
+    val setup = listOf("csd-0", "csd-1").mapNotNull { key ->
+        runCatching { format.getByteBuffer(key) }.getOrNull()?.let { buffer ->
+            val copy = buffer.duplicate()
+            copy.rewind()
+            ByteArray(copy.remaining()).also { copy.get(it) }
+        }
+    }
+    return VideoInterlace.isInterlaced(mime, setup)
+}
+
 internal fun FrameRateUtils.detectFrameRateWithFfmpegFromLocalFile(file: java.io.File): FrameRateDetection? =
     NativeThumbs.videoFacts(file.absolutePath)?.toDetection()
 
@@ -128,6 +168,7 @@ internal fun FrameRateUtils.detectFrameRateWithExtractor(
             ?.runCatching { getInteger(android.media.MediaFormat.KEY_HEIGHT) }
             ?.getOrNull()
             ?.takeIf { it > 0 }
+        val interlaced = videoFormat?.let(::mediaFormatInterlaced) == true
 
         val declaredFrameRate = videoFormat
             ?.takeIf { it.containsKey(android.media.MediaFormat.KEY_FRAME_RATE) }
@@ -138,7 +179,8 @@ internal fun FrameRateUtils.detectFrameRateWithExtractor(
                 raw = declaredFrameRate,
                 snapped = snapToStandardRate(declaredFrameRate),
                 videoWidth = detectedVideoWidth,
-                videoHeight = detectedVideoHeight
+                videoHeight = detectedVideoHeight,
+                interlaced = interlaced
             )
         }
 
@@ -169,7 +211,8 @@ internal fun FrameRateUtils.detectFrameRateWithExtractor(
             raw = measured,
             snapped = snapProbeRateByFrameDuration(measured, averageFrameDurationUs),
             videoWidth = detectedVideoWidth,
-            videoHeight = detectedVideoHeight
+            videoHeight = detectedVideoHeight,
+            interlaced = interlaced
         )
     } catch (e: Exception) {
         Log.w(TAG, "Frame rate probe failed: ${e.message}")

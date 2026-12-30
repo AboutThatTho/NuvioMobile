@@ -55,7 +55,8 @@ object FrameRateUtils {
         val raw: Float,
         val snapped: Float,
         val videoWidth: Int? = null,
-        val videoHeight: Int? = null
+        val videoHeight: Int? = null,
+        val interlaced: Boolean = false
     )
 
     internal data class DisplayModeSpec(
