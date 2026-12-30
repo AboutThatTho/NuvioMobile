@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.collection
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.data.trailer.TrailerPlaybackSource
 import com.nuvio.tv.domain.model.FolderViewMode
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.MetaPreview
@@ -204,7 +205,9 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
                                 genres = meta.genres.takeIf { it.isNotEmpty() } ?: merged.genres,
                                 imdbRating = meta.imdbRating ?: merged.imdbRating,
                                 releaseInfo = meta.releaseInfo?.takeIf { it.isNotBlank() } ?: merged.releaseInfo,
-                                runtime = if (tabbedPreview) meta.runtime?.takeIf { it.isNotBlank() } ?: merged.runtime else merged.runtime
+                                runtime = if (tabbedPreview) meta.runtime?.takeIf { it.isNotBlank() } ?: merged.runtime else merged.runtime,
+                                trailerYtIds = meta.trailerYtIds.takeIf { it.isNotEmpty() } ?: merged.trailerYtIds,
+                                trailerUrls = meta.trailerUrls.takeIf { it.isNotEmpty() } ?: merged.trailerUrls
                             )
                         }
                     }
@@ -225,6 +228,26 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
             }
         }
 
+        // The add-on's own page may bring trailers the catalog lacked. If the highlighted
+        // title found none yet, look again now, as Home does.
+        val itemWithTrailers = findItemById(item.id)
+        if (!tabbedPreview && itemWithTrailers != null &&
+            (itemWithTrailers.trailerUrls.isNotEmpty() || itemWithTrailers.trailerYtIds.isNotEmpty()) &&
+            item.trailerUrls.isEmpty() && item.trailerYtIds.isEmpty() &&
+            !_trailerPreviewUrls.value.containsKey(item.id) &&
+            activeTrailerPreviewItemId == item.id
+        ) {
+            trailerPreviewNegativeCache.remove(item.id)
+            trailerPreviewLoadingIds.remove(item.id)
+            trailerPreviewRequestVersion++
+            requestTrailerPreview(
+                itemId = itemWithTrailers.id,
+                title = itemWithTrailers.name,
+                releaseInfo = itemWithTrailers.releaseInfo,
+                apiType = itemWithTrailers.apiType
+            )
+        }
+
         // Sync enriched tabs into followLayoutHomeState for FOLLOW_LAYOUT mode.
         if (_enrichingItemId.value == item.id) _enrichingItemId.value = null
         // Emit enriched preview for Modern expanded poster cards.
@@ -241,6 +264,11 @@ fun FolderDetailViewModel.onItemFocused(item: MetaPreview) {
         rebuildFollowLayoutState()
     }
 }
+private fun FolderDetailViewModel.findItemById(itemId: String): MetaPreview? =
+    _uiState.value.tabs.firstNotNullOfOrNull { tab ->
+        tab.catalogRow?.items?.firstOrNull { it.id == itemId }
+    }
+
 fun FolderDetailViewModel.requestTrailerPreview(
     itemId: String,
     title: String,
@@ -249,6 +277,10 @@ fun FolderDetailViewModel.requestTrailerPreview(
     fallbackYtId: String? = null
 ) {
     if (!AppFeaturePolicy.inAppTrailerPlaybackEnabled) return
+    // The Modern layout only passes the item's id: take the add-on's trailers from the item itself.
+    val folderItem = findItemById(itemId)
+    val resolvedFallbackYtId = fallbackYtId ?: folderItem?.trailerYtIds?.firstOrNull()
+    val fallbackUrl = folderItem?.trailerUrls?.firstOrNull()
     if (activeTrailerPreviewItemId != itemId) {
         activeTrailerPreviewItemId = itemId
         trailerPreviewRequestVersion++
@@ -279,16 +311,18 @@ fun FolderDetailViewModel.requestTrailerPreview(
                 activeTrailerPreviewItemId == itemId && trailerPreviewRequestVersion == requestVersion
             if (!isLatestFocusedItem) return@launch
 
-            // Prefer the localized YT id provided by the caller (typically TMDB
-            // enrichment trailers in the user locale) when the direct TMDB videos
-            // lookup didn't find anything for this language and we'd otherwise
-            // fall through to TMDB's en-US fallback.
-            val resolvedSource = if (trailerSource?.videoUrl.isNullOrBlank() && !fallbackYtId.isNullOrBlank()) {
-                trailerService.getTrailerPlaybackSourceFromYouTubeUrl(
-                    youtubeUrl = "https://www.youtube.com/watch?v=$fallbackYtId",
-                    title = title,
-                    year = extractYear(releaseInfo)
-                )
+            // When the direct TMDB videos lookup finds nothing, fall back to the item's own
+            // trailers: an add-on's trailer stream plays from its link, otherwise the YouTube
+            // id (the add-on's, or TMDB's in the user's language).
+            val resolvedSource = if (trailerSource?.videoUrl.isNullOrBlank()) {
+                fallbackUrl?.let { TrailerPlaybackSource(videoUrl = it) }
+                    ?: resolvedFallbackYtId?.let { ytId ->
+                        trailerService.getTrailerPlaybackSourceFromYouTubeUrl(
+                            youtubeUrl = "https://www.youtube.com/watch?v=$ytId",
+                            title = title,
+                            year = extractYear(releaseInfo)
+                        )
+                    }
             } else {
                 trailerSource
             }
