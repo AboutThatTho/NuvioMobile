@@ -49,17 +49,14 @@ class PrivatePinTest {
         assertEquals("the row stays where it was left", 1, keys.row)
     }
 
-    @Test fun `a held key counts once, and Back deletes before it leaves`() {
+    @Test fun `a held key counts once, and Back is left to the page`() {
         val keys = PrivatePinKeys()
         var pin = ""
-        var left = 0
-        fun send(code: Int, repeat: Int = 0) = keys.handle(KeyEvent(0, 0, KeyEvent.ACTION_DOWN, code, repeat), pin.isEmpty(), { pin += it }, { pin = pin.dropLast(1) }, { left++ })
+        fun send(code: Int, repeat: Int = 0) = keys.handle(KeyEvent(0, 0, KeyEvent.ACTION_DOWN, code, repeat)) { pin += it }
         repeat(5) { send(KeyEvent.KEYCODE_DPAD_CENTER, it) }
         assertEquals("2", pin)
-        send(KeyEvent.KEYCODE_BACK)
-        assertEquals("" to 0, pin to left)
-        send(KeyEvent.KEYCODE_BACK)
-        assertEquals(1, left)
+        assertEquals("a key and Android's own Back together would delete two", false, send(KeyEvent.KEYCODE_BACK))
+        assertEquals("2", pin)
     }
 
     private fun show(page: @Composable () -> Unit) {
@@ -108,7 +105,7 @@ class PrivatePinTest {
         assertEquals(listOf("2222"), saved)
     }
 
-    /** Android 13 and later hand Back to the window, not to the keys (seen on the Android 14 emulator, Dec 29). */
+    /** Android 14 sends one press both to the window and to the keys (seen on the emulator, Dec 30). */
     @Test fun `Android's own Back deletes a digit, then closes, and a new PIN starts at the first row`() {
         var closed = 0
         val sent = mutableListOf<String>()
@@ -121,7 +118,7 @@ class PrivatePinTest {
             compose.runOnUiThread { (org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() }
             compose.mainClock.advanceTimeBy(100)
         }
-        type(listOf(Key.DirectionLeft, Key.DirectionRight)); back()
+        type(listOf(Key.DirectionLeft, Key.DirectionRight, Key.Back)); back()
         assertEquals(0, closed)
         type(listOf(Key.DirectionDown, Key.DirectionCenter, Key.DirectionDown, Key.DirectionDown, Key.DirectionLeft))
         type(listOf(Key.DirectionLeft, Key.DirectionLeft, Key.DirectionLeft, Key.DirectionLeft))

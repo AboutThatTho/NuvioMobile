@@ -95,19 +95,14 @@ internal class PrivatePinKeys {
     }
 
     /**
-     * Takes every arrow, OK and Back, so nothing else on the page moves. Only a fresh press counts: a held key would
-     * type the same digit again. Back takes the last digit away, then leaves.
+     * Takes every arrow and OK, so nothing else on the page moves. Only a fresh press counts: a held key would type the
+     * same digit again. Back is left to the page's BackHandler: Android 14 sends one press both as a key and as its own
+     * Back, so answering both took two digits away.
      */
-    fun handle(event: KeyEvent, empty: Boolean, onDigit: (Char) -> Unit, onDelete: () -> Unit, onLeave: () -> Unit): Boolean {
-        val back = event.keyCode == KeyEvent.KEYCODE_BACK || event.keyCode == KeyEvent.KEYCODE_ESCAPE
+    fun handle(event: KeyEvent, onDigit: (Char) -> Unit): Boolean {
         val moves = event.keyCode in KeyEvent.KEYCODE_DPAD_UP..KeyEvent.KEYCODE_DPAD_CENTER || isProfileSelectKey(event.keyCode)
-        if (!back && !moves) return false
-        if (event.action != KeyEvent.ACTION_DOWN || event.repeatCount > 0) return true
-        when {
-            moves -> press(event.keyCode)?.let(onDigit)
-            empty -> onLeave()
-            else -> onDelete()
-        }
+        if (!moves) return false
+        if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) press(event.keyCode)?.let(onDigit)
         return true
     }
 }
@@ -157,15 +152,15 @@ internal fun PrivatePinDialog(title: String, subtitle: String?, length: Int, wro
     LaunchedEffect(Unit) { focus.requestFocusAfterFrames() }
     val entered = stringResource(R.string.profile_pin_enter)
     NuvioDialog(onDismiss = onClose, title = title, subtitle = subtitle, suppressFirstKeyUp = false) {
-        // From Android 13 Back comes to the dialog itself, not as a key.
+        // Back takes the last digit away, then closes.
         BackHandler(enabled = pin.isNotEmpty()) { pin = pin.dropLast(1) }
         Column(
             Modifier.fillMaxWidth().focusRequester(focus)
                 .onPreviewKeyEvent { event ->
-                    keys.handle(event.nativeKeyEvent, pin.isEmpty(), onDelete = { pin = pin.dropLast(1) }, onLeave = onClose, onDigit = {
+                    keys.handle(event.nativeKeyEvent) {
                         pin += it
                         if (pin.length >= length) { val typed = pin; pin = ""; keys.startOver(); onDone(typed) }
-                    })
+                    }
                 }
                 .focusable() // theme-check: ok: the lit row is the highlight
                 .semantics { contentDescription = entered },

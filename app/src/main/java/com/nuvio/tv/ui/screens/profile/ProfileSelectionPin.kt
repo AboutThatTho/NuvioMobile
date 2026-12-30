@@ -216,7 +216,7 @@ internal fun ProfilePinOverlay(
     // never leave the overlay); the keyboard opens with the overlay and on OK instead. Back while
     // the keyboard is open only closes it, as the keyboard handles that key itself.
     BackHandler(onBack = onDismiss)
-    BackHandler(enabled = privatePad && pin.isNotEmpty()) { pin = pin.dropLast(1) } // From Android 13 Back may not come as a key
+    BackHandler(enabled = privatePad && pin.isNotEmpty()) { pin = pin.dropLast(1) } // The keys leave Back to this
 
     suspend fun playErrorAnimation() {
         shakeOffset.snapTo(0f)
@@ -284,9 +284,8 @@ internal fun ProfilePinOverlay(
                             if (!isSingleEntryMode) internalErrorMessage = null
                         }
                     }
-                    if (privateKeys.handle(native, pin.isEmpty(), { changed(pin + it) }, { changed(pin.dropLast(1)) }, onDismiss)) {
-                        return@onPreviewKeyEvent true
-                    }
+                    if (privateKeys.handle(native) { changed(pin + it) }) return@onPreviewKeyEvent true
+                    if (native.keyCode == AndroidKeyEvent.KEYCODE_BACK) return@onPreviewKeyEvent false
                 }
                 if (native.action != AndroidKeyEvent.ACTION_DOWN) {
                     return@onPreviewKeyEvent false
