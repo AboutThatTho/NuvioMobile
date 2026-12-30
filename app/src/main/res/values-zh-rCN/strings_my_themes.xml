@@ -13,7 +13,7 @@
     <string name="my_themes_web_choose">选择文件</string>
     <string name="my_themes_web_wrong">这不是主题文件。</string>
     <string name="my_themes_web_make">自己制作</string>
-    <string name="my_themes_web_make_about">按“添加”后电视会随之改变。用相同名称再按一次即可继续修改。</string>
+    <string name="my_themes_web_make_about">您所做的每项更改都会立即显示在电视上。按“添加”即可保留主题。用相同名称再按一次即可继续修改。</string>
     <string name="my_themes_web_start">起始主题</string>
     <string name="my_themes_web_name">主题名称</string>
     <string name="my_themes_web_maker">作者</string>

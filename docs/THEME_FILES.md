@@ -1,8 +1,8 @@
 # Making a theme
 
 The easy way needs no file: Settings › Appearance › Your Themes › Add or Make a Theme shows a code. Scan it, or type its address on a
-computer, and pick the colours and corners on that page. The TV changes when you press Add; pressing it again under the same name
-changes the theme some more. Save to Share gives you the file described here, which anyone can add on the same page.
+computer, and pick the colours and corners on that page. The TV shows each change as you make it. Press Add to keep the
+theme; pressing it again under the same name changes it some more. Save to Share gives you the file described here, which anyone can add on the same page.
 
 A theme is one small text file (JSON). It changes how the app looks: colours, corners, panels and the highlight. It never moves
 anything on a page, and it holds settings only, so a theme from someone else can't do anything but look different.

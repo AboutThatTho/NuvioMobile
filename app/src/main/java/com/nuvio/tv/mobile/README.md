@@ -13,7 +13,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileSetupSync.kt` | Setup Sync's page after signing in, in the same look (`SetupSyncPage` calls it) |
 | `MobileScaffold.kt` | The bottom bar that replaces the side menu: four pages with their names (Home, Search, Library, Live TV; nuTube, Sports, Music or Calendar step in for one that is off the menu), then More (`MobileMoreSheet`): the profile with Settings, and the other pages. Apps page left out; Search below the status bar |
 | `MobileStatusBar.kt` | A menu or dialog leaves the status bar as the page has it (`rememberStatusBarShown`, `KeepStatusBar`): use both in every new kind of window |
-| `MobileAppBar.kt` | "Contextual Menu Bar": nuTube's and Music's own pages in the bar (`AppBarPages`, called by the page), Browse for those that don't fit; their icons' marks and tint are `AppBarIcon.kt` |
+| `MobileAppBar.kt` | "Contextual Menu Bar": nuTube's and Music's own pages in the bar (`AppBarPages`, called by the page), Browse for those that don't fit; their icons' marks and the bar's tint are `AppBarIcon.kt` |
 | `PhoneOwnMenu.kt`, `PhoneMenuStart.kt`, `SameMenuRow.kt` | The phone's own menu, its start from the synced one, and the switch to follow the TV instead |
 | `MobileSheet.kt` | A menu that slides up from the bottom (`MobileSheet`, `MobileSheetRow`): the look for a phone's menus |
 | `MobileDetailHero.kt` | What stands under a title's logo on a phone, kept short: facts, Play, four named buttons, three ratings, three lines of the story; the rest behind More (`mobileActions`) |

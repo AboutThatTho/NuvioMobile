@@ -10,8 +10,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** Music's colours by what they are for, all from Nuvio's theme, so Classic, Glass and every accent colour apply. */
 internal object MusicPalette {
-    /** Music's own light blue, for a touch of it on its buttons in a phone's bar. */
-    val Bar = Color(0xFF6EC1FF) // theme-check: ok: Music's own colour, as nuTube has its red
+    /** Music's own blue, for a touch of it in a phone's bar. */
+    val Bar = Color(0xFF2F7DFF) // theme-check: ok: Music's own colour, as nuTube has its red
     val background: Color
         @Composable @ReadOnlyComposable get() = NuvioTheme.colors.Background
     /** Panels and cards that hold other things. */

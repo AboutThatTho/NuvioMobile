@@ -16,11 +16,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 
-/** What sets nuTube's or Music's buttons in the bar apart from Nuvio's: its [mark] on Home and Search, and a little of its [color]. */
+/** What sets nuTube's or Music's bar apart from Nuvio's: its [mark] on Home and Search, and a little of its [color] in the bar itself. */
 internal data class AppBarLook(val mark: ImageVector, val color: Color)
 
-/** Where an icon carries its app's mark: in a circle at the foot of the house, or in the magnifying glass. */
-internal enum class AppMark { FOOT, LENS }
+/** Where an icon carries its app's mark: in a circle at the house's lower right, or in the magnifying glass. */
+internal enum class AppMark { CORNER, LENS }
 
 /** [page]'s icon with the app's mark on it. Drawn in one colour: the button tints it. */
 @Composable
@@ -38,14 +38,14 @@ private class MarkedIcon(private val icon: Painter, private val mark: Painter, p
         val side = size.minDimension
         when (place) {
             AppMark.LENS -> drawMark(Offset(side * LENS, side * LENS), side * LENS_MARK)
-            AppMark.FOOT -> {
-                val at = Offset(side / 2, side * FOOT)
+            AppMark.CORNER -> {
+                val at = Offset(side * CORNER_X, side * CORNER_Y)
                 // A gap round the circle and the mark in it are cut out, so the bar shows through on every theme.
                 drawCircle(NuvioPrimitives.black, side * (CIRCLE + CIRCLE_GAP), at, blendMode = BlendMode.DstOut)
                 drawCircle(NuvioPrimitives.black, side * CIRCLE, at)
                 drawIntoCanvas { canvas ->
                     canvas.saveLayer(Rect(Offset.Zero, size), Paint().apply { blendMode = BlendMode.DstOut })
-                    drawMark(at, side * FOOT_MARK)
+                    drawMark(at, side * CORNER_MARK)
                     canvas.restore()
                 }
             }
@@ -58,7 +58,9 @@ private class MarkedIcon(private val icon: Painter, private val mark: Painter, p
 // Parts of the icon's side.
 private const val LENS = 9.5f / 24
 private const val LENS_MARK = 0.42f
-private const val FOOT = 0.72f
-private const val CIRCLE = 0.27f
-private const val CIRCLE_GAP = 0.06f
-private const val FOOT_MARK = 0.44f
+// Far enough out that the roof, the left wall and the door still make a house.
+private const val CORNER_X = 18.7f / 24
+private const val CORNER_Y = 17.7f / 24
+private const val CIRCLE = 5f / 24
+private const val CIRCLE_GAP = 1f / 24
+private const val CORNER_MARK = 8.5f / 24

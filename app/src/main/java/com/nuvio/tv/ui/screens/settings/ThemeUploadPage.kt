@@ -46,14 +46,14 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.SkinPreview
 
-/** The code to scan, beside a small Home in the theme sent last, so whoever is making one sees each change on the TV. */
+/** The code to scan, beside a small Home in the theme being made, so whoever is making it sees each change on the TV. */
 @Composable
 internal fun ThemeUploadPage(state: ThemeUpload, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
     val done = remember { FocusRequester() }
     // A frame later: a button asked before it is drawn has the focus without showing it.
     LaunchedEffect(Unit) { done.requestFocusAfterFrames() }
-    SkinPreview(state.added ?: AppSkin.CLASSIC) {
+    SkinPreview(state.trying ?: state.added ?: AppSkin.CLASSIC) {
         val upright = rememberIsCompact()
         Box(Modifier.fillMaxSize().pageBackground(), contentAlignment = Alignment.Center) {
             if (upright) Column(
@@ -105,14 +105,15 @@ private fun Code(state: ThemeUpload, onClose: () -> Unit, done: FocusRequester, 
 /** The small Home, with the theme's name and colours under it. */
 @Composable
 private fun Showing(state: ThemeUpload, modifier: Modifier) = Column(modifier, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-    ThemeHome(state.added?.theme?.name ?: stringResource(R.string.theme_classic), Modifier.fillMaxWidth())
+    val name = (state.trying ?: state.added)?.theme?.name ?: stringResource(R.string.theme_classic)
+    ThemeHome(name, Modifier.fillMaxWidth())
     Row(
         Modifier.heightIn(min = NuvioTheme.spacing.xxxl + NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
         // Room for two lines is kept, so nothing moves when the first theme arrives.
         Text(
-            state.added?.let { stringResource(R.string.my_themes_added, it.theme.name) } ?: stringResource(R.string.theme_classic),
+            if (state.added != null && state.trying == null) stringResource(R.string.my_themes_added, name) else name,
             Modifier.weight(1f),
             style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis
         )

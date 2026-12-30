@@ -914,6 +914,7 @@ class LiveTvPlaybackController @Inject constructor(
         if (ch == null || !p.playWhenReady || pausedForBackground || _state.value.error != null ||
             p.playbackState == Player.STATE_IDLE || p.playbackState == Player.STATE_ENDED
         ) {
+            steadySince = 0L
             lastProgressAt = now
             lastPosition = p.currentPosition
             return
@@ -926,10 +927,13 @@ class LiveTvPlaybackController @Inject constructor(
         val stillLoading = p.playbackState == Player.STATE_BUFFERING && lastBuffered >= 0 && buffered > lastBuffered
         lastBuffered = buffered
         if (moving) {
+            if (steadySince == 0L) steadySince = now
+            if (playedSteadily(now) && _state.value.reconnectAttempt != 0) _state.value = _state.value.copy(reconnectAttempt = 0)
             lastProgressAt = now
             if (_state.value.catchupTitle != null) { archiveStarted = true; catchupRestarts = 0 }
             return
         }
+        steadySince = 0L
         // A Dispatcharr channel that's slow to load but still coming in gets extra time before
         // it's reloaded: a reload drops the connection, and Dispatcharr can then move to the
         // channel's next, lower-quality stream. Other channels reload on time, as before.
@@ -1278,6 +1282,8 @@ class LiveTvPlaybackController @Inject constructor(
 
     /** Times the channel playing sat loading with nothing coming in. */
     internal var neverStartedCount = 0
+    /** Since when the channel has been playing without a stop (0: it isn't). */
+    internal var steadySince = 0L
 
     internal fun buildMediaSource(url: String, headers: Map<String, String>, isLive: Boolean): androidx.media3.exoplayer.source.MediaSource {
         adaptiveBuffer.sourceChanged()
@@ -1435,6 +1441,7 @@ class LiveTvPlaybackController @Inject constructor(
         /** This much further behind live than it normally plays counts as "behind live" in a sports addon game. */
         private const val OWN_BEHIND_MS = 8_000L
         internal const val MAX_RECONNECTS = 8
+        internal const val STEADY_MS = 30_000L
         /** A recording from Recordings: reloads after an error or a freeze before saying it stopped. */
         internal const val MAX_RECORDING_RELOADS = 3
         /** A recording from Recordings with no progress for this long while it should play = frozen. */

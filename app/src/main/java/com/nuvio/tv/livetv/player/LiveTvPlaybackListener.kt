@@ -133,8 +133,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
         if (pendingProviderTune?.isActive == true) return
         _state.value = _state.value.copy(
             isBuffering = playbackState == Player.STATE_BUFFERING,
-            error = if (playbackState == Player.STATE_READY) null else _state.value.error,
-            reconnectAttempt = if (playbackState == Player.STATE_READY) 0 else _state.value.reconnectAttempt
+            error = if (playbackState == Player.STATE_READY) null else _state.value.error
         )
         // The scrubber needs the video's own timeline (position and length). The timeline
         // change that carries the length can arrive before the player knows it, so a video
@@ -178,6 +177,7 @@ internal fun LiveTvPlaybackController.playerListener(): Player.Listener = object
                 return
             }
             // A live stream should never end; treat it as a dropped connection.
+            if (reconnectQuietly()) return
             scheduleReconnect("Stream ended")
         }
     }

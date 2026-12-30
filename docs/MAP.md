@@ -573,9 +573,9 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaybackPane.kt`: continueFromPane()
 - `LiveTvPlaybackQuality.kt`: audioTracks(), videoTracks(), isVideoQualityAuto(), pickVideoQuality(), videoQualityOptions(), switchVideoQuality()
 - `LiveTvPlaybackRecording.kt`: playSavedRecording(), awaitRecordingPosition(), reloadSavedRecording(), recoverSavedRecording(), checkRecordingStall(), recordingPlaybackEnded(), noRoomNotice(), resumePlain(), resumeShift(), stopShift()
-- `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), markStarting(), clearStarting(), isUnrecognizedFormat(), redact(), +9
+- `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), markStarting(), clearStarting(), isUnrecognizedFormat(), redact(), +10
 - `LiveTvPlaybackShift.kt`: withAudioSync(), stopReplayCache(), setBufferStorage(), retireDirectResponse(), bufferFailed(), goLiveFresh(), watchFullscreen(), reloadShiftAt(), shiftEarliestWallMs(), hasFastHistory(), +11
-- `LiveTvPlaybackStall.kt`: startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
+- `LiveTvPlaybackStall.kt`: startStallWatch(), playedSteadily(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
 - `LiveTvPlaybackTracks.kt`: seekBy(), seekToMs(), captionsOn(), saveCaptionChoice(), applySavedCaptions(), toggleCaptions(), pickSubtitle(), watchCaptions(), primaryCaption(), moreCaptionTracks(), +9
 - `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), archiveOffsetMs(), seekArchiveTo(), describe()
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel

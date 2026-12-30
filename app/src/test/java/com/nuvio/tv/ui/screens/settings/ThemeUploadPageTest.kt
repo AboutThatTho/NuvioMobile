@@ -53,6 +53,16 @@ class ThemeUploadPageTest {
         compose.assertNothingCutOff { compose.waitForIdle() }
     }
 
+    @Test
+    fun `a theme being made is shown without saying it is added`() {
+        var state by mutableStateOf(ThemeUpload(address = "http://192.168.1.20:8114", added = mine))
+        compose.setContent { NuvioTheme { ThemeUploadPage(state, onClose = {}) } }
+        compose.runOnIdle { state = state.copy(trying = MyTheme("", mine.theme.copy(name = "Sunset"))) }
+        compose.onNodeWithText("Sunset").assertIsDisplayed()
+        compose.onNodeWithText("Midnight is added and in use").assertDoesNotExist()
+        compose.onNodeWithText("Done").assertIsFocused()
+    }
+
     /** The longest name there can be, in a language with long words. */
     @Test
     @Config(qualifiers = "de-w960dp-h540dp-television-mdpi")

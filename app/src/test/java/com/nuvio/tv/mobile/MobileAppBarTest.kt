@@ -147,7 +147,7 @@ class MobileAppBarTest {
         }
         settle()
         assertEquals(listOf("youtube", "music", "music"), app.map { it.route })
-        assertEquals(listOf(AppMark.FOOT, AppMark.LENS), app[1].pages.mapNotNull { it.mark })
+        assertEquals(listOf(AppMark.CORNER, AppMark.LENS), app[1].pages.mapNotNull { it.mark })
         touch.picture(compose, "appbar-three")
     }
 

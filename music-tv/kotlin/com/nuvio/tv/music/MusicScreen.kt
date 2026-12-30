@@ -954,7 +954,7 @@ private val MusicTopTabs = listOf(
 @Composable
 internal fun MusicBarPages(open: MusicTab, searching: Boolean, onOpen: (Int) -> Unit) =
     AppBarPages(Screen.Music.route, AppBarLook(Icons.Default.MusicNote, MusicPalette.Bar), MusicBarTabs.map { (tab, icon) ->
-        val mark = when (tab) { MusicTab.HOME -> AppMark.FOOT; MusicTab.SEARCH -> AppMark.LENS; else -> null }
+        val mark = when (tab) { MusicTab.HOME -> AppMark.CORNER; MusicTab.SEARCH -> AppMark.LENS; else -> null }
         AppPage(stringResource(tab.titleRes), icon, if (tab == MusicTab.SEARCH) searching else !searching && open == tab, mark)
     }, onOpen)
 

@@ -958,9 +958,26 @@ class LiveTvRepository @Inject constructor(
     @Volatile internal var guideSkippedForMemory = false
     internal var skippedGuideRetry: kotlinx.coroutines.Job? = null
 
-    /** The last guide read that was kept back for losing most of its channels: its fingerprint and how many downloads in a row did. */
-    /** A guide channel's matches merged from more than one index list (never one of those lists). */
-    internal class MergedHits(first: Collection<LiveChannel>) : LinkedHashSet<LiveChannel>(first)
+    /**
+     * A guide channel's matches from more than one index list. It points at those lists, and a channel in two of them
+     * comes up twice, which nothing minds: a set of its own for every guide channel took too much memory on big playlists.
+     */
+    internal class MergedHits(first: Collection<LiveChannel>) : AbstractCollection<LiveChannel>() {
+        val parts = arrayListOf(first)
+        override val size: Int get() = parts.sumOf { it.size }
+        override fun iterator(): Iterator<LiveChannel> = parts.asSequence().flatten().iterator()
+    }
+
+    /** The [size] channels of an index list that can be from [area], looked up in the list itself instead of copied. */
+    internal class CountryFilteredHits(
+        private val backing: Collection<LiveChannel>,
+        private val area: String,
+        override val size: Int,
+    ) : AbstractCollection<LiveChannel>() {
+        fun sameAs(other: Collection<LiveChannel>): Boolean =
+            other is CountryFilteredHits && backing === other.backing && area == other.area
+        override fun iterator(): Iterator<LiveChannel> = backing.asSequence().filter { acceptsCountry(it, area) }.iterator()
+    }
 
     // Guides repeat the same few titles a million times: each is checked once.
     internal val placeholderCache = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
@@ -1335,8 +1352,18 @@ class LiveTvRepository @Inject constructor(
         }
 
         /** [list] without the channels that clearly belong to another country than [area]. */
-        internal fun sameCountry(list: Collection<LiveChannel>, area: String?): Collection<LiveChannel> =
-            if (area == null) list else list.filter { c -> channelCountry(c).let { it == null || it == area } }
+        internal fun sameCountry(list: Collection<LiveChannel>, area: String?): Collection<LiveChannel> {
+            if (area == null) return list
+            // Most lists are all from this area already: shared between guide channels.
+            return when (val matching = list.count { acceptsCountry(it, area) }) {
+                list.size -> list
+                0 -> emptyList()
+                else -> CountryFilteredHits(list, area, matching)
+            }
+        }
+
+        private fun acceptsCountry(channel: LiveChannel, area: String): Boolean =
+            channelCountry(channel).let { it == null || it == area }
 
         private fun Regex.matcher(input: String, matchers: GuideNameMatchers?): java.util.regex.Matcher =
             matchers?.match(this, input) ?: toPattern().matcher(input)

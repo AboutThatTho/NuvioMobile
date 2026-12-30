@@ -41,6 +41,6 @@ internal fun NuTubeBarPages(tabs: List<YtTab>, state: YtUiState, search: NuTubeS
     val order: List<YtTab?> = tabs.filter { it == YtTab.HOME } + null + tabs.filter { it != YtTab.HOME } // null: Search
     AppBarPages(Screen.YouTube.route, AppBarLook(Icons.Default.PlayArrow, NuTubeColors.Red), order.map { tab ->
         if (tab == null) AppPage(stringResource(R.string.nav_search), Icons.Default.Search, searching, AppMark.LENS)
-        else AppPage(stringResource(tab.titleRes), tab.icon, !searching && state.tab == tab, AppMark.FOOT.takeIf { tab == YtTab.HOME })
+        else AppPage(stringResource(tab.titleRes), tab.icon, !searching && state.tab == tab, AppMark.CORNER.takeIf { tab == YtTab.HOME })
     }) { place -> order[place].let { if (it == null) search.open() else onTab(it) } }
 }

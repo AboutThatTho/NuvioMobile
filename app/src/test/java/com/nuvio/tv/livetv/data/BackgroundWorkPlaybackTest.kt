@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -16,6 +17,8 @@ class BackgroundWorkPlaybackTest {
 
     @After fun leavePlayer() {
         BackgroundWork.updatePlaybackRoute("")
+        BackgroundWork.appResumed.value = false
+        BackgroundWork.liveHold.value = false
     }
 
     @Test fun `movie and episode routes hold optional work until the player closes`() = runBlocking {
@@ -70,6 +73,40 @@ class BackgroundWorkPlaybackTest {
         withTimeout(10_000) { jobs.forEach { it.await() } }
         assertTrue("the page comes first", started.first() - closedAt >= 700)
         started.zipWithNext { one, next -> assertTrue("one at a time", next - one >= 700) }
+    }
+
+    @Test fun `a full screen channel holds work back, except in standby and for a few minutes every few hours`() =
+        kotlinx.coroutines.test.runTest {
+            val fullScreen = kotlinx.coroutines.flow.MutableStateFlow(true)
+            BackgroundWork.appResumed.value = true
+            val watching = backgroundScope.launch { BackgroundWork.holdWhileWatching(fullScreen) }
+            testScheduler.runCurrent()
+            assertTrue(BackgroundWork.liveHold.value)
+
+            testScheduler.advanceTimeBy(BackgroundWork.LIVE_HOLD_MS + 1)
+            assertFalse(BackgroundWork.liveHold.value)
+            testScheduler.advanceTimeBy(BackgroundWork.LIVE_BREAK_MS)
+            assertTrue(BackgroundWork.liveHold.value)
+
+            BackgroundWork.appResumed.value = false
+            testScheduler.runCurrent()
+            assertFalse("standby", BackgroundWork.liveHold.value)
+            BackgroundWork.appResumed.value = true
+            testScheduler.runCurrent()
+            assertTrue(BackgroundWork.liveHold.value)
+            fullScreen.value = false
+            testScheduler.runCurrent()
+            assertFalse(BackgroundWork.liveHold.value)
+            watching.cancel()
+        }
+
+    @Test fun `background jobs wait for a full screen channel`(): Unit = runBlocking {
+        BackgroundWork.liveHold.value = true
+        val waiting = async(start = CoroutineStart.UNDISPATCHED) { BackgroundWork.awaitIdle() }
+        kotlinx.coroutines.delay(100)
+        assertFalse(waiting.isCompleted)
+        BackgroundWork.liveHold.value = false
+        withTimeout(6_000) { waiting.await() }
     }
 
     @Test fun `a film opened again keeps the work waiting, and an update you start does not wait`(): Unit = runBlocking {
