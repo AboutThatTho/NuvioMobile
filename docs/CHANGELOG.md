@@ -329,7 +329,7 @@ Everything since 1.3.0-beta.3.
 - The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
 - Now Playing in Music: Up Next is now called Queue. On a TV, holding OK on a song in it takes the song out straight away.
 - Now Playing in Music: Add Songs under the queue shows songs like the one that plays, with a search over them, in the same place. OK adds a song, OK again takes it out.
-- Now Playing in Music: a song without lyrics opens on its queue, and Clean View is greyed out.
+- Now Playing in Music: a song without lyrics opens on its queue, and the Clean View button's icon is faint, as there is nothing to show in it.
 - Now Playing in Music: the play button no longer flickers between play and pause while you move along the seek bar.
 - Now Playing in Music: the Radio button, which plays songs like this one, is now called Mix.
 - Now Playing in Music: the settings close around the settings button, without the other buttons beside them.
@@ -338,7 +338,7 @@ Everything since 1.3.0-beta.3.
 - nuTube on a TV: a channel's picture in Subscriptions is in the middle of its highlight, and videos stand closer together.
 - nuTube: a video played from a playlist shows the rest of that playlist in the row under the buttons.
 - Shorts: OK on the channel's name opens the channel, and the "…" menu has the description.
-- Shorts on a phone: the play bar is at the very bottom, under the buttons.
+- Shorts on a phone: the play bar is lower, just over the buttons instead of against the channel's name.
 - Phone: the card about a TV nearby has its buttons in line with its text.
 - Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
 - nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
