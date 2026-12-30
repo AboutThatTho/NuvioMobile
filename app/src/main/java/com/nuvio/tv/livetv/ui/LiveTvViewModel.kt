@@ -810,7 +810,10 @@ class LiveTvViewModel @Inject constructor(
 
     internal var epgCommitJob: kotlinx.coroutines.Job? = null
 
+    init { com.nuvio.tv.thor.ThorHub.attachLive(this) } // Nuvio Thor: the guide on the bottom screen
+
     override fun onCleared() {
+        com.nuvio.tv.thor.ThorHub.detachLive(this) // Nuvio Thor
         hooks.unregister(this)
         commitEpgChanges()
         super.onCleared()

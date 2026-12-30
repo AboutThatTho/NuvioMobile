@@ -150,8 +150,15 @@ internal fun BottomUi(activity: ComponentActivity) {
             Box(Modifier.fillMaxSize().background(Mui.Bg)) {
                 val player by ThorHub.player.collectAsState()
                 val repo = remember { runCatching { EntryPointAccessors.fromApplication(activity.applicationContext, BottomDeps::class.java).partyRepository() }.getOrNull() }
+                val live by ThorHub.live.collectAsState()
+                val tuned = live?.playbackState?.collectAsState()?.value?.channelKey != null
                 val current = player
-                if (current != null) PlayerPages(activity, current, repo) else PadPage(activity, repo)
+                val liveVm = live
+                when {
+                    current != null -> PlayerPages(activity, current, repo)
+                    liveVm != null && tuned -> LivePage(activity, liveVm)
+                    else -> PadPage(activity, repo)
+                }
             }
         }
     }

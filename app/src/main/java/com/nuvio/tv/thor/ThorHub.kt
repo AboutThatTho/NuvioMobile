@@ -23,6 +23,14 @@ object ThorHub {
         com.nuvio.tv.thor.effects.Rumble.init(application)
     }
 
+    private val _live = kotlinx.coroutines.flow.MutableStateFlow<com.nuvio.tv.livetv.ui.LiveTvViewModel?>(null)
+    /** Live TV, while its guide or player is open (the bottom screen shows the guide when a channel is tuned). */
+    val live: kotlinx.coroutines.flow.StateFlow<com.nuvio.tv.livetv.ui.LiveTvViewModel?> = _live
+
+    fun attachLive(viewModel: com.nuvio.tv.livetv.ui.LiveTvViewModel) { _live.value = viewModel }
+
+    fun detachLive(viewModel: com.nuvio.tv.livetv.ui.LiveTvViewModel) { if (_live.value === viewModel) _live.value = null }
+
     fun attachPlayer(viewModel: PlayerViewModel) {
         _player.value = viewModel
         com.nuvio.tv.thor.effects.Rumble.playerOpen(true)
