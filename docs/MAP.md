@@ -2204,7 +2204,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNowPlayingControls.kt`: playingFrom(), SongDownload, rememberSongDownload(), ShuffleButton(), RepeatButton(), NowPlayingProgress()
 - `MusicNowPlayingInfo.kt`: NowInfoPanel()
 - `MusicNowPlayingPanels.kt`: QueuePanel()
-- `MusicNowPlayingPins.kt`: MusicNowPlayingPins()
 - `MusicNowPlayingUpright.kt`: NowPlayingUpright(), MusicMiniPlayer()
 - `MusicPagePlaces.kt`: MusicPagePlaces, rememberMusicPagePlaces(), musicPageEdges(), stayInRow(), MusicHeaderScroll()
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
@@ -2219,6 +2218,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSpotifyMatcher.kt`: SearchFailed, MusicSpotifyMatcher
 - `MusicSpotifyPage.kt`: SPOTIFY_PAGE_PREFIX, pendingId(), pendingSpotifyId, isUnmatchedSpotify, toPendingSong(), MusicSpotifyPageState, MusicSpotifyPage
 - `MusicSpotifyWebSession.kt`: SpotifyWebSessionState, MusicSpotifyWebSessionStore
+- `MusicStationButtons.kt`: MusicStationButtons()
 - `MusicTiles.kt`: MusicTabTitle(), MusicTallCard(), MusicTallCardRow(), MusicCompactGrid(), MusicTileGrid(), MusicMixTile(), MusicLayoutShelf()
 - `MusicType.kt`: MusicType
 - `MusicVideoSession.kt`: hasMusicVideo(), musicVideoTarget(), musicVideoPlace(), MusicVideoSession
