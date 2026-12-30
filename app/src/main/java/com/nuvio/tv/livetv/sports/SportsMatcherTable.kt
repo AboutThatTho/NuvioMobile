@@ -123,13 +123,15 @@ internal fun SportsMatcher.tableCovers(rev: Long, from: Long, to: Long, words: C
 /** Every word a search might look for: each game's ([termsFor]), the listed sports' guide words, names you follow. */
 internal fun SportsMatcher.tableWords(events: List<SportsEvent>, leagues: List<League>, followedWords: List<String>): Set<String> {
     val out = HashSet<String>()
+    chooseLanguages(null)
     for (ev in events) {
         val fight = ev.source == EventSource.GUIDE && SportsCatalog.league(ev.leagueId)?.sport == Sport.FIGHTING &&
             SportsCatalog.fightSides(ev.title) != null
         if (ev.source == EventSource.GUIDE && !fight) continue
-        termsFor(ev).sqlWords.forEach { w -> w.trim().takeIf { it.length >= 3 }?.let(out::add) }
+        termsInGuideLanguages(ev).sqlWords.forEach { w -> w.trim().takeIf { it.length >= 3 }?.let(out::add) }
     }
     leagues.forEach { l -> l.guideWords.forEach { w -> norm(w).trim().takeIf { it.length >= 3 }?.let(out::add) } }
+    foreign.guideWords(leagues).forEach { (w, _) -> norm(w).trim().takeIf(SportsScripts::worthLooking)?.let(out::add) }
     followedWords.forEach { w -> norm(w).trim().takeIf { it.length >= 3 }?.let(out::add) }
     return out
 }

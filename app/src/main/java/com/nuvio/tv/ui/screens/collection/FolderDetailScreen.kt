@@ -101,6 +101,9 @@ import com.nuvio.tv.ui.screens.home.ModernHomeContent
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.runtime.snapshotFlow
 import com.nuvio.tv.ui.components.fittedTo
+import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.core.player.LocalBackgroundTrailerController
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
@@ -141,6 +144,25 @@ fun FolderDetailScreen(
 
 private val PreviewHeight = 90.dp
 
+/** The page's background, left out while a trailer plays behind the page. */
+@Composable
+private fun FolderBackground() {
+    if (LocalBackgroundTrailerController.current?.activeRequest == null) Box(Modifier.fillMaxSize().pageBackground())
+}
+
+private const val FOLDER_LOADING_INDICATOR_DELAY_MS = 500L
+
+/** Only for a folder that is slow to load: most are in before a spinner would be more than a flash. */
+@Composable
+private fun FolderLoadingIndicator() {
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(FOLDER_LOADING_INDICATOR_DELAY_MS)
+        visible = true
+    }
+    if (visible) Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
+}
+
 @Composable
 private fun Modifier.reservePreview(): Modifier =
     if (rememberHomePreview()?.active == true) padding(end = PreviewHeight * (16f / 9f) + 12.dp).heightIn(min = PreviewHeight) else this
@@ -159,9 +181,7 @@ private fun FolderDetailContent(
     val folder = uiState.folder
 
     if (uiState.isLoading) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            LoadingIndicator()
-        }
+        FolderLoadingIndicator()
         return
     }
 
@@ -176,6 +196,12 @@ private fun FolderDetailContent(
         FolderNothingHere(uiState.tabs, onRetry = viewModel::retryFailedSources, focusRetry = true)
         return
     }
+
+    // The page before stays drawn under this one until there is something to show (NuvioNavHost).
+    val homeState = uiState.followLayoutHomeState
+    val isContentReady = uiState.viewMode != FolderViewMode.FOLLOW_LAYOUT ||
+        (homeState != null && !(homeState.isLoading && homeState.catalogRows.isEmpty()))
+    if (isContentReady) FolderBackground()
 
     val isItemWatched: (MetaPreview) -> Boolean = remember(uiState.movieWatchedStatus) {
         { item -> uiState.movieWatchedStatus[com.nuvio.tv.ui.screens.home.homeItemStatusKey(item.id, item.apiType)] == true }
@@ -490,9 +516,7 @@ internal fun TabbedGridContent(
 
     when {
         currentTab.isLoading -> {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                LoadingIndicator()
-            }
+            FolderLoadingIndicator()
         }
         currentTab.error != null -> {
             FolderNothingHere(listOf(currentTab), onRetry, focusRetry = uiState.tabs.size == 1)
@@ -500,7 +524,7 @@ internal fun TabbedGridContent(
         currentTab.catalogRow != null && currentTab.catalogRow.items.isEmpty() && !currentTab.catalogRow.isLoading -> {
             // "All" may still be waiting for its other sources.
             if (currentTab.isAllTab && uiState.tabs.any { !it.isAllTab && it.isLoading }) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
+                FolderLoadingIndicator()
             } else FolderNothingHere(listOf(currentTab), onRetry, focusRetry = false)
         }
         currentTab.catalogRow != null -> {
@@ -1083,9 +1107,7 @@ private fun FollowLayoutContent(
     val homeState = uiState.followLayoutHomeState
 
     if (homeState == null || (homeState.isLoading && homeState.catalogRows.isEmpty())) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            LoadingIndicator()
-        }
+        FolderLoadingIndicator()
         return
     }
 

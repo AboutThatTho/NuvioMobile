@@ -478,6 +478,7 @@ fun ClassicHomeContent(
             if (item == null) return@collectLatest
             if (stableTrailerPreviewUrls.value.containsKey(item.id)) return@collectLatest
             delay(150)
+            com.nuvio.tv.core.image.RemoteScroll.awaitIdle()
             if (focusedCatalogItem?.id != item.id) return@collectLatest
             latestOnRequestTrailerPreview(item)
         }

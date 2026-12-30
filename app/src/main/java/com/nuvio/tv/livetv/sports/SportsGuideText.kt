@@ -136,7 +136,9 @@ internal class SportsGuideText(
               catch (_: OutOfMemoryError) { kernel?.close(); return null }
         }
 
-        fun dictionary(terms: Collection<String>): Array<String>? {
+        fun dictionary(all: Collection<String>): Array<String>? {
+            // The native scan only gets ASCII rows, which can't hold a word of another alphabet.
+            val terms = all.filterNot { word -> word.any(SportsScripts::isForeign) }
             if (terms.isEmpty() || terms.size > 4_096) return null
             var characters = 0L
             for (word in terms) {

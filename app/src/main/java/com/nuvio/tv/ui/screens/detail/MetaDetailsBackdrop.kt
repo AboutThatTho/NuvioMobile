@@ -315,31 +315,7 @@ internal fun BackdropLayer(
         else Box(
             modifier = Modifier
                 .fillMaxSize()
-                .drawWithCache {
-                    onDrawBehind {
-                        if (gradientAlphaState.value > 0f) {
-                            val srcWidth = kotlin.math.ceil(leftGradient.width * LEFT_GRADIENT_FADE_FRACTION).toInt()
-                                .coerceIn(1, leftGradient.width)
-                            val dstWidth = kotlin.math.ceil(size.width * srcWidth / leftGradient.width).toInt()
-                            val rtl = layoutDirection == LayoutDirection.Rtl
-                            drawImage(
-                                leftGradient,
-                                srcOffset = androidx.compose.ui.unit.IntOffset(
-                                    if (rtl) leftGradient.width - srcWidth else 0,
-                                    0
-                                ),
-                                srcSize = androidx.compose.ui.unit.IntSize(srcWidth, leftGradient.height),
-                                dstOffset = androidx.compose.ui.unit.IntOffset(
-                                    if (rtl) size.width.toInt() - dstWidth else 0,
-                                    0
-                                ),
-                                dstSize = androidx.compose.ui.unit.IntSize(dstWidth, size.height.toInt()),
-                                alpha = gradientAlphaState.value,
-                                filterQuality = androidx.compose.ui.graphics.FilterQuality.Low
-                            )
-                        }
-                    }
-                }
+                .drawLeftGradient(leftGradient) { gradientAlphaState.value }
         )
     }
 }

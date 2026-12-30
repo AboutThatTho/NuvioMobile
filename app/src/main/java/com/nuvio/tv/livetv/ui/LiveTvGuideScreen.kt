@@ -2730,7 +2730,7 @@ private fun LiveTvGuideScreenBody(
                 initial = "",
                 hint = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_od_pin),
                 confirmLabel = androidx.compose.ui.res.stringResource(if (pinRemovesLock) com.nuvio.tv.R.string.iptv_guide_remove_lock else com.nuvio.tv.R.string.iptv_od_unlock),
-                numeric = true,
+                numeric = true, secret = true,
                 onDismiss = { pinGroup = null; pinRemovesLock = false },
                 onConfirm = { pin ->
                     if (pinRemovesLock) {

@@ -152,6 +152,7 @@ internal fun rememberSpotlightTable(
         val kept = vm.repo.standings.value[league.id]?.takeIf { it.hasRows() }
         produceState(SpotlightTableState(kept, kept == null && vm.repo.mayHaveTable(league)), vm) {
             if (vm.repo.mayHaveTable(league)) {
+                com.nuvio.tv.core.image.RemoteScroll.awaitIdle() // Not for every game passed on the way
                 value = SpotlightTableState(runCatching { vm.repo.standings(league.id) }.getOrNull()?.takeIf { it.hasRows() } ?: kept, false)
             }
         }.value

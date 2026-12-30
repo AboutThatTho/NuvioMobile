@@ -24,11 +24,18 @@ class ThemeUploadServerTest {
     private var room = true
     private val server = ThemeUploadServer.start(ApplicationProvider.getApplicationContext(), { theme -> room.also { if (it) got += theme } }, { tried += it }, { null })!!
 
+    /** The page itself, whose address has the code in it. */
+    private val page = URL(server.address("127.0.0.1")).path
+
+    /** What opening it gives a phone. */
+    private val cookie = (URL(server.address("127.0.0.1")).openConnection() as HttpURLConnection).getHeaderField("Set-Cookie").substringBefore(';')
+
     @After
     fun stop() = server.stop()
 
     private fun ask(path: String, body: String? = null, header: Boolean = true): Pair<Int, String> {
         val c = URL("http://127.0.0.1:${server.listeningPort}$path").openConnection() as HttpURLConnection
+        c.setRequestProperty("Cookie", cookie)
         if (body != null) {
             c.doOutput = true
             if (header) c.setRequestProperty("X-Nuvio-Theme", "1")
@@ -86,15 +93,15 @@ class ThemeUploadServerTest {
     /** The page inside the app (MobileThemeMaker) hands a theme to be saved to `NuvioApp`; a browser downloads it. */
     @Test
     fun `saving asks the app first, then downloads`() {
-        val page = ask("/").second
-        val app = page.indexOf("if (window.NuvioApp) return NuvioApp.save(name, t);")
-        assertTrue(app > 0 && app < page.indexOf("a.download = name;"))
+        val html = ask(page).second
+        val app = html.indexOf("if (window.NuvioApp) return NuvioApp.save(name, t);")
+        assertTrue(app > 0 && app < html.indexOf("a.download = name;"))
     }
 
     @Test
     fun `the page has the samples and its texts`() {
-        val (code, page) = ask("/")
+        val (code, html) = ask(page)
         assertEquals(200, code)
-        for (part in listOf("Add or Make a Theme", "Highlighted menu row", "id=\"c-background\"", "\"Glass\":{", "/api/theme")) assertTrue(part, page.contains(part))
+        for (part in listOf("Add or Make a Theme", "Highlighted menu row", "id=\"c-background\"", "\"Glass\":{", "/api/theme")) assertTrue(part, html.contains(part))
     }
 }

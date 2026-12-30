@@ -5,6 +5,7 @@ import com.nuvio.tv.livetv.data.program
 import kotlinx.coroutines.flow.first
 import com.nuvio.tv.livetv.data.CatchupUrlBuilder
 import com.nuvio.tv.livetv.data.EpgDatabase
+import com.nuvio.tv.livetv.data.forEachChannelTitle
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.sports.SportsCatalog.hasWord
@@ -39,6 +40,31 @@ internal class SportsMatcher(
     internal val checkpoint: () -> Unit = {}
 ) {
     internal var nativeTextEnabled = true
+
+    /** Other-alphabet team names, chosen by what the guide and channel list are written in. */
+    internal var foreign = SportsForeignNames.NONE
+    private var foreignRevision = 0L
+    private var guideScripts: Set<Character.UnicodeScript> = emptySet()
+    private var channelScripts: Set<Character.UnicodeScript> = emptySet()
+
+    /** [channels] null: the ones of the last search. */
+    internal fun chooseLanguages(channels: List<LiveChannel>?) {
+        val revision = db.revision()
+        if (revision != foreignRevision || revision == 0L) {
+            val seen = HashSet<Character.UnicodeScript>()
+            var read = 0
+            db.forEachChannelTitle { title ->
+                if (++read % 1000 == 0) checkpoint()
+                SportsForeignNames.scriptsIn(title, seen)
+            }
+            guideScripts = seen
+            foreignRevision = revision
+        }
+        if (channels != null) channelScripts = HashSet<Character.UnicodeScript>().also { seen ->
+            channels.forEach { SportsForeignNames.scriptsIn(it.name, seen) }
+        }
+        foreign = SportsForeignNames.of(guideScripts + channelScripts)
+    }
 
     /** A reference run uses the identical pipeline with the managed text path. */
     internal constructor(db: EpgDatabase, dir: File?, sportsTable: Boolean, checkpoint: () -> Unit,
@@ -177,6 +203,10 @@ internal class SportsMatcher(
                 val positions = tokenIndex.getOrPut(token) { MutableIntList(1) }
                 // Channels are indexed in order, so a repeated word can only repeat the last position.
                 if (positions.isEmpty() || positions.last() != i) positions.add(i)
+                for (stem in SportsScripts.stems(token)) {
+                    val stemmed = tokenIndex.getOrPut(stem) { MutableIntList(1) }
+                    if (stemmed.isEmpty() || stemmed.last() != i) stemmed.add(i)
+                }
             }
         }
         val discNames = names.filter { (_, nn) -> hasWord(nn, "disc golf") }.mapTo(HashSet()) { it.first.key }
@@ -275,7 +305,8 @@ internal class SportsMatcher(
                 SportsCatalog.fightSides(ev.title) != null
         }
         val multiEvents = contextEvents.filter { it.id in noStart && it.source != EventSource.GUIDE }
-        val terms = (teamEvents + guideFights + multiEvents).distinctBy { it.id }.associate { ev -> ev.id to termsFor(ev) }
+        chooseLanguages(input.channels)
+        val terms = (teamEvents + guideFights + multiEvents).distinctBy { it.id }.associate { ev -> ev.id to termsInGuideLanguages(ev) }
         val fightCards = teamEvents.filter { it.id in input.requestedGames && SportsCatalog.league(it.leagueId)?.sport == Sport.FIGHTING }
             .associate { it.id to UFC_NUMBER.find(norm(it.title))?.groupValues?.get(1) }
 
@@ -859,6 +890,19 @@ internal class SportsMatcher(
     ) {
         val twoTeams: Boolean get() = a.isNotEmpty() && b.isNotEmpty()
 
+        /** More names for the two teams (strong to weak) and more words for the competition. */
+        fun with(away: Pair<List<String>, List<String>>?, home: Pair<List<String>, List<String>>?, league: List<String>): Terms {
+            if (away?.first.isNullOrEmpty() && away?.second.isNullOrEmpty() && home?.first.isNullOrEmpty() &&
+                home?.second.isNullOrEmpty() && league.isEmpty()) return this
+            val moreA = away?.first.orEmpty()
+            val moreB = home?.first.orEmpty()
+            return Terms((a + moreA).distinct(), (aWeak + away?.second.orEmpty()).distinct(), (b + moreB).distinct(),
+                (bWeak + home?.second.orEmpty()).distinct(), abbrA, abbrB, (leagueWords + league).distinct(), eventWords,
+                // Two teams are searched for by their names; anything else by the competition's words too.
+                (sqlWords + if (twoTeams) moreA + moreB else league.filter { it.length >= 3 }).distinct(),
+                fightA, fightB, college, notA, notB)
+        }
+
         private fun any(text: String, list: List<String>) = list.any { hasWord(text, it) }
 
         /** [text] with the names in [longer] taken out. "Men's Indiana" isn't "S. Indiana". */
@@ -979,8 +1023,8 @@ internal class SportsMatcher(
         // (it's deleted when the new one is first saved; see saveLines).
         internal const val SLOTS_FILE = "matcher_slots.txt"
         internal const val DAYS_FILE = "matcher_days.txt"
-        internal const val SLOTS_KIND = "SLOTS3"
-        internal const val DAYS_KIND = "DAYS2"
+        internal const val SLOTS_KIND = "SLOTS4"
+        internal const val DAYS_KIND = "DAYS3"
 
         internal val NAME_PREFIX = Regex("""^\s*[A-Za-z]{2,3}\s*[:|\-]\s*""")
         internal val NAME_NOISE = Regex(""" (fhd|uhd|hd|sd|4k|hevc|raw|backup|vip) """)
@@ -1059,13 +1103,14 @@ internal class SportsMatcher(
 
         internal fun isLive(nt: String, nd: String): Boolean =
             nt.startsWith(" live ") || hasWord(nt, "live") || nd.startsWith(" live ") ||
+                SportsCatalog.FOREIGN_LIVE_WORDS.any { hasWord(nt, it) || hasWord(nd, it) } ||
                 hasWord(nd, "live coverage") || hasWord(nd, "live action") || hasWord(nd, "coverage of")
 
         private val VERSUS = listOf("at", "vs", "v", "versus")
         /** A team's ranking in front of its name ("No. 7", "#7"), already through norm. */
         private val RANKING = Regex("""(?<= )(?:no )?\d{1,2} """)
         /** "x at y", "x vs y", "x v y" in a show title (text already through norm). */
-        internal val MATCHUP = Regex("""\s(?:at|vs|v|versus)\s""")
+        internal val MATCHUP = Regex("""\s(?:at|vs|v|versus|נגד|מול|ضد|против|проти|срещу|εναντιον|κοντρα|مقابل|对|對|対)\s""")
 
         private val LIVE_PREFIX = Regex("""^\s*(?:live\s*[:\-–|]?\s*)""", RegexOption.IGNORE_CASE)
         // Guides mark first showings: "New: AEW Collision", "AEW Collision (New)", "… - NEW". Only
@@ -1420,8 +1465,12 @@ private fun hasAnySportsGuideWordIn(text: String, nt: String, nd: String, byFirs
         val space = text.indexOf(' ', start)
         val end = if (space < 0) text.length else space
         if (end > start) {
-            val candidates = byFirst[text.substring(start, end)]
+            val token = text.substring(start, end)
+            val candidates = byFirst[token]
             if (candidates != null) for (word in candidates) {
+                if (hasWord(nt, word) || hasWord(nd, word)) return true
+            }
+            for (stem in SportsScripts.stems(token)) for (word in byFirst[stem].orEmpty()) {
                 if (hasWord(nt, word) || hasWord(nd, word)) return true
             }
         }
