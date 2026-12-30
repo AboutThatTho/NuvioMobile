@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.crash
 import android.content.res.Resources
 import android.view.View
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.model.XtreamBackupHosts
 import java.io.InputStream
 import java.net.Inet4Address
 import java.net.NetworkInterface
@@ -12,11 +13,13 @@ import java.net.URLDecoder
 
 /**
  * "Add from your phone": a small page on the home network for adding an M3U playlist, an Xtream
- * login, a Stalker portal or a TV guide (EPG) from a phone instead of typing with the remote. Like
+ * login, a Stalker portal or a TV guide (EPG) from a phone instead of typing with the remote, and for
+ * changing the ones already on the TV ([SavedOnTv]), with the same options as the TV's own forms. Like
  * [PhoneInputServer]: only runs while the screen that asked for it is open, nothing leaves the
  * home network, and the address has a random code in it so only someone who sees the TV can use it.
  */
 object AddFromPhoneServer {
+    private const val BACKUP_EXAMPLE = "https://backup.example,\nhttp://backup2.example:8080"
 
     /**
      * An immutable snapshot from the Activity's app-localized resources. No Resources or
@@ -85,7 +88,23 @@ object AddFromPhoneServer {
         val timezoneLabel: String,
         val languageLabel: String,
         val portalInvalid: String,
-        val macInvalid: String
+        val macInvalid: String,
+        val includeLiveNote: String,
+        val includeVodNote: String,
+        val sportsOnly: String,
+        val sportsOnlyNote: String,
+        val loadGuide: String,
+        val loadLinkedGuide: String,
+        val backupLabel: String,
+        val backupInvalid: String,
+        val modeAdd: String,
+        val modeEdit: String,
+        val editPick: String,
+        val editLocked: String,
+        val editGone: String,
+        val keepSaved: String,
+        val back: String,
+        val save: String
     ) {
         companion object {
             fun from(resources: Resources, tvName: String): Texts {
@@ -117,8 +136,8 @@ object AddFromPhoneServer {
                     serverPlaceholder = resources.getString(R.string.iptv_phone_server_placeholder),
                     usernameLabel = resources.getString(R.string.iptv_phone_username_label),
                     passwordLabel = resources.getString(R.string.iptv_phone_password_label),
-                    includeLive = resources.getString(R.string.iptv_phone_include_live),
-                    includeVod = resources.getString(R.string.iptv_phone_include_vod),
+                    includeLive = resources.getString(R.string.iptv_settings_include_tv_channels),
+                    includeVod = resources.getString(R.string.iptv_settings_include_movies_series_on_demand),
                     epgLabel = resources.getString(R.string.iptv_phone_epg_label),
                     send = resources.getString(R.string.iptv_phone_send),
                     networkNote = resources.getString(R.string.iptv_phone_network_note),
@@ -155,7 +174,23 @@ object AddFromPhoneServer {
                     timezoneLabel = resources.getString(R.string.iptv_settings_provider_time_zone),
                     languageLabel = resources.getString(R.string.iptv_settings_language),
                     portalInvalid = resources.getString(R.string.iptv_settings_enter_the_full_http_or_https_portal_url),
-                    macInvalid = resources.getString(R.string.iptv_settings_enter_the_mac_address_supplied_by_your_provider)
+                    macInvalid = resources.getString(R.string.iptv_settings_enter_the_mac_address_supplied_by_your_provider),
+                    includeLiveNote = resources.getString(R.string.iptv_settings_adds_the_provider_s_live_channels_to_the),
+                    includeVodNote = resources.getString(R.string.iptv_settings_adds_the_provider_s_movies_and_series_to),
+                    sportsOnly = resources.getString(R.string.iptv_settings_sports_only),
+                    sportsOnlyNote = resources.getString(R.string.iptv_settings_sports_only_help),
+                    loadGuide = resources.getString(R.string.iptv_settings_load_built_in_guide),
+                    loadLinkedGuide = resources.getString(R.string.iptv_settings_load_guide_linked_in_playlist),
+                    backupLabel = resources.getString(R.string.iptv_xtream_backup_hosts),
+                    backupInvalid = resources.getString(R.string.iptv_xtream_backup_hosts_error),
+                    modeAdd = resources.getString(R.string.iptv_phone_mode_add),
+                    modeEdit = resources.getString(R.string.iptv_phone_mode_edit),
+                    editPick = resources.getString(R.string.iptv_phone_edit_pick),
+                    editLocked = resources.getString(R.string.iptv_phone_edit_locked),
+                    editGone = resources.getString(R.string.iptv_phone_edit_gone),
+                    keepSaved = resources.getString(R.string.iptv_phone_keep_saved),
+                    back = resources.getString(R.string.action_back),
+                    save = resources.getString(R.string.action_save)
                 )
             }
         }
@@ -164,6 +199,7 @@ object AddFromPhoneServer {
     /**
      * What the phone sent. [kind] is "m3u", "xtream", "stalker" or "epg". [epgUrl]: the guide link
      * typed in with a playlist, login or portal ("" = none). [stalker]: the portal ("stalker" only).
+     * [id]: the one on the TV being changed ("" = a new one); login fields left empty then keep theirs.
      */
     data class Entry(
         val kind: String,
@@ -176,7 +212,11 @@ object AddFromPhoneServer {
         val password: String,
         val includeLive: Boolean,
         val includeVod: Boolean,
-        val stalker: com.nuvio.stalker.StalkerConfig? = null
+        val stalker: com.nuvio.stalker.StalkerConfig? = null,
+        val id: String = "",
+        val backupHosts: List<String> = emptyList(),
+        val sportsOnly: Boolean = false,
+        val useGuide: Boolean = true
     )
 
     class Handle(val url: String, private val socket: ServerSocket) {
@@ -185,21 +225,24 @@ object AddFromPhoneServer {
 
     /**
      * Null when there's no home network. [onEntry] runs on a background thread with a checked
-     * entry and returns the line shown on the phone ("Added …").
+     * entry and returns the line shown on the phone ("Added …"). [saved]: what the phone can change;
+     * null while playlist logins are locked behind the PIN.
      */
-    fun start(
+    internal fun start(
         texts: Texts,
         accent: String,
         logo: () -> ByteArray?,
+        saved: () -> List<SavedOnTv>?,
+        ip: String? = localAddress(),
         onEntry: (Entry) -> String
     ): Handle? {
-        val ip = localAddress() ?: return null
+        if (ip == null) return null
         val server = bind() ?: return null
         val token = randomToken()
         Thread {
             while (!server.isClosed) {
                 val client = try { server.accept() } catch (e: Exception) { break }
-                Thread { serve(client, token, texts, accent, logo, onEntry) }.apply { isDaemon = true; start() }
+                Thread { serve(client, token, texts, accent, logo, saved, onEntry) }.apply { isDaemon = true; start() }
             }
         }.apply { isDaemon = true; name = "add-from-phone"; start() }
         return Handle("http://$ip:${server.localPort}/$token", server)
@@ -244,6 +287,7 @@ object AddFromPhoneServer {
         texts: Texts,
         accent: String,
         logo: () -> ByteArray?,
+        saved: () -> List<SavedOnTv>?,
         onEntry: (Entry) -> String
     ) {
         runCatching {
@@ -280,6 +324,8 @@ object AddFromPhoneServer {
                         if (bytes != null) send("200 OK", "image/png", bytes)
                         else send("404 Not Found", "text/plain; charset=utf-8", texts.notFound.toByteArray(Charsets.UTF_8))
                     }
+                    method == "GET" && path == "$token/saved" ->
+                        send("200 OK", "application/json", savedJson(saved()).toByteArray(Charsets.UTF_8))
                     // A guide file chosen on the phone, sent as it is (plain XML or .gz).
                     method == "POST" && path == "$token/epgfile" -> {
                         val query = request.split(' ').getOrNull(1).orEmpty().substringAfter('?', "")
@@ -310,7 +356,15 @@ object AddFromPhoneServer {
                             read += n
                         }
                         val form = parseForm(String(bytes, 0, read, Charsets.UTF_8))
-                        val (entry, problem) = validate(form, texts)
+                        val id = form["id"].orEmpty()
+                        val editing = if (id.isEmpty()) null else {
+                            val list = saved()
+                            list?.firstOrNull { it.id == id && it.kind == form["kind"] } ?: run {
+                                send("200 OK", "application/json", json(false, if (list == null) texts.editLocked else texts.editGone))
+                                return@use
+                            }
+                        }
+                        val (entry, problem) = validate(form, texts, editing)
                         if (entry == null) {
                             send("200 OK", "application/json", json(false, problem ?: texts.missing))
                         } else {
@@ -334,8 +388,10 @@ object AddFromPhoneServer {
 
     private fun isWeb(s: String) = s.startsWith("http://", true) || s.startsWith("https://", true)
 
-    /** The entry, or why it can't be added (shown on the phone). */
-    private fun validate(f: Map<String, String>, texts: Texts): Pair<Entry?, String?> {
+    /** The entry, or why it can't be added (shown on the phone). [editing]: the one being changed. */
+    internal fun validate(f: Map<String, String>, texts: Texts, editing: SavedOnTv? = null): Pair<Entry?, String?> {
+        /** Left empty while changing one that has it: it stays as it is. */
+        fun kept(field: String) = f[field].isNullOrEmpty() && editing != null && field in editing.hidden
         val kind = f["kind"].orEmpty()
         val name = f["name"].orEmpty().take(80)
         val url = f["url"].orEmpty()
@@ -346,11 +402,14 @@ object AddFromPhoneServer {
         val entry = Entry(
             kind = kind, name = name, url = url, epgUrl = epg, userAgent = f["ua"].orEmpty().take(300),
             server = server, username = user, password = pass,
-            includeLive = f["live"] != "0", includeVod = f["vod"] != "0"
+            includeLive = f["live"] != "0", includeVod = f["vod"] != "0",
+            id = editing?.id.orEmpty(), sportsOnly = f["sports"] == "1", useGuide = f["guide"] != "0"
         )
+        val nothingIncluded = editing == null && !entry.includeLive && !entry.includeVod
         val guideBad = epg.isNotEmpty() && !isWeb(epg)
         return when (kind) {
             "m3u" -> when {
+                kept("url") -> entry to null
                 url.isEmpty() -> null to texts.playlistMissing
                 !isWeb(url) -> null to texts.playlistScheme
                 guideBad -> null to texts.epgScheme
@@ -359,10 +418,11 @@ object AddFromPhoneServer {
             "xtream" -> when {
                 server.isEmpty() -> null to texts.serverMissing
                 !isWeb(server) && !server.contains('.') && !server.contains(':') -> null to texts.serverInvalid
-                (user.isEmpty() || pass.isEmpty()) && !server.contains("username=", true) -> null to texts.credentialsMissing
-                !entry.includeLive && !entry.includeVod -> null to texts.inclusionMissing
+                (user.isEmpty() || (pass.isEmpty() && !kept("pass"))) && !server.contains("username=", true) -> null to texts.credentialsMissing
+                nothingIncluded -> null to texts.inclusionMissing
                 guideBad -> null to texts.epgScheme
-                else -> entry to null
+                else -> XtreamBackupHosts.parse(f["backup"].orEmpty(), server)
+                    ?.let { entry.copy(backupHosts = it) to null } ?: (null to texts.backupInvalid)
             }
             // The same checks as the TV's own Stalker form.
             "stalker" -> {
@@ -371,8 +431,8 @@ object AddFromPhoneServer {
                 val address = runCatching { java.net.URI(portal) }.getOrNull()
                 when {
                     address?.scheme?.lowercase() !in listOf("http", "https") || address?.host.isNullOrBlank() || address?.rawUserInfo != null -> null to texts.portalInvalid
-                    !Regex("^[0-9a-fA-F]{2}([:-][0-9a-fA-F]{2}){5}$").matches(mac) -> null to texts.macInvalid
-                    !entry.includeLive && !entry.includeVod -> null to texts.inclusionMissing
+                    !kept("mac") && !Regex("^[0-9a-fA-F]{2}([:-][0-9a-fA-F]{2}){5}$").matches(mac) -> null to texts.macInvalid
+                    nothingIncluded -> null to texts.inclusionMissing
                     guideBad -> null to texts.epgScheme
                     else -> entry.copy(stalker = com.nuvio.stalker.StalkerConfig(
                         portal, mac, f["suser"].orEmpty(), f["spass"].orEmpty(), f["serial"].orEmpty(),
@@ -382,6 +442,7 @@ object AddFromPhoneServer {
                 }
             }
             "epg" -> when {
+                kept("url") -> entry to null
                 url.isEmpty() -> null to texts.epgMissing
                 !isWeb(url) -> null to texts.epgScheme
                 else -> entry to null
@@ -418,6 +479,18 @@ object AddFromPhoneServer {
 
     private fun json(ok: Boolean, message: String) = "{\"ok\":$ok,\"message\":${quote(message)}}".toByteArray(Charsets.UTF_8)
 
+    /** What the page's Edit Existing list is made from; "locked" while the logins need the PIN. */
+    internal fun savedJson(saved: List<SavedOnTv>?): String {
+        if (saved == null) return "{\"locked\":true,\"items\":[]}"
+        val items = saved.joinToString(",") { s ->
+            val values = s.values.entries.joinToString(",") { "${quote(it.key)}:${quote(it.value)}" }
+            "{\"id\":${quote(s.id)},\"kind\":${quote(s.kind)},\"name\":${quote(s.name)},\"values\":{$values}," +
+                "\"hidden\":[${s.hidden.joinToString(",") { quote(it) }}]," +
+                "\"live\":${s.live},\"sports\":${s.sports},\"guide\":${s.guide},\"vod\":${s.vod}}"
+        }
+        return "{\"locked\":false,\"items\":[$items]}"
+    }
+
     private fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;")
 
     private fun page(token: String, texts: Texts, accent: String): String = """<!doctype html>
@@ -435,16 +508,26 @@ main{max-width:480px;margin:0 auto;padding:28px 20px 32px;display:flex;flex-dire
 h1{margin:0 0 4px;font-size:24px}
 .sub{margin:0;font-size:14px;color:#A9A9B5;line-height:1.45}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;background:#17171D;border-radius:12px;padding:4px}
-.tabs button{height:44px;border:0;border-radius:9px;background:transparent;color:#A9A9B5;font-size:13px;padding:0 4px;font-weight:500;font-family:inherit}
+.modes{grid-template-columns:1fr 1fr}
+.tabs button{min-height:44px;border:0;border-radius:9px;background:transparent;color:#A9A9B5;font-size:13px;padding:0 4px;font-weight:500;font-family:inherit}
 .tabs button[aria-pressed=true]{background:#2A2A35;color:#fff;font-weight:600}
 form{display:flex;flex-direction:column;gap:16px}
 .field{display:flex;flex-direction:column;gap:6px}
 label{font-size:13px;font-weight:600;color:#C9C9D3}
 label span{font-weight:400;color:#8E8E9B}
-input[type=text],input[type=url],input[type=password]{height:48px;background:#17171D;border:1px solid #2E2E39;border-radius:10px;padding:0 14px;color:#F2F2F5;font-size:16px;font-family:inherit;width:100%}
-input:focus{outline:none;border-color:var(--accent)}
+input[type=text],input[type=url],input[type=password]{height:48px}
+input[type=text],input[type=url],input[type=password],textarea{background:#17171D;border:1px solid #2E2E39;border-radius:10px;padding:0 14px;color:#F2F2F5;font-size:16px;font-family:inherit;width:100%}
+textarea{min-height:96px;padding:12px 14px;resize:vertical;line-height:1.4}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
 .check{display:flex;align-items:center;gap:10px;font-size:15px;color:#C9C9D3;min-height:44px}
-.check input{width:22px;height:22px;accent-color:var(--accent)}
+.check span{color:inherit;font-weight:600}
+.check small{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.4;color:#8E8E9B}
+#list{display:flex;flex-direction:column;gap:10px}
+#list button{min-height:60px;padding:10px 14px;background:#17171D;border:1px solid #2E2E39;border-radius:12px;color:#F2F2F5;font-size:16px;font-weight:600;line-height:1.35;font-family:inherit;text-align:start;overflow-wrap:anywhere}
+#list button:focus,#list button:active{outline:none;border-color:var(--accent)}
+#list small{display:block;font-size:13px;font-weight:400;color:#8E8E9B}
+.back{min-height:48px;border:1px solid #2E2E39;border-radius:12px;background:transparent;color:#F2F2F5;font-size:15px;font-weight:600;font-family:inherit}
+.check input{flex:none;width:22px;height:22px;accent-color:var(--accent)}
 summary{font-size:14px;font-weight:600;color:#C9C9D3;min-height:44px;display:flex;align-items:center;cursor:pointer}
 details .hint{margin:0 0 12px;font-size:12px;color:#8E8E9B}
 details .field{margin-bottom:16px}
@@ -459,8 +542,14 @@ details .field{margin-bottom:16px}
 <img class="logo" src="/${esc(token)}/logo.png" alt="${esc(texts.brandName)}" onerror="this.hidden=true">
 <div class="chip"><span class="dot"></span><span>${esc(texts.connectedTo)}</span></div>
 </div>
-<div><h1>${esc(texts.heading)}</h1><p class="sub">${esc(texts.instructions)}</p></div>
-<div class="tabs" role="group" aria-label="${esc(texts.whatToAdd)}">
+<div><h1 id="heading">${esc(texts.heading)}</h1><p class="sub" id="how">${esc(texts.instructions)}</p></div>
+<div class="tabs modes" role="group" id="modes" hidden>
+<button type="button" data-mode="add" aria-pressed="true">${esc(texts.modeAdd)}</button>
+<button type="button" data-mode="edit" aria-pressed="false">${esc(texts.modeEdit)}</button>
+</div>
+<p class="sub" id="pick" hidden></p>
+<div id="list" hidden></div>
+<div class="tabs" id="kinds" role="group" aria-label="${esc(texts.whatToAdd)}">
 <button type="button" data-kind="m3u" aria-pressed="true">${esc(texts.m3uTab)}</button>
 <button type="button" data-kind="xtream" aria-pressed="false">${esc(texts.xtreamTab)}</button>
 <button type="button" data-kind="stalker" aria-pressed="false">${esc(texts.stalkerTab)}</button>
@@ -469,10 +558,11 @@ details .field{margin-bottom:16px}
 <form id="f" autocomplete="off">
 <div class="field"><label for="name">${esc(texts.nameLabel)}</label><input id="name" name="name" type="text" dir="auto" placeholder="${esc(texts.providerPlaceholder)}"></div>
 <div class="field" data-for="m3u"><label for="url">${esc(texts.playlistLabel)}</label><input id="url" name="url" type="url" dir="ltr" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(texts.playlistPlaceholder)}"></div>
-<div class="field" data-for="m3u"><label for="ua">${esc(texts.userAgentLabel)}</label><input id="ua" name="ua" type="text" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(texts.userAgentPlaceholder)}"></div>
 <div class="field" data-for="xtream" hidden><label for="server">${esc(texts.serverLabel)}</label><input id="server" name="server" type="url" dir="ltr" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(texts.serverPlaceholder)}"></div>
 <div class="field" data-for="xtream" hidden><label for="user">${esc(texts.usernameLabel)}</label><input id="user" name="user" type="text" dir="auto" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
 <div class="field" data-for="xtream" hidden><label for="pass">${esc(texts.passwordLabel)}</label><input id="pass" name="pass" type="password" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="field" data-for="m3u xtream"><label for="ua">${esc(texts.userAgentLabel)}</label><input id="ua" name="ua" type="text" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(texts.userAgentPlaceholder)}"></div>
+<div class="field" data-for="xtream" hidden><label for="backup">${esc(texts.backupLabel)}</label><textarea id="backup" dir="ltr" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(BACKUP_EXAMPLE)}"></textarea></div>
 <div class="field" data-for="stalker" hidden><label for="portal">${esc(texts.portalLabel)}</label><input id="portal" type="url" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…/stalker_portal/c/" inputmode="url"></div>
 <div class="field" data-for="stalker" hidden><label for="mac">${esc(texts.macLabel)}</label><input id="mac" type="text" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="00:00:00:00:00:00"></div>
 <div class="field" data-for="stalker" hidden><label for="suser">${esc(texts.usernameOptional)}</label><input id="suser" type="text" dir="auto" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
@@ -485,24 +575,50 @@ details .field{margin-bottom:16px}
 <div class="field"><label for="tz">${esc(texts.timezoneLabel)}</label><input id="tz" type="text" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="UTC"></div>
 <div class="field"><label for="lang">${esc(texts.languageLabel)}</label><input id="lang" type="text" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="en"></div>
 </details>
-<label class="check" data-for="xtream stalker" hidden><input id="live" type="checkbox" checked>${esc(texts.includeLive)}</label>
-<label class="check" data-for="m3u xtream stalker"><input id="vod" type="checkbox" checked>${esc(texts.includeVod)}</label>
-<div class="field" data-for="m3u xtream stalker"><label for="epg">${esc(texts.epgOptionalLabel)}</label><input id="epg" name="epg" type="url" dir="ltr" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(texts.epgPlaceholder)}"></div>
+<label class="check" data-for="xtream stalker" hidden><input id="live" type="checkbox" checked><span>${esc(texts.includeLive)}<small>${esc(texts.includeLiveNote)}</small></span></label>
+<label class="check" data-for="m3u xtream stalker" data-live><input id="sports" type="checkbox"><span>${esc(texts.sportsOnly)}<small>${esc(texts.sportsOnlyNote)}</small></span></label>
+<label class="check" data-for="m3u xtream stalker" data-live><input id="guide" type="checkbox" checked><span id="guidelabel">${esc(texts.loadLinkedGuide)}</span></label>
+<label class="check" data-for="m3u xtream stalker"><input id="vod" type="checkbox" checked><span>${esc(texts.includeVod)}<small>${esc(texts.includeVodNote)}</small></span></label>
+<div class="field" data-for="m3u xtream stalker" data-add><label for="epg">${esc(texts.epgOptionalLabel)}</label><input id="epg" name="epg" type="url" dir="ltr" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(texts.epgPlaceholder)}"></div>
 <div class="field" data-for="epg" hidden><label for="eurl">${esc(texts.epgLabel)}</label><input id="eurl" type="url" dir="ltr" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(texts.epgPlaceholder)}"></div>
-<div class="field" data-for="epg" hidden><label for="efile">${esc(texts.epgFileLabel)}</label><input id="efile" type="file" accept=".xml,.gz,.xmltv,application/xml,text/xml,application/gzip"></div>
+<div class="field" data-for="epg" data-add hidden><label for="efile">${esc(texts.epgFileLabel)}</label><input id="efile" type="file" accept=".xml,.gz,.xmltv,application/xml,text/xml,application/gzip"></div>
 <div class="field" data-for="epg" hidden><label for="eua">${esc(texts.userAgentLabel)}</label><input id="eua" type="text" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(texts.userAgentPlaceholder)}"></div>
 <button class="send" type="submit" id="send">${esc(texts.send)}</button>
 <div id="msg" role="status"></div>
+<button class="back" type="button" id="back" hidden>${esc(texts.back)}</button>
 </form>
 <p class="note">${esc(texts.networkNote)}</p>
 </main>
 <script>
-var labels={provider:${quote(texts.providerPlaceholder)},guide:${quote(texts.guidePlaceholder)},sending:${quote(texts.sending)},unreachable:${quote(texts.unreachable)},file:${quote(texts.epgFileSending)}};
-var kind='m3u';
-var tabs=document.querySelectorAll('.tabs button');
+var labels={provider:${quote(texts.providerPlaceholder)},guide:${quote(texts.guidePlaceholder)},sending:${quote(texts.sending)},unreachable:${quote(texts.unreachable)},file:${quote(texts.epgFileSending)},send:${quote(texts.send)},add:${quote(texts.heading)},edit:${quote(texts.modeEdit)},save:${quote(texts.save)},pick:${quote(texts.editPick)},locked:${quote(texts.editLocked)},keep:${quote(texts.keepSaved)},ownGuide:${quote(texts.loadGuide)},linkedGuide:${quote(texts.loadLinkedGuide)},
+kinds:{m3u:${quote(texts.m3uTab)},xtream:${quote(texts.xtreamTab)},stalker:${quote(texts.stalkerTab)},epg:${quote(texts.epgLabel)}}};
+var kind='m3u',mode='add',editing=null,saved={locked:false,items:[]};
+function el(id){return document.getElementById(id)}
+var tabs=document.querySelectorAll('#kinds button'),modes=document.querySelectorAll('#modes button');
+var boxes=document.querySelectorAll('#f input:not([type=checkbox]):not([type=file]),#f textarea');
+boxes.forEach(function(i){i.dataset.hint=i.placeholder});
+function fit(){var form=mode==='add'||!!editing;
+el('modes').hidden=!saved.locked&&!saved.items.length&&mode==='add';el('kinds').hidden=mode!=='add';el('f').hidden=!form;
+el('heading').textContent=mode==='add'?labels.add:labels.edit;el('how').hidden=mode!=='add';
+el('list').hidden=form;el('pick').hidden=form;el('pick').textContent=saved.locked?labels.locked:labels.pick;el('back').hidden=!editing;
+el('send').textContent=editing?labels.save:labels.send;el('guidelabel').textContent=kind==='m3u'?labels.linkedGuide:labels.ownGuide;
+document.querySelectorAll('[data-for]').forEach(function(e){e.hidden=e.dataset.for.split(' ').indexOf(kind)<0||(!!editing&&e.hasAttribute('data-add'))||(e.hasAttribute('data-live')&&kind!=='m3u'&&!el('live').checked)})}
 function show(k){kind=k;tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.kind===k)});
-document.querySelectorAll('[data-for]').forEach(function(e){e.hidden=e.dataset.for.split(' ').indexOf(k)<0});
-document.getElementById('name').placeholder=k==='epg'?labels.guide:labels.provider;msg('', '')}
+el('name').placeholder=k==='epg'?labels.guide:labels.provider;fit();msg('','')}
+function empty(){boxes.forEach(function(i){i.value='';i.placeholder=i.dataset.hint});el('efile').value=''}
+function checks(s){el('live').checked=s.live;el('sports').checked=s.sports;el('guide').checked=s.guide;el('vod').checked=s.vod}
+function box(k,f){return el(k==='epg'?{url:'eurl',ua:'eua'}[f]:f)}
+function edit(s){editing=s;empty();show(s.kind);el('name').value=s.name;
+Object.keys(s.values).forEach(function(f){box(s.kind,f).value=s.values[f]});
+s.hidden.forEach(function(f){box(s.kind,f).placeholder=labels.keep});checks(s);fit();scrollTo(0,0)}
+function pickMode(m){mode=m;editing=null;empty();checks({live:true,sports:false,guide:true,vod:true});
+modes.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m)});show(m==='add'?kind:'m3u');if(m==='edit')load()}
+modes.forEach(function(b){b.onclick=function(){pickMode(b.dataset.mode)}});
+el('back').onclick=function(){pickMode('edit');scrollTo(0,0)};
+el('live').onchange=fit;
+function load(){fetch(location.pathname.replace(/\/$/,'')+'/saved').then(function(r){return r.json()}).then(function(j){saved=j;
+var l=el('list');l.textContent='';j.items.forEach(function(s){var b=document.createElement('button'),t=document.createElement('small');b.type='button';
+b.textContent=s.name;b.dir='auto';t.textContent=labels.kinds[s.kind];b.appendChild(t);b.onclick=function(){edit(s)};l.appendChild(b)});fit()}).catch(function(){})}
 tabs.forEach(function(b){b.onclick=function(){show(b.dataset.kind)}});
 function msg(t,c){var m=document.getElementById('msg');m.textContent=t;m.className=c}
 function v(id){return document.getElementById(id).value.trim()}
@@ -512,20 +628,21 @@ if(kind==='epg'&&gf){var fb=document.getElementById('send');fb.disabled=true;msg
 fetch(location.pathname.replace(/\/$/,'')+'/epgfile?name='+encodeURIComponent(v('name')||gf.name.replace(/\.(xml|gz|xmltv)+$/i,'')),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:gf})
 .then(function(r){return r.json()}).then(function(j){if(j.ok){msg(j.message,'ok');document.getElementById('efile').value='';document.getElementById('name').value=''}else msg(j.message,'bad')})
 .catch(function(){msg(labels.unreachable,'bad')}).finally(function(){fb.disabled=false});return}
-var p=new URLSearchParams();p.set('kind',kind);p.set('name',v('name'));
-if(kind==='m3u'){p.set('url',v('url'));p.set('epg',v('epg'));p.set('ua',v('ua'));p.set('vod',document.getElementById('vod').checked?'1':'0')}
-else if(kind==='xtream'){p.set('server',v('server'));p.set('user',v('user'));p.set('pass',document.getElementById('pass').value);
-p.set('live',document.getElementById('live').checked?'1':'0');p.set('vod',document.getElementById('vod').checked?'1':'0');p.set('epg',v('epg'))}
-else if(kind==='stalker'){['portal','mac','suser','serial','devid','devid2','sig','tz','lang'].forEach(function(id){p.set(id,v(id))});p.set('spass',document.getElementById('spass').value);
-p.set('live',document.getElementById('live').checked?'1':'0');p.set('vod',document.getElementById('vod').checked?'1':'0');p.set('epg',v('epg'))}
+var p=new URLSearchParams();p.set('kind',kind);p.set('name',v('name'));if(editing)p.set('id',editing.id);
+function on(id){p.set(id,el(id).checked?'1':'0')}
+if(kind!=='epg')['live','sports','guide','vod'].forEach(on);
+if(kind==='m3u'){p.set('url',v('url'));p.set('epg',v('epg'));p.set('ua',v('ua'))}
+else if(kind==='xtream'){p.set('server',v('server'));p.set('user',v('user'));p.set('ua',v('ua'));p.set('backup',v('backup'));p.set('pass',document.getElementById('pass').value);p.set('epg',v('epg'))}
+else if(kind==='stalker'){['portal','mac','suser','serial','devid','devid2','sig','tz','lang'].forEach(function(id){p.set(id,v(id))});p.set('spass',document.getElementById('spass').value);p.set('epg',v('epg'))}
 else{p.set('url',v('eurl'));p.set('ua',v('eua'))}
 var b=document.getElementById('send');b.disabled=true;msg(labels.sending,'');
 fetch(location.pathname.replace(/\/$/,'')+'/add',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})
 .then(function(r){return r.json()}).then(function(j){
-if(j.ok){msg(j.message,'ok');document.querySelectorAll('input[type=text],input[type=url],input[type=password]').forEach(function(i){i.value=''})}
+if(j.ok){msg(j.message,'ok');if(editing)editing.hidden.forEach(function(f){box(kind,f).value=''});else empty();setTimeout(load,1000)}
 else msg(j.message,'bad')})
 .catch(function(){msg(labels.unreachable,'bad')})
 .finally(function(){b.disabled=false})};
+load();
 </script>
 </body></html>"""
 }

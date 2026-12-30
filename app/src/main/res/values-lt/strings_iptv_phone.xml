@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">Serveris</string>
     <string name="iptv_phone_username_label">Naudotojo vardas</string>
     <string name="iptv_phone_password_label">Slaptažodis</string>
-    <string name="iptv_phone_include_live">Įtraukti TV kanalus</string>
-    <string name="iptv_phone_include_vod">Įtraukti filmus ir serialus (On Demand)</string>
     <string name="iptv_phone_epg_label">EPG nuoroda</string>
     <string name="iptv_phone_send">Siųsti į televizorių</string>
     <string name="iptv_phone_network_note">Veikia tik tame pačiame „Wi‑Fi“ tinkle kaip jūsų televizorius. Šis puslapis nustos veikti, kai uždarysite ekraną televizoriuje.</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">Įklijuokite EPG nuorodą.</string>
     <string name="iptv_phone_kind_missing">Pasirinkite, ką pridėti.</string>
     <string name="iptv_phone_sent">Išsiųsta. Žiūrėkite į televizorių.</string>
+    <string name="iptv_phone_mode_add">Pridėti naują</string>
+    <string name="iptv_phone_mode_edit">Redaguoti esamą</string>
+    <string name="iptv_phone_edit_pick">Palieskite tą, kurį norite pakeisti.</string>
+    <string name="iptv_phone_edit_locked">Grojaraščių prisijungimai užrakinti. Televizoriuje atverkite grojaraštį redaguoti ir įveskite PIN, tada vėl nuskaitykite kodą.</string>
+    <string name="iptv_phone_edit_gone">To televizoriuje nebėra.</string>
+    <string name="iptv_phone_keep_saved">Palikite tuščią, kad liktų išsaugota reikšmė</string>
+    <string name="iptv_phone_edit_saved">Išsaugota: %1$s. Televizorius dabar atnaujina.</string>
 </resources>

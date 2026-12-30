@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"الخادم"</string>
     <string name="iptv_phone_username_label">"اسم المستخدم"</string>
     <string name="iptv_phone_password_label">"كلمة المرور"</string>
-    <string name="iptv_phone_include_live">"تضمين القنوات التلفزيونية"</string>
-    <string name="iptv_phone_include_vod">"تضمين الأفلام والمسلسلات (On Demand)"</string>
     <string name="iptv_phone_epg_label">"رابط EPG"</string>
     <string name="iptv_phone_send">"إرسال إلى التلفاز"</string>
     <string name="iptv_phone_network_note">"يعمل فقط على نفس شبكة Wi‑Fi التي يتصل بها التلفاز. تتوقف هذه الصفحة عن العمل عند إغلاق الشاشة على التلفاز."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"الصق رابط EPG."</string>
     <string name="iptv_phone_kind_missing">"اختر ما تريد إضافته."</string>
     <string name="iptv_phone_sent">تم الإرسال. انظر إلى تلفازك.</string>
+    <string name="iptv_phone_mode_add">إضافة جديد</string>
+    <string name="iptv_phone_mode_edit">تعديل الموجود</string>
+    <string name="iptv_phone_edit_pick">اضغط على ما تريد تغييره.</string>
+    <string name="iptv_phone_edit_locked">بيانات دخول قوائم التشغيل مقفلة. على التلفاز، افتح قائمة تشغيل لتعديلها وأدخل رمز PIN، ثم امسح الرمز مرة أخرى.</string>
+    <string name="iptv_phone_edit_gone">لم يعد هذا موجودًا على التلفاز.</string>
+    <string name="iptv_phone_keep_saved">اتركه فارغًا للاحتفاظ بالمحفوظ</string>
+    <string name="iptv_phone_edit_saved">تم حفظ %1$s. يجري التحديث على التلفاز الآن.</string>
 </resources>

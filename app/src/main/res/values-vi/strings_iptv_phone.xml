@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"Máy chủ"</string>
     <string name="iptv_phone_username_label">"Tên người dùng"</string>
     <string name="iptv_phone_password_label">"Mật khẩu"</string>
-    <string name="iptv_phone_include_live">"Bao gồm kênh TV"</string>
-    <string name="iptv_phone_include_vod">"Bao gồm phim và phim bộ (On Demand)"</string>
     <string name="iptv_phone_epg_label">"Liên kết EPG"</string>
     <string name="iptv_phone_send">"Gửi tới TV"</string>
     <string name="iptv_phone_network_note">"Chỉ hoạt động khi cùng Wi‑Fi với TV. Trang này ngừng hoạt động khi bạn đóng màn hình trên TV."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"Dán liên kết EPG."</string>
     <string name="iptv_phone_kind_missing">"Chọn nội dung cần thêm."</string>
     <string name="iptv_phone_sent">Đã gửi. Hãy nhìn lên TV của bạn.</string>
+    <string name="iptv_phone_mode_add">Thêm mới</string>
+    <string name="iptv_phone_mode_edit">Sửa mục hiện có</string>
+    <string name="iptv_phone_edit_pick">Chạm vào mục bạn muốn thay đổi.</string>
+    <string name="iptv_phone_edit_locked">Thông tin đăng nhập danh sách phát đang bị khóa. Trên TV, mở một danh sách phát để sửa và nhập mã PIN, rồi quét lại mã.</string>
+    <string name="iptv_phone_edit_gone">Mục đó không còn trên TV của bạn.</string>
+    <string name="iptv_phone_keep_saved">Để trống để giữ nội dung đã lưu</string>
+    <string name="iptv_phone_edit_saved">Đã lưu %1$s. TV của bạn đang cập nhật.</string>
 </resources>

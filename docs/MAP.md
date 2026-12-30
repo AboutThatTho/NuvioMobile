@@ -463,6 +463,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiCalGamePicture.kt`: muiGameTitle(), MuiCalGameArt()
 - `MuiCalendarPhone.kt`: MuiCalGroup, MuiCalPhoneCards(), MuiWeekPhone(), MuiMonthPhone()
 
+## tv/livetv/crash
+
+- `AddFromPhoneSaved.kt`: SavedOnTv, savedOnTv(), editedFromPhone()
+
 ## tv/livetv/data
 
 - `AddonPacing.kt`: AddonPacing
@@ -1643,6 +1647,10 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarSourcesFailedRequestTest.kt`: CalendarSourcesFailedRequestTest
 - `MuiCalGamePictureTest.kt`: MuiCalGamePictureTest
 - `MuiCalendarPageTest.kt`: MuiCalendarPageTest
+
+## app/src/test/java/com/nuvio/tv/livetv/crash
+
+- `AddFromPhoneServerTest.kt`: AddFromPhoneServerTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/data
 
@@ -3496,7 +3504,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/crash
 
-- `AddFromPhoneServer.kt`: AddFromPhoneServer, labels, kind, tabs, gf, p, b
+- `AddFromPhoneServer.kt`: AddFromPhoneServer, labels, kind, tabs, boxes, l, gf, p, b
 - `BackupPhoneServer.kt`: BackupPhoneServer, labels, file
 - `CrashCatcher.kt`: CrashCatcher, CrashCatcherInitProvider
 - `CrashReportActivity.kt`: CrashReportActivity, shortCrash()

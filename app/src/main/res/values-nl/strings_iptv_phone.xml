@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"Server"</string>
     <string name="iptv_phone_username_label">"Gebruikersnaam"</string>
     <string name="iptv_phone_password_label">"Wachtwoord"</string>
-    <string name="iptv_phone_include_live">"Tv-zenders meenemen"</string>
-    <string name="iptv_phone_include_vod">"Films en series meenemen (On Demand)"</string>
     <string name="iptv_phone_epg_label">"EPG-link"</string>
     <string name="iptv_phone_send">"Naar tv sturen"</string>
     <string name="iptv_phone_network_note">"Werkt alleen op hetzelfde wifi-netwerk als je tv. Deze pagina werkt niet meer zodra je het scherm op je tv sluit."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"Plak de EPG-link."</string>
     <string name="iptv_phone_kind_missing">"Kies wat je wilt toevoegen."</string>
     <string name="iptv_phone_sent">Verzonden. Kijk naar je tv.</string>
+    <string name="iptv_phone_mode_add">Nieuwe toevoegen</string>
+    <string name="iptv_phone_mode_edit">Bestaande bewerken</string>
+    <string name="iptv_phone_edit_pick">Tik op wat je wilt wijzigen.</string>
+    <string name="iptv_phone_edit_locked">De logins van afspeellijsten zijn vergrendeld. Open op je tv een afspeellijst om te bewerken, voer de pincode in en scan de code opnieuw.</string>
+    <string name="iptv_phone_edit_gone">Die staat niet meer op je tv.</string>
+    <string name="iptv_phone_keep_saved">Laat leeg om het opgeslagene te houden</string>
+    <string name="iptv_phone_edit_saved">%1$s opgeslagen. Je tv werkt het nu bij.</string>
 </resources>

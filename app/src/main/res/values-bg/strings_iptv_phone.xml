@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">Сървър</string>
     <string name="iptv_phone_username_label">Потребителско име</string>
     <string name="iptv_phone_password_label">Парола</string>
-    <string name="iptv_phone_include_live">Включване на ТВ канали</string>
-    <string name="iptv_phone_include_vod">Включване на филми и сериали (On Demand)</string>
     <string name="iptv_phone_epg_label">EPG връзка</string>
     <string name="iptv_phone_send">Изпращане до телевизора</string>
     <string name="iptv_phone_network_note">Работи само в същата Wi‑Fi мрежа като вашия телевизор. Тази страница спира да работи, когато затворите екрана на телевизора си.</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">Поставете EPG връзката.</string>
     <string name="iptv_phone_kind_missing">Изберете какво да се добави.</string>
     <string name="iptv_phone_sent">Изпратено. Погледнете телевизора си.</string>
+    <string name="iptv_phone_mode_add">Добавяне на нов</string>
+    <string name="iptv_phone_mode_edit">Редактиране на съществуващ</string>
+    <string name="iptv_phone_edit_pick">Докоснете това, което искате да промените.</string>
+    <string name="iptv_phone_edit_locked">Данните за вход на плейлистите са заключени. На телевизора отворете плейлист за редактиране и въведете ПИН, след което сканирайте кода отново.</string>
+    <string name="iptv_phone_edit_gone">Това вече не е на телевизора ви.</string>
+    <string name="iptv_phone_keep_saved">Оставете празно, за да запазите записаното</string>
+    <string name="iptv_phone_edit_saved">Запазено: %1$s. Телевизорът го обновява сега.</string>
 </resources>

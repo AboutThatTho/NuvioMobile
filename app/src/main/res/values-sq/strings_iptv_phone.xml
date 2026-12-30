@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">Serveri</string>
     <string name="iptv_phone_username_label">Emri i përdoruesit</string>
     <string name="iptv_phone_password_label">Fjalëkalimi</string>
-    <string name="iptv_phone_include_live">Përfshi kanalet televizive</string>
-    <string name="iptv_phone_include_vod">Përfshi filma dhe seriale (On Demand)</string>
     <string name="iptv_phone_epg_label">Lidhja EPG</string>
     <string name="iptv_phone_send">Dërgo në televizor</string>
     <string name="iptv_phone_network_note">Funksionon vetëm në të njëjtin Wi‑Fi si televizori yt. Kjo faqe ndalon së punuari kur mbyll ekranin në televizorin tënd.</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">Ngjit lidhjen EPG.</string>
     <string name="iptv_phone_kind_missing">Zgjidh çfarë të shtosh.</string>
     <string name="iptv_phone_sent">U dërgua. Shikoni TV-në tuaj.</string>
+    <string name="iptv_phone_mode_add">Shto të re</string>
+    <string name="iptv_phone_mode_edit">Ndrysho ekzistuesen</string>
+    <string name="iptv_phone_edit_pick">Prek atë që dëshiron të ndryshosh.</string>
+    <string name="iptv_phone_edit_locked">Hyrjet e listave janë të kyçura. Në TV, hap një listë për ta ndryshuar dhe fut PIN-in, pastaj skano kodin përsëri.</string>
+    <string name="iptv_phone_edit_gone">Kjo nuk është më në TV-në tënde.</string>
+    <string name="iptv_phone_keep_saved">Lëre bosh për të mbajtur atë të ruajturën</string>
+    <string name="iptv_phone_edit_saved">%1$s u ruajt. TV-ja po e përditëson tani.</string>
 </resources>

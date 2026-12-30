@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"Сервер"</string>
     <string name="iptv_phone_username_label">"Имя пользователя"</string>
     <string name="iptv_phone_password_label">"Пароль"</string>
-    <string name="iptv_phone_include_live">"Включить ТВ-каналы"</string>
-    <string name="iptv_phone_include_vod">"Включить фильмы и сериалы (On Demand)"</string>
     <string name="iptv_phone_epg_label">"Ссылка на EPG"</string>
     <string name="iptv_phone_send">"Отправить на ТВ"</string>
     <string name="iptv_phone_network_note">"Работает только в той же сети Wi‑Fi, что и телевизор. Страница перестаёт работать, когда вы закрываете экран на телевизоре."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"Вставьте ссылку на EPG."</string>
     <string name="iptv_phone_kind_missing">"Выберите, что добавить."</string>
     <string name="iptv_phone_sent">Отправлено. Посмотрите на ТВ.</string>
+    <string name="iptv_phone_mode_add">Добавить новое</string>
+    <string name="iptv_phone_mode_edit">Изменить существующее</string>
+    <string name="iptv_phone_edit_pick">Нажмите на то, что хотите изменить.</string>
+    <string name="iptv_phone_edit_locked">Данные для входа в плейлисты заблокированы. На телевизоре откройте плейлист для изменения и введите PIN-код, затем отсканируйте код снова.</string>
+    <string name="iptv_phone_edit_gone">Этого больше нет на вашем телевизоре.</string>
+    <string name="iptv_phone_keep_saved">Оставьте пустым, чтобы сохранить прежнее</string>
+    <string name="iptv_phone_edit_saved">Сохранено: %1$s. Телевизор обновляет данные.</string>
 </resources>

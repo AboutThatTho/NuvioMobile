@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">சேவையகம்</string>
     <string name="iptv_phone_username_label">பயனர்பெயர்</string>
     <string name="iptv_phone_password_label">கடவுச்சொல்</string>
-    <string name="iptv_phone_include_live">TV சேனல்களைச் சேர்க்கவும்</string>
-    <string name="iptv_phone_include_vod">திரைப்படங்கள் &amp; தொடர்களைச் சேர்க்கவும் (On Demand)</string>
     <string name="iptv_phone_epg_label">EPG இணைப்பு</string>
     <string name="iptv_phone_send">TV க்கு அனுப்பவும்</string>
     <string name="iptv_phone_network_note">உங்கள் TV இன் அதே Wi‑Fi இல் மட்டுமே வேலை செய்யும். உங்கள் TV இல் திரையை மூடும்போது இந்த பக்கம் வேலை செய்வதை நிறுத்தும்.</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">EPG இணைப்பை ஒட்டவும்.</string>
     <string name="iptv_phone_kind_missing">எதைச் சேர்க்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_phone_sent">அனுப்பப்பட்டது. உங்கள் டிவியைப் பார்க்கவும்.</string>
+    <string name="iptv_phone_mode_add">புதியதைச் சேர்</string>
+    <string name="iptv_phone_mode_edit">உள்ளதைத் திருத்து</string>
+    <string name="iptv_phone_edit_pick">மாற்ற விரும்புவதைத் தட்டவும்.</string>
+    <string name="iptv_phone_edit_locked">பிளேலிஸ்ட் உள்நுழைவுகள் பூட்டப்பட்டுள்ளன. டிவியில் ஒரு பிளேலிஸ்ட்டைத் திருத்தத் திறந்து PIN-ஐ உள்ளிட்டு, பிறகு குறியீட்டை மீண்டும் ஸ்கேன் செய்யவும்.</string>
+    <string name="iptv_phone_edit_gone">அது இப்போது உங்கள் டிவியில் இல்லை.</string>
+    <string name="iptv_phone_keep_saved">சேமித்ததை வைத்திருக்க காலியாக விடவும்</string>
+    <string name="iptv_phone_edit_saved">%1$s சேமிக்கப்பட்டது. உங்கள் டிவி இப்போது புதுப்பிக்கிறது.</string>
 </resources>

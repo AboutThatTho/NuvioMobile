@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"Сервер"</string>
     <string name="iptv_phone_username_label">"Ім’я користувача"</string>
     <string name="iptv_phone_password_label">"Пароль"</string>
-    <string name="iptv_phone_include_live">"Включити телеканали"</string>
-    <string name="iptv_phone_include_vod">"Включити фільми й серіали (On Demand)"</string>
     <string name="iptv_phone_epg_label">"Посилання EPG"</string>
     <string name="iptv_phone_send">"Надіслати на ТБ"</string>
     <string name="iptv_phone_network_note">"Працює лише в тій самій мережі Wi‑Fi, що й телевізор. Сторінка перестає працювати, коли ви закриваєте екран на телевізорі."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"Вставте посилання EPG."</string>
     <string name="iptv_phone_kind_missing">"Виберіть, що додати."</string>
     <string name="iptv_phone_sent">Надіслано. Подивіться на телевізор.</string>
+    <string name="iptv_phone_mode_add">Додати нове</string>
+    <string name="iptv_phone_mode_edit">Змінити наявне</string>
+    <string name="iptv_phone_edit_pick">Торкніться того, що хочете змінити.</string>
+    <string name="iptv_phone_edit_locked">Дані для входу до плейлистів заблоковано. На телевізорі відкрийте плейлист для редагування та введіть PIN-код, потім знову відскануйте код.</string>
+    <string name="iptv_phone_edit_gone">Цього вже немає на вашому телевізорі.</string>
+    <string name="iptv_phone_keep_saved">Залиште порожнім, щоб зберегти наявне</string>
+    <string name="iptv_phone_edit_saved">Збережено: %1$s. Телевізор зараз оновлює дані.</string>
 </resources>

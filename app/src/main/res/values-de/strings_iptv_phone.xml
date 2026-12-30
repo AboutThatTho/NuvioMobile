@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"Server"</string>
     <string name="iptv_phone_username_label">"Benutzername"</string>
     <string name="iptv_phone_password_label">"Passwort"</string>
-    <string name="iptv_phone_include_live">"TV-Sender einbeziehen"</string>
-    <string name="iptv_phone_include_vod">"Filme &amp; Serien einbeziehen (On Demand)"</string>
     <string name="iptv_phone_epg_label">"EPG-Link"</string>
     <string name="iptv_phone_send">"An TV senden"</string>
     <string name="iptv_phone_network_note">"Funktioniert nur im selben WLAN wie dein Fernseher. Diese Seite funktioniert nicht mehr, sobald du den Bildschirm auf dem Fernseher schließt."</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"Füge den EPG-Link ein."</string>
     <string name="iptv_phone_kind_missing">"Wähle aus, was hinzugefügt werden soll."</string>
     <string name="iptv_phone_sent">Gesendet. Schau auf deinen TV.</string>
+    <string name="iptv_phone_mode_add">Neu hinzufügen</string>
+    <string name="iptv_phone_mode_edit">Vorhandene bearbeiten</string>
+    <string name="iptv_phone_edit_pick">Tippe auf den Eintrag, den du ändern möchtest.</string>
+    <string name="iptv_phone_edit_locked">Die Playlist-Zugangsdaten sind gesperrt. Öffne auf deinem TV eine Playlist zum Bearbeiten, gib die PIN ein und scanne den Code erneut.</string>
+    <string name="iptv_phone_edit_gone">Dieser Eintrag ist nicht mehr auf deinem TV.</string>
+    <string name="iptv_phone_keep_saved">Leer lassen, um Gespeichertes zu behalten</string>
+    <string name="iptv_phone_edit_saved">%1$s gespeichert. Dein TV aktualisiert jetzt.</string>
 </resources>

@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">Διακομιστής</string>
     <string name="iptv_phone_username_label">Όνομα χρήστη</string>
     <string name="iptv_phone_password_label">Κωδικός πρόσβασης</string>
-    <string name="iptv_phone_include_live">Συμπερίληψη καναλιών TV</string>
-    <string name="iptv_phone_include_vod">Συμπερίληψη ταινιών &amp; σειρών (On Demand)</string>
     <string name="iptv_phone_epg_label">Σύνδεσμος EPG</string>
     <string name="iptv_phone_send">Αποστολή στην τηλεόραση</string>
     <string name="iptv_phone_network_note">Λειτουργεί μόνο στο ίδιο Wi-Fi με την TV σας. Αυτή η σελίδα σταματά να λειτουργεί όταν κλείνετε την οθόνη στην TV σας.</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">Επικολλήστε τον σύνδεσμο EPG.</string>
     <string name="iptv_phone_kind_missing">Επιλέξτε τι θα προστεθεί.</string>
     <string name="iptv_phone_sent">Στάλθηκε. Κοιτάξτε την τηλεόρασή σας.</string>
+    <string name="iptv_phone_mode_add">Προσθήκη νέου</string>
+    <string name="iptv_phone_mode_edit">Επεξεργασία υπάρχοντος</string>
+    <string name="iptv_phone_edit_pick">Πατήστε αυτό που θέλετε να αλλάξετε.</string>
+    <string name="iptv_phone_edit_locked">Τα στοιχεία σύνδεσης των λιστών είναι κλειδωμένα. Στην τηλεόραση, ανοίξτε μια λίστα για επεξεργασία και πληκτρολογήστε το PIN, μετά σαρώστε ξανά τον κωδικό.</string>
+    <string name="iptv_phone_edit_gone">Αυτό δεν υπάρχει πια στην τηλεόρασή σας.</string>
+    <string name="iptv_phone_keep_saved">Αφήστε το κενό για να μείνει το αποθηκευμένο</string>
+    <string name="iptv_phone_edit_saved">Αποθηκεύτηκε: %1$s. Η τηλεόραση το ενημερώνει τώρα.</string>
 </resources>

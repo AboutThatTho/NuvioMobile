@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">सर्वर</string>
     <string name="iptv_phone_username_label">यूज़रनेम</string>
     <string name="iptv_phone_password_label">पासवर्ड</string>
-    <string name="iptv_phone_include_live">टीवी चैनल शामिल करें</string>
-    <string name="iptv_phone_include_vod">फ़िल्में और सीरीज़ (On Demand) शामिल करें</string>
     <string name="iptv_phone_epg_label">EPG लिंक</string>
     <string name="iptv_phone_send">टीवी पर भेजें</string>
     <string name="iptv_phone_network_note">केवल आपके टीवी के समान Wi-Fi पर काम करता है। जब आप अपने टीवी पर स्क्रीन बंद करते हैं तो यह पेज काम करना बंद कर देता है।</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">EPG लिंक पेस्ट करें।</string>
     <string name="iptv_phone_kind_missing">चुनें कि क्या जोड़ना है।</string>
     <string name="iptv_phone_sent">भेज दिया गया। अपने टीवी को देखें।</string>
+    <string name="iptv_phone_mode_add">नया जोड़ें</string>
+    <string name="iptv_phone_mode_edit">मौजूदा संपादित करें</string>
+    <string name="iptv_phone_edit_pick">जिसे बदलना है उस पर टैप करें।</string>
+    <string name="iptv_phone_edit_locked">प्लेलिस्ट लॉगिन लॉक हैं। अपने टीवी पर किसी प्लेलिस्ट को संपादित करने के लिए खोलें और पिन डालें, फिर कोड दोबारा स्कैन करें।</string>
+    <string name="iptv_phone_edit_gone">यह अब आपके टीवी पर नहीं है।</string>
+    <string name="iptv_phone_keep_saved">सहेजा हुआ रखने के लिए खाली छोड़ें</string>
+    <string name="iptv_phone_edit_saved">%1$s सहेजा गया। आपका टीवी इसे अभी अपडेट कर रहा है।</string>
 </resources>

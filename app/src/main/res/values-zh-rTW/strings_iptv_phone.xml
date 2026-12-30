@@ -16,8 +16,6 @@
     <string name="iptv_phone_server_label">"伺服器"</string>
     <string name="iptv_phone_username_label">"使用者名稱"</string>
     <string name="iptv_phone_password_label">"密碼"</string>
-    <string name="iptv_phone_include_live">"包含電影片道"</string>
-    <string name="iptv_phone_include_vod">"包含電影和劇集（On Demand）"</string>
     <string name="iptv_phone_epg_label">"EPG 連結"</string>
     <string name="iptv_phone_send">"傳送到電視"</string>
     <string name="iptv_phone_network_note">"僅在與電視相同的 Wi‑Fi 下有效。關閉電視上的該介面後，此頁面將停止工作。"</string>
@@ -38,4 +36,11 @@
     <string name="iptv_phone_epg_missing">"貼上 EPG 連結。"</string>
     <string name="iptv_phone_kind_missing">"選擇要新增的內容。"</string>
     <string name="iptv_phone_sent">已傳送。請看電視。</string>
+    <string name="iptv_phone_mode_add">新增</string>
+    <string name="iptv_phone_mode_edit">編輯現有項目</string>
+    <string name="iptv_phone_edit_pick">點選要變更的項目。</string>
+    <string name="iptv_phone_edit_locked">播放清單登入資料已鎖定。請在電視上開啟一個播放清單進行編輯並輸入 PIN 碼，然後重新掃描。</string>
+    <string name="iptv_phone_edit_gone">電視上已沒有這個項目。</string>
+    <string name="iptv_phone_keep_saved">留空則保留已儲存的內容</string>
+    <string name="iptv_phone_edit_saved">已儲存 %1$s。電視正在更新。</string>
 </resources>

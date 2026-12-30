@@ -213,12 +213,12 @@ class LiveTvSettingsViewModel @Inject constructor(
         viewModelScope.launch { repository.setXtreamLineup(id, url) }
     }
 
-    fun addPlaylist(name: String, url: String, userAgent: String, epgUrl: String = "", importVod: Boolean = true, sportsOnly: Boolean = false) =
-        viewModelScope.launch { repository.addPlaylist(name, url, userAgent, epgUrl, importVod, sportsOnly) }
+    fun addPlaylist(name: String, url: String, userAgent: String, epgUrl: String = "", importVod: Boolean = true, sportsOnly: Boolean = false, useEmbeddedEpg: Boolean = true) =
+        viewModelScope.launch { repository.addPlaylist(name, url, userAgent, epgUrl, importVod, sportsOnly, useEmbeddedEpg) }
 
-    fun addXtream(name: String, server: String, user: String, pass: String, importVod: Boolean = true, importLive: Boolean = true, epgUrl: String = "", backupHosts: List<String> = emptyList(), sportsOnly: Boolean = false) =
+    fun addXtream(name: String, server: String, user: String, pass: String, importVod: Boolean = true, importLive: Boolean = true, epgUrl: String = "", backupHosts: List<String> = emptyList(), sportsOnly: Boolean = false, userAgent: String = "", useEmbeddedEpg: Boolean = true) =
         viewModelScope.launch {
-            repository.addXtream(name, server, user, pass, importVod, importLive, epgUrl, backupHosts, sportsOnly)
+            repository.addXtream(name, server, user, pass, importVod, importLive, epgUrl, backupHosts, sportsOnly, userAgent, useEmbeddedEpg)
             onDemand.refreshSoon()
         }
 
