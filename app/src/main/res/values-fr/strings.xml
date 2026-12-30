@@ -1055,7 +1055,6 @@
     <string name="layout_modern_sidebar">Barre latérale moderne</string>
     <string name="layout_modern_sidebar_sub">Activer la navigation par barre latérale flottante.</string>
     <string name="layout_modern_sidebar_blur">Flou de la barre latérale moderne</string>
-    <string name="layout_modern_sidebar_blur_sub">Activer ou désactiver l’effet de flou sur les surfaces de la barre latérale moderne.</string>
     <string name="layout_fullscreen_hero_backdrop">Arrière-plan du hero en plein écran</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Étendre l’arrière-plan du hero pour remplir tout l’écran.</string>
     <string name="layout_classic_focus_gradient">Dégradé de l’élément sélectionné</string>

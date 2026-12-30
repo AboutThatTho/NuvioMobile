@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">En blød, sløret udgave af billedet fylder siden.</string>
     <string name="layout_background_mode_dominant_color">Dominerende farve</string>
     <string name="layout_background_mode_dominant_color_desc">Siden får billedets hovedfarve.</string>
+    <string name="layout_modern_sidebar_glass_sub">Vælg, hvordan sidebjælken ser ud over siden.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Massiv, uden sløring.</string>
+    <string name="layout_modern_sidebar_glass_dark">Mørkt glas</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Slører siden bag sidebjælken og gør den mørkere.</string>
+    <string name="layout_modern_sidebar_glass_light">Lyst glas</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Lysere glas, der viser mere af siden.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Baggrund på Hjem</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Baggrund på titelsiden</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Sidebjælkens glas</string>
 </resources>

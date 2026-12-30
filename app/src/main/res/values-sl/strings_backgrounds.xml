@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Mehka, zamegljena različica slike zapolni stran.</string>
     <string name="layout_background_mode_dominant_color">Prevladujoča barva</string>
     <string name="layout_background_mode_dominant_color_desc">Stran prevzame glavno barvo slike.</string>
+    <string name="layout_modern_sidebar_glass_sub">Izberite videz stranske vrstice nad stranjo.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Polna, brez zameglitve.</string>
+    <string name="layout_modern_sidebar_glass_dark">Temno steklo</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Zamegli in potemni stran za stransko vrstico.</string>
+    <string name="layout_modern_sidebar_glass_light">Svetlo steklo</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Svetlejše steklo, skozi katero je stran bolj vidna.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Ozadje domače strani</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Ozadje strani naslova</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Steklo stranske vrstice</string>
 </resources>

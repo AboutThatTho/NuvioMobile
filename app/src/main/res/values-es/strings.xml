@@ -1059,7 +1059,6 @@
     <string name="layout_modern_sidebar">Barra lateral moderna</string>
     <string name="layout_modern_sidebar_sub">Habilita navegación de barra lateral flotante.</string>
     <string name="layout_modern_sidebar_blur">Desenfoque de barra lateral moderna</string>
-    <string name="layout_modern_sidebar_blur_sub">Cambia efecto de desenfoque para superficies de barra lateral moderna.</string>
     <string name="layout_fullscreen_hero_backdrop">Fondo destacado a pantalla completa</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Expande el fondo destacado para llenar toda la pantalla.</string>
     <string name="layout_classic_focus_gradient">Degradado de elemento enfocado</string>

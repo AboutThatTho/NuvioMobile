@@ -894,7 +894,6 @@
     <string name="layout_modern_sidebar">মডার্ন সাইডবার</string>
     <string name="layout_modern_sidebar_sub">ফ্লোটিং সাইডবার নেভিগেশন চালু করুন।</string>
     <string name="layout_modern_sidebar_blur">মডার্ন সাইডবার ব্লার</string>
-    <string name="layout_modern_sidebar_blur_sub">মডার্ন সাইডবার সারফেসের জন্য ব্লার ইফেক্ট টগল করুন।</string>
     <string name="layout_fullscreen_hero_backdrop">ফুলস্ক্রিন হিরো ব্যাকড্রপ</string>
     <string name="layout_fullscreen_hero_backdrop_sub">পুরো স্ক্রিন জুড়ে হিরো ব্যাকড্রপ প্রসারিত করুন।</string>
     <string name="layout_classic_focus_gradient">ফোকাসড আইটেম গ্রেডিয়েন্ট</string>

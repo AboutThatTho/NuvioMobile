@@ -399,7 +399,6 @@
     <string name="layout_modern_sidebar">Moderne sidefeltet</string>
     <string name="layout_modern_sidebar_sub">Aktiver flytende navigasjonsstripe.</string>
     <string name="layout_modern_sidebar_blur">Moderne bluring av sidefeltet</string>
-    <string name="layout_modern_sidebar_blur_sub">Slå på/av blureffekt for moderne sidefeltsflater.</string>
     <string name="layout_fullscreen_hero_backdrop">Heltkran i fullskjerm</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Utvid heltbakgrunn til å fylle hele skjermen.</string>
     <string name="layout_show_hero">Vis heltseksjonen</string>

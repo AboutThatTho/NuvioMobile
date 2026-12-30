@@ -662,7 +662,6 @@
     <string name="layout_modern_sidebar">Modernt sidofält</string>
     <string name="layout_modern_sidebar_sub">Aktivera flytande sidofältsnavigering.</string>
     <string name="layout_modern_sidebar_blur">Suddigt modernt sidofält</string>
-    <string name="layout_modern_sidebar_blur_sub">Växla suddighetseffekt för moderna sidofältsytor.</string>
     <string name="layout_show_hero">Visa karusellsektion</string>
     <string name="layout_show_hero_sub">Visa karusell högst upp på hemskärmen.</string>
     <string name="layout_show_discover">Visa eller dölj Utforska</string>

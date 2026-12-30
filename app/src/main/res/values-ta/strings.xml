@@ -685,7 +685,6 @@
     <string name="layout_modern_sidebar">நவீன பக்கப்பட்டி</string>
     <string name="layout_modern_sidebar_sub">மிதக்கும் பக்கப்பட்டி வழிசெலுத்தலை இயக்கு.</string>
     <string name="layout_modern_sidebar_blur">நவீன பக்கப்பட்டி மங்கல்</string>
-    <string name="layout_modern_sidebar_blur_sub">நவீன பக்கப்பட்டி மேற்பரப்புகளுக்கான மங்கல் விளைவை மாற்று.</string>
     <string name="layout_fullscreen_hero_backdrop">முழுத்திரை ஹீரோ பின்னணி</string>
     <string name="layout_fullscreen_hero_backdrop_sub">ஹீரோ பின்னணியை முழு திரைக்கும் விரிவாக்கு.</string>
     <string name="layout_classic_focus_gradient">கவனிக்கப்பட்ட உருப்படி கிரேடியன்ட்</string>

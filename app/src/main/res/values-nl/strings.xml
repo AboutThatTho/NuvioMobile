@@ -1040,7 +1040,6 @@
     <string name="layout_modern_sidebar">Moderne zijbalk</string>
     <string name="layout_modern_sidebar_sub">Schakel zwevende zijbalknavigatie in.</string>
     <string name="layout_modern_sidebar_blur">Vervaging moderne zijbalk</string>
-    <string name="layout_modern_sidebar_blur_sub">Schakel vervagingseffect in voor moderne zijbalk.</string>
     <string name="layout_fullscreen_hero_backdrop">Hero-achtergrond op volledig scherm</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Vergroot de hero-achtergrond zodat die het hele scherm vult.</string>
     <string name="layout_classic_focus_gradient">Kleurverloop bij item met focus</string>

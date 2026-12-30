@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">ছবির একটি নরম, ঝাপসা সংস্করণ পেজ জুড়ে থাকে।</string>
     <string name="layout_background_mode_dominant_color">প্রধান রং</string>
     <string name="layout_background_mode_dominant_color_desc">পেজটি ছবির মূল রং নেয়।</string>
+    <string name="layout_modern_sidebar_glass_sub">পেজের ওপর সাইডবার কেমন দেখাবে তা বেছে নিন।</string>
+    <string name="layout_modern_sidebar_glass_none_desc">নিরেট, ব্লার ছাড়া।</string>
+    <string name="layout_modern_sidebar_glass_dark">গাঢ় কাচ</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">সাইডবারের পেছনের পেজ ঝাপসা ও গাঢ় করে।</string>
+    <string name="layout_modern_sidebar_glass_light">হালকা কাচ</string>
+    <string name="layout_modern_sidebar_glass_light_desc">উজ্জ্বল কাচ, যাতে পেজটি আরও বেশি দেখা যায়।</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">হোমের ব্যাকগ্রাউন্ড</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">টাইটেল পেজের ব্যাকগ্রাউন্ড</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">সাইডবারের কাচ</string>
 </resources>

@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Una versión suave y desenfocada de la imagen llena la página.</string>
     <string name="layout_background_mode_dominant_color">Color dominante</string>
     <string name="layout_background_mode_dominant_color_desc">La página toma el color principal de la imagen.</string>
+    <string name="layout_modern_sidebar_glass_sub">Elige cómo se ve la barra lateral sobre la página.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Sólida, sin desenfoque.</string>
+    <string name="layout_modern_sidebar_glass_dark">Cristal oscuro</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Desenfoca la página detrás de la barra lateral y la oscurece.</string>
+    <string name="layout_modern_sidebar_glass_light">Cristal claro</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Cristal más luminoso que deja ver más de la página.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Fondo de Inicio</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Fondo de la página del título</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Cristal de la barra lateral</string>
 </resources>

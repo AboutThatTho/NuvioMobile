@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.components.artwork.CONTROL_ALPHA
+import androidx.compose.ui.graphics.BlendMode
+import com.nuvio.tv.LIGHT_GLASS_LIMIT
+import com.nuvio.tv.LIGHT_GLASS_DIM
 import com.nuvio.tv.mobile.pageBackground
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -93,22 +97,22 @@ fun Modifier.skinPanel(
 
 /**
  * A pop-up as dark, see-through glass over the blurred page, like the side menu with its blur on. A theme with panels of
- * its own draws those. Nearly solid where nothing is blurred ([blurs] off, before Android 8), so its text stays easy to read.
+ * its own draws those. [light]: the side menu's bright glass instead. Nearly solid where nothing is blurred ([blurs] off, before Android 8), so its text stays easy to read.
  */
 @Composable
-fun Modifier.darkGlassPanel(shape: Shape, blurs: Boolean = !PerformanceMode.active.value): Modifier {
+fun Modifier.darkGlassPanel(shape: Shape, blurs: Boolean = !PerformanceMode.active.value, light: Boolean = false): Modifier {
     if (NuvioTheme.skin.panel != null) return skinPanel(shape)
     val dark = if (NuvioTheme.colors.blackSurfaces) Color.Black else Color(0xFF161618) // theme-check: ok: the side menu's own dark (ModernSidebarBlurPanel)
     return frostedPanel(
-        shape, SolidColor(dark.copy(alpha = 0.97f)), SolidColor(dark.copy(alpha = 0.65f)),
-        SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f)), NuvioTheme.spacing.hairline, blurs = blurs
+        shape, SolidColor(dark.copy(alpha = 0.97f)), if (light) SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = CONTROL_ALPHA)) else SolidColor(dark.copy(alpha = 0.65f)),
+        SolidColor(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f)), NuvioTheme.spacing.hairline, blurs = blurs, dimmed = light
     )
 }
 
-/** [fill], or [fillOverFrost] on a blurred copy of the page once there is one, inside a [rim]. */
+/** [fill], or [fillOverFrost] on a blurred copy of the page once there is one, inside a [rim]. [dimmed]: the copy itself is made just dark enough for white text. */
 @Composable
 private fun Modifier.frostedPanel(
-    shape: Shape, fill: Brush, fillOverFrost: Brush, rim: Brush, rimWidth: Dp, sheen: Brush? = null, blurs: Boolean
+    shape: Shape, fill: Brush, fillOverFrost: Brush, rim: Brush, rimWidth: Dp, sheen: Brush? = null, blurs: Boolean, dimmed: Boolean = false
 ): Modifier {
     val frost by rememberFrost(enabled = blurs)
     val fade = remember { Animatable(0f) }
@@ -125,6 +129,10 @@ private fun Modifier.frostedPanel(
                 // The part of the copy that is under the panel, so it lines up with the page around it.
                 translate(behind.origin.x - position.x, behind.origin.y - position.y) {
                     drawImage(behind.image, dstOffset = IntOffset.Zero, dstSize = behind.size, alpha = shown)
+                }
+                if (dimmed) {
+                    drawRect(LIGHT_GLASS_DIM, alpha = shown, blendMode = BlendMode.Modulate)
+                    drawRect(LIGHT_GLASS_LIMIT, alpha = shown, blendMode = BlendMode.Darken)
                 }
                 drawRect(fillOverFrost, alpha = shown)
             }

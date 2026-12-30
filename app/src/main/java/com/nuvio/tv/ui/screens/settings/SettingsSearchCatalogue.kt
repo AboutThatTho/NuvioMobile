@@ -359,7 +359,7 @@ internal fun settingsSearchCatalogue(
         fun look(title: Int, description: Int) = row(string(title), string(description) + before)
         if (!essentialMode) { // As LayoutSidebarSection
             if (!phone) look(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
-            if (menuBlurs) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
+            if (menuBlurs) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_glass_sub)
             if (!phone) look(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
             if (!phone) look(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
         }

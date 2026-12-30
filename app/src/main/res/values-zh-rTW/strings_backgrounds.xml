@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">柔和模糊的圖片填滿整個頁面。</string>
     <string name="layout_background_mode_dominant_color">主色調</string>
     <string name="layout_background_mode_dominant_color_desc">頁面採用圖片的主要顏色。</string>
+    <string name="layout_modern_sidebar_glass_sub">選擇側邊欄在頁面上的外觀。</string>
+    <string name="layout_modern_sidebar_glass_none_desc">不透明，無模糊。</string>
+    <string name="layout_modern_sidebar_glass_dark">深色玻璃</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">模糊並調暗側邊欄後方的頁面。</string>
+    <string name="layout_modern_sidebar_glass_light">淺色玻璃</string>
+    <string name="layout_modern_sidebar_glass_light_desc">更明亮的玻璃，可看到更多頁面內容。</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">首頁背景</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">影片頁面背景</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">側邊欄玻璃</string>
 </resources>

@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Një version i butë dhe i turbullt i figurës mbush faqen.</string>
     <string name="layout_background_mode_dominant_color">Ngjyra mbizotëruese</string>
     <string name="layout_background_mode_dominant_color_desc">Faqja merr ngjyrën kryesore të figurës.</string>
+    <string name="layout_modern_sidebar_glass_sub">Zgjidh si duket shiriti anësor mbi faqe.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">I plotë, pa turbullim.</string>
+    <string name="layout_modern_sidebar_glass_dark">Xham i errët</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Turbullon dhe errëson faqen pas shiritit anësor.</string>
+    <string name="layout_modern_sidebar_glass_light">Xham i çelët</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Xham më i ndritshëm që tregon më shumë nga faqja.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Sfondi i Kreut</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Sfondi i faqes së titullit</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Xhami i shiritit anësor</string>
 </resources>

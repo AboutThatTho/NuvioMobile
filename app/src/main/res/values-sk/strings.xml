@@ -719,7 +719,6 @@
     <string name="layout_modern_sidebar">Moderný bočný panel</string>
     <string name="layout_modern_sidebar_sub">Povoliť plávajúcu bočnú navigáciu.</string>
     <string name="layout_modern_sidebar_blur">Rozmazanie bočného panelu</string>
-    <string name="layout_modern_sidebar_blur_sub">Prepínať efekt rozmazania pre moderný bočný panel.</string>
     <string name="layout_fullscreen_hero_backdrop">Celostránkové pozadie hero sekcie</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Rozšíriť pozadie hero sekcie na celú obrazovku.</string>
     <string name="layout_classic_focus_gradient">Gradient zameranej položky</string>

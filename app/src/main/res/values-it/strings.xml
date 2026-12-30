@@ -857,7 +857,6 @@
     <string name="layout_modern_sidebar">Barra laterale Moderna</string>
     <string name="layout_modern_sidebar_sub">Abilita la navigazione con barra laterale fluttuante.</string>
     <string name="layout_modern_sidebar_blur">Sfocatura barra laterale Moderna</string>
-    <string name="layout_modern_sidebar_blur_sub">Attiva/disattiva l\'effetto sfocatura per le superfici della barra laterale moderna.</string>
     <string name="layout_fullscreen_hero_backdrop">Sfondo Hero a schermo intero</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Espandi lo sfondo hero per riempire tutto lo schermo.</string>
     <string name="layout_classic_focus_gradient">Sfumatura elemento selezionato</string>

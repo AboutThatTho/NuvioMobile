@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">نسخة ناعمة ومموّهة من الصورة تملأ الصفحة.</string>
     <string name="layout_background_mode_dominant_color">اللون السائد</string>
     <string name="layout_background_mode_dominant_color_desc">تأخذ الصفحة اللون الرئيسي للصورة.</string>
+    <string name="layout_modern_sidebar_glass_sub">اختر شكل الشريط الجانبي فوق الصفحة.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">صلب، بلا تمويه.</string>
+    <string name="layout_modern_sidebar_glass_dark">زجاج داكن</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">يموّه الصفحة خلف الشريط الجانبي ويعتّمها.</string>
+    <string name="layout_modern_sidebar_glass_light">زجاج فاتح</string>
+    <string name="layout_modern_sidebar_glass_light_desc">زجاج أكثر سطوعًا يُظهر المزيد من الصفحة.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">خلفية الرئيسية</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">خلفية صفحة العنوان</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">زجاج الشريط الجانبي</string>
 </resources>

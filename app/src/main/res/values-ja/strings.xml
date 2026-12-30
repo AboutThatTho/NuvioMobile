@@ -1077,7 +1077,6 @@
     <string name="layout_modern_sidebar">モダンサイドバー</string>
     <string name="layout_modern_sidebar_sub">フローティングサイドバーナビゲーションを有効にする</string>
     <string name="layout_modern_sidebar_blur">モダンサイドバーのぼかし</string>
-    <string name="layout_modern_sidebar_blur_sub">モダンサイドバーのぼかしエフェクトを切り替え</string>
     <string name="layout_fullscreen_hero_backdrop">フルスクリーンヒーローバックドロップ</string>
     <string name="layout_fullscreen_hero_backdrop_sub">ヒーローの背景画像を画面全体に広げます</string>
     <string name="layout_classic_focus_gradient">フォーカスアイテムのグラデーション</string>

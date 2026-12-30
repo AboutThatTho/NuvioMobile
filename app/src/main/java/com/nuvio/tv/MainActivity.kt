@@ -1,5 +1,6 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.domain.model.SidebarGlass
 import androidx.compose.foundation.Image
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Alignment
@@ -254,6 +255,7 @@ private data class MainUiPrefs(
     val sidebarCollapsed: Boolean = false,
     val modernSidebarEnabled: Boolean = false,
     val modernSidebarBlurPref: Boolean = false,
+    val modernSidebarLightGlass: Boolean = false,
     val discoverLocation: DiscoverLocation? = null,
     val hideCalendar: Boolean = false,
     val smoothBringIntoViewEnabled: Boolean = true,
@@ -633,18 +635,23 @@ open class MainActivity : ComponentActivity() {
                     layoutPreferenceDataStore.hasChosenLayout,
                     layoutPreferenceDataStore.sidebarCollapsedByDefault,
                     layoutPreferenceDataStore.modernSidebarEnabled,
-                    layoutPreferenceDataStore.modernSidebarBlurEnabled.unlessPerformanceMode(PerformanceMode.Effect.MENU_BLUR),
+                    combine(
+                        layoutPreferenceDataStore.modernSidebarBlurEnabled.unlessPerformanceMode(PerformanceMode.Effect.MENU_BLUR),
+                        layoutPreferenceDataStore.modernSidebarGlass,
+                        ::Pair
+                    ),
                     combine(
                         layoutPreferenceDataStore.discoverLocation,
                         layoutPreferenceDataStore.hideCalendar,
                         ::Pair
                     ),
-                ) { hasChosenLayout, sidebarCollapsed, modernSidebarEnabled, modernSidebarBlurPref, (discoverLocation, hideCalendar) ->
+                ) { hasChosenLayout, sidebarCollapsed, modernSidebarEnabled, (modernSidebarBlurPref, sidebarGlass), (discoverLocation, hideCalendar) ->
                     MainUiPrefs(
                         hasChosenLayout = hasChosenLayout,
                         sidebarCollapsed = sidebarCollapsed,
                         modernSidebarEnabled = modernSidebarEnabled,
                         modernSidebarBlurPref = modernSidebarBlurPref,
+                        modernSidebarLightGlass = sidebarGlass == SidebarGlass.LIGHT,
                         discoverLocation = discoverLocation,
                         hideCalendar = hideCalendar,
                     )
@@ -682,6 +689,7 @@ open class MainActivity : ComponentActivity() {
                         sidebarCollapsed = layoutPrefs.sidebarCollapsed,
                         modernSidebarEnabled = layoutPrefs.modernSidebarEnabled,
                         modernSidebarBlurPref = layoutPrefs.modernSidebarBlurPref,
+                        modernSidebarLightGlass = layoutPrefs.modernSidebarLightGlass,
                         discoverLocation = layoutPrefs.discoverLocation,
                         hideCalendar = layoutPrefs.hideCalendar,
                         addonSetupSkipped = extraPrefs.addonSetupSkipped,
@@ -1475,6 +1483,7 @@ open class MainActivity : ComponentActivity() {
                                         selectedDrawerItem = selectedDrawerItem,
                                         sidebarCollapsed = sidebarCollapsed,
                                         modernSidebarBlurEnabled = modernSidebarBlurEnabled,
+                                        modernSidebarLightGlass = mainUiPrefs.modernSidebarLightGlass,
                                         hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
                                         activeProfileName = activeProfile?.name ?: "",
                                         activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",

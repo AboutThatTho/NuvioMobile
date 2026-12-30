@@ -297,14 +297,10 @@ internal fun LayoutSidebarSection(
     )
     if (uiState.modernSidebarEnabled || touch) {
         if (com.nuvio.tv.mobile.rememberMenuBlurs()) {
-            SettingsToggleRow(
-                title = stringResource(R.string.layout_modern_sidebar_blur),
-                subtitle = stringResource(
-                    if (PerformanceMode.Effect.MENU_BLUR in uiState.heldBack) R.string.layout_turned_off_by_performance_mode
-                    else R.string.layout_modern_sidebar_blur_sub
-                ),
-                checked = uiState.modernSidebarBlurEnabled,
-                onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarBlurEnabled(!uiState.modernSidebarBlurEnabled)) }
+            SidebarGlassRow(
+                glass = uiState.shownSidebarGlass,
+                heldBack = PerformanceMode.Effect.MENU_BLUR in uiState.heldBack,
+                onGlassSelected = { onEvent(LayoutSettingsEvent.SetModernSidebarGlass(it)) }
             )
         }
         if (!touch) SettingsToggleRow(

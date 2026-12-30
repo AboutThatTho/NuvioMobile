@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Μια απαλή, θολή εκδοχή της εικόνας γεμίζει τη σελίδα.</string>
     <string name="layout_background_mode_dominant_color">Κυρίαρχο χρώμα</string>
     <string name="layout_background_mode_dominant_color_desc">Η σελίδα παίρνει το κύριο χρώμα της εικόνας.</string>
+    <string name="layout_modern_sidebar_glass_sub">Επιλέξτε πώς φαίνεται η πλευρική μπάρα πάνω από τη σελίδα.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Συμπαγής, χωρίς θόλωμα.</string>
+    <string name="layout_modern_sidebar_glass_dark">Σκούρο γυαλί</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Θολώνει και σκουραίνει τη σελίδα πίσω από την πλευρική μπάρα.</string>
+    <string name="layout_modern_sidebar_glass_light">Ανοιχτό γυαλί</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Πιο φωτεινό γυαλί που δείχνει περισσότερο τη σελίδα.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Φόντο Αρχικής</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Φόντο σελίδας τίτλου</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Γυαλί πλευρικής μπάρας</string>
 </resources>

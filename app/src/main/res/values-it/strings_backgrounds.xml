@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Una versione morbida e sfocata dell\'immagine riempie la pagina.</string>
     <string name="layout_background_mode_dominant_color">Colore dominante</string>
     <string name="layout_background_mode_dominant_color_desc">La pagina prende il colore principale dell\'immagine.</string>
+    <string name="layout_modern_sidebar_glass_sub">Scegli l\'aspetto della barra laterale sopra la pagina.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Piena, senza sfocatura.</string>
+    <string name="layout_modern_sidebar_glass_dark">Vetro scuro</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Sfoca la pagina dietro la barra laterale e la scurisce.</string>
+    <string name="layout_modern_sidebar_glass_light">Vetro chiaro</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Vetro più luminoso che lascia vedere di più la pagina.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Sfondo della Home</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Sfondo della pagina del titolo</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Vetro della barra laterale</string>
 </resources>

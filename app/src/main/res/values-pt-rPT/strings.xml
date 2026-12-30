@@ -1008,7 +1008,6 @@
     <string name="layout_modern_sidebar">Barra lateral moderna</string>
     <string name="layout_modern_sidebar_sub">Ativar navegação por barra lateral flutuante.</string>
     <string name="layout_modern_sidebar_blur">Desfocagem da barra lateral moderna</string>
-    <string name="layout_modern_sidebar_blur_sub">Alternar o efeito de desfocagem nas superfícies da barra lateral moderna.</string>
     <string name="layout_fullscreen_hero_backdrop">Imagem de fundo em ecrã inteiro</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Expandir a imagem de fundo do destaque para preencher todo o ecrã.</string>
     <string name="layout_classic_focus_gradient">Gradiente do item focado</string>

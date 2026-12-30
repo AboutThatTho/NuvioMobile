@@ -947,7 +947,6 @@
     <string name="layout_modern_sidebar">Модерна странична лента</string>
     <string name="layout_modern_sidebar_sub">Активиране на плаваща навигация в страничната лента.</string>
     <string name="layout_modern_sidebar_blur">Модерно размазване на страничната лента</string>
-    <string name="layout_modern_sidebar_blur_sub">Включване/изключване на ефекта на размазване за модерни повърхности на страничната лента.</string>
     <string name="layout_fullscreen_hero_backdrop">Фон за герой на цял екран</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Разгънете фона на героя, за да запълни целия екран.</string>
     <string name="layout_classic_focus_gradient">Градиент на фокусирания елемент</string>

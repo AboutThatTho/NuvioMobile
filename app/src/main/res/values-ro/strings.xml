@@ -1029,7 +1029,6 @@
     <string name="layout_modern_sidebar">Bară laterală modernă</string>
     <string name="layout_modern_sidebar_sub">Activează bara laterală plutitoare de navigare.</string>
     <string name="layout_modern_sidebar_blur">Estompare bară laterală modernă</string>
-    <string name="layout_modern_sidebar_blur_sub">Activează sau dezactivează efectul de blur pentru bara laterală modernă.</string>
     <string name="layout_fullscreen_hero_backdrop">Fundal principal pe tot ecranul</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Extinde imaginea de fundal a secțiunii principale pe tot ecranul.</string>
     <string name="layout_classic_focus_gradient">Gradient pentru elementul selectat</string>

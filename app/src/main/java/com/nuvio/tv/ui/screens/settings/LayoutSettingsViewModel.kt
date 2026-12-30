@@ -32,6 +32,7 @@ import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
 import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
+import com.nuvio.tv.domain.model.SidebarGlass
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -57,6 +58,7 @@ data class LayoutSettingsUiState(
     /** Switched on, but turned off by Performance Mode: their own fields read as they act, off. */
     val heldBack: Set<PerformanceMode.Effect> = emptySet(),
     val modernSidebarBlurEnabled: Boolean = false,
+    val modernSidebarGlass: SidebarGlass = SidebarGlass.DARK,
     val homeBackgroundMode: BackgroundMode = BackgroundMode.NORMAL,
     val detailBackgroundMode: BackgroundMode = BackgroundMode.NORMAL,
     val modernLandscapePostersEnabled: Boolean = false,
@@ -114,7 +116,10 @@ data class LayoutSettingsUiState(
         com.nuvio.tv.core.poster.CustomPosterScreen.ALL,
     val alwaysShowLandscapeClearlogo: Boolean = false,
     val heroDescriptionAutoScrollEnabled: Boolean = false,
-)
+) {
+    /** The side menu's glass as it acts: none while Performance Mode holds the blur back. */
+    val shownSidebarGlass: SidebarGlass get() = if (modernSidebarBlurEnabled) modernSidebarGlass else SidebarGlass.NONE
+}
 
 data class CatalogInfo(
     val key: String,
@@ -127,7 +132,7 @@ sealed class LayoutSettingsEvent {
     data class ToggleHeroCatalog(val catalogKey: String) : LayoutSettingsEvent()
     data class SetSidebarCollapsed(val collapsed: Boolean) : LayoutSettingsEvent()
     data class SetModernSidebarEnabled(val enabled: Boolean) : LayoutSettingsEvent()
-    data class SetModernSidebarBlurEnabled(val enabled: Boolean) : LayoutSettingsEvent()
+    data class SetModernSidebarGlass(val glass: SidebarGlass) : LayoutSettingsEvent()
     data class SetModernLandscapePostersEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetModernHeroFullScreenBackdropEnabled(val enabled: Boolean) : LayoutSettingsEvent()
     data class SetModernHeroLandingEnabled(val enabled: Boolean) : LayoutSettingsEvent()
@@ -270,6 +275,11 @@ class LayoutSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             collectEffect(layoutPreferenceDataStore.modernSidebarBlurEnabled, PerformanceMode.Effect.MENU_BLUR) {
                 copy(modernSidebarBlurEnabled = it)
+            }
+        }
+        viewModelScope.launch {
+            layoutPreferenceDataStore.modernSidebarGlass.distinctUntilChanged().collectLatest { glass ->
+                updateUiStateIfChanged { it.copy(modernSidebarGlass = glass) }
             }
         }
         viewModelScope.launch {
@@ -556,7 +566,7 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.ToggleHeroCatalog -> toggleHeroCatalog(event.catalogKey)
             is LayoutSettingsEvent.SetSidebarCollapsed -> setSidebarCollapsed(event.collapsed)
             is LayoutSettingsEvent.SetModernSidebarEnabled -> setModernSidebarEnabled(event.enabled)
-            is LayoutSettingsEvent.SetModernSidebarBlurEnabled -> setModernSidebarBlurEnabled(event.enabled)
+            is LayoutSettingsEvent.SetModernSidebarGlass -> setModernSidebarGlass(event.glass)
             is LayoutSettingsEvent.SetModernLandscapePostersEnabled -> setModernLandscapePostersEnabled(event.enabled)
             is LayoutSettingsEvent.SetModernHeroFullScreenBackdropEnabled -> setModernHeroFullScreenBackdropEnabled(event.enabled)
             is LayoutSettingsEvent.SetModernHeroLandingEnabled -> setModernHeroLandingEnabled(event.enabled)
@@ -731,11 +741,11 @@ class LayoutSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun setModernSidebarBlurEnabled(enabled: Boolean) {
-        if (_uiState.value.modernSidebarBlurEnabled == enabled) return
-        PerformanceMode.keep(PerformanceMode.Effect.MENU_BLUR, enabled)
+    private fun setModernSidebarGlass(glass: SidebarGlass) {
+        if (_uiState.value.shownSidebarGlass == glass) return
+        PerformanceMode.keep(PerformanceMode.Effect.MENU_BLUR, glass != SidebarGlass.NONE)
         viewModelScope.launch {
-            layoutPreferenceDataStore.setModernSidebarBlurEnabled(enabled)
+            layoutPreferenceDataStore.setModernSidebarGlass(glass)
         }
     }
 

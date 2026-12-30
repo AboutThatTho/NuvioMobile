@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">アートワークを柔らかくぼかしてページ全体に広げます。</string>
     <string name="layout_background_mode_dominant_color">メインカラー</string>
     <string name="layout_background_mode_dominant_color_desc">ページがアートワークの主な色になります。</string>
+    <string name="layout_modern_sidebar_glass_sub">ページ上でのサイドバーの見え方を選びます。</string>
+    <string name="layout_modern_sidebar_glass_none_desc">ぼかしなしの不透明です。</string>
+    <string name="layout_modern_sidebar_glass_dark">ダークガラス</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">サイドバーの背後のページをぼかして暗くします。</string>
+    <string name="layout_modern_sidebar_glass_light">ライトガラス</string>
+    <string name="layout_modern_sidebar_glass_light_desc">ページがより透けて見える明るいガラスです。</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">ホームの背景</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">作品ページの背景</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">サイドバーのガラス</string>
 </resources>

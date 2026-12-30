@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Мека, размазана версия на изображението изпълва страницата.</string>
     <string name="layout_background_mode_dominant_color">Преобладаващ цвят</string>
     <string name="layout_background_mode_dominant_color_desc">Страницата приема основния цвят на изображението.</string>
+    <string name="layout_modern_sidebar_glass_sub">Изберете как изглежда страничната лента върху страницата.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Плътна, без размазване.</string>
+    <string name="layout_modern_sidebar_glass_dark">Тъмно стъкло</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Размазва и затъмнява страницата зад страничната лента.</string>
+    <string name="layout_modern_sidebar_glass_light">Светло стъкло</string>
+    <string name="layout_modern_sidebar_glass_light_desc">По-светло стъкло, през което страницата се вижда повече.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Фон на Начало</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Фон на страницата на заглавието</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Стъкло на страничната лента</string>
 </resources>

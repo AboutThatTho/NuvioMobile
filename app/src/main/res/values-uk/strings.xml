@@ -732,7 +732,6 @@
     <string name="layout_modern_sidebar">Сучасна бічна панель</string>
     <string name="layout_modern_sidebar_sub">Увімкнути плаваючу бічну панель навігації.</string>
     <string name="layout_modern_sidebar_blur">Розмиття сучасної бічної панелі</string>
-    <string name="layout_modern_sidebar_blur_sub">Перемкнути ефект розмиття для сучасної бічної панелі.</string>
     <string name="layout_fullscreen_hero_backdrop">Повноекранний фон головного блоку</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Розтягувати фон головного блоку на весь екран.</string>
     <string name="layout_classic_focus_gradient">Градієнт сфокусованого елемента</string>

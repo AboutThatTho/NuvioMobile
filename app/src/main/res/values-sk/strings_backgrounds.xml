@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Stránku vyplní jemná, rozostrená verzia obrázka.</string>
     <string name="layout_background_mode_dominant_color">Prevládajúca farba</string>
     <string name="layout_background_mode_dominant_color_desc">Stránka prevezme hlavnú farbu obrázka.</string>
+    <string name="layout_modern_sidebar_glass_sub">Vyberte, ako bočný panel vyzerá nad stránkou.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Plný, bez rozostrenia.</string>
+    <string name="layout_modern_sidebar_glass_dark">Tmavé sklo</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Rozostrí a stmaví stránku za bočným panelom.</string>
+    <string name="layout_modern_sidebar_glass_light">Svetlé sklo</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Jasnejšie sklo, cez ktoré je stránka lepšie viditeľná.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Pozadie domovskej stránky</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Pozadie stránky titulu</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Sklo bočného panela</string>
 </resources>

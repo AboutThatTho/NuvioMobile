@@ -112,6 +112,7 @@ internal fun ModernSidebarScaffold(
     selectedDrawerItem: DrawerItem,
     sidebarCollapsed: Boolean,
     modernSidebarBlurEnabled: Boolean,
+    modernSidebarLightGlass: Boolean = false,
     hideBuiltInHeaders: Boolean,
     activeProfileName: String,
     activeProfileColorHex: String,
@@ -257,6 +258,7 @@ internal fun ModernSidebarScaffold(
         label = "sidebarSurfaceAlpha"
     )
     val blursLive = modernSidebarBlurEnabled && com.nuvio.tv.mobile.MobileMode.blursLive
+    val lightGlass = modernSidebarBlurEnabled && modernSidebarLightGlass && NuvioTheme.skin.panel == null
     val shouldApplySidebarHaze = showSidebar && blursLive
     val sidebarTransition = updateTransition(
         targetState = isSidebarExpanded,
@@ -566,6 +568,7 @@ internal fun ModernSidebarScaffold(
                         sidebarExpandProgressState = sidebarExpandProgressState,
                         blurEnabled = blursLive,
                         stillBlur = modernSidebarBlurEnabled && !blursLive,
+                        lightGlass = lightGlass,
                         sidebarHazeState = sidebarHazeState,
                         panelShape = panelShape,
                         drawerItemFocusRequesters = drawerItemFocusRequesters,
@@ -616,6 +619,7 @@ internal fun ModernSidebarScaffold(
                     iconOnly = (isFloatingPillIconOnly && !keepFloatingPillExpanded) ||
                         selectedDrawerRoute == Screen.Search.route, // Its name would lie over the search box
                     blurEnabled = blursLive,
+                    lightGlass = lightGlass,
                     hazeState = if (blursLive) sidebarHazeState else null,
                     modifier = Modifier
                         .align(Alignment.TopStart)
@@ -653,6 +657,7 @@ private fun CollapsedSidebarPill(
     icon: ImageVector?,
     iconOnly: Boolean,
     blurEnabled: Boolean,
+    lightGlass: Boolean,
     hazeState: HazeState? = null,
     modifier: Modifier = Modifier,
     onExpand: () -> Unit
@@ -663,13 +668,9 @@ private fun CollapsedSidebarPill(
     val bgCard = colors.BackgroundCard
     val borderBase = colors.Border
     val mediaColors = colors.media
-    val pillBackgroundBrush = remember(blurEnabled) {
-        val alpha = if (blurEnabled) 0.65f else 0.96f
-        Brush.verticalGradient(listOf(
-            Color(0xFF1C1C1E).copy(alpha = alpha),
-            Color(0xFF1C1C1E).copy(alpha = alpha)
-        ))
-    }
+    val pillColor = sidebarGlassColor(lightGlass && blurEnabled, Color(0xFF1C1C1E).copy(alpha = if (blurEnabled) 0.65f else 0.96f))
+    val pillBackgroundBrush = remember(pillColor) { Brush.verticalGradient(listOf(pillColor, pillColor)) }
+    val behindGlass = colors.Background
 
     // Live TV fork: the redesigned Live TV / Sports top bars start after the pill, so they need its real edge.
     val pillRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
@@ -716,6 +717,7 @@ private fun CollapsedSidebarPill(
                                 Modifier.hazeEffect(state = hazeState) {
                                     blurRadius = 24.dp
                                     inputScale = HazeInputScale.Fixed(0.66f)
+                                    applySidebarGlass(lightGlass, behindGlass)
                                 }
                             } else {
                                 Modifier

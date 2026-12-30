@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Versi gambar yang lembut dan kabur memenuhi halaman.</string>
     <string name="layout_background_mode_dominant_color">Warna Dominan</string>
     <string name="layout_background_mode_dominant_color_desc">Halaman mengambil warna utama gambar.</string>
+    <string name="layout_modern_sidebar_glass_sub">Pilih tampilan bilah sisi di atas halaman.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Solid, tanpa blur.</string>
+    <string name="layout_modern_sidebar_glass_dark">Kaca Gelap</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Mengaburkan dan menggelapkan halaman di belakang bilah sisi.</string>
+    <string name="layout_modern_sidebar_glass_light">Kaca Terang</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Kaca lebih cerah yang memperlihatkan lebih banyak halaman.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Latar Beranda</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Latar Halaman Judul</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Kaca Bilah Sisi</string>
 </resources>

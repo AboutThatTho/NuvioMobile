@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">En mjuk, oskarp version av bilden fyller sidan.</string>
     <string name="layout_background_mode_dominant_color">Dominerande färg</string>
     <string name="layout_background_mode_dominant_color_desc">Sidan får bildens huvudfärg.</string>
+    <string name="layout_modern_sidebar_glass_sub">Välj hur sidofältet ser ut över sidan.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Heltäckande, utan oskärpa.</string>
+    <string name="layout_modern_sidebar_glass_dark">Mörkt glas</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Gör sidan bakom sidofältet oskarp och mörkare.</string>
+    <string name="layout_modern_sidebar_glass_light">Ljust glas</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Ljusare glas som visar mer av sidan.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Hems bakgrund</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Titelsidans bakgrund</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Sidofältets glas</string>
 </resources>

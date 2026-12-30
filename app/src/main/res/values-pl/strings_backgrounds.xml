@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Miękka, rozmyta wersja obrazu wypełnia stronę.</string>
     <string name="layout_background_mode_dominant_color">Dominujący kolor</string>
     <string name="layout_background_mode_dominant_color_desc">Strona przejmuje główny kolor obrazu.</string>
+    <string name="layout_modern_sidebar_glass_sub">Wybierz wygląd paska bocznego nad stroną.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Pełny, bez rozmycia.</string>
+    <string name="layout_modern_sidebar_glass_dark">Ciemne szkło</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Rozmywa i przyciemnia stronę za paskiem bocznym.</string>
+    <string name="layout_modern_sidebar_glass_light">Jasne szkło</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Jaśniejsze szkło, przez które lepiej widać stronę.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Tło strony głównej</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Tło strony tytułu</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Szkło paska bocznego</string>
 </resources>

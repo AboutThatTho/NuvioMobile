@@ -2796,7 +2796,6 @@
     <string name="layout_modern_desc">"Destaque fixo com uma única fila ativa para explorar mais depressa"</string>
     <string name="layout_hero_catalogs_sub">"Selecione um ou mais catálogos para o conteúdo em destaque."</string>
     <string name="layout_hide_floating_pill_sub">"Ocultar o indicador de navegação flutuante no ecrã principal."</string>
-    <string name="layout_modern_sidebar_blur_sub">"Ativar ou desativar o desfoque nas superfícies da barra lateral moderna."</string>
     <string name="layout_fullscreen_hero_backdrop_sub">"Expandir a imagem de destaque para preencher o ecrã inteiro."</string>
     <string name="layout_classic_focus_gradient_sub">"Misturar as cores das imagens no lado direito do ecrã principal Clássico."</string>
     <string name="layout_discover_location_in_sidebar_desc">"Descobrir tem o seu próprio item no painel lateral."</string>

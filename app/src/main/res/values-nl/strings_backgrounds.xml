@@ -8,6 +8,13 @@
     <string name="layout_background_mode_cinematic_desc">Een zachte, vervaagde versie van de afbeelding vult de pagina.</string>
     <string name="layout_background_mode_dominant_color">Dominante kleur</string>
     <string name="layout_background_mode_dominant_color_desc">De pagina krijgt de hoofdkleur van de afbeelding.</string>
+    <string name="layout_modern_sidebar_glass_sub">Kies hoe de zijbalk er over de pagina uitziet.</string>
+    <string name="layout_modern_sidebar_glass_none_desc">Dekkend, zonder vervaging.</string>
+    <string name="layout_modern_sidebar_glass_dark">Donker glas</string>
+    <string name="layout_modern_sidebar_glass_dark_desc">Vervaagt de pagina achter de zijbalk en maakt die donkerder.</string>
+    <string name="layout_modern_sidebar_glass_light">Licht glas</string>
+    <string name="layout_modern_sidebar_glass_light_desc">Helderder glas dat meer van de pagina laat zien.</string>
     <string name="sharing_f_profile_layout_settings_home_background_mode">Achtergrond van Home</string>
     <string name="sharing_f_profile_layout_settings_detail_background_mode">Achtergrond van titelpagina</string>
+    <string name="sharing_f_profile_layout_settings_modern_sidebar_glass">Glas van de zijbalk</string>
 </resources>

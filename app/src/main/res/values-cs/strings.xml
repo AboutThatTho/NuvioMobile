@@ -768,7 +768,6 @@
     <string name="layout_modern_sidebar">Moderní postranní panel</string>
     <string name="layout_modern_sidebar_sub">Povolit plovoucí navigaci postranního panelu.</string>
     <string name="layout_modern_sidebar_blur">Rozostření moderního postranního panelu</string>
-    <string name="layout_modern_sidebar_blur_sub">Přepnout efekt rozostření pro plochy moderního postranního panelu.</string>
     <string name="layout_fullscreen_hero_backdrop">Pozadí hrdiny přes celou obrazovku</string>
     <string name="layout_fullscreen_hero_backdrop_sub">Rozšířit pozadí hrdiny, aby vyplnilo celou obrazovku.</string>
     <string name="layout_classic_focus_gradient">Přechod zaměřené položky</string>

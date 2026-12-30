@@ -5,6 +5,7 @@ import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.core.performance.PerformanceMode.Effect
 import com.nuvio.tv.core.performance.PerformanceMode.Setting
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.domain.model.SidebarGlass
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,6 +26,7 @@ class LayoutHeldBackTest {
     private val on = MutableStateFlow(true)
     private val store = mockk<LayoutPreferenceDataStore>(relaxed = true) {
         every { modernSidebarBlurEnabled } returns on
+        every { modernSidebarGlass } returns MutableStateFlow(SidebarGlass.LIGHT)
         every { focusedPosterBackdropExpandEnabled } returns on
         every { focusedPosterBackdropTrailerEnabled } returns on
     }
@@ -54,7 +56,7 @@ class LayoutHeldBackTest {
         assertEquals(setOf(Effect.HOME_TRAILERS), shown().filterValues { it }.keys)
 
         page.onEvent(LayoutSettingsEvent.SetFocusedPosterBackdropExpandEnabled(true))
-        page.onEvent(LayoutSettingsEvent.SetModernSidebarBlurEnabled(true))
+        page.onEvent(LayoutSettingsEvent.SetModernSidebarGlass(SidebarGlass.DARK))
         runCurrent()
         assertTrue(shown().values.all { it })
         assertEquals(emptySet<Effect>(), page.uiState.value.heldBack)

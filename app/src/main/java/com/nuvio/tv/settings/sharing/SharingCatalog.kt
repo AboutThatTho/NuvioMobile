@@ -33,6 +33,7 @@ internal object SharingCatalog {
         SharingField("profile:layout_settings","focused_poster_trailer_continue_in_details","Keep trailer playing on detail page",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","glass_sidepanel_enabled","Glass side panel",SharingCategory.APPEARANCE,"Cards & presentation",true,true,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","modern_landscape_posters_enabled","Landscape posters (Modern layout)",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","b",false),
+        SharingField("profile:layout_settings","modern_sidebar_glass","Modern sidebar glass",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","str",false),
         SharingField("profile:layout_settings","modern_sidebar_blur_enabled","Modern sidebar blur",SharingCategory.APPEARANCE,"Cards & presentation",true,true,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","modern_sidebar_enabled","Modern sidebar",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","poster_card_corner_radius_dp","Poster corner roundness",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","i",false),

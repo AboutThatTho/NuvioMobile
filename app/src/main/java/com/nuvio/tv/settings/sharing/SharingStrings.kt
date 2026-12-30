@@ -115,6 +115,7 @@ internal object SharingStrings {
         "profile:layout_settings/focused_poster_trailer_continue_in_details" to R.string.sharing_f_profile_layout_settings_focused_poster_trailer_continue_in_details,
         "profile:layout_settings/glass_sidepanel_enabled" to R.string.sharing_f_profile_layout_settings_glass_sidepanel_enabled,
         "profile:layout_settings/modern_landscape_posters_enabled" to R.string.sharing_f_profile_layout_settings_modern_landscape_posters_enabled,
+        "profile:layout_settings/modern_sidebar_glass" to R.string.sharing_f_profile_layout_settings_modern_sidebar_glass,
         "profile:layout_settings/modern_sidebar_blur_enabled" to R.string.sharing_f_profile_layout_settings_modern_sidebar_blur_enabled,
         "profile:layout_settings/modern_sidebar_enabled" to R.string.sharing_f_profile_layout_settings_modern_sidebar_enabled,
         "profile:layout_settings/poster_card_corner_radius_dp" to R.string.sharing_f_profile_layout_settings_poster_card_corner_radius_dp,
