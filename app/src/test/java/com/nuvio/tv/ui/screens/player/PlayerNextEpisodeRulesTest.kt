@@ -205,8 +205,9 @@ class PlayerNextEpisodeRulesTest {
     }
 
     @Test
-    fun `a short heuristic tail after an outro shows no card`() {
-        assertFalse(shouldShowWithOutro(positionMs = 2_540_000L, durationMs = 2_550_000L))
+    fun `a short heuristic tail after an outro shows the card when the outro ends`() {
+        assertFalse(shouldShowWithOutro(positionMs = 2_530_000L, durationMs = 2_550_000L))
+        assertTrue(shouldShowWithOutro(positionMs = 2_531_000L, durationMs = 2_550_000L))
     }
 
     private fun awayFromEnd(positionMs: Long, durationMs: Long) =

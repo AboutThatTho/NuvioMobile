@@ -13,15 +13,16 @@ import com.nuvio.tv.data.repository.segmentCategory
  * Matched types: OP/Opening, ED/Ending/Credits, Recap/Previously, Intro.
  * "Intro" is promoted to opening only when no dedicated OP/Opening chapter exists.
  *
- * Titles containing "post-credits", "mid-credits", or "after-credits" are excluded
- * to avoid skipping post-credits scenes.
+ * Titles containing "post-credits", "mid-credits", or "after-credits" become "post-credits"
+ * intervals: never skipped, and Next Episode waits until that scene is over.
  */
 internal object ChapterSkipIntervals {
 
     private const val PROVIDER = "chapters"
 
     private const val MIN_DURATION_SEC = 5.0
-    private const val MAX_DURATION_SEC = 240.0 // 4 minutes max for OP/ED/recap
+    private const val MAX_DURATION_SEC = 240.0 // 4 minutes max for OP/recap
+    private const val MAX_CREDITS_SEC = 600.0 // End credits run longer
 
     // Strict: title must be essentially the label, optionally followed by a number.
     // e.g. "OP", "OP 2", "Opening", "Opening Credits", but NOT "The Opening Scene".
@@ -65,14 +66,17 @@ internal object ChapterSkipIntervals {
 
         return resolved.mapNotNull { c ->
             val type = c.type ?: return@mapNotNull null
-            // Post-credits scenes are classified but excluded from skip intervals.
-            if (type == ChapterType.POST_CREDITS) return@mapNotNull null
             val skipType = type.skipIntervalType
             val startSec = c.chapter.startMs / 1000.0
             val endSec = c.endMs / 1000.0
             val duration = endSec - startSec
             if (duration < MIN_DURATION_SEC) return@mapNotNull null
-            if (duration > MAX_DURATION_SEC) return@mapNotNull null
+            val longest = when (type) {
+                ChapterType.ENDING -> MAX_CREDITS_SEC
+                ChapterType.POST_CREDITS -> Double.MAX_VALUE
+                else -> MAX_DURATION_SEC
+            }
+            if (duration > longest) return@mapNotNull null
             SkipInterval(
                 startTime = startSec,
                 endTime = endSec,

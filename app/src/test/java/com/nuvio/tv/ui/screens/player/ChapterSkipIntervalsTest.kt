@@ -141,7 +141,7 @@ class ChapterSkipIntervalsTest {
     }
 
     @Test
-    fun `Post-Credits Scene chapter is excluded`() {
+    fun `Post-Credits Scene chapter is a scene, not credits`() {
         val chapters = chapters(
             0L to "Movie",
             5_520_000L to "Credits",
@@ -149,13 +149,13 @@ class ChapterSkipIntervalsTest {
         )
         val movieDuration = 6_000_000L
         val intervals = ChapterSkipIntervals.fromChapters(chapters, movieDuration)
-        assertTrue(intervals.none { it.startTime == 5_700.0 })
+        assertEquals("post-credits", intervals.single { it.startTime == 5_700.0 }.type)
         // "Credits" should still be matched (180s < 240s max)
         assertTrue(intervals.any { it.type == "outro" && it.startTime == 5_520.0 })
     }
 
     @Test
-    fun `Mid-Credits chapter is excluded`() {
+    fun `Mid-Credits chapter is a scene, not credits`() {
         val chapters = chapters(
             0L to "Movie",
             5_520_000L to "Credits",
@@ -164,7 +164,14 @@ class ChapterSkipIntervalsTest {
         )
         val movieDuration = 6_000_000L
         val intervals = ChapterSkipIntervals.fromChapters(chapters, movieDuration)
-        assertTrue(intervals.none { it.startTime == 5_600.0 })
+        assertEquals("post-credits", intervals.single { it.startTime == 5_600.0 }.type)
+    }
+
+    @Test
+    fun `end credits may run to ten minutes`() {
+        fun credits(end: Long) = ChapterSkipIntervals.fromChapters(chapters(0L to "Episode", 3_000_000L to "End Credits"), end)
+        assertEquals(1, credits(3_590_000L).size)
+        assertTrue(credits(3_610_000L).isEmpty())
     }
 
     @Test
