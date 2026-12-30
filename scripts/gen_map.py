@@ -52,7 +52,7 @@ def declarations(path):
 
 def ours():
     base = (ROOT / "UPSTREAM_BASE").read_text().split()[0]
-    return sorted(f for f in git("diff", "--name-only", "--diff-filter=A", base, "HEAD").splitlines()
+    return sorted(f for f in git("diff", "--no-renames", "--name-only", "--diff-filter=A", base, "HEAD").splitlines()
                   if f.endswith(EXTS) and (ROOT / f).exists())
 
 

@@ -882,8 +882,15 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/thor
 
+- `ThorDevice.kt`: ThorDevice
 - `ThorHub.kt`: ThorHub
+- `ThorKeys.kt`: ThorKeys
 - `ThorRoutes.kt`: ThorRoutes
+
+## tv/thor/bottom
+
+- `BottomScreen.kt`: BottomScreen
+- `BottomUi.kt`: BottomState, BottomDeps, BottomNav(), BottomUi(), ThorBrightness
 
 ## tv/thor/chat
 
@@ -1441,6 +1448,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/youtube
 
+- `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
 - `NuTubeAlertFeed.kt`: channelsWithIds(), NuTubeAlertFeed
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeBarPages.kt`: NuTubeBarPages()
@@ -1454,6 +1462,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeCommentsSheet.kt`: SheetLine, sheetLines(), NuTubeCommentsSheet(), NuTubeCommentsBody(), WriteBox(), NuTubeCommentsCard()
 - `NuTubeDescriptionSheet.kt`: NuTubeDescriptionSheet()
 - `NuTubeDownloadLinks.kt`: NuTubeDownloadLinks
+- `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
 - `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
 - `NuTubeHandoff.kt`: NuTubeHandoff, nuTubePageUnder(), NuTubePageCopy()
 - `NuTubeHistoryMenu.kt`: isHistory, isInHistoryRow(), menuRemoveFromHistory()
@@ -1497,22 +1506,33 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeWatchSettingRows.kt`: NuTubeSponsorChoiceRows(), NuTubeStillWatchingSettingRow(), NuTubeHiddenRowsSettingRow()
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
 - `NuTubeYours.kt`: YtYours, isYou, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
+- `PlaybackFormats.java`
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
 - `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, SHORTS_PROGRESS_UP, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsChannel(), ShortsProgress(), ShortsButton()
 - `ShortsPlayer.kt`: ShortsMotion, ShortsSpot, ShortsPlayer()
+- `SubscriptionsPage.java`
 - `TvLinkPlaylistHook.kt`: TvLinkPlaylistHook(), restOfPlaylist(), toWaiting(), toItem()
+- `VideoDataSource.kt`: videoDataSource(), VideoSource
+- `VideoNavigation.kt`: VideoNavigation, rememberVideoNavigation()
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
 - `YouTubeAccountViewModel.kt`: YtAccount, YouTubeAccountState, YouTubeAccountViewModel
 - `YouTubeAfterWatching.kt`: tabCacheMaxAge(), noteWatched(), refreshAfterWatching()
 - `YouTubeAudioTracks.kt`: YouTubeAudioTracks
+- `YouTubeAutoCaptions.kt`: YouTubeAutoCaptions
+- `YouTubeCaptionSegments.kt`: YouTubeCaptionSegments
+- `YouTubeCaptionTracks.kt`: YouTubeCaptionTracks
+- `YouTubeCaptionTranslation.kt`: YouTubeCaptionTranslation
 - `YouTubeCardRefocus.kt`: refocusAfterRemoving(), refocusDone()
+- `YouTubeChatOverlay.kt`: YouTubeChatOverlay()
 - `YouTubeChatSettings.kt`: ChatAppearance, loadChatAppearance(), saveChatAppearance(), chatPositionLabel(), chatSizeLabel(), chatColorLabel(), YouTubeChatSettingsPanel()
 - `YouTubeCommentThreads.kt`: YtThread, changeComment(), threadId(), replyStart(), toggleThread(), loadMoreOfThread(), toggleCommentDislike(), postComment(), withMine()
+- `YouTubeCompatibility.kt`: YouTubeDeviceProfile, YouTubeCompatibility
 - `YouTubeContentRegion.kt`: YouTubeContentRegion
 - `YouTubeFeedNavigation.kt`: FeedNavigation, rememberFeedNavigation(), pageNeedsSignIn(), focusSoon(), FeedRowsBack(), FeedGridBack(), feedRowsKeys(), feedRow()
 - `YouTubeLiveBadge.kt`: YouTubeLiveBadge()
 - `YouTubeLiveChat.kt`: YtChatLine, NuTubeChatLines, startChat(), stopChat(), sendChat(), CHAT_MESSAGE_LENGTH
 - `YouTubeMenuWarmup.kt`: MenuWarmup, warmMenu(), takeMenuWarmup()
+- `YouTubeMpdServer.kt`: YouTubeMpdServer
 - `YouTubeNotInterested.kt`: YouTubeNotInterested
 - `YouTubePlayGate.kt`: YouTubePlayGate
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
@@ -1529,6 +1549,8 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionRow(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
+- `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
+- `YouTubeStoryboards.kt`: YouTubeStoryboards
 - `YouTubeTabHide.kt`: hideTabFromStrip()
 - `YouTubeTabMenu.kt`: YouTubeTabMenu(), youTubeTabCarried()
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
@@ -2313,6 +2335,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/youtube
 
+- `HttpStreamRecoveryTest.kt`: HttpStreamRecoveryTest
 - `NuTubeCardLinesTest.kt`: NuTubeCardLinesTest
 - `NuTubeChannelRowsTest.kt`: NuTubeChannelRowsTest
 - `NuTubeChannelTabsTest.kt`: NuTubeChannelTabsTest
@@ -2350,11 +2373,18 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `ShortsMoreMenuTest.kt`: ShortsMoreMenuTest
 - `ShortsProgressPlaceTest.kt`: ShortsProgressPlaceTest
+- `VideoNavigationTest.kt`: VideoNavigationTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
 - `YouTubeAccountRecoverTest.kt`: YouTubeAccountRecoverTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
+- `YouTubeAutoCaptionsTest.kt`: YouTubeAutoCaptionsTest
+- `YouTubeCaptionLanguageTest.kt`: YouTubeCaptionLanguageTest
+- `YouTubeCaptionSegmentsTest.kt`: YouTubeCaptionSegmentsTest
+- `YouTubeCaptionTracksTest.kt`: YouTubeCaptionTracksTest
+- `YouTubeCaptionTranslationTest.kt`: YouTubeCaptionTranslationTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
+- `YouTubeDeviceProfileTest.kt`: YouTubeDeviceProfileTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
 - `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
 - `YouTubeSignInWaitTest.kt`: YouTubeSignInWaitTest
@@ -4256,16 +4286,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SharingTransfer.kt`: SharingTransfer
 - `SharingViewModel.kt`: SharingViewModel
 
-## tv/thor
-
-- `ThorDevice.kt`: ThorDevice
-- `ThorKeys.kt`: ThorKeys
-
-## tv/thor/bottom
-
-- `BottomScreen.kt`: BottomScreen
-- `BottomUi.kt`: BottomState, BottomDeps, BottomNav(), BottomUi(), ThorBrightness
-
 ## tv/ui/components
 
 - `AutoResizeText.kt`: AutoResizeText(), WholeWordText()
@@ -4939,24 +4959,6 @@ shared helpers: `docs/HELPERS.md`.
 - `UpdateBannerPolicy.kt`: UpdateBannerPolicy
 - `UpdateChannel.kt`: UpdateChannel
 - `VersionUtils.kt`: SemanticVersion, VersionUtils
-
-## tv/youtube
-
-- `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
-- `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
-- `PlaybackFormats.java`
-- `SubscriptionsPage.java`
-- `VideoDataSource.kt`: videoDataSource(), VideoSource
-- `VideoNavigation.kt`: VideoNavigation, rememberVideoNavigation()
-- `YouTubeAutoCaptions.kt`: YouTubeAutoCaptions
-- `YouTubeCaptionSegments.kt`: YouTubeCaptionSegments
-- `YouTubeCaptionTracks.kt`: YouTubeCaptionTracks
-- `YouTubeCaptionTranslation.kt`: YouTubeCaptionTranslation
-- `YouTubeChatOverlay.kt`: YouTubeChatOverlay()
-- `YouTubeCompatibility.kt`: YouTubeDeviceProfile, YouTubeCompatibility
-- `YouTubeMpdServer.kt`: YouTubeMpdServer
-- `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
-- `YouTubeStoryboards.kt`: YouTubeStoryboards
 
 ## app/src/main/java/com/nuvio/vpn/android
 
