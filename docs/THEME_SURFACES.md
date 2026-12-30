@@ -344,7 +344,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `livetv/ui/`
   - `LiveTvGuideDialogs.kt`
 - `mobile/`
-  - `MobileNuTubeControls.kt`
+  - `MobileNuTubeControls.kt` ×2
 - `ui/components/`
   - `AppIconChoiceDialog.kt` ×5
   - `ContinueWatchingOptionsDialog.kt` ×8
@@ -398,12 +398,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `NuTubeCommentsSheet.kt` ×2
   - `NuTubeQueue.kt` ×3
   - `NuTubeSheet.kt`
-  - `NuTubeUprightPage.kt` ×2
+  - `NuTubeUprightPage.kt` ×3
   - `NuTubeWatchSettingRows.kt`
   - `ShortsMore.kt` ×7
   - `YouTubeChatSettings.kt` ×3
   - `YouTubeScreen.kt`
-  - `YouTubeScreenMenu.kt` ×22
+  - `YouTubeScreenMenu.kt` ×20
   - `YouTubeTabMenu.kt` ×2
 - `music/`
   - `MusicSettingsScreen.kt` ×3
