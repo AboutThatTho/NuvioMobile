@@ -26,6 +26,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -54,6 +58,7 @@ import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.screens.home.isSelectKey
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -135,6 +140,7 @@ internal fun StreamListFilterDialog(
     val choice = controls.choice
     var typing by remember { mutableStateOf(false) }
     val first = remember { FocusRequester() }
+    val removing = remember { booleanArrayOf(false) } // A held OK took the last word's button away: letting go mustn't press Add Word
     LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
     // Reading hundreds of names takes a moment on a TV: off the main thread.
     val tally by produceState<StreamListTally?>(null, controls.sources, choice, words) {
@@ -147,7 +153,12 @@ internal fun StreamListFilterDialog(
         width = NuvioMenuWidth
     ) {
         Column(
-            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.sm),
+            Modifier.weight(1f, fill = false).onPreviewKeyEvent { event ->
+                if (!removing[0] || !event.key.isSelectKey()) return@onPreviewKeyEvent false
+                val newPress = event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0
+                if (newPress || event.type == KeyEventType.KeyUp) removing[0] = false
+                !newPress
+            }.verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.sm),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             NuvioMenuHeading(stringResource(R.string.library_filter_sort))
@@ -186,6 +197,7 @@ internal fun StreamListFilterDialog(
                         counted(word, counted?.words?.get(word)), selected = word in choice.words, compact = true, leading = tick(word in choice.words),
                         onClick = { controls.onChoice(choice.toggled(word)) },
                         onLongClick = {
+                            removing[0] = word == words.last() // Any other: the next word takes over its button, which knows of the hold
                             if (word in choice.words) controls.onChoice(choice.toggled(word))
                             onWords(words - word)
                         }

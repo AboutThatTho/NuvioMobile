@@ -320,7 +320,7 @@ internal fun MuiDownloadsTab(
                     extra = extra,
                     wide = item is DlMovie && item.d.video,
                     onFocus = { focusedKey = item.key },
-                    onLong = { if (item is DlShow) onOpenShow(item.key) else onOptions((item as DlMovie).d) },
+                    onLong = { if (item is DlShow) { com.nuvio.tv.launcher.PipWindow.swallowHeldOk(); onOpenShow(item.key) } else onOptions((item as DlMovie).d) },
                     alone = upright,
                     onClick = {
                         if (item is DlShow && upright) onOpenShow(item.key)

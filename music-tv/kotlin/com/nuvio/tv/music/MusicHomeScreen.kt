@@ -501,7 +501,7 @@ internal fun MusicPlaylistsRow(
                     modifier = first,
                     item = ShelfItem(name, pluralStringResource(R.plurals.music_song_count, likedCount, likedCount), null, videoId = null, browseId = null),
                     picture = { size -> MusicCollectionCover(size, name, url = null, icon = Icons.Default.Favorite) },
-                    onHold = onOpenLiked,
+                    onHold = { com.nuvio.tv.launcher.PipWindow.swallowHeldOk(); onOpenLiked() },
                     onClick = onOpenLiked
                 )
             }

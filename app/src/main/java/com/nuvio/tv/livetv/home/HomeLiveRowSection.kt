@@ -479,7 +479,10 @@ private fun SportsRow(
             itemsIndexed(games, key = { _, it -> it.event.id }) { index, game ->
                 // Coming-up games have nothing to play yet: OK and hold OK both open the game page.
                 val onClick = { if (row.playsGame && !fallback) playBest(game) else openPage(game) }
-                val onLongClick = { if (row.playsGame || fallback) openPage(game) else playBest(game) }
+                val onLongClick = {
+                    com.nuvio.tv.launcher.PipWindow.swallowHeldOk() // Letting go mustn't press something on the page it opens
+                    if (row.playsGame || fallback) openPage(game) else playBest(game)
+                }
                 val playingHere = playback.channelKey != null && game.channels.any { it.channel.key == playback.channelKey }
                 // Highlighted: Home's hero shows this game (not the last movie's picture).
                 Box(Modifier.onFocusChanged {

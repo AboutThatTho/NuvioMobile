@@ -315,7 +315,7 @@ internal fun MuiRecordedTab(
                     title = title,
                     sub = sub,
                     onFocus = { focusedKey = entry.key },
-                    onLong = { if (entry is RecordedShow) onOpenFolder(entry.key) else onMenu(newest) },
+                    onLong = { if (entry is RecordedShow) { com.nuvio.tv.launcher.PipWindow.swallowHeldOk(); onOpenFolder(entry.key) } else onMenu(newest) },
                     alone = upright,
                     onClick = {
                         if (upright && entry is RecordedShow) onOpenFolder(entry.key)

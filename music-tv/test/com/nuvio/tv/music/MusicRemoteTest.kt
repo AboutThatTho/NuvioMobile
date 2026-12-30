@@ -18,6 +18,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -297,5 +298,35 @@ class MusicRemoteTest {
         pages = listOf("home")
         repeat(3) { settle() }
         assertTrue("Back should reach home 20, not ${at(lit())}", name(lit()!!) == "home 20")
+    }
+
+    /** The keys go past [com.nuvio.tv.launcher.PipWindow] first, as in the app. */
+    @Test fun `letting go after stopping the music presses nothing`() {
+        asTelevision()
+        compose.mainClock.autoAdvance = false
+        var playing by mutableStateOf(true)
+        val pressed = mutableListOf<String>()
+        compose.setContent {
+            NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) {
+                Column(Modifier.fillMaxSize().onPreviewKeyEvent { com.nuvio.tv.launcher.PipWindow.onKey(it.nativeKeyEvent) }) {
+                    MusicTopNavigation(
+                        MusicTab.HOME, {}, MusicPlayerStore.State(song = song(7).takeIf { playing }, isPlaying = playing), "John", null, false,
+                        { pressed += "player" }, { playing = false }, { pressed += "account" }, { pressed += "settings" }, { pressed += "party" }, {},
+                        remember { MusicBarButtons() }, tab, search = NuTubeSearchState()
+                    )
+                }
+            } } }
+        }
+        settle()
+        light("Song 7")
+        compose.onNode(isFocused()).performKeyInput { keyDown(Key.DirectionCenter); advanceEventTime(1_200) }
+        settle()
+        assertTrue(!playing)
+        light("Party")
+        compose.onNode(isFocused()).performKeyInput { keyUp(Key.DirectionCenter) }
+        settle()
+        assertTrue("$pressed", pressed.isEmpty())
+        press(Key.DirectionCenter)
+        assertTrue("$pressed", pressed == listOf("party"))
     }
 }

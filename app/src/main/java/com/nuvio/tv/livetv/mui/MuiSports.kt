@@ -314,6 +314,7 @@ internal fun MuiSportsScreen(
     BackHandler(enabled = origin != null && drawer == null) { origin?.let { onReturnTo(it.route) } }
 
     fun watch(ev: SportsEvent, m: ChannelMatch) {
+        com.nuvio.tv.launcher.PipWindow.swallowHeldOk() // Held OK opens it too
         SportsLaunch.openedFromSports(ev.id)
         vm.watch(m)
         onOpenLive()
@@ -404,7 +405,7 @@ internal fun MuiSportsScreen(
     fun holdPlay(ev: SportsEvent) {
         val m = matches[ev.id].orEmpty().maxByOrNull { it.score }
         when {
-            m == null || ev.state == GameState.POST -> drawer = ev
+            m == null || ev.state == GameState.POST -> { com.nuvio.tv.launcher.PipWindow.swallowHeldOk(); drawer = ev }
             !settings.videoWindow -> watch(ev, m)
             else -> {
                 SportsLaunch.openedFromSports(ev.id)

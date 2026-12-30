@@ -520,6 +520,7 @@ internal fun LiveMenuHost(state: LiveMenuState, kicker: String) {
             isRecording = { repo.isRecording(it) },
             onDismiss = { state.picker = null },
             onPick = { hit, always, holdRecord ->
+                if (holdRecord) com.nuvio.tv.launcher.PipWindow.swallowHeldOk() // The menu closes: letting go mustn't press the button under it
                 state.picker = null
                 scope.launch {
                     val had = repo.savedKey(e)

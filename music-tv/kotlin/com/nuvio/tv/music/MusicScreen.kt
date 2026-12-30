@@ -1103,7 +1103,10 @@ internal fun MusicTopNavigation(
         }
     }
     val chip: @Composable (Modifier) -> Unit = { to ->
-        if (playing) NowPlayingChip(playback, onOpenNowPlaying, onLongClick = onStopAndClear, modifier = to, coverOnly = coverOnly)
+        if (playing) NowPlayingChip(playback, onOpenNowPlaying, onLongClick = {
+            com.nuvio.tv.launcher.PipWindow.swallowHeldOk() // The button goes: letting go mustn't press the one beside it
+            onStopAndClear()
+        }, modifier = to, coverOnly = coverOnly)
     }
     // [copy]: drawn again in the quick settings panel, where the bar's own focus targets don't apply.
     val buttons: @Composable (Boolean) -> Unit = { copy ->

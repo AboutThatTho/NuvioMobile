@@ -462,6 +462,7 @@ fun SportsScreen(
         SportsLaunch.openedFromSports(ev.id)
         SportsLaunch.pickGame(ev.id, m.channel.key)
         if (ev.state == GameState.POST) viewModel.watchFromStart(ev, m) else viewModel.watch(m)
+        com.nuvio.tv.launcher.PipWindow.swallowHeldOk() // Held OK opens it too
         onOpenLive()
     }
     fun fromStart(ev: SportsEvent, m: ChannelMatch) {

@@ -11,14 +11,19 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.pressKey
 import com.nuvio.tv.core.player.StreamListChoice
 import com.nuvio.tv.core.player.StreamListFilter
 import com.nuvio.tv.core.player.StreamTag
@@ -121,6 +126,34 @@ class StreamListFilterMenuTest {
         hold("Extended  1")
         assertEquals(listOf("Director's Cut"), words)
         assertEquals(emptySet<String>(), choice.words)
+    }
+
+    /** Holds OK on [word] until it is gone, puts the highlight on [next] and lets go. */
+    @OptIn(ExperimentalTestApi::class)
+    private fun holdAndLetGo(word: String, next: String) {
+        compose.onNodeWithText(word).performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.onNode(isFocused()).performKeyInput { keyDown(Key.DirectionCenter); advanceEventTime(1_200) }
+        settle()
+        compose.onNodeWithText(next).performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.onNode(isFocused()).performKeyInput { keyUp(Key.DirectionCenter) }
+        settle()
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test fun `letting go after removing a keyword presses nothing`() {
+        asTelevision()
+        show()
+        holdAndLetGo("Extended  1", "Director's Cut  0")
+        assertEquals(listOf("Director's Cut"), words)
+        assertEquals(StreamListChoice(), choice)
+        holdAndLetGo("Director's Cut  0", "Add Keyword")
+        assertEquals(emptyList<String>(), words)
+        compose.onNodeWithText("Add Keyword").assertIsFocused() // Its pop-up would have the same words as its title
+        compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionCenter) }
+        settle()
+        assertEquals(2, compose.onAllNodesWithText("Add Keyword").fetchSemanticsNodes().size)
     }
 
     @Test @Config(qualifiers = "de-w360dp-h740dp-port-xhdpi") fun `on a phone in German`() {
