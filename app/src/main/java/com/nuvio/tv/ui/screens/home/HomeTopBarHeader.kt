@@ -251,7 +251,7 @@ fun HomeTopBarHeader(
                         // The profile, apart from the settings button: goes to the profile picker.
                         HomeTopBarItem.PROFILE -> LocalHomeProfile.current?.let { profile ->
                             BarRoundButton(profile.name, CircleShape, profile.onSwitch) {
-                                ProfileAvatarCircle(profile.name, profile.colorHex, size = 36.dp, avatarImageUrl = profile.avatarImageUrl, imageCrossfade = false, nuvitarProfileId = com.nuvio.tv.core.profile.ActiveProfile.id)
+                                ProfileAvatarCircle(profile.name, profile.colorHex, size = 36.dp, avatarImageUrl = profile.avatarImageUrl, imageCrossfade = false)
                             }
                         }
                         HomeTopBarItem.SETTINGS -> { // Settings Button: the profile's picture, or a gear with only one profile or the two apart. Opens the gear panel.
@@ -270,8 +270,7 @@ fun HomeTopBarHeader(
                                                 colorHex = profile.colorHex,
                                                 size = 36.dp,
                                                 avatarImageUrl = profile.avatarImageUrl,
-                                                imageCrossfade = false,
-                                                nuvitarProfileId = com.nuvio.tv.core.profile.ActiveProfile.id // Nuvio Launcher Thor
+                                                imageCrossfade = false
                                             )
                                         } else {
                                             BarIcon(Icons.Default.Settings, null)

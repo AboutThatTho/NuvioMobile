@@ -452,8 +452,7 @@ private fun ProfileCard(
                     name = profile.name,
                     colorHex = profile.avatarColorHex,
                     size = avatarSize,
-                    avatarImageUrl = avatarImageUrl,
-                    nuvitarProfileId = profile.id // Nuvio Launcher Thor
+                    avatarImageUrl = avatarImageUrl
                 )
             }
 

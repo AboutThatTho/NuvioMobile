@@ -1,19 +1,19 @@
-name: Build Nuvio Launcher Thor
+name: Build Nuvio Thor
 
-# Nuvio Launcher Thor: Brock's Nuvio Launcher with Nuvio TV Thor's sections (Nuvio channels in Live TV, Daily Dose,
-# Anime, Nuvitar, Watch Together extras). Its own app (com.nuvio.launcher.thor) and its own update track: releases
-# tagged "nlthor-<version>", which only this app's updater reads (app/src/main/java/com/nuvio/tv/updater/ReleaseSelector.kt).
-# Also published as the fixed "launcher-thor-latest" release, whose NuvioLauncherThor.apk link never changes.
+# Nuvio Thor: Br0ck25's Nuvio Launcher made for the AYN Thor, with Daily Dose, Anime, the Nuvio channels in Live TV
+# and the Thor's second screen. Its own app (com.nuvio.launcher.ayn) and its own update track: releases tagged
+# "nlayn-<version>", which only this app's updater reads (app/src/main/java/com/nuvio/tv/updater/ReleaseSelector.kt).
+# Also published as the fixed "nuvio-thor-latest" release, whose NuvioThor.apk link never changes.
 on:
   push:
-    branches: [launcher-thor]
+    branches: [launcher-ayn]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: launcher-thor-${{ github.ref }}
+  group: launcher-ayn-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -30,11 +30,11 @@ jobs:
       - name: Version
         id: version
         run: |
-          base=$(tr -d '[:space:]' < .github/launcher-thor/base-version)
+          base=$(tr -d '[:space:]' < .github/launcher-ayn/base-version)
           version="$base.thor.$GITHUB_RUN_NUMBER"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "code=$((120000000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
-          echo "Building Nuvio Launcher Thor $version" >> "$GITHUB_STEP_SUMMARY"
+          echo "Building Nuvio Thor $version" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up the Android build
         uses: ./.github/actions/android-setup
@@ -51,7 +51,7 @@ jobs:
       - name: Signing (the same key every build, so updates install over each other)
         run: |
           {
-            echo "NUVIO_RELEASE_STORE_FILE=$GITHUB_WORKSPACE/.github/launcher-thor/thor.keystore"
+            echo "NUVIO_RELEASE_STORE_FILE=$GITHUB_WORKSPACE/.github/launcher-ayn/thor.keystore"
             echo "NUVIO_RELEASE_KEY_ALIAS=androiddebugkey"
             echo "NUVIO_RELEASE_KEY_PASSWORD=android"
             echo "NUVIO_RELEASE_STORE_PASSWORD=android"
@@ -96,27 +96,27 @@ jobs:
           cp vpn-android/build/openvpn2-corresponding-source.tar.gz out/
           universal=$(ls out/*universal*.apk 2>/dev/null | head -1)
           [ -n "$universal" ] || universal=$(ls -S out/*.apk | head -1)
-          cp "$universal" out/NuvioLauncherThor.apk
+          cp "$universal" out/NuvioThor.apk
           ls -la out
 
       - name: Publish this version (for the in-app updater)
         run: |
           v="${{ steps.version.outputs.version }}"
-          printf 'Nuvio Launcher Thor %s: Nuvio Launcher with Nuvio channels, Daily Dose, Anime and Nuvitar.\n\nBuilt from %s.\n' "$v" "$GITHUB_SHA" > notes.md
-          gh release create "nlthor-$v" $(ls out/*.apk | grep -v NuvioLauncherThor.apk) out/openvpn2-corresponding-source.tar.gz \
-            --target "$GITHUB_SHA" --title "Nuvio Launcher Thor $v" --notes-file notes.md --prerelease --latest=false
+          printf 'Nuvio Thor %s: Nuvio Launcher for the AYN Thor, with the Nuvio channels, Daily Dose, Anime and the second screen.\n\nBuilt from %s.\n' "$v" "$GITHUB_SHA" > notes.md
+          gh release create "nlayn-$v" $(ls out/*.apk | grep -v NuvioThor.apk) out/openvpn2-corresponding-source.tar.gz \
+            --target "$GITHUB_SHA" --title "Nuvio Thor $v" --notes-file notes.md --prerelease --latest=false
           # Keep the last five versions.
-          gh release list --limit 100 --json tagName,createdAt -q 'sort_by(.createdAt) | reverse | .[].tagName' | grep -E '^nlthor-' | tail -n +6 | while read -r old; do
+          gh release list --limit 100 --json tagName,createdAt -q 'sort_by(.createdAt) | reverse | .[].tagName' | grep -E '^nlayn-' | tail -n +6 | while read -r old; do
             gh release delete "$old" --yes --cleanup-tag || true
           done
 
       - name: Publish the fixed download link
         run: |
           v="${{ steps.version.outputs.version }}"
-          printf 'Nuvio Launcher Thor %s.\n\nAlways the newest build: https://github.com/%s/releases/download/launcher-thor-latest/NuvioLauncherThor.apk\n' "$v" "$GITHUB_REPOSITORY" > latest.md
-          if gh release view launcher-thor-latest >/dev/null 2>&1; then
-            gh release upload launcher-thor-latest out/NuvioLauncherThor.apk --clobber
-            gh release edit launcher-thor-latest --title "Nuvio Launcher Thor (latest: $v)" --notes-file latest.md --latest=false
+          printf 'Nuvio Thor %s.\n\nAlways the newest build: https://github.com/%s/releases/download/nuvio-thor-latest/NuvioThor.apk\n' "$v" "$GITHUB_REPOSITORY" > latest.md
+          if gh release view nuvio-thor-latest >/dev/null 2>&1; then
+            gh release upload nuvio-thor-latest out/NuvioThor.apk --clobber
+            gh release edit nuvio-thor-latest --title "Nuvio Thor (latest: $v)" --notes-file latest.md --latest=false
           else
-            gh release create launcher-thor-latest out/NuvioLauncherThor.apk --title "Nuvio Launcher Thor (latest: $v)" --notes-file latest.md --prerelease --latest=false
+            gh release create nuvio-thor-latest out/NuvioThor.apk --title "Nuvio Thor (latest: $v)" --notes-file latest.md --prerelease --latest=false
           fi

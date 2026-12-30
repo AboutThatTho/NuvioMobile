@@ -1,23 +1,23 @@
-name: Nuvio Launcher Thor screenshots
+name: Nuvio Thor screenshots
 
-# Renders Nuvio Launcher Thor's own pages (Daily Dose, Anime, Nuvitar) on the JVM with sample data and placeholder art,
-# and attaches the pictures to the launcher-thor-screens release, to check the look before a build goes out.
+# Renders Nuvio Thor's own pages (Daily Dose, Anime) on the JVM with sample data and placeholder art,
+# and attaches the pictures to the launcher-ayn-screens release, to check the look before a build goes out.
 on:
   push:
-    branches: [launcher-thor]
+    branches: [launcher-ayn]
     paths:
       - "app/src/main/java/com/nuvio/tv/thor/**"
       - "app/src/test/java/com/nuvio/tv/thor/**"
       - "app/src/main/res/values/strings_thor.xml"
       - "app/thor.gradle"
-      - ".github/workflows/launcher-thor-screens.yml"
+      - ".github/workflows/launcher-ayn-screens.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: launcher-thor-screens-${{ github.ref }}
+  group: launcher-ayn-screens-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -68,10 +68,10 @@ jobs:
           mkdir -p shots
           for f in app/build/thor-screens/*.png; do cp "$f" "shots/screen-$(basename "$f")"; done
           ls -la shots
-          printf 'Nuvio Launcher Thor page pictures, built from %s. Not an app release.\n' "$GITHUB_SHA" > notes.md
-          if gh release view launcher-thor-screens >/dev/null 2>&1; then
-            gh release upload launcher-thor-screens shots/*.png --clobber
-            gh release edit launcher-thor-screens --notes-file notes.md --prerelease --latest=false
+          printf 'Nuvio Thor page pictures, built from %s. Not an app release.\n' "$GITHUB_SHA" > notes.md
+          if gh release view launcher-ayn-screens >/dev/null 2>&1; then
+            gh release upload launcher-ayn-screens shots/*.png --clobber
+            gh release edit launcher-ayn-screens --notes-file notes.md --prerelease --latest=false
           else
-            gh release create launcher-thor-screens shots/*.png --target "$GITHUB_SHA" --title "Nuvio Launcher Thor screens" --notes-file notes.md --prerelease --latest=false
+            gh release create launcher-ayn-screens shots/*.png --target "$GITHUB_SHA" --title "Nuvio Thor screens" --notes-file notes.md --prerelease --latest=false
           fi

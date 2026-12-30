@@ -111,7 +111,6 @@ fun PartyPanel(
                 )
             }
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
-            state.party?.let { com.nuvio.tv.thor.avatar.PartyLounge(it) } // Nuvio Launcher Thor: the Nuvitar lounge (chat is Watch Party's own)
             AnimatedContent(
                 targetState = state.party,
                 contentKey = { it != null },

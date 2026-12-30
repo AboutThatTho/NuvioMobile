@@ -128,7 +128,6 @@ object SidebarPageMenuRequest {
         com.nuvio.tv.RADIO_MENU_ROUTE to SideMenuPages.RADIO,
         com.nuvio.tv.thor.ThorRoutes.DOSE to SideMenuPages.DOSE,
         com.nuvio.tv.thor.ThorRoutes.ANIME to SideMenuPages.ANIME,
-        com.nuvio.tv.thor.ThorRoutes.AVATAR to SideMenuPages.NUVITAR,
     )
 }
 

@@ -338,14 +338,14 @@ object SideMenuPages {
     fun settingsInMenu(hidden: Set<String>, homeHidden: Boolean): Boolean = SETTINGS !in hidden || homeHidden
 
     val DEFAULT_ORDER = listOf(
-        HOME, DOSE, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, ANIME, YOUTUBE, MUSIC, RADIO, NUVITAR
+        HOME, DOSE, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, ANIME, YOUTUBE, MUSIC, RADIO
     )
 
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
         SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
         DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps",
-        DOSE to "Daily Dose", ANIME to "Anime", NUVITAR to "Nuvitar"
+        DOSE to "Daily Dose", ANIME to "Anime"
     )
 
     /** The order as saved, with any page it doesn't mention in its usual place. */

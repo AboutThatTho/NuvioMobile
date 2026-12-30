@@ -182,7 +182,6 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.MUSIC -> SettingsSectionSpec(category, stringResource(R.string.media_music_enabled), Icons.Default.MusicNote)
     SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, stringResource(com.nuvio.tv.mobile.menuSettingsName()), Icons.Default.Menu)
     SettingsCategory.CALENDAR -> SettingsSectionSpec(category, "Calendar", Icons.Default.DateRange)
-    SettingsCategory.NUVITAR -> SettingsSectionSpec(category, stringResource(R.string.thor_avatar_settings_title), Icons.Default.Face) // Nuvio Launcher Thor
     SettingsCategory.EXPERIENCE -> SettingsSectionSpec(category, stringResource(R.string.settings_experience), Icons.Default.Tune)
 }
 
@@ -282,7 +281,6 @@ fun SettingsScreen(
             SettingsCategory.VPN to FocusRequester(),
             SettingsCategory.SIDE_MENU to FocusRequester(),
             SettingsCategory.CALENDAR to FocusRequester(),
-            SettingsCategory.NUVITAR to FocusRequester(),
             SettingsCategory.LAUNCHER_BUTTONS to FocusRequester(),
             SettingsCategory.YOUTUBE to FocusRequester(),
             SettingsCategory.PLAYBACK to FocusRequester(),

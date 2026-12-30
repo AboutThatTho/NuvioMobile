@@ -50,9 +50,9 @@ import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Pictures of Nuvio Launcher Thor's own pages (Daily Dose, Anime, Nuvitar) at 1920 × 1080 (960 × 540 dp), drawn with
+ * Pictures of Nuvio Thor's own pages (Daily Dose, Anime) at 1920 × 1080 (960 × 540 dp), drawn with
  * Nuvio Launcher's theme, sample data and generated placeholder art (no network). Written to app/build/thor-screens/
- * when run with -Droborazzi.test.record=true (.github/workflows/launcher-thor-screens.yml).
+ * when run with -Droborazzi.test.record=true (.github/workflows/launcher-ayn-screens.yml).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -136,18 +136,5 @@ class ThorScreenshots {
             art = AnimeData.Art("https://x/backdrop-bebop.jpg", null),
         )
         shoot("anime") { AnimeScreen(rememberNavController()) }
-    }
-
-    @Test
-    fun nuvitarHome() {
-        val context = ApplicationProvider.getApplicationContext<Application>()
-        com.nuvio.tv.thor.avatar.AvatarStore.init(context)
-        runCatching { com.nuvio.tv.thor.avatar.AvatarStore.saveBody(com.nuvio.tv.thor.avatar.Avatar3DLook(), null) }
-        val portrait: @androidx.compose.runtime.Composable androidx.compose.foundation.layout.BoxScope.(com.nuvio.tv.thor.avatar.Avatar3DLook) -> Unit = {
-            Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
-                androidx.tv.material3.Text("Nuvitar portrait\n(drawn by Filament on the TV)", color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.7f))
-            }
-        }
-        shoot("nuvitar-home") { com.nuvio.tv.thor.avatar.NuvitarHome(null, portrait = portrait, nameOverride = "Ron") }
     }
 }
