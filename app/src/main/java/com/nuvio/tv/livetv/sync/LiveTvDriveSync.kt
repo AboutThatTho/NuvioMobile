@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.sync
 
 import com.nuvio.tv.livetv.data.forgetDeletedPlaylists
+import com.nuvio.tv.settings.sharing.SharedLists
+import com.nuvio.tv.settings.sharing.SharingTransfer
 import com.nuvio.tv.ui.components.googleCodeLink
 import android.content.Context
 import androidx.annotation.StringRes
@@ -26,6 +28,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import okhttp3.FormBody
 import okhttp3.Request
 import org.json.JSONObject
@@ -348,6 +352,7 @@ class LiveTvDriveSync @Inject constructor(
                 if (l == null || r == null) { (l ?: r)?.let { out.put(k, it) }; return@forEach }
                 runCatching { mergeItems(k, null, l, r) }.getOrNull()?.let { out.put(k, it) }
             }
+            combineSharedLists(out, null, local, remote)
             return DeviceSettingsBackup.withoutRecordingOptimization(out)
         }
         val out = JSONObject(remote.toString())
@@ -407,7 +412,22 @@ class LiveTvDriveSync @Inject constructor(
                 }
             }
         }
+        combineSharedLists(out, base, local, remote)
         return DeviceSettingsBackup.withoutRecordingOptimization(out)
+    }
+
+    /** The item lists someone picked "who is it for" for (see SharedLists). */
+    private fun combineSharedLists(out: JSONObject, base: JSONObject?, local: JSONObject, remote: JSONObject) {
+        fun has(data: JSONObject) = data.keys().asSequence().any { it.startsWith(SharingTransfer.PREFIX + "tv_") }
+        if (!has(local) && !has(remote)) return
+        fun json(data: JSONObject) = Json.parseToJsonElement(data.toString()) as JsonObject
+        SharedLists.combine(base?.let(::json), json(local), json(remote),
+            read = { k -> out.optJSONObject(k)?.let(::json) },
+            write = { k, v -> out.put(k, JSONObject(v.toString())) },
+            isList = { it in ITEM_KEYS },
+            merge = { name, b, l, r ->
+                mergeItems(name, b?.let { JSONObject(it.toString()) }, JSONObject(l.toString()), JSONObject(r.toString()))?.let(::json)
+            })
     }
 
     /** An older client omits the setting. An explicit empty string still clears it. */
@@ -757,7 +777,7 @@ class LiveTvDriveSync @Inject constructor(
         const val TAG = "LiveTvDriveSync"
         /** Settings that are lists of sources, merged source by source. */
         val SOURCE_LISTS = setOf("playlists", "epg_sources")
-        val SET_ITEM_KEYS = setOf("hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
+        val SET_ITEM_KEYS = setOf("locked_groups", "hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
         val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "channel_backups", "channel_not_backups", "epg_overrides", "recording_watched", SportsFollowsSync.KEY, ListChannelSharing.KEY)
         val PROFILE_SUFFIX = Regex("""_p\d+$""")
         const val MODE_APPDATA = "appdata"

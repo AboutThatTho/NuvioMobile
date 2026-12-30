@@ -522,7 +522,7 @@
     <!-- TraktScreen -->
     <string name="trakt_description">Synkroniser ønskelisten, seeframgang, fortsett å se, skroblinger og personlige lister med Trakt.</string>
     <string name="trakt_connected_as">Tilkoblet som %1$s</string>
-    <string name="trakt_awaiting_instruction">Gå til trakt.tv/activate og skriv inn denne koden:</string>
+    <string name="trakt_awaiting_instruction">Gå til auth.trakt.tv/activate og skriv inn denne koden:</string>
     <string name="trakt_waiting_approval">Venter på godkjenning…</string>
     <string name="qr_login_approved">Login godkjent. Avslutter pålogging…</string>
     <string name="qr_login_pending">Venter på godkjenning på telefonen din…</string>
@@ -2472,7 +2472,7 @@
     <string name="trakt_error_request_failed">"Trakt-forespørselen mislyktes"</string>
     <string name="trakt_error_list_not_found_or_private">"Trakt-listen ble ikke funnet eller er ikke offentlig"</string>
     <string name="trakt_error_rate_limit_reached">"Trakts grense for forespørsler er nådd"</string>
-    <string name="trakt_status_enter_activation_code">"Skriv inn koden på trakt.tv/activate"</string>
+    <string name="trakt_status_enter_activation_code">"Skriv inn koden på auth.trakt.tv/activate"</string>
     <string name="trakt_status_syncing">"Synkroniserer..."</string>
     <string name="trakt_status_sync_completed">"Synkroniseringen er fullført"</string>
     <string name="trakt_status_disconnected">"Koblet fra Trakt"</string>

@@ -853,7 +853,7 @@
     <!-- TraktScreen -->
     <string name="trakt_description">Synchronisieren Sie Ihre Merkliste, Ihren Fortschritt, Fortsetzen, Scrobbles und persönliche Listen mit Trakt.</string>
     <string name="trakt_connected_as">Verbunden als %1$s</string>
-    <string name="trakt_awaiting_instruction">Gehen Sie zu trakt.tv/activate und geben Sie diesen Code ein:</string>
+    <string name="trakt_awaiting_instruction">Gehen Sie zu auth.trakt.tv/activate und geben Sie diesen Code ein:</string>
     <string name="trakt_waiting_approval">Warten auf Genehmigung…</string>
     <string name="qr_login_approved">Anmeldung genehmigt. Anmeldung wird abgeschlossen…</string>
     <string name="qr_login_pending">Warten auf Genehmigung auf Ihrem Smartphone…</string>
@@ -1495,7 +1495,7 @@
     <string name="trakt_error_public_request_failed">Trakt-Anfrage fehlgeschlagen</string>
     <string name="trakt_error_list_not_found_or_private">Trakt-Liste nicht gefunden oder nicht öffentlich</string>
     <string name="trakt_error_rate_limit_reached">Trakt-Anfragelimit erreicht</string>
-    <string name="trakt_status_enter_activation_code">Code auf trakt.tv/activate eingeben</string>
+    <string name="trakt_status_enter_activation_code">Code auf auth.trakt.tv/activate eingeben</string>
     <string name="trakt_status_syncing">Synchronisierung läuft...</string>
     <string name="trakt_status_sync_completed">Synchronisierung abgeschlossen</string>
     <string name="trakt_status_disconnected">Von Trakt getrennt</string>

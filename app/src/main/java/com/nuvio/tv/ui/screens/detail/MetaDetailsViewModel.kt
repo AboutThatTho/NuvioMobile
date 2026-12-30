@@ -136,6 +136,7 @@ class MetaDetailsViewModel @Inject constructor(
         .distinctUntilChanged()
 
     internal var idleTimerJob: Job? = null
+    internal var listPickerLoadJob: Job? = null
     internal var trailerFetchJob: Job? = null
     internal var moreLikeThisJob: Job? = null
     internal var collectionJob: Job? = null

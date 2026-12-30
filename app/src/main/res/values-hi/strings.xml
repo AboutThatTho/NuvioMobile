@@ -448,7 +448,7 @@
     <!-- TraktScreen -->
     <string name="trakt_description">अपनी वॉचलिस्ट, वॉच प्रोग्रेस, कंटिन्यू वॉचिंग, स्क्रॉबल्स और व्यक्तिगत लिस्ट्स को Trakt के साथ सिंक करें।</string>
     <string name="trakt_connected_as">%1$s के रूप में कनेक्टेड</string>
-    <string name="trakt_awaiting_instruction">trakt.tv/activate पर जाएँ और यह कोड दर्ज करें:</string>
+    <string name="trakt_awaiting_instruction">auth.trakt.tv/activate पर जाएँ और यह कोड दर्ज करें:</string>
     <string name="trakt_waiting_approval">स्वीकृति की प्रतीक्षा हो रही है…</string>
     <string name="qr_login_approved">लॉगिन स्वीकृत। साइन इन पूरा किया जा रहा है…</string>
     <string name="qr_login_pending">आपके फोन पर स्वीकृति की प्रतीक्षा हो रही है…</string>
@@ -2410,7 +2410,7 @@
     <string name="trakt_error_request_failed">"Trakt अनुरोध विफल"</string>
     <string name="trakt_error_list_not_found_or_private">"Trakt सूची नहीं मिली या सार्वजनिक नहीं है"</string>
     <string name="trakt_error_rate_limit_reached">"Trakt की अनुरोध सीमा पूरी हुई"</string>
-    <string name="trakt_status_enter_activation_code">"trakt.tv/activate पर कोड डालें"</string>
+    <string name="trakt_status_enter_activation_code">"auth.trakt.tv/activate पर कोड डालें"</string>
     <string name="trakt_status_syncing">"सिंक हो रहा है..."</string>
     <string name="trakt_status_sync_completed">"सिंक पूरा हुआ"</string>
     <string name="trakt_status_disconnected">"Trakt से डिस्कनेक्ट हुआ"</string>

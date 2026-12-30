@@ -1977,6 +1977,8 @@ internal fun PlayerRuntimeController.initializePlayer(
                     }
                 })
 
+                maybeScheduleStallWatchdog(isInitialLoad = true)
+
                 addAnalyticsListener(object : AnalyticsListener {
                     private var startLoadFailures = 0
 

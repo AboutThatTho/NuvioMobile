@@ -82,18 +82,6 @@ internal suspend fun StreamScreenViewModel.updateSourceChipsForFetchStart(
         )
     }
 }
-internal fun StreamScreenViewModel.updateSourceChipsForEmbedded(name: String) {
-    updateUiStateIfChanged { state ->
-        val chips = if (state.sourceChips.any { it.name == name }) {
-            state.sourceChips.map { chip ->
-                if (chip.name == name) chip.copy(status = SourceChipStatus.SUCCESS) else chip
-            }
-        } else {
-            listOf(SourceChipItem(name = name, status = SourceChipStatus.SUCCESS))
-        }
-        state.copy(sourceChips = chips)
-    }
-}
 internal fun StreamScreenViewModel.mergeSourceChipStatuses(
     existing: List<SourceChipItem>,
     succeededNames: List<String>

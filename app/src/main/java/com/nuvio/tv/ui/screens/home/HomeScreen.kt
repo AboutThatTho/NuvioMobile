@@ -96,7 +96,8 @@ fun HomeScreen(
     onOpenLibrary: () -> Unit = {}, // The gear panel's Library button
     onOpenWatchParty: (com.nuvio.tv.core.party.ActiveParty) -> Unit = {} // Watch Party in the gear panel
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // Live TV fork: with no add-ons, Continue Watching still shows.
+    val uiState by com.nuvio.tv.livetv.home.rememberHomeShowingContinueWatching(viewModel.uiState.collectAsStateWithLifecycle())
 
     // Home was the only major screen without a lifecycle observer, so nothing ever told it to
     // look at its catalogs again.
@@ -349,6 +350,7 @@ fun HomeScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.home_no_addons),
+                            modifier = com.nuvio.tv.livetv.home.rememberHomeMessageFocus(), // Live TV fork
                             style = MaterialTheme.typography.bodyLarge,
                             color = NuvioTheme.colors.TextSecondary
                         )

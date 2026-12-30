@@ -326,6 +326,10 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeUploadServer.kt`: ThemeUploadServer
 - `ThemeWebPage.kt`: ThemeWebPage
 
+## tv/core/streams
+
+- `EmbeddedStreams.kt`: EmbeddedStreams
+
 ## tv/core/tmdb
 
 - `EpisodeOrderBuilder.kt`: buildEpisodeOrder()
@@ -334,7 +338,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbMetadataImages.kt`: buildImageUrl(), normalizeTmdbLanguage(), selectBestLocalizedImagePath(), mapAggregateCreditsToStandard()
 - `TmdbMetadataModels.kt`: TmdbMovieCollection, TmdbEnrichment, TmdbEpisodeEnrichment, TmdbEntityKind, TmdbEntityMediaType, TmdbEntityRailType, TmdbEntityHeader, TmdbEntityRail, TmdbEntityBrowseData, TmdbEntityRailPageResult
 - `TmdbMetadataPeople.kt`: fetchPersonDetail(), shouldPreferCrewCredits(), mapMovieCreditsFromCast(), mapMovieCreditsFromCrew(), mapTvCreditsFromCast(), mapTvCreditsFromCrew()
-- `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchMoreLikeThis(), fetchMovieCollection()
+- `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchEpisodeSeason(), requestEpisodeSeason(), fetchMoreLikeThis(), fetchMovieCollection()
 - `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TvdbToTmdb.kt`: TvdbToTmdb
 
@@ -392,6 +396,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/remote/dto
 
+- `AddonBehaviorHintsAdapterFactory.kt`: AddonBehaviorHintsAdapterFactory
 - `AllDebridDto.kt`: AllDebridEnvelopeDto, AllDebridErrorDto, AllDebridPinDto, AllDebridPinCheckDto, AllDebridMagnetsDto, withAllDebridMagnets(), AllDebridMagnetDto, AllDebridFileDto, AllDebridLinksDto, AllDebridSavedLinkDto, +2
 
 ## tv/data/repository
@@ -404,6 +409,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/data/trailer
 
 - `NuTubeTrailerFallback.kt`: TrailerStreamHeaders, NuTubeTrailerFallback
+- `StaysEndedDataSource.kt`: StaysEndedDataSource
 
 ## tv/data/trakt
 
@@ -498,6 +504,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeRadioRows.kt`: radioRowCards()
 - `HomeRowDesc.kt`: homeRowDesc()
 - `HomeSportsCard.kt`: HomeSportsCard()
+- `HomeWithoutAddons.kt`: showingContinueWatching(), rememberHomeShowingContinueWatching(), rememberHomeMessageFocus()
 - `LiveTvHomeDrawer.kt`: LiveTvHomeDrawer, upOpensLiveTvDrawer(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeDrawerHost(), drawerPush()
 - `LogoContrast.kt`: LogoContrast
 - `SportsRowMix.kt`: SportsRowSource, SportsRowMixDialog()
@@ -796,6 +803,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SignInPage.kt`: SignInPage
 - `VideoToTv.kt`: VideoToTv, VideoMovesEffect(), VideoToTvHint()
 
+## tv/settings/sharing
+
+- `SharedLists.kt`: SharedLists
+
 ## tv/ui/components
 
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
@@ -1000,8 +1011,8 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeViewModelCwMeta.kt`: CwMetaSummary, CwVideoSummary, resolveVideoForProgress(), CW_META_NEGATIVE_CACHE_TTL_MS, resolveCwMeta(), resolveMetaForProgress(), resolveBadgeGroup(), isBadgeGroupInNegativeCooldown(), buildLightweightEpisodeVideoId(), persistLocalContinueWatchingMetadata(), +7
 - `HomeViewModelCwPipeline.kt`: loadContinueWatchingPipeline()
 - `HomeViewModelInstalledApps.kt`: observeInstalledAppsRowPipeline()
-- `HomeViewModelNextUp.kt`: shouldUseAsCompletedSeed(), CompletedEpisodeSeed, shouldTreatAsActiveInProgressForNextUpSuppression(), placeInOrder(), seedsInChosenOrder(), logNextUpDecision(), shouldTraceNextUpSeries(), choosePreferredNextUpSeed(), buildLightweightNextUpItems(), buildNextUpItem(), +2
-- `HomeViewModelNextUpEpisodes.kt`: NextUpTmdbData, NextUpResolution, NextUpReleaseState, findNextUpEpisodeFromMetaSeed(), resolveNextUpVideoFromMeta(), CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS, isNextUpEpisodeUnaired(), resolveTmdbIdForNextUp(), resolveNextUpReleaseState(), recalculateCachedReleaseBadge(), +3
+- `HomeViewModelNextUp.kt`: shouldUseAsCompletedSeed(), CompletedEpisodeSeed, shouldTreatAsActiveInProgressForNextUpSuppression(), isInProgressSupersededByNewerCompletion(), placeInOrder(), seedsInChosenOrder(), logNextUpDecision(), shouldTraceNextUpSeries(), choosePreferredNextUpSeed(), buildLightweightNextUpItems(), +3
+- `HomeViewModelNextUpEpisodes.kt`: NextUpTmdbData, NextUpResolution, NextUpReleaseState, findNextUpEpisodeFromMetaSeed(), CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS, isNextUpEpisodeUnaired(), resolveNextUpVideoFromMeta(), resolveTmdbIdForNextUp(), resolveNextUpReleaseState(), recalculateCachedReleaseBadge(), +3
 - `HomeViewModelYouTubeContinueWatching.kt`: observeYouTubeContinueWatching()
 - `HomeVpnChip.kt`: rememberVpnActive(), rememberVpnConfigured(), HomeVpnChip(), HomeVpnBadge()
 - `HomeWatchQueueRow.kt`: watchQueueRow(), observeWatchQueueRow()
@@ -1050,6 +1061,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerControlsOverlay.kt`: OverVideoShadow, PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
+- `PlayerErrorBack.kt`: playerEpisodeChangedInPlace(), playerErrorBackOpensCurrentEpisodeStreams()
 - `PlayerFilmForPhone.kt`: PlayerFilmForPhone, chooseFromPhone()
 - `PlayerHeldSpeed.kt`: HELD_SPEED, startHeldSpeed(), endHeldSpeed(), fillScreen()
 - `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
@@ -1259,7 +1271,7 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamScreenPlayback.kt`: rememberPlayedPlugin(), onInternalPlayerLaunching(), isExternalPlayerActive(), isExternalPlayerAutoLaunch(), isAutoNextContinuationAborted(), consumeAbortedAutoNextContinuation(), dismissExternalAutoNextOverlay(), onHostStopped(), prefetchTopUsenet(), stopExternalPlayerTracking(), +7
 - `StreamScreenResolve.kt`: resolveStreamForPlayback(), resolveForPlayback(), resolveAutoPlayStreamForPlayback(), prepareServerStream(), resolveYouTubeStreamForPlayback(), onPlaybackErrorShown(), preparePlayback(), preparePlaybackForStream()
 - `StreamScreenSections.kt`: LeftContentSection(), RightStreamSection()
-- `StreamScreenSourceChips.kt`: shouldAttemptEmbeddedMetaStreamLookup(), updateSourceChipsForFetchStart(), updateSourceChipsForEmbedded(), mergeSourceChipStatuses(), noteOnDemandOnly(), markRemainingSourceChipsAsError(), scheduleErrorChipRemoval(), getEmbeddedStreamsFromMeta(), loadMissingMetaDetailsIfNeeded(), extractRuntimeMinutes()
+- `StreamScreenSourceChips.kt`: shouldAttemptEmbeddedMetaStreamLookup(), updateSourceChipsForFetchStart(), mergeSourceChipStatuses(), noteOnDemandOnly(), markRemainingSourceChipsAsError(), scheduleErrorChipRemoval(), getEmbeddedStreamsFromMeta(), loadMissingMetaDetailsIfNeeded(), extractRuntimeMinutes()
 
 ## tv/ui/theme
 
@@ -1541,14 +1553,23 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ThemeUploadServerTest.kt`: ThemeUploadServerTest
 
+## app/src/test/java/com/nuvio/tv/core/streams
+
+- `EmbeddedStreamsTest.kt`: EmbeddedStreamsTest
+
 ## app/src/test/java/com/nuvio/tv/core/sync
 
+- `AddonsNewToAccountTest.kt`: AddonsNewToAccountTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
 
 ## app/src/test/java/com/nuvio/tv/core/tmdb
 
 - `EpisodeOrderBuilderTest.kt`: EpisodeOrderBuilderTest
 - `TvdbToTmdbTest.kt`: TvdbToTmdbTest
+
+## app/src/test/java/com/nuvio/tv/core/tracking
+
+- `TrackingSourceNuvioSyncPullTest.kt`: TrackingSourceNuvioSyncPullTest
 
 ## app/src/test/java/com/nuvio/tv/core/tvlink
 
@@ -1579,6 +1600,14 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/data/mediaserver
 
 - `ServerExternalPlaybackTest.kt`: ServerExternalPlaybackTest
+
+## app/src/test/java/com/nuvio/tv/data/repository
+
+- `SkipIntroRetryTest.kt`: SkipIntroRetryTest
+
+## app/src/test/java/com/nuvio/tv/data/trailer
+
+- `TrailerStreamEndTest.kt`: TrailerStreamEndTest
 
 ## app/src/test/java/com/nuvio/tv/domain/model
 
@@ -1843,6 +1872,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/settings/sharing
 
+- `SharedListsTest.kt`: SharedListsTest
 - `SharingTransactionsTest.kt`: SharingTransactionsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/components
@@ -1853,6 +1883,7 @@ shared helpers: `docs/HELPERS.md`.
 - `FocusFromStartTest.kt`: FocusFromStartTest
 - `FocusScrollingTextLinesTest.kt`: FocusScrollingTextLinesTest
 - `InstalledAppMenuTest.kt`: InstalledAppMenuTest
+- `LaunchAnimationGpuTest.kt`: LaunchAnimationGpuTest
 - `NuvioButtonsTest.kt`: NuvioButtonsTest
 - `NuvioMenuRowTest.kt`: NuvioMenuRowTest
 - `NuvioPartsTest.kt`: NuvioPartsTest
@@ -1970,6 +2001,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `PlayerWatchQueueTest.kt`: PlayerWatchQueueTest
+- `PlaylistAnsweredByFileTest.kt`: PlaylistAnsweredByFileTest
 - `QuickFailoverTest.kt`: QuickFailoverTest
 - `RememberedSpeedTest.kt`: RememberedSpeedTest
 - `SavedAudioTrackFormatTest.kt`: SavedAudioTrackFormatTest
@@ -1979,6 +2011,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
 - `StandbyReleaseTest.kt`: StandbyReleaseTest
 - `SteadyPlaybackCounterTest.kt`: SteadyPlaybackCounterTest
+- `SubtitleChoiceAcrossRebuildTest.kt`: SubtitleChoiceAcrossRebuildTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
 
@@ -2899,7 +2932,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/sync
 
-- `AddonSyncService.kt`: AddonSyncService
+- `AddonSyncService.kt`: addonsNewToAccount(), AddonSyncService
 - `CollectionSyncService.kt`: CollectionSyncService
 - `HomeCatalogSettingsSyncService.kt`: SyncCatalogItem, SyncHomeCatalogPayload, mergeHomeCatalogSettingsJson(), HomeCatalogSettingsSyncService
 - `HomeCatalogSyncSupport.kt`: LocalHomeCatalogSettingsState, homeCatalogKey(), homeCollectionKey(), withLocalServerKeys(), isLocalOnlyHomeKey(), homeLegacyDisabledCatalogKey(), hasLegacyHomeCatalogDisabledKeyFormat(), isHomeCatalogDisabled(), buildHomeCatalogSyncPayload()
@@ -3067,7 +3100,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TrackPreferenceDataStore.kt`: TrackPreferenceDataStore, PersistedTrackPreference, toTrackPreference()
 - `TrailerSettingsDataStore.kt`: TrailerSettingsDataStore, TrailerSettings
 - `TraktAuthDataStore.kt`: normalizeTraktTokenLifetimeSeconds(), TraktAuthState, TraktAuthDataStore
-- `TraktLibraryStorage.kt`: TraktLibraryDiskSnapshot, CachedTraktListTab, CachedTraktLibraryEntry, TraktLibraryStorage, AndroidTraktLibraryStorage
+- `TraktLibraryStorage.kt`: TraktLibraryDiskSnapshot, TraktLibraryMarkers, CachedTraktListTab, CachedTraktLibraryEntry, TraktLibraryStorage, AndroidTraktLibraryStorage
 - `TraktSettingsDataStore.kt`: WatchProgressSource, MoreLikeThisSourcePreference, TraktSettingsDataStore
 - `WatchProgressBuckets.kt`: WATCH_PROGRESS_METADATA_FEATURE, WATCH_PROGRESS_RECENT_FEATURE, WATCH_PROGRESS_ARCHIVE_FEATURE, WATCH_PROGRESS_STORAGE_VERSION, WATCH_PROGRESS_RECENT_LIMIT, watchProgressEntriesKey, watchProgressStorageVersionKey, WatchProgressBuckets, splitWatchProgressEntries(), mergeWatchProgressBuckets()
 - `WatchProgressPreferences.kt`: WatchProgressPreferences
@@ -3196,7 +3229,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbApi.kt`: TmdbApi, TmdbTvSearchResponse, TmdbTvSearchResult, TmdbMovieNamesResponse, TmdbTvNamesResponse, TmdbTranslationsResponse, TmdbTranslation, TmdbTranslationData, TmdbAlternativeTitlesResponse, TmdbAlternativeTitle, +57
 - `TorboxApi.kt`: TorboxApi
 - `TrailerApi.kt`: TrailerApi, TrailerResponse
-- `TraktApi.kt`: TraktApi
+- `TraktApi.kt`: TRAKT_AUTH_URL, TraktApi
 - `UniqueContributionsApi.kt`: UniqueContributionsApi
 
 ## tv/data/remote/dto
@@ -3265,7 +3298,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SupportersRepository.kt`: SupporterMember, SupportersRepository
 - `SyncRepositoryImpl.kt`: SyncRepositoryImpl
 - `TrackingAddonConsentController.kt`: PendingTrackingAddonInstall, TrackingAddonConsentController
-- `TraktAuthService.kt`: TraktTokenPollResult, TraktAuthService
+- `TraktAuthService.kt`: TraktTokenPollResult, traktSignInEnded(), TraktAuthService
 - `TraktCommentsService.kt`: TraktCommentsType, ResolvedCommentsTarget, TraktCommentsPage, TraktCommentsService, filterDisplayableComments(), containsInlineSpoilers(), stripInlineSpoilerMarkup(), toTraktPathId(), toBestCommentsPathId()
 - `TraktEpisodeMapping.kt`: EpisodeMappingEntry, parseEpisodeAiredAtMs(), remapEpisodeByTitleOrIndex(), reverseRemapEpisodeByTitleOrIndex(), hasSameSeasonStructure(), hasSameSeasonNumbers()
 - `TraktEpisodeMappingService.kt`: TraktEpisodeResolution, AddonEpisodeResolution, TraktEpisodeMappingService
@@ -3308,7 +3341,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SimklRefreshPolicy.kt`: SIMKL_AUTOMATIC_REFRESH_INTERVAL_MINUTES, SIMKL_AUTOMATIC_REFRESH_INTERVAL_MS, shouldRunSimklRefresh()
 - `SimklRelatedService.kt`: SimklRelatedService, simklFanartUrl(), simklPosterLandscapeUrl()
 - `SimklRewatchConsentRepository.kt`: RewatchQuestion, SimklRewatchConsentRepository
-- `SimklRewatchMode.kt`: SimklRewatchMode, SIMKL_REWATCH_MIN_PROGRESS_PERCENT, SIMKL_WATCHED_THRESHOLD_MIN_PERCENT, SIMKL_WATCHED_THRESHOLD_MAX_PERCENT, SimklWatchedThresholdRange, coerceSimklWatchedThresholdPercent(), resolvedSimklCompletionPercent(), SIMKL_REWATCH_MIN_GAP_MS, SIMKL_REWATCH_SESSION_READ_DELAYS_MS, SIMKL_REWATCH_RECHECK_DELAYS_MS, +17
+- `SimklRewatchMode.kt`: SimklRewatchMode, SIMKL_REWATCH_MIN_PROGRESS_PERCENT, SIMKL_WATCHED_THRESHOLD_MIN_PERCENT, SIMKL_WATCHED_THRESHOLD_MAX_PERCENT, SimklWatchedThresholdRange, coerceSimklWatchedThresholdPercent(), resolvedSimklCompletionPercent(), SIMKL_REWATCH_MIN_GAP_MS, SIMKL_REWATCH_SESSION_READ_DELAYS_MS, SIMKL_REWATCH_RECHECK_DELAYS_MS, +19
 - `SimklRewatchRuns.kt`: deriveSimklRewatchRuns(), SimklRewatchItems, SimklRewatchRead, RewatchedEpisode, catalogueRewatchedEpisodes(), runningRewatchSessions(), mergeRewatchSessions(), rewatchedEpisodesOf(), rewatchedCatalogueEpisodesOf(), runningRewatchSessionsOf(), +10
 - `SimklRewatchWriter.kt`: SimklRewatchWriter, RewatchSessionReadResult, readRewatchSessionsUntilSettled()
 - `SimklScrobbleReconciliation.kt`: SimklIndexedSnapshotUpdate, applyScrobbleResult(), applyScrobbleResultWithIndex(), indexOfMatchingEntryLinear(), priorWatchForScrobble(), priorWatchForPlayback(), priorWatchForMark(), matchesTarget(), matchesTargetWithIds()
@@ -4169,7 +4202,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RewatchRunEpisodeSelection.kt`: RewatchPlayAction, playActionFor(), nextEpisodeAfterRun()
 - `SeriesWatchedBadgeSync.kt`: SeriesWatchedBadge, SeriesWatchedBadgeSync
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
-- `TrailerSection.kt`: TrailerSection()
+- `TrailerSection.kt`: localizedTrailerType(), TrailerSection()
 
 ## tv/ui/screens/home
 
@@ -4193,7 +4226,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeViewModel.kt`: HomeViewModel
 - `HomeViewModelCatalogPipeline.kt`: OpeningCatalogLoad, observeCollectionsPipeline(), observeLiveRowsPipeline(), loadHomeCatalogOrderPreferencePipeline(), loadFollowAddonsOrderPipeline(), loadDisabledHomeCatalogPreferencePipeline(), loadCustomCatalogTitlesPipeline(), observeTmdbSettingsPipeline(), observeInstalledAddonsPipeline(), loadAllCatalogsPipeline(), +8
 - `HomeViewModelCatalogUtils.kt`: catalogKey(), buildHomeCatalogLoadSignature(), registerCatalogLoadJob(), cancelInFlightCatalogLoads(), hasAnyCatalogRows(), hasRenderableCatalogRows(), isCatalogOrderEmpty(), hasCatalogOrderEntries(), readCatalogRow(), replaceCatalogRow(), +21
-- `HomeViewModelContinueWatching.kt`: CW_MAX_RECENT_PROGRESS_ITEMS, CW_MAX_NEXT_UP_LOOKUPS, CW_MAX_NEXT_UP_CONCURRENCY, CW_MAX_ENRICHMENT_CONCURRENCY, CW_PROGRESS_DEBOUNCE_MS, ProgressSnapshot, ContinueWatchingSettingsSnapshot, CwDebugSession, deduplicateInProgress(), shouldTreatAsInProgressForContinueWatching(), +5
+- `HomeViewModelContinueWatching.kt`: CW_MAX_RECENT_PROGRESS_ITEMS, CW_MAX_NEXT_UP_LOOKUPS, CW_MAX_NEXT_UP_CONCURRENCY, CW_MAX_ENRICHMENT_CONCURRENCY, CW_PROGRESS_DEBOUNCE_MS, ProgressSnapshot, ContinueWatchingSettingsSnapshot, CwDebugSession, deduplicateInProgress(), shouldTreatAsInProgressForContinueWatching(), +6
 - `HomeViewModelLibraryActions.kt`: observeLibraryState(), refreshPosterLibraryStatus(), togglePosterLibrary(), openPosterListPicker(), togglePosterListPickerMembership(), savePosterListPickerMembership(), confirmPosterListPickerRemoval(), cancelPosterListPickerRemoval(), dismissPosterListPicker(), togglePosterMovieWatched(), +1
 - `HomeViewModelLiveTv.kt`
 - `HomeViewModelMdbListBatchPrefetch.kt`: onFocusedRowChangedForMdbBatch(), onCatalogRowItemsChanged(), batchFetchRatingsForRowAndNext(), batchFetchRatingsForItems()
@@ -4254,7 +4287,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GainAudioProcessor.kt`: GainAudioProcessor
 - `HardwareVideoDecoderSelector.kt`: hardwareFirstVideoDecoders(), requiresRealSurfaceForInitialCodec(), HardwareVideoStartupGate, HardwareFirstVideoRenderer, observeStartupVideoCodecFactory(), isSoftwareDecoder(), hasSoftwareDecoderName(), isSoftwareVideoDecoderName(), softwareOnlyDecoderNames
 - `HlsParameterSetInit.kt`: HlsParameterSetInit
-- `HlsParameterSetInitDataSource.kt`: HlsParameterSetInitDataSource, resultWithin()
+- `HlsParameterSetInitDataSource.kt`: HlsParameterSetInitDataSource, resultWithin(), startsPlaylist(), videoFileMimeType()
 - `LastPlaybackDiagnostics.kt`: LastPlaybackDiagnostics
 - `LivePlaybackUiPolicy.kt`: LivePlaybackUiPolicy, LivePlaybackWatchClock
 - `LoadingOverlay.kt`: LoadingOverlay()
@@ -4325,7 +4358,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerMetadata.kt`: fetchMetaDetails(), initializeCloudPlaybackSequence(), applyMetaDetails(), resolveDescription(), updateEpisodeDescription(), recomputeNextEpisode(), clearNextEpisodeAndCancelPostPlay(), applyRecomputedNextEpisode(), resetPostPlayOverlayState(), evaluatePostPlayOverlayVisibility(), +4
 - `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), releaseInStandby(), isAppBackgroundStop(), takesOverFromLast(), resumeForLifecycle(), markMpvTracksStale(), +17
 - `PlayerRuntimeControllerMpvEvents.kt`: MpvEndFile, parseMpvEndFile(), isStaleMpvEndFile(), mpvErrorCodeForFileError(), MpvEventRelay, registerMpvEventRelay(), unregisterMpvEventRelay(), onMpvEvent(), onMpvLogLine(), handleMpvPlaybackError(), +13
-- `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +28
+- `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +29
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
 - `PlayerRuntimeControllerPlaybackEvents.kt`: WATCH_PROGRESS_SAVE_INTERVAL_MS, skipActiveInterval(), skipInterval(), resetPostPlayStateAfterPlaybackEnded(), shouldResetPostPlayStateAfterPlaybackEnded(), shouldTreatAsNaturalPlaybackCompletion(), isShortPlaceholderDuration(), skipYouTubeSponsorSegment(), captureOnDemandPlaybackMemorySnapshot(), capturePlaybackMemorySnapshot(), +8
 - `PlayerRuntimeControllerRemote.kt`: setRemotePaused(), cancelRemoteNativeGesture()
@@ -4471,7 +4504,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/profile
 
 - `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, AdminPinPurpose, ProfilePinEntryStage, ProfileSelectionScreen()
-- `ProfileSelectionViewModel.kt`: CreateProfileResult, ProfileSelectionViewModel
+- `ProfileSelectionViewModel.kt`: ProfileUpdateResult, CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()
 
 ## tv/ui/screens/search

@@ -221,8 +221,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                     // A cancelled read ends this cycle. Swallowed, a cycle cancelled by a profile
                     // switch went on to publish its rows and claim the seeds for its profile.
                     val storedNoNextUp = readOrDefault(emptyMap()) { cwEnrichmentCache.getNoNextUpSeeds(pipelineProfileId) }
-                    cwNoNextUpSeeds.clear()
-                    cwNoNextUpSeeds.putAll(storedNoNextUp)
+                    cwNoNextUpSeeds.value = storedNoNextUp
                     cwNoNextUpSeedsProfileId = pipelineProfileId
                 }
                 // Build enrichment lookup from cached snapshots (replaces old CwEnrichmentEntry)

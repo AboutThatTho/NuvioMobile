@@ -1427,7 +1427,8 @@ internal fun MetaDetailsContent(
                             selectedTabFocusRequester = selectedSeasonFocusRequester,
                             upFocusRequester = heroPlayFocusRequester,
                             downFocusRequester = seasonDownFocusRequester,
-                            isFocusEnabled = pendingRestoreType != RestoreTarget.EPISODE,
+                            isFocusEnabled = pendingRestoreType != RestoreTarget.EPISODE &&
+                                !awaitingEntryEpisodeFocus && !returnEpisodeRowPending,
                             posterStyle = seasonPosterStyle
                         )
                     }
@@ -2054,7 +2055,7 @@ internal fun MetaDetailsContent(
         if (isSharedTrailerOverlayVisible) {
             SharedTrailerOverlay(
                 title = selectedSharedTrailer?.name?.takeIf { it.isNotBlank() }
-                    ?: selectedSharedTrailer?.type?.takeIf { it.isNotBlank() }
+                    ?: localizedTrailerType(selectedSharedTrailer?.type, stringResource(R.string.detail_tab_trailer))
                     ?: stringResource(R.string.detail_tab_trailer),
                 trailerUrl = sharedTrailerUrl,
                 trailerAudioUrl = sharedTrailerAudioUrl,

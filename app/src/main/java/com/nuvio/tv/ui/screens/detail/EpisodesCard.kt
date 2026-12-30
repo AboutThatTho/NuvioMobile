@@ -93,6 +93,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
 
+private val episodeRuntimeLabels = java.util.concurrent.ConcurrentHashMap<Pair<Locale, Int>, String>()
+private val episodeDateFormatters = java.util.concurrent.ConcurrentHashMap<Locale, java.time.format.DateTimeFormatter>()
+
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 internal fun EpisodeCard(
@@ -737,13 +740,17 @@ internal fun rememberEpisodeCardMetrics(posterCardCornerRadiusDp: Int = 12): Epi
 }
 
 private fun formatEpisodeRuntime(runtimeMinutes: Int): String {
-    return formatRuntimeMinutes(runtimeMinutes).orEmpty()
+    return episodeRuntimeLabels.getOrPut(Locale.getDefault() to runtimeMinutes) {
+        formatRuntimeMinutes(runtimeMinutes).orEmpty()
+    }
 }
 
 private fun formatEpisodeCardDate(isoDate: String): String {
-    val locale = Locale.getDefault()
-    val bestPattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy")
-    val formatter = java.time.format.DateTimeFormatter.ofPattern(bestPattern, locale)
+    val formatter = episodeDateFormatters.getOrPut(Locale.getDefault()) {
+        val locale = Locale.getDefault()
+        val bestPattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy")
+        java.time.format.DateTimeFormatter.ofPattern(bestPattern, locale)
+    }
     val localDate = parseEpisodeReleaseLocalDate(isoDate) ?: return ""
     // Episodes not out yet say when they air (instead of looking like they're missing).
     if (localDate.isAfter(java.time.LocalDate.now())) return "Airs " + formatter.format(localDate)

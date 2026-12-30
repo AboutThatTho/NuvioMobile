@@ -139,30 +139,23 @@ fun SeasonTabs(
     }
     val lazyListState = rememberLazyListState(initialFirstVisibleItemIndex = initialSeasonIndex)
 
-    var lastAppliedSeason by remember { mutableStateOf(selectedSeason) }
-    var lastFocusedSeason by remember { mutableStateOf(selectedSeason) }
-    val seasonFocusRequesters = remember { mutableMapOf<Int, FocusRequester>() }
-    if (lastAppliedSeason != selectedSeason) {
-        lastAppliedSeason = selectedSeason
-        lastFocusedSeason = selectedSeason
-    }
-
     var pendingSeason by remember { mutableStateOf<Int?>(null) }
     var seasonRowHasFocus by remember { mutableStateOf(false) }
     var lastHorizontalKeyRepeatTime by remember { mutableStateOf(0L) }
     val currentOnSeasonSelected by rememberUpdatedState(onSeasonSelected)
+    val currentFocusEnabled by rememberUpdatedState(isFocusEnabled)
     val currentOnSeasonLongPress by rememberUpdatedState(onSeasonLongPress)
     val onTabClick: (Int) -> Unit = remember { { season -> currentOnSeasonSelected(season) } }
     val onTabLongPress: (Int) -> Unit = remember { { season -> currentOnSeasonLongPress(season) } }
     val onTabFocused: (Int, Boolean) -> Unit = remember {
         { season, isSelected ->
-            lastFocusedSeason = season
-            if (!isSelected) {
-                pendingSeason = season
-            } else if (pendingSeason != null) {
-                pendingSeason = null
+            if (currentFocusEnabled) {
+                pendingSeason = if (isSelected) null else season
             }
         }
+    }
+    LaunchedEffect(isFocusEnabled) {
+        if (!isFocusEnabled) pendingSeason = null
     }
     LaunchedEffect(pendingSeason) {
         val target = pendingSeason ?: return@LaunchedEffect
@@ -176,13 +169,6 @@ fun SeasonTabs(
         val selectedIndex = sortedSeasons.indexOf(selectedSeason)
         if (seasonRowHasFocus || selectedIndex < 0) return@LaunchedEffect
         lazyListState.requestScrollToItem(selectedIndex)
-    }
-
-    val restorerRequester = remember(lastFocusedSeason, selectedSeason, selectedTabFocusRequester) {
-        when {
-            lastFocusedSeason == selectedSeason -> selectedTabFocusRequester
-            else -> seasonFocusRequesters.getOrPut(lastFocusedSeason) { FocusRequester() }
-        }
     }
 
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
@@ -223,11 +209,13 @@ fun SeasonTabs(
                     }
                     false
                 }
-                .focusRestorer {
-                    if (pendingSeason != null) {
-                        FocusRequester.Cancel
-                    } else {
-                        restorerRequester
+                .focusProperties {
+                    onEnter = {
+                        if (pendingSeason != null) {
+                            cancelFocusChange()
+                        } else {
+                            selectedTabFocusRequester.requestFocus()
+                        }
                     }
                 }
                 .focusGroup(),
@@ -240,7 +228,7 @@ fun SeasonTabs(
                 val seasonFocusRequester = if (isSelected) {
                     selectedTabFocusRequester
                 } else {
-                    remember(season) { seasonFocusRequesters.getOrPut(season) { FocusRequester() } }
+                    remember(season) { FocusRequester() }
                 }
                 SeasonTab(
                     season = season,
@@ -253,7 +241,7 @@ fun SeasonTabs(
                     posterUrl = posterStyle?.posters?.get(season),
                     focusRequester = seasonFocusRequester,
                     upFocusRequester = upFocusRequester,
-                    downFocusRequester = downFocusRequester,
+                    downFocusRequester = downFocusRequester.takeIf { isSelected },
                     onClick = onTabClick,
                     onLongPress = onTabLongPress,
                     onFocused = onTabFocused
