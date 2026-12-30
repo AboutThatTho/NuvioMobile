@@ -6,6 +6,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -26,10 +28,10 @@ class ShortsMoreMenuTest {
     private fun text(id: Int) = RuntimeEnvironment.getApplication().getString(id)
     private fun row(id: Int) = compose.onNodeWithText(text(id))
 
-    private fun open(download: Boolean) = compose.setContent {
+    private fun open(download: Boolean, info: YtVideoInfo? = null) = compose.setContent {
         NuvioTheme {
             ShortsMoreMenu(
-                title = "Little Blep Cat", downloaded = false, info = null, channelHidden = false, speed = 1.75f,
+                title = "Little Blep Cat", downloaded = false, info = info, channelHidden = false, speed = 1.75f,
                 onSpeed = { picked += "speed" }, onDownload = if (download) ({ picked += "download" }) else null,
                 onPlaylists = { picked += "playlists" }, onDislike = {}, onDescription = { picked += "description" }, onHideChannel = {}, onDismiss = {},
             )
@@ -45,7 +47,7 @@ class ShortsMoreMenuTest {
     }
 
     @Test fun `Description is in the menu, and opening the channel is not`() {
-        open(download = false)
+        open(download = false, info = mockk(relaxed = true) { every { channelId } returns "me" })
         row(R.string.nutube_open_channel).assertDoesNotExist()
         row(R.string.iptv_bar_description).assertIsDisplayed().performClick()
         assertEquals(listOf("description"), picked)

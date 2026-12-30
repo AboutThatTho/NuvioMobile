@@ -45,6 +45,9 @@ private fun Person(state: CastDetailUiState) {
 
 /** A person's page: a long name, facts, a life story and more films than fit. */
 class PersonOnEveryScreenTest : EveryScreen("person") {
+    /** Highlighting All, Movies or Series deals the posters out anew, so the walk doesn't know them again. */
+    override fun skip(control: String) = control.startsWith("Title ") || control.startsWith(LONG_NAME)
+
     @Composable override fun Page() = Person(CastDetailUiState.Success(PERSON))
 }
 
