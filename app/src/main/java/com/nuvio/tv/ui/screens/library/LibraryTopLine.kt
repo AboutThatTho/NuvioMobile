@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -134,7 +135,7 @@ private fun LibraryTitle(
                 selected = false, onClick = press, modifier = place.focusRequester(focusRequester),
                 contentPadding = PaddingValues(horizontal = LibraryTitleRoom), restColor = Color.Transparent
             ) {
-                Text(here.label, style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(here.label, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, modifier = Modifier.padding(start = NuvioTheme.spacing.xs))
             }
         }
