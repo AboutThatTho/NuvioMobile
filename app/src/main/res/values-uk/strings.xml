@@ -3097,7 +3097,6 @@
     <string name="library_status_on_hold">"Відкладено"</string>
     <string name="library_status_completed">"Завершено"</string>
     <string name="library_status_dropped">"Покинуто"</string>
-    <string name="library_empty_title">"Немає елементів"</string>
     <string name="library_empty_local_hint">"Змініть фільтри або зберігайте вподобане, щоб бачити його тут"</string>
     <string name="library_empty_trakt_hint">"Змініть фільтри або натисніть + у деталях, щоб додати в списки"</string>
     <string name="library_empty_simkl_hint">"Змініть фільтри або натисніть + у деталях, щоб додати в статус Simkl"</string>

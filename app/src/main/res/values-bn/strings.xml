@@ -3052,7 +3052,6 @@
         <item quantity="one">"%dটি পর্ব"</item>
         <item quantity="other">"%dটি পর্ব"</item>
     </plurals>
-    <string name="library_empty_title">"দেখানোর মতো কোনো আইটেম নেই"</string>
     <string name="library_empty_local_hint">"এখানে দেখতে ফিল্টার বদলান বা প্রিয়গুলো সেভ করা শুরু করুন"</string>
     <string name="library_empty_trakt_hint">"ফিল্টার বদলান বা বিস্তারিত পেজে + দিয়ে ওয়াচলিস্ট বা তালিকায় আইটেম যোগ করুন"</string>
     <string name="library_empty_simkl_hint">"ফিল্টার বদলান বা বিস্তারিত পেজে + দিয়ে কোনো Simkl স্ট্যাটাসে আইটেম যোগ করুন"</string>

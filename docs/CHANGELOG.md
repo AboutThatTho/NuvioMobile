@@ -121,9 +121,9 @@ Everything since 1.3.0-beta.3.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
 - Music's account button shows its icon, and the Now Playing button a music note, until their pictures have loaded.
-- Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Up Next and Info are taller and five lines of lyrics fit again.
+- Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Queue and Info are taller and five lines of lyrics fit again.
 - Now Playing on a TV and a tablet held sideways: the lyrics' source is small text right under the last line. OK on it goes to the next source, and the lyrics fade from one to the other.
-- Now Playing on a TV and a tablet held sideways: all the buttons are together on the left, starting with play, and the Lyrics, Up Next and Info tabs and the lyrics are lined up with the top and bottom of the cover.
+- Now Playing on a TV and a tablet held sideways: all the buttons are together on the left, starting with play, and the Lyrics, Queue and Info tabs and the lyrics are lined up with the top and bottom of the cover.
 - Music: songs can no longer be pinned, in Now Playing or in a song's menu. Songs you had pinned stay in Your Music until you take them off with hold OK. Albums, artists, playlists and radio stations can still be pinned.
 - Music: round buttons no longer stretch when they're highlighted. Each keeps its size and shows a small label under it, like on a movie's page.
 - Liked Songs and History on a TV: Down from the buttons goes to the first song, and Up from it goes to the sort menu, now a button at the end of the line over the songs.
@@ -133,7 +133,7 @@ Everything since 1.3.0-beta.3.
 - Music on a TV: Show All in search results can be reached with the remote, and an album, artist or playlist opens with its whole top showing.
 - The full screen button in Now Playing opens a Clean View: just the cover, the song, its lyrics and the seek bar. OK pauses, Back leaves.
 - Now Playing's Info shows the artist, the album and more releases at once, with nothing cut off.
-- Songs in Up Next and everything in Info are highlighted in frosted white with a faint outline in your theme's color, like the tabs above them.
+- Songs in the queue and everything in Info are highlighted in frosted white with a faint outline in your theme's color, like the tabs above them.
 - Closing a menu in Now Playing keeps the highlight on the button that opened it, and Right stops at the end of the buttons instead of jumping up to Info.
 - Library on a TV has a new look: one line at the top has the list's name (press it for your other lists, Cloud and Servers), Filters, Sort and the rest in a "…" menu, and the highlighted title's details (rating, year, length, genres and story) stand beside the posters.
 - Library: changing the list, the sort order or a filter gathers the posters into a pile and deals the new ones out like cards. Performance Mode leaves this out.
@@ -439,6 +439,19 @@ Everything since 1.3.0-beta.3.
 - Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
 - Add or Make a Theme has a new look on the TV: your theme is shown on a small Home screen with artwork, cards, buttons and a menu, with its colors under it, instead of blank boxes.
 - The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
+- Now Playing in Music: Up Next is now called Queue. On a TV, holding OK on a song in it takes the song out straight away.
+- Now Playing in Music: Add Songs under the queue shows songs like the one that plays, with a search over them, in the same place. OK adds a song, OK again takes it out.
+- Now Playing in Music: a song without lyrics opens on its queue, and the Clean View button's icon is faint, as there is nothing to show in it.
+- Now Playing in Music: the play button no longer flickers between play and pause while you move along the seek bar.
+- Now Playing in Music: the Radio button, which plays songs like this one, is now called Mix.
+- Now Playing in Music: the settings close around the settings button, without the other buttons beside them.
+- Library on a TV: the list's name at the top is smaller, and an empty Downloads page looks and reads like an empty Library.
+- Live TV: the Favorites group's star has the same color as the other groups' icons.
+- nuTube on a TV: a channel's picture in Subscriptions is in the middle of its highlight, and videos stand closer together.
+- nuTube: a video played from a playlist shows the rest of that playlist in the row under the buttons.
+- Shorts: OK on the channel's name opens the channel, and the "…" menu has the description.
+- Shorts on a phone: the channel's name is close under the title, and the play bar is just over the buttons instead of against the channel's name.
+- Phone: the card about a TV nearby has its buttons in line with its text.
 - While you make a theme on your phone or computer, the TV shows every change as you pick it. Nothing is kept until you press Add to Nuvio.
 - Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
 - nuTube's name has its stylized "nu" on the Search page too: in the filters, in the search box, above its results and in its settings.

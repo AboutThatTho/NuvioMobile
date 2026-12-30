@@ -110,10 +110,10 @@ internal object ShortsMotion {
 }
 
 /** What the remote is on. VIDEO: the Short itself (nothing highlighted). */
-internal enum class ShortsSpot { VIDEO, SUBSCRIBE, LIKE, COMMENTS, DOWNLOAD, MORE }
+internal enum class ShortsSpot { VIDEO, CHANNEL, SUBSCRIBE, LIKE, COMMENTS, DOWNLOAD, MORE }
 
 /** The panel open over the Short. */
-private enum class ShortsSheet { NONE, COMMENTS, MORE, DOWNLOAD, PLAYLISTS, SPEED }
+private enum class ShortsSheet { NONE, COMMENTS, MORE, DOWNLOAD, PLAYLISTS, SPEED, DESCRIPTION }
 
 /**
  * One player for a whole run of Shorts, plus Media3's preload manager, which starts loading the next Short (and keeps
@@ -366,9 +366,16 @@ internal fun ShortsPlayer(
         details.clearMessage()
     }
 
+    fun openChannel() {
+        val about = info.info ?: return
+        feed.openChannel(about.channelId ?: return, about.author)
+        onClose()
+    }
+
     fun press(at: ShortsSpot) {
         when (at) {
             ShortsSpot.VIDEO -> togglePlay()
+            ShortsSpot.CHANNEL -> openChannel()
             ShortsSpot.SUBSCRIBE -> details.toggleSubscribe()
             ShortsSpot.LIKE -> details.toggleLike()
             ShortsSpot.COMMENTS -> sheet = ShortsSheet.COMMENTS
@@ -403,12 +410,14 @@ internal fun ShortsPlayer(
             KeyEvent.KEYCODE_DPAD_UP -> {
                 if (fresh) when (spot) {
                     ShortsSpot.LIKE, ShortsSpot.COMMENTS, ShortsSpot.DOWNLOAD, ShortsSpot.MORE -> { spot = ShortsSpot.SUBSCRIBE }
+                    ShortsSpot.SUBSCRIBE -> if (info.info?.channelId != null) spot = ShortsSpot.CHANNEL else advance(previous = true)
                     else -> advance(previous = true)
                 }
                 return true
             }
             KeyEvent.KEYCODE_DPAD_DOWN -> {
                 if (fresh) when (spot) {
+                    ShortsSpot.CHANNEL -> { spot = ShortsSpot.SUBSCRIBE }
                     ShortsSpot.SUBSCRIBE -> { spot = ShortsSpot.LIKE }
                     else -> advance(previous = false)
                 }
@@ -426,7 +435,7 @@ internal fun ShortsPlayer(
             }
             KeyEvent.KEYCODE_DPAD_LEFT -> {
                 if (fresh) spot = when (spot) {
-                    ShortsSpot.SUBSCRIBE, ShortsSpot.LIKE -> ShortsSpot.VIDEO
+                    ShortsSpot.CHANNEL, ShortsSpot.SUBSCRIBE, ShortsSpot.LIKE -> ShortsSpot.VIDEO
                     ShortsSpot.COMMENTS -> ShortsSpot.LIKE
                     ShortsSpot.DOWNLOAD -> ShortsSpot.COMMENTS
                     ShortsSpot.MORE -> ShortsSpot.DOWNLOAD
@@ -531,9 +540,7 @@ internal fun ShortsPlayer(
                     Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(0.4f)
                         .background(Brush.verticalGradient(0f to Color.Transparent, 0.6f to NuTubeColors.Shade.copy(alpha = 0.5f), 1f to NuTubeColors.Shade))
                 )
-                Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(3.dp).background(Color.White.copy(alpha = 0.25f))) {
-                    Box(Modifier.fillMaxHeight().fillMaxWidth(progress).background(Color.White))
-                }
+                if (!upright) ShortsProgress({ progress }, Modifier.align(Alignment.BottomStart))
             }
 
             // Upright they are over the picture: a shade under them, so they can be read on a bright one.
@@ -549,8 +556,6 @@ internal fun ShortsPlayer(
 
             // Title, channel, Subscribe and the buttons, beside the Short (lower half, like YouTube).
             val about = info.info
-            // Upright the buttons are one row under the Short, or over the bottom of one that fills the screen.
-            val buttonsRoom = maxOf(if (fromTop) maxHeight - frameHeight else 0.dp, SHORTS_BUTTONS_ROOM)
             // The details slide in the way the Short came: from below for Down, from above for Up.
             val slide = Modifier.graphicsLayer {
                 val shift = enter.value * 60.dp.toPx()
@@ -561,10 +566,10 @@ internal fun ShortsPlayer(
             Column(
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = infoStart, bottom = if (upright) buttonsRoom + 8.dp else maxHeight * 0.08f)
+                    .padding(start = infoStart, bottom = if (upright) SHORTS_BUTTONS_ROOM + 13.dp else maxHeight * 0.08f)
                     .width(infoWidth)
                     .then(slide),
-                verticalArrangement = Arrangement.spacedBy(if (upright) 14.dp else 18.dp)
+                verticalArrangement = Arrangement.spacedBy(if (upright) NuvioTheme.spacing.xxs else 18.dp) // Upright the channel belongs to the title, not to the line under it
             ) {
                 LiveText(
                     about?.title?.takeIf { it.isNotBlank() } ?: video.title,
@@ -573,16 +578,10 @@ internal fun ShortsPlayer(
                 val facts = listOfNotNull(about?.viewCount, about?.publishedDate).joinToString("  •  ")
                 if (!upright && facts.isNotBlank()) LiveText(facts, size = MaterialTheme.typography.bodyMedium.fontSize, color = Mui.Text.copy(alpha = 0.7f), maxLines = 1)
                 val channel = about?.author?.takeIf { it.isNotBlank() }
-                if (channel != null) Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (about?.authorImage != null) {
-                        AsyncImage(
-                            model = about?.authorImage, contentDescription = null, contentScale = ContentScale.Crop,
-                            modifier = Modifier.size(if (upright) 34.dp else 44.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f))
-                        )
-                        Spacer(Modifier.width(10.dp))
-                    }
-                    LiveText(channel, size = if (upright) 15.sp else MaterialTheme.typography.titleLarge.fontSize, weight = FontWeight.SemiBold, color = Mui.Text)
-                }
+                if (channel != null) ShortsChannel(
+                    channel, about?.authorImage, focused = spot == ShortsSpot.CHANNEL, upright = upright,
+                    onOpen = if (about?.channelId != null) ({ press(ShortsSpot.CHANNEL) }) else null
+                )
                 if (!upright) {
                     ShortsSubscribe(info.info, spot, ::press)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { buttons() }
@@ -592,13 +591,16 @@ internal fun ShortsPlayer(
                 }
             }
             if (upright) Row(
-                Modifier.align(Alignment.BottomStart).fillMaxWidth().height(buttonsRoom).then(slide)
+                Modifier.align(Alignment.BottomStart).fillMaxWidth().height(SHORTS_BUTTONS_ROOM).then(slide)
                     .horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically
             ) {
                 ShortsSubscribe(info.info, spot, ::press)
                 buttons()
             }
+
+            // An upright phone has it just over the buttons, clear of the channel's name.
+            if (upright) ShortsProgress({ progress }, Modifier.align(Alignment.BottomStart).padding(bottom = SHORTS_PROGRESS_UP))
 
             // The remote's one spot while no panel is open.
             Box(
@@ -633,10 +635,11 @@ internal fun ShortsPlayer(
                     onDownload = if (upright) ({ sheet = ShortsSheet.DOWNLOAD }) else null,
                     onPlaylists = { sheet = ShortsSheet.PLAYLISTS },
                     onDislike = { sheet = ShortsSheet.NONE; details.toggleDislike() },
-                    onChannel = { id, name -> feed.openChannel(id, name); onClose() },
+                    onDescription = { sheet = ShortsSheet.DESCRIPTION },
                     onHideChannel = { sheet = ShortsSheet.NONE; details.toggleHideChannel() },
                     onDismiss = { sheet = ShortsSheet.NONE },
                 )
+                ShortsSheet.DESCRIPTION -> NuTubeDescriptionSheet(info, onClose = { sheet = ShortsSheet.NONE }, onSeekTo = { player.seekTo(it) })
                 ShortsSheet.SPEED -> SpeedSelectionDialog(
                     currentSpeed = player.playbackParameters.speed,
                     onSpeedSelected = {

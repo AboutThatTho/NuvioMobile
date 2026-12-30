@@ -126,7 +126,7 @@
     <string name="music_p2_popular">Popüler</string>
     <string name="music_p2_preparing">Hazırlanıyor…</string>
     <string name="music_p2_previous">Önceki</string>
-    <string name="music_p2_radio">Radyo</string>
+    <string name="music_p2_mix">Mix</string>
     <string name="music_p2_refresh_youtube_music">Yenile YouTube Music</string>
     <string name="music_p2_refreshing">Yenileniyor…</string>
     <string name="music_p2_repeat">Tekrarla</string>
@@ -159,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">Bu sayfada herhangi bir parça listelenmedi.</string>
     <string name="music_p2_tracks_you_play_will_appear">Çaldığınız parçalar burada görünecek.</string>
     <string name="music_p2_transfer_to_a_computer">Bir bilgisayara aktarma</string>
-    <string name="music_p2_up_next">Sıradaki</string>
     <string name="music_p2_upload">Yükle</string>
     <string name="music_p2_upload_local_music">Yerel müzik yükle</string>
     <string name="music_p2_uploads_local_tracks_to_a">Yerel parçaları kendi Drive klasörünüzdeki “Nuvio Music” klasörüne yükler.</string>

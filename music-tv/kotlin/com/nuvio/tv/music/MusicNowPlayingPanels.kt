@@ -21,7 +21,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,7 +32,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -47,94 +50,122 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 
-/** What plays after this song. OK jumps to it. */
+/**
+ * What plays after this song. OK jumps to one. On a TV, holding OK takes it out of the queue, and Add Songs stays under
+ * the list ([onAdd]).
+ */
 @Composable
 internal fun QueuePanel(
     state: MusicPlayerStore.State,
     /** Where Down goes from the last song. */
-    below: FocusRequester
+    below: FocusRequester,
+    addFocus: FocusRequester? = null,
+    onAdd: (() -> Unit)? = null
 ) {
-    if (state.upNext.isEmpty()) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopStart) {
+    val tv = !rememberIsPhoneDevice()
+    val songs = state.upNext
+    // A song keeps its row, and the highlight, when one before it goes.
+    val keys = remember(songs) { songKeys(songs) }
+    val focus = remember { mutableMapOf<String, FocusRequester>() }
+    // The hold that removed a song goes on over the next one, which it must not press.
+    var holding by remember { mutableStateOf(false) }
+
+    fun remove(at: Int) {
+        holding = true
+        val next = keys.getOrNull(at + 1) ?: keys.getOrNull(at - 1)
+        if (next == null || focus[next]?.tryRequestFocus() != true) addFocus?.tryRequestFocus()
+        MusicPlayer.removeFromQueue(state.index + 1 + at)
+    }
+
+    Column(
+        Modifier.fillMaxSize().onPreviewKeyEvent { event ->
+            val swallow = holding && (event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter)
+            if (swallow && (event.type == KeyEventType.KeyUp || event.nativeKeyEvent.repeatCount == 0)) holding = false
+            swallow && (event.type == KeyEventType.KeyUp || event.nativeKeyEvent.repeatCount > 0)
+        }
+    ) {
+        if (songs.isEmpty()) Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.TopStart) {
             Text(
-                text = if (state.repeatMode == RepeatMode.ALL) {
-                    stringResource(R.string.music_p2_the_queue_starts_over_when)
-                } else {
-                    stringResource(R.string.music_p2_this_is_the_last_track)
-                },
+                text = stringResource(if (state.repeatMode == RepeatMode.ALL) R.string.music_p2_the_queue_starts_over_when else R.string.music_p2_this_is_the_last_track),
                 color = MusicPalette.textMuted,
                 fontSize = MusicType.Small
             )
+        } else {
+            val listState = rememberLazyListState()
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxWidth().weight(1f).then(if (rememberIsMobileView()) Modifier.listEdgeFade(listState) else Modifier.listTopFade(listState)),
+                contentPadding = PaddingValues(bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                itemsIndexed(items = songs, key = { index, _ -> keys[index] }) { index, item ->
+                    var menu by remember { mutableStateOf(false) }
+                    val play = { MusicPlayer.jumpTo(state.index + 1 + index) }
+                    if (menu) MusicSongMenu(item, onPlay = play, onClose = { menu = false })
+                    QueueSongRow(
+                        song = item,
+                        modifier = Modifier.focusRequester(focus.getOrPut(keys[index]) { FocusRequester() }),
+                        number = index + 1,
+                        onDown = if (index == songs.lastIndex && onAdd == null) ({ below.tryRequestFocus() }) else null,
+                        onHold = { if (tv) remove(index) else menu = true },
+                        onClick = play
+                    )
+                }
+            }
         }
-        return
-    }
-    val listState = rememberLazyListState()
-    LazyColumn(
-        state = listState,
-        modifier = Modifier.fillMaxSize().then(if (rememberIsMobileView()) Modifier.listEdgeFade(listState) else Modifier.listTopFade(listState)),
-        contentPadding = PaddingValues(bottom = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        itemsIndexed(
-            items = state.upNext,
-            key = { index, item -> "${item.videoId}#$index" }
-        ) { index, item ->
-            UpNextRow(
-                song = item,
-                index = index,
-                onDown = if (index == state.upNext.lastIndex) {
-                    { below.tryRequestFocus() }
-                } else {
-                    null
-                },
-                onClick = { MusicPlayer.jumpTo(state.index + 1 + index) }
+        if (onAdd != null) GlassButtons {
+            MusicButton(
+                stringResource(R.string.tv_link_add_songs), onAdd,
+                Modifier.fillMaxWidth().padding(top = 8.dp).then(if (addFocus != null) Modifier.focusRequester(addFocus) else Modifier),
+                icon = Icons.Default.Add, lift = false
             )
         }
     }
 }
 
+/** A key for each song that stays its own when others come and go, also for one that is in the list twice. */
+internal fun songKeys(songs: List<Song>): List<String> {
+    val seen = mutableMapOf<String, Int>()
+    return songs.map { song -> "${song.videoId}#${seen.merge(song.videoId, 1, Int::plus)}" }
+}
+
+/** A song beside the cover: in the queue with its place in it ([number]), and among the songs to add with what OK does ([trailing]). */
 @Composable
-private fun UpNextRow(
-    song: com.music.bitchord.data.model.Song,
-    index: Int,
+internal fun QueueSongRow(
+    song: Song,
     modifier: Modifier = Modifier,
+    number: Int? = null,
     onDown: (() -> Boolean)? = null,
+    onHold: (() -> Unit)? = null,
+    trailing: (@Composable (ink: Color) -> Unit)? = null,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
-    // Hold OK: the song's menu (Play, Download…).
-    var menu by remember { mutableStateOf(false) }
-    val holdScope = androidx.compose.runtime.rememberCoroutineScope()
+    val holdScope = rememberCoroutineScope()
     val hold = remember { MusicHold() }
     val ink = musicInk(focused)
-    if (menu) MusicSongMenu(song, onPlay = onClick, onClose = { menu = false })
     Row(
         modifier
             .fillMaxWidth()
             .height(58.dp)
             .onFocusChanged { focused = it.isFocused }
-            .onPreviewKeyEvent { e -> hold.onKey(e, holdScope) { menu = true } }
-            .mobileHold { menu = true }
+            .then(if (onHold == null) Modifier else Modifier.onPreviewKeyEvent { e -> hold.onKey(e, holdScope, onHold) }.mobileHold(onHold))
             .musicFrosted(focused)
             .onPreviewKeyEvent { event ->
-                if (event.type == KeyEventType.KeyDown &&
-                    event.key == Key.DirectionDown &&
-                    onDown != null
-                ) {
-                    if (onDown.invoke()) true else false
-                } else false
+                event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && onDown != null && onDown()
             }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = (index + 1).toString(),
+        if (number != null) Text(
+            text = number.toString(),
             color = ink.copy(alpha = 0.6f),
             fontSize = MusicType.Small,
             modifier = Modifier.width(18.dp)
@@ -166,5 +197,6 @@ private fun UpNextRow(
         song.durationText?.let {
             Text(text = it, color = ink.copy(alpha = 0.6f), fontSize = MusicType.Small)
         }
+        trailing?.invoke(ink)
     }
 }

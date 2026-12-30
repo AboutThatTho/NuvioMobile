@@ -33,7 +33,6 @@
     <string name="music_p2_shuffle">"Перемішати"</string>
     <string name="music_p2_stop">"Стоп"</string>
     <string name="music_p2_this_device">"Цей пристрій"</string>
-    <string name="music_p2_up_next">"Далі"</string>
     <string name="music_p2_waiting_for_approval">"Очікування підтвердження…"</string>
     <string name="music_p2_downloading_pct">"Завантаження · %1$d%%"</string>
     <string name="music_p2_connected_as">"Підключено як %1$s"</string>
@@ -187,7 +186,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Під’єднайте USB з аудіофайлами та натисніть «Сканувати»."</string>
     <string name="music_p2_preparing">"Підготовка…"</string>
     <string name="music_p2_previous">"Попередній"</string>
-    <string name="music_p2_radio">"Радіо"</string>
+    <string name="music_p2_mix">Мікс</string>
     <string name="music_p2_refresh_youtube_music">"Оновити YouTube Music"</string>
     <string name="music_p2_refreshing">"Оновлення..."</string>
     <string name="music_p2_repeat_all">"Повторювати все"</string>

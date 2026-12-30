@@ -31,7 +31,6 @@
     <string name="music_p2_retry_download">"Thử tải lại"</string>
     <string name="music_p2_stop">"Dừng"</string>
     <string name="music_p2_this_device">"Thiết bị này"</string>
-    <string name="music_p2_up_next">"Tập tiếp theo"</string>
     <string name="music_p2_waiting_for_approval">"Đang chờ phê duyệt…"</string>
     <string name="music_p2_downloading_pct">"Đang tải · %1$d%%"</string>
     <string name="music_p2_connected_as">"Đã kết nối với %1$s"</string>
@@ -186,7 +185,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Cắm ổ USB có tệp âm thanh rồi nhấn Quét."</string>
     <string name="music_p2_preparing">"Đang chuẩn bị…"</string>
     <string name="music_p2_previous">"Trước"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_mix">Mix</string>
     <string name="music_p2_refresh_youtube_music">"Làm mới YouTube Music"</string>
     <string name="music_p2_refreshing">"Đang làm mới..."</string>
     <string name="music_p2_repeat_all">"Lặp lại tất cả"</string>

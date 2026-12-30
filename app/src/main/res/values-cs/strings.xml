@@ -3137,7 +3137,6 @@
     <string name="library_status_on_hold">"Pozastaveno"</string>
     <string name="library_status_completed">"Dokončeno"</string>
     <string name="library_status_dropped">"Opuštěno"</string>
-    <string name="library_empty_title">"Žádné položky k zobrazení"</string>
     <string name="library_empty_local_hint">"Změňte filtry nebo si začněte ukládat oblíbené a uvidíte je zde"</string>
     <string name="library_empty_trakt_hint">"Změňte filtry nebo pomocí + v detailech přidejte položky do watchlistu či seznamů"</string>
     <string name="library_empty_simkl_hint">"Změňte filtry nebo pomocí + v detailech přidejte položky do stavu Simkl"</string>

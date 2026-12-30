@@ -384,8 +384,9 @@ With **Keep Lists Open When Changing Channel** on, **OK** on a channel or game p
 | **Down** from the top bar | Goes to the first row of the page |
 | **Back** in a row | Like Home: first back to the row's first card, then the side menu, then Home. The top bar stays on screen while you scroll |
 | **OK** on ⚙ | Opens the settings panel (NuTube: includes Send debug report; Music: includes Integrations) |
-| Hold **OK** on a Music song anywhere (Home and Explore cards, search, albums, playlists, Library, Local, Now playing's Up next) | Its menu: **Play**, **Download** (or Cancel / Retry / Remove download), **Save songs to** |
+| Hold **OK** on a Music song anywhere (Home and Explore cards, search, albums, playlists, Library, Local) | Its menu: **Play**, **Download** (or Cancel / Retry / Remove download), **Save songs to** |
 | Hold **OK** on a Music album or playlist (Home, Explore, Search, Library) | Its menu: **Open**, **Download all** (Library also has **Play**). Artists have no menu |
+| Music **Queue** in Now Playing | **OK** on a song plays it, hold **OK** takes it out of the queue. **Add Songs** under the list shows similar songs and a search in the same place: **OK** adds a song, **OK** again takes it out, **Back** returns to the queue |
 | Music **Library** tab | Chips **Playlists · Songs · Albums · Artists** (OK again shows everything), then sort, grid/list and **+** new playlist. **Liked songs** and **History** open one song list (Play, Shuffle, Download all, Search, Sort, and All / YouTube Music / This TV / Downloaded); **Back** returns. **Downloaded** opens the Local tab |
 | Downloads page **Music** tab | Albums on the left; **OK** moves onto its songs. **OK** on a saved song plays the album from it, **OK** on a grey song downloads it, hold **OK**: the song's menu. **Left** goes back to the albums |
 | Music **Local** tab | **Downloaded** comes first: an album's downloaded songs sit under one album line (**OK** opens or closes it), songs on their own as rows. The highlighted album or song shows on the right with **Play**, **Move To** and **Remove download**. Music found on this TV and USB drives follows below |
@@ -430,10 +431,11 @@ Shorts (the Shorts tab, Shorts shelves, and any card YouTube marks as a Short) o
 | **Right** on the Short | Highlights Subscribe |
 | **Down** from Subscribe | The Like / Comments / Download / More row |
 | **Up** from the row | Back to Subscribe |
-| **Up** from Subscribe, **Down** from the row | Previous / next Short (the highlight stays) |
+| **Up** from Subscribe | The channel's name; **OK** opens the channel |
+| **Up** from the channel, **Down** from the row | Previous / next Short (the highlight stays) |
 | **Left / Right** on the row | Move between Like, Comments, Download and More |
 | **Left** from Subscribe or Like | Back to the Short |
-| **OK** on a button | Subscribe / unsubscribe, like / unlike, open the comments, Download (the sizes, or the quality set in Settings › Downloads), open More (save to playlist, dislike, playback speed, open channel, never show this channel) |
+| **OK** on a button | Subscribe / unsubscribe, like / unlike, open the comments, Download (the sizes, or the quality set in Settings › Downloads), open More (save to playlist, dislike, playback speed, description, never show this channel) |
 | **Info** or **Menu** | Opens More |
 | **Back** on a button | Back to the Short |
 | **Back** on the Short | Closes Shorts, back on the card you opened them from |

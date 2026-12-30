@@ -84,17 +84,19 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppBackgroundStore.kt`: AppBackgroundStore
 - `AppTileArt.kt`: AppTileArt
+- `AppTileLook.kt`: AppTileLook
 - `AppTileShape.kt`: AppTileShape, AppTileShapeStore, AppsRowSize, rememberAppsRowSize(), AppNameMode, AppNameModeStore, rememberAppNameMode(), rememberAppTileShape()
 - `AppsRowBackdropStore.kt`: AppsBackdropMode, AppsRowBackdropStore
 - `AppsRowOrientation.kt`: AppsRowOrientation, rememberAppsRowLandscape()
 - `AppsRowVisibility.kt`: AppsRowVisibility
-- `IconPackManager.kt`: IconPackInfo, IconPackEntry, IconPackData, IconPackManager
+- `IconPackManager.kt`: IconPackInfo, IconPackData, PackPicture, PackNames, IconPackManager
 - `InstalledApps.kt`: MenuApp, InstalledApp, AppTileImages, InstalledAppsRepository, IconChoice, AppOrder, AppHidden, AppLabels
 - `InstalledAppsCatalog.kt`: INSTALLED_APPS_CATALOG_KEY
 - `InstalledAppsRefresh.kt`: INSTALLED_APPS_REFRESH_WINDOW_MS, refreshSafely()
 - `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppIconChooser
 - `MainColour.kt`: mainColour()
 - `MenuIcons.kt`: MenuIcon, MenuIcons
+- `OwnPackDownload.kt`: OwnPackDownload
 - `RecentApps.kt`: RecentApps
 
 ## tv/core/audio
@@ -831,7 +833,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/components
 
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
-- `AppIconChoiceDialog.kt`: AppIconChoiceDialog()
+- `AppIconChoiceDialog.kt`: AppIconChoiceDialog(), ownPackDownloadText()
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
 - `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `ButtonNames.kt`: ButtonName(), ButtonNames, LocalButtonNames, showsName(), ButtonNameLine()
@@ -1321,7 +1323,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, SkinParts, NuvioSkin, SkinFont, SkinPaletteSpec, SkinPanelSpec, SkinNavSpec, SkinPagesSpec, +2
 - `SeeThrough.kt`: faded(), solidCardColor
 - `SkinReadable.kt`: contrast(), asSurface(), readable(), ReadableOn
-- `SkinTone.kt`: SkinTone, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), seenHue(), isGrey()
+- `SkinTone.kt`: SkinTone, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), seenHue(), pastelOf(), isGrey()
 - `ThemeFile.kt`: UserTheme, ReadTheme, ThemeFile, ToneWords
 
 ## tv/ui/util
@@ -1340,7 +1342,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeAlertFeed.kt`: NuTubeAlertFeed
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeBarPages.kt`: NuTubeBarPages()
-- `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), rememberNuTubeHomeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
+- `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_LINE_GAP, CARD_EDGE, rememberNuTubeCardWidth(), rememberNuTubeHomeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
 - `NuTubeChannelPage.kt`: NuTubeChannel, wideBanner(), loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader(), toggleChannelPin()
 - `NuTubeChannelPictures.kt`: NuTubeChannelPictures
 - `NuTubeChannelTabs.kt`: nameRes(), allTabs, onChannelTab(), selectChannelTab()
@@ -1363,7 +1365,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePhoneFeed.kt`: PhoneEntry, PhoneFeed, phoneFeed()
 - `NuTubePinnedLine.kt`: NuTubePinnedLine()
 - `NuTubePins.kt`: NuTubePinnedChannels, NuTubeHiddenRows, menuHideRow()
-- `NuTubePlayerRow.kt`: NuTubePlayerRowSource, LocalNuTubePlayerRow, playerRowVideos(), NuTubePlayerRow()
+- `NuTubePlayerRow.kt`: NuTubePlayerRowSource, LocalNuTubePlayerRow, playerRowVideos(), playerRowFor(), NuTubePlayerRow()
 - `NuTubePullRefresh.kt`: pullRefresh(), samePage()
 - `NuTubeQueue.kt`: NuTubeQueue, rememberNuTubeQueue(), withQueue(), rememberWithQueue(), NuTubeQueueTitle(), KeepQueueFocus(), ShowNewQueue(), NuTubeQueueRows(), NuTubeQueueMenu(), nuTubeHoldOk()
 - `NuTubeQuickActions.kt`: QuickLikes, quickLike(), quickSave(), NuTubeFeedComments()
@@ -1393,7 +1395,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeWindowPicture.kt`: PictureStep, FIRST_LEAD_MS, MOST_LEAD_MS, nextLead(), pictureStep(), NuTubeWindowPicture()
 - `NuTubeYours.kt`: YtYours, isYou, isFiltered, openYours(), youRows(), checkBell(), bellHasNew()
 - `RefusedLinksPolicy.kt`: RefusedLinksPolicy
-- `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsButton()
+- `ShortsMore.kt`: SHORTS_BUTTONS_ROOM, SHORTS_PROGRESS_UP, ShortsSubscribe(), ShortsButtons(), ShortsMoreMenu(), ShortsChannel(), ShortsProgress(), ShortsButton()
 - `ShortsPlayer.kt`: ShortsMotion, ShortsSpot, ShortsPlayer()
 - `TvLinkPlaylistHook.kt`: TvLinkPlaylistHook(), restOfPlaylist(), toWaiting(), toItem()
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
@@ -1465,6 +1467,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/apps
 
+- `AppTileLookTest.kt`: AppTileLookTest
 - `AppTileShapeTest.kt`: AppTileShapeTest
 - `HiddenAppsTest.kt`: HiddenAppsTest
 - `IconChoiceTest.kt`: IconChoiceTest
@@ -1950,6 +1953,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioSettingsDropTest.kt`: NuvioSettingsDropTest
 - `NuvioTileTest.kt`: NuvioTileTest
 - `OpenLinkTest.kt`: OpenLinkTest
+- `OwnIconPackMenusTest.kt`: OwnIconPackMenusTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
 - `WatchQueuePagesTest.kt`: WatchQueuePagesTest
@@ -2180,6 +2184,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubePhoneExtrasTest.kt`: NuTubePhoneExtrasTest
 - `NuTubePhoneFeedTest.kt`: NuTubePhoneFeedTest
+- `NuTubePlayerRowTest.kt`: NuTubePlayerRowTest
 - `NuTubePlaylistTest.kt`: NuTubePlaylistTest
 - `NuTubeQueueRowTest.kt`: NuTubeQueueRowTest
 - `NuTubeQueueTest.kt`: NuTubeQueueTest
@@ -2198,6 +2203,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeVideoScreenTest.kt`: NuTubeVideoScreenTest
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `ShortsMoreMenuTest.kt`: ShortsMoreMenuTest
+- `ShortsProgressPlaceTest.kt`: ShortsProgressPlaceTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
 - `YouTubeAccountRecoverTest.kt`: YouTubeAccountRecoverTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
@@ -2394,6 +2400,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GeminiKeyStore.kt`: GeminiKeyStore
 - `InAppMusic.kt`: InAppMusic
 - `LockScreenButtons.kt`: LockScreenButtons, forSession(), connectLockScreen()
+- `MusicAddSongs.kt`: MusicAddSongs()
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
 - `MusicArtistSongs.kt`: releaseYear(), releasesOf(), latestRelease(), popularShown(), ArtistPopular(), ARTIST_ROW_INSET, ARTIST_COLUMN_GAP, RELEASE_WIDTH, ArtistPageRow
 - `MusicBackdrop.kt`: MusicBackdrop
@@ -2430,7 +2437,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNoteTile.kt`: MusicNoteTile
 - `MusicNowPlayingControls.kt`: playingFrom(), SongDownload, rememberSongDownload(), ShuffleButton(), RepeatButton(), NowPlayingProgress()
 - `MusicNowPlayingInfo.kt`: NowInfoPanel()
-- `MusicNowPlayingPanels.kt`: QueuePanel()
+- `MusicNowPlayingPanels.kt`: QueuePanel(), songKeys(), QueueSongRow()
 - `MusicNowPlayingUpright.kt`: NowPlayingUpright(), MusicMiniPlayer()
 - `MusicPagePlaces.kt`: MusicPagePlaces, rememberMusicPagePlaces(), musicPageEdges(), stayInRow(), MusicHeaderScroll()
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()

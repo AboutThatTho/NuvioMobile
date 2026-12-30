@@ -2050,7 +2050,6 @@
     <string name="library_status_dropped">Gestopt</string>
     <string name="library_syncing_library">Bibliotheek synchroniseren\u2026</string>
     <string name="library_type_all">Alles</string>
-    <string name="library_empty_title">Geen items om weer te geven</string>
     <string name="library_empty_local_hint">Wijzig je filters of sla je favorieten op om ze hier te zien</string>
     <string name="library_empty_trakt_hint">Wijzig je filters of gebruik + bij de details om items aan je kijklijst of lijsten toe te voegen</string>
     <string name="library_empty_simkl_hint">Wijzig je filters of gebruik + bij de details om items een Simkl-status te geven</string>

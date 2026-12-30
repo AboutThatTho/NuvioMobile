@@ -58,6 +58,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -119,7 +120,7 @@ import kotlinx.coroutines.withContext
 
 internal enum class NowPlayingTab(@androidx.annotation.StringRes val labelRes: Int) {
     LYRICS(R.string.music_p2_lyrics),
-    QUEUE(R.string.music_p2_up_next),
+    QUEUE(R.string.iptv_od_queue),
     INFO(R.string.music_p2_info)
 }
 
@@ -158,6 +159,7 @@ internal fun MusicNowPlayingScreen(
     val stationFocus = remember { FocusRequester() }
     val cleanFocus = remember { FocusRequester() }
     val cleanButton = remember { FocusRequester() }
+    val addFocus = remember { FocusRequester() } // The queue's Add Songs
     val canOpenArtist = station == null && song?.artist?.isNotBlank() == true
     // Account/home rows don't always carry the album; the watch queue entry does.
     var albumInfo by remember(song?.videoId) { mutableStateOf<Pair<String?, String?>?>(null) }
@@ -178,7 +180,12 @@ internal fun MusicNowPlayingScreen(
     val windowInfo = LocalWindowInfo.current
     val (tint, onArt) = rememberArtTint(song?.thumbnailUrl)
     val colors = tint?.let { lerp(it, MusicPalette.background, 0.6f) to it } ?: musicAuroraColors()
-    var nowTab by remember { mutableStateOf(NowPlayingTab.LYRICS) }
+    val noLyrics = station == null && lyricsState is MusicLyricsViewModel.State.Unavailable
+    // The tab picked for this song; until then its lyrics, or the queue when it has none.
+    var pickedTab by remember { mutableStateOf<NowPlayingTab?>(null) }
+    val nowTab = pickedTab ?: if (noLyrics) NowPlayingTab.QUEUE else NowPlayingTab.LYRICS
+    // Songs are being added to the queue: the next song doesn't take that away.
+    var adding by remember { mutableStateOf(false) }
 
     DisposableEffect(Unit) {
         MusicPlayer.setFastProgress(true)
@@ -190,7 +197,7 @@ internal fun MusicNowPlayingScreen(
         // The next song's lyrics take the way to another source away: the remote goes back to Play.
         val leaveSource = onLyricsSource
         if (onPhone) panels.lyricsExpanded = false
-        nowTab = NowPlayingTab.LYRICS
+        if (!adding) pickedTab = null
         lyricsViewModel.load(song.takeIf { station == null })
         if (station == null) MusicPlayer.prepareVideoForCurrentTrack()
         if (leaveSource) focusSoon(playFocus)
@@ -211,9 +218,19 @@ internal fun MusicNowPlayingScreen(
     val clean = panels.lyricsExpanded && station == null && !onPhone
     var wasClean by remember { mutableStateOf(false) }
     LaunchedEffect(clean) {
-        if (clean) focusSoon(cleanFocus) else if (wasClean) focusSoon(cleanButton)
+        if (clean) focusSoon(cleanFocus) else if (wasClean) focusSoon(if (noLyrics) playFocus else cleanButton)
         wasClean = clean
     }
+
+    // Its lyrics turn out not to exist while the clean view's button was highlighted: that one goes grey.
+    LaunchedEffect(noLyrics) {
+        if (!noLyrics) return@LaunchedEffect
+        repeat(3) { withFrameNanos { } }
+        if (!hasFocus && windowInfo.isWindowFocused) focusSoon(playFocus)
+    }
+    // Back from adding songs, to the button that opened it.
+    var toAdd by remember { mutableStateOf(false) }
+    LaunchedEffect(toAdd) { if (toAdd) { focusSoon(addFocus); toAdd = false } }
 
     val like: () -> Unit = { if (station != null) RadioSongLike.toggleOnAir(context, station) else song?.let(MusicLikes::toggle) }
     val openVideo: (() -> Unit)? = state.videoSong?.takeIf { state.videoAvailable && song?.localUri == null }?.let { video ->
@@ -223,7 +240,11 @@ internal fun MusicNowPlayingScreen(
         }
     }
 
-    // The top right buttons, drawn again in the quick settings panel, which closes round them.
+    // The settings button, drawn again in the quick settings panel, which closes round it.
+    val settingsButton: @Composable () -> Unit = {
+        MusicNuvioSize { GlassButtons { MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_screen_title), onOpenSettings) } }
+    }
+    var settingsAt by remember { mutableStateOf(Rect.Zero) }
     val topButtons: @Composable (Modifier) -> Unit = { cleanShape ->
         MusicNuvioSize { GlassButtons { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             download?.let { MusicRoundButton(it.icon, it.label, it.onClick, active = it.active, progress = it.progress) }
@@ -231,18 +252,14 @@ internal fun MusicNowPlayingScreen(
                 icon = Icons.Default.Fullscreen,
                 label = stringResource(R.string.music_clean_view),
                 modifier = cleanShape,
+                enabled = !noLyrics,
                 onClick = { panels.lyricsExpanded = true }
             )
-            MusicRoundButton(
-                icon = Icons.Default.Settings,
-                label = stringResource(R.string.music_settings_screen_title),
-                onClick = onOpenSettings
-            )
+            Box(Modifier.onGloballyPositioned { settingsAt = Rect(it.positionOnScreen(), it.size.toSize()) }) { settingsButton() }
         } } }
     }
-    var topButtonsAt by remember { mutableStateOf(Rect.Zero) }
     var phoneButton by remember { mutableStateOf<(@Composable () -> Unit)?>(null) } // An upright phone has one button there.
-    settings?.invoke(MenuBar(topButtonsAt, phoneButton.takeIf { onPhone } ?: { topButtons(Modifier) }))
+    settings?.invoke(MenuBar(settingsAt, phoneButton.takeIf { onPhone } ?: settingsButton))
 
     var artEnds by remember { mutableFloatStateOf(0f) }
     val artwork: @Composable (Modifier) -> Unit = { width ->
@@ -329,7 +346,7 @@ internal fun MusicNowPlayingScreen(
         if (song?.localUri == null) {
             MusicPlayerButton(
                 icon = Icons.Outlined.Radio,
-                label = stringResource(R.string.music_p2_radio),
+                label = stringResource(R.string.music_p2_mix),
                 onClick = { song?.let { MusicPlayer.startRadio(it) } }
             )
         }
@@ -363,7 +380,7 @@ internal fun MusicNowPlayingScreen(
         if (onPhone) NowPlayingUpright(
             state = state, lyrics = lyricsState, onTryAnotherLyrics = lyricsViewModel::tryAnotherSource, panels = panels, station = station,
             album = albumName, liked = isLiked, download = download, playFocus = playFocus, onArt = onArt,
-            onLike = like, onClose = onClose, onOpenVideo = openVideo, onOpenSettings = onOpenSettings, onSettingsAt = { button, at -> phoneButton = button; topButtonsAt = at },
+            onLike = like, onClose = onClose, onOpenVideo = openVideo, onOpenSettings = onOpenSettings, onSettingsAt = { button, at -> phoneButton = button; settingsAt = at },
             onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null,
             onOpenAlbum = if (albumId != null && song?.localUri == null) ({ song?.let { onOpenAlbum(it.copy(albumId = albumId, albumName = albumName)) } }) else null,
             info = {
@@ -396,7 +413,7 @@ internal fun MusicNowPlayingScreen(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f).padding(end = 8.dp)
                 )
-                Box(Modifier.onGloballyPositioned { topButtonsAt = Rect(it.positionOnScreen(), it.size.toSize()) }) { topButtons(Modifier.focusRequester(cleanButton)) }
+                topButtons(Modifier.focusRequester(cleanButton))
             }
 
             Spacer(Modifier.height(10.dp))
@@ -408,7 +425,7 @@ internal fun MusicNowPlayingScreen(
                 name = name,
                 details = { width ->
                     // Up from the seek bar (the buttons, with a radio station) goes to the lyrics' source, or to what the tab shows.
-                    val up = { stationFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
+                    val up = { stationFocus.tryRequestFocus() || addFocus.tryRequestFocus() || sourceFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
                     Column(width.stayInRow()) {
                         NowPlayingProgress(
                             state, live = station != null, beside = true,
@@ -451,7 +468,7 @@ internal fun MusicNowPlayingScreen(
                                 NuvioTabRow {
                                     NowPlayingTab.entries.forEach { tab ->
                                         NuvioTab(
-                                            stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab },
+                                            stringResource(tab.labelRes), selected = nowTab == tab, onClick = { pickedTab = tab; adding = false },
                                             modifier = if (nowTab == tab) Modifier.focusRequester(tabFocus) else Modifier
                                         )
                                     }
@@ -490,7 +507,8 @@ internal fun MusicNowPlayingScreen(
                                         )
                                     }
                                 )
-                                NowPlayingTab.QUEUE -> QueuePanel(state, below = seekFocus)
+                                NowPlayingTab.QUEUE -> if (adding) MusicAddSongs(song, state.upNext) { adding = false; toAdd = true }
+                                    else QueuePanel(state, below = seekFocus, addFocus = addFocus, onAdd = { pickedTab = NowPlayingTab.QUEUE; adding = true })
                                 NowPlayingTab.INFO -> NowInfoPanel(
                                     song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum
                                 )
@@ -518,7 +536,7 @@ internal fun MusicNowPlayingScreen(
 
 /** Now Playing's buttons, as glass that takes on the song's colour ([LocalGlassButtons]). */
 @Composable
-private fun GlassButtons(content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassButtons provides true, content = content)
+internal fun GlassButtons(content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassButtons provides true, content = content)
 
 /**
  * The song's cover as frosted light behind its player, changing slowly from song to song: a tiny copy, blurred once per

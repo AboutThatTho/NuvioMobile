@@ -1921,7 +1921,6 @@
   <string name="library_status_dropped">Εγκαταλείφθηκαν</string>
   <string name="library_syncing_library">Συγχρονισμός βιβλιοθήκης…</string>
   <string name="library_type_all">Όλα</string>
-  <string name="library_empty_title">Δεν υπάρχουν στοιχεία για εμφάνιση</string>
   <string name="library_empty_local_hint">Αλλάξτε τα φίλτρα σας ή αρχίστε να αποθηκεύετε τα αγαπημένα σας για να τα βλέπετε εδώ</string>
   <string name="library_empty_trakt_hint">Αλλάξτε τα φίλτρα σας ή χρησιμοποιήστε το + στις λεπτομέρειες για να προσθέσετε στοιχεία στη λίστα παρακολούθησης ή σε λίστες</string>
   <string name="library_empty_simkl_hint">Αλλάξτε τα φίλτρα σας ή χρησιμοποιήστε το + στις λεπτομέρειες για να προσθέσετε στοιχεία σε κατάσταση Simkl</string>

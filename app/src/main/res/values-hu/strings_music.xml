@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"Véletlen lejátszás"</string>
     <string name="music_p2_stop">"Leállítás"</string>
     <string name="music_p2_this_device">"Ez az eszköz"</string>
-    <string name="music_p2_up_next">"Következő"</string>
     <string name="music_p2_waiting_for_approval">"Várakozás a jóváhagyásra..."</string>
     <string name="music_p2_downloading_pct">"Letöltés · %1$d%%"</string>
     <string name="music_p2_connected_as">"Csatlakoztatva %1$s néven"</string>
@@ -188,7 +187,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Csatlakoztass hangfájlokat tartalmazó USB-meghajtót, majd nyomd meg a Keresést."</string>
     <string name="music_p2_preparing">"Előkészítés…"</string>
     <string name="music_p2_previous">"Előző"</string>
-    <string name="music_p2_radio">"Rádió"</string>
+    <string name="music_p2_mix">Mix</string>
     <string name="music_p2_refresh_youtube_music">"YouTube Music frissítése"</string>
     <string name="music_p2_refreshing">"Frissítés..."</string>
     <string name="music_p2_repeat_all">"Összes ismétlése"</string>

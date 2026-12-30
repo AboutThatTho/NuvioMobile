@@ -27,7 +27,6 @@
     <string name="music_p2_retry_download">"Reintentar descarga"</string>
     <string name="music_p2_shuffle">"Aleatorio"</string>
     <string name="music_p2_stop">"Detener"</string>
-    <string name="music_p2_up_next">"A continuación"</string>
     <string name="music_p2_waiting_for_approval">"Esperando aprobación…"</string>
     <string name="music_p2_downloading_pct">"Descargando · %1$d%%"</string>
     <string name="music_p2_connected_as">"Conectado como %1$s"</string>
@@ -170,7 +169,7 @@
     <string name="music_p2_play_a_track_to_see">"Reproduce una pista para ver su letra."</string>
     <string name="music_p2_preparing">"Preparando…"</string>
     <string name="music_p2_previous">"Anterior"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_mix">Mix</string>
     <string name="music_p2_refresh_youtube_music">"Actualizar YouTube Music"</string>
     <string name="music_p2_refreshing">"Actualizando…"</string>
     <string name="music_p2_repeat">"Repetir"</string>

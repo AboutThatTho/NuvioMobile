@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"Ανακάτεμα"</string>
     <string name="music_p2_stop">"Διακοπή"</string>
     <string name="music_p2_this_device">"Αυτή η συσκευή"</string>
-    <string name="music_p2_up_next">"Επόμενο"</string>
     <string name="music_p2_waiting_for_approval">"Αναμονή έγκρισης…"</string>
     <string name="music_p2_downloading_pct">"Λήψη · %1$d%%"</string>
     <string name="music_p2_connected_as">"Συνδεδεμένος ως %1$s"</string>
@@ -188,7 +187,7 @@
     <string name="music_p2_popular">"Δημοφιλή"</string>
     <string name="music_p2_preparing">"Προετοιμασία…"</string>
     <string name="music_p2_previous">"Προηγούμενο"</string>
-    <string name="music_p2_radio">"Ραδιόφωνο"</string>
+    <string name="music_p2_mix">Μίξη</string>
     <string name="music_p2_refresh_youtube_music">"Ανανέωση YouTube Music"</string>
     <string name="music_p2_refreshing">"Ανανέωση..."</string>
     <string name="music_p2_repeat_all">"Επανάληψη όλων"</string>

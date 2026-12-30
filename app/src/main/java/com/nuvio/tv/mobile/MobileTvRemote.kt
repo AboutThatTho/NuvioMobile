@@ -250,19 +250,22 @@ internal fun TvFoundCard(name: String, onConnect: () -> Unit, onNotNow: () -> Un
         Modifier.fillMaxWidth().padding(NuvioTheme.spacing.md).skinPanel(RoundedCornerShape(NuvioTheme.radii.lg), kind = SkinPanelKind.IN_PAGE).padding(NuvioTheme.spacing.lg),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            Icon(Icons.Default.Tv, null, tint = NuvioTheme.colors.TextPrimary)
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Tv, null, Modifier.size(TV_FOUND_ICON), tint = NuvioTheme.colors.TextPrimary)
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.tv_link_found_title, name), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 4, overflow = TextOverflow.Ellipsis)
                 Text(stringResource(R.string.tv_link_found_text), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
             }
         }
-        FlowRow(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        // In line with the text.
+        FlowRow(Modifier.padding(start = TV_FOUND_ICON + NuvioTheme.spacing.md), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             NuvioActionButton(stringResource(R.string.home_problem_not_now), onNotNow)
             NuvioActionButton(stringResource(R.string.music_mx_connect), onConnect, primary = true)
         }
     }
 }
+
+private val TV_FOUND_ICON = 24.dp
 
 /**
  * The one place for the TV on every page, above the bottom bar: Connect while one is around, then what it plays.

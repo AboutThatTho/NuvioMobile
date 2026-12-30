@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Zapisywanie w %1$s</string>
     <string name="iptv_od_saving_to_free">Zapisywanie w %1$s · wolne: %2$s</string>
     <string name="iptv_od_choose_dl_folder">Wybierz folder pobierania</string>
-    <string name="iptv_od_no_downloads">Brak pobranych</string>
     <string name="iptv_od_no_downloads_folder">Wybierz folder pobierania, a potem pobieraj filmy i odcinki z On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Tu pojawią się filmy i odcinki pobrane z On Demand.</string>
     <string name="iptv_od_more_waiting">W kolejce: %1$d</string>

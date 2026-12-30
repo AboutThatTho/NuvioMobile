@@ -15,7 +15,7 @@ import com.nuvio.tv.livetv.ui.homeWideCardSize
 import dagger.hilt.android.EntryPointAccessors
 
 /** The card's room around its thumbnail and text, which the highlight fills. */
-internal val CARD_PADDING = 8.dp
+internal val CARD_PADDING = 6.dp
 
 /** Space a row or grid leaves around its cards, so the highlighted one can grow without being clipped. */
 internal val FOCUS_ROOM = 8.dp
@@ -23,8 +23,11 @@ internal val FOCUS_ROOM = 8.dp
 /** Where the highlighted card sits from the top of the feed: leaves its row title showing above it. */
 internal val ROW_TOP_INSET = 56.dp
 
-/** Space between two cards (their padding adds to it). */
-internal val CARD_GAP = 4.dp
+/** Space between two cards beside each other: only their padding. */
+internal val CARD_GAP = 0.dp
+
+/** Space between two lines of cards in a grid (their padding adds to it). */
+internal val CARD_LINE_GAP = 8.dp
 
 /** Where a card's thumbnail starts inside its row: row titles and the header line up with it. */
 internal val CARD_EDGE = FOCUS_ROOM + CARD_PADDING

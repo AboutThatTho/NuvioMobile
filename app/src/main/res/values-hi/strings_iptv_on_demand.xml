@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">%1$s में सहेजा जा रहा है</string>
     <string name="iptv_od_saving_to_free">%1$s में सहेजा जा रहा है · %2$s खाली</string>
     <string name="iptv_od_choose_dl_folder">डाउनलोड फ़ोल्डर चुनें</string>
-    <string name="iptv_od_no_downloads">अभी कोई डाउनलोड नहीं</string>
     <string name="iptv_od_no_downloads_folder">डाउनलोड फ़ोल्डर चुनें, फिर On Demand से फ़िल्में और एपिसोड डाउनलोड करें।</string>
     <string name="iptv_od_no_downloads_hint">On Demand से डाउनलोड की गई फ़िल्में और एपिसोड यहाँ दिखते हैं।</string>
     <string name="iptv_od_more_waiting">कतार में: %1$d</string>

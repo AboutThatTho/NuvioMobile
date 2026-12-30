@@ -2036,7 +2036,6 @@
     <string name="library_syncing_library">Kütüphane senkronize ediliyor\u2026</string>
     <string name="library_type_all">Tümü</string>
     <string name="library_empty_trakt_not_auth_title">Trakt bağlı değil</string>
-    <string name="library_empty_title">Görüntülenecek öğe yok</string>
     <string name="library_empty_local_hint">Filtrelerinizi değiştirin veya buradakileri görmek için favorilerinizi kaydetmeye başlayın</string>
     <string name="library_empty_trakt_hint">Filtrelerinizi değiştirin veya ayrıntılarda + kullanarak öğeleri izlenecekler listesine veya listelere ekleyin</string>
     <string name="library_empty_simkl_hint">Filtrelerinizi değiştirin veya ayrıntılarda + kullanarak öğeleri bir Simkl durumuna ekleyin</string>

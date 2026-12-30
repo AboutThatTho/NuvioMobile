@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Guardando en %1$s</string>
     <string name="iptv_od_saving_to_free">Guardando en %1$s · %2$s libres</string>
     <string name="iptv_od_choose_dl_folder">Elegir carpeta de descargas</string>
-    <string name="iptv_od_no_downloads">Aún no hay descargas</string>
     <string name="iptv_od_no_downloads_folder">Elige una carpeta de descargas y luego descarga películas y episodios desde On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Las películas y episodios que descargues desde On Demand aparecen aquí.</string>
     <string name="iptv_od_more_waiting">En cola: %1$d</string>

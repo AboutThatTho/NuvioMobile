@@ -3118,7 +3118,6 @@
     <string name="subtitle_style_text_color_hdr">Colore del testo (HDR)</string>
     <string name="subtitle_style_text_opacity_hdr">Opacità del testo (HDR)</string>
     <string name="subtitle_style_brightness_hdr">Luminosità (HDR)</string>
-    <string name="library_empty_title">Nessun elemento da mostrare</string>
     <string name="library_empty_local_hint">Cambia i filtri o inizia a salvare i tuoi preferiti per vederli qui</string>
     <string name="library_empty_trakt_hint">Cambia i filtri o usa il tasto + nei dettagli per aggiungere elementi alla lista da guardare o alle tue liste</string>
     <string name="library_empty_simkl_hint">Cambia i filtri o usa il tasto + nei dettagli per aggiungere elementi a uno stato Simkl</string>

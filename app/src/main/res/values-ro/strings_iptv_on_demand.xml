@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Se salvează în %1$s</string>
     <string name="iptv_od_saving_to_free">Se salvează în %1$s · %2$s liber</string>
     <string name="iptv_od_choose_dl_folder">Alege dosarul de descărcare</string>
-    <string name="iptv_od_no_downloads">Încă nicio descărcare</string>
     <string name="iptv_od_no_downloads_folder">Alege un dosar de descărcare, apoi descarcă filme și episoade din On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Filmele și episoadele descărcate din On Demand apar aici.</string>
     <string name="iptv_od_more_waiting">În coadă: %1$d</string>

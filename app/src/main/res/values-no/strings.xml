@@ -2317,7 +2317,6 @@
     <string name="library_status_completed">"Fullført"</string>
     <string name="library_status_dropped">"Droppet"</string>
     <string name="library_syncing_library">"Synkroniserer biblioteket\u2026"</string>
-    <string name="library_empty_title">"Ingenting å vise"</string>
     <string name="library_empty_local_hint">"Endre filtrene, eller lagre favoritter for å se dem her"</string>
     <string name="library_empty_trakt_hint">"Endre filtrene, eller bruk + i detaljer for å legge til i se senere-listen eller andre lister"</string>
     <string name="library_empty_simkl_hint">"Endre filtrene, eller bruk + i detaljer for å legge til i en Simkl-status"</string>

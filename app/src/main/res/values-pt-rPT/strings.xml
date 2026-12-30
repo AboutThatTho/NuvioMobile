@@ -1981,7 +1981,6 @@
     <string name="library_status_dropped">Abandonado</string>
     <string name="library_syncing_library">A sincronizar a biblioteca\u2026</string>
     <string name="library_type_all">Todos</string>
-    <string name="library_empty_title">Nenhum item para apresentar</string>
     <string name="library_empty_local_hint">Altere os seus filtros ou comece a guardar os seus favoritos para os ver aqui</string>
     <string name="library_empty_trakt_hint">Altere os seus filtros ou use o + nos detalhes para adicionar itens à lista de interesses ou a listas</string>
     <string name="library_empty_simkl_hint">Altere os seus filtros ou use o + nos detalhes para adicionar itens a um estado do Simkl</string>

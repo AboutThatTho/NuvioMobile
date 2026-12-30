@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Po ruhet te %1$s</string>
     <string name="iptv_od_saving_to_free">Po ruhet te %1$s · %2$s të lira</string>
     <string name="iptv_od_choose_dl_folder">Zgjidh dosjen e shkarkimeve</string>
-    <string name="iptv_od_no_downloads">Ende s\'ka shkarkime</string>
     <string name="iptv_od_no_downloads_folder">Zgjidh një dosje shkarkimesh, pastaj shkarko filma dhe episode nga On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Filmat dhe episodet që shkarkon nga On Demand shfaqen këtu.</string>
     <string name="iptv_od_more_waiting">Në radhë: %1$d</string>

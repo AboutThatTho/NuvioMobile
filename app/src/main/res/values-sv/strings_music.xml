@@ -29,7 +29,6 @@
     <string name="music_p2_retry_download">"Försök ladda ned igen"</string>
     <string name="music_p2_stop">"Stoppa"</string>
     <string name="music_p2_this_device">"Den här enheten"</string>
-    <string name="music_p2_up_next">"Nästa"</string>
     <string name="music_p2_waiting_for_approval">"Väntar på godkännande…"</string>
     <string name="music_p2_downloading_pct">"Laddar ned · %1$d%%"</string>
     <string name="music_p2_connected_as">"Ansluten som %1$s"</string>
@@ -185,7 +184,7 @@
     <string name="music_p2_popular">"Populärt"</string>
     <string name="music_p2_preparing">"Förbereder…"</string>
     <string name="music_p2_previous">"Föregående"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_mix">Mix</string>
     <string name="music_p2_refresh_youtube_music">"Uppdatera YouTube Music"</string>
     <string name="music_p2_refreshing">"Uppdaterar..."</string>
     <string name="music_p2_repeat_all">"Upprepa alla"</string>

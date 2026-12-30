@@ -389,7 +389,7 @@ internal fun Content(
                 modifier = Modifier.fillMaxSize().onFocusChanged { gridNav.hasFocus = it.hasFocus },
                 contentPadding = PaddingValues(start = FOCUS_ROOM, end = FOCUS_ROOM, top = FOCUS_ROOM, bottom = 36.dp),
                 horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
-                verticalArrangement = Arrangement.spacedBy(CARD_GAP)
+                verticalArrangement = Arrangement.spacedBy(CARD_LINE_GAP)
             ) {
                 gridItemsIndexed(state.grid, key = { i, _ -> gridKeys[i] }) { index, v ->
                     ItemCard(v, viewModel, Modifier.width(cardWidth), requestInitialFocus = (canRequestInitialFocus && index == targetGridIndex) || itemKey(v) == refocusKey, upFocusRequester = if (index < gridColumnCount) tabsFocus else null, externalFocusRequester = if (index == firstGridCardIndex) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = index % gridColumnCount == gridColumnCount - 1 || index == state.grid.size - 1, tall = tall, onFocused = { gridNav.focused(index / gridColumnCount, index); viewModel.prefetch(v); onFeedRowFocused(index / gridColumnCount) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.openCard(v, state.grid, onPlay) }

@@ -899,7 +899,6 @@
     <string name="library_delete_subtitle">Spowoduje to usunięcie listy i wszystkich jej elementów z Trakt.</string>
     <string name="library_source_local">LOKALNA</string>
     <string name="library_type_all">Wszystkie</string>
-    <string name="library_empty_title">Brak elementów do wyświetlenia</string>
     <string name="library_empty_local_hint">Zmień filtry lub zacznij zapisywać ulubione, aby zobaczyć je tutaj</string>
     <string name="library_empty_trakt_hint">Zmień filtry lub użyj + w szczegółach, aby dodać pozycje do listy do obejrzenia lub innych list</string>
     <string name="library_empty_simkl_hint">Zmień filtry lub użyj + w szczegółach, aby nadać pozycjom status Simkl</string>

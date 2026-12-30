@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Збереження в %1$s</string>
     <string name="iptv_od_saving_to_free">Збереження в %1$s · вільно %2$s</string>
     <string name="iptv_od_choose_dl_folder">Вибрати папку завантажень</string>
-    <string name="iptv_od_no_downloads">Завантажень ще немає</string>
     <string name="iptv_od_no_downloads_folder">Виберіть папку завантажень, потім завантажуйте фільми й серії з On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Тут з’являться фільми й серії, завантажені з On Demand.</string>
     <string name="iptv_od_more_waiting">У черзі: %1$d</string>

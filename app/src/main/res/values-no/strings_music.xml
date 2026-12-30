@@ -28,7 +28,6 @@
     <string name="music_p2_shuffle">"Bland"</string>
     <string name="music_p2_stop">"Stopp"</string>
     <string name="music_p2_this_device">"Denne enheten"</string>
-    <string name="music_p2_up_next">"Neste"</string>
     <string name="music_p2_waiting_for_approval">"Venter på godkjenning…"</string>
     <string name="music_p2_downloading_pct">"Laster ned · %1$d%%"</string>
     <string name="music_p2_connected_as">"Tilkoblet som %1$s"</string>
@@ -188,7 +187,7 @@
     <string name="music_p2_popular">"Populært"</string>
     <string name="music_p2_preparing">"Klargjør…"</string>
     <string name="music_p2_previous">"Forrige"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_mix">Mix</string>
     <string name="music_p2_refresh_youtube_music">"Oppdater YouTube Music"</string>
     <string name="music_p2_refreshing">"Oppdaterer..."</string>
     <string name="music_p2_repeat_all">"Gjenta alle"</string>

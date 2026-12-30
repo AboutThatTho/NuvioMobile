@@ -2098,7 +2098,6 @@
     <string name="library_status_dropped">Odustajem</string>
     <string name="library_syncing_library">Sinkronizacija biblioteke\u2026</string>
     <string name="library_type_all">Sve</string>
-    <string name="library_empty_title">Nema stavki za prikaz</string>
     <string name="library_empty_local_hint">Promijeni filtre ili počni spremati favorite kako bi se prikazali ovdje</string>
     <string name="library_empty_trakt_hint">Promijeni filtre ili koristi + u detaljima za dodavanje stavki na popis za gledanje ili popise</string>
     <string name="library_empty_simkl_hint">Promijeni filtre ili koristi + u detaljima za dodavanje stavki u Simkl status</string>

@@ -2122,7 +2122,6 @@
     <string name="library_status_dropped">中断</string>
     <string name="library_syncing_library">ライブラリを同期中\u2026</string>
     <string name="library_type_all">すべて</string>
-    <string name="library_empty_title">表示するアイテムがありません</string>
     <string name="library_empty_local_hint">フィルターを変更するか、お気に入りを保存するとここに表示されます</string>
     <string name="library_empty_trakt_hint">フィルターを変更するか、詳細画面の + でウォッチリストやリストに追加してください</string>
     <string name="library_empty_simkl_hint">フィルターを変更するか、詳細画面の + で Simkl のステータスに追加してください</string>

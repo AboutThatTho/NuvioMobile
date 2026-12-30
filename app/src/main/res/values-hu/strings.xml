@@ -2064,7 +2064,6 @@
     <string name="library_status_dropped">Félbehagyva</string>
     <string name="library_syncing_library">Könyvtár szinkronizálása...</string>
     <string name="library_type_all">Összes</string>
-    <string name="library_empty_title">Nincs megjeleníthető elem</string>
     <string name="library_empty_local_hint">Módosítsd a szűrőket, vagy ments el kedvenceket, hogy itt megjelenjenek</string>
     <string name="library_empty_trakt_hint">Módosítsd a szűrőket, vagy az adatlapon a + gombbal adj hozzá elemeket a megnézendőkhöz vagy a listáidhoz</string>
     <string name="library_empty_simkl_hint">Módosítsd a szűrőket, vagy az adatlapon a + gombbal sorold be az elemeket egy Simkl-állapotba</string>

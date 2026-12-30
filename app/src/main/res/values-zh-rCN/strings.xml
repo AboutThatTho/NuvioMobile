@@ -3228,7 +3228,6 @@
     <string name="library_sort_released_desc">"发布时间 ↓"</string>
     <string name="library_sort_released_asc">"发布时间 ↑"</string>
     <string name="library_error_sort_failed">"无法加载排序方式。按提供方顺序显示。"</string>
-    <string name="library_empty_title">"没有可显示的项目"</string>
     <string name="library_empty_local_hint">"更改筛选条件，或开始收藏，内容会显示在这里"</string>
     <string name="library_empty_trakt_hint">"更改筛选条件，或在详情页用 + 将项目添加到观看列表或其他列表"</string>
     <string name="library_empty_simkl_hint">"更改筛选条件，或在详情页用 + 将项目添加到某个 Simkl 状态"</string>

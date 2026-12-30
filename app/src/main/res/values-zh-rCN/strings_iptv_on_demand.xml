@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">保存到 %1$s</string>
     <string name="iptv_od_saving_to_free">保存到 %1$s · 可用 %2$s</string>
     <string name="iptv_od_choose_dl_folder">选择下载文件夹</string>
-    <string name="iptv_od_no_downloads">暂无下载</string>
     <string name="iptv_od_no_downloads_folder">选择下载文件夹，然后从 On Demand 下载电影和剧集。</string>
     <string name="iptv_od_no_downloads_hint">从 On Demand 下载的电影和剧集会显示在这里。</string>
     <string name="iptv_od_more_waiting">队列中：%1$d</string>

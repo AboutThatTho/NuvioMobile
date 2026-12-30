@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.apps.IconPackInfo
 import com.nuvio.tv.core.apps.IconPackManager
 import com.nuvio.tv.core.apps.InstalledAppsRepository
+import com.nuvio.tv.core.apps.OwnPackDownload
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,13 +26,15 @@ import kotlinx.coroutines.launch
 data class IconPackSettingsUiState(
     val installedIconPacks: List<IconPackInfo> = emptyList(),
     val selectedIconPackPackage: String? = null,
+    val selectedIconPackName: String? = null,
     val isLoadingIconPacks: Boolean = false
 )
 
 @HiltViewModel
 class IconPackSettingsViewModel @Inject constructor(
     private val iconPackManager: IconPackManager,
-    private val installedAppsRepository: InstalledAppsRepository
+    private val installedAppsRepository: InstalledAppsRepository,
+    private val ownPackDownload: OwnPackDownload
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(IconPackSettingsUiState())
@@ -40,10 +43,18 @@ class IconPackSettingsViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             installedAppsRepository.selectedIconPack.collectLatest { pack ->
-                _uiState.update { it.copy(selectedIconPackPackage = pack) }
+                val name = pack?.let { iconPackManager.installedName(it) ?: it }
+                _uiState.update { it.copy(selectedIconPackPackage = pack, selectedIconPackName = name) }
             }
         }
     }
+
+    val ownPackInstalled: StateFlow<Boolean> = installedAppsRepository.ownPackInstalled
+
+    /** Null where the pack can't be downloaded from the app. */
+    val ownPackStatus: StateFlow<OwnPackDownload.Status>? = ownPackDownload.status.takeIf { ownPackDownload.available }
+
+    fun downloadOwnPack() = installedAppsRepository.downloadOwnPack(useForAll = true)
 
     fun select(packageName: String?) = installedAppsRepository.setIconPack(packageName)
 

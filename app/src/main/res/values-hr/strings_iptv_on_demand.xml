@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Spremanje u %1$s</string>
     <string name="iptv_od_saving_to_free">Spremanje u %1$s · slobodno %2$s</string>
     <string name="iptv_od_choose_dl_folder">Odaberi mapu za preuzimanja</string>
-    <string name="iptv_od_no_downloads">Još nema preuzimanja</string>
     <string name="iptv_od_no_downloads_folder">Odaberite mapu za preuzimanja, a zatim preuzimajte filmove i epizode iz On Demanda.</string>
     <string name="iptv_od_no_downloads_hint">Filmovi i epizode koje preuzmete iz On Demanda pojavljuju se ovdje.</string>
     <string name="iptv_od_more_waiting">U redu čekanja: %1$d</string>

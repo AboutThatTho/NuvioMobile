@@ -2251,7 +2251,6 @@
     <string name="library_status_completed">"पूरे हुए"</string>
     <string name="library_status_dropped">"छोड़े हुए"</string>
     <string name="library_syncing_library">"लाइब्रेरी सिंक हो रही है\u2026"</string>
-    <string name="library_empty_title">"दिखाने के लिए कोई आइटम नहीं"</string>
     <string name="library_empty_local_hint">"फ़िल्टर बदलें या यहाँ देखने के लिए पसंदीदा सेव करना शुरू करें"</string>
     <string name="library_empty_trakt_hint">"फ़िल्टर बदलें या वॉचलिस्ट अथवा सूचियों में आइटम जोड़ने के लिए विवरण में + इस्तेमाल करें"</string>
     <string name="library_empty_simkl_hint">"फ़िल्टर बदलें या किसी Simkl स्थिति में आइटम जोड़ने के लिए विवरण में + इस्तेमाल करें"</string>

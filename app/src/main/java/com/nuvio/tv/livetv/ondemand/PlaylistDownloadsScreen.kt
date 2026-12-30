@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -219,9 +221,9 @@ internal fun PlaylistDownloadsScreen(
 
             if (entries.isEmpty() && !hasMusic) {
                 com.nuvio.tv.ui.components.NuvioMessage(
-                    stringResource(R.string.iptv_od_no_downloads),
+                    stringResource(R.string.cloud_library_empty_title),
                     stringResource(if (folder == null) R.string.iptv_od_no_downloads_folder else R.string.iptv_od_no_downloads_hint),
-                    Modifier.fillMaxSize(),
+                    Modifier.fillMaxSize(), icon = Icons.Default.Download,
                 )
                 LaunchedEffect(Unit) { runCatching { folderButton.requestFocus() } }
                 return@Column

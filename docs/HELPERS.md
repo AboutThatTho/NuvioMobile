@@ -9,7 +9,8 @@ to change a line, change the KDoc.
 - `AppBackgroundDialog.kt`
   - `AppBackgroundDialog()`: "Change background" for one app (long-press menu): pick a picture from the picture browser that fills Home while this app is highlighted on the Apps row, or...
 - `AppIconChoiceDialog.kt`
-  - `AppIconChoiceDialog()`: "Change icon" for one app: follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pick any icon from an installed ic...
+  - `AppIconChoiceDialog()`: "Change icon" for one app: pick from Nuvio Launcher Icons, follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pi...
+  - `ownPackDownloadText()`: What the button of Nuvio Launcher Icons says while the pack isn't installed: Download, how far it is, or that it failed.
 - `AppMoveMode.kt`
   - `AppMoveState`: Moving an app the way Projectivy does: "Move" in the app's menu picks it up, the D-pad carries it along the row (or grid), and OK or Back puts it down where...
   - `rememberAppMoveState()`
@@ -625,6 +626,7 @@ to change a line, change the KDoc.
   - `readable()`
   - `hue()`: 0 to 360.
   - `seenHue()`: The hue as the eye sees it (Oklab's), 0 to 360: evenly spread, where [hue] bunches the blues and greens.
+  - `pastelOf()`: This colour's hue at a Material [chroma] and [tone]; a colour with little hue of its own gets less of it.
   - `isGrey()`: White, black, or too grey to have a hue worth using.
 - `SpacingTokens.kt`
   - `NuvioScreenSpacing`

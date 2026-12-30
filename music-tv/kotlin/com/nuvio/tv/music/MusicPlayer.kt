@@ -349,7 +349,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         if (player == null) appContext?.let { init(it) }
         val p = player ?: return
         when {
-            p.isPlaying -> p.pause()
+            // Also while a seek is loading, when the button still says Pause.
+            p.isPlaying || (p.playWhenReady && _state.value.isPlaying) -> p.pause()
             p.playerError != null && _state.value.isBuffering -> pause()
             p.playerError != null -> {
                 resumeVideoId = _state.value.song?.videoId
@@ -567,12 +568,18 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     /** Removes an upcoming track; the playing track cannot be removed this way. */
     fun removeUpcoming(videoId: String): Boolean {
         val current = _state.value
-        val at = current.queue.indexOfFirst { it.videoId == videoId }
-        if (at < 0 || at == current.index) return false
+        return removeFromQueue(current.queue.indexOfFirst { it.videoId == videoId })
+    }
+
+    /** Takes the song at place [at] out of the queue, unless it is playing. */
+    fun removeFromQueue(at: Int): Boolean {
+        val current = _state.value
+        if (at !in current.queue.indices || at == current.index) return false
+        val videoId = current.queue[at].videoId
         val queue = current.queue.toMutableList().apply { removeAt(at) }
         val newIndex = if (at < current.index) current.index - 1 else current.index
         _state.update { it.copy(queue = queue, index = newIndex) }
-        originalQueue = originalQueue.filterNot { it.videoId == videoId }
+        originalQueue = originalQueue.toMutableList().apply { indexOfLast { it.videoId == videoId }.let { if (it >= 0) removeAt(it) } } // One in it twice stays once
         persistQueue()
         return true
     }
@@ -679,17 +686,19 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         MusicEqualizer.apply(preset)
     }
 
+    /** Songs like [seed], [seed] itself among them. */
+    internal suspend fun similarTo(seed: Song): Result<List<Song>> = withContext(Dispatchers.IO) {
+        try {
+            library.musicSpotify.matched(seed)?.let { YtMusicRepository.radio(it.videoId) } ?: Result.success(emptyList())
+        } catch (e: SearchFailed) {
+            Result.failure(e)
+        }
+    }
+
     fun startRadio(seed: Song) {
         if (seed.videoId.isBlank() || MusicAddonRegistry.isAddonTrack(seed.videoId)) return
         scope.launch {
-            val result = withContext(Dispatchers.IO) {
-                try {
-                    library.musicSpotify.matched(seed)?.let { YtMusicRepository.radio(it.videoId) } ?: Result.success(emptyList())
-                } catch (e: SearchFailed) {
-                    Result.failure(e)
-                }
-            }
-            result.fold(
+            similarTo(seed).fold(
                 onSuccess = { songs ->
                     if (songs.isEmpty()) {
                         _state.update { it.copy(error = appContext?.withAppLocale()?.getString(R.string.music_player_no_radio) ?: "No radio tracks were found.") }
@@ -1117,7 +1126,13 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             }
         }
 
+        override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+            if (!playWhenReady) _state.update { it.copy(isPlaying = false) }
+        }
+
         override fun onIsPlayingChanged(isPlaying: Boolean) {
+            // It plays on once the place it was moved to has loaded: nobody paused it.
+            if (!isPlaying && player?.playWhenReady == true && player?.playbackState == Player.STATE_BUFFERING) return
             _state.update { it.copy(isPlaying = isPlaying) }
             if (isPlaying) {
                 stayAwake(false)
