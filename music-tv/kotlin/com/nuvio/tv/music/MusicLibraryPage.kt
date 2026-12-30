@@ -243,7 +243,9 @@ internal fun MusicLibraryScreen(
                     stringResource(if (grid) R.string.music_lib_show_list else R.string.music_lib_show_grid),
                     onClick = { grid = !grid },
                 )
-                MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
+                // By touch nothing is ever focused, so a round button's name never shows.
+                if (rememberIsMobileView()) MusicButton(stringResource(R.string.music_action_new_playlist), onCreatePlaylist, icon = Icons.Filled.Add)
+                else MusicRoundButton(Icons.Filled.Add, stringResource(R.string.music_action_new_playlist), onClick = onCreatePlaylist)
             }
         ) }
 

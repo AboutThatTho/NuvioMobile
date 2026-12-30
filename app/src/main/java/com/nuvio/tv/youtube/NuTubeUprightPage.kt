@@ -254,7 +254,7 @@ private fun ButtonsLine(info: YtVideoInfo, actions: NuTubeUprightActions, modifi
             IconAction(Icons.Default.MoreHoriz, stringResource(R.string.mobile_more), { more = true })
         }
     }
-    if (more) NuvioMenuDialog(title = info.title, onDismiss = { more = false }, suppressFirstKeyUp = false) {
+    if (more) NuvioMenuDialog(title = info.title, subtitle = info.author, onDismiss = { more = false }, suppressFirstKeyUp = false) {
         actions.onDownload?.let { NuvioMenuRow(stringResource(R.string.nutube_download), onClick = { more = false; it() }) }
         NuvioMenuRow(stringResource(R.string.nutube_save_to_playlist), onClick = { more = false; actions.onSave() })
     }

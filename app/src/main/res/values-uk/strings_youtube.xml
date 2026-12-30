@@ -257,7 +257,6 @@
     <string name="nutube_playlist_no_delete">"Звідси цей плейлист не видалити."</string>
     <string name="nutube_sign_in_first">"Спершу прив’яжіть YouTube у налаштуваннях nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Не вдалося видалити плейлист."</string>
-    <string name="nutube_unsubscribed">"Ви відписалися"</string>
     <string name="nutube_removed_from">"%1$s: видалено"</string>
     <string name="nutube_unpinned">"Прибрано зі сторінки nuTube"</string>
     <string name="nutube_card_no_remove">"Цю картку не можна прибрати."</string>

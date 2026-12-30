@@ -188,7 +188,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Ligue uma unidade USB com ficheiros de áudio e prima Procurar."</string>
     <string name="music_p2_preparing">"A preparar…"</string>
     <string name="music_p2_previous">"Anterior"</string>
-    <string name="music_p2_radio">"Rádio"</string>
+    <string name="music_p2_radio">"Iniciar rádio da música"</string>
     <string name="music_p2_refresh_youtube_music">"Atualizar YouTube Music"</string>
     <string name="music_p2_refreshing">"A atualizar..."</string>
     <string name="music_p2_repeat_all">"Repetir tudo"</string>

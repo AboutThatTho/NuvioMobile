@@ -248,7 +248,6 @@
     <string name="nutube_playlists_failed">"No se pudieron cargar tus playlists."</string>
     <string name="nutube_playlist_no_delete">"Esta playlist no se puede eliminar desde aquí."</string>
     <string name="nutube_playlist_delete_failed">"No se pudo eliminar la playlist."</string>
-    <string name="nutube_unsubscribed">"Suscripción cancelada"</string>
     <string name="nutube_removed_from">"%1$s eliminado"</string>
     <string name="nutube_saved_to">"Guardado en %1$s"</string>
     <string name="nutube_unpinned">"Eliminado de la página de nuTube"</string>

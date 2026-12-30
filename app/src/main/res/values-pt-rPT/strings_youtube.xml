@@ -257,7 +257,6 @@
     <string name="nutube_playlist_no_delete">"Não é possível apagar esta playlist daqui."</string>
     <string name="nutube_sign_in_first">"Associe primeiro uma conta YouTube nas definições do nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Não foi possível eliminar a playlist."</string>
-    <string name="nutube_unsubscribed">"Subscrição anulada"</string>
     <string name="nutube_removed_from">"%1$s removido"</string>
     <string name="nutube_unpinned">"Removido da página do nuTube"</string>
     <string name="nutube_card_no_remove">"Não é possível remover este cartão."</string>

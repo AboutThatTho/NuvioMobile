@@ -188,7 +188,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Csatlakoztass hangfájlokat tartalmazó USB-meghajtót, majd nyomd meg a Keresést."</string>
     <string name="music_p2_preparing">"Előkészítés…"</string>
     <string name="music_p2_previous">"Előző"</string>
-    <string name="music_p2_radio">"Rádió"</string>
+    <string name="music_p2_radio">"Dalrádió indítása"</string>
     <string name="music_p2_refresh_youtube_music">"YouTube Music frissítése"</string>
     <string name="music_p2_refreshing">"Frissítés..."</string>
     <string name="music_p2_repeat_all">"Összes ismétlése"</string>

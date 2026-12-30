@@ -389,7 +389,7 @@ class MusicNowPlayingWideTest {
         asTelevision()
         open(song(1))
         light("Pause")
-        listOf("Previous", "Next", "Like", "Playlist", "Shuffle", "Repeat", "Radio", "Music Video", "Music Video").forEach { go(Key.DirectionRight, it) }
+        listOf("Previous", "Next", "Like", "Playlist", "Shuffle", "Repeat", "Start Song Radio", "Music Video", "Music Video").forEach { go(Key.DirectionRight, it) }
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionDown, "Pause")
         go(Key.DirectionLeft, "Pause")

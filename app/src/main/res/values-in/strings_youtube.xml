@@ -257,7 +257,6 @@
     <string name="nutube_playlist_no_delete">"Playlist ini tidak dapat dihapus dari sini."</string>
     <string name="nutube_sign_in_first">"Tautkan dulu akun YouTube di pengaturan nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Tidak dapat menghapus playlist."</string>
-    <string name="nutube_unsubscribed">"Berhenti subscribe"</string>
     <string name="nutube_removed_from">"%1$s dihapus"</string>
     <string name="nutube_unpinned">"Dihapus dari halaman nuTube"</string>
     <string name="nutube_card_no_remove">"Kartu ini tidak dapat dihapus."</string>

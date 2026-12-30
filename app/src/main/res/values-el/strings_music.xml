@@ -188,7 +188,7 @@
     <string name="music_p2_popular">"Δημοφιλή"</string>
     <string name="music_p2_preparing">"Προετοιμασία…"</string>
     <string name="music_p2_previous">"Προηγούμενο"</string>
-    <string name="music_p2_radio">"Ραδιόφωνο"</string>
+    <string name="music_p2_radio">"Έναρξη ραδιοφώνου τραγουδιού"</string>
     <string name="music_p2_refresh_youtube_music">"Ανανέωση YouTube Music"</string>
     <string name="music_p2_refreshing">"Ανανέωση..."</string>
     <string name="music_p2_repeat_all">"Επανάληψη όλων"</string>

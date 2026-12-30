@@ -257,7 +257,6 @@
     <string name="nutube_playlist_no_delete">"無法從這裡刪除此播放清單。"</string>
     <string name="nutube_sign_in_first">"請先在 nuTube 設定中連結 YouTube 帳戶。"</string>
     <string name="nutube_playlist_delete_failed">"無法刪除播放清單。"</string>
-    <string name="nutube_unsubscribed">"已取消訂閱"</string>
     <string name="nutube_removed_from">"已移除 %1$s"</string>
     <string name="nutube_unpinned">"已從 nuTube 頁面移除"</string>
     <string name="nutube_card_no_remove">"無法移除此卡片。"</string>

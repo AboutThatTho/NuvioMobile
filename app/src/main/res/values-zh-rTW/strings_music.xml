@@ -186,7 +186,7 @@
     <string name="music_p2_popular">"熱門"</string>
     <string name="music_p2_preparing">"正在準備…"</string>
     <string name="music_p2_previous">"上一首"</string>
-    <string name="music_p2_radio">"電台"</string>
+    <string name="music_p2_radio">"播放歌曲電台"</string>
     <string name="music_p2_refresh_youtube_music">"重新整理 YouTube Music"</string>
     <string name="music_p2_refreshing">"正在重新整理…"</string>
     <string name="music_p2_repeat_all">"清單循環"</string>

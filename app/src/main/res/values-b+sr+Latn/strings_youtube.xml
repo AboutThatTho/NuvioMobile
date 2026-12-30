@@ -258,7 +258,6 @@
     <string name="nutube_playlist_no_delete">"Ova plejlista se ne može obrisati odavde."</string>
     <string name="nutube_sign_in_first">"Najpre povežite YouTube nalog u podešavanjima nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Nije bilo moguće obrisati plejlistu."</string>
-    <string name="nutube_unsubscribed">"Praćenje otkazano"</string>
     <string name="nutube_removed_from">"%1$s uklonjeno"</string>
     <string name="nutube_unpinned">"Uklonjeno sa stranice nuTube"</string>
     <string name="nutube_card_no_remove">"Ova kartica se ne može ukloniti."</string>

@@ -258,7 +258,6 @@
     <string name="nutube_playlist_no_delete">"Αυτή η λίστα δεν διαγράφεται από εδώ."</string>
     <string name="nutube_sign_in_first">"Συνδέστε πρώτα λογαριασμό YouTube στις ρυθμίσεις nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Δεν ήταν δυνατή η διαγραφή της λίστας."</string>
-    <string name="nutube_unsubscribed">"Η εγγραφή καταργήθηκε"</string>
     <string name="nutube_removed_from">"Αφαιρέθηκε: %1$s"</string>
     <string name="nutube_unpinned">"Αφαιρέθηκε από τη σελίδα nuTube"</string>
     <string name="nutube_card_no_remove">"Αυτή η κάρτα δεν αφαιρείται."</string>

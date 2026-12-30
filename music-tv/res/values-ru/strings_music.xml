@@ -126,7 +126,7 @@
     <string name="music_p2_popular">Популярное</string>
     <string name="music_p2_preparing">Подготовка…</string>
     <string name="music_p2_previous">Назад</string>
-    <string name="music_p2_radio">Радио</string>
+    <string name="music_p2_radio">Включить радио по песне</string>
     <string name="music_p2_refresh_youtube_music">Обновить YouTube Music</string>
     <string name="music_p2_refreshing">Обновление…</string>
     <string name="music_p2_repeat">Повтор</string>

@@ -260,7 +260,6 @@
     <string name="nutube_playlist_no_delete">"Tega seznama od tu ni mogoče izbrisati."</string>
     <string name="nutube_sign_in_first">"Najprej povežite račun YouTube v nastavitvah nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Seznama ni bilo mogoče izbrisati."</string>
-    <string name="nutube_unsubscribed">"Naročnina preklicana"</string>
     <string name="nutube_removed_from">"%1$s: odstranjeno"</string>
     <string name="nutube_unpinned">"Odstranjeno s strani nuTube"</string>
     <string name="nutube_card_no_remove">"Te kartice ni mogoče odstraniti."</string>

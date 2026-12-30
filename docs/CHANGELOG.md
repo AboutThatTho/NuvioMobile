@@ -11,6 +11,9 @@ Everything since 1.3.0-beta.3.
 - New: Private PIN Keypad, in Settings › Account & Profiles (off at first). Enter PINs as on Google TV: Up and Down light a whole row, and Left, OK or Right picks the number, so nobody watching the TV sees which. For profile PINs, locked Settings and the Live TV PIN.
 - nuTube: Starting Quality, Codec and Playback Compatibility in Settings now work for every video, not only Shorts. Starting Quality and the player's Quality menu are one choice, 2160p can be picked on every box, and boxes with 3 GB of memory are no longer held to 1080p.
 - Next Episode shows as soon as the marked end credits start, however long they are, unless a scene follows them. An episode without marks uses where the show's other episodes had theirs; then only the button comes early, and the next episode still starts by itself at the time you set. Minutes Before End now goes up to 10.
+- Music settings: the list of Home's rows is closed until you open it. In Now Playing, Radio is now called Start Song Radio.
+- nuTube: subscribing no longer shows a message; the button already says it.
+- Phones: Music's Library has a New Playlist button with its name on it, and nuTube's "…" menu under a video shows the channel.
 - nuTube: videos start sooner, above all one you go on with: it no longer loads several seconds of video before the place you stopped.
 - nuTube opens YouTube links from other apps: videos, Shorts, live streams, playlists, channels and searches. Android may ask which app to use.
 - Live TV: a new parental PIN has 4 digits, typed twice, like a profile's. A longer one you already have still works.
