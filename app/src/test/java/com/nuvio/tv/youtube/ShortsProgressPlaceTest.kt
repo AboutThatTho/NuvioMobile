@@ -54,9 +54,9 @@ class ShortsProgressPlaceTest {
             Box(Modifier.fillMaxSize().background(Color.Black)) {
                 val room = SHORTS_BUTTONS_ROOM
                 Box(Modifier.fillMaxWidth().then(if (fills) Modifier.fillMaxSize() else Modifier.aspectRatio(9f / 16f)).background(Brush.verticalGradient(listOf(Color(0xFF55707F), Color(0xFF6B5548), Color.Black))))
-                Column(Modifier.align(Alignment.BottomStart).padding(start = 16.dp, bottom = room + 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.align(Alignment.BottomStart).padding(start = 16.dp, bottom = room + 13.dp), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)) {
                     LiveText("BIG NEWS", size = 22.sp, color = Color.White)
-                    ShortsChannel("Big guy", null, focused = false, upright = true, onOpen = {})
+                    ShortsChannel("Big guy", "none", focused = false, upright = true, onOpen = {})
                 }
                 Row(
                     Modifier.align(Alignment.BottomStart).fillMaxWidth().height(room).padding(horizontal = 16.dp),
@@ -82,6 +82,8 @@ class ShortsProgressPlaceTest {
         }
         val line = compose.onNodeWithTag("line").getUnclippedBoundsInRoot()
         val channel = compose.onNodeWithText("Big guy", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val title = compose.onNodeWithText("BIG NEWS", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertTrue("The channel at $channel is closer to the title at $title than to $line", channel.top - title.bottom < (line.top - channel.bottom) / 2)
         val button = compose.onNodeWithText("Subscribe", useUnmergedTree = true).getUnclippedBoundsInRoot()
         assertTrue("$line is too close to the name at $channel", line.top - channel.bottom >= 8.dp)
         assertTrue("$line is too close to the buttons at $button", button.top - line.bottom >= 12.dp)

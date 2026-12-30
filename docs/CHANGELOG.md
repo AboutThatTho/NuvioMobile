@@ -338,7 +338,7 @@ Everything since 1.3.0-beta.3.
 - nuTube on a TV: a channel's picture in Subscriptions is in the middle of its highlight, and videos stand closer together.
 - nuTube: a video played from a playlist shows the rest of that playlist in the row under the buttons.
 - Shorts: OK on the channel's name opens the channel, and the "…" menu has the description.
-- Shorts on a phone: the title, channel, play bar and buttons stand close together at the bottom, and the play bar is just over the buttons instead of against the channel's name.
+- Shorts on a phone: the channel's name is close under the title, and the play bar is just over the buttons instead of against the channel's name.
 - Phone: the card about a TV nearby has its buttons in line with its text.
 - Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
 - nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
