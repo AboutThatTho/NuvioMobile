@@ -22,4 +22,6 @@
     <string name="dls_backup">Yedekleme</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">İndirilen şarkıları Müzik › Yerel\'den yükle</string>
+    <string name="dls_show_download_buttons">İndirme Düğmelerini Göster</string>
+    <string name="dls_show_download_buttons_hint">Film ve dizi sayfalarında ve Ana Sayfa menülerinde indirme seçeneklerini gösterir.</string>
 </resources>

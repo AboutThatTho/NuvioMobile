@@ -310,6 +310,7 @@ internal fun settingsSearchCatalogue(
     // Both kinds of Playback page have the section, under the same name.
     group(SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS.name, string(R.string.dls_title)) {
         row(R.string.dls_title, R.string.dls_subtitle)
+        row(R.string.dls_show_download_buttons, R.string.dls_show_download_buttons_hint)
         row(R.string.dls_movies, R.string.dls_movies_hint)
         row(R.string.dls_videos, R.string.dls_videos_hint)
         row(R.string.dl_music_tab, R.string.dls_music_hint)

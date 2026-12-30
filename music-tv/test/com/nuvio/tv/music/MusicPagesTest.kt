@@ -149,8 +149,9 @@ class MusicPagesTest {
     }
 
     @Test fun new() = check { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), {}, { _, _ -> }, {}) }
-    @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}, {}, "https://example.invalid/cover") }
-    @Test fun `discover while it is still learning`() = check { MusicDiscoverScreen(MusicCuration(), false, {}, {}, {}, {}, null) }
+    @Test fun discover() = check { MusicDiscoverScreen(curation, false, false, {}, {}, {}, {}, {}, "https://example.invalid/cover") }
+    @Test fun `discover while it is still learning`() = check { MusicDiscoverScreen(MusicCuration(), false, false, {}, {}, {}, {}, {}, null) }
+    @Test fun `discover when nothing answered`() = check { MusicDiscoverScreen(MusicCuration(), false, true, {}, {}, {}, {}, {}, null) }
     @Test fun moods() = check { MusicMoodBrowser(listOf(MoodGenreSection("Moods", moods), MoodGenreSection("Genres", moods)), {}) }
 
     private val songs = (1..5).map { song(it).copy(albumName = "Album $it", durationText = "3:0$it") }

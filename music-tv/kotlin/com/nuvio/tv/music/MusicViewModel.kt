@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 
 /** The top tabs of the Music section. Library and Settings join these in a later wave. */
@@ -60,7 +61,9 @@ data class MusicHomeState(
     val account: Boolean = false,
     /** Local, personal Home/Discover sections built from listening history and the library. */
     val curation: MusicCuration = MusicCuration(),
-    val curationLoading: Boolean = false
+    val curationLoading: Boolean = false,
+    /** The last try to make them got no answer. */
+    val curationFailed: Boolean = false
 )
 
 data class MusicSearchState(
@@ -184,6 +187,8 @@ class MusicViewModel @Inject constructor(
 ) : ViewModel() {
     private companion object {
         const val TAG = "MusicVM"
+        /** The longest Discover says it's loading, whatever holds it up. */
+        const val CURATION_MS = 45_000L
     }
 
     private fun text(@StringRes id: Int, vararg args: Any): String =
@@ -326,24 +331,31 @@ class MusicViewModel @Inject constructor(
             val cached = MusicCurator.loadCached(context)
             if (cached != null && !MusicCurator.isStale(cached, fingerprint)) {
                 _state.update {
-                    it.copy(home = it.home.copy(curation = cached, curationLoading = false))
+                    it.copy(home = it.home.copy(curation = cached, curationLoading = false, curationFailed = false))
                 }
                 return@launch
             }
             _state.update { it.copy(home = it.home.copy(curationLoading = true)) }
-            val built = withContext(Dispatchers.IO) {
+            // On its own and only waited for here: work stuck on a thread can't be cancelled.
+            val building = viewModelScope.async(Dispatchers.IO) {
                 runCatching { MusicCurator.build(liked, recents, playlists) }.getOrNull()
             }
-            if (built != null && (!built.isEmpty || cached == null)) {
-                MusicCurator.save(context, built)
-                _state.update {
-                    it.copy(home = it.home.copy(curation = built, curationLoading = false))
-                }
-            } else {
-                // Throttled or empty build: keep the last good curation on screen.
-                _state.update { it.copy(home = it.home.copy(curationLoading = false)) }
+            val built = withTimeoutOrNull(CURATION_MS) { building.await() }
+            if (built == null) building.cancel()
+            val failed = built == null || built.unanswered
+            // Throttled or empty build: keep the last good curation on screen.
+            val shown = built?.takeIf { cached == null || !it.isEmpty && !it.unanswered }
+            if (shown != null && !failed) withContext(Dispatchers.IO) { MusicCurator.save(context, shown) }
+            _state.update {
+                it.copy(home = it.home.copy(curation = shown ?: it.home.curation, curationLoading = false, curationFailed = failed))
             }
         }
+    }
+
+    /** Try Again on Discover. */
+    fun retryDiscover() {
+        loadCuration()
+        if (_state.value.explore.releases.isEmpty() && !_state.value.explore.loading) loadExplore() // New's cover.
     }
 
     fun loadHome() {

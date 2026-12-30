@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
+- Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
+- Music's account button shows its icon, and the Now Playing button a music note, until their pictures have loaded.
 - Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Up Next and Info are taller and five lines of lyrics fit again.
 - Now Playing on a TV and a tablet held sideways: the lyrics' source is plain text above the seek bar. OK on it goes to the next source, and the lyrics fade from one to the other.
 - Now Playing: Like, Add to Playlist and Pin are next to the play buttons, and Shuffle and Repeat moved to the other end of the row.

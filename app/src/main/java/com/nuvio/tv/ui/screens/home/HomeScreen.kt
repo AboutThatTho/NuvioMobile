@@ -171,11 +171,14 @@ fun HomeScreen(
     }
 
     // The confirmation, version and folder dialogs outlive a poster or Continue Watching menu.
+    val showDownloadButtons by viewModel.showDownloadButtons.collectAsStateWithLifecycle()
+    val latestShowDownloadButtons by rememberUpdatedState(showDownloadButtons)
     val playlistDownload = rememberPlaylistDownloadAction(scopeKey = "home")
     val latestPlaylistDownload by rememberUpdatedState(playlistDownload)
     val latestDownloadContinueWatching by rememberUpdatedState(onDownloadContinueWatching)
     val continueWatchingDownload: (ContinueWatchingItem) -> (() -> Unit)? = remember {
         download@{ item ->
+            if (!latestShowDownloadButtons) return@download null
             val id = item.contentId()
             val type = item.contentType()
             val season = item.season()
@@ -535,7 +538,7 @@ fun HomeScreen(
         val isSeries = isSeriesLikeType(item.apiType)
         val isMovie = item.apiType.trim().equals("movie", ignoreCase = true)
         val playlist = selectedPoster.playlist
-        val download: (() -> Unit)? = when {
+        val download: (() -> Unit)? = if (!showDownloadButtons) null else when {
             playlist != null -> when {
                 !playlist.canDownload -> null
                 isSeries -> playlist.openDownloadEpisodes

@@ -69,3 +69,8 @@ suspend fun PlayerSettingsDataStore.setFrameRateMatching(enabled: Boolean) {
         if (enabled) FrameRateMatchingMode.START_STOP else FrameRateMatchingMode.OFF
     )
 }
+suspend fun PlayerSettingsDataStore.setShowDownloadButtons(enabled: Boolean) {
+    store().edit { prefs ->
+        prefs[showDownloadButtonsKey] = enabled
+    }
+}

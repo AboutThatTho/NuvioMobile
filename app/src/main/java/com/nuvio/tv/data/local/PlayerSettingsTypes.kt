@@ -426,6 +426,8 @@ data class PlayerSettings(
     val enableHttp2: Boolean = DEFAULT_ENABLE_HTTP2,
     val enableBufferLogs: Boolean = false,
     val resizeMode: Int = 0,
+    /** Show download actions on movie/series detail pages and Home/Continue Watching menus. */
+    val showDownloadButtons: Boolean = true,
     // Nuvio ExoPlayer Performance Mode
     val nuvioPerformanceModeEnabled: Boolean = DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED
 ) {

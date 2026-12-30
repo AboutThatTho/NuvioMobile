@@ -168,7 +168,7 @@ class MusicRemoteTest {
 
     @Test fun `the arrows stay on the page - home`() { open(MusicTab.HOME) { MusicHomeScreen(MusicHomeState(loading = false, shelves = listOf(albums, tracks), curation = curation), onShelfItemClick = { _, _ -> }, onHeroDetails = {}, onLoadMore = {}, onRetry = {}, moods = moods, recentSongs = songs, likedCount = 3) }; walk("Home") }
     @Test fun `the arrows stay on the page - new`() { open(MusicTab.DISCOVER) { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), {}, { _, _ -> }, {}) }; walk("Discover") }
-    @Test fun `the arrows stay on the page - discover`() { open(MusicTab.DISCOVER) { MusicDiscoverScreen(curation, false, {}, {}, {}, {}, null) }; walk("Discover") }
+    @Test fun `the arrows stay on the page - discover`() { open(MusicTab.DISCOVER) { MusicDiscoverScreen(curation, false, false, {}, {}, {}, {}, {}, null) }; walk("Discover") }
     @Test fun `the arrows stay on the page - moods`() { open(MusicTab.SEARCH, "Search") { MusicMoodBrowser(listOf(MoodGenreSection("Moods", moods), MoodGenreSection("Genres", moods)), {}) }; walk("Search") }
     @Test fun `the arrows stay on the page - results`() {
         val filter = FocusRequester(); val box = NuTubeSearchState()
@@ -245,7 +245,7 @@ class MusicRemoteTest {
     }
 
     @Test fun `Discover and its rows`() {
-        open(MusicTab.DISCOVER) { MusicDiscoverScreen(curation, false, {}, {}, {}, {}, null) }
+        open(MusicTab.DISCOVER) { MusicDiscoverScreen(curation, false, false, {}, {}, {}, {}, {}, null) }
         light("Discover")
         go(down, "Discover Weekly"); go(right, "New"); go(right, "Daily Mix 1"); go(right, "Daily Mix 1")
         go(up, "Discover")
