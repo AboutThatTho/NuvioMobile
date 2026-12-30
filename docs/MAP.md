@@ -917,6 +917,12 @@ shared helpers: `docs/HELPERS.md`.
 - `AnimeData.kt`: Anime, AiringEpisode, AnimeData
 - `AnimeScreen.kt`: AnimeScreen()
 
+## tv/thor/theater
+
+- `TheaterLook.kt`: TheaterLook, TheaterPrefs
+- `TheaterPage.kt`: TheaterPage(), TheaterView()
+- `TheaterScene.kt`: Guest, RoomLight, TheaterScene
+
 ## tv/thor/ui/redesign
 
 - `ThorTv.kt`: Thor, ThorText(), Kicker(), ThorArt(), HeroScrim(), ThorHeader(), ThorButton(), ThorTab(), ThorPage(), Notice, +8
@@ -4292,12 +4298,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SharingTransactions.kt`: SettingsBusyException, SharingTransactions
 - `SharingTransfer.kt`: SharingTransfer
 - `SharingViewModel.kt`: SharingViewModel
-
-## tv/thor/theater
-
-- `TheaterLook.kt`: TheaterLook, TheaterPrefs
-- `TheaterPage.kt`: TheaterPage(), TheaterView()
-- `TheaterScene.kt`: Guest, RoomLight, TheaterScene
 
 ## tv/ui/components
 
