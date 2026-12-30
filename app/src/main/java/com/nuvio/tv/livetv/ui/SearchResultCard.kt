@@ -40,6 +40,8 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.CardDepthSurface
+import com.nuvio.tv.sidebarLabelInline
+import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.components.FocusMarqueeText
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.PosterCardDefaults
@@ -67,7 +69,8 @@ internal fun SearchResultsRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = title,
+                text = sidebarLabelText(title), // nuTube's "nu" as in the side menu
+                inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
                 style = MaterialTheme.typography.headlineMedium,
                 color = NuvioTheme.colors.TextPrimary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis,

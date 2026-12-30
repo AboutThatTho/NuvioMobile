@@ -327,6 +327,10 @@ Everything since 1.3.0-beta.3.
 - Phones, and tablets held upright: while nuTube or Music is open, the bar at the bottom has that app's own Home, Search and pages, with Browse for the rest. Nuvio's pages are all under More. Settings › Menu Bar › Contextual Menu Bar turns this off.
 - Add or Make a Theme has a new look on the TV: your theme is shown on a small Home screen with artwork, cards, buttons and a menu, with its colors under it, instead of blank boxes.
 - The page on your phone or computer where you make a theme is redesigned: the small Home stays in view and changes as you pick, with big color tiles, pictures of the themes to start from, and sliders that show each corner.
+- Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
+- nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
+- Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
+- Phones, and tablets held upright: nuTube's and Music's buttons in the bar look different from Nuvio's. Home and Search carry a small play mark or music note, and the icons have a light touch of red or light blue.
 
 ## 1.3.0-beta.3
 

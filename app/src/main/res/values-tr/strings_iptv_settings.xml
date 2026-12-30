@@ -755,6 +755,7 @@
     <string name="phone_sync_menu_bar">"Menü Çubuğunu TV ile Eşitle"</string>
     <string name="phone_app_bar">"Bağlamsal Menü Çubuğu"</string>
     <string name="phone_app_bar_sub">"nuTube ve Müzik’te çubuk o uygulamanın sayfalarını gösterir. Nuvio’nun tüm sayfaları Diğer altındadır."</string>
+    <string name="phone_search_nuvio">"Nuvio’da Ara"</string>
     <string name="phone_same_menu_on">"Bu cihaz ve TV'niz aynı sayfaları, sırayı ve açılış sayfasını kullanır."</string>
     <string name="phone_last_profile_sub">Profil seçimini atlar ve bu cihazda en son kullanılan profili açar. TV\'niz kendi seçimini korur.</string>
     <string name="phone_same_menu_off">"Bu cihazın kendi sayfaları, sırası ve açılış sayfası var."</string>
