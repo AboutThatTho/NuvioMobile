@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Parental controls: restoring a backup and turning off the adult lock ask for the PIN first, and the PIN is hidden while you type it.
+- Google Drive backup: a copy of this device's setup is always saved before the first restore, and the restore stops if that copy can't be saved. Automatic backups are kept inside the app, the newest three.
+- The pages your phone opens from a QR code (add-ons, plugins, posters, badges, subtitle fonts, themes) now have a code in their address, so only someone who can see the TV can open them.
 - Home: holding OK on the Now Playing card to stop music or a radio station no longer opens Sports when a score takes its place.
 - Radio: the player on a TV, a tablet or a phone on its side has a card for the song on air, with Like and Playlist, and one for the station, with Favorite and Collections, so you can see what each button is for. The Info button that did nothing is gone.
 - Radio: the player no longer shows stray symbols after a song's name, or "(MP3)" after a station's.

@@ -60,7 +60,7 @@ class MyThemesViewModel @Inject constructor(
         val started = ThemeUploadServer.start(context, ::added, ::tried, { logo }, ::palette)
             ?: return show(ThemeUpload(problem = words.getString(R.string.error_server_ports_unavailable)))
         server = started
-        val address = "http://$ip:${started.listeningPort}"
+        val address = started.address(ip)
         show(ThemeUpload(QrCodeGenerator.generate(address, 512), address))
     }
 

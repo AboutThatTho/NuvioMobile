@@ -519,7 +519,7 @@ class LiveTvCloudSync @Inject constructor(
         val removedHere = prefs.removedSourceIds()
         receiveSwitches(uid, remote.data)
         return if (choice == CloudChoice.UseSaved) {
-            safetyBackup("using the saved setup")
+            if (!safetyBackup("using the saved setup")) return text(R.string.iptv_status_drive_no_local_backup)
             applyShared(uid, MusicListMerge.withLocalItems(remote.data, prefs.exportForSync()))
             saved(uid, remote.data, emptySet())
             setEnabled(uid, true)
@@ -529,7 +529,7 @@ class LiveTvCloudSync @Inject constructor(
             val remoteView = initialUpload(parts.strip(remote.data))
             val merged = withEnabledValues(mergeSetups(null, local, remoteView, removedHere), local, remoteView)
             if (merged.toString() != local.toString()) {
-                safetyBackup("combining with the saved setup")
+                if (!safetyBackup("combining with the saved setup")) return text(R.string.iptv_status_drive_no_local_backup)
                 applyShared(uid, merged)
             }
             val upload = parts.cloudUploadIfChanged(merged, remoteView, remote.data)
@@ -716,8 +716,9 @@ class LiveTvCloudSync @Inject constructor(
     /**
      * Saves a backup file of this TV's Live TV setup before sync changes it in a way that could
      * lose something (listed under Restore with the others; only the newest few are kept).
+     * False: it couldn't be saved, so the first restore on this device mustn't go on.
      */
-    private suspend fun safetyBackup(reason: String) {
+    private suspend fun safetyBackup(reason: String): Boolean =
         runCatching {
             val data = prefs.exportForBackup()
             withContext(Dispatchers.IO) { LiveTvBackupFile.saveAuto(context, data) }
@@ -726,8 +727,7 @@ class LiveTvCloudSync @Inject constructor(
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
                 "Setup Sync: ${if (where != null) "saved a backup" else "couldn't save a backup"} before $reason"
             )
-        }
-    }
+        }.getOrNull() != null
 
     /**
      * True when [after] has fewer of your own groups, channels in them or favorites than [before]

@@ -23,12 +23,13 @@ class ThemeUploadServer(
     /** The colours in use, which the built-in themes on the page are drawn in. */
     private val palette: () -> ThemeColorPalette,
     port: Int
-) : NanoHTTPD(port) {
+) : PhonePageServer(port, context) {
 
-    override fun serve(session: IHTTPSession): Response {
+    override fun page(): Response = newFixedLengthResponse(Response.Status.OK, "text/html; charset=utf-8", ThemeWebPage.html(context, palette()))
+
+    override fun answer(session: IHTTPSession): Response {
         val get = session.method == Method.GET
         return when {
-            get && session.uri == "/" -> newFixedLengthResponse(Response.Status.OK, "text/html; charset=utf-8", ThemeWebPage.html(context, palette()))
             get && session.uri == "/logo.png" -> logo()?.let { newFixedLengthResponse(Response.Status.OK, "image/png", ByteArrayInputStream(it), it.size.toLong()) } ?: notFound()
             // The header is one a page on another site can't send, so only this page can add or show a theme.
             session.method != Method.POST || session.headers["x-nuvio-theme"] != "1" -> notFound()
