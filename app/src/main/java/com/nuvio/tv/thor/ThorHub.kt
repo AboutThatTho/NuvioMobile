@@ -1,8 +1,6 @@
 package com.nuvio.tv.thor
 
 import android.app.Application
-import android.os.Handler
-import android.os.Looper
 import com.nuvio.tv.ui.screens.player.PlayerViewModel
 
 /**
@@ -12,9 +10,10 @@ import com.nuvio.tv.ui.screens.player.PlayerViewModel
  * Nuvio Launcher files call in here only: [start] (NuvioApplication), [attachPlayer] / [detachPlayer] (PlayerViewModel).
  */
 object ThorHub {
-    private val main = Handler(Looper.getMainLooper())
     private var app: Application? = null
-    private var player: PlayerViewModel? = null
+    private val _player = kotlinx.coroutines.flow.MutableStateFlow<PlayerViewModel?>(null)
+    /** The film or episode player that is open, if one is (the bottom screen's remote follows it). */
+    val player: kotlinx.coroutines.flow.StateFlow<PlayerViewModel?> = _player
 
     fun start(application: Application) {
         if (app != null) return
@@ -23,7 +22,7 @@ object ThorHub {
         com.nuvio.tv.thor.dose.DoseData.init(application)
     }
 
-    fun attachPlayer(viewModel: PlayerViewModel) { player = viewModel }
+    fun attachPlayer(viewModel: PlayerViewModel) { _player.value = viewModel }
 
-    fun detachPlayer(viewModel: PlayerViewModel) { if (player === viewModel) player = null }
+    fun detachPlayer(viewModel: PlayerViewModel) { if (_player.value === viewModel) _player.value = null }
 }

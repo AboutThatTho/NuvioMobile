@@ -152,6 +152,7 @@ fun NuvioNavHost(
                 NuTubePageCopy() // A phone's page while a video goes to that window
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
                 TvLinkQuestionHost(navController) // A new phone asks to play here, over any video too
+                com.nuvio.tv.thor.bottom.BottomNav(navController) // Nuvio Thor: pages the second screen opens
             }
         }
     }

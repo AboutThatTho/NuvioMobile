@@ -4256,6 +4256,16 @@ shared helpers: `docs/HELPERS.md`.
 - `SharingTransfer.kt`: SharingTransfer
 - `SharingViewModel.kt`: SharingViewModel
 
+## tv/thor
+
+- `ThorDevice.kt`: ThorDevice
+- `ThorKeys.kt`: ThorKeys
+
+## tv/thor/bottom
+
+- `BottomScreen.kt`: BottomScreen
+- `BottomUi.kt`: BottomState, BottomDeps, BottomNav(), BottomUi(), ThorBrightness
+
 ## tv/ui/components
 
 - `AutoResizeText.kt`: AutoResizeText(), WholeWordText()
