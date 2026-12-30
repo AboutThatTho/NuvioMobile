@@ -685,6 +685,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
+- `AppBarIcon.kt`: AppBarLook, AppMark, rememberAppBarIcon()
 - `BackdropFaces.kt`: BackdropFace, findBackdropFaces(), withFaces(), wellInside()
 - `BackdropFocus.kt`: BackdropFocusProfile, SampledPixels, downsampleArgb(), BackdropFocusSampleWidth, analyzeBackdropFocus(), BackdropFocusCache, BackdropFocusState, rememberBackdropFocusState(), focusedAlignment(), revealAlpha
 - `BoxRemote.kt`: BoxKey, BoxPairing, BoxRemote, Proto
@@ -1895,6 +1896,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ProfileEditorPagesTest.kt`: ProfileEditorPagesTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/search
+
+- `SearchNuTubeNameTest.kt`: SearchNuTubeNameTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
 - `HomeRowDialogsLayoutTest.kt`: HomeRowDialogsLayoutTest
@@ -2228,6 +2233,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicQueueRows.kt`: MusicQueueRows()
 - `MusicSaver.kt`: MusicSaver
 - `MusicSessionPlayer.kt`: MusicSessionPlayer
+- `MusicSharpPicture.kt`: sharpestPictures(), SharpPicture, rememberSharpPicture()
 - `MusicSpotify.kt`: MusicSpotifyState, line, MusicSpotifyStore
 - `MusicSpotifyCard.kt`: MusicSpotifyCard(), rememberSpotifySignIn(), CardLine()
 - `MusicSpotifyLikes.kt`: SpotifyLikesRecord, MusicSpotifyLikes, likedInOrder()
@@ -2288,6 +2294,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicRemoteTest.kt`: MusicRemoteTest
 - `MusicSavingTest.kt`: MusicSavingTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
+- `MusicSharpPictureTest.kt`: MusicSharpPictureTest
 - `MusicSpotifyLikesTest.kt`: MusicSpotifyLikesTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyMatchedTest.kt`: MusicSpotifyMatchedTest
@@ -3850,10 +3857,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), musicPlaysOn(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
-
-## tv/mobile
-
-- `AppBarIcon.kt`: AppBarLook, AppMark, rememberAppBarIcon()
 
 ## tv/settings/sharing
 
