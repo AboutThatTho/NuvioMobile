@@ -243,14 +243,17 @@ class LiveTvSettingsViewModel @Inject constructor(
         if (source.hasVod && source.importVod && source.enabled && (before?.importVod == false || before?.stalkerConfig != source.stalkerConfig)) onDemand.refreshNow(source.id)
         else onDemand.refreshSoon()
     }
-    /**
-     * "Update now" on a playlist. A login with TV channels off only has On Demand to update, so
-     * its movies and series are re-imported straight away (and Live TV isn't touched).
-     */
+    /** "Update now" on a playlist: its channels, and its movies and series when they're on. */
     fun updatePlaylistNow(source: PlaylistSource) = viewModelScope.launch {
         repository.updatePlaylist(source)
-        if (source.hasCatalog && source.importVod && !source.liveEnabled) onDemand.refreshNow(source.id)
-        else onDemand.refreshSoon()
+        if (!source.enabled || !source.hasVod || !source.importVod) { onDemand.refreshSoon(); return@launch }
+        // Movies listed in the playlist itself are read from its saved file, so the new one has to be there first.
+        if (!source.hasCatalog && source.vodInPlaylist) kotlinx.coroutines.withTimeoutOrNull(120_000) {
+            prefs.playlists.first { list ->
+                list.firstOrNull { it.id == source.id }.let { it == null || it.lastUpdatedMs != source.lastUpdatedMs || it.lastError != source.lastError }
+            }
+        }
+        onDemand.refreshNow(source.id)
     }
     fun removePlaylist(id: String) = viewModelScope.launch {
         repository.removePlaylist(id)

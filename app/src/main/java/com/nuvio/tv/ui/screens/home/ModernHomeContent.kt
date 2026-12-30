@@ -48,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.lifecycle.Lifecycle
@@ -1428,7 +1429,8 @@ fun ModernHomeContent(
                 onItemFocus = stableOnItemFocus,
                 onPreloadAdjacentItem = stableOnPreloadAdjacentItem,
                 onNavigateToDetail = onNavigateToDetail,
-                modifier = Modifier.graphicsLayer { translationY = -verticalRowListState.heroScrolledPx() }
+                modifier = (if (uprightHero) Modifier.clipToBounds() else Modifier) // Under what is above the page (On Demand's buttons)
+                    .graphicsLayer { translationY = -verticalRowListState.heroScrolledPx() }
             )
     }
 

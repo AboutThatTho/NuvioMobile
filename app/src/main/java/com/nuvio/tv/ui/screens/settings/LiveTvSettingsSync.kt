@@ -48,7 +48,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 @Composable
 internal fun LoadingLine(message: String) {
     androidx.compose.foundation.layout.Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         com.nuvio.tv.livetv.ui.LoadingSpinner()

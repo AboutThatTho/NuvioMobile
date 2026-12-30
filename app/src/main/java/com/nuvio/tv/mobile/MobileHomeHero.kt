@@ -150,15 +150,19 @@ private fun HeroPicture(url: String?, visible: () -> Float, slide: () -> Float) 
     )
 }
 
-/** Dark behind the clock and, from the middle down, into the page's own colour, so the text reads over any picture. */
+/**
+ * Where a bar lies above the page (On Demand's buttons) the picture comes out of the page's colour, not from a hard line.
+ * Dark behind the clock and, from the middle down, into the page's own colour, so the text reads over any picture.
+ */
 @Composable
 private fun BoxScope.HeroShade() {
     val page = NuvioTheme.colors.Background
+    val top = if (LocalStatusBarRoom.current() > 0) 1f else 0.45f
     Box(
         Modifier.matchParentSize().background(
-            remember(page) {
+            remember(page, top) {
                 Brush.verticalGradient(
-                    0f to page.copy(alpha = 0.45f), 0.16f to page.copy(alpha = 0f),
+                    0f to page.copy(alpha = top), 0.16f to page.copy(alpha = 0f),
                     0.28f to page.copy(alpha = 0.05f), 0.48f to page.copy(alpha = 0.6f), 0.66f to page.copy(alpha = 0.88f), 0.88f to page, 1f to page
                 )
             }

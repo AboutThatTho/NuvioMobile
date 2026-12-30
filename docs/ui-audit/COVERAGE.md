@@ -4,7 +4,7 @@ Written by hand after looking. *live*: opened on an emulator and its picture loo
 that picture was looked at or its layout is checked. *none*: that setup has no such page. *blocked*: can't be opened here (why is in the note).
 **not looked at** is still to do.
 
-In all: 388 live, 32 test, 47 none, 52 blocked, 6 not looked at.
+In all: 393 live, 31 test, 47 none, 48 blocked, 6 not looked at.
 
 ## Frame of the app
 
@@ -57,7 +57,7 @@ In all: 388 live, 32 test, 47 none, 52 blocked, 6 not looked at.
 | Sports | live | live | live | live | live |  |
 | Game page and its menus | live | test | live | live | live |  |
 | Calendar | live | live | live | live | live |  |
-| On Demand | test | blocked | blocked | blocked | blocked | the provider in Test has nothing on demand; `PageMenusTest` draws its menus |
+| On Demand | live | live | live | live | live | with `scripts/fake_on_demand.py` as the provider |
 | Recordings | live | live | live | live | live | empty: none made |
 | Downloads | live | live | live | live | live |  |
 

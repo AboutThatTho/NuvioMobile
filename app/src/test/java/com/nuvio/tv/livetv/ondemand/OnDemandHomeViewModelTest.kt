@@ -143,6 +143,57 @@ class OnDemandHomeViewModelTest {
         assertEquals(movies.map { it.uid }, rows.map { it.catalogId })
     }
 
+    @Test fun `a group that comes back above the rows on screen is read again when its first read was stopped`() = runBlocking {
+        val back = category(VodKind.MOVIE, "0")
+        val movies = (1..6).map { category(VodKind.MOVIE, "$it") }
+        val fixture = fixture(movies)
+        val stopped = CompletableDeferred<Unit>()
+        val started = CompletableDeferred<Unit>()
+        coEvery { fixture.repository.items(any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } coAnswers {
+            val group = secondArg<VodCategory?>() ?: return@coAnswers emptyList()
+            if (group == back && !started.isCompleted) {
+                started.complete(Unit)
+                try { awaitCancellation() } finally { stopped.complete(Unit) }
+            }
+            listOf(item(group, "card-${group.id}"))
+        }
+        val model = onMain { fixture.model() }
+        onMain { model.loadHome() }
+        withTimeout(5_000) { model.home.first { it.rows.size == 4 } }
+
+        // The update brings the first group back; the page is left while it's being read.
+        coEvery { fixture.repository.categories(any()) } coAnswers { (listOf(back) + movies).filter { it.kind == firstArg<VodKind>() } }
+        onMain { model.stopHome(); fixture.revision.value = 1; model.loadHome() }
+        withTimeout(5_000) { started.await() }
+        onMain { model.showHomeRows(movies[0].uid, movies[1].uid); model.stopHome() }
+        withTimeout(5_000) { stopped.await() }
+
+        onMain { model.loadHome() }
+        val rows = withTimeout(5_000) { model.home.first { state -> state.rows.any { it.catalogId == back.uid } } }.rows
+        assertEquals(back.uid, rows.first().catalogId)
+    }
+
+    @Test fun `the page opens with its first group, though a later one is read sooner`() = runBlocking {
+        val movies = (1..6).map { category(VodKind.MOVIE, "$it") }
+        val fixture = fixture(movies)
+        val first = CompletableDeferred<Unit>()
+        val second = CompletableDeferred<Unit>()
+        coEvery { fixture.repository.items(any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } coAnswers {
+            val group = secondArg<VodCategory?>() ?: return@coAnswers emptyList()
+            if (group == movies[0]) first.await()
+            if (group == movies[2]) second.complete(Unit) // Asked for once the second is done: two are read at a time
+            listOf(item(group, "card-${group.id}"))
+        }
+        val model = onMain { fixture.model() }
+        val opened = async(Dispatchers.Default) { model.home.first { it.rows.isNotEmpty() }.rows.first().catalogId }
+        onMain { model.loadHome() }
+        withTimeout(5_000) { second.await() }
+        kotlinx.coroutines.delay(200)
+        assertEquals(emptyList<String>(), model.home.value.rows.map { it.catalogId })
+        first.complete(Unit)
+        assertEquals(movies[0].uid, withTimeout(5_000) { opened.await() })
+    }
+
     @Test fun `new focus cancels old details and canceled title can be focused again`() = runBlocking {
         val group = category(VodKind.MOVIE, "focus")
         val a = item(group, "a")

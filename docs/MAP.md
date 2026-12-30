@@ -464,6 +464,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EpgDatabaseSources.kt`: startSource(), markUnfinishedDead(), sourceState(), sourceExtraIds(), sourceChannels(), guideChannels(), releaseUnused(), applyGuide(), sameGuideLinks(), putAuto(), +4
 - `EpgDatabaseSports.kt`: ensureSportsTables(), sportsRowsInfo(), sportsRowsWords(), startSportsRows()
 - `EpgDatabaseWrites.kt`: putChannelRange(), deleteChannels(), purgeDead(), purgeDeadNow(), emptyOut(), emptyOutNow(), gently(), clearUpLater(), tidy(), bindListing(), +3
+- `LiveTvGroupIds.kt`: GroupIdMove, followGroupIds()
 - `LiveTvPreferencesBackups.kt`: BackupChoiceKeys, ownBackupsIn(), changeOwnBackups()
 - `LiveTvPreferencesCalendar.kt`: mineOrShared(), editMine(), editCalendarFollows(), editCalendarHiddenShows(), editCalendarChannelPicks(), editTitleMatchFixes(), editRecordingWatched(), editCalendarPlans(), saveListChannelDefs(), editListChannelSchedules(), +1
 - `LiveTvPreferencesChannelState.kt`: setChannelHidden(), updateHiddenGroups(), updateHiddenChannels(), clearHiddenChannels(), setPlaylistShownOn(), setGroupHidden(), setGroupFavorite(), clearHiddenGroups(), setFavoritesIn(), moveFavorite(), +7
@@ -484,6 +485,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), setStatus(), statusText(), +9
 - `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), setXtreamLineup(), updatePlaylist(), +19
 - `PagesInUse.kt`: sportsOn, chosen, sportsStillNeeded, sportsInUse, staysOnHome(), neededForWhatIsSet(), inUse(), followPageSwitch()
+- `XtreamLoginProblem.kt`: xtreamLoginProblem()
 
 ## tv/livetv/home
 
@@ -528,10 +530,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSportsBar.kt`: SportsTab, MuiSportsTopBar(), MuiSportsRow(), SportsRowState, MuiSportsRowMenus()
 - `MuiSportsPhone.kt`: UPRIGHT_EDGE, MuiSportsUprightBar()
 - `MuiSportsTables.kt`: uprightTableWidth(), MuiTables()
-- `MuiTopLine.kt`: MuiTopLine()
+- `MuiTopLine.kt`: MuiTopLine(), muiStartMargin()
 
 ## tv/livetv/ondemand
 
+- `OnDemandAfterPlay.kt`: leaveProviderTitle()
 - `OnDemandDatabaseEpisodes.kt`: createM3uEpisodeTable(), replaceM3uEpisodes(), clearM3uEpisodes(), m3uEpisodes()
 - `OnDemandDatabaseGenres.kt`: needingGenres(), countNeedingGenres(), setGenre(), fillGenre(), genres(), replaceGenreFile(), hasGenreFile(), needsTidyGenres(), hasMatchGenresToUse(), tagTidyGenres(), +2
 - `OnDemandDatabaseImport.kt`: categoryName(), fingerprint(), replace(), removeExcept()
@@ -543,7 +546,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandImportState.kt`: explains(), OnDemandImportState()
 - `OnDemandRepositoryLookup.kt`: VodTitleIds, tmdbIdFor(), FoundCopies, findCopies(), rememberCopy(), copiesOf(), forgetCopy(), notePlayed(), resumeItem()
 - `OnDemandResume.kt`: OnDemandResume, rememberOnDemandResume()
-- `OnDemandTopBar.kt`: OnDemandTopLineHeight, OnDemandTopBar(), OnDemandUnderTopBar(), KindTab()
+- `OnDemandTopBar.kt`: OnDemandTopLineHeight, OnDemandTopBar(), OnDemandUnderTopBar(), TidySwitch(), PlaylistButton(), KindTab()
 - `OnDemandViewModelBrowse.kt`: selectKind(), select(), searchEverywhere(), search(), loadMore(), refreshNow(), refreshGenres(), toggleGenres(), setSort(), isLocked(), +10
 - `OnDemandViewModelHomeActions.kt`: optionsForItem(), requestTrailer(), stopTrailers(), continueWatching(), withoutRemovedFromHome(), removeFromHome(), continueTarget(), resetGroups(), loadItems()
 - `OnDemandViewModelHomeCache.kt`: excluded(), discardHomeCard(), rememberHomeMatch(), forgetHomeMatch(), homeMatchId(), markHomeChanged(), setHomeItems(), appendHomeItems(), homeWorkingRowKeys(), homeWorkingItems(), +10
@@ -714,7 +717,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
 - `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons(), MobilePlayerButton()
 - `MobilePullRefresh.kt`: MobilePullRefresh()
-- `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), mobileMuiFactor(), MobileSportsTurn
+- `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), MOVE_FRAMES, mobileMuiFactor(), MobileSportsTurn
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
 - `MobileScaffold.kt`: menuRoute(), MobileScaffold(), MobileBottomBar(), MobileBarRow(), MobileMoreButton(), MobileBarButton(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
@@ -736,6 +739,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence(), menuSettingsName(), menuSettingsPath()
 - `MobileTouchSize.kt`: touchSizeAt(), fingerGap()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), +10
+- `MobileTurnText.kt`: TurnSafeTextBoxes()
 - `MobileTvChannel.kt`: ShownChannel, TvChannelPage(), channelVideos()
 - `MobileTvCompanion.kt`: AboutTv, about(), TvCompanion(), TvName(), TvChip(), TvPageParts(), TvTransport(), rememberTvPosition(), TvSeekBar(), TvTitle()
 - `MobileTvFilm.kt`: TvFilmPage()
@@ -785,7 +789,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), NuvioMenuRow(), MenuBar, NuvioMenuDropDown()
 - `NuvioOverlay.kt`: NUVIO_OVERLAY_HEIGHT, overlayShape(), overlayEdge(), NuvioOverlayButton()
 - `NuvioPageTop.kt`: NuvioPageTop()
-- `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, NuvioSectionHeading()
+- `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, AtNuvioSize(), NuvioSectionHeading()
 - `NuvioPlayerParts.kt`: PlayerCardRing, NuvioPlayerCard(), NuvioStepButton(), NuvioColorDot(), skinAccentFocusFill(), skinAccentFocusInk()
 - `NuvioRowParts.kt`: NuvioRowButton(), NuvioSwitchButton()
 - `NuvioSettingsDrop.kt`: SettingsButtonPlace, rememberSettingsButton(), NuvioSettingsDropDown(), endCircle()
@@ -1030,7 +1034,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerMix.kt`: MixCardStep, mixCardStep(), countMixDown(), isInMix(), recomputeMixNextEpisode(), queuedNext(), takeQueuedNext(), leftQueue(), evaluateMixNextCard(), playMixNext()
 - `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
 - `PlayerRuntimeControllerNextEpisodeReady.kt`: NEXT_EPISODE_LEAD_MS, readyNextEpisode(), nextEpisodePick()
-- `PlayerRuntimeControllerNuTubeRefresh.kt`: nuTubeVideoId(), tryNuTubeStreamRefresh(), nuTubeErrorMessage()
+- `PlayerRuntimeControllerNuTubeRefresh.kt`: nuTubeVideoId(), tryNuTubeStreamRefresh(), nuTubeStartPosition(), nuTubeErrorMessage()
 - `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerQuickFailover.kt`: moveOnFromDeadStart(), isDeadStart()
@@ -1265,6 +1269,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeLibrary.kt`: LIBRARY_LISTS, NuTubeLibraryLine(), refreshLibrary(), libraryRefreshed()
 - `NuTubeLinks.kt`: NuTubeLinks, openLink()
 - `NuTubeLiveWindow.kt`: NuTubeLiveWindow, NuTubeLivePicture()
+- `NuTubeLookupLine.kt`: LookupTurn, LookupLine, firstUnlessStopped()
 - `NuTubeOldNames.kt`: NuTubeOldNames
 - `NuTubePhoneFeed.kt`: PhoneEntry, PhoneFeed, phoneFeed()
 - `NuTubePinnedLine.kt`: NuTubePinnedLine()
@@ -1277,6 +1282,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll()
+- `NuTubeSabr.kt`: NuTubeSabr, SabrErrorPolicy
 - `NuTubeSearch.java`
 - `NuTubeSearchBox.kt`: NuTubeSearchState, SEARCH_WIDTH, NuTubeSearchBox(), NuTubeSearchSuggestions()
 - `NuTubeSeekPictures.kt`: NuTubeSeekPictures
@@ -1330,12 +1336,13 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
 - `YouTubeTabHide.kt`: hideTabFromStrip()
 - `YouTubeTabMenu.kt`: YouTubeTabMenu(), youTubeTabCarried()
+- `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtSearchFilter, YtSearch, YtSubsPage, YtUiState, YtItemMenu, YtPlayable, +3
-- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), openChannel(), +7
-- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), resolveBlocking(), downloadChoices(), lookup(), lookupById()
+- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), warmUpTv(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), +8
+- `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), LOOKUPS, resolveBlocking(), startsWithoutTv(), downloadChoices(), lookupKey(), StreamLookup, +2
 - `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
-- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), queuedAfter(), playsFromPlaylist(), +18
+- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), queuedAfter(), playsFromPlaylist(), +20
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), retryPage(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), +2
 - `YouTubeVoiceSearch.kt`: YouTubeVoiceSearch, rememberYouTubeVoiceSearch(), listeningGlow()
 
@@ -1564,6 +1571,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/data
 
+- `GroupIdsFollowPlaylistsTest.kt`: GroupIdsFollowPlaylistsTest
 - `LiveTvPrivatePlaylistsTest.kt`: LiveTvPrivatePlaylistsTest
 - `PagesInUseTest.kt`: PagesInUseTest
 - `ShowOrFilmTest.kt`: ShowOrFilmTest
@@ -1598,12 +1606,14 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 - `MuiSportsBarTest.kt`: MuiSportsBarTest
 - `MuiSportsTablesTest.kt`: MuiSportsTablesTest
+- `MuiStartMarginTest.kt`: MuiStartMarginTest
 - `PageMenusTest.kt`: PageMenusTest, CopiesTestApp, PageMenusGermanTest
 - `ShowRecordingTest.kt`: ShowRecordingTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
 - `MuiTidyCardsTest.kt`: MuiTidyCardsTest
+- `OnDemandAfterPlayTest.kt`: OnDemandAfterPlayTest
 - `OnDemandEpisodeListTest.kt`: OnDemandEpisodeListTest
 - `OnDemandFailedImportTest.kt`: OnDemandFailedImportTest
 - `OnDemandFingerScrollTest.kt`: OnDemandFingerScrollTest
@@ -1612,6 +1622,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandLanguageSweepTest.kt`: OnDemandLanguageSweepTest
 - `OnDemandSourceMatchTest.kt`: OnDemandSourceMatchTest
 - `OnDemandVisibilityTest.kt`: OnDemandVisibilityTest
+- `ProviderRuntimeTest.kt`: ProviderRuntimeTest
 - `VodTitleKeysTest.kt`: VodTitleKeysTest
 - `VodTitleMatchTest.kt`: VodTitleMatchTest
 
@@ -1686,6 +1697,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileStatusBarTest.kt`: MobileStatusBarTest
 - `MobileTabSwipeQuickTest.kt`: MobileTabSwipeQuickTest
 - `MobileTabSwipeTest.kt`: MobileTabSwipeTest
+- `MobileTurnTextTest.kt`: MobileTurnTextTest
 - `MobileTvCompanionTest.kt`: MobileTvCompanionTest
 - `MobileTvRemoteTest.kt`: MobileTvRemoteTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
@@ -1839,6 +1851,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DolbyAtmosDisplayAndMatchingTest.kt`: DolbyAtmosDisplayAndMatchingTest
 - `NextEpisodePickTest.kt`: NextEpisodePickTest
 - `NuTubeAudioTrackDefaultTest.kt`: NuTubeAudioTrackDefaultTest
+- `NuTubeStartPositionTest.kt`: NuTubeStartPositionTest
 - `PlaybackReportLineTest.kt`: PlaybackReportLineTest
 - `PlayerFilmForPhoneTest.kt`: PlayerFilmForPhoneTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
@@ -1939,6 +1952,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeLiveChatTest.kt`: NuTubeLiveChatTest
 - `NuTubeLiveWindowTest.kt`: NuTubeLiveWindowTest
+- `NuTubeLookupLineTest.kt`: NuTubeLookupLineTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubePhoneExtrasTest.kt`: NuTubePhoneExtrasTest
 - `NuTubePhoneFeedTest.kt`: NuTubePhoneFeedTest
@@ -1947,6 +1961,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeQueueTest.kt`: NuTubeQueueTest
 - `NuTubeRefusedLinksTest.kt`: NuTubeRefusedLinksTest
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
+- `NuTubeSabrTest.kt`: NuTubeSabrTest
 - `NuTubeStartTest.kt`: NuTubeStartTest
 - `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
 - `NuTubeStreamRefreshTest.kt`: NuTubeStreamRefreshTest
@@ -1959,6 +1974,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeWindowPictureTest.kt`: NuTubeWindowPictureTest
 - `ShortsMoreMenuTest.kt`: ShortsMoreMenuTest
 - `VisitorOwnerTest.kt`: VisitorOwnerTest
+- `YouTubeAccountRecoverTest.kt`: YouTubeAccountRecoverTest
 - `YouTubeAudioTracksTest.kt`: YouTubeAudioTracksTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
@@ -1981,6 +1997,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/testFull/java/com/nuvio/tv/updater/ui
 
 - `UpdatedBannerTest.kt`: UpdatedBannerTest
+
+## ffmpeg-decoder-downmix/src/main/java/androidx/media3/decoder/ffmpeg
+
+- `EncodedEosDecoder.java`
 
 ## mediaservicecore/j2v8
 
@@ -2261,6 +2281,129 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 - `SpotifyLibraryTest.kt`: SpotifyLibraryTest
+
+## sabr-source
+
+- `build.gradle.kts`: protobufVersion, playerLibraries
+
+## sabr-source/src/main/java/com/nuvio/sabr
+
+- `DefaultSabrChunkSource.java`
+- `GoogleVideoHosts.java`
+- `SabrErrors.java`
+- `SabrMediaPeriod.java`
+- `SabrMediaSource.java`
+- `SabrSampleDeduplicator.java`
+- `ValidatedNetwork.java`
+
+## sabr-source/src/main/java/com/nuvio/sabr/manifest
+
+- `AdaptationSet.java`
+- `Representation.java`
+- `SabrCdnSelector.java`
+- `SabrManifest.java`: SabrManifest
+- `SabrManifestParser.java`
+- `SabrSession.java`
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser
+
+- `SabrProcessor.java`: SabrProcessor
+- `SabrStream.java`: SabrStream
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/adapter
+
+- `SabrFragmentedMp4Adapter.java`
+- `SabrMatroskaAdapter.java`
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/exceptions
+
+- `BrokenPartError.java`: BrokenPartError
+- `BrokenResponseError.java`: BrokenResponseError
+- `MediaSegmentMismatchError.java`: MediaSegmentMismatchError
+- `PoTokenError.java`: PoTokenError
+- `SabrBackoffError.java`: SabrBackoffError
+- `SabrProtocolError.java`: SabrProtocolError
+- `SabrReloadPlayerError.java`: SabrReloadPlayerError
+- `SabrStreamError.java`: SabrStreamError
+- `UnknownPartError.java`: UnknownPartError
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/misc
+
+- `EnabledTrackTypes.java`: EnabledTrackTypes
+- `SabrExtractorInput.java`
+- `Utils.java`: Utils
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/models
+
+- `ConsumedRange.java`: ConsumedRange
+- `FormatSelector.java`: FormatSelector
+- `SabrFormatMetadata.java`
+- `Segment.java`: Segment
+- `SelectedFormat.java`: SelectedFormat
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/parts
+
+- `FormatInitializedSabrPart.java`: FormatInitializedSabrPart
+- `MediaSeekSabrPart.java`: MediaSeekSabrPart
+- `MediaSegmentDataSabrPart.java`: MediaSegmentDataSabrPart
+- `MediaSegmentEndSabrPart.java`: MediaSegmentEndSabrPart
+- `MediaSegmentInitSabrPart.java`: MediaSegmentInitSabrPart
+- `PoTokenStatusSabrPart.java`: PoTokenStatusSabrPart
+- `RefreshPlayerResponseSabrPart.java`: RefreshPlayerResponseSabrPart
+- `SabrPart.java`: SabrPart
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/results
+
+- `ProcessFormatInitializationMetadataResult.java`: ProcessFormatInitializationMetadataResult
+- `ProcessLiveMetadataResult.java`: ProcessLiveMetadataResult
+- `ProcessMediaEndResult.java`: ProcessMediaEndResult
+- `ProcessMediaHeaderResult.java`: ProcessMediaHeaderResult
+- `ProcessMediaResult.java`: ProcessMediaResult
+- `ProcessSabrSeekResult.java`: ProcessSabrSeekResult
+- `ProcessStreamProtectionStatusResult.java`: ProcessStreamProtectionStatusResult
+
+## sabr-source/src/main/java/com/nuvio/sabr/parser/ump
+
+- `UMPDecoder.java`: UMPDecoder
+- `UMPInputStream.java`: UMPInputStream
+- `UMPPart.java`: UMPPart
+- `UMPPartId.java`: UMPPartId
+
+## sabr-source/src/test/java/com/nuvio/sabr
+
+- `DefaultSabrChunkSourceEndTest.java`: DefaultSabrChunkSourceEndTest
+- `DefaultSabrChunkSourceTest.java`: DefaultSabrChunkSourceTest
+- `GoogleVideoHostsTest.java`: GoogleVideoHostsTest
+- `SabrSampleDeduplicatorTest.java`: SabrSampleDeduplicatorTest
+- `TestManifests.java`
+
+## sabr-source/src/test/java/com/nuvio/sabr/manifest
+
+- `SabrCdnSelectorTest.java`: SabrCdnSelectorTest
+- `SabrManifestParserTest.java`: SabrManifestParserTest
+- `SabrManifestSessionTest.java`: SabrManifestSessionTest
+
+## sabr-source/src/test/java/com/nuvio/sabr/parser
+
+- `SabrStreamBrokenResponseTest.java`: SabrStreamBrokenResponseTest
+- `SabrStreamLiveTest.java`: SabrStreamLiveTest
+- `SabrStreamRedirectTest.java`: SabrStreamRedirectTest
+- `SabrStreamSegmentStartTest.java`: SabrStreamSegmentStartTest
+
+## sabr-source/src/test/java/com/nuvio/sabr/parser/adapter
+
+- `SabrFragmentedMp4AdapterTest.java`: SabrFragmentedMp4AdapterTest
+- `SabrMatroskaAdapterLiveTest.java`: SabrMatroskaAdapterLiveTest
+- `SabrMatroskaAdapterTest.java`: SabrMatroskaAdapterTest
+
+## sabr-source/src/test/java/com/nuvio/sabr/parser/exceptions
+
+- `SabrProtocolErrorTest.java`: SabrProtocolErrorTest
+
+## sabr-source/src/test/java/com/nuvio/sabr/parser/misc
+
+- `SabrExtractorInputLiveInitTest.java`: SabrExtractorInputLiveInitTest
+- `SabrExtractorInputTest.java`: SabrExtractorInputTest
 
 ## vpn-android/src/main/java/com/nuvio/vpn/android
 
@@ -3358,8 +3501,8 @@ shared helpers: `docs/HELPERS.md`.
 - `DownloadsEntry.kt`: rememberHasDownloads(), DownloadsLaunch
 - `ManageVodGroupsPanel.kt`: ManageVodGroupsPanel()
 - `MuiDownloads.kt`: MUI_DL_ALL, MUI_DL_MOVIES, MUI_DL_SERIES, MUI_DL_VIDEOS, MUI_DL_MUSIC, MuiDownloadsHeader(), MuiDownloadingNow(), MuiDownloadsTab(), MuiDownloadVideoCard()
-- `MuiProviderTitle.kt`: MuiProviderTitle()
-- `MuiTidyPage.kt`: MuiTidyFocus, MuiTidyHeader(), MuiPlaylistButton(), MuiTidyBody(), MuiTidyPlaceholder(), FadeRoom()
+- `MuiProviderTitle.kt`: MuiProviderTitle(), providerRuntime()
+- `MuiTidyPage.kt`: MuiTidyFocus, MuiTidyHeader(), MuiTidyBody(), MuiTidyPlaceholder(), FadeRoom()
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
 - `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
@@ -4405,7 +4548,6 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeMpdServer.kt`: YouTubeMpdServer
 - `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
 - `YouTubeStoryboards.kt`: YouTubeStoryboards
-- `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
 
 ## app/src/main/java/com/nuvio/vpn/android
 

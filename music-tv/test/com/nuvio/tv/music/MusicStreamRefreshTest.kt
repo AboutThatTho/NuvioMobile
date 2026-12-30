@@ -52,7 +52,7 @@ class MusicStreamRefreshTest {
         }
         val engine = mockk<ServiceManager>(relaxed = true) {
             every { mediaItemService } returns items
-            every { resetPlaybackClient() } answers { at = 0 }
+            every { beginLookup(true, false) } answers { at = 0 }
             every { switchNextClientNow() } answers { at++ }
         }
         mockkObject(YouTubeAccountScopes)

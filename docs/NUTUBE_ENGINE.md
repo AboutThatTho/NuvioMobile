@@ -17,7 +17,7 @@ Since then we deleted 92 unused upstream files (cleanup pass, `73eaf6d`) and cha
 | Clean-up (commons-io, unused strings, deleted files) | `FileHelpers`, `JsonPathSkipTypeAdapter`, 4 `strings.xml` | Not needed: upstream compiles as is; R8 drops what we don't reach |
 | Already upstream | `RxHelper` | Go back to SmartTube's |
 | General fixes SmartTube could take | sign-in polling backoff and Cancel (`AuthService`), account-list retries and token-only sign-in (`YouTubeAccountManager`), comment replies (`CommentsResult`, `CommentGroupImpl`, `CommentItemImpl`), channel cards in lockups (`CommonHelper`, `CommonItems`, `ItemWrapper`), subtitle labels in the MPD, translation languages merged (`VideoInfoService`, `InnertubeService`), visitor data per client, the web's for app clients (`ClientVisitorService`, `VideoInfo*`), visionOS user agent, `getPlaylist`, `refreshAccounts`, `getNewestCommentsKey`, VPN-bypass socket factory (`OkHttpManager`), device region default (`LocaleManager`) | Patch, then offer upstream as pull requests; each one merged is a patch dropped |
-| Ours only | multi-profile `exportAccounts`/`importAccounts`, `YouTubeMediaItem.fromIds`, public `AppClient`, `resetPlaybackClient`, VISIONOS asked first and TV_DOWNGRADED second (`FormatInfoWrapper`), region override, "Liked music" title for Music | Patch for good, or move into app code where the API allows |
+| Ours only | multi-profile `exportAccounts`/`importAccounts`, `YouTubeMediaItem.fromIds`, public `AppClient`, `beginLookup` and the order for plain streams (`FormatInfoWrapper`, below), the captions-only manifest (`YouTubeMPDBuilder.buildCaptions`), region override, "Liked music" title for Music | Patch for good, or move into app code where the API allows |
 | Unclear | `WatchNextHelper`, `MediaItemMetadataImpl`, `CommonItems` lack upstream's newer subscribe-button parsing | Check whether we reverted it on purpose |
 
 ## How it works (step 1 done, Dec 16)
@@ -33,6 +33,33 @@ Since then we deleted 92 unused upstream files (cleanup pass, `73eaf6d`) and cha
   `build/engine/<module>`, which the modules compile. If SmartTube's copy of a file we changed no longer matches its
   fingerprint, the build stops and names it. No git or other tool is needed at build time.
 - Step 1 compiles exactly the sources we had before (checked file by file), so nothing should behave differently.
+
+## Which client is asked, and SABR (Dec 28)
+
+YouTube answers each of its apps ("clients") differently. The TV client gives SABR streams: YouTube's own protocol, where the player posts
+what it has and the server sends the next piece. `sabr-source/` plays them (SmartTube's module on our Media3, see its README).
+
+- `FormatInfoWrapper` has two orders. `CLIENT_LIST` is SmartTube's (TV, TV_DOWNGRADED, TV_SAMSUNG, VISIONOS, WEB, WEB_EMBED); the client
+  that worked last is asked first next time, as SmartTube does since `d06ce503`. `PLAIN_CLIENT_LIST` starts with VISIONOS, whose streams
+  are plain DASH, and is not remembered.
+- Every lookup starts with `ServiceManager.beginLookup(plainStreams, tvFirst)`. `plainStreams` is for what can't play SABR: Shorts, live
+  streams, the small windows, downloads, Music, trailers and other player apps. The main player and the cards' previews take either.
+  `tvFirst` is for Prefer 5.1 or Dolby sound, which only the TV clients have.
+- `youtube/NuTubeSabr.kt` keeps a video's SABR answer and gives the player a local address (`/yt/<id>.sabr.mpd`) that holds only the
+  captions. `PlayerMediaSourceFactory` puts the SABR source beside it. An answer with both kinds plays as plain DASH.
+- When a SABR stream fails for any reason, `tryNuTubeStreamRefresh` goes on with plain streams from the same position (looked up
+  when the stream is refused, while the player plays what it still has: `SabrErrorPolicy`), and every video is
+  asked for as plain streams for the next 30 minutes. The new player starts at that position (`nuTubeStartPosition`). To try it on a build made with `-Pdebuggable=true`: `adb shell setprop debug.nuvio.nutube403 20`.
+- The TV client needs a token, made in a hidden web page (seconds), good for 12 hours and kept between runs. `ensureLoaded` has the engine
+  make it as nuTube opens (`warmUpCacheIfNeeded`). Anything that ends in `FormatInfoWrapper.resetClient()` (`invalidateCache()`,
+  `importAccounts()`) throws it away: don't call those when nothing changed.
+- Until that is done (`ServiceManager.isWarmedUp`) a lookup asks for plain streams, so the first video doesn't wait: `resolveBlocking`,
+  which then has the TV client made ready 10 seconds later, for the next one. With Prefer 5.1 or Dolby sound TV is asked first all the same.
+  The scripts of the TV client and of the others are loaded under one lock, so don't warm up while a video is being looked up.
+- Lookups go one at a time through `LOOKUPS` (`NuTubeLookupLine.kt`). The one the viewer waits for (`wanted`) is next; one made ahead (a
+  highlighted card, the next video) steps aside for it and starts over after it. A lookup nobody waits for any more ends its request
+  (`ServiceManager.stopLookup`): the engine's threads don't stop when their caller does, and it kept the engine's lock.
+- The lookup's log line (`YouTubeVM`) names the client and the HDR formats it gave (`hdr=`).
 
 ## Moving the pin
 

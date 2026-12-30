@@ -17,7 +17,12 @@ internal fun OnDemandViewModel.requestHomeWindow(kind: VodKind, focused: String?
     if (!homeActive) return
     // Tidy View's folders are only read when one is opened.
     val rows = homeGroups.map { it.first }.filterNot { TidyIds.isFolder(it) }
-    vodHomeWindow(rows, kind, focused?.takeIf { f -> rows.any { it.uid == f } }, HOME_PREFETCH_ROWS, homeLastShownRow).forEach { loadInitialHomeRow(it) }
+    val window = vodHomeWindow(rows, kind, focused?.takeIf { f -> rows.any { it.uid == f } }, HOME_PREFETCH_ROWS, homeLastShownRow)
+    window.forEach { loadInitialHomeRow(it) }
+    // An earlier group with nothing on the page yet (it came back in an update, and its read was stopped) can't be
+    // scrolled to, so nothing else would ever ask for it.
+    rows.filter { it.kind == kind }.takeWhile { it.uid != window.firstOrNull()?.uid }
+        .filter { homeItems[it.uid].isNullOrEmpty() }.forEach { loadInitialHomeRow(it) }
 }
 internal fun OnDemandViewModel.loadInitialHomeRow(category: VodCategory) {
     val uid = category.uid
@@ -56,7 +61,11 @@ internal fun OnDemandViewModel.loadInitialHomeRow(category: VodCategory) {
                     kotlinx.coroutines.delay(1_000)
                     if (homeActive && generation == homeGeneration) loadInitialHomeRow(category)
                 }
-                if (failures >= 2) loadNextHomeRow(category.kind)
+                if (failures >= 2) {
+                    loadNextHomeRow(category.kind)
+                    homeInitialJobs.remove(uid)
+                    updateHomeRows() // The groups that waited for this one
+                }
                 val pending = pendingHomeKinds(_home.value.rows)
                 _home.value = _home.value.copy(loading = _home.value.rows.isEmpty() && pending.isNotEmpty(), pendingKinds = pending, emptyFolders = emptyFolders())
             }

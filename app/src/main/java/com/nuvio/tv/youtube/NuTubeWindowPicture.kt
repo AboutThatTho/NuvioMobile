@@ -106,7 +106,7 @@ internal fun NuTubeWindowPicture(videoId: String) {
         onDispose { player.release() }
     }
     LaunchedEffect(player) {
-        val playable = NuTubeStreamRefresh.lookup(videoId)?.getOrNull() ?: return@LaunchedEffect
+        val playable = NuTubeStreamRefresh.lookup(videoId, plain = true)?.getOrNull() ?: return@LaunchedEffect
         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(playable.headers)
         player.setMediaSource(
             DefaultMediaSourceFactory(http).createMediaSource(

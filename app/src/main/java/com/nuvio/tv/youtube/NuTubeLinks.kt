@@ -39,6 +39,8 @@ internal fun YouTubeViewModel.openLink(
     // Asked again, or for another, while the last one is still being looked up: only the newest opens.
     linkJob?.cancel()
     closeShorts()
+    // Not for a video: it starts first, and the TV client is made ready after it (resolveBlocking).
+    if (link !is NuTubeLinks.Link.Video) warmUpTv()
     when (link) {
         is NuTubeLinks.Link.Search -> search(link.query)
         is NuTubeLinks.Link.Channel -> openLinkedChannel(link)

@@ -70,6 +70,14 @@ Everything since 1.3.0-beta.3.
 - Ambient Mode: choose how long each picture stays, from 10 seconds to 3 minutes. The release year shows beside the genres.
 - Ambient Mode: Allow TV to Sleep lets the TV go to sleep by its own timers while the pictures show. It is off unless you turn it on.
 - Discover: the page opens with its own tab in view, and on a phone held sideways the buttons' names no longer touch the tabs under them.
+- nuTube: pressing Down from the tabs works again after you've moved along the first row. It used to do nothing.
+- nuTube: Download opens with the best quality highlighted, not "Save to" at the bottom.
+- On Demand: when a movie only your provider has comes to its end, you go back to On Demand. It used to open a page that said no add-on knows it.
+- On a TV with the side menu showing, the menu no longer cuts off the edge of the first button at the top of On Demand, Live TV, Sports, the Calendar and Recordings while it's highlighted.
+- Turning a phone while you're typing, in Search or any other text box, no longer closes the app.
+- On Demand: when an update fails, the message names both movies and series if both failed, and says so when your account has expired or the login is refused. Live TV no longer asks you to check your password when the account has expired.
+- On Demand on a TV: in the Classic and Grid layouts the page starts under the buttons at the top, which used to cover the group names. Turning Tidy View off keeps you on its switch.
+- Player: Audio Transcoding replaces Force AC-3. Choose Dolby Digital or Dolby Digital Plus, and which sound formats are converted to it for a soundbar or TV that can't play them. Your old choice carries over (by HeliumMarcos, #144).
 - Player: Dolby Atmos is recognised from the sound itself in MKV files, Blu-ray files and MPV, also when the track's name doesn't say so (#141).
 - Player: DTS-HD tracks say which kind they are, such as DTS-HD MA or DTS:X.
 - Player: movies with Dolby TrueHD or DTS-HD sound no longer play silently on a TV or soundbar that can't decode them; the app decodes the sound itself. A lossless track the device can't play is no longer picked either.
@@ -247,6 +255,7 @@ Everything since 1.3.0-beta.3.
 - German: Settings and Font and Language are translated, and long names in the quick settings are no longer cut off.
 - Arabic: a show's years are in the right order.
 - Live TV: the names in the player's Audio, Record and Quick Channels panels and on game reminders are in Title Case.
+- nuTube asks YouTube for videos the way SmartTube does, as YouTube's TV app first, and plays the streams that app gets (SABR). If one of them stops working, the video goes on from the same place with ordinary streams.
 - Player: Nuvio no longer closes in the middle of a movie or show when a phone connected as its remote drops off.
 - Player: when a video stops for good while Nuvio is looking for a smoother source, it switches source or shows the error instead of loading forever.
 - Player: on devices with little memory the video buffer stays within what Nuvio can spare, so big files are less likely to make it close.
@@ -272,6 +281,19 @@ Everything since 1.3.0-beta.3.
 - On Demand on a phone: the buttons at the top have a line of their own above the page, with Search and Settings always in view. Held sideways, they make way for the posters while you scroll down, as on Home.
 - Manage VOD Groups on a phone: it uses the whole width, so you can read the groups' names, and the buttons are bigger.
 - On Demand: movies and series you already had stay when your provider doesn't answer, or stops part-way, during an update. They used to disappear until an update worked again.
+- On Demand: a group your provider brings back at the top of the page always shows. Sometimes it stayed away until you restarted the app.
+- On Demand on a phone: the arrow beside a row's name opens the whole list in the Modern layout. It did nothing before.
+- Update Now on a playlist updates its movies and series too, not only its channels.
+- On Demand: the playlist button looks like the buttons beside it and follows your theme. It could be black.
+- On Demand: posters, headings and the big picture are no longer darkened along the sides and bottom of the page, and Tidy View is as tall as the buttons beside it.
+- On Demand on a phone: the big picture at the top fades in under the buttons instead of starting at a hard line.
+- On Demand settings: while movies and series import, the progress shows once instead of three times.
+- On Demand: the page opens on your first group. It opened on the second when the first was a big one.
+- On Demand: turning Tidy View on or off keeps the highlight on its button, and its buttons are the same with it on as with it off. A highlighted Tidy View that is off can be read.
+- On Demand on a phone or tablet: the big picture no longer slides over the buttons, See All fits the screen as Home's does, and a title page from your provider has a Back button. Held sideways, a tablet's buttons make way for the posters too.
+- On Demand: a title page from your provider writes a movie's length as "1h 30m" and always shows how many copies there are.
+- Live TV: adding a second playlist, or channels from an add-on, no longer brings back the groups you had hidden. Starred, locked, renamed and reordered groups stay as they were too. If it already happened to you, they return the next time you open the app.
+- Manage VOD Groups: the list fades at its ends, and on a phone nothing looks picked until you tap it.
 - Discover: a new Personalized Discover switch in Settings › Sidebar › Discover. Off, Discover is base Nuvio's page again: browse your add-ons by type, catalog and genre. Our picks, moods, channels and their Home rows go, your ratings stay, and you can still rate.
 - Discover set to Off now also clears its rows from Home and stops making picks in the background. Rating movies and shows, and your trackers, go on as before.
 - With more than one TV, the phone now finds them all more reliably. Switch TV in the remote moves you to another one, and Disconnect shows the TVs you can connect to instead.

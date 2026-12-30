@@ -88,7 +88,7 @@ internal fun NuTubeLivePicture(videoId: String) {
     LaunchedEffect(player, failed) {
         // Fell too far behind the broadcast, or its links ran out: once more from now, then with new links.
         if (failed > MAX_TRIES) return@LaunchedEffect
-        val playable = (if (failed > 1) NuTubeStreamRefresh.refresh(videoId) else NuTubeStreamRefresh.lookup(videoId)?.getOrNull())
+        val playable = (if (failed > 1) NuTubeStreamRefresh.refresh(videoId) else NuTubeStreamRefresh.lookup(videoId, plain = true)?.getOrNull())
             ?: return@LaunchedEffect
         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(playable.headers)
         player.setMediaSource(

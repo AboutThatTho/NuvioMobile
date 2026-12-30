@@ -52,7 +52,8 @@ import com.nuvio.tv.livetv.mui.MuiScale
 import com.nuvio.tv.livetv.mui.MuiSubTab
 import com.nuvio.tv.livetv.mui.MuiTheme
 import com.nuvio.tv.livetv.mui.MuiTopRound
-import com.nuvio.tv.livetv.ondemand.MuiPlaylistButton
+import com.nuvio.tv.ui.components.AtNuvioSize
+import com.nuvio.tv.livetv.ondemand.PlaylistButton
 import com.nuvio.tv.mobile.MobileMode
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.screens.library.FilterOption
@@ -236,7 +237,7 @@ class DropDownMenusTest {
         MuiTopRound(Icons.Default.SwapVert, "Guide Tools", modifier = place, requester = focus, onClick = press)
     }
     @Test fun `from a redesigned page's playlist button`() = redesigned(Alignment.TopCenter, "mui playlist") { place, focus, press ->
-        MuiPlaylistButton("All Playlists", place.focusRequester(focus), press)
+        AtNuvioSize { PlaylistButton("All Playlists", place.focusRequester(focus), press) }
     }
 
     @Test fun `Library's boxes`() {

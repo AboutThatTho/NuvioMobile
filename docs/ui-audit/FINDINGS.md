@@ -1292,3 +1292,263 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Expected: the side menu's colour for the page you are on
 - Cause: the tab took the highlight colour of rows
 - Test: NuvioSkinTest
+
+### UI-109 On Demand darkened its own edges
+- Status: fixed (4273c00053)
+- Severity: medium
+- Seen on: phone upright and sideways; the shade was the same on every setup
+- Page and steps: On Demand > Movies, with a provider that has movies
+- Rule broken, with the measurement: same job, same look: 36 dp of shade on both sides and 56 dp at the bottom, over the first poster of each row and the start of each heading. Home has none
+- Expected: the rows' shared fade only, as on Home
+- Cause: `onDemandEdgeFade` in OnDemandHomeScreen.kt, from before the rows had `pageRowFade`
+- Test: none (removed)
+
+### UI-110 Tidy View was taller than the buttons beside it
+- Status: fixed (4273c00053)
+- Severity: low
+- Seen on: TV, phone sideways, tablet
+- Page and steps: On Demand, the buttons at the top
+- Rule broken, with the measurement: 44 dp beside 40 dp
+- Expected: one height
+- Cause: the switch in it is taller than a line of text
+- Test: OnDemandTopBarOnEveryScreenTest, `the buttons are all the same height`
+
+### UI-111 The big picture started at a hard line under On Demand's buttons
+- Status: fixed (4273c00053)
+- Severity: low
+- Seen on: phone upright
+- Page and steps: On Demand > Movies, at the top
+- Rule broken, with the measurement: a straight edge across the page; on Home the picture runs up behind the status bar
+- Expected: it comes out of the page's colour where a bar is above it
+- Cause: MobileHomeHero's shade starts at 45%
+- Test: none
+
+### UI-112 An import's progress was shown three times
+- Status: fixed (4273c00053)
+- Severity: low
+- Seen on: phone upright
+- Page and steps: Settings > On Demand > Update Movies & Series Now
+- Rule broken, with the measurement: the same line under the page's name, beside the spinner and in the row; the spinner stood 12 dp left of the text above it
+- Expected: once, in line with the text
+- Cause: LiveTvSettingsContent.kt, `LoadingLine`
+- Test: none
+
+### UI-113 A phone's big picture slid up over On Demand's buttons
+- Status: fixed
+- Severity: medium
+- Seen on: phone and tablet upright
+- Page and steps: On Demand > Movies, scroll down
+- Rule broken, with the measurement: the title and its button passed behind the buttons and the status bar
+- Expected: it goes under what is above the page
+- Cause: ModernHomeContent.kt: the picture was moved by the scroll and not clipped
+- Test: none; looked at
+
+### UI-114 On Demand opened on its second group
+- Status: fixed
+- Severity: medium
+- Seen on: TV
+- Page and steps: On Demand, with a first group of 400 titles
+- Rule broken, with the measurement: the highlight stood on group 02 every time
+- Expected: the first group
+- Cause: the first group is read slower than the second and was put in above it; OnDemandViewModelHomeRows.kt
+- Test: OnDemandHomeViewModelTest, `the page opens with its first group, though a later one is read sooner`
+
+### UI-115 A highlighted Tidy View that is off couldn't be read
+- Status: fixed
+- Severity: medium
+- Seen on: TV
+- Page and steps: On Demand, highlight Tidy View
+- Rule broken, with the measurement: a dark knob on a dark track on a white button
+- Expected: the track follows the text colour
+- Cause: NuvioParts.kt, `NuvioSwitch`
+- Test: none; looked at
+
+### UI-116 On Demand's See All had a TV's margins on a phone
+- Status: fixed
+- Severity: medium
+- Seen on: phone upright
+- Page and steps: On Demand > a group's See All
+- Rule broken, with the measurement: 56 dp margins, two wide columns, an empty strip under a cut row; Home's See All has three columns to the bottom
+- Expected: as Home's
+- Cause: OnDemandSeeAll.kt
+- Test: none; looked at
+
+### UI-117 A provider's title page had no Back button
+- Status: fixed
+- Severity: medium
+- Seen on: phone upright and sideways, tablet
+- Page and steps: hold a poster, open the provider's page
+- Rule broken, with the measurement: no way back but the system gesture
+- Expected: the arrow every other page has
+- Cause: MuiProviderTitle.kt
+- Test: none; looked at
+
+### UI-118 A movie's length was written 01:30:00
+- Status: fixed
+- Severity: low
+- Seen on: all
+- Page and steps: the provider's title page
+- Rule broken, with the measurement: "1h 30m" on every other title page
+- Expected: one way
+- Cause: MuiProviderTitle.kt, `providerRuntime`
+- Test: ProviderRuntimeTest
+
+### UI-119 How many copies a movie has was cut off
+- Status: fixed
+- Severity: low
+- Seen on: TV
+- Page and steps: the provider's title page, the button under the title
+- Rule broken, with the measurement: the number came last, after a long group name
+- Expected: the number before the part that can be cut
+- Cause: MuiProviderTitle.kt
+- Test: none; looked at
+
+### UI-120 On Demand's buttons stayed over the posters on a sideways tablet
+- Status: fixed
+- Severity: medium
+- Seen on: tablet sideways
+- Page and steps: On Demand, scroll down
+- Rule broken, with the measurement: on a sideways phone, and on Home, they leave
+- Expected: as Home's
+- Cause: OnDemandTopBar.kt
+- Test: none; looked at
+
+### UI-121 On Demand's buttons stood lower than the other pages'
+- Status: fixed
+- Severity: low
+- Seen on: phone and tablet, both ways
+- Page and steps: On Demand beside any other page
+- Rule broken, with the measurement: 4 dp upright, 6 dp sideways
+- Expected: level
+- Cause: OnDemandTopBar.kt
+- Test: OnDemandTopBarOnEveryScreenTest's pictures
+
+### UI-122 Tidy View changed the size and order of the buttons
+- Status: fixed
+- Severity: low
+- Seen on: all
+- Page and steps: On Demand, turn Tidy View on
+- Rule broken, with the measurement: smaller text and the switch's parts the other way round
+- Expected: the same buttons
+- Cause: MuiTidyPage.kt drew its own
+- Test: PageMenusTest
+
+### UI-123 Tidy View's cards started 4 dp right of their heading
+- Status: fixed
+- Severity: low
+- Seen on: all
+- Page and steps: On Demand, Tidy View
+- Rule broken, with the measurement: 4 dp
+- Expected: one line
+- Cause: MuiTidyPage.kt, `muiGlowPadding`
+- Test: MuiTidyCardsTest
+
+### UI-124 Turning Tidy View on or off lost the highlight
+- Status: fixed
+- Severity: medium
+- Seen on: TV
+- Page and steps: On Demand, OK on Tidy View
+- Rule broken, with the measurement: nothing was highlighted until a key was pressed, then another button was
+- Expected: it stays on Tidy View
+- Cause: each page has its own buttons; OnDemandHomeScreen.kt
+- Test: none; looked at
+
+### UI-125 Manage VOD Groups showed a remote's highlight to a finger, and cut its list off
+- Status: fixed
+- Severity: low
+- Seen on: phone and tablet
+- Page and steps: On Demand Settings > Manage VOD Groups
+- Rule broken, with the measurement: an outlined row nobody chose; the last row was cut in half
+- Expected: no highlight by touch; the list fades
+- Cause: ManageVodGroupsPanel.kt
+- Test: none; looked at
+
+### UI-126 "All playlists"
+- Status: fixed
+- Severity: low
+- Seen on: all
+- Page and steps: On Demand's playlist button
+- Rule broken, with the measurement: a button in sentence case
+- Expected: Title Case, as every other label
+- Cause: strings_iptv_on_demand.xml
+- Test: none
+
+### UI-127 Tidy View's switch couldn't be seen while highlighted
+- Status: fixed
+- Severity: medium
+- Seen on: TV
+- Page and steps: On Demand, highlight on Tidy View, switch off
+- Rule broken, with the measurement: the switch's track was drawn in white on a white button
+- Expected: the switch shows on and off, highlighted or not
+- Cause: NuvioSwitch
+- Test: none; looked at
+
+### UI-128 In Classic and Grid on a TV the first heading was under the buttons
+- Status: fixed
+- Severity: medium
+- Seen on: TV
+- Page and steps: On Demand in Classic or Grid, move down
+- Rule broken, with the measurement: the first heading sat behind the buttons at the top
+- Expected: it starts below them
+- Cause: OnDemandHomeScreen.kt
+- Test: `OnDemandFingerScrollTest`: with a remote the headings start under the buttons in Classic, and in Grid
+
+### UI-129 "See all"
+- Status: fixed
+- Severity: low
+- Seen on: all
+- Page and steps: On Demand, the end of a group's row
+- Rule broken, with the measurement: a button in sentence case
+- Expected: Title Case, as every other label
+- Cause: strings
+- Test: none
+
+### UI-130 After a provider's own movie ended, a page said no add-on knows it
+- Status: fixed
+- Severity: high
+- Seen on: TV
+- Page and steps: On Demand, play a movie that isn't matched to a title, let it end
+- Rule broken, with the measurement: a title page with "Tried meta addons" and the movie's internal id, under the rating question
+- Expected: back to where the movie was opened
+- Cause: the player always opened the title's page; OnDemandAfterPlay.kt
+- Test: OnDemandAfterPlayTest
+
+### UI-131 The side menu cut off the first button while it was highlighted
+- Status: fixed
+- Severity: low
+- Seen on: TV
+- Page and steps: On Demand with the redesign and the side menu showing, highlight on Playlist
+- Rule broken, with the measurement: the pages with the redesign are drawn smaller, so their start margin was narrower than other pages' and the button's edge went under the menu
+- Expected: the whole highlighted button, as on every other page
+- Cause: MuiTopLine.kt, `muiStartMargin`
+- Test: MuiStartMarginTest
+
+### UI-132 A failed On Demand update tells only half
+- Status: fixed
+- Severity: low
+- Seen on: TV
+- Page and steps: Settings > On Demand > Update Movies & Series Now, while the provider answers with an error or the login has expired
+- Rule broken, with the measurement: movies and series both failed, only series are named; an expired login says "Something went wrong."
+- Expected: both named, and the login named as the cause. The saved titles stay, as they should
+- Cause: OnDemandRepository.kt kept one text per provider; XtreamLoginProblem.kt reads the login's details
+- Test: OnDemandFailedImportTest
+
+### UI-133 Turning the phone while typing closed the app
+- Status: fixed
+- Severity: high
+- Seen on: phone
+- Page and steps: Search, type something, turn the phone
+- Rule broken, with the measurement: the app closed ("Cannot get View because the Modifier node is not currently attached"), every time
+- Expected: the page turns and what was typed stays
+- Cause: Compose changes a text box's magnifier while the pages move to the other layout; MobileTurnText.kt
+- Test: MobileTurnTextTest (what was typed stays); the crash only shows on a phone: 10 turns there, with the box in use on the first
+
+### UI-134 After turning the phone, Search's box can't be tapped
+- Status: open (next batch)
+- Severity: medium
+- Seen on: phone
+- Page and steps: open Search, turn the phone either way, tap the box
+- Rule broken, with the measurement: no keyboard and no highlight until the page is opened again; the page's buttons still work. Also in builds from before UI-133
+- Expected: the box takes a tap as before the turn
+- Cause: not found yet
+- Test: none

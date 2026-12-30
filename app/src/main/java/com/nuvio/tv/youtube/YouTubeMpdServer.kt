@@ -26,6 +26,8 @@ import java.util.concurrent.Executors
  */
 object YouTubeMpdServer {
     private const val TAG = "YouTubeCaptions"
+    /** Follows the video id where a manifest holds only its captions. */
+    private const val SABR = ".sabr"
     private const val USER_AGENT =
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
     /** How much text goes to the translator in one request. */
@@ -63,6 +65,12 @@ object YouTubeMpdServer {
         )
         return "http://127.0.0.1:${ensureStarted().localPort}/yt/$videoId.mpd"
     }
+
+    /**
+     * Stores the captions of a video whose picture and sound come by SABR ([NuTubeSabr]), and returns the address it plays from.
+     */
+    fun publishCaptions(videoId: String, mpd: ByteArray, visitorCookie: String?, keepCaptionLanguages: Set<String>): String =
+        publish(videoId + SABR, mpd, visitorCookie, keepCaptionLanguages)
 
     /** Where translated caption lines are remembered between videos; null keeps them in memory only. */
     fun attach(cacheDir: File?) = YouTubeCaptionTranslation.attach(cacheDir)
@@ -256,7 +264,7 @@ object YouTubeMpdServer {
         val request = Request.Builder()
             .url(url)
             .header("User-Agent", USER_AGENT)
-            .header("Referer", "https://www.youtube.com/watch?v=$videoId")
+            .header("Referer", "https://www.youtube.com/watch?v=${videoId.removeSuffix(SABR)}")
             .header("Origin", "https://www.youtube.com")
             .header("Accept-Language", "en-US,en;q=0.9")
             .apply {
@@ -445,7 +453,7 @@ object YouTubeMpdServer {
             if (result == null) reply(out, "404 Not Found", null, null) else reply(out, "200 OK", result.second, result.first)
             return@use
         }
-        val id = Regex("""GET /yt/([^./ ]+)\.mpd""").find(request)?.groupValues?.get(1)
+        val id = Regex("""GET /yt/([^/ ?]+)\.mpd""").find(request)?.groupValues?.get(1)
         val body = id?.let { manifests[it] }
         if (body == null) reply(out, "404 Not Found", null, null) else reply(out, "200 OK", "application/dash+xml", body)
     }
