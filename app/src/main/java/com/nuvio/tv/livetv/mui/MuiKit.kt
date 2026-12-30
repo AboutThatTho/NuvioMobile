@@ -988,7 +988,7 @@ internal fun MuiRoundButton(
  * will not load, the tile shows the channel's initials (or a TV when there is no name either).
  */
 @Composable
-internal fun MuiLogo(url: String?, height: Dp, modifier: Modifier = Modifier, wide: Float = 1f, name: String? = null) {
+internal fun MuiLogo(url: String?, height: Dp, modifier: Modifier = Modifier, wide: Float = 1f, name: String? = null, letters: Color = Mui.Dim) {
     var failed by remember(url) { mutableStateOf(false) }
     val ok = !url.isNullOrBlank() && !failed && !com.nuvio.tv.livetv.ui.DeadLogos.isDead(url)
     val isWide = wide > 1f
@@ -1014,11 +1014,11 @@ internal fun MuiLogo(url: String?, height: Dp, modifier: Modifier = Modifier, wi
                 },
             )
         } else {
-            val letters = name?.let { logoInitials(it) }.orEmpty()
-            if (letters.isNotEmpty()) {
-                Text(letters, color = Mui.Dim, fontWeight = FontWeight.Bold, fontSize = (height.value * 0.34f).sp, maxLines = 1)
+            val initials = name?.let { logoInitials(it) }.orEmpty()
+            if (initials.isNotEmpty()) {
+                Text(initials, color = letters, fontWeight = FontWeight.Bold, fontSize = (height.value * 0.34f).sp, maxLines = 1)
             } else {
-                Icon(Icons.Filled.Tv, null, tint = Mui.Dim, modifier = Modifier.size(height * 0.5f))
+                Icon(Icons.Filled.Tv, null, tint = letters, modifier = Modifier.size(height * 0.5f))
             }
         }
     }

@@ -62,6 +62,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.SortByAlpha
 import androidx.compose.material.icons.filled.VerticalAlignBottom
 import androidx.compose.material.icons.filled.VerticalAlignTop
@@ -164,7 +165,7 @@ internal fun MuiReorderMenu(
 
 // ------------------------------------------------------------------ channel options
 
-private enum class ChannelSheet { MENU, RENAME, NUMBER, LOGO, EPG, ARCHIVE, INFO, RECORD, SCHEDULE, COPY, COPY_SEVERAL, VISIBILITY, FIX_MATCH, BACKUPS }
+private enum class ChannelSheet { MENU, RENAME, NUMBER, LOGO, EPG, ARCHIVE, INFO, RECORD, SCHEDULE, COPY, COPY_SEVERAL, VISIBILITY, FIX_MATCH, BACKUPS, REORDER }
 
 /**
  * Channel options (long press OK on a channel, or the Options button): favorite, record, rename,
@@ -318,6 +319,7 @@ internal fun MuiChannelOptions(
                     if (canMove) add(MuiItem(stringResource(R.string.mui_move_channel_down), hint = if (index < channels.size - 1) stringResource(R.string.mui7_position_of, index + 1, channels.size) else stringResource(R.string.mui7_already_last), icon = Icons.Filled.ArrowDownward) { move(1) })
                     if (canMove) add(MuiItem(stringResource(R.string.mui_move_to_top), hint = if (index == 0) stringResource(R.string.mui7_already_first) else null, icon = Icons.Filled.VerticalAlignTop) { if (index > 0) moveToEnd(true) })
                     if (canMove) add(MuiItem(stringResource(R.string.mui_move_to_bottom), hint = if (index == channels.size - 1) stringResource(R.string.mui7_already_last) else null, icon = Icons.Filled.VerticalAlignBottom) { if (index < channels.size - 1) moveToEnd(false) })
+                    if (canMove && com.nuvio.tv.mobile.keyHintsShown) add(MuiItem(stringResource(R.string.iptv_guide_reorder_channels_menu), hint = stringResource(R.string.mui_reorder_several_hint), icon = Icons.Filled.SwapVert) { sheet = ChannelSheet.REORDER })
                     if (groupId == com.nuvio.tv.livetv.model.ChannelGroup.FAVORITES || groupId.startsWith(com.nuvio.tv.livetv.model.ChannelGroup.CUSTOM_PREFIX)) {
                         add(MuiItem(stringResource(R.string.iptv_guide_sort_a_z), icon = Icons.Filled.SortByAlpha) { vm.sortListByName(groupId); onClose() })
                     }
@@ -377,6 +379,24 @@ internal fun MuiChannelOptions(
         ChannelSheet.LOGO -> MuiLogoPicker(vm, channel, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
         ChannelSheet.BACKUPS -> MuiOwnBackups(vm, channel, onClose = { sheet = ChannelSheet.MENU })
         ChannelSheet.EPG -> MuiEpgPicker(vm, channel, channels, onBack = { sheet = ChannelSheet.MENU })
+        ChannelSheet.REORDER -> {
+            val shown = remember { channels }
+            val groupName = remember { vm.uiState.value.groups.firstOrNull { it.id == groupId }?.title.orEmpty() }
+            MuiReorderPanel(
+                title = stringResource(R.string.iptv_guide_reorder_channels), subtitle = groupName,
+                rows = shown.map { ReorderRow(it.key, it.name, hint = it.number.toString(), logo = it.logo) },
+                startKey = channel.key, logos = true,
+                moveOneHint = stringResource(R.string.iptv_guide_hint_up_down_move_channel),
+                onDone = { keys ->
+                    // Group duplicate channels: a station's other copies go with it.
+                    if (keys != null) {
+                        val ui = vm.uiState.value
+                        vm.saveOrder(groupId, keys.flatMap { k -> ui.alternatives(k).map { it.key }.ifEmpty { listOf(k) } }.distinct())
+                    }
+                    onClose()
+                },
+            )
+        }
         ChannelSheet.FIX_MATCH -> fixShow?.let { show ->
             com.nuvio.tv.livetv.ui.GuideFixMatch(vm, show, channel, onDone = onClose)
         }

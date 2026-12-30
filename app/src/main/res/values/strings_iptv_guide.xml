@@ -11,8 +11,8 @@
     <string name="iptv_guide_left_hide_all">"Left: hide all"</string>
     <string name="iptv_guide_right_show_all">"Right: show all"</string>
     <string name="iptv_guide_back_save_and_return">"Back: save and return"</string>
-    <string name="iptv_guide_reorder_groups">"Reorder groups"</string>
-    <string name="iptv_guide_reorder_channels">"Reorder channels"</string>
+    <string name="iptv_guide_reorder_groups">"Reorder Groups"</string>
+    <string name="iptv_guide_reorder_channels">"Reorder Channels"</string>
     <string name="iptv_guide_up_down_move_the_channel">"Up / Down: move the channel"</string>
     <string name="iptv_guide_ch_ch_move_8_places">"CH+ / CH−: move 8 places"</string>
     <string name="iptv_guide_ok_place_it_here">"OK: place it here"</string>
@@ -268,8 +268,8 @@
     <string name="iptv_guide_removed_from_favorites">Removed %1$d from Favorites</string>
     <string name="iptv_guide_removed_recent">Removed from recently watched</string>
     <string name="iptv_guide_rename_group_menu">Rename group…</string>
-    <string name="iptv_guide_reorder_channels_menu">Reorder channels…</string>
-    <string name="iptv_guide_reorder_groups_menu">Reorder groups…</string>
+    <string name="iptv_guide_reorder_channels_menu">Reorder Channels…</string>
+    <string name="iptv_guide_reorder_groups_menu">Reorder Groups…</string>
     <string name="iptv_guide_replay">REPLAY</string>
     <string name="iptv_guide_save_to_recordings">Save to Recordings</string>
     <string name="iptv_guide_save_visibility_failed">Could not save group visibility. Try again.</string>

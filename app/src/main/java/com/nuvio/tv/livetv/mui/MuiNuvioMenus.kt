@@ -165,7 +165,7 @@ internal fun MuiMenu(
             description = item.hint,
             leading = when {
                 item.flag != null -> { { if (item.flag.isEmpty()) MuiGlobe(24.dp) else MuiFlag(item.flag, 24.dp) } }
-                item.logo != null -> { { MuiLogo(item.logo, 32.dp, name = item.label) } }
+                item.logo != null -> { { MuiLogo(item.logo, 32.dp, name = item.label, letters = androidx.tv.material3.LocalContentColor.current) } }
                 else -> null
             },
         )
