@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import kotlinx.coroutines.isActive
 import android.util.Log
 import com.nuvio.tv.R
 import androidx.lifecycle.viewModelScope
@@ -57,6 +58,7 @@ internal fun YouTubeViewModel.loadRows(label: String, source: () -> io.reactivex
                             val firstEver = !got
                             got = true
                             _state.update { s ->
+                                if (!isActive) return@update s // Another page or tab was opened meanwhile: this answer isn't its
                                 val rows = if (firstEver) batch else s.rows + batch
                                 s.copy(
                                     loading = false,

@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Ce n\'est pas le code affiché sur la TV. Réessayez.</string>
     <string name="tv_link_dont_allow">Ne pas autoriser</string>
     <string name="tv_link_not_now">Personne n\'a répondu sur %1$s. Choisissez-la pour redemander.</string>
+    <string name="tv_link_bar">Barre de connexion à la TV</string>
+    <string name="tv_link_bar_sub">En bas de l’écran quand une TV est à proximité. Si elle est désactivée, « Lire sur la TV » se trouve dans Plus.</string>
+    <string name="tv_link_bar_hidden">« Lire sur la TV » se trouve maintenant dans Plus. Pour rétablir la barre, allez dans Paramètres › Barre de menu.</string>
 </resources>

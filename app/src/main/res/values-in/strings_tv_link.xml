@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Itu bukan kode di TV. Coba lagi.</string>
     <string name="tv_link_dont_allow">Jangan Izinkan</string>
     <string name="tv_link_not_now">Tidak ada yang menjawab di %1$s. Pilih untuk bertanya lagi.</string>
+    <string name="tv_link_bar">Bilah Hubungkan ke TV</string>
+    <string name="tv_link_bar_sub">Di bagian bawah layar saat ada TV di dekat Anda. Jika dimatikan, “Putar di TV” ada di Lainnya.</string>
+    <string name="tv_link_bar_hidden">“Putar di TV” sekarang ada di Lainnya. Untuk menampilkan bilah lagi, buka Pengaturan › Bilah Menu.</string>
 </resources>

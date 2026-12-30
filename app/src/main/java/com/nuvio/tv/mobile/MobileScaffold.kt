@@ -264,7 +264,7 @@ internal fun MobileMoreSheet(
             }
             if (pages.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs).height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.Border))
         }
-        MobileSleepingTvRow(close)
+        MobileTvRow(close)
         if (title != null) Text(
             title, Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs),
             style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextTertiary

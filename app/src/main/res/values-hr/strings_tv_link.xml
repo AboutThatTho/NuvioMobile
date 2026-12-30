@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">To nije kod s TV-a. Pokušajte ponovno.</string>
     <string name="tv_link_dont_allow">Ne dopusti</string>
     <string name="tv_link_not_now">Nitko nije odgovorio na uređaju %1$s. Odaberite ga da pitate ponovno.</string>
+    <string name="tv_link_bar">Traka za povezivanje s TV-om</string>
+    <string name="tv_link_bar_sub">Na dnu zaslona dok je TV u blizini. Kad je isključena, „Reproduciraj na TV-u“ je pod Više.</string>
+    <string name="tv_link_bar_hidden">„Reproduciraj na TV-u“ je sada pod Više. Traku možete vratiti u Postavke › Traka izbornika.</string>
 </resources>

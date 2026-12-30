@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">Это не тот код, что на телевизоре. Попробуйте снова.</string>
     <string name="tv_link_dont_allow">Не разрешать</string>
     <string name="tv_link_not_now">На %1$s никто не ответил. Выберите его, чтобы спросить снова.</string>
+    <string name="tv_link_bar">Панель подключения к ТВ</string>
+    <string name="tv_link_bar_sub">Внизу экрана, когда рядом есть телевизор. Если она выключена, «Смотреть на ТВ» находится в разделе «Ещё».</string>
+    <string name="tv_link_bar_hidden">«Смотреть на ТВ» теперь в разделе «Ещё». Вернуть панель можно здесь: Настройки › Панель меню.</string>
 </resources>

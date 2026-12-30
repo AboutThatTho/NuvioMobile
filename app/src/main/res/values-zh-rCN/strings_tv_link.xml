@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">这不是电视上的代码。请重试。</string>
     <string name="tv_link_dont_allow">不允许</string>
     <string name="tv_link_not_now">%1$s 上无人回应。选择它可再次询问。</string>
+    <string name="tv_link_bar">连接电视栏</string>
+    <string name="tv_link_bar_sub">附近有电视时显示在屏幕底部。关闭后，“在电视上播放”在“更多”中。</string>
+    <string name="tv_link_bar_hidden">“在电视上播放”现在位于“更多”中。要恢复此栏，请前往 设置 › 菜单栏。</string>
 </resources>

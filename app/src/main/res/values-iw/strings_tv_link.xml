@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">זה לא הקוד שבטלוויזיה. נסו שוב.</string>
     <string name="tv_link_dont_allow">לא לאשר</string>
     <string name="tv_link_not_now">אף אחד לא ענה ב-%1$s. בחרו בה כדי לשאול שוב.</string>
+    <string name="tv_link_bar">סרגל חיבור לטלוויזיה</string>
+    <string name="tv_link_bar_sub">בתחתית המסך כשיש טלוויזיה בקרבת מקום. כשהוא כבוי, „הפעלה בטלוויזיה” נמצא תחת עוד.</string>
+    <string name="tv_link_bar_hidden">„הפעלה בטלוויזיה” נמצא עכשיו תחת עוד. כדי להחזיר את הסרגל, עברו אל הגדרות › סרגל תפריט.</string>
 </resources>

@@ -34,4 +34,7 @@
     <string name="tv_link_box_wrong">To ni koda na televizorju. Poskusite znova.</string>
     <string name="tv_link_dont_allow">Ne dovoli</string>
     <string name="tv_link_not_now">Na %1$s ni nihče odgovoril. Izberite ga, da vprašate znova.</string>
+    <string name="tv_link_bar">Vrstica za povezavo s TV-jem</string>
+    <string name="tv_link_bar_sub">Na dnu zaslona, ko je v bližini TV. Ko je izklopljena, je »Predvajaj na TV« pod Več.</string>
+    <string name="tv_link_bar_hidden">»Predvajaj na TV« je zdaj pod Več. Vrstico vrnete v Nastavitve › Menijska vrstica.</string>
 </resources>
