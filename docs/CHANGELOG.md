@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Skip Intro can recognize a show's opening by its sound, so the button fits the exact file you play. Turn on Recognize Openings by Sound in the Skip Segments settings. Sharing what it finds is a separate switch, also off.
 - Sports can show the point spread on game cards and game pages, like KC -3.5, and who is covering it. It is off until you turn on Point Spread in the Sports settings.
 - Sports: three more looks under Match Card Design, with the score on the card: Fade, Stacked and Tiles. Gradient stays the default.
 - Live TV: Reorder Channels and Reorder Groups, in the menu you get by holding OK, move several at once: hold OK to tick them, OK to pick them up, Up and Down to carry them, Back to save.

@@ -3407,4 +3407,8 @@
     <string name="subtitle_on">オン</string>
     <string name="livetv_guide_filter_unknown_help">言語ラベルのない配信を表示するには、チャンネルフィルターで「不明な言語を含める」をオンにしてください。</string>
     <string name="settings_integrations_subtitle">視聴記録アカウントと、Nuvioが連携するサービス</string>
+    <string name="playback_recognize_openings">音でオープニングを認識</string>
+    <string name="playback_recognize_openings_sub">再生中のファイルのオープニングを音楽で見つけます。同じシーズンのエピソード同士と、GitHub の公開データベース nuvio-openings を照合します。音声がこのデバイスの外に出ることはありません。</string>
+    <string name="playback_share_openings">見つけたオープニングを共有</string>
+    <string name="playback_share_openings_sub">時間とオープニングのフィンガープリントを、エピソードと、ファイルのサイズ・長さ・ハッシュ化した名前とともに、その公開データベースに送信します。あなたやアドオンに関する情報は送りません。</string>
 </resources>

@@ -18,6 +18,12 @@ suspend fun PlayerSettingsDataStore.setSkipIntroEnabled(enabled: Boolean) {
         prefs[skipIntroEnabledKey] = enabled
     }
 }
+suspend fun PlayerSettingsDataStore.setRecognizeOpenings(enabled: Boolean) {
+    store().edit { prefs -> prefs[recognizeOpeningsKey] = enabled }
+}
+suspend fun PlayerSettingsDataStore.setShareOpenings(enabled: Boolean) {
+    store().edit { prefs -> prefs[shareOpeningsKey] = enabled }
+}
 suspend fun PlayerSettingsDataStore.setParentalGuideEnabled(enabled: Boolean) {
     store().edit { prefs ->
         prefs[parentalGuideEnabledKey] = enabled

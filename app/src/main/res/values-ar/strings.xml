@@ -3439,4 +3439,8 @@
     <string name="subtitle_on">تشغيل</string>
     <string name="livetv_guide_filter_unknown_help">فعّل «تضمين اللغات غير المعروفة» في مرشحات القنوات لعرض البث دون تسمية لغة.</string>
     <string name="settings_integrations_subtitle">حسابات التتبّع الخاصة بك والخدمات التي يعمل معها Nuvio</string>
+    <string name="playback_recognize_openings">التعرّف على المقدمات بالصوت</string>
+    <string name="playback_recognize_openings_sub">يعثر على المقدمة من موسيقاها في الملف الذي تشغّله، بمقارنة حلقات الموسم ببعضها ومع قاعدة البيانات المفتوحة nuvio-openings على GitHub. لا يغادر الصوت هذا الجهاز أبدًا.</string>
+    <string name="playback_share_openings">مشاركة المقدمات التي عُثر عليها</string>
+    <string name="playback_share_openings_sub">يرسل الأوقات وبصمة المقدمة إلى قاعدة البيانات العامة تلك، مع الحلقة وحجم الملف ومدته واسمه المشفّر. لا شيء عنك أو عن إضافاتك.</string>
 </resources>

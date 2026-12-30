@@ -614,6 +614,7 @@ android {
 dependencies {
     implementation("io.ktor:ktor-client-content-negotiation:" + libs.versions.ktor.get())
     implementation("io.ktor:ktor-serialization-kotlinx-json:" + libs.versions.ktor.get())
+    implementation(project(":opening-sound"))
     implementation(project(":vpn-android"))
     implementation(project(":vpn-core"))
     // nuTube (SmartTube engine) and Music

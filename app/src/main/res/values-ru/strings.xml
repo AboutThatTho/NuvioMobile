@@ -3383,4 +3383,8 @@
     <string name="subtitle_on">Вкл.</string>
     <string name="livetv_guide_filter_unknown_help">Включите «Показывать неизвестные языки» в фильтрах каналов, чтобы видеть потоки без метки языка.</string>
     <string name="settings_integrations_subtitle">Ваши аккаунты отслеживания и сервисы, с которыми работает Nuvio</string>
+    <string name="playback_recognize_openings">Распознавать заставки по звуку</string>
+    <string name="playback_recognize_openings_sub">Находит заставку по музыке в воспроизводимом файле, сравнивая серии сезона между собой и с открытой базой nuvio-openings на GitHub. Звук никогда не покидает это устройство.</string>
+    <string name="playback_share_openings">Делиться найденными заставками</string>
+    <string name="playback_share_openings_sub">Отправляет время и отпечаток заставки в эту публичную базу вместе с серией, размером, длительностью и хешированным именем файла. Ничего о вас и ваших дополнениях.</string>
 </resources>

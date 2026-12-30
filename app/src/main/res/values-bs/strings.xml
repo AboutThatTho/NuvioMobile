@@ -3344,4 +3344,8 @@
     <string name="subtitle_on">Uključeno</string>
     <string name="livetv_guide_filter_unknown_help">Uključi „Uključi nepoznate jezike” u filtrima kanala za prikaz prijenosa bez oznake jezika.</string>
     <string name="settings_integrations_subtitle">Tvoji računi za praćenje i usluge s kojima Nuvio radi</string>
+    <string name="playback_recognize_openings">Prepoznaj uvodne špice po zvuku</string>
+    <string name="playback_recognize_openings_sub">Pronalazi uvodnu špicu po muzici u datoteci koju puštate, poređenjem epizoda sezone međusobno i s otvorenom bazom nuvio-openings na GitHubu. Zvuk nikada ne napušta ovaj uređaj.</string>
+    <string name="playback_share_openings">Dijeli pronađene špice</string>
+    <string name="playback_share_openings_sub">Šalje vremena i otisak špice u tu javnu bazu, uz epizodu i veličinu, trajanje i heširano ime datoteke. Ništa o vama ili vašim dodacima.</string>
 </resources>

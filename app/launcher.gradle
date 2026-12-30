@@ -114,6 +114,10 @@ if (launcherTestAbi != "x86_64") {
     rootProject.findProject(":vpn-android")?.plugins?.withId("com.android.library") {
         rootProject.project(":vpn-android").android.defaultConfig.externalNativeBuild.cmake.abiFilters("armeabi-v7a", "arm64-v8a")
     }
+    // And the one that recognizes openings by their sound (Olaf).
+    rootProject.findProject(":opening-sound")?.plugins?.withId("com.android.library") {
+        rootProject.project(":opening-sound").android.defaultConfig.externalNativeBuild.cmake.abiFilters("armeabi-v7a", "arm64-v8a")
+    }
 }
 // The same for the recording tool's commercial finder (Comskip), compiled for four ABIs by native/dvr.
 if (launcherTestAbi != "x86_64") {
@@ -173,10 +177,12 @@ if (devAbi) {
     if (otherAbi == null) throw new GradleException("-PdevAbi must be arm64-v8a or armeabi-v7a, not '$devAbi'")
     android.splits.abi.enable = false
     android.defaultConfig.ndk.abiFilters.add(devAbi)
-    rootProject.findProject(":vpn-android")?.plugins?.withId("com.android.library") {
-        def cmake = rootProject.project(":vpn-android").android.defaultConfig.externalNativeBuild.cmake
-        cmake.abiFilters.clear()
-        cmake.abiFilters(devAbi)
+    [":vpn-android", ":opening-sound"].each { path ->
+        rootProject.findProject(path)?.plugins?.withId("com.android.library") {
+            def cmake = rootProject.project(path).android.defaultConfig.externalNativeBuild.cmake
+            cmake.abiFilters.clear()
+            cmake.abiFilters(devAbi)
+        }
     }
     def goTask = otherAbi == "arm64-v8a" ? "compileHttpTunnelArm64" : "compileHttpTunnelArm"
     rootProject.findProject(":vpn-android")?.tasks?.matching { it.name == goTask }?.configureEach { enabled = false }

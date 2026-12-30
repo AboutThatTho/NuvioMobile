@@ -382,7 +382,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSettingsDataStoreBuffer.kt`: setBufferMinBufferMs(), setBufferMaxBufferMs(), setBufferForPlaybackMs(), setBufferForPlaybackAfterRebufferMs(), setBufferTargetSizeMb(), setBufferBackBufferDurationMs(), setBufferRetainBackBufferFromKeyframe(), resetBufferSettingsToDefaults(), resetNetworkSettingsToDefaults(), setVodCacheEnabled(), +13
 - `PlayerSettingsDataStoreDecoder.kt`: setMpvHardwareDecodeMode(), setMpvHi10pGnextSoftwareFallbackEnabled(), setLibassRenderType(), setLibassRenderScale(), setLibassRenderMode(), setDv5ToDv81Enabled(), setDv7ToDv81PreserveMappingEnabled(), setDv7HandlingMode(), setDv7LibdoviModeOverride(), setStripHdr10PlusSei(), +2
 - `PlayerSettingsDataStoreLanguages.kt`: parseSubtitleOrganizationMode(), parseMpvHardwareDecodeMode(), normalizeSelectableLanguageCode(), normalizeSecondaryAudioLanguageCode(), resolveDeviceSubtitleLanguage(), resolveSubtitlePreferredLanguage()
-- `PlayerSettingsDataStorePlayback.kt`: setPauseOverlayEnabled(), setOsdClockEnabled(), setSkipIntroEnabled(), setParentalGuideEnabled(), setAutoSkipSegmentTypeEnabled(), setLoadingOverlayEnabled(), setShowPlayerLoadingStatus(), setPlaybackIssueReportsEnabled(), setFrameRateMatchingMode(), setEnableBufferLogs(), +3
+- `PlayerSettingsDataStorePlayback.kt`: setPauseOverlayEnabled(), setOsdClockEnabled(), setSkipIntroEnabled(), setRecognizeOpenings(), setShareOpenings(), setParentalGuideEnabled(), setAutoSkipSegmentTypeEnabled(), setLoadingOverlayEnabled(), setShowPlayerLoadingStatus(), setPlaybackIssueReportsEnabled(), +5
 - `PlayerSettingsDataStoreSubtitles.kt`: setSubtitleSecondaryLanguage(), clearShowOnlyPreferredWithoutLanguage(), setSecondSubtitleStyle(), updateSecondSubtitleStyle(), setSecondSubtitleAutoLanguage(), setSubtitleVerticalOffset(), setSubtitleBold(), setSubtitleTextColor(), setSubtitleBackgroundColor(), setSubtitleOutlineEnabled(), +17
 - `PlayerSettingsTypes.kt`: SubtitleLanguage, displayName, SUBTITLE_LANGUAGE_FORCED, SubtitleLanguageOption, AVAILABLE_SUBTITLE_LANGUAGES, AVAILABLE_TMDB_LANGUAGES, isSubtitleLanguageChoice(), SubtitleStyleSettings, BufferSettings, AudioLanguageOption, +21
 - `SecondSubtitleStyle.kt`: SecondSubtitlePosition, SecondSubtitleStyle
@@ -1193,6 +1193,20 @@ shared helpers: `docs/HELPERS.md`.
 - `TrueHdKeepAliveFiller.kt`: TrueHdKeepAliveFiller
 - `TrueHdMatPacker.kt`: TrueHdMatPacker
 - `TrueHdSilence.kt`: TrueHdSilence, TrueHdSilenceFeeder
+
+## tv/ui/screens/player/openings
+
+- `HeardEpisode.kt`: HeardOpening, HeardEpisode
+- `OpeningContribution.kt`: OpeningContribution, OpeningOutbox
+- `OpeningDatabase.kt`: OpeningDatabase, OpeningFiles
+- `OpeningEar.kt`: OpeningEar
+- `OpeningListener.kt`: OpeningListener
+- `OpeningMatcher.kt`: OpeningMatcher
+- `OpeningRules.kt`: OpeningRules
+- `OpeningSound.kt`: OpeningSoundEntryPoint, OpeningSound
+- `OpeningSoundStore.kt`: OpeningJson, replaceText(), sha256(), prune(), OpeningSoundStore
+- `OtherSeasonsMatcher.kt`: OtherSeasonsMatcher
+- `SharedOpenings.kt`: OpeningEpisode, SharedOpenings, AnimeSongs
 
 ## tv/ui/screens/plugin
 
@@ -2077,6 +2091,14 @@ shared helpers: `docs/HELPERS.md`.
 - `IecTrackReleaseTest.kt`: IecTrackReleaseTest
 - `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/player/openings
+
+- `OpeningListenerTest.kt`: OpeningListenerTest
+- `OpeningMatcherTest.kt`: heardEpisode(), OpeningMatcherTest
+- `OpeningRulesTest.kt`: OpeningRulesTest
+- `OpeningSharingTest.kt`: OpeningSharingTest
+- `OpeningSoundStoreTest.kt`: OpeningSoundStoreTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/profile
 
 - `ProfileEditorPagesTest.kt`: ProfileEditorPagesTest
@@ -2490,6 +2512,14 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 - `SpotifyLibraryTest.kt`: SpotifyLibraryTest
+
+## opening-sound
+
+- `build.gradle.kts`
+
+## opening-sound/src/main/java/com/nuvio/tv/openings
+
+- `Olaf.kt`: OlafNative, Olaf, OlafPrint, OlafFinder
 
 ## sabr-source
 
@@ -4498,7 +4528,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ReferenceFetcher.kt`: ReferenceFetcher
 - `SharedReferenceCache.kt`: SharedReferenceCache
 - `SileroVad.kt`: SileroVad, SileroVadWeights
-- `SpeechAnalyzer.kt`: SpeechAnalyzer
+- `SpeechAnalyzer.kt`: PcmAnalyzer, SpeechAnalyzer, ResampleKernel
 - `SpeechTimeline.kt`: SpeechTimeline, SpeechSegment
 - `SpotConnections.kt`: SpotConnections
 - `SubtitleAudioAligner.kt`: SubtitleAudioAligner

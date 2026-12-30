@@ -96,6 +96,8 @@ import com.nuvio.tv.data.local.setOsdClockEnabled
 import com.nuvio.tv.data.local.setParallelChunkSizeKb
 import com.nuvio.tv.data.local.setParallelConnectionCount
 import com.nuvio.tv.data.local.setParallelNetworkEnabled
+import com.nuvio.tv.data.local.setRecognizeOpenings
+import com.nuvio.tv.data.local.setShareOpenings
 import com.nuvio.tv.data.local.setParentalGuideEnabled
 import com.nuvio.tv.data.local.setPauseOverlayEnabled
 import com.nuvio.tv.data.local.setPlayerPreference
@@ -343,6 +345,14 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setSkipIntroEnabled(enabled: Boolean) {
         playerSettingsDataStore.setSkipIntroEnabled(enabled)
+    }
+
+    suspend fun setRecognizeOpenings(enabled: Boolean) {
+        playerSettingsDataStore.setRecognizeOpenings(enabled)
+    }
+
+    suspend fun setShareOpenings(enabled: Boolean) {
+        playerSettingsDataStore.setShareOpenings(enabled)
     }
 
     suspend fun setParentalGuideEnabled(enabled: Boolean) {

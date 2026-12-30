@@ -3414,4 +3414,8 @@
     <string name="subtitle_on">Zapnuto</string>
     <string name="livetv_guide_filter_unknown_help">Zapněte ve filtrech kanálů Zahrnout neznámé jazyky, aby se zobrazily streamy bez označení jazyka.</string>
     <string name="settings_integrations_subtitle">Vaše sledovací účty a služby, se kterými Nuvio spolupracuje</string>
+    <string name="playback_recognize_openings">Rozpoznávat úvodní znělky podle zvuku</string>
+    <string name="playback_recognize_openings_sub">Najde znělku podle hudby v přehrávaném souboru tak, že porovná díly řady mezi sebou a s otevřenou databází nuvio-openings na GitHubu. Zvuk nikdy neopustí toto zařízení.</string>
+    <string name="playback_share_openings">Sdílet nalezené znělky</string>
+    <string name="playback_share_openings_sub">Odešle časy a otisk znělky do této veřejné databáze spolu s dílem a velikostí, délkou a hashovaným názvem souboru. Nic o vás ani o vašich doplňcích.</string>
 </resources>

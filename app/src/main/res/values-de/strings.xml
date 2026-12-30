@@ -3403,4 +3403,8 @@
     <string name="subtitle_on">An</string>
     <string name="livetv_guide_filter_unknown_help">Aktiviere in den Senderfiltern „Unbekannte Sprachen einschließen“, um Feeds ohne Sprachangabe anzuzeigen.</string>
     <string name="settings_integrations_subtitle">Deine Tracking-Konten und die Dienste, mit denen Nuvio arbeitet</string>
+    <string name="playback_recognize_openings">Intros am Klang erkennen</string>
+    <string name="playback_recognize_openings_sub">Findet das Intro an seiner Musik in der Datei, die du abspielst, indem die Folgen einer Staffel miteinander und mit der offenen Datenbank nuvio-openings auf GitHub verglichen werden. Der Ton verlässt dieses Gerät nie.</string>
+    <string name="playback_share_openings">Gefundene Intros teilen</string>
+    <string name="playback_share_openings_sub">Sendet die Zeiten und den Fingerabdruck des Intros an diese öffentliche Datenbank, dazu die Folge sowie Größe, Länge und gehashten Namen der Datei. Nichts über dich oder deine Add-ons.</string>
 </resources>

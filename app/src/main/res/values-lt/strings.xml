@@ -3252,4 +3252,8 @@
     <string name="subtitle_on">Įjungta</string>
     <string name="livetv_guide_filter_unknown_help">Kanalų filtruose įjunkite „Įtraukti nežinomas kalbas“, kad matytumėte srautus be kalbos žymės.</string>
     <string name="settings_integrations_subtitle">Jūsų sekimo paskyros ir paslaugos, su kuriomis veikia Nuvio</string>
+    <string name="playback_recognize_openings">Atpažinti įžangas iš garso</string>
+    <string name="playback_recognize_openings_sub">Randa įžangą pagal jos muziką leidžiamame faile, lygindama sezono serijas tarpusavyje ir su atvira duomenų baze nuvio-openings „GitHub“ svetainėje. Garsas niekada nepalieka šio įrenginio.</string>
+    <string name="playback_share_openings">Dalytis rastomis įžangomis</string>
+    <string name="playback_share_openings_sub">Siunčia laikus ir įžangos atspaudą į tą viešą duomenų bazę kartu su serija ir failo dydžiu, trukme bei maišos pavadinimu. Nieko apie jus ar jūsų priedus.</string>
 </resources>

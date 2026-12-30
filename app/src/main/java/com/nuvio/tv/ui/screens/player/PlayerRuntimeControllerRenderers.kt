@@ -145,7 +145,7 @@ internal class SubtitleOffsetRenderersFactory(
         // unselected codecs keep native IEC/passthrough support.
         var speedAwareSink: PlaybackSpeedAwareAudioSink? = null
         val iecAudioSink = IecPassthroughAudioSink(
-            sink = AudioSyncTaps.wrapAudioSink(baseAudioSink),
+            sink = AudioSyncTaps.wrapAudioSink(com.nuvio.tv.ui.screens.player.openings.OpeningSound.wrapAudioSink(baseAudioSink)),
             hbrIecEnabled = !bluetoothForcePcm,
             outputRouteKey = { AudioOutputRouteDetector.detect(context)?.key },
             receiverTakes = IecReceiverReader(context)::takes,

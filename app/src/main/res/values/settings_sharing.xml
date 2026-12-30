@@ -556,8 +556,10 @@
     <string name="sharing_f_profile_player_settings_post_play_recommendations_enabled">Recommendations After Playing</string>
     <string name="sharing_f_profile_player_settings_player_preference">Preferred Player</string>
     <string name="sharing_f_profile_player_settings_remember_audio_delay_per_device">@string/audio_remember_delay_per_device</string>
+    <string name="sharing_f_profile_player_settings_recognize_openings_enabled">@string/playback_recognize_openings</string>
     <string name="sharing_f_profile_player_settings_resize_mode">Picture Size</string>
     <string name="sharing_f_profile_player_settings_show_player_loading_status">@string/playback_show_loading_status</string>
+    <string name="sharing_f_profile_player_settings_share_openings_enabled">@string/playback_share_openings</string>
     <string name="sharing_f_profile_player_settings_skip_intro_enabled">@string/playback_skip_intro</string>
     <string name="sharing_f_profile_player_settings_still_watching_enabled">Are you still watching?</string>
     <string name="sharing_f_profile_player_settings_still_watching_episode_threshold">Ask After (episodes)</string>

@@ -97,6 +97,8 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val pauseOverlayEnabledKey = booleanPreferencesKey("pause_overlay_enabled")
     internal val osdClockEnabledKey = booleanPreferencesKey("osd_clock_enabled")
     internal val skipIntroEnabledKey = booleanPreferencesKey("skip_intro_enabled")
+    internal val recognizeOpeningsKey = booleanPreferencesKey("recognize_openings_enabled")
+    internal val shareOpeningsKey = booleanPreferencesKey("share_openings_enabled")
     internal val parentalGuideEnabledKey = booleanPreferencesKey("parental_guide_enabled")
     internal val autoSkipSegmentTypesKey = stringSetPreferencesKey("auto_skip_segment_types")
 
@@ -542,6 +544,8 @@ class PlayerSettingsDataStore @Inject constructor(
                 pauseOverlayEnabled = prefs[pauseOverlayEnabledKey] ?: true,
                 osdClockEnabled = prefs[osdClockEnabledKey] ?: true,
                 skipIntroEnabled = prefs[skipIntroEnabledKey] ?: true,
+                recognizeOpenings = prefs[recognizeOpeningsKey] ?: false,
+                shareOpenings = prefs[shareOpeningsKey] ?: false,
                 parentalGuideEnabled = prefs[parentalGuideEnabledKey] ?: true,
                 autoSkipSegmentTypes = prefs[autoSkipSegmentTypesKey]
                     ?.mapNotNull(AutoSkipSegmentType::fromStoredValue)

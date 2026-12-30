@@ -1127,6 +1127,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                         inspectDolbyVisionRpu = DoviBridge.isInspectionAvailable(),
                         statsGeneration = dvStatsGeneration
                     ).let { if (isStalker) it else autoSyncExtractorsFactory(it, url, headers) } // AutoSync hook
+                        .let { if (com.nuvio.tv.ui.screens.player.openings.OpeningSound.isEnabled(playerSettings)) com.nuvio.tv.ui.screens.player.openings.OpeningSound.wrapExtractors(it) else it }
             configureBdavAutoSync() // AutoSync hook for Blu-ray clips
 
             setLoadingStatus(
@@ -1207,6 +1208,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             } else {
                 buildDefaultPlayer()
             }
+            if (!isStalker) _exoPlayer?.let { com.nuvio.tv.ui.screens.player.openings.OpeningSound.start(this@initializePlayer, it, playerSettings) }
             _loadControl = loadControl
             activePlayerUsesLibass = useLibass
             libassPipelineSwitchInFlight = false

@@ -3395,4 +3395,8 @@
     <string name="subtitle_on">Til</string>
     <string name="livetv_guide_filter_unknown_help">Slå Medtag ukendte sprog til i kanalfiltrene for at vise streams uden sprogmærke.</string>
     <string name="settings_integrations_subtitle">Dine trackingkonti og de tjenester, Nuvio arbejder med</string>
+    <string name="playback_recognize_openings">Genkend introer på lyden</string>
+    <string name="playback_recognize_openings_sub">Finder introen på dens musik i den fil, du afspiller, ved at sammenligne sæsonens afsnit med hinanden og med den åbne database nuvio-openings på GitHub. Lyden forlader aldrig denne enhed.</string>
+    <string name="playback_share_openings">Del fundne introer</string>
+    <string name="playback_share_openings_sub">Sender tiderne og introens fingeraftryk til den offentlige database sammen med afsnittet og filens størrelse, længde og hashede navn. Intet om dig eller dine tilføjelser.</string>
 </resources>

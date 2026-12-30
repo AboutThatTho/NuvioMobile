@@ -3287,4 +3287,8 @@
     <string name="subtitle_on">Activado</string>
     <string name="livetv_guide_filter_unknown_help">Activa «Incluir idiomas desconocidos» en los filtros de canales para ver las señales sin idioma indicado.</string>
     <string name="settings_integrations_subtitle">Tus cuentas de seguimiento y los servicios con los que funciona Nuvio</string>
+    <string name="playback_recognize_openings">Reconocer intros por el sonido</string>
+    <string name="playback_recognize_openings_sub">Encuentra la intro por su música en el archivo que reproduces, comparando los episodios de la temporada entre sí y con la base de datos abierta nuvio-openings en GitHub. El sonido nunca sale de este dispositivo.</string>
+    <string name="playback_share_openings">Compartir intros encontradas</string>
+    <string name="playback_share_openings_sub">Envía los tiempos y la huella de la intro a esa base de datos pública, con el episodio y el tamaño, la duración y el nombre cifrado (hash) del archivo. Nada sobre ti ni tus complementos.</string>
 </resources>
