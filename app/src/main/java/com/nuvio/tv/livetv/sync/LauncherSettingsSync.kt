@@ -43,7 +43,7 @@ internal object LauncherSettingsSync {
         Store("launcher_menu_names"),
         Store("launcher_menu_logo"),
         Store("launcher_home_size"),
-        Store("youtube_settings", local = setOf("last_tab")),
+        Store("youtube_settings", local = setOf("last_tab", "preferred_height", "codec_preference", "compatibility_mode")), // What this device can play is its own
         // These three combine item by item (NuTubeListMerge).
         Store("nutube_pinned_channels"),
         Store("nutube_hidden_rows"),

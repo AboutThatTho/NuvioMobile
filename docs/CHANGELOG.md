@@ -9,6 +9,8 @@ Everything since 1.3.0-beta.3.
 - Settings > Downloads: Show Download Buttons takes the download buttons off the title pages and menus (by HeliumMarcos).
 - Home: the watched badges are there right after a start or waking the TV, and go when a series gets new episodes (by HeliumMarcos).
 - New: Private PIN Keypad, in Settings › Account & Profiles (off at first). Enter PINs as on Google TV: Up and Down light a whole row, and Left, OK or Right picks the number, so nobody watching the TV sees which. For profile PINs, locked Settings and the Live TV PIN.
+- nuTube: Starting Quality, Codec and Playback Compatibility in Settings now work for every video, not only Shorts. Starting Quality and the player's Quality menu are one choice, 2160p can be picked on every box, and boxes with 3 GB of memory are no longer held to 1080p.
+- nuTube opens YouTube links from other apps: videos, Shorts, live streams, playlists, channels and searches. Android may ask which app to use.
 - Live TV: a new parental PIN has 4 digits, typed twice, like a profile's. A longer one you already have still works.
 - Every player remembers whether you turned subtitles on or off, for what you watch next too: movies and shows (in the language you picked), Live TV and nuTube. A title or channel where you chose before keeps its own.
 - Phones: choose how the bar at the bottom looks, in Settings > Menu Bar > Navigation Bar: Standard, or Adaptive, Always Expanded, Always Compact and Classic as in the Nuvio phone app. You can try each one right there.

@@ -417,7 +417,8 @@ object YouTubeSettings {
         if (!compatibilityActive(context)) return qualityChoices
         val cap = compatibilityMaxHeight(context)
         val lower = qualityChoices.filter { it in 1 until cap }.sortedDescending()
-        val higher = qualityChoices.filter { it > cap }.sorted()
+        // The highest first: picking one ends compatibility, and the full list, which goes down, carries on from there.
+        val higher = qualityChoices.filter { it > cap }.sortedDescending()
         return listOf(0, cap) + lower + higher
     }
 
@@ -514,7 +515,7 @@ object YouTubeSettings {
         }
     }
 
-    private const val COMPATIBILITY_AUTO = "auto"
-    private const val COMPATIBILITY_ON = "on"
-    private const val COMPATIBILITY_OFF = "off"
+    const val COMPATIBILITY_AUTO = "auto"
+    const val COMPATIBILITY_ON = "on"
+    const val COMPATIBILITY_OFF = "off"
 }

@@ -8,11 +8,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
+import androidx.media3.common.TrackSelectionParameters
 import androidx.media3.common.Tracks
 import androidx.media3.exoplayer.ExoPlayer
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.youtube.YouTubeSettings
 import kotlin.math.roundToInt
 
 /** One choice in nuTube's quality menu: a picture height and frame rate ("1080p60"). */
@@ -22,18 +24,44 @@ internal data class NuTubeQuality(val height: Int, val fps: Int) {
 
 /**
  * nuTube's video quality, as SmartTube offers it: Auto, or a fixed height that is kept for every video until changed.
- * The choice is stored per device; [NuTubeQualityHook] applies it to each new video.
+ * The same choice as Starting Quality in nuTube's settings. [startWith] starts each video with it, and [NuTubeQualityHook]
+ * sees to it when the video doesn't have that height, or not in the preferred format.
  */
 internal object NuTubeQualityChoice {
-    private const val PREFS = "nutube_quality"
-    private const val HEIGHT = "height"
+    /** The player's menu kept its own choice here, which the settings didn't show or change. */
+    private const val OLD_PREFS = "nutube_quality"
+    private const val OLD_HEIGHT = "height"
 
     /** The chosen height, or 0 for Auto. */
-    fun height(context: Context): Int =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(HEIGHT, 0)
+    fun height(context: Context): Int {
+        val old = context.getSharedPreferences(OLD_PREFS, Context.MODE_PRIVATE)
+        if (old.contains(OLD_HEIGHT)) {
+            // What played until now goes on playing
+            old.getInt(OLD_HEIGHT, 0).takeIf { it > 0 }?.let { save(context, it) }
+            old.edit().remove(OLD_HEIGHT).apply()
+        }
+        return if (YouTubeSettings.preferredHeight(context) > 0) YouTubeSettings.effectivePreferredHeight(context) else 0
+    }
 
     fun save(context: Context, height: Int) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(HEIGHT, height).apply()
+        YouTubeSettings.setPreferredHeight(context, height)
+        YouTubeSettings.onUserSelectedQuality(context, height)
+    }
+
+    /** The settings' codec, quality and compatibility, for the first picture already: a change after it starts the stream again. */
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    fun startWith(context: Context, params: TrackSelectionParameters.Builder) {
+        params.setPreferredVideoMimeTypes(*YouTubeSettings.codecMimeOrder(context).toTypedArray())
+        val chosen = height(context)
+        if (chosen > 0) params.setMaxVideoSize(Int.MAX_VALUE, chosen).clearViewportSizeConstraints().setForceHighestSupportedBitrate(true)
+        else auto(context, params)
+    }
+
+    /** Auto: as the line and the screen allow, up to what compatibility allows on a small box. */
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    private fun auto(context: Context, params: TrackSelectionParameters.Builder) {
+        val most = YouTubeSettings.effectivePreferredHeight(context).takeIf { it > 0 } ?: Int.MAX_VALUE
+        params.setMaxVideoSize(Int.MAX_VALUE, most).setForceHighestSupportedBitrate(false).setViewportSizeToPhysicalDisplaySize(true)
     }
 
     /** The qualities the current video offers, best first. */
@@ -57,9 +85,9 @@ internal object NuTubeQualityChoice {
      * Plays [quality], or lets the player choose (Auto) when null. A fixed height that the video doesn't have takes
      * the nearest one below it (or the lowest), and prefers the format already playing (VP9, AV1 or H.264).
      */
-    fun apply(player: Player, quality: NuTubeQuality?) {
+    fun apply(context: Context, player: Player, quality: NuTubeQuality?) {
         val params = player.trackSelectionParameters.buildUpon().clearOverridesOfType(C.TRACK_TYPE_VIDEO)
-        if (quality != null) {
+        if (quality == null) auto(context, params) else {
             val candidates = player.currentTracks.groups.filter { it.type == C.TRACK_TYPE_VIDEO }
                 .sortedByDescending { it.isSelected }
                 .flatMap { group -> (0 until group.length).filter { group.isTrackSupported(it) }.map { group to it } }
@@ -88,7 +116,7 @@ private fun NuTubeQualityHook(player: ExoPlayer?) {
                 val key = player.currentMediaItem?.mediaId to player.currentMediaItemIndex
                 if (height <= 0 || appliedFor == key || tracks.groups.none { it.type == C.TRACK_TYPE_VIDEO }) return
                 appliedFor = key
-                NuTubeQualityChoice.apply(player, NuTubeQuality(height, 30))
+                NuTubeQualityChoice.apply(context, player, NuTubeQuality(height, 30))
             }
         }
         player.addListener(listener)
@@ -121,7 +149,7 @@ private fun NuTubeQualityDialog(player: ExoPlayer, onDismiss: () -> Unit) {
             stringResource(R.string.nutube_quality_auto),
             onClick = {
                 NuTubeQualityChoice.save(context, 0)
-                NuTubeQualityChoice.apply(player, null)
+                NuTubeQualityChoice.apply(context, player, null)
                 onDismiss()
             },
             value = if (chosen <= 0) playing?.label?.let { "✓ $it" } ?: "✓" else null
@@ -131,7 +159,7 @@ private fun NuTubeQualityDialog(player: ExoPlayer, onDismiss: () -> Unit) {
                 quality.label,
                 onClick = {
                     NuTubeQualityChoice.save(context, quality.height)
-                    NuTubeQualityChoice.apply(player, quality)
+                    NuTubeQualityChoice.apply(context, player, quality)
                     onDismiss()
                 },
                 value = if (chosen > 0 && playing == quality) "✓" else null
