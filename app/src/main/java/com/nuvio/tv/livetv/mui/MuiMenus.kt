@@ -88,6 +88,7 @@ import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
@@ -164,7 +165,7 @@ internal fun MuiReorderMenu(
 
 // ------------------------------------------------------------------ channel options
 
-private enum class ChannelSheet { MENU, RENAME, NUMBER, LOGO, EPG, ARCHIVE, INFO, RECORD, SCHEDULE, COPY, COPY_SEVERAL, VISIBILITY, FIX_MATCH, BACKUPS }
+private enum class ChannelSheet { MENU, RENAME, NUMBER, LOGO, EPG, ARCHIVE, INFO, RECORD, SCHEDULE, COPY, COPY_SEVERAL, VISIBILITY, FIX_MATCH, BACKUPS, FAVORITES }
 
 /**
  * Channel options (long press OK on a channel, or the Options button): favorite, record, rename,
@@ -308,6 +309,7 @@ internal fun MuiChannelOptions(
                     if (groupId.startsWith(com.nuvio.tv.livetv.model.ChannelGroup.CUSTOM_PREFIX)) {
                         add(MuiItem(stringResource(R.string.mui7_remove_from_group), icon = Icons.Filled.RemoveCircleOutline) { vm.removeFromGroup(groupId, channel); onClose() })
                     }
+                    if (canPickFavorites(groupId)) add(MuiItem(stringResource(R.string.mui7_pick_favs), hint = stringResource(R.string.mui7_pick_favs_hint), icon = Icons.Filled.StarBorder) { sheet = ChannelSheet.FAVORITES })
                     add(MuiItem(stringResource(R.string.mui7_copy_to_group_ch), icon = Icons.Filled.ContentCopy) { sheet = ChannelSheet.COPY })
                     add(MuiItem(stringResource(R.string.mui7_copy_several), icon = Icons.Filled.LibraryAdd) { sheet = ChannelSheet.COPY_SEVERAL })
                     if (groupId.isNotEmpty() && vm.isCopyIn(groupId, channel)) {
@@ -373,6 +375,7 @@ internal fun MuiChannelOptions(
         ChannelSheet.SCHEDULE -> MuiScheduleRecording(vm, channel, onClose = { sheet = ChannelSheet.MENU })
         ChannelSheet.COPY -> MuiCopyOne(vm, channel, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
         ChannelSheet.COPY_SEVERAL -> MuiCopySeveral(vm, channel, channels, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
+        ChannelSheet.FAVORITES -> MuiPickFavorites(vm, groupId, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
         ChannelSheet.VISIBILITY -> MuiChannelVisibility(vm, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
         ChannelSheet.LOGO -> MuiLogoPicker(vm, channel, onBack = { sheet = ChannelSheet.MENU }, onDone = onClose)
         ChannelSheet.BACKUPS -> MuiOwnBackups(vm, channel, onClose = { sheet = ChannelSheet.MENU })
