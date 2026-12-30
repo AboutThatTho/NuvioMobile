@@ -6,6 +6,9 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.unit.TextUnit
@@ -240,6 +243,7 @@ internal fun MusicNowPlayingScreen(
     var phoneButton by remember { mutableStateOf<(@Composable () -> Unit)?>(null) } // An upright phone has one button there.
     settings?.invoke(MenuBar(topButtonsAt, phoneButton.takeIf { onPhone } ?: { topButtons(Modifier) }))
 
+    var artEnds by remember { mutableFloatStateOf(0f) }
     val artwork: @Composable (Modifier) -> Unit = { width ->
         androidx.compose.foundation.layout.BoxWithConstraints(
             width,
@@ -251,7 +255,7 @@ internal fun MusicNowPlayingScreen(
             val art = (if (constraints.hasBoundedHeight) minOf(sizes.art, maxHeight - 12.dp, maxWidth / 1.07f) else sizes.art).coerceAtLeast(140.dp)
             val f = art / 300.dp
             Box(
-                Modifier.size(art),
+                Modifier.size(art).onGloballyPositioned { artEnds = it.boundsInRoot().bottom },
                 contentAlignment = Alignment.Center
             ) {
                 MusicVinyl(
@@ -424,10 +428,7 @@ internal fun MusicNowPlayingScreen(
                             MusicPlayerButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous), onClick = { MusicPlayer.previous() })
                             MusicPlayerButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), onClick = { MusicPlayer.next() })
                             songButtons()
-                            if (!sizes.scrolls) {
-                                Spacer(Modifier.weight(1f))
-                                playButtons()
-                            }
+                            if (!sizes.scrolls) playButtons()
                         }
                         // A phone on its side has no room for them all in one row.
                         if (sizes.scrolls) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { playButtons() }
@@ -452,7 +453,8 @@ internal fun MusicNowPlayingScreen(
                                 }
                             } }
                         }
-                        Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp).focusRequester(panelFocus).focusProperties {
+                        var panelAt by remember { mutableStateOf(Rect.Zero) }
+                        Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp).onGloballyPositioned { panelAt = it.boundsInRoot() }.focusRequester(panelFocus).focusProperties {
                             onExit = { if (requestedFocusDirection == FocusDirection.Down) seekFocus.tryRequestFocus() || playFocus.tryRequestFocus() }
                         }.focusGroup()) {
                             when (nowTab) {
@@ -465,7 +467,11 @@ internal fun MusicNowPlayingScreen(
                                         else -> LyricsSize.FULL // A tablet on its side has the room.
                                     },
                                     modifier = Modifier.fillMaxSize(),
-                                    captionRoom = if (touch) 40.dp else 28.dp,
+                                    // The last line ends with the cover, and only the source is lower, unless the cover is too small for them.
+                                    captionRoom = with(LocalDensity.current) {
+                                        val least = if (touch) 40.dp else 28.dp
+                                        if (!sizes.scrolls && (artEnds - panelAt.top).toDp() >= LYRICS_LEAST) (panelAt.bottom - artEnds).toDp().coerceAtLeast(least) else least
+                                    },
                                     // Where they come from, and OK for the next source.
                                     caption = { ready ->
                                         NowPlayingLink(
@@ -544,6 +550,9 @@ private fun NowPlayingBackdrop(tint: Color?, cover: String?) {
 internal fun Modifier.remoteStep(key: Key, go: () -> Boolean) = onPreviewKeyEvent { it.type == KeyEventType.KeyDown && it.key == key && go() }
 
 internal val LINK_ROOM = 6.dp
+
+/** Lower than this, five lines of lyrics are too small to read from a sofa. */
+private val LYRICS_LEAST = 160.dp
 
 /** A name that opens something when there is an [onClick] (the song's artist, the next lyrics source). [room]: above and below the name, in the highlight and for a finger. [rest]: how strong it is when not highlighted. */
 @Composable

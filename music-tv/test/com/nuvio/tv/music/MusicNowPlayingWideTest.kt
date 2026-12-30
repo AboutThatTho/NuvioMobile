@@ -203,14 +203,19 @@ class MusicNowPlayingWideTest {
         val field = MusicPlayerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }
         @Suppress("UNCHECKED_CAST") val playing = field.get(MusicPlayer) as MutableStateFlow<MusicPlayerStore.State>
         fun at(line: Int) { playing.value = playing.value.copy(positionMs = line * 4000L + 2000); settle() }
+        val source = place("Lyrics: LRCLIB")
+        // The cover ends 14 dp over the song's name, and the lyrics with it, whichever lines show.
+        fun endsWithCover(line: String) = compose.onAllNodesWithText(line, substring = true).let { all -> (0 until all.fetchSemanticsNodes().size).maxOf { all[it].getUnclippedBoundsInRoot().bottom } }
+            .let { assertTrue("$line ends at $it", kotlin.math.abs((place("Let It Happen 1").top - 14.dp - it).value) < 2f) }
+        endsWithCover("noise 7")
         at(7)
         screen.picture(compose, "tv source long line")
-        val long = compose.onAllNodesWithText("All this running around", substring = true)
-        val lowest = (0 until long.fetchSemanticsNodes().size).maxOf { long[it].getUnclippedBoundsInRoot().bottom }
-        assertTrue("${place("Lyrics: LRCLIB")} is right under $lowest", place("Lyrics: LRCLIB").top - lowest in 0.dp..12.dp)
+        endsWithCover("All this running around")
+        assertEquals("The source stays in its place", source, place("Lyrics: LRCLIB"))
         compose.assertNothingCutOff { settle() }
         at(28)
         screen.picture(compose, "tv source end")
+        endsWithCover("All this running around")
     }
 
     @Test fun `lyrics without times have their source under them`() {

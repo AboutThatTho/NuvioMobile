@@ -1,10 +1,8 @@
 package com.nuvio.tv.music
 
-import androidx.compose.animation.core.snap
+import androidx.compose.ui.util.lerp
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -85,7 +83,7 @@ import kotlin.math.roundToInt
 /** How large lyrics are: under the player on a phone, beside it, or over the whole screen (and beside it on a tablet). */
 internal enum class LyricsSize(val sung: TextUnit, val untimed: TextUnit, val gap: Dp) {
     SMALL(MusicType.Headline, MusicType.Title, 12.dp),
-    SIDE(MusicType.Display, MusicType.Large, 22.dp),
+    SIDE(MusicType.Display, MusicType.Large, 16.dp),
     FULL(MusicType.Hero, MusicType.Headline, 28.dp)
 }
 
@@ -108,16 +106,20 @@ internal fun lyricInFocus(lines: List<LyricLine>, positionMs: Long): Int {
     return before.coerceAtMost((lines.count { !it.isGap } - 1).coerceAtLeast(0))
 }
 
-/** How much smaller lyrics are drawn (1 = not at all) so that any five lines, long ones on two rows, fit in the height. */
-internal fun lyricFit(heights: (scale: Float) -> List<Float>, gap: Float, room: Float): Float = FITS.firstOrNull { scale ->
+/**
+ * How much smaller lyrics are drawn (1 = not at all) so that any five lines, long ones on two rows, fit in the height:
+ * around the line in the middle of it or, [onBottom], with the last of them on its bottom edge.
+ */
+internal fun lyricFit(heights: (scale: Float) -> List<Float>, gap: Float, room: Float, onBottom: Boolean = false): Float = FITS.firstOrNull { scale ->
     val tall = heights(scale)
+    if (onBottom) return@firstOrNull tall.windowed(2 * LINES_AROUND + 1, partialWindows = true).all { it.sum() + gap * scale * (it.size - 1) <= room }
     tall.indices.all { at ->
         fun side(step: Int) = tall[at] / 2 + (1..LINES_AROUND).sumOf { tall.getOrNull(at + it * step)?.plus(gap * scale)?.toDouble() ?: 0.0 }
         maxOf(side(-1), side(1)) <= room / 2
     }
 } ?: FITS.last()
 
-private val FITS = listOf(1f, 0.9f, 0.8f, 0.7f, 0.6f, 0.5f)
+private val FITS = listOf(1f, 0.9f, 0.8f, 0.75f, 0.7f, 0.65f, 0.6f, 0.55f, 0.5f)
 
 /** The song's lyrics: following the song where they are timed, otherwise the whole text to scroll through. */
 @Composable
@@ -128,16 +130,13 @@ internal fun LyricsPanel(
     modifier: Modifier = Modifier,
     /** Shows where the lyrics come from under them, with Try Another Source while there is one. */
     onTryAnother: (() -> Unit)? = null,
-    /** A caption right under the last line that shows, going up and down with it, and the room kept for it. */
+    /** A caption right under the last line, which then keeps to one place over it; and the room under the lyrics, for it at least. */
     caption: (@Composable (MusicLyricsViewModel.State.Ready) -> Unit)? = null,
     captionRoom: Dp = 0.dp
 ) {
     val ready = state as? MusicLyricsViewModel.State.Ready
     Column(modifier.fillMaxHeight()) { BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
         val kept = if (caption == null) 0.dp else captionRoom
-        val whole = (constraints.maxHeight - with(LocalDensity.current) { kept.roundToPx() }).coerceAtLeast(0).toFloat()
-        // Where the last line ends, once the lyrics know it.
-        var under by remember(ready != null) { mutableStateOf<Float?>(null) }
         // The next song's lyrics, or the same from another source: the old ones fade out, then the new ones in.
         AnimatedContent(
             state, Modifier.fillMaxSize().padding(bottom = kept),
@@ -175,20 +174,11 @@ internal fun LyricsPanel(
                 )
             }
             is MusicLyricsViewModel.State.Ready -> {
-                val current = shown.lyrics == ready?.lyrics // Not the ones fading out
-                if (shown.lyrics.hasTiming) SungLyrics(shown.lyrics.lines, positionMs, size) { if (current) under = it.coerceAtMost(whole) }
-                else {
-                    UntimedLyrics(shown.lyrics.lines, size)
-                    if (current) SideEffect { under = whole }
-                }
+                if (shown.lyrics.hasTiming) SungLyrics(shown.lyrics.lines, positionMs, size, onBottom = caption != null)
+                else UntimedLyrics(shown.lyrics.lines, size)
             }
         } } }
-        val end = under
-        if (caption != null && ready != null && end != null) {
-            val light by PerformanceMode.active.collectAsState()
-            val y by animateFloatAsState(end, if (light) snap() else tween(LINE_CHANGE_MS), label = "lyric-caption") // theme-check: ok: an animation name, not shown
-            Box(Modifier.offset { IntOffset(0, y.roundToInt()) }.padding(top = 6.dp)) { caption(ready) }
-        }
+        if (caption != null && ready != null) Box(Modifier.offset(y = maxHeight - kept + 6.dp)) { caption(ready) }
         }
         if (onTryAnother != null && state is MusicLyricsViewModel.State.Ready) LyricsSourceLine(state, onTryAnother)
     }
@@ -250,10 +240,11 @@ private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize) 
 
 /**
  * Lyrics that follow the song: the line being sung in the middle, large and sharp, with two before and two after it, each
- * more out of focus. Everything is drawn from one number, where the song is among the lines, so no line can lag or flash.
+ * more out of focus. [onBottom]: the last of them stands on the bottom edge instead, and at the end of the song the lines
+ * stay and the light goes on to the last one. Everything is drawn from one number, where the song is among the lines, so no line can lag or flash.
  */
 @Composable
-private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, size: LyricsSize, /** Told where the last line that shows ends. */ onEnd: (Float) -> Unit) {
+private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, size: LyricsSize, onBottom: Boolean) {
     val read = remember(lines) { readLines(lines) }
     if (read.isEmpty()) return
     val focus = lyricInFocus(lines, positionMs)
@@ -282,16 +273,9 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
                         else measurer.measure(read[at].text, style.copy(fontSize = size.sung * scale), constraints = Constraints(maxWidth = width)).size.height.toFloat()
                     }
                 },
-                gap = with(density) { size.gap.toPx() }, room = height.toFloat()
+                gap = with(density) { size.gap.toPx() }, room = height.toFloat(), onBottom = onBottom
             )
         }
-        val end = remember(read, focus, fit, width, height, size, density, style) {
-            val lineStyle = style.copy(fontSize = size.sung * fit)
-            fun tall(index: Int) = measurer.measure(read[index].text, lineStyle, constraints = Constraints(maxWidth = width)).size.height
-            val after = focus + 1..(focus + LINES_AROUND).coerceAtMost(read.lastIndex)
-            height / 2f + tall(focus) / 2f + after.sumOf { tall(it) + with(density) { size.gap.toPx() * fit }.toDouble() }.toFloat()
-        }
-        SideEffect { onEnd(end) }
         Layout(
             modifier = Modifier.fillMaxSize(),
             content = {
@@ -314,11 +298,15 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
                 fun step(index: Int) = (placed[index]?.height ?: 0) / 2f + gap + (placed[index + 1]?.height ?: 0) / 2f
                 // The middle of each line, counted from the middle of the line the song is at.
                 val middles = HashMap<Int, Float>()
-                middles[from] = -step(from) * (at.value - from)
+                middles[from] = 0f
                 for (index in from + 1..(placed.keys.maxOrNull() ?: from)) middles[index] = middles.getValue(index - 1) + step(index - 1)
                 for (index in from - 1 downTo (placed.keys.minOrNull() ?: from)) middles[index] = middles.getValue(index + 1) - step(index)
+                // Where the line the song is at belongs, on its way to where the next one does.
+                fun lastEnds(line: Int) = (line + LINES_AROUND).coerceAtMost(read.lastIndex).let { (middles[it] ?: 0f) + (placed[it]?.height ?: 0) / 2f }
+                val way = at.value - from
+                val middle = if (onBottom) room.maxHeight - lerp(lastEnds(from), if (way > 0f) lastEnds(from + 1) else 0f, way) else room.maxHeight / 2f - step(from) * way
                 placed.forEach { (index, line) ->
-                    val top = room.maxHeight / 2f + middles.getValue(index) - line.height / 2f
+                    val top = middle + middles.getValue(index) - line.height / 2f
                     val outside = maxOf(-top, top + line.height - room.maxHeight, 0f)
                     // A line without room for all of it isn't shown cut off.
                     line.placeWithLayer(0, top.roundToInt()) { alpha = (1f - outside * 4 / line.height.coerceAtLeast(1)).coerceIn(0f, 1f) }
