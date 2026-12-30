@@ -412,7 +412,7 @@ fun CalendarScreen(
                             }
                             CalTab.FOLLOWING -> {
                                 if (following.isEmpty()) MuiCalEmpty(
-                                    stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_following_empty_note, R.string.iptv_calendar_following_empty_note_touch)),
+                                    stringResource(R.string.iptv_calendar_following_empty_note),
                                     if (state.loading) stringResource(R.string.iptv_calendar_looking_up) else stringResource(R.string.iptv_calendar_nothing_followed),
                                     stringResource(R.string.iptv_calendar_see_airing_today), firstItem
                                 ) { tab = CalTab.AIRING }

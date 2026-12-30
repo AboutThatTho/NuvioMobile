@@ -425,7 +425,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_on_home)) {
                         SettingsToggleRow(
                             stringResource(R.string.iptv_settings_new_episode_cards),
-                            com.nuvio.tv.mobile.touchDescription(stringResource(R.string.iptv_settings_new_episode_cards_subtitle)),
+                            stringResource(R.string.iptv_settings_new_episode_cards_subtitle),
                             s.calendarNewEpisodeCards,
                             { update { it.copy(calendarNewEpisodeCards = !it.calendarNewEpisodeCards) } },
                             modifier = Modifier.focusRequester(first)
@@ -464,7 +464,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         )
                         SettingsActionRow(
                             title = stringResource(R.string.iptv_side_menu_picking_an_episode_in_your_guide),
-                            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_side_menu_ok_on_an_episode_that_s_in_your, R.string.iptv_side_menu_tap_on_an_episode)),
+                            subtitle = stringResource(R.string.iptv_side_menu_ok_on_an_episode_that_s_in_your),
                             value = if (s.calendarOkAction == "PAGE") stringResource(R.string.iptv_calendar_show_page) else stringResource(R.string.iptv_calendar_live_tv_options),
                             onClick = { update { it.copy(calendarOkAction = if (it.calendarOkAction == "PAGE") "LIVE" else "PAGE") } }
                         )

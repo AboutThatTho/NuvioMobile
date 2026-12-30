@@ -228,15 +228,14 @@ fun SettingsScreen(
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
-    val tablet = androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp >= com.nuvio.tv.mobile.TABLET_DP
-    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice, tablet) {
+    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice) {
         visibleSettingsCategories(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
-            // On a TV it is in the gear panel, which an upright phone or tablet does not have.
-            isWatchPartyAvailable = isWatchPartyAvailable && (mobileSettingsView || phoneDevice),
+            // On a TV it is in the gear panel, which the phone view does not have.
+            isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView,
             isPhone = phoneDevice
-        ).filter { touchSettingsShow(it, touch = mobileSettingsView || phoneDevice, tablet = tablet) }
+        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS } // A phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
 
@@ -607,17 +606,14 @@ fun SettingsScreen(
         pendingContentFocusCategory = null
     }
 
-    // Upright on a tablet the rows keep to a readable width in the middle, instead of a name and its value a screen apart.
-    val uprightSide = maxOf(com.nuvio.tv.mobile.PHONE_EDGE, (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp - UPRIGHT_ROWS) / 2) - NuvioTheme.spacing.md
-
     Box(
         modifier = Modifier
             .fillMaxSize()
             .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) { launchHold = null; keyPresses[0]++ }; false }
             .pageBackground()
             .padding(
-                start = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) SKIN_PAGE_START else NuvioTheme.spacing.xxl, uprightSide),
-                end = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, uprightSide),
+                start = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) SKIN_PAGE_START else NuvioTheme.spacing.xxl, com.nuvio.tv.mobile.PHONE_EDGE - NuvioTheme.spacing.md),
+                end = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, com.nuvio.tv.mobile.PHONE_EDGE - NuvioTheme.spacing.md),
                 top = com.nuvio.tv.mobile.mobileDp(if (showBuiltInHeader) NuvioTheme.spacing.xl else 68.dp, 0.dp),
                 bottom = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)
             )
@@ -1124,5 +1120,3 @@ internal object SettingsOpenAt {
 
 /** Glass, Material: the page starts 18 dp under the menu's end, so this leaves 8 dp between the pill and the panel. */
 private val SKIN_PAGE_START = 26.dp
-/** The widest the rows of an upright page get. */
-private val UPRIGHT_ROWS = 680.dp

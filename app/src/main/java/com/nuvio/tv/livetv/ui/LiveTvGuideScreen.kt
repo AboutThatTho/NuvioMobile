@@ -2008,7 +2008,7 @@ private fun LiveTvGuideScreenBody(
                             !ui.hasSources -> EmptyGuideMessage(
                                 title = stringResource(R.string.iptv_guide_no_playlists_yet),
                                 body = noticeContext.getString(R.string.iptv_gx_empty_no_sources),
-                                action = noticeContext.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_gx_empty_open_settings, R.string.iptv_gx_empty_open_settings_touch))
+                                action = noticeContext.getString(R.string.iptv_gx_empty_open_settings)
                             )
                             channels.isEmpty() && status.loading -> EmptyGuideMessage(
                                 title = status.message ?: noticeContext.getString(R.string.iptv_gx_loading),
@@ -2029,7 +2029,7 @@ private fun LiveTvGuideScreenBody(
                             )
                             channels.isEmpty() -> EmptyGuideMessage(
                                 title = stringResource(R.string.iptv_guide_no_channels_in_this_group),
-                                body = noticeContext.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_gx_empty_group, R.string.iptv_gx_empty_group_touch)),
+                                body = noticeContext.getString(R.string.iptv_gx_empty_group),
                                 action = null
                             )
                             else -> {
@@ -2234,7 +2234,7 @@ private fun LiveTvGuideScreenBody(
             val showLoading = rememberDelayedTrue(playback.isBuffering && playback.error == null, 1_200)
             val recStarting by viewModel.playback.recordingStarting.collectAsStateWithLifecycle()
             val text = when {
-                playback.channelKey == null -> noticeContext.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_gx_press_ok_preview, R.string.iptv_gx_tap_preview))
+                playback.channelKey == null -> noticeContext.getString(R.string.iptv_gx_press_ok_preview)
                 playback.error != null -> null // shown with its reason below
                 recStarting -> noticeContext.getString(R.string.iptv_gx_rec_starting)
                 showLoading -> noticeContext.getString(R.string.iptv_gx_loading)
@@ -2285,9 +2285,9 @@ private fun LiveTvGuideScreenBody(
             ) {
                 LiveText(stringResource(R.string.iptv_guide_manage_group_visibility), size = LiveType.Title, weight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_ok_show_or_hide_group), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_left_hide_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_right_show_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_ok_show_or_hide_group), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_left_hide_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_right_show_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                 LiveText(stringResource(R.string.iptv_guide_back_save_and_return), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
             }
         }
@@ -2305,19 +2305,19 @@ private fun LiveTvGuideScreenBody(
                 when {
                     groupTicked.isNotEmpty() -> {
                         hint(noticeContext.getString(R.string.iptv_gx_selected_count, groupTicked.size))
-                        if (com.nuvio.tv.mobile.keyHintsShown) hint(noticeContext.getString(R.string.iptv_gx_hint_lr_move_them))
-                        if (com.nuvio.tv.mobile.keyHintsShown) hint(noticeContext.getString(R.string.iptv_gx_hint_hold_select))
+                        hint(noticeContext.getString(R.string.iptv_gx_hint_lr_move_them))
+                        hint(noticeContext.getString(R.string.iptv_gx_hint_hold_select))
                     }
                     groupReorderId != null -> {
-                        if (com.nuvio.tv.mobile.keyHintsShown) hint(noticeContext.getString(R.string.iptv_gx_hint_ud_move))
-                        if (com.nuvio.tv.mobile.keyHintsShown) hint(noticeContext.getString(R.string.iptv_gx_hint_lr_straight))
-                        if (com.nuvio.tv.mobile.keyHintsShown) hint(noticeContext.getString(R.string.iptv_gx_hint_ok_put_down))
+                        hint(noticeContext.getString(R.string.iptv_gx_hint_ud_move))
+                        hint(noticeContext.getString(R.string.iptv_gx_hint_lr_straight))
+                        hint(noticeContext.getString(R.string.iptv_gx_hint_ok_put_down))
                     }
                     else -> {
-                        if (com.nuvio.tv.mobile.keyHintsShown) hint(noticeContext.getString(R.string.iptv_gx_hint_ud_choose))
-                        if (com.nuvio.tv.mobile.keyHintsShown) hint(noticeContext.getString(R.string.iptv_gx_hint_ok_pick_up))
-                        if (com.nuvio.tv.mobile.keyHintsShown) hint(noticeContext.getString(R.string.iptv_gx_hint_lr_send))
-                        if (com.nuvio.tv.mobile.keyHintsShown) hint(noticeContext.getString(R.string.iptv_gx_hint_hold_several))
+                        hint(noticeContext.getString(R.string.iptv_gx_hint_ud_choose))
+                        hint(noticeContext.getString(R.string.iptv_gx_hint_ok_pick_up))
+                        hint(noticeContext.getString(R.string.iptv_gx_hint_lr_send))
+                        hint(noticeContext.getString(R.string.iptv_gx_hint_hold_several))
                     }
                 }
                 hint(noticeContext.getString(R.string.iptv_gx_hint_back_save))
@@ -2334,12 +2334,12 @@ private fun LiveTvGuideScreenBody(
                 LiveText(stringResource(R.string.iptv_guide_reorder_channels), size = LiveType.Title, weight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
                 if (reorderKey != null) {
-                    if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_up_down_move_the_channel), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                    if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_ch_ch_move_8_places), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                    if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_ok_place_it_here), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                    LiveText(stringResource(R.string.iptv_guide_up_down_move_the_channel), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                    LiveText(stringResource(R.string.iptv_guide_ch_ch_move_8_places), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                    LiveText(stringResource(R.string.iptv_guide_ok_place_it_here), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                 } else {
-                    if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_up_down_choose_a_channel), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                    if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_ok_select_it_to_move), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                    LiveText(stringResource(R.string.iptv_guide_up_down_choose_a_channel), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                    LiveText(stringResource(R.string.iptv_guide_ok_select_it_to_move), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                 }
                 LiveText(stringResource(R.string.iptv_guide_back_save_and_finish), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
             }
@@ -2355,9 +2355,9 @@ private fun LiveTvGuideScreenBody(
                 LiveText(stringResource(R.string.iptv_guide_copy_channels_to_a_group), size = LiveType.Title, weight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
                 LiveText(stringResource(R.string.iptv_gt_picked_of, copyPicked.size, copyPickChannels.size), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_ok_pick_or_unpick), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_left_pick_none), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_right_pick_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_ok_pick_or_unpick), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_left_pick_none), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_right_pick_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                 LiveText(if (copyPicked.isEmpty()) noticeContext.getString(R.string.iptv_gx_hint_back_cancel) else noticeContext.getString(R.string.iptv_gx_hint_back_choose), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
             }
         }
@@ -2372,9 +2372,9 @@ private fun LiveTvGuideScreenBody(
                 LiveText(stringResource(R.string.iptv_guide_pick_favorites), size = LiveType.Title, weight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
                 LiveText(stringResource(R.string.iptv_gt_picked_of, favoritesChannels.count { it.key in pendingFavorites }, favoritesChannels.size), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_ok_add_or_remove), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_left_remove_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_right_add_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_ok_add_or_remove), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_left_remove_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_right_add_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                 LiveText(stringResource(R.string.iptv_guide_back_save_and_return), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
             }
         }
@@ -2388,9 +2388,9 @@ private fun LiveTvGuideScreenBody(
             ) {
                 LiveText(stringResource(R.string.iptv_guide_manage_visibility), size = LiveType.Title, weight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_ok_show_or_hide_channel), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_left_hide_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_guide_right_show_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_ok_show_or_hide_channel), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_left_hide_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
+                LiveText(stringResource(R.string.iptv_guide_right_show_all), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
                 LiveText(stringResource(R.string.iptv_guide_back_save_and_return), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
             }
         }

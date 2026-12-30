@@ -324,7 +324,7 @@ internal fun ChannelPicker(
             }
             if (options.isNotEmpty()) item {
                 LiveText(
-                    stringResource(if (record) com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_ok_records, R.string.iptv_calendar_tap_records) else com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_ok_watches, R.string.iptv_calendar_pick_hint_watch_touch)),
+                    stringResource(if (record) R.string.iptv_calendar_ok_records else R.string.iptv_calendar_ok_watches),
                     size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 2,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
                 )
@@ -573,7 +573,7 @@ fun CalendarSavedChannelsDialog(onDismiss: () -> Unit) {
     LaunchedEffect(list.size) { delay(80); runCatching { first.requestFocus() } }
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
         LiveText(stringResource(R.string.iptv_calendar_saved_channels), size = CalendarType.Large, weight = FontWeight.Bold)
-        LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_channels_you_told_the_calendar_to_use_for, R.string.iptv_calendar_saved_channels_touch)),
+        LiveText(stringResource(R.string.iptv_calendar_channels_you_told_the_calendar_to_use_for),
             size = CalendarType.Small, color = NuvioTheme.colors.TextSecondary, maxLines = 3)
         Spacer(Modifier.height(10.dp))
         if (list.isEmpty()) {
@@ -590,7 +590,7 @@ fun CalendarSavedChannelsDialog(onDismiss: () -> Unit) {
                             LiveText(if (c.forShow) c.label else stringResource(R.string.iptv_calendar_saved_network, c.label), size = CalendarType.Title, weight = FontWeight.SemiBold, color = focusedTextColor(focused))
                             LiveText(c.channel, size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
                         }
-                        LiveText(if (focused && com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.iptv_calendar_ok_forget) else "", size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
+                        LiveText(if (focused) stringResource(R.string.iptv_calendar_ok_forget) else "", size = CalendarType.Small, color = focusedTextColor(focused).copy(alpha = 0.7f))
                     }
                 }
             }

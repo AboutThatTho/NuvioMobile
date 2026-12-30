@@ -103,7 +103,7 @@ internal fun SaveRecordingsToDialog(
                     item(key = "problem:$i") {
                         SettingsActionRow(
                             title = p.label,
-                            subtitle = context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_place_cant_be_used, R.string.iptv_place_cant_be_used_touch)),
+                            subtitle = context.getString(R.string.iptv_place_cant_be_used),
                             onClick = { onProblem(p) }
                         )
                     }
@@ -202,7 +202,7 @@ internal fun DrivePlaceDialog(
             }
             item(key = "note") {
                 Text(
-                    text = context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_place_drive_footer, R.string.iptv_place_drive_footer_touch)),
+                    text = context.getString(R.string.iptv_place_drive_footer),
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.TextTertiary,
                     modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm)

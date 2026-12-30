@@ -2280,7 +2280,6 @@
     <string name="profile_delete_btn">Delete Profile</string>
     <string name="profile_saving">Saving\u2026</string>
     <string name="cast_detail_error">Something went wrong</string>
-    <string name="cast_detail_show_less">Show less</string>
     <string name="cast_detail_retry">Retry</string>
     <string name="cast_detail_filmography">Filmography</string>
     <string name="cast_detail_filter_all">All</string>

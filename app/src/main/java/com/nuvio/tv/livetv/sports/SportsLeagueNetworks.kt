@@ -264,7 +264,7 @@ internal fun LeagueNetworksPage(
                         NetworkCard(
                             name = sorted.joinToString(" · ") { it.network.name },
                             mark = sorted.first().network.mark, color = sorted.first().network.color,
-                            logo = null, others = 0, line = sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_not_found_choose, R.string.sportsui_not_found_choose_touch)), live = false,
+                            logo = null, others = 0, line = sportsText(R.string.sportsui_not_found_choose), live = false,
                             found = false, playing = false, modifier = Modifier.fillMaxWidth(),
                             onClick = { chooseFrom = sorted.map { it.network } }, onLongClick = { chooseFrom = sorted.map { it.network } }
                         )
@@ -277,7 +277,7 @@ internal fun LeagueNetworksPage(
                                     val lead = t.lead
                                     val info: Pair<String, Boolean> =
                                         if (lead != null) tileLine(guide[lead.key], now, use24h)
-                                        else Pair(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_not_found_choose, R.string.sportsui_not_found_choose_touch)), false)
+                                        else Pair(sportsText(R.string.sportsui_not_found_choose), false)
                                     NetworkCard(
                                         name = t.network.name, mark = t.network.mark, color = t.network.color,
                                         logo = lead?.logo, others = t.others.size, line = info.first, live = info.second,
@@ -423,7 +423,7 @@ private fun NetworkMenu(
         "copies" -> {
             SportsDialog(onDismiss = { mode = "menu" }, width = 560.dp) {
                 LiveText(sportsText(R.string.sportsui_other_copies_of, net.name), size = SportsType.Large, weight = FontWeight.Bold, maxLines = 2)
-                LiveText(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_ok_uses_copy, R.string.sportsui_tap_uses_copy)), color = SportsLook.Dim, size = SportsType.Small)
+                LiveText(sportsText(R.string.sportsui_ok_uses_copy), color = SportsLook.Dim, size = SportsType.Small)
                 Spacer(Modifier.height(8.dp))
                 val list = listOf(lead) + tile.others
                 LazyColumn(Modifier.heightIn(max = 330.dp).keepFocusWhileHeld(horizontal = false), verticalArrangement = Arrangement.spacedBy(2.dp)) {
