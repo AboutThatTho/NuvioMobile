@@ -10,4 +10,7 @@
     <string name="pip_size_small">Klein</string>
     <string name="pip_size_medium">Mittel</string>
     <string name="pip_size_large">Groß</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Ein laufendes Video wechselt in ein kleines Fenster, wenn du es verlässt, oder nur über seine Taste.</string>
+    <string name="pip_mode_button">Nur per Taste</string>
 </resources>

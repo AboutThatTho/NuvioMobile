@@ -257,7 +257,6 @@
     <string name="nutube_playlist_no_delete">"Không thể xóa danh sách phát này từ đây."</string>
     <string name="nutube_sign_in_first">"Trước tiên hãy liên kết tài khoản YouTube trong cài đặt nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Không xóa được danh sách phát."</string>
-    <string name="nutube_unsubscribed">"Đã hủy đăng ký"</string>
     <string name="nutube_removed_from">"Đã xóa %1$s"</string>
     <string name="nutube_unpinned">"Đã xóa khỏi trang nuTube"</string>
     <string name="nutube_card_no_remove">"Không thể xóa thẻ này."</string>

@@ -186,7 +186,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Priključi USB pogon sa zvučnim datotekama i pritisni Skeniraj."</string>
     <string name="music_p2_preparing">"Priprema…"</string>
     <string name="music_p2_previous">"Prethodna"</string>
-    <string name="music_p2_mix">Mix</string>
+    <string name="music_p2_radio">"Pokreni radio pjesme"</string>
     <string name="music_p2_refresh_youtube_music">"Osvježi YouTube Music"</string>
     <string name="music_p2_refreshing">"Osvježavanje..."</string>
     <string name="music_p2_repeat_all">"Ponavljaj sve"</string>
@@ -405,6 +405,7 @@
     <string name="music_spotify_cursor_off_hint">"Pokazivač isključen. Pritisni Natrag ili Odustani."</string>
     <string name="music_spotify_dpad_hint">"Strelice pomiču pokazivač · OK klikće · Natrag ga skriva"</string>
     <string name="music_spotify_waiting">"Čeka se Spotify prijava."</string>
+    <string name="music_spotify_not_google">"Google prijava ovdje ne radi. Koristi Spotify e-poštu."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Preuzmi sve (.zip)"</string>
     <string name="music_share_footer">"Ovu stranicu mogu otvoriti samo uređaji na ovoj mreži. Zatvori je prekidom dijeljenja na televizoru."</string>

@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Skriv inn nåværende PIN"</string>
     <string name="iptv_settings_current_pin">"Nåværende PIN"</string>
     <string name="iptv_settings_next">"Neste"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN-koden må ha 4 til 8 sifre"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Velg en PIN (4 til 8 sifre)"</string>
     <string name="iptv_settings_new_pin">"Ny PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Skriv inn PIN-koden for å slå av foreldrekontroll"</string>
     <string name="iptv_settings_turn_off">"Slå av"</string>
@@ -1021,4 +1019,11 @@
     <string name="iptv_settings_sports_only_help">Skjul disse kanalene i direkte-TV. Sportshuben kan fortsatt finne og spille dem.</string>
     <string name="iptv_settings_use_https">Bruk HTTPS</string>
     <string name="iptv_settings_use_https_sub">Slå på hvis adressen til leverandøren din starter med https://</string>
+    <string name="phone_bar_style">"Navigasjonslinje"</string>
+    <string name="phone_bar_adaptive">"Adaptiv"</string>
+    <string name="phone_bar_expanded">"Alltid utvidet"</string>
+    <string name="phone_bar_compact">"Alltid kompakt"</string>
+    <string name="phone_bar_classic">"Klassisk"</string>
+    <string name="phone_bar_try">"Trykk på linjen for å prøve."</string>
+    <string name="phone_bar_try_adaptive">"Trykk på linjen for å prøve. Rull forhåndsvisningen for å prøve adaptiv størrelse."</string>
 </resources>

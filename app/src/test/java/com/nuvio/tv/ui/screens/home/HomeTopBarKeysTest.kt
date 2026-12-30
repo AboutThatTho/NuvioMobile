@@ -7,8 +7,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -203,4 +205,18 @@ class HomeTopBarKeysTest {
     @Test fun `Grid without a hero`() = check(HomeLayout.GRID, hero = false)
     @Test fun `Modern with its hero`() = check(HomeLayout.MODERN, hero = true)
     @Test fun `Modern without a hero`() = check(HomeLayout.MODERN, hero = false)
+
+    /** After the first setup a new Home fades in over the old one, whose bar leaves last. */
+    @Test fun `the bar stays in reach when an older one leaves after it came`() {
+        var homes by mutableStateOf(listOf(1))
+        compose.setContent {
+            NuvioTheme { homes.forEach { home -> androidx.compose.runtime.key(home) { HomeTopBarHeader({}, {}) } } }
+        }
+        settle()
+        homes = listOf(1, 2); settle()
+        homes = listOf(2); settle()
+        assertEquals(true, HomeTopBarFocus.attached)
+        homes = emptyList(); settle()
+        assertEquals(false, HomeTopBarFocus.attached)
+    }
 }

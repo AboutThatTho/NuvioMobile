@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">"Synkroniser historik over set indhold og afspilningsfremskridt på tværs af enheder"</string>
+    <string name="wetrakr_connected_as">"Tilknyttet som %1$s"</string>
+    <string name="wetrakr_account_fallback">"WeTrakr-bruger"</string>
+    <string name="wetrakr_awaiting_instruction">"Scan QR-koden, eller indtast denne kode på adressen nedenfor."</string>
+    <string name="wetrakr_qr_description">"QR-kode til at tilknytte din WeTrakr-konto"</string>
+    <string name="wetrakr_disconnect_title">"Fjern tilknytningen til WeTrakr?"</string>
+    <string name="wetrakr_disconnect_subtitle">"Stop med at sende seeropdateringer fra denne profil. Din WeTrakr-historik bevares."</string>
+    <string name="wetrakr_missing_client">"WeTrakr-forbindelse er ikke tilgængelig i denne build."</string>
+    <string name="wetrakr_access_denied">"Forbindelsen blev afvist. Prøv igen for at tilknytte din konto."</string>
+    <string name="wetrakr_rate_limited">"WeTrakrs grænse for forespørgsler er nået. Synkroniseringen genoptages, når grænsen nulstilles."</string>
+    <string name="wetrakr_error_code_expired">"WeTrakr-koden er udløbet. Start forfra."</string>
+    <string name="wetrakr_error_authorization_revoked">"Godkendelsen hos WeTrakr er tilbagekaldt. Tilknyt igen."</string>
+    <string name="wetrakr_error_network">"Kunne ikke nå WeTrakr. Prøv igen."</string>
+</resources>

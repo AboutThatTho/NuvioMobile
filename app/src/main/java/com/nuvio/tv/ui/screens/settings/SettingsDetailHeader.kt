@@ -42,6 +42,7 @@ internal fun SettingsDetailHeader(
             }
             Text(
                 text = subtitle,
+                modifier = introStart(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextTertiary
             )
@@ -64,6 +65,7 @@ internal fun SettingsDetailHeader(
             }
             Text(
                 text = subtitle,
+                modifier = introStart(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary
             )
@@ -84,9 +86,16 @@ internal fun SettingsDetailHeader(
             }
             Text(
                 text = subtitle,
+                modifier = introStart(),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary
             )
         }
     }
 }
+
+/** On a phone the intro starts under the title, which stands beside Back (MobileSettingsList.kt), not under the arrow. */
+@Composable
+private fun introStart(): Modifier = Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.none, INTRO_START - settingsHeaderInset()))
+
+private val INTRO_START = 36.dp

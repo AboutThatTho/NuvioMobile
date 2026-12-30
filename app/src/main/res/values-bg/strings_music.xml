@@ -180,7 +180,7 @@
     <string name="music_p2_popular">"Популярни"</string>
     <string name="music_p2_preparing">"Подготовка…"</string>
     <string name="music_p2_previous">"Предишна"</string>
-    <string name="music_p2_mix">Микс</string>
+    <string name="music_p2_radio">"Пусни радио по песента"</string>
     <string name="music_p2_refresh_youtube_music">"Опресняване на YouTube Music"</string>
     <string name="music_p2_refreshing">"Опресняване..."</string>
     <string name="music_p2_repeat_all">"Повтаряне на всички"</string>
@@ -403,6 +403,7 @@
     <string name="music_spotify_cursor_off_hint">"Курсорът е изключен. Натиснете „Назад“ или „Отказ“."</string>
     <string name="music_spotify_dpad_hint">"Стрелките движат курсора · OK щраква · „Назад“ го скрива"</string>
     <string name="music_spotify_waiting">"Чака се вход в Spotify."</string>
+    <string name="music_spotify_not_google">"Входът с Google не работи тук. Използвай имейла си за Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Изтегляне на всички (.zip)"</string>
     <string name="music_share_footer">"Само устройства в тази мрежа могат да отворят страницата. Спрете споделянето от телевизора, за да я затворите."</string>

@@ -87,5 +87,5 @@ internal fun rememberSpotifySignIn(onConnected: () -> Unit): () -> Unit {
 internal fun CardLine(text: String?, color: Color) {
     if (text.isNullOrBlank()) return
     Spacer(Modifier.height(NuvioTheme.spacing.sm))
-    Text(knownText(text), color = color, fontSize = MusicType.Small)
+    Text(knownText(text), color = color, fontSize = MusicType.Small, lineHeight = MusicType.SmallLine)
 }

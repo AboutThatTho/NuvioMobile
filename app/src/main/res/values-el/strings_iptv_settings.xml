@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Εισάγετε το τρέχον PIN σας"</string>
     <string name="iptv_settings_current_pin">"Τρέχον PIN"</string>
     <string name="iptv_settings_next">"Επόμενο"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"Το PIN χρειάζεται 4 έως 8 ψηφία"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Επιλέξτε PIN (4 έως 8 ψηφία)"</string>
     <string name="iptv_settings_new_pin">"Νέο PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Εισάγετε το PIN σας για απενεργοποίηση του γονικού ελέγχου"</string>
     <string name="iptv_settings_turn_off">"Απενεργοποίηση"</string>
@@ -1021,4 +1019,11 @@
     <string name="iptv_settings_sports_only_help">Απόκρυψη αυτών των καναλιών από τη ζωντανή τηλεόραση. Το αθλητικό κέντρο μπορεί ακόμη να τα βρει και να τα παίξει.</string>
     <string name="iptv_settings_use_https">Χρήση HTTPS</string>
     <string name="iptv_settings_use_https_sub">Ενεργοποιήστε το αν η διεύθυνση του παρόχου σας αρχίζει με https://</string>
+    <string name="phone_bar_style">"Γραμμή πλοήγησης"</string>
+    <string name="phone_bar_adaptive">"Προσαρμοστική"</string>
+    <string name="phone_bar_expanded">"Πάντα εκτεταμένη"</string>
+    <string name="phone_bar_compact">"Πάντα συμπαγής"</string>
+    <string name="phone_bar_classic">"Κλασική"</string>
+    <string name="phone_bar_try">"Πατήστε τη γραμμή για να τη δοκιμάσετε."</string>
+    <string name="phone_bar_try_adaptive">"Πατήστε τη γραμμή για να τη δοκιμάσετε. Κάντε κύλιση στην προεπισκόπηση για να δοκιμάσετε το προσαρμοστικό μέγεθος."</string>
 </resources>

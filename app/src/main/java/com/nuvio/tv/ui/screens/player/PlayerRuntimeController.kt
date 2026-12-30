@@ -606,10 +606,16 @@ class PlayerRuntimeController(
     internal var sponsorSession: com.nuvio.tv.youtube.SponsorBlockSession? = null
     internal var youtubeQualityApplied = false
     internal var youtubeSubtitleStartApplied = false
+    internal var storedSubtitleMemory: String? = null // PlayerSubtitleMemory.kt
     // Tunneled playback sets hasRenderedFirstFrame on READY before any frame is decoded.
     internal var tunneledFirstFrameAssumed = false
     // Prevent the previous stream's end from completing the new stream.
     internal var endDetectionArmed = false
+    /** The Next Episode button came before the next episode may start by itself (NextEpisodeOffer). */
+    internal var nextEpisodeButtonOnly = false
+    /** This file was played before its credits, so a place in them is no leftover of the last file. */
+    internal var nextEpisodeOfferArmed = false
+    internal val usualCredits by lazy { UsualCredits(this.context) }
     // Ignore EOF until MPV has reported a non-EOF state for this stream.
     internal var mpvEofSeenClear = false
     // Set once the Exo progress loop forced a natural end for a position past duration.

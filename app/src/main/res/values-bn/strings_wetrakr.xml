@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">ডিভাইসগুলোর মধ্যে দেখা হিস্ট্রি এবং প্লেব্যাক প্রোগ্রেস সিঙ্ক করুন</string>
+    <string name="wetrakr_connected_as">%1$s হিসেবে সংযুক্ত</string>
+    <string name="wetrakr_account_fallback">WeTrakr ইউজার</string>
+    <string name="wetrakr_awaiting_instruction">QR কোডটি স্ক্যান করুন, অথবা নিচের ঠিকানায় এই কোডটি এন্টার করুন।</string>
+    <string name="wetrakr_qr_description">আপনার WeTrakr অ্যাকাউন্ট কানেক্ট করার QR কোড</string>
+    <string name="wetrakr_disconnect_title">WeTrakr ডিসকানেক্ট করবেন?</string>
+    <string name="wetrakr_disconnect_subtitle">এই প্রোফাইল থেকে ওয়াচ আপডেট পাঠানো বন্ধ করুন। আপনার WeTrakr হিস্ট্রি থেকে যাবে।</string>
+    <string name="wetrakr_missing_client">WeTrakr কানেকশন এই বিল্ডে অ্যাভেইলেবল নয়।</string>
+    <string name="wetrakr_access_denied">কানেকশন ডিক্লাইন করা হয়েছে। আপনার অ্যাকাউন্ট কানেক্ট করতে আবার চেষ্টা করুন।</string>
+    <string name="wetrakr_rate_limited">WeTrakr-এর রিকোয়েস্ট লিমিট পৌঁছে গেছে। লিমিট রিসেট হওয়ার পর সিঙ্কিং পুনরায় শুরু হবে।</string>
+    <string name="wetrakr_error_code_expired">WeTrakr কোডের মেয়াদ শেষ। আবার শুরু করুন।</string>
+    <string name="wetrakr_error_authorization_revoked">WeTrakr অনুমোদন প্রত্যাহার করা হয়েছে। আবার সংযোগ করুন।</string>
+    <string name="wetrakr_error_network">WeTrakr-এ পৌঁছানো যাচ্ছে না। আবার ট্রাই করুন।</string>
+</resources>

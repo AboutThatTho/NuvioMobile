@@ -238,7 +238,7 @@ class YouTubePlayerViewModel @Inject constructor(
     private fun item(info: YtVideoInfo) = YouTubeMediaItem.fromIds(info.videoId, info.channelId)
 
     /** Runs a change on YouTube, then [apply]s its effect to what's shown. Signed-out users are told why not. */
-    private fun act(okMessage: String, call: (YtVideoInfo) -> Observable<Void>, apply: (YtVideoInfo) -> YtVideoInfo) {
+    private fun act(okMessage: String?, call: (YtVideoInfo) -> Observable<Void>, apply: (YtVideoInfo) -> YtVideoInfo) {
         val info = _state.value.info ?: return
         if (!_state.value.signedIn) {
             _state.update { it.copy(message = text(R.string.nutube_sign_in_first)) }
@@ -294,7 +294,7 @@ class YouTubePlayerViewModel @Inject constructor(
             _state.update { it.copy(message = text(R.string.nutube_no_channel_sub)) }
             return
         }
-        act(if (subscribed) text(R.string.nutube_unsubscribed) else text(R.string.nutube_subscribed),
+        act(null, // The button says it
             { if (subscribed) media.unsubscribeObserve(channel) else media.subscribeObserve(channel) },
             { it.copy(subscribed = !subscribed) })
     }

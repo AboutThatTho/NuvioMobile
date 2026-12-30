@@ -187,7 +187,7 @@
     <string name="music_p2_popular">"Priljubljeno"</string>
     <string name="music_p2_preparing">"Pripravljanje …"</string>
     <string name="music_p2_previous">"Prejšnja"</string>
-    <string name="music_p2_mix">Mix</string>
+    <string name="music_p2_radio">"Zaženi radio skladbe"</string>
     <string name="music_p2_refresh_youtube_music">"Osveži YouTube Music"</string>
     <string name="music_p2_refreshing">"Osveževanje ..."</string>
     <string name="music_p2_repeat_all">"Ponavljaj vse"</string>
@@ -415,6 +415,7 @@
     <string name="music_spotify_cursor_off_hint">"Kazalec izklopljen. Pritisnite Nazaj ali Prekliči."</string>
     <string name="music_spotify_dpad_hint">"Smerne tipke premikajo kazalec · OK klikne · Nazaj ga skrije"</string>
     <string name="music_spotify_waiting">"Čakanje na prijavo v Spotify."</string>
+    <string name="music_spotify_not_google">"Prijava z Googlom tu ne deluje. Uporabi e-pošto za Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Prenesi vse (.zip)"</string>
     <string name="music_share_footer">"To stran lahko odprejo le naprave v tem omrežju. Za zaprtje ustavite deljenje na televizorju."</string>

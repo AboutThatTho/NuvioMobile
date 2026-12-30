@@ -1544,7 +1544,7 @@ after it. Setups: `tv`, `phone`, `phoneland` (sideways), `tab` (tablet upright),
 - Test: MobileTurnTextTest (what was typed stays); the crash only shows on a phone: 10 turns there, with the box in use on the first
 
 ### UI-134 After turning the phone, Search's box can't be tapped
-- Status: open (next batch)
+- Status: fixed (Dec 29): after a turn the layout still gave the box its old place, so the box was taken for a button and lost the focus (MobileNoHighlight)
 - Severity: medium
 - Seen on: phone
 - Page and steps: open Search, turn the phone either way, tap the box

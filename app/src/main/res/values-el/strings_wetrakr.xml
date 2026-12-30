@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Συγχρονισμός ιστορικού παρακολούθησης και προόδου αναπαραγωγής σε όλες τις συσκευές</string>
+    <string name="wetrakr_connected_as">Συνδεδεμένος ως %1$s</string>
+    <string name="wetrakr_account_fallback">Χρήστης WeTrakr</string>
+    <string name="wetrakr_awaiting_instruction">Σαρώστε τον κωδικό QR ή εισαγάγετε αυτόν τον κωδικό στη διεύθυνση παρακάτω.</string>
+    <string name="wetrakr_qr_description">Κωδικός QR για σύνδεση του λογαριασμού σας WeTrakr</string>
+    <string name="wetrakr_disconnect_title">Αποσύνδεση από το WeTrakr;</string>
+    <string name="wetrakr_disconnect_subtitle">Διακοπή αποστολής ενημερώσεων προβολών από αυτό το προφίλ. Το ιστορικό σας στο WeTrakr διατηρείται.</string>
+    <string name="wetrakr_missing_client">Η σύνδεση με το WeTrakr δεν είναι διαθέσιμη σε αυτή την έκδοση.</string>
+    <string name="wetrakr_access_denied">Η σύνδεση απορρίφθηκε. Δοκιμάστε ξανά για να συνδέσετε τον λογαριασμό σας.</string>
+    <string name="wetrakr_rate_limited">Το όριο αιτημάτων του WeTrakr έχει συμπληρωθεί. Ο συγχρονισμός θα συνεχιστεί μόλις επαναφερθεί το όριο.</string>
+    <string name="wetrakr_error_code_expired">Ο κωδικός WeTrakr έληξε. Ξεκινήστε ξανά.</string>
+    <string name="wetrakr_error_authorization_revoked">Η εξουσιοδότηση WeTrakr ανακλήθηκε. Συνδεθείτε ξανά.</string>
+    <string name="wetrakr_error_network">Δεν ήταν δυνατή η πρόσβαση στο WeTrakr. Δοκιμάστε ξανά.</string>
+</resources>

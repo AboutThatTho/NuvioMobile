@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import android.app.Activity
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -21,11 +22,15 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.input.pointer.util.addPointerInputChange
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.launcher.PipWindow
 import com.nuvio.tv.mobile.LocalMobileBarRoom
+import com.nuvio.tv.mobile.PhonePip
+import com.nuvio.tv.mobile.TABLET_DP
 import com.nuvio.tv.mobile.VideoToTv
 import com.nuvio.tv.mobile.mobilePipFraction
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -61,6 +66,10 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
     val dragged by rememberUpdatedState(onDrag)
     val small by rememberUpdatedState(onSmall)
     val readying by rememberUpdatedState(onReady)
+    val context = LocalContext.current.applicationContext
+    val activity = LocalContext.current as? Activity
+    val tablet = LocalConfiguration.current.smallestScreenWidthDp >= TABLET_DP
+    val staysSideways by rememberUpdatedState(tablet || activity?.isInMultiWindowMode == true)
     val scope = rememberCoroutineScope()
     val shift = remember { Animatable(0f) } // 0 at rest, 1 when letting go switches
     val density = LocalDensity.current
@@ -77,9 +86,10 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
     DisposableEffect(Unit) {
         val back = {
             when {
-                !uprightNow.value -> { NuTubeUpright.toggleFullScreen(false); true }
+                // Held sideways, a tablet has no upright page to go back to, and in a window of its own nothing turns: Back leaves the video.
+                !uprightNow.value -> (!staysSideways).also { if (it) NuTubeUpright.toggleFullScreen(false) }
                 NuTubeShrink.amount > 0f -> true // on its way there
-                !shrinks() -> false
+                !shrinks() || !PhonePip.onLeaving(context) -> false
                 else -> {
                     readying()
                     dragged()
@@ -120,7 +130,7 @@ fun Modifier.nuTubeFullScreenDrag(enabled: Boolean, upright: Boolean, canShrink:
                     speed.resetTracking()
                     settling?.cancel()
                     fromEdge = !uprightNow.value && (at.y < screenEdge || at.y > size.height - screenEdge)
-                    mayShrink = uprightNow.value && shrinks()
+                    mayShrink = uprightNow.value && shrinks() && PhonePip.button(context)
                     if (mayShrink) readying()
                     dragged()
                 },

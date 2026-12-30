@@ -141,7 +141,6 @@
     <string name="nutube_playlist_no_delete">"This playlist can't be deleted from here."</string>
     <string name="nutube_sign_in_first">Link a YouTube account in nuTube settings first.</string>
     <string name="nutube_playlist_delete_failed">"Couldn't delete the playlist."</string>
-    <string name="nutube_unsubscribed">"Unsubscribed"</string>
     <string name="nutube_removed_from">"%1$s removed"</string>
     <string name="nutube_saved_to">"Saved to %1$s"</string>
     <string name="nutube_unpinned">"Removed from the nuTube page"</string>

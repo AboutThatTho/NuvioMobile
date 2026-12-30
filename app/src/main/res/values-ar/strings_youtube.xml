@@ -133,7 +133,6 @@
     <string name="nutube_playlist_no_delete">"لا يمكن حذف قائمة التشغيل هذه من هنا."</string>
     <string name="nutube_sign_in_first">"قم بتسجيل الدخول إلى nuTube أولاً، باستخدام زر الحساب الموجود على صفحة nuTube."</string>
     <string name="nutube_playlist_delete_failed">"تعذر حذف قائمة التشغيل."</string>
-    <string name="nutube_unsubscribed">"غير مشترك"</string>
     <string name="nutube_removed_from">"تمت إزالة %1$s"</string>
     <string name="nutube_saved_to">"تم الحفظ في %1$s"</string>
     <string name="nutube_unpinned">"تمت الإزالة من صفحة nuTube"</string>

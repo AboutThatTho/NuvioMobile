@@ -187,7 +187,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Pripojte USB disk so zvukovými súbormi a stlačte Prehľadať."</string>
     <string name="music_p2_preparing">"Pripravuje sa…"</string>
     <string name="music_p2_previous">"Predchádzajúce"</string>
-    <string name="music_p2_mix">Mix</string>
+    <string name="music_p2_radio">"Spustiť rádio skladby"</string>
     <string name="music_p2_refresh_youtube_music">"Obnoviť YouTube Music"</string>
     <string name="music_p2_refreshing">"Obnovuje sa..."</string>
     <string name="music_p2_repeat_all">"Opakovať všetko"</string>
@@ -407,6 +407,7 @@
     <string name="music_spotify_cursor_off_hint">"Kurzor vypnutý. Stlačte Späť alebo Zrušiť."</string>
     <string name="music_spotify_dpad_hint">"Šípky posúvajú kurzor · OK klikne · Späť ho skryje"</string>
     <string name="music_spotify_waiting">"Čaká sa na prihlásenie do Spotify."</string>
+    <string name="music_spotify_not_google">"Prihlásenie cez Google tu nefunguje. Použi e-mail k Spotify."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Stiahnuť všetko (.zip)"</string>
     <string name="music_share_footer">"Túto stránku môžu otvoriť iba zariadenia v tejto sieti. Zavriete ju ukončením zdieľania na TV."</string>

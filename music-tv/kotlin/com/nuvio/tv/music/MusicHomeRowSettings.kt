@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
@@ -43,6 +44,7 @@ internal fun MusicHomeRowSettings(
     }
     val config by MusicHomeRows.config.collectAsState()
     val phone = rememberIsPhoneDevice()
+    var open by rememberSaveable(profile) { mutableStateOf(false) }
     var editing by remember(profile) { mutableStateOf<MusicHomeRow?>(null) }
 
     group(stringResource(R.string.music_mx_h_home)) {
@@ -51,6 +53,11 @@ internal fun MusicHomeRowSettings(
             listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (config.pinLibrary) 1 else 0,
             { MusicHomeRows.setPinLibrary(it == 1) }
         )
+        // Closed until asked for: over ten rows, which everything below them had to be reached past.
+        action(
+            stringResource(R.string.settings_home_screen_rows), null, "${config.order.count { it !in config.hidden }}/${config.order.size}", Modifier,
+        ) { open = !open }
+        if (!open) return@group
         config.order.forEachIndexed { index, row ->
             // Keyed, so the focus goes along with a row that moves.
             key(row.id) {

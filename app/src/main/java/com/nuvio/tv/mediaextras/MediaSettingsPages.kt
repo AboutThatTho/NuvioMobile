@@ -19,6 +19,7 @@ import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
 import com.nuvio.tv.ui.screens.settings.settingsScrollArrows
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
+import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -57,12 +58,15 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
         if (session != null) {
             val open by MusicRuntime.open.collectAsStateWithLifecycle()
             val online = open?.takeIf { it.profile == session.profile }
+            val off = stringResource(R.string.music_mx_off)
             key(session) {
                 com.nuvio.tv.music.MusicSettingsBody(
                     profile = session.profile,
                     runtime = online,
                     choice = { title, detail, options, selected, onSelect ->
-                        SettingsActionRow(
+                        // On or off is a switch, as everywhere in Settings: its text keeps its room.
+                        if (options.size == 2 && options[0] == off) SettingsToggleRow(title = title, subtitle = detail, checked = selected == 1, onToggle = { onSelect(1 - selected) })
+                        else SettingsActionRow(
                             title = title,
                             subtitle = detail,
                             value = options.getOrElse(selected) { "" },

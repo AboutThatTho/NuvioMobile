@@ -126,6 +126,7 @@ class ReplayWaitingTest {
             every { repository.targetShifts } returns emptyMap()
             every { repository.playlistGuideShifts } returns emptyMap()
             coEvery { repository.learnServerZone(any()) } coAnswers { zone.await() }
+            // An interface, or mockk rewrites ConcurrentHashMap for the whole test process, which then freezes.
             val hooks = mockk<com.nuvio.tv.livetv.player.LiveTvPlayerHooks>(relaxed = true) {
                 every { catchupForms } returns java.util.concurrent.ConcurrentHashMap()
             }

@@ -256,7 +256,6 @@
     <string name="nutube_playlist_no_delete">"Kjo listë nuk mund të fshihet që këtu."</string>
     <string name="nutube_sign_in_first">"Lidh më parë një llogari YouTube te cilësimet e nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Lista nuk u fshi dot."</string>
-    <string name="nutube_unsubscribed">"U çabonua"</string>
     <string name="nutube_removed_from">"%1$s u hoq"</string>
     <string name="nutube_unpinned">"U hoq nga faqja nuTube"</string>
     <string name="nutube_card_no_remove">"Kjo kartë nuk mund të hiqet."</string>

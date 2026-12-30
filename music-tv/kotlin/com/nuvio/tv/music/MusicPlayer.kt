@@ -584,6 +584,20 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         return true
     }
 
+    /** Moves the waiting song at [at] in the queue by [step] places, never past the one on. */
+    fun moveUpcoming(at: Int, step: Int): Boolean {
+        val current = _state.value
+        val to = at + step
+        if (at !in current.index + 1..current.queue.lastIndex || to !in current.index + 1..current.queue.lastIndex) return false
+        val queue = current.queue.toMutableList().apply { add(to, removeAt(at)) }
+        _state.update { it.copy(queue = queue) }
+        // Shuffled, the order it goes back to stays as it was.
+        if (!current.shuffle) originalQueue = queue
+        prefetchNext()
+        persistQueue()
+        return true
+    }
+
     /** Drops everything after the current track, keeping playback untouched. */
     fun clearUpcoming() {
         val current = _state.value

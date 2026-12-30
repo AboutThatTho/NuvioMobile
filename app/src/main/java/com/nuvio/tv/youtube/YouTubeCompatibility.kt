@@ -79,8 +79,8 @@ internal object YouTubeCompatibility {
             val vp9 = hardwareSupport(MimeTypes.VIDEO_VP9)
             val av1 = hardwareSupport(MimeTypes.VIDEO_AV1)
             val profile = YouTubeDeviceProfile(
-                lowRamDevice = activityManager?.isLowRamDevice == true ||
-                    com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier,
+                // Not by the memory Android allows one app: a 3 GB box with a small allowance plays 4K VP9 well.
+                lowRamDevice = activityManager?.isLowRamDevice == true,
                 totalRamBytes = memory.totalMem,
                 hasHardwareAvc = avc.available,
                 hasHardwareVp9 = vp9.available,

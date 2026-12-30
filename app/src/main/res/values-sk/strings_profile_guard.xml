@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Pridanie profilu vyžaduje PIN hlavného profilu."</string>
     <string name="profile_guard_pin_settings_support">"Nastavenia v tomto profile sú zamknuté. Otvoríte ich zadaním kódu PIN hlavného profilu."</string>
     <string name="profile_guard_pin_change_support">"Zámok vypnete zadaním kódu PIN hlavného profilu."</string>
+    <string name="private_pin_title">"Súkromná klávesnica PIN"</string>
+    <string name="private_pin_subtitle">"Zadávajte PIN tlačidlami Hore a Dole pre riadok a potom Vľavo, OK alebo Vpravo pre číslicu, aby nikto pri televízore nevidel, ktorú vyberáte."</string>
+    <string name="private_pin_hint">"Hore a Dole vyberá riadok. Vľavo, OK alebo Vpravo vyberie číslicu a Dole v poslednom riadku je 0. Späť maže."</string>
 </resources>

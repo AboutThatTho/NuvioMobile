@@ -187,7 +187,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"অডিও ফাইলসহ একটি USB ড্রাইভ লাগিয়ে স্ক্যান চাপুন।"</string>
     <string name="music_p2_preparing">"প্রস্তুত হচ্ছে…"</string>
     <string name="music_p2_previous">"আগের"</string>
-    <string name="music_p2_mix">মিক্স</string>
+    <string name="music_p2_radio">"গানের রেডিও চালু করুন"</string>
     <string name="music_p2_refresh_youtube_music">"YouTube Music রিফ্রেশ"</string>
     <string name="music_p2_refreshing">"রিফ্রেশ হচ্ছে..."</string>
     <string name="music_p2_repeat_all">"সব পুনরাবৃত্তি"</string>
@@ -405,6 +405,7 @@
     <string name="music_spotify_cursor_off_hint">"কার্সর বন্ধ। ব্যাক বা বাতিল চাপুন।"</string>
     <string name="music_spotify_dpad_hint">"D-pad কার্সর সরায় · OK ক্লিক করে · ব্যাক লুকায়"</string>
     <string name="music_spotify_waiting">"Spotify সাইন ইনের অপেক্ষা।"</string>
+    <string name="music_spotify_not_google">"এখানে Google দিয়ে সাইন ইন হয় না। আপনার Spotify ইমেল ব্যবহার করুন।"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"সব ডাউনলোড (.zip)"</string>
     <string name="music_share_footer">"শুধু এই নেটওয়ার্কের ডিভাইস থেকে পেজটি খোলা যায়। বন্ধ করতে টিভি থেকে শেয়ার থামান।"</string>

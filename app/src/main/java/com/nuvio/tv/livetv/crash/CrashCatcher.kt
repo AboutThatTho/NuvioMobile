@@ -287,7 +287,7 @@ object CrashCatcher {
 
     private val KNOWN_SERVICES = mapOf(
         "themoviedb.org" to "TMDB", "tmdb.org" to "TMDB", "trakt.tv" to "Trakt", "simkl.com" to "Simkl",
-        "mdblist.com" to "MDBList", "v3-cinemeta.strem.io" to "Cinemeta", "espn.com" to "ESPN", "thesportsdb.com" to "TheSportsDB",
+        "mdblist.com" to "MDBList", "wetrakr.com" to "WeTrakr", "v3-cinemeta.strem.io" to "Cinemeta", "espn.com" to "ESPN", "thesportsdb.com" to "TheSportsDB",
         "github.com" to "GitHub", "nuvio.tv" to "Nuvio account", "supabase.co" to "Nuvio account",
     )
 

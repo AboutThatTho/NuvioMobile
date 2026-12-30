@@ -346,7 +346,7 @@ internal fun MusicNowPlayingScreen(
         if (song?.localUri == null) {
             MusicPlayerButton(
                 icon = Icons.Outlined.Radio,
-                label = stringResource(R.string.music_p2_mix),
+                label = stringResource(R.string.music_p2_radio),
                 onClick = { song?.let { MusicPlayer.startRadio(it) } }
             )
         }

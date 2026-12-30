@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"சுயவிவரம் சேர்க்க முதன்மைச் சுயவிவரத்தின் PIN தேவை."</string>
     <string name="profile_guard_pin_settings_support">"இந்தச் சுயவிவரத்தின் அமைப்புகள் பூட்டப்பட்டுள்ளன. திறக்க முதன்மைச் சுயவிவரத்தின் PIN-ஐ உள்ளிடவும்."</string>
     <string name="profile_guard_pin_change_support">"இந்தப் பூட்டை நீக்க முதன்மைச் சுயவிவரத்தின் PIN-ஐ உள்ளிடவும்."</string>
+    <string name="private_pin_title">"தனிப்பட்ட PIN விசைப்பலகை"</string>
+    <string name="private_pin_subtitle">"வரிசைக்கு மேல், கீழ்; பின் எண்ணுக்கு இடது, OK அல்லது வலது அழுத்தி PIN உள்ளிடவும். டிவியைப் பார்ப்பவர்களுக்கு நீங்கள் தேர்ந்தெடுத்தது தெரியாது."</string>
+    <string name="private_pin_hint">"மேல், கீழ் வரிசையைத் தேர்ந்தெடுக்கும். இடது, OK அல்லது வலது எண்ணைத் தேர்ந்தெடுக்கும்; கடைசி வரிசையில் கீழ் என்பது 0. பின் நீக்கும்."</string>
 </resources>

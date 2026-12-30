@@ -86,7 +86,7 @@ class LiveTvPlayerHooks @Inject constructor(
     }
 
     /** Playlist id -> the kind of catch-up link that last worked there (this session only). */
-    val catchupForms = java.util.concurrent.ConcurrentHashMap<String, String>()
+    val catchupForms: java.util.concurrent.ConcurrentMap<String, String> = java.util.concurrent.ConcurrentHashMap()
 
     private val playlistNoHls: StateFlow<Map<String, Long>> = prefs.playlists
         .map { l -> l.associate { it.id to it.catchupNoHlsSince } }
@@ -167,6 +167,7 @@ class LiveTvPlayerHooks @Inject constructor(
         playback.onAudioChosen = { key, audio -> scope.launch { prefs.setChannelAudio(key, audio) } }
         // Same for captions: on or off, as you left them on that channel.
         playback.onCaptionsChosen = { key, captions -> scope.launch { prefs.setChannelCaptions(key, captions) } }
+        playback.onCaptionsRemembered = { on -> scope.launch { prefs.updateSettings { it.copy(captionsByDefault = on) } } }
         // A provider whose catch-up only works as TS: ask for TS for a day (saves a failed HLS
         // try, about a second, on every replay), then try HLS again. Only after HLS failed on two
         // different shows: one failure (a hiccup, the provider turning away a second connection

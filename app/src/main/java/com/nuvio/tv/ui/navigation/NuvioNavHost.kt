@@ -145,9 +145,9 @@ fun NuvioNavHost(
                 LocalBackgroundTrailerController.current?.let { controller ->
                     BackgroundTrailerLayer(controller = controller)
                 }
-                com.nuvio.tv.livetv.home.HomePreviewHost(navController) {
+                com.nuvio.tv.mobile.PagesUnderSmallWindow { com.nuvio.tv.livetv.home.HomePreviewHost(navController) {
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
-                }
+                } }
                 DiscoverAskOverlay(navController)
                 NuTubePageCopy() // A phone's page while a video goes to that window
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page

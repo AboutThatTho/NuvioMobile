@@ -620,7 +620,8 @@ fun SportsScreen(
                     videoSlot = videoSlot,
                     header = {
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 2.dp)) {
-                            LiveText(stringResource(R.string.iptv_sports_back_label, opened?.title ?: sportsTitle), color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
+                            if (com.nuvio.tv.mobile.backInTitle()) com.nuvio.tv.mobile.MobileTitleBack()
+                            else LiveText(stringResource(R.string.iptv_sports_back_label, opened?.title ?: sportsTitle), color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
                             Spacer(Modifier.width(10.dp))
                             LiveText(sportsText(R.string.sportsui_tables), size = SportsType.Headline, weight = FontWeight.Black)
                         }

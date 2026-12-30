@@ -15,6 +15,7 @@
     <string name="music_spotify_cursor_off_hint">"İmleç kapalı. Geri veya İptal'e basın."</string>
     <string name="music_spotify_dpad_hint">"D-pad imleci hareket ettirir · Tamam'a tıklar · Geri onu gizler"</string>
     <string name="music_spotify_waiting">"Spotify'da oturum açılması bekleniyor."</string>
+    <string name="music_spotify_not_google">"Google ile giriş burada çalışmaz. Spotify e-postanı kullan."</string>
     <string name="music_spotify_reading_library">"Spotify kitaplığınız okunuyor…"</string>
     <string name="music_youtube_music_busy">"YouTube Music meşgul; 20 saniye bekliyor."</string>
 </resources>

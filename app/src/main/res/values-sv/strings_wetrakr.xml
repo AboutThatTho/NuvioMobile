@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Synkronisera visningshistorik och uppspelningsposition mellan enheter</string>
+    <string name="wetrakr_connected_as">Ansluten som %1$s</string>
+    <string name="wetrakr_account_fallback">WeTrakr-användare</string>
+    <string name="wetrakr_awaiting_instruction">Skanna QR-koden eller ange koden på adressen nedan.</string>
+    <string name="wetrakr_qr_description">QR-kod för att ansluta ditt WeTrakr-konto</string>
+    <string name="wetrakr_disconnect_title">Koppla från WeTrakr?</string>
+    <string name="wetrakr_disconnect_subtitle">Sluta skicka uppdateringar om vad du tittar på från den här profilen. Din visningshistorik i WeTrakr finns kvar.</string>
+    <string name="wetrakr_missing_client">Den här versionen kan inte ansluta till WeTrakr.</string>
+    <string name="wetrakr_access_denied">Anslutningen nekades. Försök igen för att ansluta ditt konto.</string>
+    <string name="wetrakr_rate_limited">Gränsen för antalet förfrågningar till WeTrakr har nåtts. Synkroniseringen fortsätter när du kan skicka fler förfrågningar.</string>
+    <string name="wetrakr_error_code_expired">WeTrakr-koden har upphört att gälla. Börja om.</string>
+    <string name="wetrakr_error_authorization_revoked">Behörigheten till WeTrakr har återkallats. Anslut igen.</string>
+    <string name="wetrakr_error_network">Det gick inte att nå WeTrakr. Försök igen.</string>
+</resources>

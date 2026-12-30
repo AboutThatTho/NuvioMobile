@@ -15,6 +15,7 @@
     <string name="music_spotify_cursor_off_hint">"Cursor uit. Druk op Terug of Annuleren."</string>
     <string name="music_spotify_dpad_hint">"D-pad verplaatst de cursor · OK klikt · Terug verbergt het"</string>
     <string name="music_spotify_waiting">"Wachten op aanmelding bij Spotify."</string>
+    <string name="music_spotify_not_google">"Inloggen met Google werkt hier niet. Gebruik je Spotify-e-mail."</string>
     <string name="music_spotify_reading_library">"Je Spotify-bibliotheek lezen…"</string>
     <string name="music_youtube_music_busy">"YouTube Music is bezet; wacht 20 seconden."</string>
 </resources>

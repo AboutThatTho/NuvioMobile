@@ -52,6 +52,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -1073,7 +1074,7 @@ internal fun MusicTopNavigation(
                 style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.spokenHeading().weight(1f).padding(start = NuvioTheme.spacing.md)
+                modifier = Modifier.spokenHeading().weight(1f).padding(start = if (inBar) 0.dp else NuvioTheme.spacing.md)
             ) else if (upright) {
                 // The page's name opens the others: five tabs beside the buttons were mostly out of sight.
                 var choosing by remember { mutableStateOf(false) }
@@ -1136,7 +1137,8 @@ internal fun MusicTopNavigation(
             if (upright) Column(Modifier.padding(horizontal = musicEdge() - NUVIO_TAB_LIFT_ROOM)) {
                 // One line, as on every page of a phone (MobileTopLine); the open search box takes all of it.
                 Row(
-                    Modifier.fillMaxWidth().padding(end = NUVIO_TAB_LIFT_ROOM),
+                    // As high as nuTube's line, so the buttons stay in place from page to page.
+                    Modifier.fillMaxWidth().heightIn(min = com.nuvio.tv.mobile.PHONE_LINE).padding(end = NUVIO_TAB_LIFT_ROOM),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {

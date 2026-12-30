@@ -83,7 +83,7 @@ class RecordingResumeTest {
     @After fun tearDown() {
         started.forEach { r -> r.recordings.value.forEach { r.stop(it.id) } }
         scheduler?.let { schedulerScope(it).cancel() }
-        Thread.sleep(200)
+        endRecorders(started)
         unmockkConstructor(RecordingFiles::class)
         unmockkObject(NetworkFolderStore, RecordingStorage, LiveHttp, LiveTvRecordingService.Companion)
     }

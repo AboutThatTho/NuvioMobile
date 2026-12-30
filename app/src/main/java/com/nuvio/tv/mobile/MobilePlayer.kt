@@ -1,7 +1,6 @@
 package com.nuvio.tv.mobile
 
 import android.app.Activity
-import android.app.PictureInPictureParams
 import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
@@ -43,21 +42,11 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  */
 @Composable
 fun rememberMobilePictureInPicture(activity: Activity?, playing: Boolean): Boolean {
-    DisposableEffect(playing) {
-        MobileMode.pipReady = playing
-        if (activity != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            runCatching {
-                activity.setPictureInPictureParams(
-                    PictureInPictureParams.Builder().setAspectRatio(android.util.Rational(16, 9)).setAutoEnterEnabled(playing).build()
-                )
-            }
-        }
-        onDispose {
-            MobileMode.pipReady = false
-            if (activity != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                runCatching { activity.setPictureInPictureParams(PictureInPictureParams.Builder().setAutoEnterEnabled(false).build()) }
-            }
-        }
+    @Suppress("NAME_SHADOWING") val playing = playing && PhonePip.onLeaving(androidx.compose.ui.platform.LocalContext.current)
+    val me = remember { Any() }
+    DisposableEffect(activity, playing) {
+        PhoneSmallWindow.wants(activity, me, playing)
+        onDispose { PhoneSmallWindow.wants(activity, me, false) }
     }
     var inPip by remember { mutableStateOf(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity?.isInPictureInPictureMode == true) }
     DisposableEffect(activity) {

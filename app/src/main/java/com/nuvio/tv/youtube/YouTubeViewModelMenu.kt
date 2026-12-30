@@ -177,11 +177,7 @@ fun YouTubeViewModel.menuToggleSubscribe() {
                 current.copy(
                     busy = false,
                     subscribed = if (ok) !wasSubscribed else current.subscribed,
-                    message = if (ok) {
-                        if (wasSubscribed) text(R.string.nutube_unsubscribed) else text(R.string.nutube_subscribed)
-                    } else {
-                        text(R.string.nutube_try_again)
-                    }
+                    message = if (ok) null else text(R.string.nutube_try_again) // The row says it
                 )
             }
         }

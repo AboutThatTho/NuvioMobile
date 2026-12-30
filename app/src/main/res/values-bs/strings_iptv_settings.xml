@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Unesite trenutni PIN"</string>
     <string name="iptv_settings_current_pin">"Trenutni PIN"</string>
     <string name="iptv_settings_next">"Sljedeće"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN mora imati 4 do 8 cifara"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Izaberite PIN (4 do 8 cifara)"</string>
     <string name="iptv_settings_new_pin">"Novi PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Unesite PIN da isključite roditeljske kontrole"</string>
     <string name="iptv_settings_turn_off">"Isključi"</string>
@@ -1022,4 +1020,11 @@
     <string name="iptv_settings_sports_only_help">Sakrij ove kanale iz TV-a uživo. Sportski centar i dalje ih može pronaći i reproducirati.</string>
     <string name="iptv_settings_use_https">Koristi HTTPS</string>
     <string name="iptv_settings_use_https_sub">Uključi ako adresa tvog provajdera počinje sa https://</string>
+    <string name="phone_bar_style">"Navigacijska traka"</string>
+    <string name="phone_bar_adaptive">"Prilagodljivo"</string>
+    <string name="phone_bar_expanded">"Uvijek prošireno"</string>
+    <string name="phone_bar_compact">"Uvijek kompaktno"</string>
+    <string name="phone_bar_classic">"Klasično"</string>
+    <string name="phone_bar_try">"Dodirnite traku da je isprobate."</string>
+    <string name="phone_bar_try_adaptive">"Dodirnite traku da je isprobate. Pomičite pregled da vidite kako se veličina prilagođava."</string>
 </resources>

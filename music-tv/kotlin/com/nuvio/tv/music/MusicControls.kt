@@ -184,7 +184,7 @@ internal fun MusicRoundButton(
                 // The icon until the picture is there, so the button is never blank.
                 var loaded by remember(picture) { mutableStateOf(false) }
                 if (!loaded) Icon(icon, contentDescription = null, modifier = Modifier.size(NUVIO_ROUND_ICON))
-                AsyncImage(picture, label, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop, onSuccess = { loaded = true })
+                AsyncImage(picture, label, Modifier.size(com.nuvio.tv.ui.components.NUVIO_ROUND_PICTURE).clip(CircleShape), contentScale = ContentScale.Crop, onSuccess = { loaded = true })
             }
         }
     )
@@ -192,8 +192,10 @@ internal fun MusicRoundButton(
 
 /** The arrow that leaves a page. */
 @Composable
-internal fun MusicBackButton(onClick: () -> Unit, modifier: Modifier = Modifier) =
+internal fun MusicBackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    com.nuvio.tv.mobile.MobileOwnBack()
     MusicRoundButton(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.music_back), onClick, modifier)
+}
 
 /** What is playing, for the top bar (and Home's): its cover, name and artist. OK opens Now Playing. */
 @Composable
@@ -302,7 +304,7 @@ internal fun MusicPageHeader(
 /** A row of buttons; on an upright phone they wrap. */
 @Composable
 internal fun MusicActions(content: @Composable () -> Unit) =
-    MobileActionRow(Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) { content() }
+    MobileActionRow(Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically, fromStart = true) { content() }
 
 /** A row with round buttons, and under it the name of the highlighted one ([ButtonNameLine]). An upright phone highlights none, so it has no line for it. */
 @Composable
@@ -366,17 +368,17 @@ internal fun MusicServiceCard(
                 contentAlignment = Alignment.Center
             ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(19.dp)) }
             Spacer(Modifier.width(11.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    color = MusicPalette.text,
-                    fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.spokenHeading()
-                )
-                Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = MusicType.Small)
-            }
+            Text(
+                text = title,
+                color = MusicPalette.text,
+                fontSize = MusicType.Large,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f).spokenHeading()
+            )
         }
+        // Under the icon, so it, the text and the buttons start at one line.
+        Spacer(Modifier.height(10.dp))
+        Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = MusicType.Small, lineHeight = MusicType.SmallLine)
         Spacer(Modifier.height(14.dp))
         content()
     }

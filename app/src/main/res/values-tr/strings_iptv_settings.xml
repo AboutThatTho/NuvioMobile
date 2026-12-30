@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Mevcut PIN’ini gir"</string>
     <string name="iptv_settings_current_pin">"Mevcut PIN"</string>
     <string name="iptv_settings_next">"İleri"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN 4 ile 8 hane arasında olmalı"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Bir PIN seç (4 ile 8 hane)"</string>
     <string name="iptv_settings_new_pin">"Yeni PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Ebeveyn denetimini kapatmak için PIN’ini gir"</string>
     <string name="iptv_settings_turn_off">"Kapat"</string>
@@ -1024,4 +1022,11 @@
     <string name="iptv_settings_sports_only_help">Bu kanalları Canlı TV\'den gizle. Spor Merkezi yine de bulup oynatabilir.</string>
     <string name="iptv_settings_use_https">HTTPS kullan</string>
     <string name="iptv_settings_use_https_sub">Sağlayıcınızın adresi https:// ile başlıyorsa açın</string>
+    <string name="phone_bar_style">"Gezinme Çubuğu"</string>
+    <string name="phone_bar_adaptive">"Uyumlu"</string>
+    <string name="phone_bar_expanded">"Her Zaman Genişletilmiş"</string>
+    <string name="phone_bar_compact">"Her Zaman Sıkıştırılmış"</string>
+    <string name="phone_bar_classic">"Klasik"</string>
+    <string name="phone_bar_try">"Denemek için çubuğa dokunun."</string>
+    <string name="phone_bar_try_adaptive">"Denemek için çubuğa dokunun. Uyarlanabilir boyutlandırmayı denemek için önizlemeyi kaydırın."</string>
 </resources>

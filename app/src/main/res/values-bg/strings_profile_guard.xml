@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"За добавяне на профил е нужен ПИН кодът на основния профил."</string>
     <string name="profile_guard_pin_settings_support">"Настройките в този профил са заключени. Въведете ПИН кода на основния профил, за да ги отворите."</string>
     <string name="profile_guard_pin_change_support">"Въведете ПИН кода на основния профил, за да изключите това заключване."</string>
+    <string name="private_pin_title">"Скрита клавиатура за PIN"</string>
+    <string name="private_pin_subtitle">"Въвеждайте PIN с Нагоре и Надолу за реда, после Наляво, OK или Надясно за цифрата, така че никой пред телевизора да не вижда коя избирате."</string>
+    <string name="private_pin_hint">"Нагоре и Надолу избират ред. Наляво, OK или Надясно избира цифрата, а Надолу на последния ред е 0. Назад изтрива."</string>
 </resources>

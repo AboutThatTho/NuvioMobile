@@ -121,7 +121,7 @@ private fun movieRecommendationTriggerPositionMs(
         NextEpisodeThresholdMode.PERCENTAGE ->
             ((1.0 - episodeThresholdPercent.coerceIn(97f, 100f) / 100.0) * durationMs).toLong()
         NextEpisodeThresholdMode.MINUTES_BEFORE_END ->
-            (episodeThresholdMinutesBeforeEnd.coerceIn(0f, 3.5f) * 60_000f).toLong()
+            (episodeThresholdMinutesBeforeEnd.coerceIn(0f, PlayerNextEpisodeRules.MAX_THRESHOLD_MINUTES) * 60_000f).toLong()
     }
     // An unexplained tail may contain a scene: use the later episode threshold, not the movie setting.
     return if (postCreditsGapMs > userThresholdMs) {

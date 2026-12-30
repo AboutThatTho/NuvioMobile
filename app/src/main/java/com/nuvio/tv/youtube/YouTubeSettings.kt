@@ -96,6 +96,11 @@ object YouTubeSettings {
     fun autoSubtitles(context: Context) = prefs(context).getBoolean(KEY_AUTO_SUBTITLES, true)
     fun setAutoSubtitles(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_AUTO_SUBTITLES, on).apply()
 
+    /** Subtitles turned on or off in the player while [contentId] plays: nuTube's next videos start the same way. */
+    fun rememberSubtitles(context: Context, contentId: String?, on: Boolean) {
+        if (YouTubeProgress.isYouTubeId(contentId) && autoSubtitles(context) != on) setAutoSubtitles(context, on)
+    }
+
     /** The country whose videos show in News and Live; blank follows the device region. */
     fun contentRegion(context: Context): String = prefs(context).getString(KEY_CONTENT_REGION, "") ?: ""
     fun setContentRegion(context: Context, region: String) =
@@ -412,7 +417,8 @@ object YouTubeSettings {
         if (!compatibilityActive(context)) return qualityChoices
         val cap = compatibilityMaxHeight(context)
         val lower = qualityChoices.filter { it in 1 until cap }.sortedDescending()
-        val higher = qualityChoices.filter { it > cap }.sorted()
+        // The highest first: picking one ends compatibility, and the full list, which goes down, carries on from there.
+        val higher = qualityChoices.filter { it > cap }.sortedDescending()
         return listOf(0, cap) + lower + higher
     }
 
@@ -509,7 +515,7 @@ object YouTubeSettings {
         }
     }
 
-    private const val COMPATIBILITY_AUTO = "auto"
-    private const val COMPATIBILITY_ON = "on"
-    private const val COMPATIBILITY_OFF = "off"
+    const val COMPATIBILITY_AUTO = "auto"
+    const val COMPATIBILITY_ON = "on"
+    const val COMPATIBILITY_OFF = "off"
 }

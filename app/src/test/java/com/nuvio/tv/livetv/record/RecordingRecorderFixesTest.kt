@@ -37,6 +37,7 @@ import org.junit.rules.TemporaryFolder
 class RecordingRecorderFixesTest {
     @get:Rule val temp = TemporaryFolder()
     private lateinit var context: Context
+    private val started = mutableListOf<LiveTvRecorder>()
     private lateinit var root: File
 
     @Before fun setUp() {
@@ -63,6 +64,7 @@ class RecordingRecorderFixesTest {
     }
 
     @After fun tearDown() {
+        endRecorders(started)
         unmockkConstructor(RecordingFiles::class)
         unmockkObject(NetworkFolderStore, RecordingStorage, LiveHttp, LiveTvRecordingService.Companion)
     }
@@ -170,7 +172,7 @@ class RecordingRecorderFixesTest {
         val settings = LiveTvSettings(detectCommercials = false)
         every { prefs.settings } returns MutableStateFlow(settings)
         coEvery { prefs.currentSettings() } returns settings
-        return LiveTvRecorder(context, prefs, mockk<StalkerGateway>(relaxed = true))
+        return LiveTvRecorder(context, prefs, mockk<StalkerGateway>(relaxed = true)).also { started += it }
     }
 
     private fun start(recorder: LiveTvRecorder, url: String, stopInMs: Long): LiveTvRecording {

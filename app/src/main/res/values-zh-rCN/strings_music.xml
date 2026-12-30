@@ -185,7 +185,7 @@
     <string name="music_p2_popular">"热门"</string>
     <string name="music_p2_preparing">"正在准备…"</string>
     <string name="music_p2_previous">"上一首"</string>
-    <string name="music_p2_mix">合辑</string>
+    <string name="music_p2_radio">"播放歌曲电台"</string>
     <string name="music_p2_refresh_youtube_music">"刷新 YouTube Music"</string>
     <string name="music_p2_refreshing">"正在刷新…"</string>
     <string name="music_p2_repeat_all">"列表循环"</string>
@@ -404,6 +404,7 @@
     <string name="music_spotify_cursor_off_hint">"光标已关闭。按返回键或“取消”。"</string>
     <string name="music_spotify_dpad_hint">"方向键移动光标 · OK 点击 · 返回键隐藏"</string>
     <string name="music_spotify_waiting">"正在等待 Spotify 登录。"</string>
+    <string name="music_spotify_not_google">"此处无法使用 Google 登录。请使用你的 Spotify 邮箱。"</string>
     <string name="music_share_page_title">"Nuvio 音乐"</string>
     <string name="music_share_download_all">"全部下载（.zip）"</string>
     <string name="music_share_footer">"只有此网络中的设备能打开此页面。在电视上停止共享即可关闭。"</string>

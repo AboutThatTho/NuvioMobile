@@ -516,8 +516,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Zadajte svoj aktuálny PIN"</string>
     <string name="iptv_settings_current_pin">"Aktuálny PIN"</string>
     <string name="iptv_settings_next">"Ďalej"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN musí mať 4 až 8 číslic"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Vyberte si PIN (4 až 8 číslic)"</string>
     <string name="iptv_settings_new_pin">"Nový PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Zadajte svoj PIN na vypnutie rodičovskej kontroly"</string>
     <string name="iptv_settings_turn_off">"Vypnúť"</string>
@@ -1023,4 +1021,11 @@
     <string name="iptv_settings_sports_only_help">Skryť tieto kanály zo živej TV. Športové centrum ich stále nájde a prehrá.</string>
     <string name="iptv_settings_use_https">Použiť HTTPS</string>
     <string name="iptv_settings_use_https_sub">Zapnite, ak sa adresa vášho poskytovateľa začína na https://</string>
+    <string name="phone_bar_style">"Navigačný panel"</string>
+    <string name="phone_bar_adaptive">"Adaptívny"</string>
+    <string name="phone_bar_expanded">"Vždy rozbalený"</string>
+    <string name="phone_bar_compact">"Vždy kompaktný"</string>
+    <string name="phone_bar_classic">"Klasický"</string>
+    <string name="phone_bar_try">"Ťuknutím na lištu si ju vyskúšate."</string>
+    <string name="phone_bar_try_adaptive">"Ťuknutím na lištu si ju vyskúšate. Posúvaním náhľadu si vyskúšate adaptívnu veľkosť."</string>
 </resources>

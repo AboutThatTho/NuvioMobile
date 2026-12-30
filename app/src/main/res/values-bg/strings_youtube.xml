@@ -257,7 +257,6 @@
     <string name="nutube_playlist_no_delete">"Този плейлист не може да се изтрие оттук."</string>
     <string name="nutube_sign_in_first">"Първо свържете профил в YouTube в настройките на nuTube."</string>
     <string name="nutube_playlist_delete_failed">"Плейлистът не можа да се изтрие."</string>
-    <string name="nutube_unsubscribed">"Отписани"</string>
     <string name="nutube_removed_from">"%1$s е премахнат"</string>
     <string name="nutube_unpinned">"Премахнато от страницата на nuTube"</string>
     <string name="nutube_card_no_remove">"Тази карта не може да се премахне."</string>

@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
+import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
@@ -78,8 +79,8 @@ import com.nuvio.tv.youtube.NuTubeRepeat
 import com.nuvio.tv.youtube.NuTubeUpright
 import kotlinx.coroutines.delay
 
-/** One row of the gear's menu. */
-internal class MobilePlayerMenuItem(val label: String, val value: String? = null, val onClick: () -> Unit)
+/** One row of the gear's menu; [rare]: behind its "More". */
+internal class MobilePlayerMenuItem(val label: String, val value: String? = null, val rare: Boolean = false, val onClick: () -> Unit)
 
 /** What the buttons over a nuTube video do; null for one this video hasn't got. */
 internal class MobileNuTubeActions(
@@ -98,6 +99,8 @@ internal class MobileNuTubeActions(
     val onAutoplay: (() -> Unit)?,
     /** Something was touched: the buttons stay a while longer. */
     val onStay: () -> Unit,
+    /** Its sound goes on by itself in the background. */
+    val onAudioOnly: (() -> Unit)? = null,
 )
 
 /**
@@ -126,10 +129,12 @@ internal fun MobileNuTubeControls(
     val context = LocalContext.current
     val turns = remember { NuTubeUpright.enabled(context) }
     var menuOpen by remember { mutableStateOf(false) }
+    var rare by remember(menuOpen) { mutableStateOf(false) }
     val stay by rememberUpdatedState(actions.onStay)
     LaunchedEffect(menuOpen) { while (menuOpen) { stay(); delay(1_000L) } }
     if (menuOpen) NuvioMenuDialog(title = state.title, subtitle = channel, onDismiss = { menuOpen = false }, suppressFirstKeyUp = false) {
-        menu.forEach { row -> NuvioMenuRow(row.label, onClick = { menuOpen = false; row.onClick() }, value = row.value) }
+        menu.filter { it.rare == rare }.forEach { row -> NuvioMenuRow(row.label, onClick = { menuOpen = false; row.onClick() }, value = row.value) }
+        if (!rare && menu.any { it.rare }) NuvioMenuRow(stringResource(R.string.mobile_more), onClick = { rare = true })
     }
     val side = if (upright) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl
     var height by remember { mutableStateOf(0) }
@@ -152,6 +157,7 @@ internal fun MobileNuTubeControls(
             actions.onChat?.let {
                 OverButton(Icons.Default.Forum, stringResource(if (chatOn) R.string.nutube_label_chat_hide else R.string.nutube_label_chat_show), it, on = chatOn)
             }
+            actions.onAudioOnly?.let { OverButton(Icons.Default.Headphones, stringResource(R.string.nutube_label_background_audio), it) }
             actions.onSubtitles?.let { OverButton(Icons.Default.ClosedCaption, stringResource(R.string.cd_subtitles), it) }
             OverButton(Icons.Default.Settings, stringResource(R.string.cd_more_actions), { menuOpen = true })
         }
@@ -243,11 +249,11 @@ private fun ChapterNow(state: PlayerUiState, viewModel: PlayerViewModel, onChapt
 internal fun nuTubeMenu(
     state: PlayerUiState, live: Boolean, upright: Boolean, channelHidden: Boolean, repeat: NuTubeRepeat,
     onQuality: (() -> Unit)?, onSpeed: () -> Unit, onAudio: () -> Unit, onChapters: () -> Unit, onLoop: (() -> Unit)?,
-    onAudioOnly: (() -> Unit)?, onWindow: (() -> Unit)?, onDescription: () -> Unit, onDownload: (() -> Unit)?, onChannel: (() -> Unit)?,
+    onWindow: (() -> Unit)?, onDescription: () -> Unit, onDownload: (() -> Unit)?, onChannel: (() -> Unit)?,
     onAspect: () -> Unit, onZoom: () -> Unit, onHideChannel: (() -> Unit)?, onExternal: (() -> Unit)?, onInfo: () -> Unit, onReport: () -> Unit,
 ): List<MobilePlayerMenuItem> = buildList {
     onQuality?.let { add(MobilePlayerMenuItem(stringResource(R.string.nutube_quality), onClick = it)) }
-    if (!live) add(MobilePlayerMenuItem(stringResource(R.string.cd_playback_speed), "${state.playbackSpeed.toString().removeSuffix(".0")}x", onSpeed)) // theme-check: ok: a number
+    if (!live) add(MobilePlayerMenuItem(stringResource(R.string.cd_playback_speed), "${state.playbackSpeed.toString().removeSuffix(".0")}x", onClick = onSpeed)) // theme-check: ok: a number
     if (state.audioTracks.size > 1) add(MobilePlayerMenuItem(stringResource(R.string.cd_audio_tracks), onClick = onAudio))
     if (!live && state.chapters.isNotEmpty()) add(MobilePlayerMenuItem(stringResource(R.string.player_chapters), onClick = onChapters))
     onLoop?.let {
@@ -256,9 +262,8 @@ internal fun nuTubeMenu(
             NuTubeRepeat.ONE -> R.string.nutube_repeat_one
             NuTubeRepeat.STOP -> R.string.nutube_repeat_stop
         }
-        add(MobilePlayerMenuItem(stringResource(R.string.nutube_when_it_ends), stringResource(now), it))
+        add(MobilePlayerMenuItem(stringResource(R.string.nutube_when_it_ends), stringResource(now), onClick = it))
     }
-    onAudioOnly?.let { add(MobilePlayerMenuItem(stringResource(R.string.nutube_label_background_audio), onClick = it)) }
     onWindow?.let { add(MobilePlayerMenuItem(stringResource(R.string.pip_title), onClick = it)) }
     if (!upright) {
         onChannel?.let { add(MobilePlayerMenuItem(stringResource(R.string.nutube_label_channel), onClick = it)) }
@@ -266,11 +271,12 @@ internal fun nuTubeMenu(
         if (!live) onDownload?.let { add(MobilePlayerMenuItem(stringResource(R.string.nutube_download), onClick = it)) }
         add(MobilePlayerMenuItem(stringResource(R.string.cd_aspect_ratio), onClick = onAspect))
         add(MobilePlayerMenuItem(stringResource(R.string.player_zoom_title), onClick = onZoom))
+        // Upright it is in the "…" menu of the page under the video.
+        onHideChannel?.let { add(MobilePlayerMenuItem(stringResource(if (channelHidden) R.string.nutube_label_channel_show else R.string.nutube_label_channel_hide), onClick = it)) }
     }
-    onHideChannel?.let { add(MobilePlayerMenuItem(stringResource(if (channelHidden) R.string.nutube_label_channel_show else R.string.nutube_label_channel_hide), onClick = it)) }
-    onExternal?.let { add(MobilePlayerMenuItem(stringResource(R.string.cd_open_external_player), onClick = it)) }
-    add(MobilePlayerMenuItem(stringResource(R.string.cd_stream_info), onClick = onInfo))
-    if (state.playbackIssueReportsEnabled) add(MobilePlayerMenuItem(stringResource(R.string.player_report_issue), onClick = onReport))
+    onExternal?.let { add(MobilePlayerMenuItem(stringResource(R.string.cd_open_external_player), rare = true, onClick = it)) }
+    add(MobilePlayerMenuItem(stringResource(R.string.cd_stream_info), rare = true, onClick = onInfo))
+    if (state.playbackIssueReportsEnabled) add(MobilePlayerMenuItem(stringResource(R.string.player_report_issue), rare = true, onClick = onReport))
 }
 
 /** How far the video is, as a thin line along its lower edge while its buttons are away. */

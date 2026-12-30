@@ -133,7 +133,6 @@
     <string name="nutube_playlist_no_delete">"Diese Playlist kann hier nicht gelöscht werden."</string>
     <string name="nutube_sign_in_first">"Melden Sie sich zunächst mit der Kontoschaltfläche auf der nuTube-Seite bei nuTube an."</string>
     <string name="nutube_playlist_delete_failed">"Die Playlist konnte nicht gelöscht werden."</string>
-    <string name="nutube_unsubscribed">"Abgemeldet"</string>
     <string name="nutube_removed_from">"%1$s entfernt"</string>
     <string name="nutube_saved_to">"Gespeichert unter %1$s"</string>
     <string name="nutube_unpinned">"Von der nuTube-Seite entfernt"</string>

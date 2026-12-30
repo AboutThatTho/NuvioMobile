@@ -10,4 +10,7 @@
     <string name="pip_size_small">Μικρό</string>
     <string name="pip_size_medium">Μεσαίο</string>
     <string name="pip_size_large">Μεγάλο</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Το βίντεο που παίζει περνά σε μικρό παράθυρο όταν φεύγετε από αυτό, ή μόνο με το κουμπί του.</string>
+    <string name="pip_mode_button">Μόνο με το κουμπί</string>
 </resources>

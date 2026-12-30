@@ -257,7 +257,6 @@
     <string name="nutube_playlist_no_delete">"এই প্লেলিস্ট এখান থেকে মোছা যায় না।"</string>
     <string name="nutube_sign_in_first">"আগে nuTube সেটিংসে YouTube অ্যাকাউন্ট লিংক করুন।"</string>
     <string name="nutube_playlist_delete_failed">"প্লেলিস্টটি মোছা যায়নি।"</string>
-    <string name="nutube_unsubscribed">"আনসাবস্ক্রাইব করা হয়েছে"</string>
     <string name="nutube_removed_from">"%1$s সরানো হয়েছে"</string>
     <string name="nutube_unpinned">"nuTube পেজ থেকে সরানো হয়েছে"</string>
     <string name="nutube_card_no_remove">"এই কার্ড সরানো যায় না।"</string>

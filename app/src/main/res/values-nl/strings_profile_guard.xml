@@ -15,4 +15,7 @@
     <string name="profile_guard_pin_add_support">"Voor het toevoegen van een profiel is de pincode van het hoofdprofiel nodig."</string>
     <string name="profile_guard_pin_settings_support">"De instellingen in dit profiel zijn vergrendeld. Voer de pincode van het hoofdprofiel in om ze te openen."</string>
     <string name="profile_guard_pin_change_support">"Voer de pincode van het hoofdprofiel in om deze vergrendeling uit te zetten."</string>
+    <string name="private_pin_title">"Privé-pincodetoetsen"</string>
+    <string name="private_pin_subtitle">"Voer pincodes in met Omhoog en Omlaag voor de rij en dan Links, OK of Rechts voor het cijfer, zodat niemand voor de tv ziet welk cijfer je kiest."</string>
+    <string name="private_pin_hint">"Omhoog en Omlaag kiezen een rij. Links, OK of Rechts kiest het cijfer en Omlaag op de laatste rij is 0. Terug wist."</string>
 </resources>

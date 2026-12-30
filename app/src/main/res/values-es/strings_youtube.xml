@@ -133,7 +133,6 @@
     <string name="nutube_playlist_no_delete">"Esta lista de reproducción no se puede eliminar desde aquí."</string>
     <string name="nutube_sign_in_first">"Vincula primero una cuenta de YouTube en los ajustes de nuTube."</string>
     <string name="nutube_playlist_delete_failed">"No se pudo eliminar la lista de reproducción."</string>
-    <string name="nutube_unsubscribed">"Suscripción cancelada"</string>
     <string name="nutube_removed_from">"%1$s eliminado"</string>
     <string name="nutube_saved_to">"Guardado en %1$s"</string>
     <string name="nutube_unpinned">"Eliminado de la página de nuTube"</string>

@@ -643,7 +643,7 @@ class PlayerSettingsDataStore @Inject constructor(
                         ?: prefs[nextEpisodeThresholdMinutesBeforeEndLegacyKey]?.toFloat()
                         ?: 2f,
                     min = 0f,
-                    max = 3.5f
+                    max = com.nuvio.tv.ui.screens.player.PlayerNextEpisodeRules.MAX_THRESHOLD_MINUTES
                 ),
                 streamReuseLastLinkEnabled = prefs[streamReuseLastLinkEnabledKey] ?: true,
                 streamReuseLastLinkCacheHours = (prefs[streamReuseLastLinkCacheHoursKey] ?: PlayerSettings.DEFAULT_REUSE_LAST_LINK_HOURS).coerceIn(1, 168),

@@ -629,7 +629,10 @@ internal fun DownloadShowPage(
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     val side: @Composable () -> Unit = {
         Column(if (upright) Modifier.fillMaxWidth() else Modifier.width(280.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            LiveText(stringResource(R.string.iptv_od_breadcrumb, show.name), modifier = Modifier.besideMenuPill(32.dp), size = LiveType.Body, color = colors.TextSecondary)
+            Row(Modifier.besideMenuPill(32.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (com.nuvio.tv.mobile.backInTitle()) com.nuvio.tv.mobile.MobileTitleBack()
+                LiveText(stringResource(R.string.iptv_od_breadcrumb, show.name), size = LiveType.Body, color = colors.TextSecondary)
+            }
             PosterThumb(show.poster, null, show.name, (if (upright) Modifier.width(150.dp) else Modifier.weight(1f, fill = false).widthIn(max = 220.dp)).aspectRatio(2f / 3f))
             LiveText(show.name, size = LiveType.Big, weight = FontWeight.Bold, maxLines = 2)
             LiveText(

@@ -53,6 +53,7 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
                     YtDownloadTarget(id, open.item.title, open.item.author, open.item.channelId, open.item.thumbnail, (open.item.source.durationMs / 1000L).toInt())
                 }
             },
+            onComments = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) ({ viewModel.closeMenu(); viewModel.commentsOf.value = open.item }) else null,
             rowTitle = viewModel.menuRowTitle,
             onHideRow = { viewModel.menuHideRow() }
         )

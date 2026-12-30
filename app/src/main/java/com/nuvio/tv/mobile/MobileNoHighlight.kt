@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsOwner
+import androidx.compose.ui.unit.toSize
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 
@@ -76,12 +77,16 @@ internal fun mayKeepFocus(view: View): Boolean {
     val focused = focusedBounds(view) ?: return false
     if (focused.width >= view.width * PAGE_SHARE && focused.height >= view.height * PAGE_SHARE) return true
     val owner = findRoot(view)?.semanticsOwner ?: return false
+    // After the phone is turned the layout's own place can still be the one before the turn, so what is drawn counts
+    // too (it is cut off at the page's edge, the first one isn't). With only the first, Search took no taps.
     return owner.anyTextBox { box ->
-        val at = box.layoutInfo.coordinates.positionInRoot()
-        abs(at.x - focused.left) < SAME_PLACE_PX && abs(at.y - focused.top) < SAME_PLACE_PX &&
-            abs(at.x + box.size.width - focused.right) < SAME_PLACE_PX && abs(at.y + box.size.height - focused.bottom) < SAME_PLACE_PX
+        samePlace(focused, Rect(box.layoutInfo.coordinates.positionInRoot(), box.size.toSize())) ||
+            samePlace(focused, Rect(box.positionInRoot, box.size.toSize())) || samePlace(focused, box.boundsInRoot)
     }
 }
+
+private fun samePlace(a: Rect, b: Rect) = abs(a.left - b.left) < SAME_PLACE_PX && abs(a.top - b.top) < SAME_PLACE_PX &&
+    abs(a.right - b.right) < SAME_PLACE_PX && abs(a.bottom - b.bottom) < SAME_PLACE_PX
 
 private fun SemanticsOwner.anyTextBox(match: (SemanticsNode) -> Boolean): Boolean {
     fun look(node: SemanticsNode): Boolean =

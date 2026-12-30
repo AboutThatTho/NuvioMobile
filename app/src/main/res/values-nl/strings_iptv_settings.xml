@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"Voer je huidige pincode in"</string>
     <string name="iptv_settings_current_pin">"Huidige pincode"</string>
     <string name="iptv_settings_next">"Volgende"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"De pincode moet 4 tot 8 cijfers hebben"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"Kies een pincode (4 tot 8 cijfers)"</string>
     <string name="iptv_settings_new_pin">"Nieuwe pincode"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"Voer je pincode in om ouderlijk toezicht uit te zetten"</string>
     <string name="iptv_settings_turn_off">"Uitzetten"</string>
@@ -1024,4 +1022,11 @@
     <string name="iptv_settings_sports_only_help">Verberg deze zenders in Live TV. De Sporthub kan ze nog steeds vinden en afspelen.</string>
     <string name="iptv_settings_use_https">HTTPS gebruiken</string>
     <string name="iptv_settings_use_https_sub">Zet aan als het adres van je provider met https:// begint</string>
+    <string name="phone_bar_style">"Navigatiebalk"</string>
+    <string name="phone_bar_adaptive">"Adaptief"</string>
+    <string name="phone_bar_expanded">"Altijd uitgevouwen"</string>
+    <string name="phone_bar_compact">"Altijd compact"</string>
+    <string name="phone_bar_classic">"Klassiek"</string>
+    <string name="phone_bar_try">"Tik op de balk om hem uit te proberen."</string>
+    <string name="phone_bar_try_adaptive">"Tik op de balk om hem uit te proberen. Scrol in het voorbeeld om te zien hoe het formaat zich aanpast."</string>
 </resources>

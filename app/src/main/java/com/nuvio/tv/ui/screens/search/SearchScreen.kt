@@ -688,7 +688,7 @@ fun SearchScreen(
             searchRowStates.values.toList().forEach { it.scrollToItem(0) }
         }
 
-        LazyColumn(
+        androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalRowStart provides com.nuvio.tv.mobile.mobileDp(SEARCH_EDGE, NuvioTheme.spacing.lg)) { LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .recompositionHighlighter()
@@ -1071,7 +1071,7 @@ fun SearchScreen(
             }
             // Sections set to come after the addon rows.
             forkAfterCatalog.forEach { forkSection(it) }
-        }
+        } }
     }
 
     val posterOptionsState by viewModel.posterOptions.state.collectAsState()

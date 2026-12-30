@@ -95,6 +95,7 @@ internal fun PlayerRuntimeController.preparePlaybackBeforeStart(
             )
         }
         loadRememberedSpeed()
+        loadRememberedSubtitles()
         loadRememberedVideoZoom()
         // Load saved watch progress BEFORE player init.
         // This eliminates the race condition where ExoPlayer's STATE_READY

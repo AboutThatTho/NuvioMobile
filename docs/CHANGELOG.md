@@ -31,6 +31,44 @@ Everything since 1.3.0-beta.3.
 - Radio: the player no longer shows stray symbols after a song's name, or "(MP3)" after a station's.
 - Radio: ads that say they are one can't be liked or added to a playlist, and are not sent to Last.fm.
 - Search looks tidier: the filters and the search settings are now one menu at the end of the search box, and recent searches are plain lines under it, with an X to remove the highlighted one.
+- Phones: a video or channel in Nuvio's small window plays on in Android's small window when you leave Nuvio, as one in the player does, and is back in its corner when you return. Settings > nuTube > Picture-in-Picture turns it off.
+- Library and Watch Progress sources (Trakt, Simkl, MDBList, WeTrakr) no longer switch back to Nuvio by themselves. A device where the service isn't connected no longer changes your other devices, and a source that did fall back returns as soon as its service is connected.
+- Settings > Downloads: Show Download Buttons takes the download buttons off the title pages and menus (by HeliumMarcos).
+- Home: the watched badges are there right after a start or waking the TV, and go when a series gets new episodes (by HeliumMarcos).
+- New: Private PIN Keypad, in Settings › Account & Profiles (off at first). Enter PINs as on Google TV: Up and Down light a whole row, and Left, OK or Right picks the number, so nobody watching the TV sees which. For profile PINs, locked Settings and the Live TV PIN.
+- nuTube: Starting Quality, Codec and Playback Compatibility in Settings now work for every video, not only Shorts. Starting Quality and the player's Quality menu are one choice, 2160p can be picked on every box, and boxes with 3 GB of memory are no longer held to 1080p.
+- Next Episode shows as soon as the marked end credits start, however long they are, unless a scene follows them. An episode without marks uses where the show's other episodes had theirs; then only the button comes early, and the next episode still starts by itself at the time you set. Minutes Before End now goes up to 10.
+- Music settings: the list of Home's rows is closed until you open it. In Now Playing, Radio is now called Start Song Radio.
+- nuTube: subscribing no longer shows a message; the button already says it.
+- Phones: nuTube's "…" menu under a video shows the channel.
+- Music: a song waiting in Up Next can move up or down, from its menu.
+- Music settings: Send Radio Songs to Last.fm shows only while you're signed in to Last.fm or ListenBrainz, and switching a setting on or off no longer moves its text. In Integrations each service's text lines up with its icon.
+- Phones: a nuTube video has a Headphones button that plays its sound in the background. External Player and Stream Info are under More in its menu, and Hide This Channel is in the "…" menu under the video.
+- Phones: under a nuTube video, Chapters is one line until you tap it, and the views and likes stand apart from the description. In lists only Like stays under a video; Comments and Add to Playlist are in its larger "⋮" menu.
+- Phones: Settings > nuTube > Picture-in-Picture chooses when a playing video goes into the small window: Automatic when you leave the video or Nuvio, Button Only, or Off.
+- Phones: search results start in line with the search box and its filters.
+- Phones: Home's rows stand a little closer together. Held sideways, the buttons at the top right are smaller and the big picture's Play is lower.
+- Phones: the texts in Settings > Notifications are shorter. Account: even line spacing.
+- nuTube: videos start sooner, above all one you go on with: it no longer loads several seconds of video before the place you stopped.
+- nuTube opens YouTube links from other apps: videos, Shorts, live streams, playlists, channels and searches. Android may ask which app to use.
+- Live TV: a new parental PIN has 4 digits, typed twice, like a profile's. A longer one you already have still works.
+- Every player remembers whether you turned subtitles on or off, for what you watch next too: movies and shows (in the language you picked), Live TV and nuTube. A title or channel where you chose before keeps its own.
+- Phones: choose how the bar at the bottom looks, in Settings > Menu Bar > Navigation Bar: Standard, or Adaptive, Always Expanded, Always Compact and Classic as in the Nuvio phone app. You can try each one right there.
+- Phones: Back stands beside a page's title instead of on a line of its own above it, so more of the page fits.
+- Phones: a collection's page slides up over its picture as you scroll.
+- Phones: nuTube has its settings gear at the top of the page, as Music does, and the top buttons on both are the same size, spacing and height.
+- Phones: the search box takes taps again after you turn the phone.
+- Phones: Back on Home now leaves the app open in the background, as the Home button does, so coming back from the recent apps no longer shows the start-up screen. With Full Exit on Close on, it still closes.
+- Phones: Music's pages no longer show two Back buttons.
+- Phones: All Settings in Search opens Settings, not the Live TV settings, and the rows in Search's settings keep one height.
+- Phones: the Queue on Home no longer has an arrow to an empty page, and every row on Home stands as close to its title as Continue Watching.
+- Phones: picking channels for nuTube notifications works while you're signed in, and says so when the list can't be loaded.
+- Phones: skipping in a small video shows the seek bar at the bottom of the picture, with the time above it.
+- Phones: a collection's tabs have a line of their own that fades at the edges, and its posters use the whole width.
+- Phones: Who's Watching keeps the profiles close to the title.
+- Phones: in Settings, a section's name lines up with its options, and each page in the menu settings is one panel with its own arrows.
+- Phones: Music's integrations no longer offer to link with a phone, and their buttons all start at the left.
+- Signing in to Spotify: the page says that Google sign-in doesn't work there, and to use your Spotify email.
 - Add From Your Phone: the page your phone opens now has the TV's options too: Backup Servers, Sports Hub Only, Load Built-In Guide and User Agent.
 - Add From Your Phone: playlists, logins, portals and guides already on your TV can be changed from your phone, under Edit Existing. Saved passwords, links and MAC addresses are not shown there; leave them empty to keep them.
 - Music's Library: Artists and Albums now show the artists and albums of your liked songs, also the ones from Spotify. Opening an artist shows the songs you like by them and the albums those are from, and a button opens the full artist or album page.
@@ -160,6 +198,8 @@ Everything since 1.3.0-beta.3.
 - Phones and tablets: signing in to Trakt, Simkl, MDBList, debrid services, Google Drive, Plex or Silo brings you back to Nuvio as soon as it's approved, and signing in to Nuvio does so a little sooner.
 - Plex on a phone: approving the code in the browser no longer ends with a new code to approve.
 - Home: Down from the info bar at the top right goes back to the page in the Classic and Grid layouts with the hero turned off. The remote used to get stuck up there.
+- Home: right after setting up the app for the first time, Up from the big picture reaches the info bar at the top right. It used to need a restart first.
+- Player: after several videos in a row, a movie, stream or nuTube video no longer stops with "Failed to initialize player".
 - Pictures no longer go blank until you restart the app when other work in the app gets stuck: they now load on their own.
 - Pictures that couldn't load because the TV had just woken up, or memory was full, are tried again. Continue Watching no longer gives up on a picture after one bad moment.
 - Nuvio no longer slowly uses more memory the longer it stays open: the details it keeps about movies, shows and people now have a limit.
@@ -446,7 +486,6 @@ Everything since 1.3.0-beta.3.
 - Now Playing in Music: Add Songs under the queue shows songs like the one that plays, with a search over them, in the same place. OK adds a song, OK again takes it out.
 - Now Playing in Music: a song without lyrics opens on its queue, and the Clean View button's icon is faint, as there is nothing to show in it.
 - Now Playing in Music: the play button no longer flickers between play and pause while you move along the seek bar.
-- Now Playing in Music: the Radio button, which plays songs like this one, is now called Mix.
 - Now Playing in Music: the settings close around the settings button, without the other buttons beside them.
 - Library on a TV: an empty Downloads page looks and reads like an empty Library.
 - Live TV: the Favorites group's star has the same color as the other groups' icons.
@@ -461,6 +500,11 @@ Everything since 1.3.0-beta.3.
 - Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.
 - Phones, and tablets held upright: the top of Music's pages is tidier. The page's name opens the other pages, Party and your account are in the settings button's menu, and Library's sorting, list view and New Playlist and Local's Share and Drive are under More.
 - Phones, and tablets held upright: the bar at the bottom looks different in nuTube and Music. Home and Search carry a small play mark or music note, and the bar's gray leans to dark red or dark blue.
+- New: WeTrakr, in Settings › Integrations. Sign in with a code to keep your watched history, Continue Watching, lists and ratings on WeTrakr.
+- Live TV playing on Home can be reached with the remote: Up from the first row, then OK for Full Screen, Pause or Close. Play/Pause works on it too, and it stays on screen on the Apps row.
+- Live TV: a channel's menu has Pick Favorites, to tick several of its category's channels at once.
+- Phones: Pick Favorites, Copy Several to a Group and Manage Visibility in Live TV's guide open a list to tap. They only worked with a remote.
+- Tablets with Android 16: a nuTube video goes to full screen and back again with a swipe, and Back or Esc closes it. The full-screen button and swipes did nothing there.
 
 ## 1.3.0-beta.3
 

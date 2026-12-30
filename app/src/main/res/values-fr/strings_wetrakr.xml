@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Synchroniser l’historique de visionnage et la progression de lecture entre vos appareils.</string>
+    <string name="wetrakr_connected_as">Connecté en tant que %1$s</string>
+    <string name="wetrakr_account_fallback">Utilisateur WeTrakr</string>
+    <string name="wetrakr_awaiting_instruction">Scannez le code QR, ou saisissez ce code à l’adresse ci-dessous.</string>
+    <string name="wetrakr_qr_description">Code QR pour connecter votre compte WeTrakr</string>
+    <string name="wetrakr_disconnect_title">Déconnecter WeTrakr&#160;?</string>
+    <string name="wetrakr_disconnect_subtitle">Arrêter l’envoi des mises à jour de visionnage depuis ce profil. Votre historique WeTrakr est conservé.</string>
+    <string name="wetrakr_missing_client">La connexion à WeTrakr n’est pas disponible dans cette version.</string>
+    <string name="wetrakr_access_denied">La connexion a été refusée. Réessayez pour connecter votre compte.</string>
+    <string name="wetrakr_rate_limited">La limite de requêtes de WeTrakr a été atteinte. La synchronisation reprendra après la réinitialisation de la limite.</string>
+    <string name="wetrakr_error_code_expired">Le code WeTrakr a expiré. Recommencez.</string>
+    <string name="wetrakr_error_authorization_revoked">L’autorisation WeTrakr a été révoquée. Reconnectez-vous.</string>
+    <string name="wetrakr_error_network">Impossible de joindre WeTrakr. Veuillez réessayer.</string>
+</resources>

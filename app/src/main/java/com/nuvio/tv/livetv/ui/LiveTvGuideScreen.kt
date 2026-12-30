@@ -508,6 +508,9 @@ private fun LiveTvGuideScreenBody(
     var pendingHidden by remember { mutableStateOf<Set<String>>(emptySet()) }
     // Pick favorites (several at once, TiviMate style): a group's channels, ★ on the ones picked.
     var favoritesMode by remember { mutableStateOf(false) }
+    // By touch these pick in a list of their own (GuidePhonePickers).
+    var phonePick by remember { mutableStateOf<GuidePick?>(null) }
+    GuidePhonePicker(viewModel, phonePick) { phonePick = null }
     var favoritesChannels by remember { mutableStateOf<List<LiveChannel>>(emptyList()) }
     var pendingFavorites by remember { mutableStateOf<Set<String>>(emptySet()) }
     // Copy channels to a group (several at once): a group's channels, ✓ on the ones picked.
@@ -2601,24 +2604,29 @@ private fun LiveTvGuideScreenBody(
                 onCopy = { menuTarget = null; copyPickerFor = target.channel },
                 onCopyMany = {
                     menuTarget = null
+                    if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Copy(target.channel, if (ui.stations == null) channels else ui.ungroupedChannels) else {
                     copyPickChannels = if (ui.stations == null) channels else ui.ungroupedChannels
                     copyPicked = setOf(target.channel.key)
                     copyPickMode = true
                     row = copyPickChannels.indexOfFirst { it.key == target.channel.key }.coerceAtLeast(0)
                     scope.launch { delay(60); runCatching { gridFocus.requestFocus() } }
+                    }
                 },
                 isCopyHere = viewModel.isCopyIn(ui.selectedGroupId, target.channel),
                 onRemoveCopy = { viewModel.removeCopy(ui.selectedGroupId, target.channel); menuTarget = null },
                 onPickFavorites = {
                     menuTarget = null
+                    if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Favorites(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title, if (ui.stations == null) channels else ui.ungroupedChannels) else {
                     favoritesChannels = if (ui.stations == null) channels else ui.ungroupedChannels
                     pendingFavorites = user.favorites.toSet() intersect channels.map { it.key }.toSet()
                     favoritesMode = true
                     row = favoritesChannels.indexOfFirst { it.key == target.channel.key }.coerceAtLeast(0)
                     scope.launch { delay(60); runCatching { gridFocus.requestFocus() } }
+                    }
                 },
                 onManageVisibility = {
                     menuTarget = null
+                    if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Visibility else {
                     val list = viewModel.channelsWithHidden()
                     // Where the channel sits on screen now, so it stays right there once the
                     // hidden channels are back in the list. (The list used to jump: hidden
@@ -2635,6 +2643,7 @@ private fun LiveTvGuideScreenBody(
                         listState.scrollToItem((row - slot).coerceAtLeast(0), if (row - slot >= 0) slotOffset else 0)
                         delay(20)
                         runCatching { gridFocus.requestFocus() }
+                    }
                     }
                 },
                 onHideGroup = {
@@ -2938,7 +2947,7 @@ private fun LiveTvGuideScreenBody(
                         val list = viewModel.channelsInGroup(g.id)
                         if (list.isEmpty()) {
                             com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_no_channels_in, g.title))
-                        } else {
+                        } else if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Favorites(g.title, list) else {
                             if (ui.selectedGroupId != g.id) viewModel.selectGroup(g.id)
                             favoritesChannels = list
                             pendingFavorites = user.favorites.toSet() intersect list.map { it.key }.toSet()
@@ -2954,7 +2963,7 @@ private fun LiveTvGuideScreenBody(
                         val list = viewModel.channelsInGroup(g.id)
                         if (list.isEmpty()) {
                             com.nuvio.tv.livetv.record.LiveTvNotice.show(noticeContext.getString(R.string.iptv_guide_notice_no_channels_in, g.title))
-                        } else {
+                        } else if (com.nuvio.tv.mobile.MobileMode.phoneDevice) phonePick = GuidePick.Copy(null, list) else {
                             if (ui.selectedGroupId != g.id) viewModel.selectGroup(g.id)
                             copyPickChannels = list
                             copyPicked = emptySet()

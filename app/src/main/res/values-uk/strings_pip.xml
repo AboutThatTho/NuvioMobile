@@ -10,4 +10,7 @@
     <string name="pip_size_small">Малий</string>
     <string name="pip_size_medium">Середній</string>
     <string name="pip_size_large">Великий</string>
+    <!-- Phone: when a playing video goes into the small window -->
+    <string name="pip_mode_sub">Відтворюване відео переходить у маленьке вікно, коли ви його залишаєте, або лише за кнопкою.</string>
+    <string name="pip_mode_button">Лише кнопкою</string>
 </resources>

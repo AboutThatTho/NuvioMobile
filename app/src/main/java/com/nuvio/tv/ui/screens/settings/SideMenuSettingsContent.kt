@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.ui.components.NuvioRoundButton
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -200,8 +202,11 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     modifier = if (phone) Modifier.focusRequester(first) else Modifier
                 )
                 if (phone) com.nuvio.tv.mobile.SameMenuRow(s, sportsSettings.showInSidebar, discover, pinnedPages.pinned)
-                if (phone && upright) com.nuvio.tv.mobile.AppBarRow()
-                if (phone && upright) com.nuvio.tv.mobile.TvBarRow()
+                if (phone && upright) {
+                    com.nuvio.tv.mobile.BarStyleRow()
+                    com.nuvio.tv.mobile.AppBarRow()
+                    com.nuvio.tv.mobile.TvBarRow()
+                }
             }
         }
     }
@@ -234,7 +239,11 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                                 ArrowButton(up = false, enabled = index < rows.lastIndex) { move(id, 1) }
                             }
                             // Upright, a phone has no room for the arrows beside the page's name: they stand under it.
-                            if (upright) Column {
+                            // One panel each, so it's plain whose arrows they are.
+                            if (upright) Column(
+                                Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.sm)
+                                    .skinCard(settingsTallRowShape(), NuvioTheme.colors.SurfaceVariant).padding(bottom = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm)
+                            ) {
                                 page(start.fillMaxWidth())
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { arrows() }
                             } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

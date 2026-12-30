@@ -222,6 +222,12 @@ class PlayerNextEpisodeRulesTest {
     )
 
     @Test
+    fun `a short heuristic tail after an outro shows the card when the outro ends`() {
+        assertFalse(shouldShowWithOutro(positionMs = 2_530_000L, durationMs = 2_550_000L))
+        assertTrue(shouldShowWithOutro(positionMs = 2_531_000L, durationMs = 2_550_000L))
+    }
+
+    @Test
     fun `a short heuristic tail shows the card once the outro ends`() {
         for (mode in NextEpisodeThresholdMode.entries) {
             assertFalse(cardAt(positionMs = 2_562_999L, mode = mode))

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wetrakr_tracking_description">Синхронизиране на историята на гледанията и напредъка на възпроизвеждането на всички устройства</string>
+    <string name="wetrakr_connected_as">Свързан като %1$s</string>
+    <string name="wetrakr_account_fallback">Потребител от WeTrakr</string>
+    <string name="wetrakr_awaiting_instruction">Сканирайте QR кода или въведете този код на адреса по-долу.</string>
+    <string name="wetrakr_qr_description">QR код за свързване на вашия WeTrakr акаунт</string>
+    <string name="wetrakr_disconnect_title">Да прекъсна ли WeTrakr?</string>
+    <string name="wetrakr_disconnect_subtitle">Спрете изпращането на актуализации за гледане от този профил. Историята на вашия WeTrakr се запазва.</string>
+    <string name="wetrakr_missing_client">WeTrakr връзката не е налична в тази компилация.</string>
+    <string name="wetrakr_access_denied">Връзката беше отказана. Опитайте отново да свържете акаунта си.</string>
+    <string name="wetrakr_rate_limited">Лимитът на заявките за WeTrakr е достигнат. Синхронизирането ще се възобнови след нулиране на лимита.</string>
+    <string name="wetrakr_error_code_expired">WeTrakr кодът е изтекъл. Започнете отново.</string>
+    <string name="wetrakr_error_authorization_revoked">Авторизацията на WeTrakr беше отменена. Свържете се отново.</string>
+    <string name="wetrakr_error_network">Не е възможно да се свържете със WeTrakr. Опитайте отново.</string>
+</resources>

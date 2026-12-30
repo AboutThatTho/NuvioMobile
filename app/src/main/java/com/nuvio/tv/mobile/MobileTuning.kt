@@ -27,6 +27,10 @@ import com.nuvio.tv.ui.util.spokenButton
 @Composable
 fun mobileHomeRowPadding(tv: Dp): Dp = if (rememberIsMobileView()) 16.dp else tv
 
+/** Between two of Home's rows: a little closer on a phone, so more of the next one shows. */
+@Composable
+internal fun homeRowGap(tv: Dp): Dp = if (rememberIsMobileView()) tv * 0.7f else tv
+
 /** Home's title logo: small on a phone held sideways, where the TV's ran off the top. Upright it is [MobileHomeHero]'s. */
 @Composable
 fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsCompact()) 64.dp else tv
@@ -152,6 +156,8 @@ fun MobileWrapRow(
 fun MobileActionRow(
     horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
     verticalAlignment: androidx.compose.ui.Alignment.Vertical,
+    /** Every line starts at the page's edge, for buttons under text that does; otherwise they are centred. */
+    fromStart: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     if (rememberIsMobileView()) {
@@ -169,7 +175,7 @@ fun MobileActionRow(
                 var y = 0
                 lines.forEach { line ->
                     val tall = line.maxOf { it.height }
-                    var x = if (oneLine) 0 else (constraints.maxWidth - width(line)) / 2
+                    var x = if (oneLine || fromStart) 0 else (constraints.maxWidth - width(line)) / 2
                     line.forEach { it.placeRelative(x, y + (tall - it.height) / 2); x += it.width + gap }
                     y += tall + gap
                 }

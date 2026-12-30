@@ -111,6 +111,7 @@ internal class SettingsScreenHarness(
             every { uiState } returns MutableStateFlow(MdbListTrackerUiState())
             every { libraryLists } returns MutableStateFlow(MdbListLibraryListsUiState())
         })
+        put(mockk<WeTrakrSettingsViewModel>(relaxed = true) { every { state } returns MutableStateFlow(com.nuvio.tv.data.wetrakr.WeTrakrAuthState()) })
         put(mockk<TrackingSettingsViewModel>(relaxed = true) {
             every { uiState } returns MutableStateFlow(TrackingSettingsUiState())
             every { rewatchUpgradeRequested } returns MutableStateFlow(false)

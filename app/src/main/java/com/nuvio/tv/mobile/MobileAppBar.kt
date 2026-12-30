@@ -49,6 +49,14 @@ internal object MobileAppBar {
 
     fun set(context: Context, on: Boolean) { store(context).edit().putBoolean("on", on).apply(); changes++ }
 
+    /** How the bar looks (Settings › Menu Bar › "Navigation Bar"). */
+    fun style(context: Context): BarStyle {
+        changes
+        return BarStyle.of(store(context).getString("style", null))
+    }
+
+    fun setStyle(context: Context, style: BarStyle) { store(context).edit().putString("style", style.key).apply(); changes++ }
+
     /** Whether a TV that is around has its bar, [MobileOnTvBar], before it is connected. */
     fun showsTv(context: Context): Boolean {
         changes

@@ -491,8 +491,6 @@
     <string name="iptv_settings_enter_your_current_pin">"現在の PIN を入力"</string>
     <string name="iptv_settings_current_pin">"現在の PIN"</string>
     <string name="iptv_settings_next">"次へ"</string>
-    <string name="iptv_settings_the_pin_needs_4_to_8_digits">"PIN は 4〜8 桁の数字です"</string>
-    <string name="iptv_settings_choose_a_pin_4_to_8_digits">"PIN を決めてください（4〜8 桁）"</string>
     <string name="iptv_settings_new_pin">"新しい PIN"</string>
     <string name="iptv_settings_enter_your_pin_to_turn_parental_controls_off">"ペアレンタルコントロールをオフにするには PIN を入力"</string>
     <string name="iptv_settings_turn_off">"オフにする"</string>
@@ -1023,4 +1021,11 @@
     <string name="iptv_settings_sports_only_help">これらのチャンネルをライブTVから隠します。スポーツハブでは引き続き検索・再生できます。</string>
     <string name="iptv_settings_use_https">HTTPS を使用</string>
     <string name="iptv_settings_use_https_sub">プロバイダーのアドレスが https:// で始まる場合はオンにしてください</string>
+    <string name="phone_bar_style">"ナビゲーションバー"</string>
+    <string name="phone_bar_adaptive">"自動調整"</string>
+    <string name="phone_bar_expanded">"常に展開"</string>
+    <string name="phone_bar_compact">"常にコンパクト"</string>
+    <string name="phone_bar_classic">"クラシック"</string>
+    <string name="phone_bar_try">"バーをタップして試せます。"</string>
+    <string name="phone_bar_try_adaptive">"バーをタップして試せます。プレビューをスクロールすると自動調整サイズを確認できます。"</string>
 </resources>

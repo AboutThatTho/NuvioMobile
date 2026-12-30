@@ -132,7 +132,7 @@ internal fun OnDemandSeeAll(
         modifier = Modifier
             .fillMaxSize()
             .pageBackground()
-            .padding(top = NuvioTheme.spacing.xl, bottom = mobileDp(NuvioTheme.spacing.xl, 0.dp))
+            .padding(top = mobileDp(NuvioTheme.spacing.xl, NuvioTheme.spacing.sm), bottom = mobileDp(NuvioTheme.spacing.xl, 0.dp))
     ) {
         NuvioPageTop(
             row?.catalogName ?: title ?: stringResource(R.string.home_rows_type_vod),
@@ -143,7 +143,7 @@ internal fun OnDemandSeeAll(
                 if (sortLabel != null) SortButton(sortLabel, onSort)
             })
         )
-        Spacer(Modifier.height(NuvioTheme.spacing.xl))
+        Spacer(Modifier.height(mobileDp(NuvioTheme.spacing.xl, NuvioTheme.spacing.md)))
 
         if (items.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

@@ -187,7 +187,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"ஒலிக் கோப்புகளுள்ள USB டிரைவைச் செருகி, ஸ்கேன் அழுத்தவும்."</string>
     <string name="music_p2_preparing">"தயாராகிறது…"</string>
     <string name="music_p2_previous">"முந்தையது"</string>
-    <string name="music_p2_mix">மிக்ஸ்</string>
+    <string name="music_p2_radio">"பாடல் ரேடியோவைத் தொடங்கு"</string>
     <string name="music_p2_refresh_youtube_music">"YouTube Music ஐப் புதுப்பி"</string>
     <string name="music_p2_refreshing">"புதுப்பிக்கிறது..."</string>
     <string name="music_p2_repeat_all">"அனைத்தும் மீண்டும்"</string>
@@ -411,6 +411,7 @@
     <string name="music_spotify_cursor_off_hint">"சுட்டி ஆஃப். பின் அல்லது ரத்து அழுத்தவும்."</string>
     <string name="music_spotify_dpad_hint">"D-pad சுட்டியை நகர்த்தும் · OK சொடுக்கும் · பின் மறைக்கும்"</string>
     <string name="music_spotify_waiting">"Spotify உள்நுழைவுக்குக் காத்திருக்கிறது."</string>
+    <string name="music_spotify_not_google">"Google உள்நுழைவு இங்கே இயங்காது. உங்கள் Spotify மின்னஞ்சலைப் பயன்படுத்தவும்."</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"அனைத்தையும் பதிவிறக்கு (.zip)"</string>
     <string name="music_share_footer">"இந்த நெட்வொர்க்கின் சாதனங்கள் மட்டுமே இப்பக்கத்தைத் திறக்கலாம். மூட TV இல் பகிர்வை நிறுத்தவும்."</string>
