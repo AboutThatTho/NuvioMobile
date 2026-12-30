@@ -1,4 +1,5 @@
-# The theme, layout and touch rules (docs/THEME.md), on every push: the scripts in a minute, the page tests side by side.
+# The theme, layout and touch rules (docs/THEME.md). Every push runs the scripts, about a minute. The page tests are slow (over an hour
+# of machine time), so they run on pull requests and by hand: start them once on the branch before a test build or a release.
 name: "UI checks"
 
 on:
@@ -48,8 +49,8 @@ jobs:
 
   pages:
     name: Page tests (${{ matrix.group }})
-    # A version branch (1.3.0-brock and the like), a pull request, the audit's own branch, or by hand.
-    if: github.event_name != 'push' || startsWith(github.ref_name, '1.') || github.ref_name == 'dev' || github.ref_name == 'ui-audit'
+    # Never on a push: running them on each one is the likely reason GitHub switched our Actions off on 2026-12-30.
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
