@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">Ta bort från Din musik</string>
     <string name="music_pin_added">%1$s fästes i Din musik.</string>
     <string name="music_pin_open_failed">Kunde inte öppna %1$s.</string>
+    <string name="music_lib_full_artist">Artistens hela sida</string>
+    <string name="music_lib_full_album">Hela albumet</string>
     <string name="music_pin_removed">%1$s togs bort från Din musik.</string>
     <string name="music_pin_to_home">Fäst i Din musik</string>
     <string name="radio_collection_add">Lägg till i samling</string>

@@ -586,6 +586,8 @@
     <string name="music_menu_unpin">Usuń z Twojej muzyki</string>
     <string name="music_pin_added">Przypięto %1$s do Twojej muzyki.</string>
     <string name="music_pin_open_failed">Nie udało się otworzyć: %1$s.</string>
+    <string name="music_lib_full_artist">Pełna strona wykonawcy</string>
+    <string name="music_lib_full_album">Cały album</string>
     <string name="music_pin_removed">Usunięto %1$s z Twojej muzyki.</string>
     <string name="music_pin_to_home">Przypnij do Twojej muzyki</string>
     <string name="radio_collection_add">Dodaj do kolekcji</string>

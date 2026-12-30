@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">Hiq nga Muzika jote</string>
     <string name="music_pin_added">%1$s u fiksua te Muzika jote.</string>
     <string name="music_pin_open_failed">Nuk u hap dot %1$s.</string>
+    <string name="music_lib_full_artist">Faqja e plotë e artistit</string>
+    <string name="music_lib_full_album">Albumi i plotë</string>
     <string name="music_pin_removed">%1$s u hoq nga Muzika jote.</string>
     <string name="music_pin_to_home">Fikso te Muzika jote</string>
     <string name="radio_collection_add">Shto në koleksion</string>

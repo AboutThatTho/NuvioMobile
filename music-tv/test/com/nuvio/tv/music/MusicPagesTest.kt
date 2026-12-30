@@ -185,7 +185,7 @@ class MusicPagesTest {
                 MusicLibraryScreen(
                     liked = songs, recents = songs, playlists = (1..6).map { StoredPlaylist("p$it", "Playlist $it", songs.map { song -> song.toStored() }) }, accountName = null, accountLiked = emptyList(),
                     accountPlaylists = emptyList(), spotifyPlaylists = emptyList(), onOpenSpotifyPlaylist = {}, accountLoading = false, onRefreshAccount = {},
-                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenAlbum = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> }, onOpenLiked = {}, onOpenHistory = {},
+                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenGroup = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> }, onOpenLiked = {}, onOpenHistory = {},
                 )
             } } } }
         }
@@ -210,6 +210,34 @@ class MusicPagesTest {
 
     @Test fun `the library with Spotify's playlists`() = check {
         MusicLibraryScreen(emptyList(), emptyList(), emptyList(), null, emptyList(), emptyList(), spotify, {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {})
+    }
+
+    private val likedOnSpotify = (1..6).map { Song("sp:$it", "Song $it", if (it == 6) long else "Artist ${it % 3}", "https://a.invalid/$it", albumName = if (it == 5) long else "Album ${it % 3}") }
+
+    private fun likedLibrary(chip: String) {
+        asTelevision()
+        compose.setContent {
+            NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { Box(Modifier.padding(top = 60.dp)) {
+                MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {})
+            } } } }
+        }
+        settle()
+        compose.onNodeWithText(chip).performSemanticsAction(SemanticsActions.OnClick)
+        repeat(20) { Thread.sleep(20); settle() } // They are sorted out beside the main thread.
+        compose.onNodeWithText(long).assertExists()
+        compose.picture("music library $chip")
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `the library's artists from Spotify's songs`() = likedLibrary("Artists")
+    @Test fun `the library's albums from Spotify's songs`() = likedLibrary("Albums")
+
+    @Test fun `your own songs by an artist`(): Unit = ownPage(byArtist(likedOnSpotify).first())
+    @Test fun `your own songs from an album`(): Unit = ownPage(byAlbum(likedOnSpotify).first { it.name == long })
+    private fun ownPage(group: MusicGroup) {
+        val (songs, sections) = libraryPage(group.pageId, likedOnSpotify, "Albums")
+        check { MusicDetailScreen(MusicDetailState(open = true, browseId = group.pageId, title = group.name, type = group.type, songs = songs, sections = sections), {}, {}, {}, {}, { _, _ -> }, {}) }
+        compose.picture("music own ${group.type}")
     }
 
     private fun spotifySession(cookie: String?) {

@@ -586,6 +586,8 @@
     <string name="music_menu_unpin">Pašalinti iš „Jūsų muzika“</string>
     <string name="music_pin_added">%1$s prisegta prie „Jūsų muzika“.</string>
     <string name="music_pin_open_failed">Nepavyko atidaryti: %1$s.</string>
+    <string name="music_lib_full_artist">Visas atlikėjo puslapis</string>
+    <string name="music_lib_full_album">Visas albumas</string>
     <string name="music_pin_removed">%1$s pašalinta iš „Jūsų muzika“.</string>
     <string name="music_pin_to_home">Prisegti prie „Jūsų muzika“</string>
     <string name="radio_collection_add">Įtraukti į kolekciją</string>

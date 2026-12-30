@@ -583,6 +583,8 @@
     <string name="music_menu_unpin">Elimină din Muzica ta</string>
     <string name="music_pin_added">%1$s a fost fixat în Muzica ta.</string>
     <string name="music_pin_open_failed">Nu s-a putut deschide %1$s.</string>
+    <string name="music_lib_full_artist">Pagina completă a artistului</string>
+    <string name="music_lib_full_album">Albumul complet</string>
     <string name="music_pin_removed">%1$s a fost eliminat din Muzica ta.</string>
     <string name="music_pin_to_home">Fixează în Muzica ta</string>
     <string name="radio_collection_add">Adaugă în colecție</string>

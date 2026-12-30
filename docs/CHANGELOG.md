@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Music's Library: Artists and Albums now show the artists and albums of your liked songs, also the ones from Spotify. Opening an artist shows the songs you like by them and the albums those are from, and a button opens the full artist or album page.
+- Music looks for new likes and playlists on Spotify when you open Library, if it last looked more than 5 minutes ago.
 - Music's big picture at the top of Home (and artists' photos) is sharper: it uses the largest picture YouTube has, and falls back to a smaller one when there isn't any.
 - Music's Discover no longer waits on one slow answer: it shows what has arrived within 25 seconds, and offers Try Again when nothing did. A failed try is no longer kept for hours.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.

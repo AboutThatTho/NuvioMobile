@@ -592,6 +592,8 @@
     <string name="music_menu_unpin">إزالة من موسيقاك</string>
     <string name="music_pin_added">تم تثبيت %1$s في موسيقاك.</string>
     <string name="music_pin_open_failed">تعذّر فتح %1$s.</string>
+    <string name="music_lib_full_artist">صفحة الفنان الكاملة</string>
+    <string name="music_lib_full_album">الألبوم الكامل</string>
     <string name="music_pin_removed">تمت إزالة %1$s من موسيقاك.</string>
     <string name="music_pin_to_home">تثبيت في موسيقاك</string>
     <string name="radio_collection_add">إضافة إلى مجموعة</string>

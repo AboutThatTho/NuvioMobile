@@ -586,6 +586,8 @@
     <string name="music_menu_unpin">Odstrani iz Vaše glasbe</string>
     <string name="music_pin_added">%1$s je pripeto v Vašo glasbo.</string>
     <string name="music_pin_open_failed">Ni bilo mogoče odpreti: %1$s.</string>
+    <string name="music_lib_full_artist">Celotna stran izvajalca</string>
+    <string name="music_lib_full_album">Celoten album</string>
     <string name="music_pin_removed">%1$s je odstranjeno iz Vaše glasbe.</string>
     <string name="music_pin_to_home">Pripni v Vašo glasbo</string>
     <string name="radio_collection_add">Dodaj v zbirko</string>

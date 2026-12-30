@@ -35,6 +35,8 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
   `MusicSpotifyStore.matched`: it finds the YouTube Music song, remembers it and puts it in the library and the queue. The
   player does so for the song that plays and the next one. It takes only what is surely that song
   (`MusicSpotifyMatcher.sameSong`), never just the first result: that would play under the picked song's name. Never do it for a whole list: YouTube refuses that many searches.
+  Library's Artists and Albums (`MusicLibraryGroups.kt`) group your songs by name, as Spotify's come without YouTube's ids;
+  a page of your own songs has an id starting with `library:`.
   Lists can be thousands of songs: save them through `MusicSaver`, not on the main thread;
   Gemini picks (`MusicGemini*.kt`, `GeminiKeyStore.kt`): rows on Music's home, from your own key in Integrations.
   ListenBrainz (`MusicListenBrainz*.kt`): sent beside Last.fm by `MusicScrobbler.kt`, also to a server that speaks its language.

@@ -7,6 +7,7 @@
 package com.nuvio.tv.music
 
 import android.content.Context
+import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.music.bitchord.data.YtMusicRepository
@@ -35,6 +36,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -738,6 +741,10 @@ class MusicViewModel @Inject constructor(
             followSpotifyPage(browseId)
             return
         }
+        if (isLibraryPage(browseId)) {
+            followLibraryPage(browseId)
+            return
+        }
         detailJob = viewModelScope.launch {
             val isArtist = type == BrowseType.ARTIST || browseId.startsWith("UC")
             val result = withContext(Dispatchers.IO) {
@@ -831,6 +838,39 @@ class MusicViewModel @Inject constructor(
                 val error = shown.error?.let { plainError(context, it, text(R.string.music_error_page)) }
                 _state.update { it.copy(detail = it.detail.copy(loading = shown.loading, songs = shown.songs, error = error)) }
             }
+        }
+    }
+
+    /** Your own songs by an artist or from an album, as they are liked, unliked and found while the page is open. */
+    private fun followLibraryPage(browseId: String) {
+        val albums = text(R.string.music_lib_albums)
+        detailJob = viewModelScope.launch {
+            var ahead = false
+            combine(
+                MusicLibrary.liked, MusicLibrary.playlists,
+                MusicDownloads.state.map { it.items }.distinctUntilChanged().map { MusicDownloads.state.value.completed },
+                _state.map { it.accountLibrary.liked }.distinctUntilChanged()
+            ) { liked, playlists, downloads, account ->
+                libraryPage(browseId, yourSongs(liked.map { it.toSong() }, account, downloads.map { it.song }, playlists), albums)
+            }.flowOn(Dispatchers.Default).distinctUntilChanged().collect { (songs, sections) ->
+                if (!ahead && songs.isNotEmpty()) { ahead = true; MusicSpotify.lookAhead(songs) }
+                _state.update { it.copy(detail = it.detail.copy(loading = false, songs = songs, sections = sections)) }
+            }
+        }
+    }
+
+    /** From the open page of your own songs to YouTube Music's page of that artist or album. */
+    fun openFullPage() {
+        val detail = _state.value.detail
+        val song = detail.songs.firstOrNull { !it.isUnmatchedSpotify } ?: detail.songs.firstOrNull() ?: return
+        val album = detail.type == BrowseType.ALBUM
+        viewModelScope.launch {
+            // An album is found by one of its songs, which Spotify's own don't lead to.
+            val known = if (album) runCatching { MusicSpotify.matched(song) }.getOrNull() else song.copy(artist = detail.title)
+            val page = known?.let { MusicLinks.pageOf(context, it, album) }
+            if (_state.value.detail.browseId != detail.browseId) return@launch
+            if (page == null) Toast.makeText(context, text(R.string.music_pin_open_failed, detail.title), Toast.LENGTH_LONG).show()
+            else openDetail(page.browseId, page.title, page.subtitle, page.thumbnailUrl, page.type)
         }
     }
 
@@ -965,7 +1005,7 @@ class MusicViewModel @Inject constructor(
         val under = pagesUnder.removeLastOrNull() ?: return closeDetail()
         closeDetail(under)
         // It was still being read, or its Spotify songs looked up: that starts again.
-        if (under.loading || under.loadingMore || under.browseId.startsWith(SPOTIFY_PAGE_PREFIX)) {
+        if (under.loading || under.loadingMore || under.browseId.startsWith(SPOTIFY_PAGE_PREFIX) || isLibraryPage(under.browseId)) {
             openDetail(under.browseId, under.title, under.subtitle, under.thumbnailUrl, under.type)
         }
     }

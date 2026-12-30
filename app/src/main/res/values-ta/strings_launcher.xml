@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">உங்கள் இசையிலிருந்து அகற்று</string>
     <string name="music_pin_added">%1$s உங்கள் இசையில் பின் செய்யப்பட்டது.</string>
     <string name="music_pin_open_failed">%1$s-ஐத் திறக்க முடியவில்லை.</string>
+    <string name="music_lib_full_artist">கலைஞரின் முழுப் பக்கம்</string>
+    <string name="music_lib_full_album">முழு ஆல்பம்</string>
     <string name="music_pin_removed">%1$s உங்கள் இசையிலிருந்து அகற்றப்பட்டது.</string>
     <string name="music_pin_to_home">உங்கள் இசையில் பின் செய்</string>
     <string name="radio_collection_add">தொகுப்பில் சேர்</string>

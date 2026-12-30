@@ -332,6 +332,25 @@ open class MusicUprightTest {
         look("album")
     }
 
+    private val likedOnSpotify = (1..9).map { Song("sp:$it", "Song $it", if (it == 6) long else "Artist ${it % 4}", "https://a.invalid/$it", albumName = if (it == 5) long else "Album ${it % 5}") }
+
+    @Test fun `the library's artists and albums from Spotify's songs`() {
+        page { MusicLibraryScreen(likedOnSpotify, emptyList(), emptyList(), null, emptyList(), emptyList(), emptyList(), {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}) }
+        for (chip in listOf("Artists", "Albums")) {
+            compose.onNodeWithText(chip).performClick()
+            repeat(20) { Thread.sleep(20); settle() } // They are sorted out beside the main thread.
+            compose.onNodeWithText(long).assertExists()
+            look("library $chip")
+        }
+    }
+
+    @Test fun `your own songs by an artist`() {
+        val artist = byArtist(likedOnSpotify).first { it.name == "Artist 1" }
+        val (songs, sections) = libraryPage(artist.pageId, likedOnSpotify, "Albums")
+        page { MusicDetailScreen(MusicDetailState(open = true, browseId = artist.pageId, title = artist.name, type = artist.type, songs = songs, sections = sections), {}, {}, {}, {}, { _, _ -> }, {}, pageArt = it) }
+        look("own artist")
+    }
+
     private val story = "Tame Impala (Kevin Parker) has officially released his fourth studio album, The Slow Rush.\n\n" + List(6) {
         "Featuring the tracks Lost In Yesterday, Borderline & It Might Be Time. The Slow Rush was recorded between Los Angeles and Parker's studio in his hometown of Fremantle, Australia."
     }.joinToString("\n\n")

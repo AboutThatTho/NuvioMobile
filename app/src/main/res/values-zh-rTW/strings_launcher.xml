@@ -577,6 +577,8 @@
     <string name="music_menu_unpin">從「您的音樂」中移除</string>
     <string name="music_pin_added">已將 %1$s 釘選到「您的音樂」。</string>
     <string name="music_pin_open_failed">無法開啟 %1$s。</string>
+    <string name="music_lib_full_artist">藝人完整頁面</string>
+    <string name="music_lib_full_album">完整專輯</string>
     <string name="music_pin_removed">已將 %1$s 從「您的音樂」中移除。</string>
     <string name="music_pin_to_home">釘選到「您的音樂」</string>
     <string name="radio_collection_add">加入收藏</string>

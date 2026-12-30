@@ -580,6 +580,8 @@
     <string name="music_menu_unpin">Премахване от „Вашата музика“</string>
     <string name="music_pin_added">%1$s е закачено във „Вашата музика“.</string>
     <string name="music_pin_open_failed">%1$s не можа да се отвори.</string>
+    <string name="music_lib_full_artist">Цялата страница на изпълнителя</string>
+    <string name="music_lib_full_album">Целият албум</string>
     <string name="music_pin_removed">%1$s е премахнато от „Вашата музика“.</string>
     <string name="music_pin_to_home">Закачане във „Вашата музика“</string>
     <string name="radio_collection_add">Добавяне в колекция</string>

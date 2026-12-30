@@ -745,6 +745,8 @@
     <string name="music_menu_unpin">Remove From Your Music</string>
     <string name="music_pin_added">Pinned %1$s to Your Music.</string>
     <string name="music_pin_open_failed">Couldn\'t open %1$s.</string>
+    <string name="music_lib_full_artist">Full Artist Page</string>
+    <string name="music_lib_full_album">Full Album</string>
     <string name="music_pin_removed">Removed %1$s from Your Music.</string>
     <string name="music_pin_to_home">Pin to Your Music</string>
     <string name="radio_collection_add">Add to Collection</string>

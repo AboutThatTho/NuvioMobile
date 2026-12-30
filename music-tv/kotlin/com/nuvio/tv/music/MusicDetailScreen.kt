@@ -22,6 +22,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -65,6 +67,8 @@ internal fun MusicDetailScreen(
     onShelfItemClick: (HomeShelf, Int) -> Unit,
     onLoadMore: () -> Unit,
     modifier: Modifier = Modifier,
+    /** From a page of your own songs to YouTube Music's of that artist or album. */
+    onOpenFull: () -> Unit = {},
     pageArt: MusicPageArt = remember { MusicPageArt() }
 ) {
     val listState = rememberLazyListState()
@@ -77,7 +81,9 @@ internal fun MusicDetailScreen(
     LaunchedEffect(nearEnd, state.songs.size) {
         if (nearEnd) onLoadMore()
     }
-    val artist = state.type == BrowseType.ARTIST
+    val ownSongs = isLibraryPage(state.browseId)
+    // Your own songs by an artist are listed like a playlist.
+    val artist = state.type == BrowseType.ARTIST && !ownSongs
     val (tint, onArt) = rememberArtTint(state.thumbnailUrl)
     pageArt.Show(photo = state.thumbnailUrl.takeIf { artist }, tint = tint, list = listState, onBack = onBack)
     val playFocus = remember { FocusRequester() }
@@ -139,6 +145,11 @@ internal fun MusicDetailScreen(
                 if (state.songs.isNotEmpty()) {
                     MusicPlayButtons(playFocus, onPlay = { onPlay(0) }, onShuffle = onShuffle)
                     MusicDownloadAllButton(state.songs)
+                    if (ownSongs) MusicRoundButton(
+                        icon = if (state.type == BrowseType.ARTIST) Icons.Default.Person else Icons.Default.Album,
+                        label = stringResource(if (state.type == BrowseType.ARTIST) R.string.music_lib_full_artist else R.string.music_lib_full_album),
+                        onClick = onOpenFull
+                    )
                 }
                 val context = LocalContext.current
                 remember(context) { MusicHomePins.init(context) }
