@@ -232,6 +232,14 @@ class MenuPillRoomTest {
     }
 
     @Test
+    @Config(qualifiers = "w800dp-h1280dp-port-mdpi")
+    fun `upright, Modern Sidebar being on leaves no room for a pill`() {
+        var look = true to true
+        show { look = menuLook(modern = true, collapsed = false) }
+        assertEquals(false to false, look)
+    }
+
+    @Test
     @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
     fun `Library on a TV with Modern Sidebar`() {
         television()
