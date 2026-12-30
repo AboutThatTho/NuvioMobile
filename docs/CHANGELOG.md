@@ -335,7 +335,6 @@ Everything since 1.3.0-beta.3.
 - Now Playing in Music: the settings close around the settings button, without the other buttons beside them.
 - Library on a TV: the list's name at the top is smaller, and an empty Downloads page looks and reads like an empty Library.
 - Live TV: the Favorites group's star has the same color as the other groups' icons.
-- Sports on a TV: the panel on the right is lined up with the cards, and its channel line is inside the score's box.
 - nuTube on a TV: a channel's picture in Subscriptions is in the middle of its highlight, and videos stand closer together.
 - nuTube: a video played from a playlist shows the rest of that playlist in the row under the buttons.
 - Shorts: OK on the channel's name opens the channel, and the "…" menu has the description.
