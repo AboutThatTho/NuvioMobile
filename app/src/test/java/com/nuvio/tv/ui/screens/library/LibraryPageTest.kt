@@ -177,6 +177,8 @@ class LibraryPageTest {
     /** Opens the menus named and picks the last one, whose animation the test then steps through. */
     private fun pick(vararg path: String) {
         path.dropLast(1).forEach { press(it); settle() }
+        // A busy machine can still be building the menu, and nothing waits for it once the clock stands still.
+        compose.waitUntil(10_000) { compose.onAllNodes(hasClickAction() and hasText(path.last())).fetchSemanticsNodes().size == 1 }
         compose.mainClock.autoAdvance = false
         press(path.last())
     }

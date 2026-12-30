@@ -22,6 +22,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.sync.withLock
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -41,13 +42,15 @@ class DiscoverSyncTest {
 
     private class MemoryStore : DataStore<Preferences> {
         override val data = MutableStateFlow(emptyPreferences())
+        private val one = kotlinx.coroutines.sync.Mutex()
         override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences =
-            transform(data.value).also { data.value = it }
+            one.withLock { transform(data.value).also { data.value = it } }
     }
 
     /** One TV or phone, with the app's own Discover stores on it. */
     private inner class Device(var profiles: List<Int> = listOf(1)) {
-        val slots = mutableMapOf<Pair<Int, String>, MemoryStore>()
+        /** The layout settings ask for their store on a thread of their own, and a plain map then lost another's. */
+        val slots = java.util.concurrent.ConcurrentHashMap<Pair<Int, String>, MemoryStore>()
         val deleted = mutableSetOf<Int>()
         val active = MutableStateFlow(1)
         val factory = mockk<ProfileDataStoreFactory> {
