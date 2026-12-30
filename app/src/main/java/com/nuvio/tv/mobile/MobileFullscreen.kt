@@ -10,6 +10,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -163,7 +164,7 @@ fun MobileRotationCover(route: String?) {
     if (!rememberIsPhoneDevice()) return
     val activity = LocalContext.current as? android.app.Activity
     val liveFull = com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState().value
-    val leaving = MobileMode.hold && !liveFull && route?.substringBefore('?')?.substringBefore('/') !in routesHoldingLandscape
+    val leaving = MobileMode.hold && !PhoneSmallWindow.outside && !liveFull && route?.substringBefore('?')?.substringBefore('/') !in routesHoldingLandscape
     val upright = androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
     val turning = MobileMode.turningBack || (leaving && !upright)
     val uprightNow = rememberUpdatedState(upright)
@@ -197,7 +198,7 @@ fun MobileRotationCover(route: String?) {
 /** For a page that shows its own full-screen player (the guide): the same cover, from the very frame the player goes. */
 @Composable
 fun MobileLeavingCover() {
-    if (rememberIsPhoneDevice() && MobileMode.hold &&
+    if (rememberIsPhoneDevice() && MobileMode.hold && !PhoneSmallWindow.outside &&
         androidx.compose.ui.platform.LocalConfiguration.current.orientation != android.content.res.Configuration.ORIENTATION_PORTRAIT
     ) CoverSurface()
 }
@@ -205,7 +206,7 @@ fun MobileLeavingCover() {
 @Composable
 private fun CoverSurface() {
     androidx.compose.foundation.layout.Box(
-        Modifier.fillMaxSize().background(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)
+        Modifier.fillMaxSize().testTag("turning cover").background(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } }
     )
 }

@@ -60,6 +60,17 @@ class PhoneSmallWindowTest {
         assertEquals("It would load again", 1, pictures)
     }
 
+    /** Android's window is wide while the app behind it stays upright: that is no phone turning back. */
+    @Test @Config(qualifiers = "w228dp-h128dp-land") fun `nothing covers the picture in Android's window`() {
+        MobileMode.heldView = true
+        PhoneSmallWindow.outside = true
+        compose.setContent { NuvioTheme { MobileRotationCover("home") } }
+        compose.onNodeWithTag("turning cover").assertDoesNotExist()
+        compose.runOnIdle { PhoneSmallWindow.outside = false }
+        compose.onNodeWithTag("turning cover").assertExists()
+        MobileMode.heldView = null
+    }
+
     /** The player's page closes after the window has its video. */
     @Test fun `a player that closes leaves the window its turn`() {
         val page = Any()

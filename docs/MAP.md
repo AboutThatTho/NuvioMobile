@@ -834,6 +834,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhonePicture.kt`: isPhoneStore(), withoutTvPicture(), rememberLivePictureInPicture(), goneWhile()
 - `PhonePip.kt`: PhonePip, PhonePipSettingRow()
 - `PhonePosterCells.kt`: PhonePosterCells, phonePosterGaps()
+- `PhoneSmallWindow.kt`: PhoneSmallWindow, activity(), rememberSmallWindowOutside()
 - `PhoneTurn.kt`: heldSideways(), autoRotates(), PhoneHeldEffect(), PhoneSideRelease(), PhoneLiveTurn, rememberPhoneLiveTurn()
 - `PhoneTvLink.kt`: NearbyTv, PhoneTvState, PhoneTvLink
 - `PlayOnTv.kt`: PlayOnTv, playsOnTv()
@@ -1915,6 +1916,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhonePosterCellsTest.kt`: PhonePosterCellsTest
 - `PhoneRowsFitTest.kt`: PhoneRowsFitTest
 - `PhoneSettingsPagesTest.kt`: PhoneSettingsPagesTest
+- `PhoneSmallWindowTest.kt`: PhoneSmallWindowTest
 - `PhoneTurnTest.kt`: PhoneTurnTest
 - `PipDragTest.kt`: PipDragTest
 - `PipSidewaysTest.kt`: PipSidewaysTest
