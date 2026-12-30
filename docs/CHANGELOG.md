@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Library on a TV: the list's name at the top left is smaller, the same size as the app's other headings.
+- Library on a TV: the list's name lights up when the page opens with the highlight on it.
 - Settings: clearer names for Live TV and Sports options, such as Starting Page, Starting Group, Channel List Over the Picture and Leagues From. Info Panel Artwork can now be switched in Settings too.
 - Skip Intro can recognize a show's opening by its sound, so the button fits the exact file you play. Turn on Recognize Openings by Sound in the Skip Segments settings. Sharing what it finds is a separate switch, also off.
 - Sports can show the point spread on game cards and game pages, like KC -3.5, and who is covering it. It is off until you turn on Point Spread in the Sports settings.
