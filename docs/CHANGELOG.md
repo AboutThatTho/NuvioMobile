@@ -439,6 +439,7 @@ Everything since 1.3.0-beta.3.
 - Live TV playing on Home can be reached with the remote: Up from the first row, then OK for Full Screen, Pause or Close. Play/Pause works on it too, and it stays on screen on the Apps row.
 - Live TV: a channel's menu has Pick Favorites, to tick several of its category's channels at once.
 - Phones: Pick Favorites, Copy Several to a Group and Manage Visibility in Live TV's guide open a list to tap. They only worked with a remote.
+- Tablets with Android 16: a nuTube video goes to full screen and back again with a swipe, and Back or Esc closes it. The full-screen button and swipes did nothing there.
 
 ## 1.3.0-beta.3
 
