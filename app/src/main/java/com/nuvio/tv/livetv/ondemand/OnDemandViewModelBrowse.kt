@@ -189,7 +189,14 @@ internal suspend fun OnDemandViewModel.findTarget(item: VodItem): OnDemandTarget
         else -> OnDemandTarget.Provider(item)
     }
 }
-suspend fun OnDemandViewModel.info(item: VodItem): VodInfo? = repository.info(item)
+/** A title's details, or null when the provider can't give them (a portal that's down must not crash the page). */
+suspend fun OnDemandViewModel.info(item: VodItem): VodInfo? = try {
+    repository.info(item)
+} catch (e: kotlinx.coroutines.CancellationException) {
+    throw e
+} catch (e: Exception) {
+    null
+}
 internal fun OnDemandViewModel.reload(keepSelection: Boolean = false) {
     viewModelScope.launch {
         val kind = _ui.value.kind

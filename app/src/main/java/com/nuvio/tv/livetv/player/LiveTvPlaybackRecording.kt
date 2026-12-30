@@ -113,7 +113,7 @@ internal fun LiveTvPlaybackController.recordingPlaybackEnded() {
     _recordingPlayback.value = null
     val ch = currentChannel ?: return
     currentUrl = null
-    play(ch)
+    keepingAddon { play(ch) }
 }
 /** Says (at most every 10 minutes) why pausing couldn't save the channel. */
 internal fun LiveTvPlaybackController.noRoomNotice() {

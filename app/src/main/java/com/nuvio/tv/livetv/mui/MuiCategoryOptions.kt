@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.livetv.ui.applyGroupVisibility
 import com.nuvio.tv.livetv.ui.setGroupFavorite
 import com.nuvio.tv.livetv.ui.setGroupLocked
 import com.nuvio.tv.livetv.ui.bulkCopyTargets
@@ -13,7 +14,6 @@ import com.nuvio.tv.livetv.ui.groupsWithHidden
 import com.nuvio.tv.livetv.ui.hideGroup
 import com.nuvio.tv.livetv.ui.isGroupFavorite
 import com.nuvio.tv.livetv.ui.isGroupLockSet
-import com.nuvio.tv.livetv.ui.moveGroupManual
 import com.nuvio.tv.livetv.ui.parentalEnabled
 import com.nuvio.tv.livetv.ui.renameGroup
 import com.nuvio.tv.livetv.ui.saveFavorites
@@ -69,7 +69,6 @@ private enum class GroupSheet { MENU, RENAME, SORT, COPY, NEW, DELETE, VISIBILIT
 @Composable
 internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClose: () -> Unit) {
     var sheet by remember { mutableStateOf(GroupSheet.MENU) }
-    val scope = rememberCoroutineScope()
     val back = { sheet = GroupSheet.MENU }
     val ui by vm.uiState.collectAsState()
     val settings by vm.settings.collectAsState()
@@ -172,7 +171,7 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
                 checked0 = all.map { it.id }.filter { it !in hiddenNow }.toSet(),
                 onLabel = stringResource(R.string.mui7_shown), offLabel = stringResource(R.string.mui7_hidden),
                 onIcon = Icons.Filled.Visibility, offIcon = Icons.Filled.VisibilityOff,
-                onSave = { shown -> scope.launch { vm.saveGroupVisibility(all, all.map { it.id }.filter { it !in shown }.toSet()) } },
+                onSave = { shown -> vm.applyGroupVisibility(all, all.map { it.id }.filter { it !in shown }.toSet()) },
                 onClose = onClose, onBack = back,
             )
         }
@@ -191,8 +190,11 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
         }
         GroupSheet.MENU -> {
             val fav = vm.isGroupFavorite(group.id)
-            val orderable = ui.orderableGroupIds
-            val at = orderable.indexOf(group.id)
+            val order = remember(ui.groups, settings.groupPlaylistHeadings, group.id) {
+                CategoryOrder(ui.groups, settings.groupPlaylistHeadings, group.id)
+            }
+            val orderable = order.peers
+            val at = order.index
             val canMove = !group.special && at >= 0
             val first = stringResource(R.string.mui7_already_first)
             val last = stringResource(R.string.mui7_already_last)
@@ -217,13 +219,13 @@ internal fun MuiCategoryOptions(vm: LiveTvViewModel, group: ChannelGroup, onClos
                     if (!group.special) add(MuiItem(stringResource(R.string.mui_rename_category), icon = Icons.Filled.Edit) { sheet = GroupSheet.RENAME })
                     // Move up / down: the stay-open pair, so you can keep pressing OK to carry the category further.
                     if (canMove) {
-                        add(MuiItem(stringResource(R.string.mui7_cat_move_up), hint = if (at > 0) pos else first, icon = Icons.Filled.ArrowUpward) { if (at > 0) vm.moveGroupManual(group.id, -1) })
-                        add(MuiItem(stringResource(R.string.mui7_cat_move_down), hint = if (at < orderable.lastIndex) pos else last, icon = Icons.Filled.ArrowDownward) { if (at < orderable.lastIndex) vm.moveGroupManual(group.id, 1) })
+                        add(MuiItem(stringResource(R.string.mui7_cat_move_up), hint = if (at > 0) pos else first, icon = Icons.Filled.ArrowUpward) { if (at > 0) vm.saveGroupOrder(order.moveTo(at - 1)) })
+                        add(MuiItem(stringResource(R.string.mui7_cat_move_down), hint = if (at < orderable.lastIndex) pos else last, icon = Icons.Filled.ArrowDownward) { if (at < orderable.lastIndex) vm.saveGroupOrder(order.moveTo(at + 1)) })
                         add(MuiItem(stringResource(R.string.mui_move_to_top), hint = if (at == 0) first else null, icon = Icons.Filled.VerticalAlignTop) {
-                            if (at > 0) vm.saveGroupOrder(listOf(group.id) + orderable.filter { it != group.id })
+                            if (at > 0) vm.saveGroupOrder(order.moveTo(0))
                         })
                         add(MuiItem(stringResource(R.string.mui_move_to_bottom), hint = if (at == orderable.lastIndex) last else null, icon = Icons.Filled.VerticalAlignBottom) {
-                            if (at < orderable.lastIndex) vm.saveGroupOrder(orderable.filter { it != group.id } + group.id)
+                            if (at < orderable.lastIndex) vm.saveGroupOrder(order.moveTo(orderable.lastIndex))
                         })
                     }
                     add(MuiItem(stringResource(R.string.mui7_cat_sort), hint = labelOfSort(settings.groupSort), icon = Icons.Filled.Sort) { sheet = GroupSheet.SORT })

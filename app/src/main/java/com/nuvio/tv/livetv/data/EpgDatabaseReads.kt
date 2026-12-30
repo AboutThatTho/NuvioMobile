@@ -389,8 +389,8 @@ fun EpgDatabase.titleAirings(
     channels.forEachIndexed { i, k -> order.putIfAbsent(k, i) }
     val out = ArrayList<Pair<String, EpgProgram>>()
     val identities = ProgrammeIdentityPool()
-    // LIKE narrows it down inside SQLite (letters A-Z without case); contains() decides.
-    val like = "%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+    // LIKE narrows it down inside SQLite; contains() decides.
+    val like = likePattern(query)
     for (group in groups(links(channels))) {
         val from = fromMs - group.shiftMs
         for (part in group.byGid.keys.chunked(GID_CHUNK)) {
@@ -547,6 +547,25 @@ fun EpgDatabase.findByWords(
     }
     return findByWordsOnce(fromMs, toMs, minStopMs, clean, inDescription, limit)
 }
+/**
+ * [text] anywhere in a value, as a LIKE pattern. SQLite only ignores case for A-Z ("é" doesn't
+ * find "É"), so every other character matches anything here and the caller checks the value.
+ */
+private fun likePattern(text: String): String = buildString {
+    append('%')
+    var i = 0
+    while (i < text.length) {
+        val c = text.codePointAt(i)
+        when {
+            c >= 128 -> append('_')
+            c == '\\'.code || c == '%'.code || c == '_'.code -> append('\\').append(c.toChar())
+            else -> append(c.toChar())
+        }
+        i += Character.charCount(c)
+    }
+    append('%')
+}
+
 internal fun EpgDatabase.findByWordsOnce(
     fromMs: Long,
     toMs: Long,
@@ -557,13 +576,14 @@ internal fun EpgDatabase.findByWordsOnce(
 ): List<Pair<String, EpgProgram>> {
     val out = ArrayList<Pair<String, EpgProgram>>()
     val seen = HashSet<String>()
-    fun like(w: String) = "%" + w.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     val all = allGroups()
     clean.chunked(if (inDescription) 180 else 360).forEach { part ->
         val conds = part.flatMap { w ->
             if (inDescription) listOf("title LIKE ? ESCAPE '\\'", "descr LIKE ? ESCAPE '\\'") else listOf("title LIKE ? ESCAPE '\\'")
         }.joinToString(" OR ")
-        val wordArgs = part.flatMap { w -> if (inDescription) listOf(like(w), like(w)) else listOf(like(w)) }
+        val wordArgs = part.flatMap { w -> if (inDescription) listOf(likePattern(w), likePattern(w)) else listOf(likePattern(w)) }
+        // LIKE alone settles plain words; the others are looked at again below.
+        val check = part.any { w -> w.any { it.code >= 128 } }
         for (group in all) {
             val sh = group.shiftMs
             val args = (listOf((fromMs - sh).toString(), (toMs - sh).toString(), (minStopMs - sh).toString()) + wordArgs).toTypedArray()
@@ -574,6 +594,10 @@ internal fun EpgDatabase.findByWordsOnce(
                 readableDatabase.rawQuery(sql, args).use { c ->
                     while (c.moveToNext() && out.size < limit) {
                         val chans = group.byGid[c.getLong(0)] ?: continue
+                        if (check && part.none { w ->
+                                c.getString(3).contains(w, ignoreCase = true) ||
+                                    (inDescription && !c.isNull(4) && c.getString(4).contains(w, ignoreCase = true))
+                            }) continue
                         val start = c.getLong(1) + sh
                         var program: EpgProgram? = null
                         for (ch in chans) {

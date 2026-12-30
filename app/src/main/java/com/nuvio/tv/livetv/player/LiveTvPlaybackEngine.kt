@@ -158,6 +158,9 @@ internal fun LiveTvPlaybackController.buildPlayer(buffer: AdaptiveLiveBuffer = a
 }
 
 internal fun LiveTvPlaybackController.bindLivePlayer(player: ExoPlayer) = player.run {
+            if (com.nuvio.tv.livetv.multiview.MultiviewVideoWindows.isAmlogic) {
+                addAnalyticsListener(Mpeg2Report(context))
+            }
             playWhenReady = true
             addListener(listener)
             // Choppy video ("slide show"): how many frames the box couldn't show in time,
@@ -234,6 +237,11 @@ internal fun LiveTvPlaybackController.checkPictureKeepsMoving(p: ExoPlayer) {
     val key = currentChannel?.key ?: return
     motionJob = scope.launch {
         delay(MOTION_SETTLE_MS)
+        // MPEG-2 on Amlogic: only count frames. Copying the screen there is suspected of
+        // corrupting interlaced video and restarting the box (Discord #226).
+        val framesOnly = p.videoFormat?.sampleMimeType == MimeTypes.VIDEO_MPEG2 &&
+            com.nuvio.tv.livetv.multiview.MultiviewVideoWindows.isAmlogic
+        if (framesOnly) com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Picture check: counting frames only, no screen copies (MPEG-2 on Amlogic)")
         var lastFrames = -1
         var lastPicture: IntArray? = null
         var still = 0
@@ -242,7 +250,7 @@ internal fun LiveTvPlaybackController.checkPictureKeepsMoving(p: ExoPlayer) {
                 p.playbackState != Player.STATE_READY || _state.value.error != null) return@launch
             // Frames the decoder put on screen, and a tiny copy of what the screen shows.
             val frames = p.videoDecoderCounters?.let { c -> c.ensureUpdated(); c.renderedOutputBufferCount } ?: -1
-            val picture = LivePictureCheck.sample(p)
+            val picture = if (framesOnly) null else LivePictureCheck.sample(p)
             val noNewFrames = frames >= 0 && lastFrames >= 0 && frames == lastFrames
             val samePicture = picture != null && lastPicture != null && picture.contentEquals(lastPicture)
             still = if (noNewFrames || samePicture) still + 1 else 0
@@ -260,6 +268,8 @@ internal fun LiveTvPlaybackController.checkPictureKeepsMoving(p: ExoPlayer) {
 }
 internal fun LiveTvPlaybackController.stuck(p: ExoPlayer, requireReady: Boolean): Boolean {
     if (!awaitingFrame || !p.playWhenReady || currentChannel == null || _state.value.error != null) return false
+    // Radio and other sound-only channels never draw a picture: nothing to wait for.
+    if (videoTrackAbsent(p)) return false
     return if (requireReady) p.playbackState == Player.STATE_READY && p.isPlaying
     else p.playbackState == Player.STATE_BUFFERING || p.playbackState == Player.STATE_READY
 }

@@ -584,6 +584,13 @@ class OnDemandHomeViewModelTest {
 
     private suspend fun <T> onMain(block: () -> T): T = withContext(main) { block() }
 
+    @Test fun `details the provider can't give come back empty instead of crashing`() = runBlocking {
+        val fixture = fixture(emptyList())
+        coEvery { fixture.repository.info(any()) } throws java.io.IOException("portal down")
+        val vm = fixture.model()
+        assertNull(vm.info(item(category(VodKind.SERIES, "a"), "1")))
+    }
+
     private class Fixture(val repository: OnDemandRepository, val metadata: MetaRepository, val revision: MutableStateFlow<Int>, val prefs: LiveTvPreferences, val settings: MutableStateFlow<LiveTvSettings>, val user: MutableStateFlow<LiveUserState>, val create: () -> OnDemandViewModel) {
         fun model() = create()
     }

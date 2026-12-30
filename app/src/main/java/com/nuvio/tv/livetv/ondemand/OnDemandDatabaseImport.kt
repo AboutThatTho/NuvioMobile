@@ -11,6 +11,12 @@ fun OnDemandDatabase.categoryName(playlistId: String, kind: VodKind, id: String)
         "SELECT name FROM categories WHERE pl = ? AND kind = ? AND id = ?", arrayOf(playlistId, kind.key, id)
     ).use { c -> if (c.moveToFirst()) c.getString(0) else null }
 
+/** The saved categories (id to name), in their order. */
+fun OnDemandDatabase.categories(playlistId: String, kind: VodKind): List<Pair<String, String>> =
+    readableDatabase.rawQuery(
+        "SELECT id, name FROM categories WHERE pl = ? AND kind = ? ORDER BY position", arrayOf(playlistId, kind.key)
+    ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0) to c.getString(1)) } }
+
 // ------------------------------------------------------------------ writing
 /** A title's details as one number: the same number means nothing to write. */
 internal fun OnDemandDatabase.fingerprint(it: VodItem): Long {

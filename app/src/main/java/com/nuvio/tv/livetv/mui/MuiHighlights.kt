@@ -38,15 +38,21 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.sports.League
 import com.nuvio.tv.livetv.sports.SportsHighlights
 import com.nuvio.tv.livetv.sports.SportsImages
+import com.nuvio.tv.ui.util.datePattern
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * The "Highlights & Recaps" row of a sport or league page: real 16:9 thumbnails (decoded at 440 x 248), the length and one of
  * HIGHLIGHTS, RECAP, PROMO, PRESSER on each card. OK plays the clip in the Nuvio player ([onPlay]); nothing here opens a browser
  * or another app. The row is not there at all while it has nothing to show.
+ * With [hideScores] a clip shows what it is and its day; its title and picture would tell the result.
  */
 @Composable
 internal fun HighlightsRow(
     league: League?,
+    hideScores: Boolean,
     /** False where the page already fades its right side. */
     fadeEnd: Boolean = true,
     onPlay: (SportsHighlights.Clip) -> Unit,
@@ -63,10 +69,11 @@ internal fun HighlightsRow(
         val rowState = rememberLazyListState()
         LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM, end = fadeEnd).keepFocusIn(right = true), state = rowState, horizontalArrangement = Arrangement.spacedBy(18.dp), contentPadding = ROW_END) {
             items(clips, key = { it.id }) { c ->
+                val hidden = SportsHighlights.nameHidden(c.kind, hideScores)
                 Column(Modifier.width(CARD_W)) {
                     MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = com.nuvio.tv.ui.components.pageCardShape(16.dp), scale = 1f, card = true, onClick = { onPlay(c) }) { _ ->
                         Box(Modifier.fillMaxSize().skinCard(com.nuvio.tv.ui.components.pageCardShape(16.dp), Mui.Raised)) {
-                            c.thumb?.let { t ->
+                            c.thumb?.takeUnless { hidden }?.let { t ->
                                 val req = androidx.compose.runtime.remember(t) { coil3.request.ImageRequest.Builder(ctx).data(SportsImages.secure(t)).size(440, 248).build() }
                                 AsyncImage(model = req, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                             }
@@ -89,7 +96,15 @@ internal fun HighlightsRow(
                             }
                         }
                     }
-                    MuiText(c.title, size = 14, maxLines = 2, modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp))
+                    val title = if (!hidden) c.title else listOfNotNull(
+                        when (c.kind) {
+                            SportsHighlights.ClipKind.RECAP -> stringResource(R.string.msp_recap)
+                            SportsHighlights.ClipKind.HIGHLIGHTS -> stringResource(R.string.msp_highlights)
+                            else -> null
+                        },
+                        c.publishedMs.takeIf { it > 0 }?.let { SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(it)) },
+                    ).joinToString(" · ")
+                    MuiText(title, size = 14, maxLines = 2, modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp))
                     MuiText(c.from, size = 12, color = Mui.Dim, maxLines = 1, modifier = Modifier.padding(start = 2.dp))
                 }
             }

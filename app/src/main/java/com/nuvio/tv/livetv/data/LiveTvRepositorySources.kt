@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.data
 
+import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.GUIDE_COLLAPSE_ACCEPT_AFTER
 import com.nuvio.tv.R
 import android.util.Log
 import com.nuvio.tv.livetv.model.EpgSource
@@ -228,7 +229,7 @@ suspend fun LiveTvRepository.removePlaylist(id: String) {
     dropPlaylistNow(id)
     // Its hidden groups, favorites, custom groups' channels, reminders and so on go with it.
     runCatching {
-        val n = prefs.forgetDeletedPlaylists(prefs.currentPlaylists().mapTo(HashSet()) { it.id })
+        val n = prefs.forgetDeletedPlaylists(setOf(id))
         if (n > 0) LIVE_REPORT.add("Playlist deleted: took out $n saved settings for its channels and groups")
     }.onFailure { Log.w(TAG, "Clean-up of deleted playlist failed", it) }
     scope.launch { rebuild() }
@@ -272,6 +273,9 @@ suspend fun LiveTvRepository.addEpg(name: String, url: String, userAgent: String
     return id
 }
 suspend fun LiveTvRepository.updateEpg(source: EpgSource) {
+    // Another guide at the new link: a smaller one isn't a copy still being filled in, so its first download is used.
+    val before = prefs.currentEpgSources().firstOrNull { it.id == source.id }
+    if (before != null && guideKey(before.url) != guideKey(source.url)) writeGuideShrunk(source.id, "", GUIDE_COLLAPSE_ACCEPT_AFTER - 1)
     prefs.updateEpgSources { list ->
         list.map { old ->
             if (old.id != source.id) old

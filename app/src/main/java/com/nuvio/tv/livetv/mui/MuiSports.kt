@@ -3,6 +3,8 @@
 package com.nuvio.tv.livetv.mui
 
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.snapshots.Snapshot
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.theme.faded
@@ -351,6 +353,7 @@ internal fun MuiSportsScreen(
     val openSidebar = com.nuvio.tv.LocalOpenSidebar.current
     val sidebarOpen = com.nuvio.tv.LocalSidebarExpanded.current
     val rowBack = rememberMuiRowBack()
+    val openedAt = remember { android.os.SystemClock.uptimeMillis() }
     // Where a league page was opened from, so Back goes up to it; the highlight goes to the tab of the page Back leads to.
     var leagueFrom by rememberSaveable { mutableStateOf(LEAGUE_FROM_SPORT) }
     val topTab = remember { FocusRequester() }
@@ -371,6 +374,8 @@ internal fun MuiSportsScreen(
     }
     BackHandler(enabled = !sidebarOpen && origin == null && drawer == null && !followOpen && !arrangeOpen && tableTeam == null &&
         !sportsRow.menuOpen && moveLeague == null && networkMenu == null && networkPick == null && ufcEvent == null && autoplayGame == null) {
+        // Android 16: letting go of the Back that left full screen for this page.
+        if (MuiFullScreenExit.samePress(hostActivity?.longPressBackHeld?.value == true, android.os.SystemClock.uptimeMillis() - openedAt)) return@BackHandler
         // Like Home: first back to the start of the row you're in, then up from a league's page, then the side menu.
         if (!rowBack() && !upOnePage()) openSidebar()
     }
@@ -511,7 +516,7 @@ internal fun MuiSportsScreen(
                     onMenu = { networkMenu = it }, onPick = { networkPick = it })
                 "ufc" -> {
                     val ufcEvents = remember(events, known) { (known + events).distinctBy { it.id } }
-                    val open = ufcEvent
+                    val open = ufcEvent?.let { latestCopy(it, known, events) }
                     if (open == null) MuiUfcPage(vm, ufcEvents, now, use24h, onOpen = { ufcEvent = it }, onWatch = { ev, m -> watch(ev, m) },
                         onPlayClip = { clip -> SportsLaunch.openedFromSports(clip.id); vm.playReplay(com.nuvio.tv.livetv.sports.SportsVideos.match(clip.asVideo()), eventId = null) { onOpenLive() } })
                     else MuiUfcEventPage(vm, open, use24h, onBack = { ufcEvent = null },
@@ -538,11 +543,12 @@ internal fun MuiSportsScreen(
                             // One video surface at a time: while a game page is open, its own window shows the video.
                             videoOn = settings.videoWindow && drawer == null, events = remember(known, events) { (known + events).distinctBy { it.id } },
                             onFullScreen = { com.nuvio.tv.livetv.ui.LiveTvFullscreen.request(); onOpenLive() },
+                            onGamePage = { event, opener -> gameOpener = opener; drawer = event },
                             onHold = { ev -> holdPlay(ev) },
                             onLeague = { l -> leagueFrom = LEAGUE_FROM_MINE; chipSaved = CHIP_ALL; sportPick = l.sport.name; leaguePick = l.id },
                             onMoveLeague = { moveLeague = it })
                         else -> Sections(d, matches, now, use24h, settings.hideScores, problem, verticalAnimation,
-                            highlights = { l -> HighlightsRow(l, fadeEnd = upright) { clip -> SportsLaunch.openedFromSports(clip.id); vm.playReplay(com.nuvio.tv.livetv.sports.SportsVideos.match(clip.asVideo()), eventId = null) { onOpenLive() } } },
+                            highlights = { l -> HighlightsRow(l, settings.hideScores, fadeEnd = upright) { clip -> SportsLaunch.openedFromSports(clip.id); vm.playReplay(com.nuvio.tv.livetv.sports.SportsVideos.match(clip.asVideo()), eventId = null) { onOpenLive() } } },
                             reminders = remember(follows) { follows.reminders.mapTo(HashSet()) { it.eventId } },
                             allEvents = events, dayRange = dayRange,
                             onOpen = { event, opener ->
@@ -620,10 +626,12 @@ internal fun MuiSportsScreen(
             onDismiss = { tableTeam = null },
         )
     }
-    drawer?.let { ev ->
+    drawer?.let { opened ->
+        val ev = latestCopy(opened, known, events)
         MuiGamePage(vm, ev, now, use24h, settings.hideScores,
             onClose = { drawer = null },
             onWatch = { m -> watch(ev, m) },
+            onOpenCatchup = { onOpenLive() },
             onWatchHighlight = { m -> SportsLaunch.openedFromSports(ev.id); SportsLaunch.watchedReplay(m.channel.key); vm.playReplay(m, ev.id) { onOpenLive() } },
             onPlayRecording = { id -> SportsLaunch.openedFromSports(ev.id); onPlayRecording(id) },
             onOpenAddons = onOpenAddons,
@@ -633,6 +641,10 @@ internal fun MuiSportsScreen(
     if (followOpen) MuiFollowPage(vm, followTab, reserveNavPill, onClose = { followOpen = false; vm.repo.markSetUp() })
     if (arrangeOpen) com.nuvio.tv.livetv.sports.ArrangeDialog(follows, vm) { arrangeOpen = false }
 }
+
+/** An open game page keeps the game it was opened with: this is that game as it is now, when the lists still have it. */
+internal fun latestCopy(opened: SportsEvent, known: List<SportsEvent>, events: List<SportsEvent>): SportsEvent =
+    known.firstOrNull { it.id == opened.id } ?: events.firstOrNull { it.id == opened.id } ?: opened
 
 // ------------------------------------------------------------------ small pieces
 
@@ -1045,7 +1057,7 @@ private fun Sections(
     // notice). Here the day is the day: only what is on the picked date is listed, the rest is in "coming up" below.
     val onlyThisDay = fighting || d.nextDay != null
     fun keep(list: List<SportsEvent>) = own(list).let { l ->
-        if (!onlyThisDay) l else l.filter { it.startMs >= dayRange.first && it.startMs < dayRange.second }
+        if (!onlyThisDay) l else l.filter { com.nuvio.tv.livetv.sports.SportsEventListings.dayMoment(it, now) in dayRange.first until dayRange.second }
     }
     val groups = listOf(
         stringResource(R.string.mui_live_matches) to keep(s.live),
@@ -1057,6 +1069,8 @@ private fun Sections(
     ).filter { it.second.isNotEmpty() }
     val circles = d.allSport == Sport.FOOTBALL.name
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    var listFocused by remember { mutableStateOf(false) }
+    StayAtTop(listState, groups.firstOrNull()?.first) { listFocused }
     val headerCount = if (leagueObj != null || (circles && d.sportLeagues.isNotEmpty())) 1 else 0
     val artwork = rememberSportsArtwork(listState, groups, headerCount) { index, positions ->
         groups.getOrNull(index - headerCount)?.let { (title, events) ->
@@ -1076,7 +1090,7 @@ private fun Sections(
     Row(Modifier.weight(1f).fillMaxWidth()) {
     Box(Modifier.weight(1f).fillMaxHeight()) {
     SportsColumn(
-        Modifier.fillMaxSize().glowRoom().gameListFade(right = panel != null, bottom = listState.canScrollForward),
+        Modifier.fillMaxSize().onFocusChanged { listFocused = it.hasFocus }.glowRoom().gameListFade(right = panel != null, bottom = listState.canScrollForward),
         state = listState,
         verticalAnimation = verticalAnimation,
         gamesOnly = true,
@@ -1405,6 +1419,23 @@ private fun Modifier.landingGroup(key: String): Modifier {
     return trackSportsRow(key).focusRequester(target).focusGroup()
 }
 
+/**
+ * A list keeps its place by the row that's first on screen, so "Live matches" arriving after the other rows was added
+ * above the screen. While the list rests at its top and nothing in it has the highlight, it stays at the top.
+ */
+@Composable
+private fun StayAtTop(state: LazyListState, firstRow: String?, hasFocus: () -> Boolean) {
+    val shown = remember(state) { arrayOfNulls<String>(1) }
+    // Runs before the changed list is measured.
+    SideEffect {
+        if (shown[0] == firstRow) return@SideEffect
+        shown[0] = firstRow
+        Snapshot.withoutReadObservation {
+            if (!hasFocus() && state.firstVisibleItemIndex == 0 && state.firstVisibleItemScrollOffset == 0) state.requestScrollToItem(0)
+        }
+    }
+}
+
 /** Home's focus-driven vertical scrolling, with the measured heading as the anchor.
  * Card positions vary with the title, result pill and font size. A second scroll
  * from onFocusChanged would race this one and leave the previous row peeking in.
@@ -1520,13 +1551,17 @@ private fun MyRows(
     videoOn: Boolean = true,
     events: List<SportsEvent> = emptyList(),
     onFullScreen: () -> Unit = {},
+    /** Now playing's "Game page": always the page, where OK on a card may start the game instead (Game Autoplay). */
+    onGamePage: (SportsEvent, FocusRequester) -> Unit = onOpen,
     onHold: ((SportsEvent) -> Unit)? = null,
 ) {
     val dates = rememberCardDates(now)
     val page = remember(d.rows, now / 60_000L) { d.rows?.todayOnTop(now) }
     val window by vm.sportsWindow.collectAsStateWithLifecycle()
     // Followed leagues in the order of My Sports (move one with a long OK).
-    val followed = remember(follows) {
+    // Worked out again when the leagues that come with the data arrive: they can load after the page opens.
+    val extraVersion by vm.extraVersion.collectAsStateWithLifecycle()
+    val followed = remember(follows, extraVersion) {
         SportsRows.rowKeys(follows).filter { it.startsWith("l:") }.mapNotNull { SportsCatalog.league(it.drop(2)) }
     }
     val reminders = remember(follows) { follows.reminders.mapTo(HashSet()) { it.eventId } }
@@ -1558,7 +1593,7 @@ private fun MyRows(
     Column(Modifier.fillMaxSize()) {
     if (current != null) {
         // Board 34: the video and what's playing, with Full screen, Game page and Stop.
-        MuiMyNowPlaying(vm, events.firstOrNull { it.id == playingId }, matches, current.key, now, use24h, hideScores, onFullScreen = onFullScreen, onGamePage = onOpen, onStop = { vm.stopWindow() },
+        MuiMyNowPlaying(vm, events.firstOrNull { it.id == playingId }, matches, current.key, now, use24h, hideScores, onFullScreen = onFullScreen, onGamePage = onGamePage, onStop = { vm.stopWindow() },
             modifier = Modifier.padding(end = topEnd))
         Spacer(Modifier.height(12.dp))
     } else {
@@ -1919,16 +1954,16 @@ private fun StatusChip(text: String, color: Color) {
 
 /** One channel (or replay) that shows the game: logo tile, name, one line of detail, and a round play button. */
 @Composable
-internal fun ChannelPlayRow(m: ChannelMatch, tag: String?, tagColor: Color, requester: FocusRequester?, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun ChannelPlayRow(m: ChannelMatch, tag: String?, tagColor: Color, requester: FocusRequester?, modifier: Modifier = Modifier, title: String = m.channel.name, onClick: () -> Unit) {
     MuiFocusBox(Modifier.fillMaxWidth().then(modifier), shape = RoundedCornerShape(20.dp), row = true, requester = requester, onClick = onClick) { focused ->
         Row(
             Modifier.fillMaxWidth().skinCard(RoundedCornerShape(20.dp), if (focused) Color.Transparent else Mui.Raised.faded(0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MuiLogo(m.channel.logo, 46.dp, name = m.channel.name)
+            MuiLogo(m.channel.logo, 46.dp, name = title)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                MuiText(m.channel.name, size = 19, weight = FontWeight.Bold)
+                MuiText(title, size = 19, weight = FontWeight.Bold)
                 val detail = listOfNotNull(tag, m.quality).joinToString(" · ")
                 if (detail.isNotEmpty()) MuiText(detail, size = 14, weight = FontWeight.SemiBold, color = if (tag != null) tagColor else Mui.Dim)
             }
@@ -1953,12 +1988,14 @@ private fun MuiLeagues(
     onMenu: (League) -> Unit,
     onOpen: (League) -> Unit,
 ) {
-    val grouped = remember(settings, follows) {
+    val extraVersion by vm.extraVersion.collectAsStateWithLifecycle()
+    val grouped = remember(settings, follows, extraVersion) {
         val order = SportsCatalog.sportsOrder(settings)
         // Every league that has data, the ones your region shows first (so AFCON, the Algerian league and the rest of
         // the world's competitions are all reachable here, not only the ones switched on for your region).
         val onNow = vm.repo.activeLeagues(settings, follows).mapTo(HashSet()) { it.id }
-        SportsCatalog.ordered(settings).filter { it.espnPath != null && !it.guideOnly }
+        // The leagues that come with the data (FIBA, EuroLeague, non-league football) are in it too.
+        SportsCatalog.ordered(settings).filter { (it.espnPath != null || it.id.startsWith("tsdb/")) && !it.guideOnly }
             .sortedBy { if (it.id in onNow) 0 else 1 }
             .groupBy { it.sport }.toList()
             .sortedBy { order.indexOf(it.first).let { i -> if (i < 0) 99 else i } }
@@ -1976,9 +2013,11 @@ private object ReturnCard { @Volatile var id: String? = null }
 @Composable
 private fun ReturnFocusTo(id: String, opener: FocusRequester) {
     if (ReturnCard.id != id) return
+    // Scrolling to the game makes its card the row's first, and the first card takes over the row's own requester.
+    val target by androidx.compose.runtime.rememberUpdatedState(opener)
     LaunchedEffect(id) {
         delay(250)
-        if (ReturnCard.id == id) { ReturnCard.id = null; runCatching { opener.requestFocus() } }
+        if (ReturnCard.id == id) { ReturnCard.id = null; runCatching { target.requestFocus() } }
     }
 }
 

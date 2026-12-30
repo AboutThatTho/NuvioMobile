@@ -84,7 +84,9 @@ internal fun MuiProviderTitle(
         value = runCatching { vodDownloads(context).canSave(item) }.getOrDefault(false)
     }
     val download = rememberPlaylistDownloadAction()
-    val info by produceState<VodInfo?>(initialValue = null, item.uid) { value = viewModel.info(item) }
+    // Asked and answered, so a provider that gave nothing doesn't read "Loading details…" for good.
+    var asked by remember(item.uid) { mutableStateOf(false) }
+    val info by produceState<VodInfo?>(initialValue = null, item.uid) { value = viewModel.info(item); asked = true }
     val poster by produceState<String?>(initialValue = item.icon, item.uid) { viewModel.posterFor(item)?.let { value = it } }
     val isMovie = item.kind == VodKind.MOVIE
     val versions by produceState(emptyList<OnDemandRepository.Version>(), item.uid) {
@@ -124,7 +126,7 @@ internal fun MuiProviderTitle(
                         ).joinToString("  ·  ")
                         if (meta.isNotBlank()) MuiText(meta, size = 15, color = Mui.Dim)
                         MuiText(
-                            info?.plot ?: if (info == null) stringResource(R.string.iptv_od_loading_details) else "",
+                            info?.plot ?: if (info == null && !asked) stringResource(R.string.iptv_od_loading_details) else "",
                             size = 15, color = Mui.Dim, maxLines = 4,
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp).mobileRowScroll()) {
@@ -176,7 +178,7 @@ internal fun MuiProviderTitle(
                                 val list = episodes.filter { it.season == current }
                                 val episodeRow = rememberLazyListState()
                                 LazyRow(Modifier.rowEdgeFade(episodeRow).keepFocusIn(right = true), state = episodeRow, contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                                    items(list, key = { it.id }) { ep ->
+                                    items(list, key = { it.listKey }) { ep ->
                                         MuiFocusBox( // theme-check: ok: an episode's card, with its text
                                             Modifier.width(262.dp).then(if (ep == list.firstOrNull()) Modifier.focusRequester(first) else Modifier),
                                             shape = RoundedCornerShape(NuvioTheme.radii.lg), card = true,
@@ -200,7 +202,7 @@ internal fun MuiProviderTitle(
                                     }
                                 }
                                 if (canDownload) MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.mui_od_hold_download, R.string.iptv_calendar_hold_more_touch)), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = side))
-                            } else if (info != null) {
+                            } else if (asked) {
                                 MuiText(stringResource(R.string.iptv_od_no_episodes), size = 15, color = Mui.Dim, modifier = Modifier.padding(horizontal = side))
                             }
                         }

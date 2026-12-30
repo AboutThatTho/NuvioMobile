@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.livetv.data.setGroupLocked
 import com.nuvio.tv.livetv.data.setChannelNumbers
 import com.nuvio.tv.R
 import androidx.lifecycle.viewModelScope
@@ -86,7 +87,11 @@ fun LiveTvViewModel.setChannelNumber(channel: LiveChannel, number: Int?) = viewM
     val original = repository.channels.value.firstOrNull { it.key == ChannelPlacement.baseKeyOf(channel.key) }?.number
     prefs.setChannelNumber(channel.key, number?.takeIf { it != original })
 }
-fun LiveTvViewModel.renameGroup(groupId: String, name: String?) = viewModelScope.launch { prefs.setGroupName(groupId, name) }
+fun LiveTvViewModel.renameGroup(groupId: String, name: String?) = viewModelScope.launch {
+    // A locked group stays locked under its new name.
+    if (renameNeedsOwnLock(groupId, name, settings.value, userState.value)) prefs.setGroupLocked(groupId, true)
+    prefs.setGroupName(groupId, name)
+}
 fun LiveTvViewModel.setGuideNameMatch(playlistId: String, on: Boolean) = viewModelScope.launch { repository.setGuideNameMatch(playlistId, on) }
 fun LiveTvViewModel.updatePlaylistNow(playlistId: String) = repository.updatePlaylistNow(playlistId)
 fun LiveTvViewModel.renamePlaylist(playlistId: String, name: String) = viewModelScope.launch { repository.renamePlaylist(playlistId, name) }
@@ -104,16 +109,6 @@ fun LiveTvViewModel.saveGroupOrder(ids: List<String>) {
     viewModelScope.launch { prefs.moveGroup(ids.first(), 0, ids) }
 }
 
-/**
- * Moves a category one place in your own order. Whatever order is on screen (a sort by name, say) becomes
- * "my order" first, so the move starts from what you see.
- */
-internal fun LiveTvViewModel.moveGroupManual(groupId: String, delta: Int) {
-    viewModelScope.launch {
-        if (settings.value.groupSort != "custom") prefs.updateSettings { it.copy(groupSort = "custom") }
-        prefs.moveGroup(groupId, delta, uiState.value.orderableGroupIds)
-    }
-}
 fun LiveTvViewModel.moveGroup(groupId: String, delta: Int) {
     viewModelScope.launch { prefs.moveGroup(groupId, delta, uiState.value.orderableGroupIds) }
 }
@@ -253,3 +248,5 @@ fun LiveTvViewModel.copyTargets(channel: LiveChannel): List<ChannelGroup> =
             (g.id.startsWith(ChannelGroup.CUSTOM_PREFIX) ||
                 ChannelPlacement.keyFor(channel.key, g.id) !in userState.value.channelCopies[g.id].orEmpty())
     }
+
+    /** The channel before this one. None while it is in a group that needs the PIN. */

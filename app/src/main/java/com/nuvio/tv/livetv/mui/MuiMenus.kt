@@ -331,7 +331,7 @@ internal fun MuiChannelOptions(
                     add(MuiItem(stringResource(R.string.iptv_gx_h_hide_arrange), header = true))
                     add(MuiItem(stringResource(R.string.mui_hide_channel), icon = Icons.Filled.VisibilityOff) { vm.hideChannel(channel); onClose() })
                     if (groupId.isNotEmpty() && groupId != com.nuvio.tv.livetv.model.ChannelGroup.SEARCH && groupId != com.nuvio.tv.livetv.model.ChannelGroup.RECENT) {
-                        add(MuiItem(String.format(stringResource(R.string.mui7_hide_group), channel.group), icon = Icons.Filled.FolderOff) { vm.hideGroup(groupId); onClose() })
+                        add(MuiItem(String.format(stringResource(R.string.mui7_hide_group), channel.group), icon = Icons.Filled.FolderOff) { vm.hideGroup(channel.groupId); onClose() })
                         add(MuiItem(stringResource(R.string.mui7_manage_visibility), hint = stringResource(R.string.mui7_vis_ch_hint), icon = Icons.Filled.Visibility) { sheet = ChannelSheet.VISIBILITY })
                     }
                     // ---- playlists and settings
@@ -351,7 +351,8 @@ internal fun MuiChannelOptions(
         )
         ChannelSheet.NUMBER -> MuiTextPrompt(
             title = stringResource(R.string.mui_channel_number),
-            initial = channel.number.toString(),
+            // The menu stays open while you move the channel, and its number moves with it.
+            initial = (channels.firstOrNull { it.key == channel.key } ?: channel).number.toString(),
             numeric = true,
             hint = stringResource(R.string.mui_empty_puts_the_playlist_s_number_back),
             onDone = { vm.setChannelNumber(channel, it.trim().toIntOrNull()); onClose() },
@@ -524,10 +525,13 @@ private fun MuiEpgPicker(vm: LiveTvViewModel, opened: LiveChannel, channels: Lis
     val user by vm.userState.collectAsState()
     val autoMatches by vm.epgAutoMatches.collectAsState()
     val baseKey = com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(channel.key)
-    val current = user.epgOverrides[channel.key] ?: user.epgOverrides[baseKey]
+    val current = vm.pickedEpg(channel.key, user)
     val automatic = autoMatches[channel.key] ?: autoMatches[baseKey]
     var query by remember { mutableStateOf("") }
-    var sourceFilter by remember { mutableStateOf<String?>(null) }
+    var pickedGuide by remember { mutableStateOf<String?>(null) }
+    // Next / Previous channel can lead to another playlist, whose guides don't include the picked one:
+    // the list was empty then, with nothing to say why.
+    val sourceFilter = com.nuvio.tv.livetv.ui.epgGuideFilter(pickedGuide, sources.map { it.sourceId })
     var unassignedOnly by remember { mutableStateOf(false) }
     var asking by remember { mutableStateOf(false) }
     var pickingGuide by remember { mutableStateOf(false) }
@@ -581,9 +585,9 @@ private fun MuiEpgPicker(vm: LiveTvViewModel, opened: LiveChannel, channels: Lis
             onClose = { pickingGuide = false },
             focusIndex = 1 + sources.indexOfFirst { it.sourceId == sourceFilter }.coerceAtLeast(-1),
             items = buildList {
-                add(MuiItem(allGuides, selected = sourceFilter == null) { sourceFilter = null; pickingGuide = false })
+                add(MuiItem(allGuides, selected = sourceFilter == null) { pickedGuide = null; pickingGuide = false })
                 sources.forEach { s ->
-                    add(MuiItem(s.name, hint = s.label, selected = sourceFilter == s.sourceId) { sourceFilter = s.sourceId; pickingGuide = false })
+                    add(MuiItem(s.name, hint = s.label, selected = sourceFilter == s.sourceId) { pickedGuide = s.sourceId; pickingGuide = false })
                 }
             },
         )

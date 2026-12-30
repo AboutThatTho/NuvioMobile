@@ -177,7 +177,7 @@ fun SportsRepository.bestChannel(eventId: String, requireSure: Boolean = false):
             it.channel.sourceId != SportsAddonSource.SOURCE_ID && (!requireSure || it.sure)
         }
     }
-    return visiblePlaylistMatches.value[eventId]?.let { ChannelRegions.regionFirst(it, settings.channelRegion) }
+    return visiblePlaylistMatches.value[eventId]?.let { ChannelRegions.regionFirst(it, settings.channelRegion).doubtfulLast() }
         ?.firstOrNull()?.takeIf { !requireSure || it.sure }
 }
 internal fun SportsRepository.channelsForPicker(): List<LiveChannel> = channelStore.allDisplayChannels.value

@@ -32,7 +32,7 @@ fun CalendarRepository.record(entry: CalendarEntry, hit: CalendarGuideHit): Stri
     return scheduler.add(ch, EpgProgram(startMs = hit.startMs, stopMs = hit.stopMs, title = hit.title.ifBlank { entry.title }))
 }
 /** The channel of [hit], to tune Live TV to. */
-fun CalendarRepository.channelOf(hit: CalendarGuideHit) = liveRepo.channels.value.firstOrNull { it.key == hit.channelKey }
+fun CalendarRepository.channelOf(hit: CalendarGuideHit) = offeredChannels().firstOrNull { it.key == hit.channelKey }
 /** Sets the episode to record from your guide. Returns a message to show. */
 fun CalendarRepository.record(entry: CalendarEntry): String {
     val g = entry.guide ?: return text(R.string.iptv_calendar_not_in_guide)
@@ -44,7 +44,7 @@ fun CalendarRepository.record(entry: CalendarEntry): String {
     return scheduler.add(ch, EpgProgram(startMs = g.startMs, stopMs = g.stopMs, title = g.title))
 }
 /** The channel for [entry], to tune Live TV to. */
-fun CalendarRepository.channelFor(entry: CalendarEntry) = entry.guide?.let { g -> liveRepo.channels.value.firstOrNull { it.key == g.channelKey } }
+fun CalendarRepository.channelFor(entry: CalendarEntry) = entry.guide?.let { g -> offeredChannels().firstOrNull { it.key == g.channelKey } }
 
 // ------------------------------------------------------------------ Live TV plans
 /** The episode's own key, the same on the Calendar and in Airing Today ("ep|tt…|2|5"). */
@@ -63,12 +63,12 @@ fun CalendarRepository.recordingOf(e: CalendarEntry): com.nuvio.tv.livetv.record
     if (e.kind == CalendarKind.GAME) return null
     val air = e.sourceAirMs ?: return null
     val name = guideName(e.title)
-    return recorder.recordings.value.firstOrNull { r ->
+    return recorder.openRecordings.value.firstOrNull { r ->
         r.status == com.nuvio.tv.livetv.record.RecordingStatus.DONE && r.programStartMs > 0 &&
             r.programStartMs - air in -75 * 60_000L..200 * 60_000L && guideName(r.title) == name
     }
 }
-fun CalendarRepository.recordingById(id: String) = recorder.recordings.value.firstOrNull { it.id == id }
+fun CalendarRepository.recordingById(id: String) = recorder.openRecordings.value.firstOrNull { it.id == id }
 /** The address to play a finished recording from. */
 fun CalendarRepository.recordingUrl(rec: com.nuvio.tv.livetv.record.LiveTvRecording): String = recorder.playUrl(rec)
 /** Where [e] stands with Live TV (badges, and what its menu offers). */

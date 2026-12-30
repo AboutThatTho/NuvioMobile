@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -52,6 +54,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import com.nuvio.tv.ui.util.spokenHeading
+import kotlinx.coroutines.flow.first
 
 /*
  * The bottom of a game's page: form, earlier meetings, match info and the table before it
@@ -64,8 +67,11 @@ import com.nuvio.tv.ui.util.spokenHeading
 internal fun rememberGameExtras(ev: SportsEvent, viewModel: SportsViewModel): GameExtras? {
     var extras by remember(ev.id) { mutableStateOf<GameExtras?>(null) }
     val latest = rememberUpdatedState(ev)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(ev.id, ev.state) {
         while (true) {
+            // Not while the app is in the background (see rememberScoringPlays).
+            lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.STARTED) }
             // Held back by Score Delay: look again as soon as the details are due, not a minute on.
             var next = 60_000L
             runCatching { viewModel.repo.heldExtras(latest.value) }.getOrNull()?.let { h ->

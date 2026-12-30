@@ -147,6 +147,7 @@ internal suspend fun LiveTvRepository.downloadXtream(pl: PlaylistSource, target:
     require(pl.xtreamBase().isNotBlank()) { "No server set" }
     require(pl.xtreamUsername.isNotBlank() && pl.xtreamPassword.isNotBlank()) { "Username and password are required" }
     val api = pl.xtreamApiUrl()
+    var categoriesFailed = false
     val apiResult = runCatching {
         // 1. Account
         val info = JSONObject(getText(api, pl.userAgent))
@@ -171,16 +172,13 @@ internal suspend fun LiveTvRepository.downloadXtream(pl: PlaylistSource, target:
             xtreamLoginProblem(ui)?.let { throw XtreamLoginError(it) }
         } ?: if (info.has("user_info")) Unit else error("Not an Xtream API response")
 
-        // 2. Categories (in the provider's order, kept for the guide's group list)
-        val categories = HashMap<String, String>()
-        val categoryOrder = ArrayList<String>()
-        runCatching {
-            val arr = org.json.JSONArray(getText("$api&action=get_live_categories", pl.userAgent))
-            for (i in 0 until arr.length()) {
-                val c = arr.optJSONObject(i) ?: continue
-                categories[c.optString("category_id")] = c.optString("category_name")
-                c.optString("category_name").ifBlank { null }?.let { categoryOrder += it }
-            }
+        // 2. Categories (in the provider's order, kept for the guide's group list). Hidden and
+        // locked groups are known by name, so a failed request must not pass for "no categories".
+        val (categories, categoryOrder) = try {
+            readXtreamCategories { getText("$api&action=get_live_categories", pl.userAgent) }
+        } catch (e: Exception) {
+            categoriesFailed = true
+            throw e
         }
         if (categoryOrder.isNotEmpty()) runCatching {
             groupOrderFile(pl.id).writeText(categoryOrder.joinToString("\n") { it.replace("\n", " ").replace("\"", "'").trim() })
@@ -191,12 +189,32 @@ internal suspend fun LiveTvRepository.downloadXtream(pl: PlaylistSource, target:
     }
     val error = apiResult.exceptionOrNull() ?: return@withContext
     if (error is XtreamLoginError) throw error
-    if (error is HttpStatusException && (error.code == 401 || error.code == 403)) throw error
+    // A refused category request alone doesn't mean the login is refused.
+    if (!categoriesFailed && error is HttpStatusException && (error.code == 401 || error.code == 403)) throw error
     Log.w(TAG, "Xtream API failed for ${pl.name}, trying get.php: ${error.message}")
     // Fallback: the classic one-shot playlist. If that fails too, report the API error.
-    runCatching { download(pl.resolvedUrl(), target, pl.userAgent) }
-        .onFailure { throw IllegalStateException(error.message ?: it.message) }
+    runCatching { download(pl.resolvedUrl(), target, pl.userAgent, checkPlaylist = true) }
+        .onFailure {
+            // With no saved list to protect, channels without their categories beat none.
+            if (categoriesFailed && target.length() == 0L) {
+                writeXtreamPlaylist(pl, "$api&action=get_live_streams", emptyMap(), target)
+            } else throw IllegalStateException(error.message ?: it.message)
+        }
 }
+
+/** Category names by id, and the names in the provider's order. Throws when the request fails. */
+internal fun readXtreamCategories(fetch: () -> String): Pair<Map<String, String>, List<String>> {
+    val categories = HashMap<String, String>()
+    val order = ArrayList<String>()
+    val arr = org.json.JSONArray(fetch())
+    for (i in 0 until arr.length()) {
+        val c = arr.optJSONObject(i) ?: continue
+        categories[c.optString("category_id")] = c.optString("category_name")
+        c.optString("category_name").ifBlank { null }?.let { order += it }
+    }
+    return categories to order
+}
+
 internal fun LiveTvRepository.xtreamExtension(pl: PlaylistSource): String = when (pl.streamFormat) {
     "ts" -> "ts"
     "m3u8" -> "m3u8"
@@ -267,6 +285,19 @@ internal suspend fun LiveTvRepository.downloadAddonList(pl: PlaylistSource, targ
             val moved = addonListMoved(pl) ?: throw e
             fastGzip(tmp.outputStream()).bufferedWriter().use { out -> AddonChannels.download(moved, out) }
         }
+        // "No channels" from a list that had some (a busy add-on answers an empty page): the
+        // saved list stays, instead of every channel going until the next update. When it goes
+        // on answering that way it's believed: a list of games really is empty when nothing is on.
+        val emptyAnswers = File(target.parentFile, target.name + ".empty")
+        if (result.channels == 0 && target.exists()) {
+            val keep = AddonChannels.emptyAnswer(runCatching { emptyAnswers.readText() }.getOrNull(), System.currentTimeMillis())
+            if (keep != null) {
+                runCatching { emptyAnswers.writeText(keep) }
+                LIVE_REPORT.add("Add-on list \"${pl.name}\": the add-on answered with no channels; kept the saved list")
+                return
+            }
+            LIVE_REPORT.add("Add-on list \"${pl.name}\": the add-on keeps answering with no channels; the list is empty now")
+        } else if (emptyAnswers.exists()) emptyAnswers.delete()
         val order = result.order
         // Lists that bring their own guide (Stremio's native EPG) get it as their built-in guide.
         runCatching { if (result.guide) addonGuideFile(pl.id).writeText("1") else addonGuideFile(pl.id).delete() }

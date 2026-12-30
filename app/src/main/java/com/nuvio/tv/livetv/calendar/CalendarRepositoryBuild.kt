@@ -48,7 +48,7 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         autoShows.value = emptyList()
         baseEntries = emptyList()
         _state.value = CalendarState()
-        CalendarHomeFeed.publish(context.withAppLocale(), emptyList(), emptyList())
+        CalendarHomeFeed.publish(context.withAppLocale(), profileManager.activeProfileId.value, emptyList(), emptyList())
         return
     }
     var all = candidates()
@@ -274,7 +274,7 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
             com.nuvio.tv.livetv.sports.GameState.POST ->
                 if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_final) else text(R.string.iptv_calendar_score_final_with, sides.joinToString("–") { it.score.orEmpty() })
             com.nuvio.tv.livetv.sports.GameState.LIVE ->
-                if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_live) else text(R.string.iptv_calendar_score_live_with, sides.joinToString("–") { it.score.orEmpty() }) + (com.nuvio.tv.livetv.sports.displayStatus(context.withAppLocale(), ev)?.let { " · $it" } ?: "")
+                if (ss.hideScores || !ev.hasScore) text(R.string.iptv_calendar_score_live) else text(R.string.iptv_calendar_score_live_with, sides.joinToString("–") { it.score.orEmpty() }) + (com.nuvio.tv.livetv.sports.displayStatus(context.withAppLocale(), ev, ss.hideScores)?.let { " · $it" } ?: "")
             else -> null
         }
         val end = com.nuvio.tv.livetv.sports.endEstimate(ev)

@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.data
 
+import kotlinx.coroutines.withContext
+import com.nuvio.tv.livetv.data.LiveTvRepository.EpgTarget
+import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.DEFAULT_UA
 import android.content.Context
 import android.util.Log
@@ -214,7 +217,7 @@ internal suspend fun LiveTvRepository.refreshBody(
         val stale = !file.exists() ||
             now - file.lastModified() > settings.epgRefreshHours.coerceAtLeast(1) * HOUR
         // A playlist saved again (its login, user agent…): its own guide is downloaded again too.
-        val forcedHere = target.sourceId in forceIds || target.playlistId in forceIds
+        val forcedHere = target.sourceId in forceIds || target.playlistId in forceIds || target.alsoFor.any { it in forceIds }
         if (forceEpg || stale || forcedHere || guideHoles || (target.sourceId == null && changed && !file.exists())) {
             setStatus(loading = true, message = statusText(R.string.iptv_repository_status_downloading_guide, target.name))
             LIVE_REPORT.add("Downloading guide \"${target.name}\" (user agent: ${target.userAgent.ifBlank { "app default" }})")
@@ -258,6 +261,31 @@ internal suspend fun LiveTvRepository.refreshBody(
 
     LIVE_REPORT.add("Guide update: guide downloads took ${System.currentTimeMillis() - guidesT0} ms")
 }
+/** What a guide's stored listings depend on besides the file itself: the hours kept. */
+internal fun guideWindowStamp(settings: LiveTvSettings): String = "|${settings.epgPastHours}|${settings.epgFutureDays}"
+
+/**
+ * A guide file that had more days than were kept when it was read, a while ago: reading it
+ * again brings the later days in, even though the file itself hasn't changed.
+ */
+internal fun laterDaysDue(state: EpgDatabase.SourceState, futureMs: Long, now: Long): Boolean =
+    now - state.made > LiveTvRepository.REUSE_MAX_AGE_MS && (state.meta.values.maxOfOrNull { it.lastStop } ?: 0L) >= state.made + futureMs - LiveTvRepository.HOUR
+
+private suspend fun LiveTvRepository.laterDaysDue(settings: LiveTvSettings, targets: List<EpgTarget>): Boolean = withContext(Dispatchers.IO) {
+    val futureMs = settings.epgFutureDays.coerceAtLeast(1) * 24 * LiveTvRepository.HOUR
+    val now = System.currentTimeMillis()
+    if (now - laterDaysTriedAt < LiveTvRepository.LATER_DAYS_RETRY_MS) return@withContext false
+    val due = targets.any { t ->
+        // Only the file the stored listings came from: a newer copy that was refused (broken, or
+        // nearly empty) would be refused again, after reading all of it.
+        epgFile(t.fileId).exists() && runCatching { guideDb.sourceState(t.fileId) }.getOrNull()?.let {
+            laterDaysDue(it, futureMs, now) && it.stamp == targetStamp(t) + guideWindowStamp(settings)
+        } == true
+    }
+    if (due) laterDaysTriedAt = now
+    due
+}
+
 internal suspend fun LiveTvRepository.finishGuideRefresh(forceMatch: Boolean, forceRead: Boolean, automatic: Boolean) {
     val settings = prefs.currentSettings()
     val targets = collectEpgTargets()
@@ -265,7 +293,7 @@ internal suspend fun LiveTvRepository.finishGuideRefresh(forceMatch: Boolean, fo
     // repair still reads every file, even if the downloaded XML was unchanged.
     val stored = runCatching { guideDb.fingerprint() }.getOrNull()
     if (forceMatch || guideHoles || stored != guideFingerprint(settings, targets) ||
-        (_programs.value.isEmpty() && (!guideInDb || storedGuideEmpty))) {
+        (_programs.value.isEmpty() && (!guideInDb || storedGuideEmpty)) || laterDaysDue(settings, targets)) {
         // Always rematch manual updates, so a new channel, override or time window can
         // invalidate a stored source. Preserve recovery from missing or rejected data.
         val reread = forceRead || (forceMatch &&

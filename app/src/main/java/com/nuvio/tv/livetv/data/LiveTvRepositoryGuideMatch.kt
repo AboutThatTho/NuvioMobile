@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.data
 
+import com.nuvio.tv.livetv.data.LiveTvRepository.Companion.quickNameMatchAllowed
 import android.util.Log
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.ChannelPlacement
@@ -47,6 +48,7 @@ internal suspend fun LiveTvRepository.guideFingerprint(settings: LiveTvSettings,
     sb.append('|').append(overrides.hashCode())
     sb.append('|').append(guideChannelSignature(_channels.value))
     guideUsersStamp()?.let { sb.append("|gu=").append(it) }
+    sharedShiftStamp()?.let { sb.append("|gs=").append(it) }
     nameMatchOff().takeIf { it.isNotEmpty() }?.let { sb.append("|nm=").append(it.sorted().joinToString(",")) }
     return sb.toString()
 }
@@ -58,6 +60,10 @@ internal fun LiveTvRepository.targetStamp(t: EpgTarget): String {
     val f = epgFile(t.fileId)
     return t.fileId + ":" + f.length() + ":" + contentStamp(f) + (if (t.shiftMs != 0L) ":s=${t.shiftMs / 60_000L}" else "")
 }
+/** The time shift in a stamp made by [targetStamp] (with the hours kept after it). */
+internal fun stampShiftMs(stamp: String): Long =
+    Regex(""":s=(-?\d+)(?:\||$)""").find(stamp)?.groupValues?.get(1)?.toLongOrNull()?.times(60_000L) ?: 0L
+
 /** The channels' tvg-shifts as the fingerprint sees them (null when no channel has one: older stamps stay valid). */
 internal fun LiveTvRepository.tvgShiftStamp(): String? {
     var h = 0L
@@ -84,7 +90,7 @@ internal suspend fun LiveTvRepository.guideParts(settings: LiveTvSettings, targe
     return JSONObject()
         .put("fp", fingerprint)
         .put("base", "$GUIDE_CACHE_VERSION|${settings.epgPastHours}|${settings.epgFutureDays}|${overrides.hashCode()}" +
-            (tvgShiftStamp()?.let { "|tvg=$it" } ?: ""))
+            (tvgShiftStamp()?.let { "|tvg=$it" } ?: "") + (sharedShiftStamp()?.let { "|gs=$it" } ?: ""))
         .put("targets", org.json.JSONArray(targets.map { targetStamp(it) }))
         .put("playlists", playlists)
         .toString()
@@ -143,14 +149,14 @@ internal suspend fun LiveTvRepository.dropRemovedPlaylistsFromGuide(settings: Li
     val skipped = (loadSkipped() ?: emptySet()).filterTo(HashSet()) { it in keys }
     if (keys.any { it in skipped && it !in nowHidden }) return@withContext false // shown again: needs listings
     val newlyHidden = nowHidden - skipped
-    // Remaining channels hand-assigned to a guide that went away have no listings any more.
+    // The same for one hand-assigned to it: it goes back to an automatic match.
     val overrides = prefs.userState.first().epgOverrides
-    val lostPinned = overrides.filter { (key, a) -> key in keys && a.sourceId in removedTargets }.keys
+    if (overrides.any { (key, a) -> ChannelPlacement.baseKeyOf(key) in keys && a.sourceId in removedTargets }) return@withContext false
 
-    runCatching { guideDb.dropPlaylists(removedPlaylists, newlyHidden + lostPinned, fingerprint, partsText, removedTargets) }
+    runCatching { guideDb.dropPlaylists(removedPlaylists, newlyHidden, fingerprint, partsText, removedTargets) }
         .onFailure { Log.w(TAG, "Couldn't take turned-off playlists out of the guide", it); return@withContext false }
     saveSkipped(skipped + newlyHidden)
-    val logos = _epgLogos.value.filterKeys { it in keys && it !in lostPinned }
+    val logos = _epgLogos.value.filterKeys { it in keys }
     if (logos.size != _epgLogos.value.size) { _epgLogos.value = logos; saveEpgLogos(logos) }
     if (_epgSources.value.isNotEmpty()) _epgSources.value = _epgSources.value.filter { it.sourceId !in removedTargets }
     LIVE_REPORT.add("Guide: ${removedPlaylists.size} playlist(s) taken out without re-reading the guides")
@@ -158,6 +164,12 @@ internal suspend fun LiveTvRepository.dropRemovedPlaylistsFromGuide(settings: Li
     // The guide now matches its fingerprint: load it the usual way.
     loadGuideFromDb(settings, targets, preReadGuide())
 }
+internal fun LiveTvRepository.sharedShift(guideId: String, playlistId: String): Long = sharedGuideShifts[guideId]?.get(playlistId) ?: 0L
+
+/** [sharedGuideShifts] as the fingerprint sees them (null when there are none: older stamps stay valid). */
+internal fun LiveTvRepository.sharedShiftStamp(): String? = sharedGuideShifts.takeIf { it.isNotEmpty() }?.toSortedMap()?.entries
+    ?.joinToString(";") { (id, m) -> id + "=" + m.toSortedMap().entries.joinToString(",") { "${it.key}:${it.value}" } }?.hashCode()?.toString()
+
 /**
  * How far a channel's stored listings were moved: the time shift of the guide it's matched to
  * (or given in Assign EPG; its playlist's own guide when it has none) plus the playlist's
@@ -166,10 +178,10 @@ internal suspend fun LiveTvRepository.dropRemovedPlaylistsFromGuide(settings: Li
 fun LiveTvRepository.guideShiftMs(channel: LiveChannel, overrides: Map<String, EpgAssignment>): Long {
     // A guide picked for this spot alone wins; otherwise the original's guide (picked or automatic).
     val base = ChannelPlacement.baseKeyOf(channel.key)
-    val picked = overrides[channel.key] ?: overrides[base]
-    val a = picked?.takeUnless { it.isNone } ?: _autoMatches.value[base]
+    val picked = (overrides[channel.key] ?: overrides[base])?.takeIf { it.isNone || it.sourceId in targetShifts }
+    val a = picked?.takeUnless { it.isNone } ?: _autoMatches.value[channel.key] ?: _autoMatches.value[base]
     val source = a?.let { targetShifts[it.sourceId] } ?: playlistGuideShifts[channel.sourceId] ?: 0L
-    return source + channel.tvgShiftMinutes * 60_000L
+    return source + (a?.let { sharedShift(it.sourceId, channel.sourceId) } ?: 0L) + channel.tvgShiftMinutes * 60_000L
 }
 /** Named EPG sources first (they win on conflicts), then EPG URLs embedded in playlists. */
 internal suspend fun LiveTvRepository.collectEpgTargets(): List<EpgTarget> {
@@ -221,6 +233,9 @@ internal suspend fun LiveTvRepository.collectEpgTargets(): List<EpgTarget> {
             val existing = targets.firstOrNull { !it.url.startsWith("stalker:") && !it.url.startsWith("addon:") && it.url.isNotBlank() && guideKey(it.url) == guideKey(link) }
             val url = existing?.url ?: link
             ownersByUrl.getOrPut(url) { HashSet() } += pl.id
+            if (existing != null && existing.playlistId != pl.id) {
+                targets[targets.indexOf(existing)] = existing.copy(alsoFor = existing.alsoFor + pl.id)
+            }
             if (existing == null) {
                 targets += EpgTarget(
                     "auto_" + sha1(url), null, "${pl.name} (built-in)", url, pl.effectiveUserAgent,
@@ -248,7 +263,12 @@ internal suspend fun LiveTvRepository.collectEpgTargets(): List<EpgTarget> {
     val everyone = live.mapTo(HashSet()) { it.id }
     guideUsers = users.filter { (id, set) -> set != everyone && targets.any { it.fileId == id } }
     targetShifts = targets.associate { it.fileId to it.shiftMs }
+    targetsCollected = true
     playlistGuideShifts = allPlaylists.associate { it.id to it.guideShiftMinutes * 60_000L }
+    // Not for a guide added on its own: that one has a time shift of its own.
+    sharedGuideShifts = targets.filter { it.sourceId == null && it.alsoFor.isNotEmpty() }.associate { t ->
+        t.fileId to t.alsoFor.associateWith { (playlistGuideShifts[it] ?: 0L) - t.shiftMs }.filterValues { it != 0L }
+    }.filterValues { it.isNotEmpty() }
     return targets
 }
 /**
@@ -288,7 +308,7 @@ internal fun LiveTvRepository.guideUsersStamp(): String? {
 fun LiveTvRepository.applyEpgChanges(changes: Map<String, EpgAssignment?>) {
     if (changes.isEmpty()) return
     scope.launch {
-        mutex.withLock {
+        withManualLock {
             val quick = runCatching { applyEpgChangesQuick(changes) }
                 .onFailure { Log.w(TAG, "Quick EPG change failed; full re-match", it) }
                 .getOrDefault(false)
@@ -307,16 +327,20 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
     val now = System.currentTimeMillis()
     val windowStart = now - settings.epgPastHours.coerceAtLeast(1) * HOUR
     val windowEnd = now + settings.epgFutureDays.coerceAtLeast(1) * 24 * HOUR
-    val assigned = changes.filterValues { it != null && !it.isNone }.mapValues { it.value!! }
+    val assigned = changes.filterValues { it != null && !it.isNone && !it.isAutomatic }.mapValues { it.value!! }
 
     // Back to automatic: possible matches, from the guides' channel lists.
     data class Cand(val order: Int, val sourceId: String, val xmltvId: String, val idMatch: Boolean)
-    val autoBack = changes.filterValues { it == null }.keys
+    val autoBack = changes.filterValues { it == null || it.isAutomatic }.keys
     val cands = HashMap<String, MutableList<Cand>>()
     if (autoBack.isNotEmpty()) {
         val lists = sourceListsFromDb(targets)
         if (lists.isEmpty()) return@withContext false
-        val chans = _channels.value.filter { it.key in autoBack }
+        // A copied channel is matched like its original, under its own key.
+        val copies = changes.filterValues { it?.isAutomatic == true }.keys.groupBy { ChannelPlacement.baseKeyOf(it) }
+        val chans = _channels.value.filter { it.key in autoBack } +
+            (if (copies.isEmpty()) emptyList() else _channels.value.flatMap { c -> copies[c.key].orEmpty().map { c.copy(key = it) } })
+        val noNameMatch = nameMatchOff()
         targets.forEachIndexed { order, t ->
             val list = lists.firstOrNull { it.sourceId == t.fileId } ?: return@forEachIndexed
             chans.forEach { c ->
@@ -325,7 +349,8 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
                 val names = listOfNotNull(c.tvgName, c.name).map { normalize(it) }.filter { it.isNotEmpty() }.toSet()
                 list.channels.forEach { e ->
                     val idMatch = tvg != null && e.id.lowercase() == tvg
-                    val nameMatch = !idMatch && names.isNotEmpty() && (e.names + e.id).any { normalize(it) in names }
+                    val nameMatch = !idMatch && names.isNotEmpty() && quickNameMatchAllowed(c, e.id, noNameMatch) &&
+                        (e.names + e.id).any { normalize(it) in names }
                     if (idMatch || nameMatch) cands.getOrPut(c.key) { ArrayList() } += Cand(order, t.fileId, e.id, idMatch)
                 }
             }
@@ -344,7 +369,7 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
         if (!file.exists()) continue
         setStatus(loading = true, message = readingGuideMessage(target.name))
         val parsed = openMaybeGzip(file).use { input ->
-            XmltvParser.parse(input, windowStart, windowEnd) { wanted }
+            XmltvParser.parse(input, windowStart - target.shiftMs, windowEnd - target.shiftMs) { wanted }
         }
         programsBySource[sourceId] = if (target.shiftMs == 0L) parsed.programs
             else parsed.programs.mapValues { (_, l) -> l.shiftedBy(target.shiftMs) }
@@ -359,11 +384,12 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
     val newListings = HashMap<String, List<EpgProgram>>()
     val tvgShiftOf = _channels.value.filter { it.tvgShiftMinutes != 0 }
         .associate { it.key to it.tvgShiftMinutes * 60_000L }
-    fun tvgShiftFor(key: String): Long = tvgShiftOf[key] ?: tvgShiftOf[ChannelPlacement.baseKeyOf(key)] ?: 0L
+    fun shiftFor(key: String, guideId: String): Long =
+        (tvgShiftOf[key] ?: tvgShiftOf[ChannelPlacement.baseKeyOf(key)] ?: 0L) + sharedShift(guideId, key.substringBefore('|'))
     assigned.forEach { (key, a) ->
         val listings = cleanListings(programsBySource[a.sourceId]?.get(a.xmltvId).orEmpty())
-        newPrograms[key] = listings.shiftedBy(tvgShiftFor(key))
-        newLinks[key] = EpgDatabase.GuideLink(a.sourceId, a.xmltvId, tvgShiftFor(key))
+        newPrograms[key] = listings.shiftedBy(shiftFor(key, a.sourceId))
+        newLinks[key] = EpgDatabase.GuideLink(a.sourceId, a.xmltvId, shiftFor(key, a.sourceId))
         newListings[a.sourceId + "\u0000" + a.xmltvId] = listings
         iconsBySource[a.sourceId]?.get(a.xmltvId)?.let { newIcons[key] = it }
     }
@@ -380,8 +406,8 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
             if (score > bestScore) { bestScore = score; best = c to listings }
         }
         best?.let { (c, listings) ->
-            newPrograms[key] = listings.shiftedBy(tvgShiftOf[key] ?: 0L)
-            newLinks[key] = EpgDatabase.GuideLink(c.sourceId, c.xmltvId, tvgShiftOf[key] ?: 0L)
+            newPrograms[key] = listings.shiftedBy(shiftFor(key, c.sourceId))
+            newLinks[key] = EpgDatabase.GuideLink(c.sourceId, c.xmltvId, shiftFor(key, c.sourceId))
             newListings[c.sourceId + "\u0000" + c.xmltvId] = listings
             newAuto[key] = EpgAssignment(c.sourceId, c.xmltvId)
             iconsBySource[c.sourceId]?.get(c.xmltvId)?.let { newIcons[key] = it }
@@ -467,7 +493,7 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
 }
 fun LiveTvRepository.rematchEpg() {
     scope.launch {
-        mutex.withLock {
+        withManualLock {
             setStatus(loading = true, message = statusText(R.string.iptv_repository_status_updating_guide))
             buildPrograms(prefs.currentSettings(), collectEpgTargets())
             _status.value = LiveTvStatus(loading = false, loadedOnce = true)

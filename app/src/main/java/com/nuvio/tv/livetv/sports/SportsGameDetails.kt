@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.sports
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -379,9 +381,13 @@ internal fun PlayRow(p: ScoringPlay, sport: Sport, sides: List<Side> = emptyList
 internal fun rememberScoringPlays(ev: SportsEvent, hideScores: Boolean, viewModel: SportsViewModel): List<ScoringPlay> {
     var plays by remember(ev.id) { mutableStateOf<List<ScoringPlay>>(emptyList()) }
     val latest = androidx.compose.runtime.rememberUpdatedState(ev)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(ev.id, ev.state, ev.away?.score, ev.home?.score, hideScores) {
         if (hideScores) return@LaunchedEffect
         while (true) {
+            // Not while the app is in the background: scores aren't read there, so the game
+            // would stay "live" and this would go on asking for as long as the app is kept.
+            lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.STARTED) }
             val e = latest.value
             if (e.state != GameState.PRE) plays = viewModel.plays(e)
             if (e.state != GameState.LIVE) break

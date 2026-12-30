@@ -81,6 +81,13 @@ class CalendarRepository @Inject constructor(
         .distinctUntilChanged()
         .stateIn(scope, SharingStarted.Eagerly, emptyList())
 
+    private val liveUser = prefs.userState
+        .stateIn(scope, SharingStarted.Eagerly, com.nuvio.tv.livetv.model.LiveUserState())
+
+    /** The channels the Calendar may offer and play: none hidden on this profile, or locked. */
+    internal fun offeredChannels(): List<com.nuvio.tv.livetv.model.LiveChannel> =
+        com.nuvio.tv.livetv.ui.liveTvChannelVisibility(liveRepo.channels.value, liveUser.value, settings.value).visible
+
     internal val _state = MutableStateFlow(CalendarState())
     val state: StateFlow<CalendarState> = _state.asStateFlow()
 
@@ -203,7 +210,7 @@ class CalendarRepository @Inject constructor(
     }
 
     /** Recordings made (a finished one gets ▶ on the Calendar). */
-    val recordings: StateFlow<List<com.nuvio.tv.livetv.record.LiveTvRecording>> get() = recorder.recordings
+    val recordings: StateFlow<List<com.nuvio.tv.livetv.record.LiveTvRecording>> get() = recorder.openRecordings
 
     internal val planLock = Mutex()
 
@@ -215,6 +222,21 @@ class CalendarRepository @Inject constructor(
     internal val infoMemo = HashMap<String, Pair<Long, CalendarShowInfo?>>()
 
     companion object {
+        // Made once: these run for every guide listing the Calendar looks through (thousands a show).
+        private val IMDB_ID = Regex("tt\\d+")
+        private val YEAR = Regex("(19|20)\\d{2}")
+        private val YEAR_AT_END = Regex("\\s*\\((19|20)\\d{2}\\)\\s*$")
+        private val EPISODE_CODE_ON = Regex("(?i)\\bS\\d{1,2}\\s*[ .-]?\\s*E\\d{1,3}\\b.*$")
+        private val EPISODE_X_ON = Regex("(?i)\\b\\d{1,2}x\\d{1,3}\\b.*$")
+        private val BRACKETED_EXTRA = Regex("\\s*[(\\[]((19|20)\\d{2}|new|hd|fhd|uhd|4k|live|premiere|finale|us|uk|ca|au|nz|ie)[)\\]]", RegexOption.IGNORE_CASE)
+        private val LEADING_EXTRA = Regex("(?i)^(new|premiere|season premiere|series premiere|new episode)\\s*[:\\-|]\\s*")
+        private val TRAILING_EXTRA = Regex("(?i)\\s*[-|]\\s*(new|hd|premiere|new episode|season finale|series finale)\\s*$")
+        private val EP_SEASON_EPISODE = Regex("(?i)S(\\d{1,3})\\s*[ .-]?\\s*E(\\d{1,4})")
+        private val EP_DOTTED = Regex("^\\s*(\\d{1,3})\\s*\\.\\s*(\\d{1,4})")
+        private val EP_X = Regex("\\b(\\d{1,2})x(\\d{1,3})\\b")
+        internal val EP_KEY = Regex("s(\\d+)e(\\d+)")
+        private val BRACKETS_AT_END = Regex("\\s*\\([^)]*\\)\\s*$")
+        internal val HD_WORD = Regex("(?i)\\b(fhd|hd|1080|4k|uhd)\\b")
         internal const val MAX_SHOWS = 400
         internal const val MAX_MOVIES = 200
 
@@ -229,12 +251,12 @@ class CalendarRepository @Inject constructor(
         /** A "name" that is really an id ("tmdb:259909", "tt1234567") or blank: not something to show. */
         fun idLike(name: String?, id: String? = null): Boolean {
             val n = name?.trim().orEmpty()
-            return n.isEmpty() || n == id || n.startsWith("tmdb:") || n.startsWith("tvmaze:") || Regex("tt\\d+").matches(n)
+            return n.isEmpty() || n == id || n.startsWith("tmdb:") || n.startsWith("tvmaze:") || IMDB_ID.matches(n)
         }
 
         fun tmdbOf(id: String): Int? = if (id.startsWith("tmdb:")) id.removePrefix("tmdb:").substringBefore(':').toIntOrNull() else null
 
-        fun yearOf(s: String?): Int? = s?.let { Regex("(19|20)\\d{2}").find(it)?.value?.toIntOrNull() }
+        fun yearOf(s: String?): Int? = s?.let { YEAR.find(it)?.value?.toIntOrNull() }
 
         fun compare(a: Pair<Int, Int>, b: Pair<Int, Int>): Int = if (a.first != b.first) a.first.compareTo(b.first) else a.second.compareTo(b.second)
 
@@ -249,42 +271,44 @@ class CalendarRepository @Inject constructor(
         /** A show's name as the guide would have it ("American Horror Story: Delicate" -> "americanhorrorstory"). */
         fun guideName(title: String): String {
             val clean = com.nuvio.tv.livetv.ui.titleMarks(title).title
-            return LiveTvRepository.normalize(clean.substringBefore(": ").replace(Regex("\\s*\\((19|20)\\d{2}\\)\\s*$"), ""))
+            return LiveTvRepository.normalize(clean.substringBefore(": ").replace(YEAR_AT_END, ""))
         }
 
         /**
          * The guide's title is this show: the same name once the extras guides add are taken off
          * (episode numbers, years, "New", "HD", "Premiere", a subtitle after ": " or " - ").
          */
-        fun sameShow(guideTitle: String, showTitle: String): Boolean {
-            fun clean(t: String): String {
-                var x = com.nuvio.tv.livetv.ui.titleMarks(t).title
-                x = x.replace(Regex("(?i)\\bS\\d{1,2}\\s*[ .-]?\\s*E\\d{1,3}\\b.*$"), "")
-                    .replace(Regex("(?i)\\b\\d{1,2}x\\d{1,3}\\b.*$"), "")
-                    .replace(Regex("\\s*[(\\[]((19|20)\\d{2}|new|hd|fhd|uhd|4k|live|premiere|finale|us|uk|ca|au|nz|ie)[)\\]]", RegexOption.IGNORE_CASE), "")
-                    .replace(Regex("(?i)^(new|premiere|season premiere|series premiere|new episode)\\s*[:\\-|]\\s*"), "")
-                    .replace(Regex("(?i)\\s*[-|]\\s*(new|hd|premiere|new episode|season finale|series finale)\\s*$"), "")
-                x = x.substringBefore(": ").substringBefore(" - ").substringBefore(" | ")
-                return LiveTvRepository.normalize(x).removePrefix("the")
-            }
-            val want = clean(showTitle)
-            if (want.length < 2) return false
-            return clean(guideTitle) == want
+        fun sameShow(guideTitle: String, showTitle: String): Boolean = sameShowName(guideTitle, showName(showTitle))
+
+        /** A title as [sameShow] compares it: worked out once for a show that is compared with many guide titles. */
+        internal fun showName(title: String): String {
+            var x = com.nuvio.tv.livetv.ui.titleMarks(title).title
+            x = x.replace(EPISODE_CODE_ON, "")
+                .replace(EPISODE_X_ON, "")
+                .replace(BRACKETED_EXTRA, "")
+                .replace(LEADING_EXTRA, "")
+                .replace(TRAILING_EXTRA, "")
+            x = x.substringBefore(": ").substringBefore(" - ").substringBefore(" | ")
+            return LiveTvRepository.normalize(x).removePrefix("the")
         }
+
+        /** [sameShow] for a show whose [showName] is already worked out. */
+        internal fun sameShowName(guideTitle: String, name: String): Boolean =
+            name.length >= 2 && showName(guideTitle) == name
 
         /** "S28E05", "28.4.", "28x5" in the guide's episode field: "s28e5" (or "x:<words>" for a title). */
         fun epKey(episode: String?): String? {
             val e = episode?.trim().orEmpty()
             if (e.isEmpty()) return null
-            Regex("(?i)S(\\d{1,3})\\s*[ .-]?\\s*E(\\d{1,4})").find(e)?.let { return "s${it.groupValues[1].toInt()}e${it.groupValues[2].toInt()}" }
-            Regex("^\\s*(\\d{1,3})\\s*\\.\\s*(\\d{1,4})").find(e)?.let { return "s${it.groupValues[1].toInt() + 1}e${it.groupValues[2].toInt() + 1}" }
-            Regex("\\b(\\d{1,2})x(\\d{1,3})\\b").find(e)?.let { return "s${it.groupValues[1].toInt()}e${it.groupValues[2].toInt()}" }
+            EP_SEASON_EPISODE.find(e)?.let { return "s${it.groupValues[1].toInt()}e${it.groupValues[2].toInt()}" }
+            EP_DOTTED.find(e)?.let { return "s${it.groupValues[1].toInt() + 1}e${it.groupValues[2].toInt() + 1}" }
+            EP_X.find(e)?.let { return "s${it.groupValues[1].toInt()}e${it.groupValues[2].toInt()}" }
             val words = LiveTvRepository.normalize(e)
             return if (words.isEmpty()) null else "x:$words"
         }
 
         /** The words to look for in the guide (the name before any subtitle). */
-        fun searchWord(title: String): String = title.substringBefore(": ").replace(Regex("\\s*\\([^)]*\\)\\s*$"), "").trim()
+        fun searchWord(title: String): String = title.substringBefore(": ").replace(BRACKETS_AT_END, "").trim()
 
         @Suppress("unused")
         /**

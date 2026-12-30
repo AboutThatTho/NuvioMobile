@@ -72,7 +72,12 @@ fun LiveTvViewModel.parentalEnabled(): Boolean = com.nuvio.tv.livetv.parental.Pa
 fun LiveTvViewModel.unlockGroup(group: ChannelGroup, pin: String): Boolean =
     com.nuvio.tv.livetv.parental.ParentalControls.unlock(group.id, pin, settings.value)
 fun LiveTvViewModel.isGroupLockSet(groupId: String) = groupId in userState.value.lockedGroups
-fun LiveTvViewModel.setGroupLocked(groupId: String, locked: Boolean) = viewModelScope.launch { prefs.setGroupLocked(groupId, locked) }
+fun LiveTvViewModel.setGroupLocked(groupId: String, locked: Boolean) = viewModelScope.launch {
+    prefs.setGroupLocked(groupId, locked)
+    // The channel on screen stops when its group becomes locked.
+    val playing = playback.playingChannel
+    if (locked && playing != null && lockStopsPlaying(playing, groupId, settings.value)) playback.stop()
+}
 fun LiveTvViewModel.isGroupFavorite(groupId: String) = groupId in userState.value.favoriteGroups
 /** Stars a group so it's listed first (or takes the star off). */
 fun LiveTvViewModel.setGroupFavorite(groupId: String, favorite: Boolean) = viewModelScope.launch { prefs.setGroupFavorite(groupId, favorite) }

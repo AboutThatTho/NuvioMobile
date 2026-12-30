@@ -909,6 +909,8 @@ fun LiveTvPlayerScreen(
             toast = playerText(R.string.iptv_pl_recent_cleared)
         }
         else -> rowChannels.getOrNull(rf - 1)?.let { ch ->
+            // The release of this OK mustn't open the bar again.
+            swallowOkUp = true
             closeFull()
             // Already watching it: just close the bar.
             if (ch.key != playback.channelKey) {
@@ -982,6 +984,12 @@ fun LiveTvPlayerScreen(
                     if (e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount == 0) {
                         closeFull(); bannerVisible = false; onStop()
                     }
+                    return@onPreviewKeyEvent true
+                }
+                // ---- the remote's Play/Pause button: wherever the highlight is (the Channel Row and its
+                // list buttons take every other key), once per press however long it's held.
+                if (e.key == Key.MediaPlayPause || e.key == Key.MediaPlay || e.key == Key.MediaPause) {
+                    if (e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount == 0) viewModel.playback.togglePause()
                     return@onPreviewKeyEvent true
                 }
                 if (mediaCode == AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD || mediaCode == AndroidKeyEvent.KEYCODE_MEDIA_REWIND ||
@@ -1282,9 +1290,6 @@ fun LiveTvPlayerScreen(
                     }
                     e.key == Key.Info -> { showBanner(); true }
                     e.key == Key.Menu -> { openGear(); true }
-                    e.key == Key.MediaPlayPause || e.key == Key.MediaPlay || e.key == Key.MediaPause -> {
-                        viewModel.playback.togglePause(); true
-                    }
                     code == AndroidKeyEvent.KEYCODE_LAST_CHANNEL -> {
                         viewModel.previousChannel().let { if (it != null) viewModel.preview(it) else toast = playerText(R.string.iptv_pl_no_previous) }
                         true
@@ -1360,7 +1365,12 @@ fun LiveTvPlayerScreen(
         // and not while the gear panel or another dialog is open over it).
         // Follows "Info Bar Stays For".
         LaunchedEffect(bannerToken, panelFull, pausedNow, dialog, settings.infoBannerSeconds) {
-            if (panelFull && !pausedNow && dialog == PlayerDialog.NONE) { delay(settings.infoBannerSeconds.coerceAtLeast(2) * 1000L); closeFull(); bannerVisible = false }
+            if (panelFull && !pausedNow && dialog == PlayerDialog.NONE) {
+                delay(settings.infoBannerSeconds.coerceAtLeast(2) * 1000L)
+                // A place marked on the seek line but never confirmed with OK goes with the bar.
+                if (controlFocus == PanelControl.TIMELINE) scrubTargetMs = null
+                closeFull(); bannerVisible = false
+            }
         }
         // The always-on corner clock, out of the way while the panel, channel list or a menu is
         // up (the panel shows the time itself).
@@ -2120,36 +2130,13 @@ fun LiveTvPlayerScreen(
         PlayerDialog.SOURCES -> {
             val ch = current
             val close = { dialog = PlayerDialog.NONE; scope.launch { delay(60); runCatching { rootFocus.requestFocus() } }; Unit }
-            BackHandler(onBack = close)
-            // Fork: the bar's Sources button opens this on OK going down; letting go of OK (or holding it) mustn't
-            // also pick the first source, which gets the highlight.
-            Box(Modifier.fillMaxSize().swallowPressFromBefore()) {
-                com.nuvio.tv.ui.screens.player.StreamSourcesSidePanel(
-                    uiState = sourcesUi,
-                    currentFilename = null,
-                    streamsFocusRequester = sourcesFocus,
-                    onClose = close,
-                    onReload = { ch?.let { openSources(it) } },
-                    onAddonFilterSelected = { f -> sourcesUi = sourcesState(sourcesUi.sourceAllStreams, f, loading = false, error = sourcesUi.sourceStreamsError) },
-                    onStreamSelected = { stream ->
-                        close()
-                        if (ch != null) {
-                            toast = playerText(R.string.iptv_pl_switching_source)
-                            scope.launch {
-                                try {
-                                    val playable = com.nuvio.tv.livetv.lists.ListChannels.resolveSource(ch, stream)
-                                    viewModel.playback.playListSource(ch, playable)
-                                } catch (cancel: kotlinx.coroutines.CancellationException) {
-                                    throw cancel
-                                } catch (error: Exception) {
-                                    toast = plainError(context, error, playerText(R.string.iptv_pl_source_failed))
-                                }
-                            }
-                        }
-                    },
-                    modifier = Modifier.align(Alignment.CenterEnd)
-                )
-            }
+            PlayerSourcesPanel(
+                channel = ch, state = sourcesUi, focus = sourcesFocus, playback = viewModel.playback, scope = scope,
+                onClose = close,
+                onReload = { ch?.let { openSources(it) } },
+                onFilter = { f -> sourcesUi = sourcesState(sourcesUi.sourceAllStreams, f, loading = false, error = sourcesUi.sourceStreamsError) },
+                onMessage = { toast = it },
+            )
         }
         PlayerDialog.SLEEP -> SleepTimerDialog(
             onPick = { minutes ->
@@ -2222,7 +2209,8 @@ fun LiveTvPlayerScreen(
                 closeAll()
                 if (ch.key != playback.channelKey) {
                     if (fromBar) closeFull()
-                    viewModel.preview(ch)
+                    // As OK on the same row does: still this station's backup, not a channel change.
+                    playBackup(ch)
                     showBanner()
                 }
             },

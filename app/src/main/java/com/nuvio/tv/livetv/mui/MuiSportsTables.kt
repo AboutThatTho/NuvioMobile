@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
@@ -70,7 +71,8 @@ internal fun MuiTables(
     onTeam: (String, com.nuvio.tv.livetv.sports.StandingsRow, com.nuvio.tv.livetv.sports.Standings) -> Unit = { _, _, _ -> },
     onSelect: (String) -> Unit,
 ) {
-    val leagues = remember(follows) {
+    val extraVersion by vm.extraVersion.collectAsStateWithLifecycle()
+    val leagues = remember(follows, extraVersion) {
         vm.repo.tableLeagues(follows).ifEmpty { vm.repo.activeLeagues().filter { vm.repo.mayHaveTable(it) }.take(30) }
     }
     val current = selected?.takeIf { id -> leagues.any { it.id == id } } ?: leagues.firstOrNull()?.id

@@ -45,6 +45,7 @@ internal fun LiveTvPlaybackController.playAddon(
             // Every link tried once: ask the add-on again (links from some add-ons expire).
             if (reconnectAttempt > 0 && reconnectAttempt % 3 == 0) com.nuvio.tv.livetv.data.AddonChannels.forget(channel)
             val link = com.nuvio.tv.livetv.data.AddonChannels.pick(channel, reconnectAttempt)
+            awaitForeground()
             if (generation != stalkerGeneration) return@launch
             playResolved(channel.copy(url = link.url, headers = link.headers), fallback = fallback, fallbacks = fallbacks,
                 previousChannelKey = previousChannelKey, reconnectAttempt = reconnectAttempt,
@@ -84,7 +85,9 @@ internal fun LiveTvPlaybackController.playResolved(
         hlsFallback?.takeIf {
             it.matches(channel.key, originalUrl) && currentUrl == it.source.url && _state.value.error == null &&
                 _player?.playbackState?.let { state -> state == Player.STATE_READY || state == Player.STATE_BUFFERING } == true
-        } ?: LiveStreamFormats.HlsFallback(channel.key, originalUrl, useRemembered = overrideUrl == null)
+        } ?: LiveStreamFormats.HlsFallback(channel.key, originalUrl, useRemembered = overrideUrl == null,
+            // A portal or add-on names the format itself, or hands out a new link each time.
+            playlist = channel.sourceId.takeIf { stalkerMediaPolicy == null && activeAddonChannel == null })
     } else null
     val requestedUrl = nextHlsFallback?.source?.url ?: originalUrl
     // Fullscreen can claim the active preview without replacing its decoder or its upstream response.
@@ -93,10 +96,15 @@ internal fun LiveTvPlaybackController.playResolved(
         _player?.playbackState?.let { it != Player.STATE_IDLE && it != Player.STATE_ENDED } == true
     ) return
     val sameSource = currentChannel?.key == channel.key && currentUrl == requestedUrl
+    // A ".ts" link that played as HLS before. Known before the fast TS start and the rewind
+    // buffer are chosen: neither can read HLS from such a link.
+    val knownTsMime = nextHlsFallback?.takeIf {
+        !sameSource && stalkerMediaPolicy == null && LiveStreamFormats.isTsLink(requestedUrl)
+    }?.rememberedMime()
     val nextMime = when {
         nextHlsFallback?.source?.forceTs == true -> MimeTypes.VIDEO_MP2T
         sameSource -> forcedMime ?: stalkerMimeType
-        else -> stalkerMimeType
+        else -> stalkerMimeType ?: knownTsMime
     }
     val fastTs = com.nuvio.tv.BuildConfig.FAST_TS_REWIND && !sourceLater &&
         catchupTitle == null && fastTsCandidate(channel, requestedUrl, nextMime)
@@ -174,7 +182,8 @@ internal fun LiveTvPlaybackController.playResolved(
     hlsFallback = nextHlsFallback
     val url = requestedUrl
     if (previousChannelKey != channel.key || currentUrl != url) {
-        forcedMime = stalkerMimeType
+        forcedMime = stalkerMimeType ?: knownTsMime
+        if (knownTsMime != null) com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${channel.name}: reading it as HLS, as before")
         formatGuess = 0
         // A new stream (catch-up, another link): ask for the saved audio language again.
         audioPrefPending = true
@@ -231,7 +240,9 @@ internal fun LiveTvPlaybackController.playResolved(
     if (catchupTitle == null) markStarting(channel.key)
     if (bufferFailedKey != null && bufferFailedKey != channel.key) bufferFailedKey = null
     // Rewind anytime (full screen): play through the rolling buffer instead.
-    val buffer = shouldBuffer(channel, catchupTitle, fastTs, startFullscreen)
+    // The buffer records a ".ts" link as TS, so one that answers as HLS plays directly.
+    val buffer = shouldBuffer(channel, catchupTitle, fastTs, startFullscreen) &&
+        !(forcedMime == MimeTypes.APPLICATION_M3U8 && LiveStreamFormats.isTsLink(url))
     tuneReport.clear()
     tuneMediaId = if (fastTs) tuneReport.start(if (buffer) "shared" else "direct") else null
     if (buffer) {
@@ -248,6 +259,12 @@ internal fun LiveTvPlaybackController.playResolved(
     // file first could fail on a recording joined into one file (its pieces aren't there).
     if (sourceLater) return
     archiveStartPending = catchupTitle != null
+    // A link with no ending that played as HLS before is read that way at once. Only when
+    // opened directly: the rewind buffer above makes its own choice.
+    if (forcedMime == null && stalkerMediaPolicy == null) {
+        forcedMime = nextHlsFallback?.rememberedMime()
+        if (forcedMime != null) com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Channel ${channel.name}: reading it as HLS, as before")
+    }
     openSource(p, buildMediaSource(url, channel.headers, isLive = catchupTitle == null))
     p.prepare()
     p.playWhenReady = true

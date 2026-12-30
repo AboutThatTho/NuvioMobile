@@ -132,7 +132,7 @@ class LauncherSettingsSyncTest {
         // Files on this device, history, and what is only remembered to save time
         "addon_manifest_cache", "bad_stream_links", "calendar_home", "cloud_library_playback_progress",
         "cloud_library_playback_sessions", "discover_ai_spend", "discover_rating_limit", "dismissed_signatures",
-        "external_playback_pending", "launcher_recent_apps", "live_tv_launcher_rows", "livetv_catchup_links", "livetv_crash_catcher",
+        "external_playback_pending", "launcher_recent_apps", "live_mpeg2_report", "live_tv_launcher_rows", "livetv_catchup_links", "livetv_crash_catcher",
         "livetv_network_folder_info", "livetv_once", "livetv_recording_about", "livetv_recording_art",
         "livetv_recording_episode_names", "livetv_recording_resume", "member_catalogs", "music_lyrics_choices", "mui_live_tv", "mui_on_demand",
         "nutube_bell", "nutube_channel_ids", "nutube_channel_pictures", "nutube_downloads", "nutube_last_account", "nuvio_dismissed_notifications", "nuvio_music_artist_pictures",
