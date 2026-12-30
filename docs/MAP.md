@@ -286,7 +286,7 @@ shared helpers: `docs/HELPERS.md`.
 - `FrameRateCache.kt`: sanitizeHeaders(), streamHeadersForAfrProbe(), extractorProbeHeaders(), hasFfmpegBlockingHeaders(), buildCacheKey(), getCachedFrameRate(), cacheFrameRate(), clearFrameRateCache()
 - `FrameRateContainers.kt`: isMp4Source(), parseContentRangeTotalLength(), patchMdatHeaderForCompactMp4(), hasFtypAtom(), hasEbmlHeader(), hasMoovAtom(), resolveMp4TailStartAfterMdat(), walkMp4BoxesForMdatEnd(), findNextBoxOffsetAfterMdat(), fetchHttpRangeToFile(), +1
 - `FrameRateDetect.kt`: snapToStandardRate(), averageSampleDurationUs(), snapProbeRateByFrameDuration(), isValidVideoFrameRate(), warmHttpOriginForAfrProbe(), detectFrameRateFromSource(), detectFrameRateFromFfmpeg(), detectFrameRateFromExtractor()
-- `FrameRateDisplay.kt`: matchesTargetRefresh(), pickBestForTarget(), refreshError(), refreshWeight(), recordOriginalMode(), refineFrameRateForDisplay(), chooseBestModeForFrameRate(), hasValidVideoSize(), normalizedSize(), resolutionCandidateGroups(), +5
+- `FrameRateDisplay.kt`: displayRateFor(), isFrameRateNotFieldRate(), matchesTargetRefresh(), pickBestForTarget(), refreshError(), refreshWeight(), recordOriginalMode(), refineFrameRateForDisplay(), chooseBestModeForFrameRate(), hasValidVideoSize(), +7
 - `FrameRateHls.kt`: HlsMediaSegment, HlsMediaPlaylist, isHlsSource(), withFallbackVideoSize(), decodeInlineHlsPlaylist(), percentDecodeDataUriPayload(), looksLikeHlsPlaylistText(), fileStartsWithHlsPlaylist(), readPlaylistTextIfPlaylist(), fetchHttpRangeBytes(), +27
 - `FrameRateHttpProbe.kt`: detectFrameRateWithOkHttpProbe(), probeMkvFromHeadAndSparseTracks()
 - `FrameRateLocal.kt`: allowMkvLocalTimestampSampling(), detectFrameRateFromLocalFile(), detectFrameRateWithFfmpegFromLocalFile(), detectFrameRateWithFfmpeg(), detectFrameRateWithExtractor(), shouldUseFfmpegProbe(), isLiveStreamUrl(), isMkvSource(), parseUriScheme(), parseUriHost(), +2
@@ -298,6 +298,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SourceWarmUp.kt`: SourceWarmUp
 - `StreamListFilter.kt`: StreamTagGroup, StreamTag, StreamListChoice, StreamListTally, StreamListFilter
 - `StreamThroughputStore.kt`: StreamThroughputStore
+- `VideoInterlace.kt`: VideoInterlace
 - `WatchQueue.kt`: QueuedTitle, WatchQueue
 - `WholeSeasonFiles.kt`: WholeSeasonFiles
 
@@ -1057,6 +1058,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/player
 
+- `AmlogicVc1Fallback.kt`: withAmlogicVc1Fallback()
 - `BluetoothAudioTrackBufferSizing.kt`: BluetoothAudioTrackBufferSizing
 - `ConnectionStats.kt`: ConnectionStats
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
@@ -1133,6 +1135,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSlots.kt`: SecondSubtitleRail, secondSubtitleRail(), SubtitleSlotsOverlay(), SecondStyleFocusKey, secondSubtitleStyleIndex(), secondSubtitleFocusRequesters(), SecondSubtitleChipColors, secondSubtitleColorLabel(), secondSubtitleCandidates(), secondSubtitleOptions()
 - `TvLinkPlayerHook.kt`: TvLinkPlayerHook()
 - `VideoZoomDialog.kt`: VideoZoomDialog()
+
+## tv/ui/screens/player/audiosync
+
+- `AudioSyncStatus.kt`: AudioSyncStatus
 
 ## tv/ui/screens/player/autosync
 
@@ -1553,12 +1559,14 @@ shared helpers: `docs/HELPERS.md`.
 - `PlainWebLinkTest.kt`: PlainWebLinkTest
 - `SoundSupportTest.kt`: SoundSupportTest
 - `StreamListFilterTest.kt`: StreamListFilterTest
+- `VideoInterlaceTest.kt`: VideoInterlaceTest
 - `WatchQueueTest.kt`: WatchQueueTest
 - `WholeSeasonFilesTest.kt`: WholeSeasonFilesTest
 
 ## app/src/test/java/com/nuvio/tv/core/player/dvmkv
 
 - `MatroskaDolbyAtmosDetectionTest.kt`: MatroskaDolbyAtmosDetectionTest
+- `MatroskaDtsDetectionTest.kt`: MatroskaDtsDetectionTest
 
 ## app/src/test/java/com/nuvio/tv/core/runtime
 
@@ -1953,6 +1961,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/collection
 
 - `CollectionItemPreviewTest.kt`: CollectionItemPreviewTest
+- `FolderAddonTrailerTest.kt`: FolderAddonTrailerTest
 - `FolderGridNextPageTest.kt`: FolderGridNextPageTest
 - `FolderNextPageFailedTest.kt`: FolderNextPageFailedTest
 
@@ -2019,6 +2028,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
+- `AmlogicVc1FallbackTest.kt`: AmlogicVc1FallbackTest
 - `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
 - `ConnectionStatsTest.kt`: ConnectionStatsTest
 - `DolbyAtmosDisplayAndMatchingTest.kt`: DolbyAtmosDisplayAndMatchingTest
@@ -3404,7 +3414,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TraktStatsService.kt`: TraktCachedStats, TraktStatsService, toStats()
 - `TraktSyncEngine.kt`: TraktSyncEngine
 - `TraktSyncModels.kt`: TraktSyncIds, TraktSyncActivities, TraktSyncMedia, TraktSyncMovie, TraktSyncEpisode, TraktSyncShow, TraktSyncPlaybackEpisode, TraktSyncPlayback, TraktRatingType, TraktSyncRating, +3
-- `TraktSyncRemote.kt`: TraktSyncRemote, TraktApiSyncRemote, parseTraktTimestamp(), toSyncIds()
+- `TraktSyncRemote.kt`: TraktSyncRemote, TraktActivityRateLimit, TraktApiSyncRemote, parseTraktTimestamp(), toSyncIds()
 - `TraktSyncRepository.kt`: TraktSyncRepository
 - `TraktSyncStorage.kt`: TraktSyncStorage, AndroidTraktSyncStorage
 
@@ -4373,7 +4383,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerPlaybackNetworking.kt`: PlayerPlaybackNetworking
 - `PlayerProgressFill.kt`: playerProgressFill()
 - `PlayerRuntimeController.kt`: PlayerRuntimeController, beginSwitchTraceSession(), logSwitchTrace()
-- `PlayerRuntimeControllerAfrPreflight.kt`: AFR_PREFLIGHT_OKHTTP_TIMEOUT_MS, AFR_PREFLIGHT_FFMPEG_TIMEOUT_MS, AFR_PREFLIGHT_FALLBACK_TIMEOUT_MS, AFR_PREFLIGHT_TOTAL_TIMEOUT_MS, AFR_PREFLIGHT_MIN_STAGE_MS, cancelAfrPreflight(), runAfrPreflightIfEnabled()
+- `PlayerRuntimeControllerAfrPreflight.kt`: AFR_PREFLIGHT_OKHTTP_TIMEOUT_MS, AFR_PREFLIGHT_FFMPEG_TIMEOUT_MS, AFR_PREFLIGHT_FALLBACK_TIMEOUT_MS, AFR_PREFLIGHT_TOTAL_TIMEOUT_MS, AFR_PREFLIGHT_MIN_STAGE_MS, cancelAfrPreflight(), runAfrPreflightIfEnabled(), matchFieldRateForInterlacedTrack()
 - `PlayerRuntimeControllerAudioDelayRoutes.kt`: BluetoothRoutePlaybackAction, decideBluetoothRoutePlaybackAction(), MpvBluetoothAudioPolicy, audioDelayMsToSeconds(), applyStoredAudioDelayForCurrentRouteIfEnabled(), persistAudioDelayForCurrentRoute(), registerAudioDelayRouteCallback(), unregisterAudioDelayRouteCallback(), applyBluetoothAudioRouteInPlace(), applyAudioTranscodingModeInPlace(), +1
 - `PlayerRuntimeControllerAutomaticSubtitleSync.kt`: autoSyncExtractorsFactory(), prefetchAutoSyncIndex(), runSelectedAutomaticSubtitleSync(), cancelAutomaticSubtitleSync(), invalidateAutomaticSubtitleSyncUserIntent(), invalidateAutomaticSubtitleSyncPlayback(), maybeRunAutomaticSubtitleSync(), isLibassAddonSubtitle()
 - `PlayerRuntimeControllerBdavAutoSync.kt`: configureBdavAutoSync(), BdavAutoSyncSources
@@ -4463,7 +4473,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/player/audiosync
 
 - `AudioSpotSampler.kt`: AudioSpotSampler
-- `AudioSubtitleSyncController.kt`: AudioSubtitleSyncController, AudioSyncStatus, selectedAudioFormat()
+- `AudioSubtitleSyncController.kt`: AudioSubtitleSyncController, selectedAudioFormat()
 - `AudioSyncDecoder.kt`: AudioSyncDecoder
 - `AudioSyncExtractors.kt`: AudioSampleSink, AudioSyncExtractorsFactory
 - `AudioSyncFallback.kt`: AudioSyncFallback, AudioSyncTaps
