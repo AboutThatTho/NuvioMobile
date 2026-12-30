@@ -757,6 +757,7 @@
     <string name="phone_sync_menu_bar">"Синхронізувати панель меню з телевізором"</string>
     <string name="phone_app_bar">"Контекстна панель меню"</string>
     <string name="phone_app_bar_sub">"У nuTube та Музиці панель показує сторінки цього застосунку. Усі сторінки Nuvio містяться в розділі «Ще»."</string>
+    <string name="phone_search_nuvio">"Пошук у Nuvio"</string>
     <string name="phone_same_menu_on">"На цьому пристрої й телевізорі однакові сторінки, їхній порядок і стартова сторінка."</string>
     <string name="phone_last_profile_sub">Пропускає вибір профілю й відкриває останній профіль, використаний на цьому пристрої. Телевізор зберігає власний вибір.</string>
     <string name="phone_same_menu_off">"Цей пристрій має власні сторінки, їхній порядок і стартову сторінку."</string>

@@ -52,6 +52,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.touchSizeAt
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.NuvioSwitch
@@ -70,8 +71,8 @@ import com.nuvio.tv.ui.theme.ThemeColors
 internal fun ThemeHome(name: String, modifier: Modifier = Modifier) {
     val frame = RoundedCornerShape(NuvioTheme.radii.xl)
     BoxWithConstraints(modifier.clearAndSetSemantics { }.aspectRatio(TV_WIDTH / TV_HEIGHT).clip(frame).background(NuvioTheme.colors.Page).border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, frame)) {
-        val small = LocalDensity.current.density * (maxWidth.value / TV_WIDTH)
-        CompositionLocalProvider(LocalDensity provides Density(small, fontScale = 1f)) {
+        val small = Density(LocalDensity.current.density * (maxWidth.value / TV_WIDTH), fontScale = 1f)
+        CompositionLocalProvider(LocalDensity provides small, touchSizeAt(small)) {
             Box(Modifier.fillMaxSize()) {
                 Scenery(
                     ThemeColors.Violet, ThemeColors.Rose, ThemeColors.Amber,

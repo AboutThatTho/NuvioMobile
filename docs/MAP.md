@@ -720,7 +720,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), MOVE_FRAMES, mobileMuiFactor(), MobileSportsTurn
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
-- `MobileScaffold.kt`: menuRoute(), MobileScaffold(), MobileBottomBar(), MobileBarRow(), MobileMoreButton(), MobileBarButton(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
+- `MobileScaffold.kt`: menuRoute(), MobileScaffold(), MobileBottomBar(), MobileBarRow(), MobileMoreButton(), MobileBarButton(), MobileMoreSheet(), nuvioPagesInMore(), routesHoldingLandscape, routesBehindStatusBar
 - `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSetupSync.kt`: MobileSetupSync()
@@ -848,6 +848,10 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/apps
 
 - `AppsScreen.kt`: AppsScreen()
+
+## tv/ui/screens/cast
+
+- `CastDetailTouch.kt`: CastDetailTouch()
 
 ## tv/ui/screens/collection
 
@@ -1764,6 +1768,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/pages
 
+- `CastDetailScreenTest.kt`: PersonOnEveryScreenTest, PersonErrorOnEveryScreenTest
 - `EveryScreenTest.kt`: EpisodesOnEveryScreenTest, SearchTabsOnEveryScreenTest, SportsBarOnEveryScreenTest, PageTopOnEveryScreenTest, MessageOnEveryScreenTest, MenuOnEveryScreenTest, DialogOnEveryScreenTest
 - `ManageVodGroupsPanelTest.kt`: ManageVodGroupsPanelTest
 - `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
@@ -1959,6 +1964,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubePhoneExtrasTest.kt`: NuTubePhoneExtrasTest
 - `NuTubePhoneFeedTest.kt`: NuTubePhoneFeedTest
+- `NuTubePlayerRowTest.kt`: NuTubePlayerRowTest
 - `NuTubePlaylistTest.kt`: NuTubePlaylistTest
 - `NuTubeQueueRowTest.kt`: NuTubeQueueRowTest
 - `NuTubeQueueTest.kt`: NuTubeQueueTest
@@ -3841,6 +3847,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
+## tv/mobile
+
+- `AppBarIcon.kt`: AppBarLook, AppMark, rememberAppBarIcon()
+
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -4002,7 +4012,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/cast
 
 - `CastDetailScreen.kt`: CastDetailScreen(), PersonCredits, personFacts(), FilmographyFilter
-- `CastDetailTouch.kt`: CastDetailTouch()
 - `CastDetailUiState.kt`: CastDetailUiState
 - `CastDetailViewModel.kt`: CastDetailViewModel
 
