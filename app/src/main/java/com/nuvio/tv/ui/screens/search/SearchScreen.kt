@@ -691,7 +691,7 @@ fun SearchScreen(
             searchRowStates.values.toList().forEach { it.scrollToItem(0) }
         }
 
-        LazyColumn(
+        androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalRowStart provides com.nuvio.tv.mobile.mobileDp(SEARCH_EDGE, NuvioTheme.spacing.lg)) { LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .recompositionHighlighter()
@@ -855,7 +855,7 @@ fun SearchScreen(
                                 },
                                 clearHistoryFocusRequester = recentClearHistoryFocusRequester,
                                 emptyHistoryFocusRequester = searchFocusRequester,
-                                modifier = Modifier.padding(horizontal = SEARCH_EDGE)
+                                modifier = Modifier.padding(horizontal = com.nuvio.tv.mobile.mobileDp(SEARCH_EDGE, NuvioTheme.spacing.lg))
                             )
                         } else {
                             EmptyScreenState(
@@ -1094,7 +1094,7 @@ fun SearchScreen(
             }
             // Sections set to come after the addon rows.
             forkAfterCatalog.forEach { forkSection(it) }
-        }
+        } }
         if (muiSearch != null && muiSearchSettingsOpen) {
             com.nuvio.tv.livetv.mui.MuiTheme {
                 com.nuvio.tv.livetv.mui.MuiSearchSettingsPanel(muiSearch, onClose = {

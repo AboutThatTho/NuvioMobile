@@ -104,7 +104,8 @@ internal fun rememberAccountSettingsItems(
                     Text(
                         text = stringResource(R.string.account_sync_description),
                         style = MaterialTheme.typography.bodySmall,
-                        color = NuvioTheme.colors.TextSecondary
+                        color = NuvioTheme.colors.TextSecondary,
+                        modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg)
                     )
                 }
                 item(key = "account_sync_note") { AccountInlineNote(text = stringResource(R.string.account_sync_restart_note)) }
@@ -164,7 +165,7 @@ private fun AccountInlineNote(text: String) {
         color = NuvioTheme.colors.TextTertiary,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = NuvioTheme.spacing.md)
+            .padding(horizontal = NuvioTheme.spacing.lg)
     )
 }
 
@@ -293,13 +294,13 @@ private fun ProfileStatValue(count: Int, label: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             text = count.toString(),
-            fontSize = 12.sp,
+            style = MaterialTheme.typography.bodySmall,
             color = if (count > 0) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary,
             fontWeight = FontWeight.Medium
         )
         Text(
             text = label,
-            fontSize = 8.sp,
+            fontSize = 8.sp, lineHeight = 10.sp,
             maxLines = 1, softWrap = false, // Labels stay on one line
             color = NuvioTheme.colors.TextTertiary
         )
@@ -366,7 +367,7 @@ internal fun SettingsActionButton(
                 )
                 Text(
                     text = subtitle,
-                    fontSize = 11.sp,
+                    style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.TextSecondary
                 )
             }

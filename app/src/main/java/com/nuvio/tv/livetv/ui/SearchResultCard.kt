@@ -65,7 +65,7 @@ internal fun SearchResultsRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md),
+                .padding(start = com.nuvio.tv.mobile.LocalRowStart.current, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.md),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -81,7 +81,7 @@ internal fun SearchResultsRow(
         LazyRow(
             modifier = Modifier.pageRowFade(row),
             state = row,
-            contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = 200.dp),
+            contentPadding = PaddingValues(start = com.nuvio.tv.mobile.LocalRowStart.current, end = 200.dp),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
             content = content
         )

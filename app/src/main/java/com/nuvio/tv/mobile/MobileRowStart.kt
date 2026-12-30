@@ -5,9 +5,13 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+
+/** Where a row of posters and its title begin. Search on a phone moves them out to its box and tabs. */
+internal val LocalRowStart = androidx.compose.runtime.compositionLocalOf { 48.dp }
 
 /** The first card each row last showed, kept while Home is off screen (a player is open). */
 private val lastFirst = HashMap<String, String>()

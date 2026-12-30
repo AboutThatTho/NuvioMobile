@@ -27,6 +27,10 @@ import com.nuvio.tv.ui.util.spokenButton
 @Composable
 fun mobileHomeRowPadding(tv: Dp): Dp = if (rememberIsMobileView()) 16.dp else tv
 
+/** Between two of Home's rows: a little closer on a phone, so more of the next one shows. */
+@Composable
+internal fun homeRowGap(tv: Dp): Dp = if (rememberIsMobileView()) tv * 0.7f else tv
+
 /** Home's title logo: small on a phone held sideways, where the TV's ran off the top. Upright it is [MobileHomeHero]'s. */
 @Composable
 fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsCompact()) 64.dp else tv

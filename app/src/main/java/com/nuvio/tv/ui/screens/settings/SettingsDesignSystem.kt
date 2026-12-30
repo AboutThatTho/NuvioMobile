@@ -625,7 +625,7 @@ internal fun SettingsGroupCard(
             if (!title.isNullOrBlank()) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), // Set as the rows under it, only heavier
                     color = NuvioTheme.colors.TextPrimary,
                     modifier = Modifier.spokenHeading().padding(horizontal = if (phone) ROW_TEXT_START else 0.dp)
                 )

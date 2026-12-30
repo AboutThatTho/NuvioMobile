@@ -461,7 +461,7 @@ internal fun ModernHomeRowsList(
                     },
                 ),
             contentPadding = PaddingValues(top = mobileHeroSpace, bottom = if (byTouch) 40.dp else rowsViewportHeight), // No blank scroll past the last row on a phone
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
+            verticalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.homeRowGap(NuvioTheme.spacing.xl))
         ) {
             itemsIndexed(
                 items = carouselRows.list,

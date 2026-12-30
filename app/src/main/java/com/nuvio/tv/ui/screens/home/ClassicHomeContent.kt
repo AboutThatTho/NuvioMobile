@@ -886,7 +886,7 @@ fun ClassicHomeContent(
                 },
             ),
         contentPadding = PaddingValues(top = if (heroVisible) NuvioTheme.spacing.none else com.nuvio.tv.mobile.underMenuPill(NuvioTheme.spacing.xl), bottom = NuvioTheme.spacing.xl),
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxl)
+        verticalArrangement = Arrangement.spacedBy(com.nuvio.tv.mobile.homeRowGap(NuvioTheme.spacing.xxl))
     ) {
         if (heroVisible) {
             item(key = "hero_carousel", contentType = "hero") {
