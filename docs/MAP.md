@@ -328,6 +328,10 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeUploadServer.kt`: ThemeUploadServer
 - `ThemeWebPage.kt`: ThemeWebPage
 
+## tv/core/streams
+
+- `EmbeddedStreams.kt`: EmbeddedStreams
+
 ## tv/core/tmdb
 
 - `EpisodeOrderBuilder.kt`: buildEpisodeOrder()
@@ -394,6 +398,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/remote/dto
 
+- `AddonBehaviorHintsAdapterFactory.kt`: AddonBehaviorHintsAdapterFactory
 - `AllDebridDto.kt`: AllDebridEnvelopeDto, AllDebridErrorDto, AllDebridPinDto, AllDebridPinCheckDto, AllDebridMagnetsDto, withAllDebridMagnets(), AllDebridMagnetDto, AllDebridFileDto, AllDebridLinksDto, AllDebridSavedLinkDto, +2
 
 ## tv/data/repository
@@ -406,6 +411,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/data/trailer
 
 - `NuTubeTrailerFallback.kt`: TrailerStreamHeaders, NuTubeTrailerFallback
+- `StaysEndedDataSource.kt`: StaysEndedDataSource
 
 ## tv/data/trakt
 
@@ -513,6 +519,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeRadioRows.kt`: radioRowCards()
 - `HomeRowDesc.kt`: homeRowDesc()
 - `HomeSportsCard.kt`: HomeSportsCard()
+- `HomeWithoutAddons.kt`: showingContinueWatching(), rememberHomeShowingContinueWatching(), rememberHomeMessageFocus()
 - `LiveTvHomeDrawer.kt`: LiveTvHomeDrawer, upOpensLiveTvDrawer(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeDrawerHost(), drawerPush()
 - `LogoContrast.kt`: LogoContrast
 - `SportsRowMix.kt`: SportsRowSource, SportsRowMixDialog()
@@ -817,6 +824,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SignInPage.kt`: SignInPage
 - `VideoToTv.kt`: VideoToTv, VideoMovesEffect(), VideoToTvHint()
 
+## tv/settings/sharing
+
+- `SharedLists.kt`: SharedLists
+
 ## tv/ui/components
 
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
@@ -1072,6 +1083,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerControlsOverlay.kt`: OverVideoShadow, PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
+- `PlayerErrorBack.kt`: playerEpisodeChangedInPlace(), playerErrorBackOpensCurrentEpisodeStreams()
 - `PlayerFilmForPhone.kt`: PlayerFilmForPhone, chooseFromPhone()
 - `PlayerHeldSpeed.kt`: HELD_SPEED, startHeldSpeed(), endHeldSpeed(), fillScreen()
 - `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
@@ -1568,14 +1580,23 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ThemeUploadServerTest.kt`: ThemeUploadServerTest
 
+## app/src/test/java/com/nuvio/tv/core/streams
+
+- `EmbeddedStreamsTest.kt`: EmbeddedStreamsTest
+
 ## app/src/test/java/com/nuvio/tv/core/sync
 
+- `AddonsNewToAccountTest.kt`: AddonsNewToAccountTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
 
 ## app/src/test/java/com/nuvio/tv/core/tmdb
 
 - `EpisodeOrderBuilderTest.kt`: EpisodeOrderBuilderTest
 - `TvdbToTmdbTest.kt`: TvdbToTmdbTest
+
+## app/src/test/java/com/nuvio/tv/core/tracking
+
+- `TrackingSourceNuvioSyncPullTest.kt`: TrackingSourceNuvioSyncPullTest
 
 ## app/src/test/java/com/nuvio/tv/core/tvlink
 
@@ -1606,6 +1627,14 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/data/mediaserver
 
 - `ServerExternalPlaybackTest.kt`: ServerExternalPlaybackTest
+
+## app/src/test/java/com/nuvio/tv/data/repository
+
+- `SkipIntroRetryTest.kt`: SkipIntroRetryTest
+
+## app/src/test/java/com/nuvio/tv/data/trailer
+
+- `TrailerStreamEndTest.kt`: TrailerStreamEndTest
 
 ## app/src/test/java/com/nuvio/tv/data/wetrakr
 
@@ -1878,6 +1907,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/settings/sharing
 
+- `SharedListsTest.kt`: SharedListsTest
 - `SharingTransactionsTest.kt`: SharingTransactionsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/components
@@ -1888,6 +1918,7 @@ shared helpers: `docs/HELPERS.md`.
 - `FocusFromStartTest.kt`: FocusFromStartTest
 - `FocusScrollingTextLinesTest.kt`: FocusScrollingTextLinesTest
 - `InstalledAppMenuTest.kt`: InstalledAppMenuTest
+- `LaunchAnimationGpuTest.kt`: LaunchAnimationGpuTest
 - `NuvioButtonsTest.kt`: NuvioButtonsTest
 - `NuvioMenuRowTest.kt`: NuvioMenuRowTest
 - `NuvioPartsTest.kt`: NuvioPartsTest
@@ -2007,6 +2038,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `PlayerWatchQueueTest.kt`: PlayerWatchQueueTest
+- `PlaylistAnsweredByFileTest.kt`: PlaylistAnsweredByFileTest
 - `QuickFailoverTest.kt`: QuickFailoverTest
 - `RememberedSpeedTest.kt`: RememberedSpeedTest
 - `SavedAudioTrackFormatTest.kt`: SavedAudioTrackFormatTest
@@ -2016,6 +2048,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SourceSpeedTestTest.kt`: SourceSpeedTestTest
 - `StandbyReleaseTest.kt`: StandbyReleaseTest
 - `SteadyPlaybackCounterTest.kt`: SteadyPlaybackCounterTest
+- `SubtitleChoiceAcrossRebuildTest.kt`: SubtitleChoiceAcrossRebuildTest
 - `SubtitleMemoryTest.kt`: SubtitleMemoryTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
@@ -2933,7 +2966,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/streams
 
-- `EmbeddedStreams.kt`: EmbeddedStreams
 - `PlaybackAvailability.kt`: supportsStreamResource(), supportsResource(), PlaybackAvailability
 - `ReleaseNameValues.kt`: ReleaseNameValues
 - `StreamBadgePresentation.kt`: StreamBadgePresentation
@@ -3247,7 +3279,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/remote/dto
 
-- `AddonBehaviorHintsAdapterFactory.kt`: AddonBehaviorHintsAdapterFactory
 - `AddonManifestDto.kt`: AddonManifestDto, CatalogDescriptorDto, AddonBehaviorHintsDto, StremioAddonsConfigDto
 - `CatalogResponseDto.kt`: CatalogResponseDto, MetaPreviewDto, MetaPreviewAppExtrasDto
 - `GitHubContributorDto.kt`: GitHubContributorDto, UniqueContributionsResponseDto, UniqueContributorDto
@@ -3373,7 +3404,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/data/trailer
 
 - `InAppYouTubeExtractor.kt`: StreamCandidate, PlaybackSourceKind, InAppYouTubeExtractor
-- `StaysEndedDataSource.kt`: StaysEndedDataSource
 - `TrailerPlaybackSource.kt`: TrailerPlaybackSource, YouTubeVideoQuality, TrailerSubtitleTrack, pickTrailerSubtitle(), captionUrlAsVtt()
 - `TrailerService.kt`: TrailerService, normalizeTmdbTrailerLanguage(), normalizeTmdbMediaType(), rankTmdbVideoCandidates()
 - `VideoDecoderSupport.kt`: videoCodecsParam(), videoCodecMimeType(), VideoDecoderSupport
@@ -3580,7 +3610,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeRowsSetupViewModel.kt`: HomeRowsSetupViewModel
 - `HomeSavedRows.kt`: SavedHomeIds, SavedCard, SavedHomeRows, rememberSavedHomeRows()
 - `HomeVodRowsHost.kt`: HomeVodActions, HomeVodPosterActions, LocalHomeVodActions, HomeVodRowsHost()
-- `HomeWithoutAddons.kt`: showingContinueWatching(), rememberHomeShowingContinueWatching(), rememberHomeMessageFocus()
 - `LauncherCards.kt`: CardShape, CardTag, Tags, CardSpec, LauncherCards
 - `LauncherImageLimits.kt`: LauncherImageLimits
 - `LauncherImages.kt`: LauncherImages, LauncherImageProvider
@@ -4014,7 +4043,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AccountSwitches.kt`: AccountSwitches
 - `MediaSharing.kt`: MediaSharing
 - `SettingsSharing.kt`: SharingCategory, SharingField, SharingScope, SharingRules, SharingJson, SharingProfile, SharingCopyPreview, SharingValues, SharingCopy
-- `SharedLists.kt`: SharedLists
 - `SharingBackup.kt`: SharingBackup
 - `SharingCatalog.kt`: SharingCatalog
 - `SharingHomeTransfer.kt`: SharingHomeTransfer
@@ -4294,8 +4322,6 @@ shared helpers: `docs/HELPERS.md`.
 - `BlurayPlaylistResolver.kt`: BlurayPlaylistResolver
 - `BufferedReadDataSource.kt`: BufferedReadDataSource
 - `ChapterSkipIntervals.kt`: ChapterSkipIntervals, mergeSkipIntervals()
-- `ChapterSkipIntervals.kt`: ChapterSkipIntervals, mergeSkipIntervals()
-- `ChapterSkipIntervals.kt`: ChapterSkipIntervals, mergeSkipIntervals()
 - `ChaptersSidePanel.kt`: ChaptersSidePanel()
 - `ClearKeyDrmSessionManager.kt`: ClearKeyDrmSessionManager
 - `CustomDefaultTrackNameProvider.kt`: CustomDefaultTrackNameProvider
@@ -4346,7 +4372,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerControlsBrightness.kt`: playerControlsBrightness()
 - `PlayerDebugStatsOverlay.kt`: DebugStatSeverity, DebugStat, PlayerSnapshot, PlayerDebugStatsOverlay(), DebugStatsPanel()
 - `PlayerDisplayModeUtils.kt`: PlayerDisplayModeUtils
-- `PlayerErrorBack.kt`: playerEpisodeChangedInPlace(), playerErrorBackOpensCurrentEpisodeStreams()
 - `PlayerFirstFrameCodecRecoveryPolicy.kt`: PlayerFirstFrameCodecRecoveryPolicy
 - `PlayerFirstFrameWatchdogPolicy.kt`: PlayerFirstFrameWatchdogPolicy
 - `PlayerFrameRateHeuristics.kt`: PlayerFrameRateHeuristics
@@ -4357,8 +4382,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerMediaSessionMetadata.kt`: buildMediaSessionMetadata(), updateMediaSessionMetadata(), releaseMediaSession(), installExoMediaSession(), installMpvMediaSession(), refreshMpvMediaSession()
 - `PlayerMediaSourceFactory.kt`: PlayerMediaSourceFactory, shouldPreferAlternativeHlsTrack()
 - `PlayerNavigationArgs.kt`: PlayerNavigationArgs
-- `PlayerNextEpisodeRules.kt`: PlayerNextEpisodeRules
-- `PlayerNextEpisodeRules.kt`: PlayerNextEpisodeRules
 - `PlayerNextEpisodeRules.kt`: PlayerNextEpisodeRules
 - `PlayerOverlayScaffold.kt`: PlayerOverlayScaffold()
 - `PlayerPercentResume.kt`: isPercentOnlyResume()
