@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Phones: a video or channel in Nuvio's small window plays on in Android's small window when you leave Nuvio, as one in the player does, and is back in its corner when you return. Settings > nuTube > Picture-in-Picture turns it off.
 - Library and Watch Progress sources (Trakt, Simkl, MDBList, WeTrakr) no longer switch back to Nuvio by themselves. A device where the service isn't connected no longer changes your other devices, and a source that did fall back returns as soon as its service is connected.
 - Settings > Downloads: Show Download Buttons takes the download buttons off the title pages and menus (by HeliumMarcos).
 - Home: the watched badges are there right after a start or waking the TV, and go when a series gets new episodes (by HeliumMarcos).

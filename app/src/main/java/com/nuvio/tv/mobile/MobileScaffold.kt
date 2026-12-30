@@ -162,13 +162,13 @@ fun MobileScaffold(
             }
             // A title's page and Home are drawn behind the clock and scroll under it: a dark fade keeps the two apart.
             val underClock = baseRoute?.substringBefore('/') == "detail" || baseRoute == "home" && com.nuvio.tv.ui.screens.home.HomeTopBarScroll.contentScrolled || look.lifted
-            if (underClock && !liveFullNow) Box(
+            if (underClock && !liveFullNow && !PhoneSmallWindow.outside) Box(
                 Modifier.fillMaxWidth().height(topInset * 1.6f).background(
                     androidx.compose.ui.graphics.Brush.verticalGradient(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background.let { listOf(it.copy(alpha = 0.9f), it.copy(alpha = 0.7f), it.copy(alpha = 0f)) })
                 )
             )
         }
-        if (!liveFullNow) androidx.compose.animation.AnimatedVisibility(
+        if (!liveFullNow && !PhoneSmallWindow.outside) androidx.compose.animation.AnimatedVisibility(
             visible = hasBottomBar(currentRoute),
             modifier = Modifier.align(Alignment.BottomCenter),
             enter = androidx.compose.animation.fadeIn(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()),

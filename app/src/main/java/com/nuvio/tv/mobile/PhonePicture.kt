@@ -32,9 +32,7 @@ internal fun PlayerSettings.withoutTvPicture(phone: Boolean): PlayerSettings =
 @Composable
 internal fun rememberLivePictureInPicture(playing: Boolean, onSmall: () -> Unit): Boolean {
     val context = LocalContext.current
-    val activity = androidx.compose.runtime.remember(context) {
-        generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<android.app.Activity>().firstOrNull()
-    }
+    val activity = androidx.compose.runtime.remember(context) { context.activity() }
     if (!rememberIsPhoneDevice()) return false
     val small = rememberMobilePictureInPicture(activity, playing)
     val latest = androidx.compose.runtime.rememberUpdatedState(onSmall)

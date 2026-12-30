@@ -332,6 +332,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `EmbeddedStreams.kt`: EmbeddedStreams
 
+## tv/core/sync
+
+- `TrackingSourceSync.kt`: TrackingSourceSync
+
 ## tv/core/tmdb
 
 - `EpisodeOrderBuilder.kt`: buildEpisodeOrder()
@@ -343,6 +347,10 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchEpisodeSeason(), requestEpisodeSeason(), fetchMoreLikeThis(), fetchMovieCollection()
 - `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TvdbToTmdb.kt`: TvdbToTmdb
+
+## tv/core/tracking
+
+- `TrackingSourceRepair.kt`: TrackingSourceRepair
 
 ## tv/core/tvlink
 
@@ -1597,6 +1605,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AddonsNewToAccountTest.kt`: AddonsNewToAccountTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
+- `TrackingSourceSyncTest.kt`: TrackingSourceSyncTest
 
 ## app/src/test/java/com/nuvio/tv/core/tmdb
 
@@ -1606,6 +1615,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/tracking
 
 - `TrackingSourceNuvioSyncPullTest.kt`: TrackingSourceNuvioSyncPullTest
+- `TrackingSourceRepairTest.kt`: TrackingSourceRepairTest
 
 ## app/src/test/java/com/nuvio/tv/core/tvlink
 
