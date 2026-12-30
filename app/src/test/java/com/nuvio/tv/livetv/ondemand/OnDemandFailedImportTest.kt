@@ -145,6 +145,28 @@ class OnDemandFailedImportTest {
         assertNothingChanged()
     }
 
+    @Test fun `movies and series that both fail are both named`() {
+        db.replace("p", VodKind.SERIES, listOf("s" to "Shows"), sequenceOf(film("7").copy(kind = VodKind.SERIES, categoryId = "s")))
+        whole = ::error; ofGroup = { error() }; series = ::error
+        import()
+        assertEquals(listOf("Couldn't import movies from Provider: HTTP 500", "Couldn't import series from Provider: HTTP 500"), problem!!.lines())
+    }
+
+    @Test fun `an account that ran out is named as the cause`() {
+        whole = { body("""{"server_info":{"url":"x"},"user_info":{"username":"u","auth":0,"status":"Expired","allowed_output_formats":["ts"]}}""") }
+        groups = whole
+        import()
+        assertEquals("Couldn't import movies from Provider: Account Expired", problem)
+    }
+
+    @Test fun `what a login's details say is wrong`() {
+        fun problem(json: String) = com.nuvio.tv.livetv.data.xtreamLoginProblem(org.json.JSONObject(json))
+        assertEquals(null, problem("""{"auth":1,"status":"Active","exp_date":null}"""))
+        assertEquals("Login failed: check the username and password", problem("""{"auth":0}"""))
+        assertEquals("Account Banned", problem("""{"auth":0,"status":"Banned"}"""))
+        assertTrue(problem("""{"auth":0,"status":"Expired","exp_date":"1500000000"}""")!!.startsWith("Account expired on "))
+    }
+
     @Test fun `a list that breaks off adds what came and removes nothing`() {
         whole = { cutOff("1", "5") }; ofGroup = { error() }
         import()

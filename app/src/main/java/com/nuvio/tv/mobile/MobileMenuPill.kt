@@ -103,10 +103,13 @@ internal fun Modifier.besideMenuPill(top: Dp, gap: Dp = NuvioTheme.spacing.md): 
 @Composable
 internal fun underMenuPill(usual: Dp): Dp = if (rememberPillHere()) maxOf(usual, 68.dp) else usual
 
-/** The side menu to draw, from the settings [modern] and [collapsed] (hidden until opened), in that order. */
+/** The side menu to draw, from the settings [modern] and [collapsed] (hidden until opened), in that order. Upright there is no pill to leave room for. */
 @Composable
-internal fun menuLook(modern: Boolean, collapsed: Boolean): Pair<Boolean, Boolean> =
-    if (rememberMenuPillAlways()) true to false else modern to collapsed
+internal fun menuLook(modern: Boolean, collapsed: Boolean): Pair<Boolean, Boolean> = when {
+    rememberMenuPillAlways() -> true to false
+    rememberIsPhoneDevice() -> false to collapsed
+    else -> modern to collapsed
+}
 
 /** Sideways: the app keeps clear of Android's taskbar and navigation buttons, which took the taps on what was under them. */
 @Composable

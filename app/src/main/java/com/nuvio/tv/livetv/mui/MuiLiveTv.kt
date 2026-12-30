@@ -1154,7 +1154,7 @@ private fun MuiBrowse(
     // Design frame: the same margin on both sides (and the bottom), so Channels and Guide line up and
     // nothing touches or passes the screen edge; the pills sit 27 from the top.
     Column(
-        Modifier.fillMaxSize().menuReturn().muiTopBarInset(reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = MuiMargin, end = MuiMargin, bottom = if (tab == 1) 4.dp else MuiMargin)
+        Modifier.fillMaxSize().menuReturn().muiTopBarInset(reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = muiStartMargin(), end = MuiMargin, bottom = if (tab == 1) 4.dp else MuiMargin)
             .onFocusChanged { browseHasFocus = it.hasFocus }
             .muiHoldLeftStopsAtEdge(),
     ) {

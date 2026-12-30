@@ -182,6 +182,8 @@ class LiveTvRepository @Inject constructor(
                     placementGuideKeys = user.epgOverrides.keys.filterTo(HashSet()) { ChannelPlacement.isPlacement(it) }
                 }
             }
+            // Groups hidden, starred or renamed with one playlist, lost when a second one was added before the app kept them.
+            runCatching { prefs.followGroupIds(prefs.currentPlaylists(), _channels.value) }.onFailure { Log.w(TAG, "Group ids not checked", it) }
             // Copies made before they had tags of their own get them now (once; safe to re-run).
             runCatching {
                 val n = prefs.convertCopiesToPlacements(_channels.value)
@@ -944,6 +946,8 @@ class LiveTvRepository @Inject constructor(
         // (it was already taken out of the guide, and this would have put it back).
         val stillOn = prefs.currentPlaylists().filter { it.liveEnabled }.mapTo(HashSet()) { it.id }
         val kept = if (out.all { it.sourceId in stillOn }) out else out.filter { it.sourceId in stillOn }
+        // What is saved for groups goes along when their ids change (a second playlist turned on, or off again).
+        runCatching { prefs.followGroupIds(prefs.currentPlaylists(), oldChannels) }
         _channels.value = kept
         carryOverRenamedChannels(before, kept)
         // Copies converted before their playlist was read again get their saved order back too.

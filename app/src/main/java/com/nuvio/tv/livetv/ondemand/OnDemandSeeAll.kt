@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -44,7 +45,13 @@ import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.fittedTo
+import com.nuvio.tv.mobile.PhonePosterCells
 import com.nuvio.tv.mobile.besideMenuPill
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.phoneEdge
+import com.nuvio.tv.mobile.phonePosterCell
+import com.nuvio.tv.mobile.phonePosterGaps
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -79,6 +86,9 @@ internal fun OnDemandSeeAll(
     com.nuvio.tv.mobile.MobileInnerPage()
 
     val gridState = rememberLazyGridState()
+    // An upright phone's grid is that of Home's See all: the phone's margins, and as many posters across as fit.
+    val upright = rememberIsMobileView()
+    val side = mobileDp(NuvioTheme.spacing.xxxl, phoneEdge())
     val firstFocus = remember { FocusRequester() }
     var focusedOnce by remember { mutableStateOf(false) }
     val items = row?.items.orEmpty()
@@ -122,11 +132,11 @@ internal fun OnDemandSeeAll(
         modifier = Modifier
             .fillMaxSize()
             .pageBackground()
-            .padding(vertical = NuvioTheme.spacing.xl)
+            .padding(top = NuvioTheme.spacing.xl, bottom = mobileDp(NuvioTheme.spacing.xl, 0.dp))
     ) {
         NuvioPageTop(
             row?.catalogName ?: title ?: stringResource(R.string.home_rows_type_vod),
-            Modifier.padding(horizontal = NuvioTheme.spacing.xxxl).besideMenuPill(NuvioTheme.spacing.xl),
+            Modifier.padding(horizontal = side).besideMenuPill(NuvioTheme.spacing.xl),
             // Sort: Up from the first row of posters reaches it.
             beside = if (headerExtra == null && sortLabel == null) null else ({
                 headerExtra?.invoke()
@@ -145,17 +155,20 @@ internal fun OnDemandSeeAll(
         }
 
         BoxWithConstraints {
-        val fitted = posterCardStyle.fittedTo(maxWidth - NuvioTheme.spacing.xxxl - NuvioTheme.spacing.xl, NuvioTheme.spacing.md, com.nuvio.tv.ui.components.LocalLandscapePosterMode.current)
+        val landscape = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
+        val end = if (upright) side else NuvioTheme.spacing.xl
+        val fitted = if (upright) posterCardStyle else posterCardStyle.fittedTo(maxWidth - side - end, NuvioTheme.spacing.md, landscape)
+        val card = if (landscape) fitted.landscapeWidth else fitted.width
         LazyVerticalGrid(
             state = gridState,
-            columns = GridCells.Adaptive(minSize = if (com.nuvio.tv.ui.components.LocalLandscapePosterMode.current) fitted.landscapeWidth else fitted.width),
+            columns = if (upright) PhonePosterCells(phonePosterCell(landscape), card) else GridCells.Adaptive(minSize = card),
             contentPadding = PaddingValues(
-                start = NuvioTheme.spacing.xxxl,
-                end = NuvioTheme.spacing.xl,
+                start = side,
+                end = end,
                 top = NuvioTheme.spacing.md,
                 bottom = NuvioTheme.spacing.xxl
             ),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            horizontalArrangement = phonePosterGaps(NuvioTheme.spacing.md),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {
             itemsIndexed(items, key = { index, item -> "$index:${item.id}" }) { index, item ->

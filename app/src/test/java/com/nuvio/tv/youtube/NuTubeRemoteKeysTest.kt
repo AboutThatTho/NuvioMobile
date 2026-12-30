@@ -205,6 +205,16 @@ class NuTubeRemoteKeysTest {
     }
 
     @Test
+    fun `down from the tabs works when the first row is part-way along`() {
+        show(YtUiState(rows = listOf(row("A"), row("B"))))
+        press(Key.DirectionRight, times = 5)
+        assertEquals("A 5", focused())
+        press(Key.DirectionUp)
+        press(Key.DirectionDown)
+        assertEquals("A 0", focused())
+    }
+
+    @Test
     fun `fast presses land on first cards too`() {
         show(YtUiState(rows = List(8) { row("R$it") }))
         press(Key.DirectionRight, times = 2)

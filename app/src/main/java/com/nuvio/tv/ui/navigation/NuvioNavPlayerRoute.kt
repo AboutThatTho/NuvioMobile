@@ -55,6 +55,7 @@ import com.nuvio.tv.ui.screens.home.HomeScreen
 import com.nuvio.tv.ui.screens.addon.AddonManagerScreen
 import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
 import com.nuvio.tv.ui.screens.library.LibraryScreen
+import com.nuvio.tv.livetv.ondemand.leaveProviderTitle
 import com.nuvio.tv.ui.screens.player.PlayerExitReason
 import com.nuvio.tv.ui.screens.player.PlayerScreen
 import com.nuvio.tv.ui.screens.player.PostPlayRecommendation
@@ -705,6 +706,7 @@ internal fun NavGraphBuilder.playerDestination(
                     return@PlayerScreen
                 }
                 if (discoverMixNav.backToMix(navController, args?.getString("contentId"), playbackCompleted)) return@PlayerScreen
+                if (playbackCompleted && navController.leaveProviderTitle(args?.getString("contentId"))) return@PlayerScreen
                 val initialSeason = args?.getString("season")?.toIntOrNull()
                 val initialEpisode = args?.getString("episode")?.toIntOrNull()
                 val episodeChangedInPlace = (currentSeason != null || currentEpisode != null) &&
@@ -898,7 +900,7 @@ internal fun NavGraphBuilder.playerDestination(
                     navController.navigate(route) {
                         popUpTo(Screen.Player.route) { inclusive = true }
                     }
-                } else {
+                } else if (!navController.leaveProviderTitle(contentId)) {
                     if (exitReason == PlayerExitReason.StillWatchingPrompt) {
                         val detailEntry = navController.currentBackStack.value
                             .lastOrNull { it.destination.route?.startsWith("detail/") == true }

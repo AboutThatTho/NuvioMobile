@@ -61,7 +61,7 @@ All run in `ui-checks.yml` on every push. Each was seen to fail on a deliberate 
 ## Not tested
 
 6 of the 525 boxes in `COVERAGE.md` were not looked at: the Record menu on three of the setups and a page while it loads on three. Seen on others.
-Never seen on any setup: Recordings with recordings in it, On Demand with something in it, someone else in a Watch Party.
+Never seen on any setup: Recordings with recordings in it, someone else in a Watch Party.
 
 Only a real device can show: how the remote feels, reaching with one hand, TVs that crop the picture, smoothness, and video playback.
 

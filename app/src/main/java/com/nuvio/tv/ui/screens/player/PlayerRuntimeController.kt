@@ -819,6 +819,7 @@ class PlayerRuntimeController(
     internal var forceSoftwareVideoForStreamUrl: String? = null
     /** Stream link latched to E-AC-3 5.1 after a 7.1 layout mismatch on the FFmpeg encoder. */
     internal var retryEac3AtFiveOneForStreamUrl: String? = null
+    internal var audioTranscodingModeJob: Job? = null
     internal var startupRetryCount: Int = 0
     internal var parsingErrorProbeAttempted: Boolean = false
     /** A Blu-ray found behind the current stream after it failed to parse. */

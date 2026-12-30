@@ -595,6 +595,8 @@ internal fun PlayerRuntimeController.tryParsingErrorProbeFallback(
 ): Boolean {
     // Generic probes cannot carry a portal's per-request credential policy.
     if (com.nuvio.tv.core.player.isStalkerPlaybackAddress(currentStreamUrl) || mediaSourceFactory.stalkerMediaPolicy != null) return false
+    // Nothing to probe at a SABR stream's address (tryNuTubeStreamRefresh).
+    if (com.nuvio.tv.youtube.NuTubeSabr.videoIdOf(currentStreamUrl) != null) return false
     if (currentVideoTrackIsLikelyVc1 ||
         Vc1VideoFormatHeuristics.isLikelyVc1(streamName = _uiState.value.currentStreamName ?: streamName)
     ) {

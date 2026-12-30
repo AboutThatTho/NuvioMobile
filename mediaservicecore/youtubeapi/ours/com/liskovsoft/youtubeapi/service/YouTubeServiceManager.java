@@ -16,7 +16,9 @@ import com.liskovsoft.sharedutils.rx.RxHelper;
 import com.liskovsoft.youtubeapi.app.AppService;
 import com.liskovsoft.youtubeapi.app.PoTokenGate;
 import com.liskovsoft.youtubeapi.app.ReloadPlaybackGate;
+import com.liskovsoft.youtubeapi.app.potokennp2.TvPoTokenProvider;
 import com.liskovsoft.youtubeapi.channelgroups.ChannelGroupServiceImpl;
+import com.liskovsoft.youtubeapi.common.helpers.AppClient;
 import com.liskovsoft.googlecommon.common.locale.LocaleManager;
 import com.liskovsoft.youtubeapi.service.internal.FormatInfoWrapper;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
@@ -27,6 +29,7 @@ public class YouTubeServiceManager implements ServiceManager {
     private static final String TAG = YouTubeServiceManager.class.getSimpleName();
     private static YouTubeServiceManager sInstance;
     private Disposable mRefreshCoreDataAction;
+    private volatile AppClient mWarmClient;
 
     private YouTubeServiceManager() {
         Log.d(TAG, "Starting...");
@@ -103,9 +106,18 @@ public class YouTubeServiceManager implements ServiceManager {
 
         mRefreshCoreDataAction =
                 RxHelper.execute(RxHelper.fromRunnable(() -> {
-                    getAppService().warmUpCacheIfNeeded(FormatInfoWrapper.getActualClient());
-                    PoTokenGate.getPoToken(FormatInfoWrapper.getActualClient());
+                    AppClient client = FormatInfoWrapper.getActualClient();
+                    // The token first: the scripts are loaded under a lock that a lookup by another client waits for
+                    PoTokenGate.getPoToken(client);
+                    getAppService().warmUpCacheIfNeeded(client);
+                    mWarmClient = client;
                 }));
+    }
+
+    @Override
+    public boolean isWarmedUp() {
+        AppClient client = FormatInfoWrapper.getActualClient();
+        return client == mWarmClient && (!client.isTvPotRequired() || TvPoTokenProvider.INSTANCE.currentResult() != null);
     }
 
     @Override
@@ -121,8 +133,13 @@ public class YouTubeServiceManager implements ServiceManager {
     }
 
     @Override
-    public void resetPlaybackClient() {
-        FormatInfoWrapper.resetClient();
+    public void beginLookup(boolean plainStreams, boolean tvFirst) {
+        FormatInfoWrapper.beginLookup(plainStreams, tvFirst);
+    }
+
+    @Override
+    public void stopLookup(String videoId) {
+        FormatInfoWrapper.stopLookup(videoId);
     }
 
     @Override

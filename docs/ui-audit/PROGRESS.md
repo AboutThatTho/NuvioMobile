@@ -50,3 +50,4 @@ profile **Test** for anything that is needed. Never a family profile, never a re
 - After the merges the changed pages were looked at again on all five setups. Full unit suite then: 8,946 tests, 0 failures.
 - The rest of the pages, later on Dec 28: findings go up to UI-103. Full unit suite then: 8,987 tests, 0 failures.
 - `monkey` turns free rotation back on: a script that starts the app sideways has to turn it again after the start.
+- On Demand, Dec 29, with the fake provider (`scripts/fake_on_demand.py`): TV in Modern, Classic and Grid, phone and tablet both ways, text at 2.0, German and Arabic, the three themes, and a provider that fails or has expired. Findings go up to UI-134.

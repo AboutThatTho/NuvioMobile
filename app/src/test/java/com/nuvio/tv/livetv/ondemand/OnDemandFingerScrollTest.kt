@@ -129,6 +129,7 @@ class OnDemandFingerScrollTest {
         compose.setContent { NuvioTheme { CompositionLocalProvider(LocalContentFocusRequester provides remember { FocusRequester() }) { Box(Modifier.fillMaxSize()) {
             if (bar) OnDemandTopBar(null, VodKind.MOVIE, {}, false, {}, {}, {}, {},
                 remember { FocusRequester() }, remember { FocusRequester() }, remember { FocusRequester() }, Modifier.align(Alignment.TopEnd).zIndex(1f))
+            OnDemandUnderTopBar(bar, headingsFirst = layout != HomeLayout.MODERN) {
             val rows: List<CatalogRow> = remember(loaded) { loaded.map(::row) }
             val homeRows = remember(rows) { rows.map { HomeRow.Catalog(it) } }
             val base = HomeUiState(isLoading = false, catalogRows = rows, homeRows = homeRows, homeLayout = layout, heroSectionEnabled = false)
@@ -167,6 +168,7 @@ class OnDemandFingerScrollTest {
                         onRemoveContinueWatching = { _, _, _, _ -> }, onSaveFocusState = { _, _, _, _, _, _, _, _ -> }, onRowsShown = onRowsShown
                     )
                 }
+            }
             }
         } } } }
         settle(15)
@@ -236,6 +238,18 @@ class OnDemandFingerScrollTest {
     @Test @Config(qualifiers = Screens.PHONE_SIDEWAYS) fun `sideways nothing is under the buttons in Classic`() = nothingUnderTheButtons(HomeLayout.CLASSIC)
     @Test @Config(qualifiers = Screens.PHONE_SIDEWAYS) fun `sideways nothing is under the buttons in Grid`() = nothingUnderTheButtons(HomeLayout.GRID)
     @Test @Config(qualifiers = Screens.PHONE_SIDEWAYS) fun `sideways nothing is under the buttons in Modern`() = nothingUnderTheButtons(HomeLayout.MODERN)
+
+    /** On a TV the buttons stay: Classic and Grid start under them, or their headings were behind them. */
+    private fun startsUnderTheButtons(layout: HomeLayout) {
+        show(layout, bar = true)
+        val strip = barButtons().maxOf { it.bottom }
+        val headings = compose.onAllNodes(hasText("Group ", substring = true) or hasText(PAGE_TITLE), useUnmergedTree = true).fetchSemanticsNodes().map { it.place() }
+        assertTrue("$layout: no headings", headings.isNotEmpty())
+        assertTrue("$layout: $headings behind the buttons, which end at $strip", headings.all { it.top >= strip })
+    }
+
+    @Test @Config(qualifiers = Screens.TV) fun `with a remote the headings start under the buttons in Classic`() = startsUnderTheButtons(HomeLayout.CLASSIC)
+    @Test @Config(qualifiers = Screens.TV) fun `with a remote the headings start under the buttons in Grid`() = startsUnderTheButtons(HomeLayout.GRID)
 
     @Test fun `a page that leaves late doesn't bring the buttons back over a scrolled one`() {
         var old by mutableStateOf(true)

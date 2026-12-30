@@ -74,6 +74,17 @@ public class YouTubeMPDBuilder implements MPDBuilder {
         return builder;
     }
 
+    /** Nuvio fork: a manifest of the captions alone, for a video whose picture and sound come by SABR. */
+    public static InputStream buildCaptions(MediaItemFormatInfo formatInfo) {
+        YouTubeMPDBuilder builder = new YouTubeMPDBuilder(formatInfo);
+
+        if (formatInfo.getSubtitles() != null) {
+            builder.append(formatInfo.getSubtitles());
+        }
+
+        return builder.ensureRequiredFieldsAreSet() ? builder.write() : null;
+    }
+
     private void initXmlSerializer() {
         mXmlSerializer = Xml.newSerializer();
         mWriter = new StringWriter();
@@ -674,16 +685,20 @@ public class YouTubeMPDBuilder implements MPDBuilder {
         }
 
         if (ensureRequiredFieldsAreSet()) {
-            writePrologue();
-
-            writeMediaTags();
-
-            writeEpilogue();
-
-            return FileHelpers.toStream(mWriter.toString());
+            return write();
         }
 
         return null;
+    }
+
+    private InputStream write() {
+        writePrologue();
+
+        writeMediaTags();
+
+        writeEpilogue();
+
+        return FileHelpers.toStream(mWriter.toString());
     }
 
     @Override

@@ -81,7 +81,7 @@ internal object InAppMusic {
     suspend fun getReady(context: Context, videoId: String) {
         val runtime = open(context)
         runtime.musicPlayer.init(context)
-        NuTubeStreamRefresh.lookup(videoId)?.getOrNull()?.takeIf { it.isFresh }
+        NuTubeStreamRefresh.lookup(videoId, plain = true)?.getOrNull()?.takeIf { it.isFresh }
             ?.let { runtime.musicStreamResolver.adopt(videoId, it.url, it.headers) }
     }
 

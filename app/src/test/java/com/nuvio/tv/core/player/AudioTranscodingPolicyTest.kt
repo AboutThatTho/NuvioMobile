@@ -207,4 +207,22 @@ class AudioTranscodingPolicyTest {
         assertEquals(6, outputs[0].channelCount)
         assertEquals(48_000, outputs[0].sampleRate)
     }
+
+    @Test
+    fun `a new player only when the sound being played is converted before or after`() {
+        fun plan(mode: AudioTranscodingMode) = AudioTranscodingPolicy.resolve(
+            PlayerSettings(audioTranscodingMode = mode), // Only TrueHD, unless chosen otherwise
+            isBluetooth = false, eac3EncoderAvailable = true
+        )
+        fun sound(mime: String) = Format.Builder().setSampleMimeType(mime).setChannelCount(6).build()
+        val off = plan(AudioTranscodingMode.OFF)
+        val eac3 = plan(AudioTranscodingMode.EAC3)
+        val trueHd = sound(MimeTypes.AUDIO_TRUEHD)
+        assertTrue(AudioTranscodingPolicy.needsNewPlayer(eac3, off, trueHd))
+        assertTrue(AudioTranscodingPolicy.needsNewPlayer(off, eac3, trueHd))
+        assertTrue(AudioTranscodingPolicy.needsNewPlayer(off, plan(AudioTranscodingMode.AC3), sound(MimeTypes.AUDIO_AAC)))
+        assertFalse(AudioTranscodingPolicy.needsNewPlayer(eac3, off, sound(MimeTypes.AUDIO_AC3)))
+        assertFalse(AudioTranscodingPolicy.needsNewPlayer(off, eac3, null))
+        assertFalse(AudioTranscodingPolicy.needsNewPlayer(eac3, eac3, trueHd))
+    }
 }

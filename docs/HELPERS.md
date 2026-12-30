@@ -223,6 +223,7 @@ to change a line, change the KDoc.
   - `nuvioFieldLook()`: How a text box looks: its fill, corner and edge, and the theme's highlight while [focused].
   - `nuvioRowLook()`: How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused].
   - `LocalNuvioDensity`: The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there.
+  - `AtNuvioSize()`: [content] at Nuvio's own size, on a page that is laid out at another ([LocalNuvioDensity]): the same button on both kinds of page.
   - `NuvioSectionHeading()`: The heading over a row or a section of a page, with an optional line under it.
 - `NuvioPlayerParts.kt`
   - `PlayerCardRing`: What a highlighted card has round it in Classic.

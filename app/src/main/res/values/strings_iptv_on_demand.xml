@@ -10,7 +10,7 @@
     <string name="iptv_od_movies">Movies</string>
     <string name="iptv_od_series">Series</string>
     <string name="iptv_od_downloads">Downloads</string>
-    <string name="iptv_od_see_all">See all</string>
+    <string name="iptv_od_see_all">See All</string>
     <string name="iptv_od_nothing_yet">Nothing to show yet</string>
     <string name="iptv_od_nothing_yet_hint">Turn on On Demand for a playlist in Settings → Live TV, or show some groups with the settings button.</string>
     <string name="iptv_od_folder_empty">Nothing here from your playlists</string>
@@ -22,7 +22,7 @@
     <string name="iptv_od_fix_match">Fix Match</string>
     <string name="iptv_od_manage_groups">Manage VOD Groups</string>
     <string name="iptv_od_fix_scope">Its poster, artwork and details, and what it opens</string>
-    <string name="iptv_od_all_playlists">All playlists</string>
+    <string name="iptv_od_all_playlists">All Playlists</string>
     <string name="iptv_od_show_from">Show On Demand From</string>
     <string name="iptv_od_playlist">Playlist</string>
     <string name="iptv_od_pl_hidden">Hidden for this profile</string>

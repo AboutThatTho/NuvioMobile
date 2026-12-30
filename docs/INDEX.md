@@ -118,6 +118,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `app` | The app. Flavors: `src/full` (sideload: updater, plugins, self-ADB), `src/playstore` (stubs). `src/launcher/AndroidManifest.xml` **(L)** merged into every variant; `app/launcher.gradle` **(L)** Gradle overrides |
 | `mediaservicecore/*` | YouTube backend (youtubeapi, j2v8 JS engine, shared utils): SmartTube's, pinned in `third_party/MediaServiceCore`, our changes in `*/ours/`; see `docs/NUTUBE_ENGINE.md` |
 | `vpn-core`, `vpn-android` | Playback VPN (OpenVPN native) |
+| `sabr-source` | Plays YouTube's SABR streams (SmartTube's module on Media3), used by `youtube/NuTubeSabr.kt`; see `docs/NUTUBE_ENGINE.md` |
 | `ffmpeg-decoder-downmix` | FFmpeg audio decoder with downmix |
 | `baselineprofile` | Baseline profile generator |
 | Not modules | `DV7/` (libdovi), `ci/` (benchmarks, checks), `scripts/`, `site/` (privacy page), `.github/workflows/` (`livetv-build.yml` test builds, `release.yml`, `launcher-ship.yml`) |

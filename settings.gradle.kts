@@ -29,6 +29,8 @@ include(":vpn-core")
 include(":vpn-android")
 include(":baselineprofile")
 include(":ffmpeg-decoder-downmix")
+// YouTube's SABR streams for the player, from SmartTube. See sabr-source/README.md.
+include(":sabr-source")
 
 // SmartTube's YouTube engine (MediaServiceCore, MIT). See mediaservicecore/LICENSE-*.
 include(":mediaservicecore:mediaserviceinterfaces")
