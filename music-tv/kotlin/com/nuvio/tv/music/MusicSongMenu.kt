@@ -27,7 +27,7 @@ import com.nuvio.tv.youtube.NuTubeSheetRow
 import com.nuvio.tv.youtube.VideoFolderSetting
 
 /**
- * Hold OK on a song: Play, Play Next, Add to Queue, Like, Add to Playlist, Pin to Your Music, Download (or where its download is), and where songs are saved. A side menu like
+ * Hold OK on a song: Play, Play Next, Add to Queue, Like, Add to Playlist, Download (or where its download is), and where songs are saved. A side menu like
  * NuTube's, in the app's theme. Downloaded songs show in Music › Local.
  */
 @Composable
@@ -67,7 +67,8 @@ internal fun MusicSongMenu(
                 onClick = { onClose(); MusicLikes.toggle(song) }
             )
             NuTubeSheetRow(stringResource(R.string.music_p2_add_to_playlist), onClick = { picking = true })
-            MusicPinRow(MusicHomePin.of(song), onClose)
+            // Songs can't be pinned any more; one that was can still be taken off.
+            MusicPinRow(MusicHomePin.of(song), onClose, onlyUnpin = true)
         }
         if (onOpenMusic != null) NuTubeSheetRow(stringResource(R.string.music_menu_open_in_music), onClick = { onClose(); onOpenMusic() })
         if (canDownload) {

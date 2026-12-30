@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">Visar raden i slumpvis ordning, en ny varje gång appen startar. Av behåller radens egen ordning.</string>
     <string name="home_rows_pick_music_loading">Läser in dina spellistor…</string>
     <string name="home_rows_pick_music_none">Inga spellistor eller radiosamlingar ännu. Skapa en i Musik eller logga in på YouTube Music där.</string>
-    <string name="home_rows_pick_music_pins_hint">Låtarna, albumen, artisterna, spellistorna och radiostationerna du fäst i Musik, som små rutor. OK spelar; håll OK för alternativ</string>
+    <string name="home_rows_pick_music_pins_hint">Albumen, artisterna, spellistorna och radiostationerna du fäst i Musik, som små rutor. OK spelar; håll OK för alternativ</string>
     <string name="home_rows_pick_music_playlist">En spellista eller radiosamling</string>
     <string name="home_rows_pick_music_playlist_hint">En av dina spellistor, på den här TV:n eller på YouTube Music, eller en radiosamling. OK spelar från låten eller stationen; håll OK för alternativ</string>
     <string name="home_rows_pick_radio_collection_hint">Din egen samling stationer. OK spelar; håll OK för alternativ</string>

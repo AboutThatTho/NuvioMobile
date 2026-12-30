@@ -564,7 +564,7 @@
     <string name="home_rows_music_shuffle_hint">Mostra a fileira em ordem aleatória, uma nova a cada vez que o app abre. Desativado mantém a ordem da própria fileira.</string>
     <string name="home_rows_pick_music_loading">Carregando suas playlists…</string>
     <string name="home_rows_pick_music_none">Ainda não há playlists nem coleções de rádio. Crie uma em Música ou entre no YouTube Music por lá.</string>
-    <string name="home_rows_pick_music_pins_hint">As músicas, álbuns, artistas, playlists e emissoras de rádio que você fixou em Música, como blocos pequenos. OK toca; segure OK para ver as opções</string>
+    <string name="home_rows_pick_music_pins_hint">Os álbuns, artistas, playlists e emissoras de rádio que você fixou em Música, como blocos pequenos. OK toca; segure OK para ver as opções</string>
     <string name="home_rows_pick_music_playlist">Uma playlist ou coleção de rádio</string>
     <string name="home_rows_pick_music_playlist_hint">Uma das suas playlists, nesta TV ou no YouTube Music, ou uma coleção de rádio. OK toca a partir daquela música ou emissora; segure OK para ver as opções</string>
     <string name="home_rows_pick_radio_collection_hint">Sua própria coleção de emissoras. OK toca uma; segure OK para ver as opções</string>

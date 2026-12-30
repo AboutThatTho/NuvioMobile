@@ -564,7 +564,7 @@
     <string name="home_rows_music_shuffle_hint">Mostra la riga in ordine casuale, diverso a ogni avvio dell\'app. Se disattivato, mantiene l\'ordine della riga.</string>
     <string name="home_rows_pick_music_loading">Caricamento delle tue playlist…</string>
     <string name="home_rows_pick_music_none">Ancora nessuna playlist o raccolta radio. Creane una in Musica o accedi lì a YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">I brani, gli album, gli artisti, le playlist e le stazioni radio che hai fissato in Musica, come piccoli riquadri. OK riproduce; tieni premuto OK per le opzioni</string>
+    <string name="home_rows_pick_music_pins_hint">Gli album, gli artisti, le playlist e le stazioni radio che hai fissato in Musica, come piccoli riquadri. OK riproduce; tieni premuto OK per le opzioni</string>
     <string name="home_rows_pick_music_playlist">Una playlist o raccolta radio</string>
     <string name="home_rows_pick_music_playlist_hint">Una delle tue playlist, su questa TV o su YouTube Music, o una raccolta radio. OK riproduce da quel brano o stazione; tieni premuto OK per le opzioni</string>
     <string name="home_rows_pick_radio_collection_hint">La tua raccolta di stazioni. OK ne riproduce una; tieni premuto OK per le opzioni</string>

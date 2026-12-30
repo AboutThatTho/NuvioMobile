@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">Vis raden i tilfeldig rekkefølge, en ny hver gang appen starter. Av beholder radens egen rekkefølge.</string>
     <string name="home_rows_pick_music_loading">Laster inn spillelistene dine…</string>
     <string name="home_rows_pick_music_none">Ingen spillelister eller radiosamlinger ennå. Lag en i Musikk, eller logg på YouTube Music der.</string>
-    <string name="home_rows_pick_music_pins_hint">Sangene, albumene, artistene, spillelistene og radiostasjonene du har festet i Musikk, som små fliser. OK spiller av; hold inne OK for alternativer</string>
+    <string name="home_rows_pick_music_pins_hint">Albumene, artistene, spillelistene og radiostasjonene du har festet i Musikk, som små fliser. OK spiller av; hold inne OK for alternativer</string>
     <string name="home_rows_pick_music_playlist">En spilleliste eller radiosamling</string>
     <string name="home_rows_pick_music_playlist_hint">En av spillelistene dine, på denne TV-en eller på YouTube Music, eller en radiosamling. OK spiller fra den sangen eller stasjonen; hold inne OK for alternativer</string>
     <string name="home_rows_pick_radio_collection_hint">Din egen samling av stasjoner. OK spiller av; hold inne OK for alternativer</string>

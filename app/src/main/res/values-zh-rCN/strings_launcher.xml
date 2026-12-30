@@ -558,7 +558,7 @@
     <string name="home_rows_music_shuffle_hint">按随机顺序显示此行，每次启动应用时重新排列。关闭则保持此行原有顺序。</string>
     <string name="home_rows_pick_music_loading">正在加载您的播放列表…</string>
     <string name="home_rows_pick_music_none">还没有播放列表或电台收藏夹。请在“音乐”中创建，或在那里登录 YouTube Music。</string>
-    <string name="home_rows_pick_music_pins_hint">您在“音乐”中固定的歌曲、专辑、艺人、播放列表和广播电台，以小磁贴显示。按 OK 播放；长按 OK 查看选项</string>
+    <string name="home_rows_pick_music_pins_hint">您在“音乐”中固定的专辑、艺人、播放列表和广播电台，以小磁贴显示。按 OK 播放；长按 OK 查看选项</string>
     <string name="home_rows_pick_music_playlist">播放列表或电台收藏夹</string>
     <string name="home_rows_pick_music_playlist_hint">您在本电视或 YouTube Music 上的某个播放列表，或一个电台收藏夹。按 OK 从该歌曲或电台开始播放；长按 OK 查看选项</string>
     <string name="home_rows_pick_radio_collection_hint">您自己的电台收藏夹。按 OK 播放；长按 OK 查看选项</string>

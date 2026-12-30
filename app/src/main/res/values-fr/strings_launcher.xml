@@ -564,7 +564,7 @@
     <string name="home_rows_music_shuffle_hint">Affiche la rangée dans un ordre aléatoire, différent à chaque démarrage de l\'appli. Désactivé, la rangée garde son ordre.</string>
     <string name="home_rows_pick_music_loading">Chargement de vos playlists…</string>
     <string name="home_rows_pick_music_none">Aucune playlist ni collection de radios pour l\'instant. Créez-en une dans Musique ou connectez-vous-y à YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Les titres, albums, artistes, playlists et stations de radio épinglés dans Musique, en petites tuiles. OK lance la lecture ; maintenez OK pour les options</string>
+    <string name="home_rows_pick_music_pins_hint">Les albums, artistes, playlists et stations de radio épinglés dans Musique, en petites tuiles. OK lance la lecture ; maintenez OK pour les options</string>
     <string name="home_rows_pick_music_playlist">Une playlist ou une collection de radios</string>
     <string name="home_rows_pick_music_playlist_hint">Une de vos playlists, sur cette TV ou sur YouTube Music, ou une collection de radios. OK lit à partir de ce titre ou de cette station ; maintenez OK pour les options</string>
     <string name="home_rows_pick_radio_collection_hint">Votre propre collection de stations. OK en lance une ; maintenez OK pour les options</string>

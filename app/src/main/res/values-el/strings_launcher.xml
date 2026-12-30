@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">Εμφανίζει τη σειρά με τυχαία διάταξη, νέα σε κάθε εκκίνηση της εφαρμογής. Απενεργοποιημένο κρατά τη διάταξη της σειράς.</string>
     <string name="home_rows_pick_music_loading">Φόρτωση των λιστών σας…</string>
     <string name="home_rows_pick_music_none">Δεν υπάρχουν ακόμη λίστες ή συλλογές ραδιοφώνου. Δημιουργήστε μία στη Μουσική ή συνδεθείτε εκεί στο YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Τα τραγούδια, άλμπουμ, καλλιτέχνες, λίστες και ραδιοφωνικοί σταθμοί που καρφιτσώσατε στη Μουσική, ως μικρά πλακίδια. Το OK παίζει· κρατήστε OK για επιλογές</string>
+    <string name="home_rows_pick_music_pins_hint">Τα άλμπουμ, καλλιτέχνες, λίστες και ραδιοφωνικοί σταθμοί που καρφιτσώσατε στη Μουσική, ως μικρά πλακίδια. Το OK παίζει· κρατήστε OK για επιλογές</string>
     <string name="home_rows_pick_music_playlist">Λίστα ή συλλογή ραδιοφώνου</string>
     <string name="home_rows_pick_music_playlist_hint">Μία από τις λίστες σας, σε αυτή την τηλεόραση ή στο YouTube Music, ή μια συλλογή ραδιοφώνου. Το OK παίζει από αυτό το τραγούδι ή σταθμό· κρατήστε OK για επιλογές</string>
     <string name="home_rows_pick_radio_collection_hint">Η δική σας συλλογή σταθμών. Το OK παίζει έναν· κρατήστε OK για επιλογές</string>

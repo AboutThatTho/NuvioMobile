@@ -1,5 +1,10 @@
 package com.nuvio.tv.music
 
+import androidx.compose.animation.core.snap
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -112,7 +117,7 @@ internal fun lyricFit(heights: (scale: Float) -> List<Float>, gap: Float, room: 
     }
 } ?: FITS.last()
 
-private val FITS = listOf(1f, 0.9f, 0.8f, 0.7f, 0.6f)
+private val FITS = listOf(1f, 0.9f, 0.8f, 0.7f, 0.6f, 0.5f)
 
 /** The song's lyrics: following the song where they are timed, otherwise the whole text to scroll through. */
 @Composable
@@ -122,12 +127,20 @@ internal fun LyricsPanel(
     size: LyricsSize,
     modifier: Modifier = Modifier,
     /** Shows where the lyrics come from under them, with Try Another Source while there is one. */
-    onTryAnother: (() -> Unit)? = null
+    onTryAnother: (() -> Unit)? = null,
+    /** A caption right under the last line that shows, going up and down with it, and the room kept for it. */
+    caption: (@Composable (MusicLyricsViewModel.State.Ready) -> Unit)? = null,
+    captionRoom: Dp = 0.dp
 ) {
-    Column(modifier.fillMaxHeight()) {
+    val ready = state as? MusicLyricsViewModel.State.Ready
+    Column(modifier.fillMaxHeight()) { BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+        val kept = if (caption == null) 0.dp else captionRoom
+        val whole = (constraints.maxHeight - with(LocalDensity.current) { kept.roundToPx() }).coerceAtLeast(0).toFloat()
+        // Where the last line ends, once the lyrics know it.
+        var under by remember(ready != null) { mutableStateOf<Float?>(null) }
         // The next song's lyrics, or the same from another source: the old ones fade out, then the new ones in.
         AnimatedContent(
-            state, Modifier.weight(1f).fillMaxWidth(),
+            state, Modifier.fillMaxSize().padding(bottom = kept),
             transitionSpec = { (fadeIn(tween(350, delayMillis = 200)) togetherWith fadeOut(tween(200))).using(null) },
             contentKey = { (it as? MusicLyricsViewModel.State.Ready)?.lyrics ?: it }, label = "lyrics" // theme-check: ok: an animation name, not shown
         ) { shown -> Column(Modifier.fillMaxSize()) { when (shown) {
@@ -162,10 +175,21 @@ internal fun LyricsPanel(
                 )
             }
             is MusicLyricsViewModel.State.Ready -> {
-                if (shown.lyrics.hasTiming) SungLyrics(shown.lyrics.lines, positionMs, size)
-                else UntimedLyrics(shown.lyrics.lines, size)
+                val current = shown.lyrics == ready?.lyrics // Not the ones fading out
+                if (shown.lyrics.hasTiming) SungLyrics(shown.lyrics.lines, positionMs, size) { if (current) under = it.coerceAtMost(whole) }
+                else {
+                    UntimedLyrics(shown.lyrics.lines, size)
+                    if (current) SideEffect { under = whole }
+                }
             }
         } } }
+        val end = under
+        if (caption != null && ready != null && end != null) {
+            val light by PerformanceMode.active.collectAsState()
+            val y by animateFloatAsState(end, if (light) snap() else tween(LINE_CHANGE_MS), label = "lyric-caption") // theme-check: ok: an animation name, not shown
+            Box(Modifier.offset { IntOffset(0, y.roundToInt()) }.padding(top = 6.dp)) { caption(ready) }
+        }
+        }
         if (onTryAnother != null && state is MusicLyricsViewModel.State.Ready) LyricsSourceLine(state, onTryAnother)
     }
 }
@@ -229,7 +253,7 @@ private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize) 
  * more out of focus. Everything is drawn from one number, where the song is among the lines, so no line can lag or flash.
  */
 @Composable
-private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, size: LyricsSize) {
+private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, size: LyricsSize, /** Told where the last line that shows ends. */ onEnd: (Float) -> Unit) {
     val read = remember(lines) { readLines(lines) }
     if (read.isEmpty()) return
     val focus = lyricInFocus(lines, positionMs)
@@ -252,10 +276,22 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
         val fit = remember(read, width, height, size, density, style.fontFamily) {
             val onOneRow = read.map { measurer.measure(it.text, style, softWrap = false, maxLines = 1).size }
             lyricFit(
-                heights = { scale -> onOneRow.map { row -> row.height * scale * if (row.width * scale <= width) 1f else ceil(row.width * scale * 1.1f / width) } },
+                heights = { scale ->
+                    onOneRow.mapIndexed { at, row ->
+                        if (row.width * scale <= width) row.height * scale
+                        else measurer.measure(read[at].text, style.copy(fontSize = size.sung * scale), constraints = Constraints(maxWidth = width)).size.height.toFloat()
+                    }
+                },
                 gap = with(density) { size.gap.toPx() }, room = height.toFloat()
             )
         }
+        val end = remember(read, focus, fit, width, height, size, density, style) {
+            val lineStyle = style.copy(fontSize = size.sung * fit)
+            fun tall(index: Int) = measurer.measure(read[index].text, lineStyle, constraints = Constraints(maxWidth = width)).size.height
+            val after = focus + 1..(focus + LINES_AROUND).coerceAtMost(read.lastIndex)
+            height / 2f + tall(focus) / 2f + after.sumOf { tall(it) + with(density) { size.gap.toPx() * fit }.toDouble() }.toFloat()
+        }
+        SideEffect { onEnd(end) }
         Layout(
             modifier = Modifier.fillMaxSize(),
             content = {

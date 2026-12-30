@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">Satırı, uygulama her açıldığında değişen rastgele sırayla gösterir. Kapalıyken satırın kendi sırası korunur.</string>
     <string name="home_rows_pick_music_loading">Oynatma listeleriniz yükleniyor…</string>
     <string name="home_rows_pick_music_none">Henüz oynatma listesi veya radyo koleksiyonu yok. Müzik\'te bir tane oluşturun ya da orada YouTube Music\'te oturum açın.</string>
-    <string name="home_rows_pick_music_pins_hint">Müzik\'te sabitlediğiniz şarkılar, albümler, sanatçılar, oynatma listeleri ve radyo istasyonları, küçük kutular olarak. OK çalar; seçenekler için OK\'e basılı tutun</string>
+    <string name="home_rows_pick_music_pins_hint">Müzik\'te sabitlediğiniz albümler, sanatçılar, oynatma listeleri ve radyo istasyonları, küçük kutular olarak. OK çalar; seçenekler için OK\'e basılı tutun</string>
     <string name="home_rows_pick_music_playlist">Oynatma listesi veya radyo koleksiyonu</string>
     <string name="home_rows_pick_music_playlist_hint">Bu TV\'deki veya YouTube Music\'teki oynatma listelerinizden biri ya da bir radyo koleksiyonu. OK o şarkıdan veya istasyondan çalar; seçenekler için OK\'e basılı tutun</string>
     <string name="home_rows_pick_radio_collection_hint">Kendi istasyon koleksiyonunuz. OK çalar; seçenekler için OK\'e basılı tutun</string>

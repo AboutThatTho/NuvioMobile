@@ -7,7 +7,6 @@
 package com.nuvio.tv.music
 
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.unit.TextUnit
 import com.nuvio.tv.mobile.mobileTap
@@ -146,6 +145,7 @@ internal fun MusicNowPlayingScreen(
     val download = rememberSongDownload(song)
     val sizes = rememberNowPlayingSizes()
     val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()
+    val touch = rememberIsPhoneDevice()
     val playFocus = remember { FocusRequester() }
     val seekFocus = remember { FocusRequester() }
     val tabFocus = remember { FocusRequester() }
@@ -293,7 +293,7 @@ internal fun MusicNowPlayingScreen(
                 song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
                 // A link has room round it for its highlight; its name still starts right under the title's.
                 Modifier.offset(x = if (opens) -LINK_ROOM else 0.dp),
-                onClick = if (opens) ({ song?.let(onOpenArtist) }) else null, room = if (rememberIsPhoneDevice()) 8.dp else 2.dp
+                onClick = if (opens) ({ song?.let(onOpenArtist) }) else null, room = if (touch) 8.dp else 2.dp
             )
             state.error?.let { error ->
                 Text(
@@ -314,7 +314,7 @@ internal fun MusicNowPlayingScreen(
         MenuButton({ if (song != null) panels.showPlaylistPicker = true }) { place, open ->
             Box(place) { MusicPlayerButton(Icons.Default.PlaylistAdd, stringResource(R.string.music_screen_playlist), open) }
         }
-        song?.let { MusicNowPlayingPins(it) }
+        station?.let { MusicStationButtons(it) }
     }
     val playButtons: @Composable () -> Unit = {
         if (station == null) {
@@ -405,21 +405,6 @@ internal fun MusicNowPlayingScreen(
                     // Up from the seek bar (the buttons, with a radio station) goes to the lyrics' source, or to what the tab shows.
                     val up = { sourceFocus.tryRequestFocus() || (nowTab != NowPlayingTab.LYRICS && panelFocus.tryRequestFocus()) || tabFocus.tryRequestFocus() }
                     Column(width.stayInRow()) {
-                        // Where the lyrics come from, and OK for the next source. It keeps its height, so nothing moves with the tabs.
-                        if (station == null) Box(Modifier.fillMaxWidth().heightIn(min = LYRICS_SOURCE_LINE), contentAlignment = Alignment.Center) {
-                            (lyricsState as? MusicLyricsViewModel.State.Ready)?.takeIf { nowTab == NowPlayingTab.LYRICS }?.let { ready ->
-                                NowPlayingLink(
-                                    lyricsSource(ready), stringResource(R.string.music_lyrics_try_another),
-                                    Modifier.focusRequester(sourceFocus).onFocusChanged { onLyricsSource = it.isFocused }
-                                        .remoteStep(Key.DirectionUp) { tabFocus.tryRequestFocus() }
-                                        .remoteStep(Key.DirectionDown) { seekFocus.tryRequestFocus() }
-                                        // Alone on its line: the row under it isn't beside it.
-                                        .remoteStep(Key.DirectionLeft) { true }.remoteStep(Key.DirectionRight) { true },
-                                    onClick = if (ready.others) lyricsViewModel::tryAnotherSource else null,
-                                    room = if (rememberIsPhoneDevice()) 8.dp else 2.dp, size = MusicType.Small
-                                )
-                            }
-                        }
                         NowPlayingProgress(
                             state, live = station != null, beside = true,
                             bar = Modifier.focusRequester(seekFocus).focusProperties { down = playFocus }.remoteStep(Key.DirectionUp, up)
@@ -479,7 +464,20 @@ internal fun MusicNowPlayingScreen(
                                         sizes.low -> LyricsSize.SIDE
                                         else -> LyricsSize.FULL // A tablet on its side has the room.
                                     },
-                                    modifier = Modifier.fillMaxSize()
+                                    modifier = Modifier.fillMaxSize(),
+                                    captionRoom = if (touch) 40.dp else 28.dp,
+                                    // Where they come from, and OK for the next source.
+                                    caption = { ready ->
+                                        NowPlayingLink(
+                                            lyricsSource(ready), stringResource(R.string.music_lyrics_try_another),
+                                            Modifier.offset(x = if (ready.others) -LINK_ROOM else 0.dp)
+                                                .focusRequester(sourceFocus).onFocusChanged { onLyricsSource = it.isFocused }
+                                                .remoteStep(Key.DirectionUp) { tabFocus.tryRequestFocus() }
+                                                .remoteStep(Key.DirectionRight) { true }, // Nothing is beside it there.
+                                            onClick = if (ready.others) lyricsViewModel::tryAnotherSource else null,
+                                            room = if (touch) 8.dp else 2.dp, size = MusicType.Small, rest = 0.6f
+                                        )
+                                    }
                                 )
                                 NowPlayingTab.QUEUE -> QueuePanel(state, below = seekFocus)
                                 NowPlayingTab.INFO -> if (station != null) RadioNowPlayingInfo(station) else NowInfoPanel(
@@ -547,14 +545,11 @@ internal fun Modifier.remoteStep(key: Key, go: () -> Boolean) = onPreviewKeyEven
 
 internal val LINK_ROOM = 6.dp
 
-/** The line over the seek bar that names the lyrics' source. */
-private val LYRICS_SOURCE_LINE = 24.dp
-
-/** A name that opens something when there is an [onClick] (the song's artist, the next lyrics source). [room]: above and below the name, in the highlight and for a finger. */
+/** A name that opens something when there is an [onClick] (the song's artist, the next lyrics source). [room]: above and below the name, in the highlight and for a finger. [rest]: how strong it is when not highlighted. */
 @Composable
-internal fun NowPlayingLink(name: String, opens: String, modifier: Modifier, onClick: (() -> Unit)?, room: Dp = 2.dp, size: TextUnit = MusicType.Title) {
+internal fun NowPlayingLink(name: String, opens: String, modifier: Modifier, onClick: (() -> Unit)?, room: Dp = 2.dp, size: TextUnit = MusicType.Title, rest: Float = 0.78f) {
     var focused by remember { mutableStateOf(false) }
-    val color = musicInk(focused).copy(alpha = if (focused) 1f else 0.78f)
+    val color = musicInk(focused).copy(alpha = if (focused) 1f else rest)
     val link = if (onClick == null) Modifier else Modifier
         .musicFrosted(focused, RoundedCornerShape(8.dp))
         .onFocusChanged { focused = it.isFocused }

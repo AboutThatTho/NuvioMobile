@@ -567,7 +567,7 @@
     <string name="home_rows_music_shuffle_hint">Vrstica je prikazana v naključnem vrstnem redu, novem ob vsakem zagonu aplikacije. Izklopljeno ohrani vrstni red vrstice.</string>
     <string name="home_rows_pick_music_loading">Nalaganje vaših seznamov predvajanja…</string>
     <string name="home_rows_pick_music_none">Ni še seznamov predvajanja ali radijskih zbirk. Ustvarite jih v Glasbi ali se tam prijavite v YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Skladbe, albumi, izvajalci, seznami predvajanja in radijske postaje, pripete v Glasbi, kot majhne ploščice. OK predvaja; pridržite OK za možnosti</string>
+    <string name="home_rows_pick_music_pins_hint">Albumi, izvajalci, seznami predvajanja in radijske postaje, pripeti v Glasbi, kot majhne ploščice. OK predvaja; pridržite OK za možnosti</string>
     <string name="home_rows_pick_music_playlist">Seznam predvajanja ali radijska zbirka</string>
     <string name="home_rows_pick_music_playlist_hint">Eden od vaših seznamov predvajanja na tem televizorju ali v YouTube Music oziroma radijska zbirka. OK predvaja od te skladbe ali postaje; pridržite OK za možnosti</string>
     <string name="home_rows_pick_radio_collection_hint">Vaša lastna zbirka postaj. OK predvaja; pridržite OK za možnosti</string>

@@ -104,12 +104,13 @@ internal fun MusicItemMenuHost() {
     }
 }
 
-/** Pin to Your Music, or take it off, in any of the menus. */
+/** Pin to Your Music, or take it off, in any of the menus; [onlyUnpin]: just taking it off, when it is there. */
 @Composable
-internal fun MusicPinRow(pin: MusicHomePin, onClose: () -> Unit) {
+internal fun MusicPinRow(pin: MusicHomePin, onClose: () -> Unit, onlyUnpin: Boolean = false) {
     val context = LocalContext.current
     remember(context) { MusicHomePins.init(context) }
     val pinned = MusicHomePins.pins.collectAsState().value.any { it.key == pin.key }
+    if (onlyUnpin && !pinned) return
     NuTubeSheetRow(
         stringResource(if (pinned) R.string.music_menu_unpin else R.string.music_pin_to_home),
         onClick = { onClose(); MusicHomePins.toggle(context, pin) }

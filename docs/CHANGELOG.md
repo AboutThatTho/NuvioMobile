@@ -10,8 +10,9 @@ Everything since 1.3.0-beta.3.
 - Pictures on TV boxes with little memory: a site that doesn't answer no longer keeps every other picture in the app waiting.
 - Music's account button shows its icon, and the Now Playing button a music note, until their pictures have loaded.
 - Now Playing in Music has more room on a TV and a tablet held sideways: the song's name is under its cover, and the seek bar and all buttons share the bottom, so lyrics, Up Next and Info are taller and five lines of lyrics fit again.
-- Now Playing on a TV and a tablet held sideways: the lyrics' source is plain text above the seek bar. OK on it goes to the next source, and the lyrics fade from one to the other.
-- Now Playing: Like, Add to Playlist and Pin are next to the play buttons, and Shuffle and Repeat moved to the other end of the row.
+- Now Playing on a TV and a tablet held sideways: the lyrics' source is small text right under the last line. OK on it goes to the next source, and the lyrics fade from one to the other.
+- Now Playing: Like and Add to Playlist are next to the play buttons, and Shuffle and Repeat moved to the other end of the row.
+- Music: songs can no longer be pinned, in Now Playing or in a song's menu. Songs you had pinned stay in Your Music until you take them off with hold OK. Albums, artists, playlists and radio stations can still be pinned.
 - Music: round buttons no longer stretch when they're highlighted. Each keeps its size and shows a small label under it, like on a movie's page.
 - Liked Songs and History on a TV: Down from the buttons goes to the first song, and Up from it goes to the sort menu, now a button at the end of the line over the songs.
 - Music: Back returns to the card you opened and to where you had scrolled, instead of to the tabs at the top.
