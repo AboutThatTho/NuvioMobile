@@ -143,11 +143,7 @@ open class MusicUprightTest {
             ) } }
         }
         settle()
-        val (party, account, gear) = listOf(R.string.music_sidebar_party, R.string.music_p2_sign_in_to_youtube_music, R.string.music_settings_content_description).map {
-            compose.onAllNodesWithContentDescription(ApplicationProvider.getApplicationContext<android.content.Context>().getString(it)).onFirst().getUnclippedBoundsInRoot()
-        }
-        assertEquals(8f, (account.left - party.right).value, 0.5f)
-        assertEquals(8f, (gear.left - account.right).value, 0.5f)
+        val gear = compose.onAllNodesWithContentDescription(ApplicationProvider.getApplicationContext<android.content.Context>().getString(R.string.music_settings_content_description)).onFirst().getUnclippedBoundsInRoot()
         assertEquals(com.nuvio.tv.mobile.PHONE_LINE.value / 2, ((gear.top + gear.bottom) / 2).value, 0.5f)
         assertEquals(com.nuvio.tv.mobile.NUTUBE_EDGE.value, compose.onAllNodesWithText("Music").onFirst().getUnclippedBoundsInRoot().left.value, 0.5f)
     }

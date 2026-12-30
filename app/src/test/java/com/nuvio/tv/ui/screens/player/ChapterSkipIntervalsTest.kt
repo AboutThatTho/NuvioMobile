@@ -168,10 +168,13 @@ class ChapterSkipIntervalsTest {
     }
 
     @Test
-    fun `end credits may run to ten minutes`() {
-        fun credits(end: Long) = ChapterSkipIntervals.fromChapters(chapters(0L to "Episode", 3_000_000L to "End Credits"), end)
-        assertEquals(1, credits(3_590_000L).size)
-        assertTrue(credits(3_610_000L).isEmpty())
+    fun `end credits may run to fifteen minutes`() {
+        for (name in listOf("End Credits", "Ending Credits", "Credits")) {
+            fun credits(end: Long) = ChapterSkipIntervals.fromChapters(chapters(0L to "Episode", 3_000_000L to name), end)
+            assertEquals(1, credits(3_890_000L).size)
+            assertTrue(credits(3_910_000L).isEmpty())
+            assertTrue(ChapterSkipIntervals.isCreditsTitle(name))
+        }
     }
 
     @Test

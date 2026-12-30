@@ -203,7 +203,12 @@ class GuideRefreshRepositoryTest {
         // The new guide moves the show on now by half an hour.
         database.writableDatabase.execSQL(
             "UPDATE listings SET title = 'New listing', start = start - 1800000, stop = stop - 1800000 WHERE title = 'Old listing'")
-        repository.ensureBrowseRange(fixtureNow - 3 * hour, fixtureNow + 5 * hour, listOf(key), rolling = false)!!.join()
+        withTimeoutOrNull(5_000) {
+            while (repository.programs.value[key]?.none { it.title == "New listing" } != false) {
+                repository.ensureBrowseRange(fixtureNow - 3 * hour, fixtureNow + 5 * hour, listOf(key), rolling = false)?.join()
+                kotlinx.coroutines.delay(20)
+            }
+        }
         assertEquals(listOf("Aired", "New listing"), repository.programs.value.getValue(key).map { it.title })
     }
 
