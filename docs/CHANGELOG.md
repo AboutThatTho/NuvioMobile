@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.3.
 
+- Sports: games are now found on channels and in guides written in Hebrew, Arabic, Russian, Greek, Chinese, Japanese, Korean and other alphabets.
 - Home, TV Guide and Sports scroll more smoothly: previews, tables and pictures further ahead wait until you stop, and the graphics chip is woken the moment you press a button.
 - Title pages and folders open more smoothly: the page before stays until the new one is there, without a dark flash or a jump in the shading.
 - Parental controls: restoring a backup and turning off the adult lock ask for the PIN first, and the PIN is hidden while you type it.

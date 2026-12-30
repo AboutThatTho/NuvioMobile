@@ -31,3 +31,20 @@ fun EpgDatabase.sportsRowsWords(): Set<String> = runCatching {
     out
 }.getOrDefault(emptySet())
 fun EpgDatabase.startSportsRows(): SportsRowsWriter = SportsRowsWriter()
+
+/**
+ * The first and last stored title of every guide channel a playlist channel points at: enough to see what
+ * alphabets the guide is written in, without reading it all.
+ */
+internal fun EpgDatabase.forEachChannelTitle(onTitle: (String) -> Unit) {
+    val db = readableDatabase
+    val gids = db.rawQuery("SELECT DISTINCT gid FROM chan ORDER BY gid", null)
+        .use { c -> ArrayList<Long>(c.count).also { while (c.moveToNext()) it += c.getLong(0) } }
+    // A few hundred at a time, so an answer never needs a second read of the database.
+    for (batch in gids.chunked(400)) {
+        val these = "WHERE gid IN (${batch.joinToString(",")}) GROUP BY gid"
+        db.rawQuery("SELECT title FROM listings WHERE rowid IN " +
+            "(SELECT min(rowid) FROM listings $these UNION SELECT max(rowid) FROM listings $these)", null
+        ).use { c -> while (c.moveToNext()) onTitle(c.getString(0)) }
+    }
+}

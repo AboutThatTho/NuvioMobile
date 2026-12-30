@@ -476,7 +476,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EpgDatabaseReads.kt`: links(), readStableLinks(), listedKeys(), StoredCoverage, storedCoverage(), forEachLinkRow(), readLinks(), groups(), allGroups(), readAllGroups(), +18
 - `EpgDatabaseRevisions.kt`: addColumnIfMissing(), putFingerprint(), parts(), revision(), changedSourceStarts(), putRevision(), linkedSourceStarts(), newRevision(), fingerprint(), hasPendingTitleMigration()
 - `EpgDatabaseSources.kt`: startSource(), markUnfinishedDead(), sourceState(), sourceExtraIds(), sourceChannels(), guideChannels(), releaseUnused(), applyGuide(), sameGuideLinks(), putAuto(), +4
-- `EpgDatabaseSports.kt`: ensureSportsTables(), sportsRowsInfo(), sportsRowsWords(), startSportsRows()
+- `EpgDatabaseSports.kt`: ensureSportsTables(), sportsRowsInfo(), sportsRowsWords(), startSportsRows(), forEachChannelTitle()
 - `EpgDatabaseWrites.kt`: putChannelRange(), deleteChannels(), purgeDead(), purgeDeadNow(), emptyOut(), emptyOutNow(), gently(), clearUpLater(), clearUpSoon(), clearUpNow(), +5
 - `GuideAhead.kt`: GuideAhead
 - `GuideOverlap.kt`: GuideOverlap
@@ -551,6 +551,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiGuideNameColumn.kt`: GuideNameMarks, guideNameWidth(), GuideNameCell()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, NuvioSize(), MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), +2
 - `MuiOwnBackups.kt`: MuiOwnBackups()
+- `MuiPageBackground.kt`: muiScreenBackground()
 - `MuiPreviewInfo.kt`: PreviewInfo()
 - `MuiShowMenu.kt`: ShowRecording, showRecording(), toggleShowRecording(), isReminded(), isNamed(), recordItems(), MuiRecordMenu(), MuiGuideShowMenu()
 - `MuiSportsBar.kt`: SportsTab, MuiSportsTopBar(), MuiSportsRow(), SportsRowState, MuiSportsRowMenus()
@@ -645,13 +646,14 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsFeedsRaces.kt`: sessionOf(), raceWeekend(), standingsOf(), matchesOf(), progressOf(), playTextCode()
 - `SportsFeedsSummary.kt`: parseSummary(), periodLabel(), parseFixtures()
 - `SportsFeedsWrestling.kt`: wrestlingLeague(), parseWrestling()
+- `SportsForeignNames.kt`: SportsForeignNames
 - `SportsGameDetails.kt`: WATCH_WIDTH, TEAM_WASH_HEIGHT, GamePreviewHeader(), TeamColourWash(), GameScoreColumn(), periodsAddUp(), periodHeading(), PeriodTable(), ScrollingDetails(), standingPosWidth(), +3
 - `SportsGamePage.kt`: GamePage()
 - `SportsHub.kt`: SportsHub(), SportsScoresToggle(), SportsHubHeader(), ScoreboardStrip(), SportsPill()
 - `SportsMatcherGuide.kt`: showsOnAt(), guideEvents(), guideListingsDays(), guideEventsFrom(), mergeSameSession(), sessionWords(), otherSport(), guideHitsBySlot(), guideHitsBySlotOnce(), hitsBySlot(), +1
 - `SportsMatcherStore.kt`: esc(), unesc(), saveLines(), loadLines(), writeShow(), readShow(), saveSlots(), loadSlots(), saveDays(), loadDays()
 - `SportsMatcherTable.kt`: scanGuideText(), readRows(), configureTable(), tableNote(), rejectTable(), canonicalHits(), takeTableNotes(), refreshTable(), pickSource(), tableCovers(), +2
-- `SportsMatcherTerms.kt`: wrestlingTitle(), nameNorm(), fillerOrLoop(), termsFor()
+- `SportsMatcherTerms.kt`: wrestlingTitle(), nameNorm(), fillerOrLoop(), termsInGuideLanguages(), termsFor()
 - `SportsOtherFeeds.kt`: OtherFeeds
 - `SportsPageWash.kt`: SportsPageWash, drawTeamWash()
 - `SportsPressGuard.kt`: swallowPressFromBefore()
@@ -664,6 +666,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsRepositorySettings.kt`: updateFollows(), toggleTeam(), moveRow(), setPins(), toggleLeague(), addWord(), removeWord(), markSetUp(), isReminded(), toggleReminder(), +14
 - `SportsRepositoryUpdates.kt`: updateLoop(), updateOnce(), focused, focusLeague(), leagueSettled(), updateRugbyLive(), otherLeagueEvery(), lastChecked(), sameAsLast(), saveGames(), +15
 - `SportsSchools.kt`: SportsSchools
+- `SportsScripts.kt`: SportsScripts
 - `SportsStrings.kt`: SportsStrings, sportsText()
 - `SportsSwitches.kt`: SportsSwitches
 - `SportsType.kt`: SportsType
@@ -1782,9 +1785,11 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsAddonRetryTest.kt`: SportsAddonRetryTest
 - `SportsAlertAgeTest.kt`: SportsAlertAgeTest
 - `SportsBackendTest.kt`: SportsBackendTest
+- `SportsForeignNamesTest.kt`: SportsForeignNamesTest
 - `SportsGameOnNowTest.kt`: SportsGameOnNowTest
 - `SportsHideScoresTest.kt`: SportsHideScoresTest
 - `SportsHomeOfferTest.kt`: SportsHomeOfferTest
+- `SportsOtherAlphabetsTest.kt`: SportsOtherAlphabetsTest
 - `SportsSchoolNamesTest.kt`: SportsSchoolNamesTest
 - `SportsSharedFilesTest.kt`: SportsSharedFilesTest
 - `SportsSwitchesTest.kt`: SportsSwitchesTest
@@ -3639,7 +3644,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiGuide.kt`: MuiGuide(), GuideProgramDescription(), guideRenderWindow(), archiveRenderWindow(), guideHistoryStart(), guideRowShows(), adjacentGuideShow(), guideKeyWasHeld(), canStepLeft(), GuideLeftRepeats, +7
 - `MuiGuideDisplay.kt`: MuiDisplayTab, MuiGuideDisplayPanel()
 - `MuiHighlights.kt`: HighlightsRow()
-- `MuiKit.kt`: MuiThemeColors, Mui, MuiScale(), MUI_DESIGN_WIDTH, LocalMuiK, LocalMuiScaled, MuiTopClock(), muiScreenBackground(), muiCard(), MuiMargin, +56
+- `MuiKit.kt`: MuiThemeColors, Mui, MuiScale(), MUI_DESIGN_WIDTH, LocalMuiK, LocalMuiScaled, MuiTopClock(), muiCard(), MuiMargin, MuiTopBarHeight, +55
 - `MuiLeagueBadge.kt`: LeagueBadgeWindow, LEAGUE_MARK_FRACTION, knownLeagueBadge(), loadBadge(), GameLeagueBadge()
 - `MuiLeagueList.kt`: LeagueOrigin, MuiTopFootball, leagueOrigin(), MuiCountryRank(), MuiLeagueList()
 - `MuiLeagueNetworks.kt`: MuiLeagueNetworks(), MuiNetworkPicker(), MuiNetworkMenu(), MuiSportsVideo()

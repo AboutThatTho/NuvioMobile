@@ -683,8 +683,8 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
   - `MuiCalendar.kt`
 - `livetv/mui/`
   - `MuiFollowPage.kt`
-  - `MuiKit.kt`
   - `MuiLiveTv.kt`
+  - `MuiPageBackground.kt`
   - `MuiSports.kt`
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt`

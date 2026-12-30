@@ -45,6 +45,14 @@ internal fun SportsMatcher.fillerOrLoop(ch: LiveChannel, p: EpgProgram, gameChan
     // The listing repeats the whole (multi-word) channel name: filler ("CINE PRO NXT").
     return c.contains(' ') && c.length >= 8 && " $t ".contains(" $c ")
 }
+/** [termsFor], with what the teams and the competition are called in the guide's other languages. */
+internal fun SportsMatcher.termsInGuideLanguages(ev: SportsEvent): Terms {
+    val terms = termsFor(ev)
+    val league = SportsCatalog.league(ev.leagueId) ?: return terms
+    val away = ev.away?.takeIf { terms.twoTeams }?.let { foreign.team(it.team, league) }
+    val home = ev.home?.takeIf { terms.twoTeams }?.let { foreign.team(it.team, league) }
+    return terms.with(away, home, foreign.league(league.id))
+}
 internal fun SportsMatcher.termsFor(ev: SportsEvent): Terms {
     val league = SportsCatalog.league(ev.leagueId)
     val leagueWords = league?.guideWords.orEmpty().map { norm(it).trim() }.filter { it.length >= 2 }
