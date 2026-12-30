@@ -83,8 +83,8 @@ object AppTileImages {
     val cache = object : LruCache<String, Bitmap>(24 * 1024 * 1024) {
         override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
     }
-    fun key(app: InstalledApp, shape: AppTileShape) = app.packageName + "|" + app.iconKey + "|" + shape.key
-    fun peek(app: InstalledApp, shape: AppTileShape): Bitmap? = cache.get(key(app, shape))
+    fun key(app: InstalledApp, shape: AppTileShape, look: AppTileLook) = app.packageName + "|" + app.iconKey + "|" + shape.key + "|" + look.name
+    fun peek(app: InstalledApp, shape: AppTileShape, look: AppTileLook): Bitmap? = cache.get(key(app, shape, look))
 }
 
 /**
@@ -409,12 +409,12 @@ class InstalledAppsRepository @Inject constructor(
     }
 
     /** The app's banner (TV apps) or icon for [tileShape], from the icon pack if one applies, loaded off the main thread and remembered. */
-    suspend fun image(app: InstalledApp, tileShape: AppTileShape = AppTileShapeStore.shape.value): Bitmap? {
-        val cacheKey = AppTileImages.key(app, tileShape)
+    suspend fun image(app: InstalledApp, tileShape: AppTileShape = AppTileShapeStore.shape.value, look: AppTileLook = AppTileLook.DARK): Bitmap? {
+        val cacheKey = AppTileImages.key(app, tileShape, look)
         images.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
-            chosenIcon(app.packageName, app.componentName, if (tileShape.usesIcon) PackPicture.ICON else PackPicture.BANNER)?.let { picked ->
-                val art = if (tileShape.usesIcon) AppTileArt.prepare(picked, tileShape.round) else picked
+            chosenIcon(app.packageName, app.componentName, if (tileShape.usesIcon) PackPicture.ICON else PackPicture.BANNER, look)?.let { picked ->
+                val art = if (tileShape.usesIcon) AppTileArt.prepare(picked, tileShape.round, look) else picked
                 images.put(cacheKey, art)
                 return@withContext art
             }
@@ -438,13 +438,13 @@ class InstalledAppsRepository @Inject constructor(
      * The icon the user chose for [packageName] in Apps: an image picked from a file, an icon picked from a pack, or
      * the icon pack's icon for it. Null for the app's own icon. Call off the main thread.
      */
-    private suspend fun chosenIcon(packageName: String, component: ComponentName?, picture: PackPicture): Bitmap? {
+    private suspend fun chosenIcon(packageName: String, component: ComponentName?, picture: PackPicture, look: AppTileLook = AppTileLook.DARK): Bitmap? {
         IconChoice.fileName(savedIcons.value[packageName])?.let { name ->
             runCatching { BitmapFactory.decodeFile(File(customIconDir(), name).path) }.getOrNull()?.let { return it }
         }
         return runCatching {
             packDrawable(packageName, component)
-                ?.let { (pack, drawable) -> iconPackManager.loadSpecificIcon(pack, drawable, picture) }?.asAndroidBitmap()
+                ?.let { (pack, drawable) -> iconPackManager.loadSpecificIcon(pack, drawable, picture, look) }?.asAndroidBitmap()
         }.getOrNull()
     }
 

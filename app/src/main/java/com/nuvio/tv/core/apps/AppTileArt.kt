@@ -28,10 +28,10 @@ object AppTileArt {
      * WHOLE on a dark backdrop from its own colours: fitted inside the circle for [round] tiles (circle, pill), inside
      * an inset square for the others. Never cropped, so a wide logo keeps its sides.
      */
-    fun prepare(source: Bitmap, round: Boolean = false): Bitmap {
+    fun prepare(source: Bitmap, round: Boolean = false, look: AppTileLook = AppTileLook.DARK): Bitmap {
         val w = source.width.toFloat()
         val h = source.height.toFloat()
-        if (kotlin.math.abs(w - h) <= maxOf(w, h) * 0.04f && cornersSolid(source)) {
+        if (kotlin.math.abs(w - h) <= maxOf(w, h) * 0.04f && cornersSolid(source, look.cornerAlpha)) {
             return Bitmap.createScaledBitmap(source, SIZE, SIZE, true)
         }
         val out = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
@@ -70,11 +70,11 @@ object AppTileArt {
         return out
     }
 
-    /** True when the four corners are (almost) opaque, so the icon already fills its square. */
-    private fun cornersSolid(b: Bitmap): Boolean {
+    /** True when the four corners are (almost) opaque, or a glass tile's, so the icon already fills its square. */
+    private fun cornersSolid(b: Bitmap, atLeast: Int): Boolean {
         val m = (b.width * 0.03f).toInt().coerceAtLeast(1)
         val points = listOf(m to m, (b.width - 1 - m) to m, m to (b.height - 1 - m), (b.width - 1 - m) to (b.height - 1 - m))
-        return points.all { (x, y) -> Color.alpha(b.getPixel(x, y)) >= 230 }
+        return points.all { (x, y) -> Color.alpha(b.getPixel(x, y)) >= atLeast }
     }
 
     /** A dark colour from the icon's own: the average of its visible pixels, darkened and calmed. */

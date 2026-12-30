@@ -50,7 +50,7 @@ A panel's fill can also run from one colour into others: `{"from": "top", "stops
 | `overArtwork` | `button`, `ink`, `edge`, `raised`: the buttons over Home's pictures |
 | `controls` | `edge`, `ring`: the line round buttons, and round the highlighted one |
 | `pages` | `card`, `raised`, `highlight`, `line`, `track`: Live TV, Sports and the like. All five or none |
-| `effects` | `glow`, `outlinedTabs`, `litPages`, `softRows`: true or false |
+| `effects` | `glow`, `outlinedTabs`, `litPages`, `softRows`: true or false; `appTiles`: `dark`, `glass` or `pastel`, what is behind the logos of Nuvio Launcher Icons |
 | `pageLight` | `color` and `stops`: light in the page's background |
 | `headingFont` | `roboto_flex` |
 | `shapes` | corners: `buttons`, `rows`, `textBoxes`, `overArtwork`, `badges` (0 to 40, or `"round"`), `dialogs`; `ring` (1 to 6); `tileGrowth`, `buttonGrowth` (percent); `panelRoom`, `menuGap` |

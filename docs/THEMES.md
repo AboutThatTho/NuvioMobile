@@ -125,6 +125,12 @@ picture would redraw every screen. A white or grey accent gives a soft violet, a
 (MIT) does; the filled highlight and the heading font (Roboto Flex, OFL 1.1) are from there too. Material has nothing
 see-through and nothing blurred.
 
+## App tiles
+
+A theme also picks what is behind the logos of Nuvio Launcher Icons (`appTiles`, `core/apps/AppTileLook.kt`): Classic the
+pack's own very dark tile, Glass see-through dark glass with a light edge, Material a pastel of each app's own colour. The
+pack's pictures are a logo on a tile, as two layers. Pictures from the app itself or another pack stay as they are.
+
 ## See-through colours
 
 Glass's cards and edges are white at about a tenth of its strength. `copy(alpha = 0.6f)` on one makes it nearly white:

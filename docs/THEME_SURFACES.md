@@ -321,7 +321,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 233 in 60 files.
+`NuvioMenuRow`. 234 in 60 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -345,7 +345,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `mobile/`
   - `MobileNuTubeControls.kt`
 - `ui/components/`
-  - `AppIconChoiceDialog.kt` ×5
+  - `AppIconChoiceDialog.kt` ×6
   - `ContinueWatchingOptionsDialog.kt` ×8
   - `InstalledAppActionsDialog.kt` ×12
   - `NuvioDropDown.kt`
@@ -706,7 +706,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 184 in 84 files.
+Other values of the theme (`NuvioTheme.skin`). 186 in 85 files.
 
 - `./`
   - `MainActivity.kt`
@@ -731,7 +731,7 @@ Other values of the theme (`NuvioTheme.skin`). 184 in 84 files.
   - `MobileWelcome.kt`
 - `ui/components/`
   - `HeroMetaBadges.kt` ×4
-  - `InstalledAppCard.kt` ×2
+  - `InstalledAppCard.kt` ×3
   - `LightweightCard.kt`
   - `NuvioButtons.kt` ×2
   - `NuvioDialog.kt` ×2
@@ -784,6 +784,7 @@ Other values of the theme (`NuvioTheme.skin`). 184 in 84 files.
   - `SearchRecent.kt` ×4
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
+  - `AppTileStyleDialog.kt`
   - `CustomThemeEditor.kt` ×2
   - `DebridSettingsAuth.kt`
   - `DebridSettingsDialogs.kt`

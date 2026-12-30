@@ -623,6 +623,7 @@ to change a line, change the KDoc.
   - `readable()`
   - `hue()`: 0 to 360.
   - `seenHue()`: The hue as the eye sees it (Oklab's), 0 to 360: evenly spread, where [hue] bunches the blues and greens.
+  - `pastelOf()`: This colour's hue at a Material [chroma] and [tone]; a colour with little hue of its own gets less of it.
   - `isGrey()`: White, black, or too grey to have a hue worth using.
 - `SpacingTokens.kt`
   - `NuvioScreenSpacing`

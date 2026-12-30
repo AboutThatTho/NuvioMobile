@@ -259,13 +259,15 @@ class IconPackManager @Inject constructor(
     /**
      * Loads [picture] of a specific named drawable from an icon pack APK, or the drawable itself when the pack has no
      * such picture of it. So an icon picked while the tiles were circles gives its banner once they are banners.
+     * Our own pack's logos get the tile of the theme's [look].
      */
     suspend fun loadSpecificIcon(
         iconPackPackage: String,
         drawableName: String,
-        picture: PackPicture = PackPicture.BANNER
+        picture: PackPicture = PackPicture.BANNER,
+        look: AppTileLook = AppTileLook.DARK
     ): ImageBitmap? = withContext(Dispatchers.Default) {
-        val own = if (iconPackPackage == DEFAULT_PACK) loadDrawableFromPack(iconPackPackage, picture.nameFor(drawableName)) else null
+        val own = if (iconPackPackage == DEFAULT_PACK) loadDrawableFromPack(iconPackPackage, picture.nameFor(drawableName), look) else null
         own ?: loadDrawableFromPack(iconPackPackage, drawableName)
     }
 
@@ -475,7 +477,7 @@ class IconPackManager @Inject constructor(
      * Resolves the named drawable from the external icon pack APK using [PackageManager.getResourcesForApplication].
      * Supports both "drawable" and "mipmap" resource types and scales 16:9 banners and icons crisply without distortion.
      */
-    fun loadDrawableFromPack(iconPackPackage: String, rawDrawableName: String): ImageBitmap? {
+    fun loadDrawableFromPack(iconPackPackage: String, rawDrawableName: String, look: AppTileLook = AppTileLook.DARK): ImageBitmap? {
         val drawableName = cleanDrawableName(rawDrawableName)
         if (drawableName.isBlank()) return null
         return runCatching {
@@ -510,7 +512,7 @@ class IconPackManager @Inject constructor(
                 192 to 192
             }
 
-            drawable.toBitmap(width = w, height = h).asImageBitmap()
+            (look.draw(drawable, w, h) ?: drawable.toBitmap(width = w, height = h)).asImageBitmap()
         }.getOrNull()
     }
 }
