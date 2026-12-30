@@ -610,7 +610,7 @@ private fun AlbumDetailContent(
         if (detail.songs.size > 1) MusicShuffleButton { onPlay(detail.songs.shuffled(), 0) }
     }
     Column(modifier) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    MusicNamed { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         MusicArtwork(
             url = detail.album.coverArt?.let { MusicNavidrome.coverUrl(MusicNavidrome.config.value, it) },
             modifier = Modifier.size(84.dp),
@@ -643,7 +643,7 @@ private fun AlbumDetailContent(
             )
         }
         if (!upright) buttons()
-    }
+    } }
     if (upright) {
         Spacer(Modifier.height(10.dp))
         MusicActions(buttons)
@@ -688,7 +688,7 @@ private fun PlaylistDetailContent(
         )
     }
     Column(modifier) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    MusicNamed { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         MusicArtwork(
             url = detail.playlist.coverArt?.let {
                 MusicNavidrome.coverUrl(MusicNavidrome.config.value, it)
@@ -726,7 +726,7 @@ private fun PlaylistDetailContent(
             }
         }
         if (!upright) buttons()
-    }
+    } }
     if (upright) {
         Spacer(Modifier.height(10.dp))
         MusicActions(buttons)

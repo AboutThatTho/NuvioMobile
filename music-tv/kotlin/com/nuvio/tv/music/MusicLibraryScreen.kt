@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import androidx.compose.ui.focus.focusRequester
 import com.nuvio.tv.youtube.focusSoon
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -48,6 +49,7 @@ internal fun MusicLocalPlaylistScreen(
     val columns = rememberTrackColumns(songs)
     val playFocus = remember { FocusRequester() }
     val backFocus = remember { FocusRequester() }
+    val firstSong = remember { FocusRequester() }
     val (tint, onArt) = rememberArtTint(songs.firstNotNullOfOrNull { it.thumbnailUrl })
     val listState = rememberLazyListState()
     pageArt.Show(photo = null, tint = tint, list = listState, onBack = onBack)
@@ -56,7 +58,7 @@ internal fun MusicLocalPlaylistScreen(
         focusSoon(if (songs.isEmpty()) backFocus else playFocus)
     }
 
-    LazyColumn(
+    MusicHeaderScroll(listState, pageArt) { LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
@@ -71,13 +73,15 @@ internal fun MusicLocalPlaylistScreen(
                 pageArt = pageArt,
                 onBack = onBack,
                 backFocus = backFocus,
+                playFocus = playFocus,
+                firstSong = firstSong,
                 cover = { size -> MusicCollectionCover(size, playlist.name, url = null, mixed = songs, onArtColor = onArt) }
             ) {
                 if (songs.isNotEmpty()) {
                     MusicPlayButtons(playFocus, onPlay = { onPlay(0) }, onShuffle = onShuffle)
                     MusicDownloadAllButton(songs)
                 }
-                MusicRoundButton(Icons.Default.Delete, stringResource(R.string.music_p2_delete_playlist), named = true, onClick = onDelete)
+                MusicRoundButton(Icons.Default.Delete, stringResource(R.string.music_p2_delete_playlist), onClick = onDelete)
             }
         }
         if (songs.isEmpty()) {
@@ -101,11 +105,11 @@ internal fun MusicLocalPlaylistScreen(
                     isPlaying = playing.running && playing.videoId == song.videoId,
                     onClick = { onPlay(index) },
                     columns = columns,
-                    modifier = musicSongRow(),
+                    modifier = musicSongRow().then(if (index == 0) Modifier.focusRequester(firstSong) else Modifier),
                     numbered = !upright,
                     cover = if (upright) 52.dp else 44.dp
                 )
             }
         }
-    }
+    } }
 }

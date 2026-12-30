@@ -172,7 +172,7 @@ fun MusicScreen(
     var lastAccountKey by rememberSaveable { mutableStateOf<String?>(null) }
     var openPlaylistId by rememberSaveable { mutableStateOf<String?>(null) }
     var cardPage by rememberSaveable { mutableStateOf<MusicCardPage?>(null) }
-    val pageCard = remember { FocusRequester() }
+    val places = rememberMusicPagePlaces()
     val hero = remember { MusicHeroState() }
     val pageArt = remember { MusicPageArt() }
     val topNavFocus = remember { FocusRequester() }
@@ -389,10 +389,19 @@ fun MusicScreen(
     // Without this, tapping a tab (which does not move focus) or closing Integrations leaves
     // the remote with no focused control, and the next D-pad press lands somewhere random.
     // The Search page has no tab: its results start on the picked filter, its moods on the magnifier.
-    LaunchedEffect(state.tab, musicOverlayOpen, state.search.query) {
+    // Back from a page goes to the card it was opened from instead ([MusicPagePlaces]).
+    val pages = listOfNotNull("tab ${state.tab}", state.explore.selected?.let { "mood ${it.browseId} ${it.title}" }, cardPage?.name, openPlaylist?.id) +
+        viewModel.openDetails().takeIf { state.detail.open }.orEmpty()
+    var anchored by remember { mutableStateOf<Any?>(null) }
+    LaunchedEffect(pages, musicOverlayOpen, state.search.query) {
+        if (places.update(pages) && places.goBack()) return@LaunchedEffect
         if (!musicOverlayOpen) {
             kotlinx.coroutines.delay(300)
-            when {
+            val here = state.tab to state.search.query
+            // Now Playing closed: the highlight is still where it was.
+            val stays = anchored == here && cameFrom == null && places.highlighted()
+            anchored = here
+            if (!stays) when {
                 cameFrom != null -> cameFrom
                 state.tab != MusicTab.SEARCH -> topNavFocus
                 state.search.submitted -> searchFilterFocus
@@ -408,7 +417,7 @@ fun MusicScreen(
     ) {
         when {
             showNowPlaying -> showNowPlaying = false
-            state.detail.open -> viewModel.closeDetail()
+            state.detail.open -> viewModel.backFromDetail()
             openPlaylistId != null -> openPlaylistId = null
             cardPage != null -> cardPage = null
             else -> viewModel.closeMood()
@@ -491,8 +500,8 @@ fun MusicScreen(
                     )
                 }
             }
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                when {
+            Box(Modifier.weight(1f).fillMaxWidth().musicPageEdges { (state.tab != MusicTab.SEARCH && topNavFocus.tryRequestFocus()) || search.iconFocus.tryRequestFocus() }) {
+                if (servicePage) when {
                     showWebDav -> MusicWebDavScreen(
                         onClose = {
                             showWebDav = false
@@ -535,7 +544,7 @@ fun MusicScreen(
                             showIntegrations = true
                         }
                     )
-                    showIntegrations -> MusicIntegrationsScreen(
+                    else -> MusicIntegrationsScreen(
                         onClose = { showIntegrations = false },
                         onOpenWebDav = {
                             showIntegrations = false
@@ -554,9 +563,10 @@ fun MusicScreen(
                             showSources = true
                         }
                     )
+                } else places.Show(pages.last()) { when {
                     state.detail.open -> MusicDetailScreen(
                         state = state.detail,
-                        onBack = viewModel::closeDetail,
+                        onBack = viewModel::backFromDetail,
                         onPlay = { index ->
                             viewModel.playDetail(index) { played() }
                         },
@@ -583,6 +593,23 @@ fun MusicScreen(
                         onBack = viewModel::closeMood,
                         onRetry = { state.explore.selected?.let(viewModel::openMood) },
                         onShelfItemClick = ::openShelfItem
+                    )
+                    openPlaylist != null -> MusicLocalPlaylistScreen(
+                        playlist = openPlaylist,
+                        onBack = { openPlaylistId = null },
+                        onPlay = { index -> play(openPlaylist.songs.map { it.toSong() }, index) },
+                        onShuffle = { play(openPlaylist.songs.map { it.toSong() }.shuffled(), 0) },
+                        pageArt = pageArt,
+                        onDelete = {
+                            MusicLibrary.deletePlaylist(openPlaylist.id)
+                            openPlaylistId = null
+                        }
+                    )
+                    cardPage == MusicCardPage.HISTORY -> MusicHistoryScreen(
+                        recents = recents.map { it.toSong() },
+                        onBack = { cardPage = null },
+                        onPlay = { songs, index -> play(songs, index) },
+                        pageArt = pageArt
                     )
                     cardPage == MusicCardPage.LIKED -> MusicLikedSongsScreen(
                         liked = likedSongs,
@@ -623,13 +650,10 @@ fun MusicScreen(
                         spotifyPlaylists = spotify.playlists,
                         onOpenSpotifyPlaylist = ::openSpotify,
                         likedCount = remember(likedSongs, state.accountLibrary.liked) { allLiked(likedSongs, state.accountLibrary.liked).size },
-                        onOpenLiked = { cameFrom = pageCard; cardPage = MusicCardPage.LIKED },
-                        likedFocus = pageCard,
+                        onOpenLiked = { cardPage = MusicCardPage.LIKED },
                         onOpenPin = { pin ->
-                            if (pin.kind == MusicHomePin.KIND_PLAYLIST) {
-                                openPlaylistId = pin.id
-                                viewModel.selectTab(MusicTab.LIBRARY)
-                            } else viewModel.openDetail(
+                            if (pin.kind == MusicHomePin.KIND_PLAYLIST) openPlaylistId = pin.id
+                            else viewModel.openDetail(
                                 browseId = pin.id,
                                 title = pin.title,
                                 subtitle = pin.subtitle,
@@ -642,10 +666,7 @@ fun MusicScreen(
                         homeRows = homeRows,
                         onPlayCurated = { songs, index -> play(songs, index) },
                         onOpenMix = { mix -> viewModel.openMix(mix, KnownText.of(context, mix.name)) },
-                        onOpenLocalPlaylist = { playlist ->
-                            openPlaylistId = playlist.id
-                            viewModel.selectTab(MusicTab.LIBRARY)
-                        },
+                        onOpenLocalPlaylist = { playlist -> openPlaylistId = playlist.id },
                         onOpenAccountPlaylist = { playlist ->
                             viewModel.openDetail(
                                 browseId = "account:playlist:${playlist.id}",
@@ -657,8 +678,7 @@ fun MusicScreen(
                         }
                     )
                     state.tab == MusicTab.DISCOVER -> MusicDiscoverScreen(
-                        onOpenNew = { cameFrom = pageCard; cardPage = MusicCardPage.NEW },
-                        newFocus = pageCard,
+                        onOpenNew = { cardPage = MusicCardPage.NEW },
                         newCover = state.explore.releases.firstNotNullOfOrNull { it.items.firstOrNull()?.thumbnailUrl },
                         curation = state.home.curation,
                         loading = state.home.curationLoading,
@@ -682,20 +702,6 @@ fun MusicScreen(
                             )
                         }
                     )
-                    state.tab == MusicTab.LIBRARY && openPlaylist != null ->
-                        MusicLocalPlaylistScreen(
-                            playlist = openPlaylist,
-                            onBack = { openPlaylistId = null },
-                            onPlay = { index ->
-                                play(openPlaylist.songs.map { it.toSong() }, index)
-                            },
-                            onShuffle = { play(openPlaylist.songs.map { it.toSong() }.shuffled(), 0) },
-                            pageArt = pageArt,
-                            onDelete = {
-                                MusicLibrary.deletePlaylist(openPlaylist.id)
-                                openPlaylistId = null
-                            }
-                        )
                     state.tab == MusicTab.LIBRARY -> MusicLibraryScreen(
                         liked = likedSongs,
                         recents = recents.map { it.toSong() },
@@ -725,7 +731,8 @@ fun MusicScreen(
                         onOpenArtist = { song -> viewModel.openArtist(song) },
                         onOpenLocal = { selectTab(MusicTab.LOCAL) },
                         onPlay = { songs, index -> play(songs, index) },
-                        pageArt = pageArt,
+                        onOpenLiked = { cardPage = MusicCardPage.LIKED },
+                        onOpenHistory = { cardPage = MusicCardPage.HISTORY },
                     )
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
@@ -759,7 +766,7 @@ fun MusicScreen(
                         searchFocus = search.iconFocus,
                         onFiltersShown = { searchFiltersShown = it }
                     )
-                }
+                } }
             }
             if (playback.song != null && rememberIsMobileView()) MusicMiniPlayer(
                 playback, onOpen = { showSettings = false; showNowPlaying = true }, onStopAndClear = { MusicPlaybackService.stopAndClear(context) }
@@ -869,7 +876,7 @@ internal fun MusicTextTheme(content: @Composable () -> Unit) {
 }
 
 /** A page opened from a card of a tab, which it goes back to: Liked Songs from Home, New from Discover. */
-private enum class MusicCardPage { LIKED, NEW }
+private enum class MusicCardPage { LIKED, HISTORY, NEW }
 
 internal class NowPlayingPanels {
     var showPlaylistPicker by mutableStateOf(false)

@@ -124,6 +124,9 @@ data class MusicSearchState(
             .filter { it.item.type == BrowseType.PLAYLIST && it.item.browseId != topBrowseId }
 }
 
+/** How many pages Back can go through, one opened from another. */
+private const val PAGES_UNDER = 10
+
 data class MusicDetailState(
     val open: Boolean = false,
     val loading: Boolean = false,
@@ -698,6 +701,7 @@ class MusicViewModel @Inject constructor(
         type: BrowseType
     ) {
         if (browseId.isBlank()) return
+        leaveOpenDetail(browseId)
         closeSpotifyPage()
         if (browseId.startsWith("account:")) {
             openAccountDetail(browseId, title, subtitle, thumbnailUrl, type)
@@ -963,6 +967,7 @@ class MusicViewModel @Inject constructor(
 
     /** A mix's page: its songs are here already. */
     fun openMix(mix: MusicCuratedMix, title: String) {
+        leaveOpenDetail("mix:${mix.id}")
         closeSpotifyPage()
         detailJob?.cancel()
         detailMoreJob?.cancel()
@@ -981,11 +986,41 @@ class MusicViewModel @Inject constructor(
         }
     }
 
+    /** The pages under the open one (the artist an album was opened from), the last opened last. */
+    private val pagesUnder = ArrayDeque<MusicDetailState>()
+
+    /** The open page and those under it, the open one last. */
+    fun openDetails(): List<String> = (pagesUnder + _state.value.detail).filter { it.open }.mapIndexed { place, page -> "$place ${page.browseId}" }
+
+    /** Another page opens over the one that is open, which Back goes to then. The same one again is a retry. */
+    private fun leaveOpenDetail(next: String) {
+        val open = _state.value.detail
+        if (!open.open || open.browseId == next) return
+        pagesUnder.addLast(open)
+        if (pagesUnder.size > PAGES_UNDER) pagesUnder.removeFirst()
+    }
+
+    /** Leaves the open page for the one it was opened from, if any. */
+    fun backFromDetail() {
+        val under = pagesUnder.removeLastOrNull() ?: return closeDetail()
+        closeDetail(under)
+        // It was still being read, or its Spotify songs looked up: that starts again.
+        if (under.loading || under.loadingMore || under.browseId.startsWith(SPOTIFY_PAGE_PREFIX)) {
+            openDetail(under.browseId, under.title, under.subtitle, under.thumbnailUrl, under.type)
+        }
+    }
+
+    /** Closes the open page and all under it. */
     fun closeDetail() {
+        pagesUnder.clear()
+        closeDetail(MusicDetailState())
+    }
+
+    private fun closeDetail(then: MusicDetailState) {
         closeSpotifyPage()
         detailJob?.cancel()
         detailMoreJob?.cancel()
-        _state.update { it.copy(detail = MusicDetailState()) }
+        _state.update { it.copy(detail = then) }
     }
 
     // ---- explore ----

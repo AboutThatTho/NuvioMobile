@@ -37,11 +37,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -112,17 +107,13 @@ internal fun MusicDetailScreen(
         seeAll = false
     }
 
-    LazyColumn(
+    MusicHeaderScroll(listState, pageArt) { LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item(key = "detail-header") {
-            // Down goes to the first song, whichever button you are on.
-            val toSongs = Modifier.onPreviewKeyEvent { event ->
-                event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && firstTrackFocus.tryRequestFocus()
-            }
             val tracks = if (state.songs.isEmpty()) null else pluralStringResource(R.plurals.music_track_count, state.songs.size, state.songs.size)
             MusicCollectionHeader(
                 kind = stringResource(
@@ -141,11 +132,13 @@ internal fun MusicDetailScreen(
                 pageArt = pageArt,
                 onBack = onBack,
                 backFocus = backFocus,
+                playFocus = playFocus,
+                firstSong = firstTrackFocus,
                 cover = if (artist) null else ({ size -> MusicCollectionCover(size, state.title, state.thumbnailUrl, onArtColor = onArt) })
             ) {
                 if (state.songs.isNotEmpty()) {
-                    MusicPlayButtons(playFocus, toSongs, onPlay = { onPlay(0) }, onShuffle = onShuffle)
-                    MusicDownloadAllButton(state.songs, toSongs)
+                    MusicPlayButtons(playFocus, onPlay = { onPlay(0) }, onShuffle = onShuffle)
+                    MusicDownloadAllButton(state.songs)
                 }
                 val context = LocalContext.current
                 remember(context) { MusicHomePins.init(context) }
@@ -155,8 +148,6 @@ internal fun MusicDetailScreen(
                     MusicRoundButton(
                         icon = Icons.Default.PushPin,
                         label = stringResource(if (pinned) R.string.music_pinned else R.string.music_pin),
-                        named = true,
-                        modifier = toSongs,
                         active = pinned,
                         onClick = { MusicHomePins.toggle(context, pin) }
                     )
@@ -243,7 +234,7 @@ internal fun MusicDetailScreen(
                 )
             }
         }
-    }
+    } }
 }
 
 private const val ARTIST_SONG_COLUMNS = 2

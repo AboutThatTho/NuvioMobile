@@ -262,16 +262,16 @@ private fun DownloadedCard(shown: Downloaded, onPlay: (List<Song>, Int) -> Unit,
             ).joinToString(" · "),
             color = MusicPalette.textMuted, fontSize = MusicType.Body,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (complete.isNotEmpty()) MusicRoundButton(Icons.Default.PlayArrow, stringResource(R.string.iptv_od_play), named = true, onClick = {
+        MusicNamed { Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (complete.isNotEmpty()) MusicRoundButton(Icons.Default.PlayArrow, stringResource(R.string.iptv_od_play), onClick = {
                 onPlay(complete.map { it.song }, 0)
             })
             if (complete.size > 1) MusicShuffleButton { onPlay(complete.map { it.song }.shuffled(), 0) }
             if (movable.isNotEmpty() && profile != null) MusicRoundButton(
-                Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.iptv_od_move_to), named = true, onClick = { moving = true },
+                Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.iptv_od_move_to), onClick = { moving = true },
             )
-            MusicRoundButton(Icons.Default.Delete, stringResource(R.string.iptv_od_remove_download), named = true, onClick = { confirmRemove = true })
-        }
+            MusicRoundButton(Icons.Default.Delete, stringResource(R.string.iptv_od_remove_download), onClick = { confirmRemove = true })
+        } }
         Text(where, color = MusicPalette.textMuted, fontSize = MusicType.Small)
     }
     if (moving && profile != null) PlaylistDownloadFolderPicker(

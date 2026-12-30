@@ -339,7 +339,7 @@ private fun WebDavBrowser(
     val audio = entries.filter { !it.isDirectory && MusicWebDav.isAudio(it.name) }
     val folders = entries.count { it.isDirectory }
     Column(modifier) {
-    Row(
+    MusicNamed { Row(
         Modifier.fillMaxWidth().padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -374,9 +374,9 @@ private fun WebDavBrowser(
                 label = stringResource(R.string.music_play_folder),
                 onClick = onPlayAll
             )
-            if (audio.size > 1) MusicShuffleButton(onShuffle = onShuffle)
+            if (audio.size > 1) MusicShuffleButton(onShuffle)
         }
-    }
+    } }
     Spacer(Modifier.height(12.dp))
     val listState = rememberLazyListState()
     when {

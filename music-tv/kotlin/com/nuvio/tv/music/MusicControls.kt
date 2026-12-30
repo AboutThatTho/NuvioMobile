@@ -1,5 +1,8 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.ButtonNameLine
+import com.nuvio.tv.ui.components.ButtonNames
+import com.nuvio.tv.ui.components.LocalButtonNames
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.LocalNuvioDensity
@@ -70,6 +73,7 @@ import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioSubTab
+import com.nuvio.tv.ui.components.showsName
 import com.nuvio.tv.ui.components.skinControlBorder
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinShape
@@ -146,7 +150,7 @@ internal fun MusicButton(
     )
 }
 
-/** An icon-only button (Back, Settings, Remove). [label] is what TalkBack says. [progress]: a ring fills round it. */
+/** An icon-only button (Back, Settings, Remove). [label] is what TalkBack says, and what [MusicNamed] shows. [progress]: a ring fills round it. */
 @Composable
 internal fun MusicRoundButton(
     icon: ImageVector,
@@ -156,15 +160,13 @@ internal fun MusicRoundButton(
     active: Boolean = false,
     progress: Float? = null,
     /** A picture instead of the icon (the account's). */
-    picture: String? = null,
-    /** Shows its name beside the icon while focused, for a row of icons that need explaining. */
-    named: Boolean = false
+    picture: String? = null
 ) = MusicNuvioSize {
     val accent = NuvioTheme.colors.Secondary
     val track = NuvioTheme.colors.Border
     NuvioRoundButton(
         icon, label, onClick,
-        modifier.musicReturnFocus().then(if (progress == null) Modifier else Modifier.drawWithContent {
+        modifier.musicReturnFocus().showsName(label).then(if (progress == null) Modifier else Modifier.drawWithContent {
             drawContent()
             val width = 2.dp.toPx()
             val arc = Size(size.width - width, size.height - width)
@@ -172,7 +174,7 @@ internal fun MusicRoundButton(
             drawArc(track, -90f, 360f, false, at, arc, style = Stroke(width))
             drawArc(accent, -90f, 360f * progress.coerceIn(0f, 1f), false, at, arc, style = Stroke(width, cap = StrokeCap.Round))
         }),
-        selected = active, named = named,
+        selected = active,
         content = if (picture == null) null else {
             { AsyncImage(picture, label, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop) }
         }
@@ -292,6 +294,17 @@ internal fun MusicPageHeader(
 @Composable
 internal fun MusicActions(content: @Composable () -> Unit) =
     MobileActionRow(Arrangement.spacedBy(NuvioTheme.spacing.md), Alignment.CenterVertically) { content() }
+
+/** A row with round buttons, and under it the name of the highlighted one ([ButtonNameLine]). An upright phone highlights none, so it has no line for it. */
+@Composable
+internal fun MusicNamed(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    if (rememberIsMobileView()) return Box(modifier) { content() }
+    val names = remember { ButtonNames() }
+    Column(modifier) {
+        CompositionLocalProvider(LocalButtonNames provides names, content = content)
+        ButtonNameLine(names, Modifier.padding(top = NuvioTheme.spacing.xs))
+    }
+}
 
 /** Two things side by side; on an upright phone one under the other. Each gets the modifier for its width. */
 @Composable

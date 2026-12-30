@@ -9,8 +9,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.data.model.HomeShelf
@@ -29,7 +27,6 @@ internal fun MusicDiscoverScreen(
     onOpenRelease: (MusicRelease) -> Unit,
     onOpenArtist: (MusicRelatedArtist) -> Unit,
     onOpenNew: () -> Unit,
-    newFocus: FocusRequester,
     /** The cover on New's card. */
     newCover: String?,
     modifier: Modifier = Modifier
@@ -51,7 +48,7 @@ internal fun MusicDiscoverScreen(
                     title = stringResource(R.string.music_tab_new),
                     subtitle = stringResource(R.string.music_new_subtitle),
                     imageUrl = newCover,
-                    modifier = width.focusRequester(newFocus),
+                    modifier = width,
                     onClick = onOpenNew
                 ) else MusicMixTile(
                     title = knownText(mix.name),

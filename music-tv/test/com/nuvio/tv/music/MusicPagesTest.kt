@@ -10,7 +10,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.focus.FocusDirection
@@ -150,8 +149,8 @@ class MusicPagesTest {
     }
 
     @Test fun new() = check { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), {}, { _, _ -> }, {}) }
-    @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}, {}, remember { FocusRequester() }, "https://example.invalid/cover") }
-    @Test fun `discover while it is still learning`() = check { MusicDiscoverScreen(MusicCuration(), false, {}, {}, {}, {}, remember { FocusRequester() }, null) }
+    @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}, {}, "https://example.invalid/cover") }
+    @Test fun `discover while it is still learning`() = check { MusicDiscoverScreen(MusicCuration(), false, {}, {}, {}, {}, null) }
     @Test fun moods() = check { MusicMoodBrowser(listOf(MoodGenreSection("Moods", moods), MoodGenreSection("Genres", moods)), {}) }
 
     private val songs = (1..5).map { song(it).copy(albumName = "Album $it", durationText = "3:0$it") }
@@ -174,7 +173,7 @@ class MusicPagesTest {
     private val spotify = listOf(SpotifyPlaylist("liked", "Liked Songs")) + (1..6).map { SpotifyPlaylist("p$it", if (it % 3 == 0) long else "Playlist $it", if (it == 6) long else "Artist $it") }
 
     @Test fun `home's playlists with Spotify's`() = check {
-        MusicPlaylistsRow(3, {}, remember { FocusRequester() }, emptyList(), {}, listOf(MusicAccountPlaylist("a", long, null)), {}, spotify, {})
+        MusicPlaylistsRow(3, {}, emptyList(), {}, listOf(MusicAccountPlaylist("a", long, null)), {}, spotify, {})
     }
 
     private fun librarySort(picture: String) {
@@ -185,7 +184,7 @@ class MusicPagesTest {
                 MusicLibraryScreen(
                     liked = songs, recents = songs, playlists = (1..6).map { StoredPlaylist("p$it", "Playlist $it", songs.map { song -> song.toStored() }) }, accountName = null, accountLiked = emptyList(),
                     accountPlaylists = emptyList(), spotifyPlaylists = emptyList(), onOpenSpotifyPlaylist = {}, accountLoading = false, onRefreshAccount = {},
-                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenAlbum = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> },
+                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenAlbum = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> }, onOpenLiked = {}, onOpenHistory = {},
                 )
             } } } }
         }
@@ -209,7 +208,7 @@ class MusicPagesTest {
     }
 
     @Test fun `the library with Spotify's playlists`() = check {
-        MusicLibraryScreen(emptyList(), emptyList(), emptyList(), null, emptyList(), emptyList(), spotify, {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> })
+        MusicLibraryScreen(emptyList(), emptyList(), emptyList(), null, emptyList(), emptyList(), spotify, {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {})
     }
 
     private fun spotifySession(cookie: String?) {
