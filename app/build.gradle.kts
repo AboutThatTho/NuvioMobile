@@ -408,7 +408,11 @@ android {
         // Robolectric tests read the app's own strings (Sports labels, storage names).
         unitTests.isIncludeAndroidResources = true
         // Three test JVMs side by side where there are 4 cores (the full run: 16 minutes down to 10); fewer on smaller machines.
-        unitTests.all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 3) }
+        // Gradle's 512 MB is too little for the page tests: out of memory, a run stops moving and never fails.
+        unitTests.all {
+            it.maxParallelForks = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 3)
+            it.maxHeapSize = "1536m"
+        }
     }
 }
 
