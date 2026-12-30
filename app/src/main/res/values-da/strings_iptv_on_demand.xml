@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Gemmer i %1$s</string>
     <string name="iptv_od_saving_to_free">Gemmer i %1$s · %2$s ledig</string>
     <string name="iptv_od_choose_dl_folder">Vælg downloadmappe</string>
-    <string name="iptv_od_no_downloads">Ingen downloads endnu</string>
     <string name="iptv_od_no_downloads_folder">Vælg en downloadmappe, og download derefter film og afsnit fra On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Film og afsnit, du downloader fra On Demand, vises her.</string>
     <string name="iptv_od_more_waiting">I køen: %1$d</string>

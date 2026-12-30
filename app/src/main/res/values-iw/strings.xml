@@ -2107,7 +2107,6 @@
     <string name="library_status_dropped">ננטש</string>
     <string name="library_syncing_library">מסנכרן ספרייה…</string>
     <string name="library_type_all">הכול</string>
-    <string name="library_empty_title">אין פריטים להצגה</string>
     <string name="library_empty_local_hint">יש לשנות את המסננים או להתחיל לשמור מועדפים כדי לראות אותם כאן</string>
     <string name="library_empty_trakt_hint">יש לשנות את המסננים או להשתמש ב-+ בדף הפרטים כדי להוסיף פריטים לרשימת הצפייה או לרשימות</string>
     <string name="library_empty_simkl_hint">יש לשנות את המסננים או להשתמש ב-+ בדף הפרטים כדי להוסיף פריטים לסטטוס ב-Simkl</string>

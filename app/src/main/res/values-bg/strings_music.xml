@@ -30,7 +30,6 @@
     <string name="music_p2_shuffle">"Разбъркване"</string>
     <string name="music_p2_stop">"Стоп"</string>
     <string name="music_p2_this_device">"Това устройство"</string>
-    <string name="music_p2_up_next">"Следва"</string>
     <string name="music_p2_waiting_for_approval">"Изчаква се одобрение…"</string>
     <string name="music_p2_downloading_pct">"Изтегляне · %1$d%%"</string>
     <string name="music_p2_connected_as">"Свързан като %1$s"</string>
@@ -181,7 +180,7 @@
     <string name="music_p2_popular">"Популярни"</string>
     <string name="music_p2_preparing">"Подготовка…"</string>
     <string name="music_p2_previous">"Предишна"</string>
-    <string name="music_p2_radio">"Радио"</string>
+    <string name="music_p2_similar">Подобни</string>
     <string name="music_p2_refresh_youtube_music">"Опресняване на YouTube Music"</string>
     <string name="music_p2_refreshing">"Опресняване..."</string>
     <string name="music_p2_repeat_all">"Повтаряне на всички"</string>

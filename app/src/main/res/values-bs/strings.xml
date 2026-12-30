@@ -2468,7 +2468,6 @@
     <string name="library_status_on_hold">"Na čekanju"</string>
     <string name="library_status_completed">"Završeno"</string>
     <string name="library_status_dropped">"Odustajem"</string>
-    <string name="library_empty_title">"Nema stavki za prikaz"</string>
     <string name="library_empty_local_hint">"Promijeni filtere ili počni spremati omiljene da ih vidiš ovdje"</string>
     <string name="library_empty_trakt_hint">"Promijeni filtere ili u detaljima pomoću + dodaj stavke na listu za gledanje ili druge liste"</string>
     <string name="library_empty_simkl_hint">"Promijeni filtere ili u detaljima pomoću + dodaj stavke u Simkl status"</string>

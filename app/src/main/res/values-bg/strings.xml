@@ -3141,7 +3141,6 @@
         <item quantity="one">"%d епизод"</item>
         <item quantity="other">"%d епизода"</item>
     </plurals>
-    <string name="library_empty_title">"Няма елементи за показване"</string>
     <string name="library_empty_local_hint">"Променете филтрите или започнете да запазвате любими, за да ги виждате тук"</string>
     <string name="library_empty_trakt_hint">"Променете филтрите или използвайте + в подробностите, за да добавяте в списъка за гледане или в списъци"</string>
     <string name="library_empty_simkl_hint">"Променете филтрите или използвайте + в подробностите, за да добавяте в статус на Simkl"</string>

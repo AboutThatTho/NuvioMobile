@@ -86,9 +86,9 @@ import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** The channel list's width while the highlight is in it, and otherwise (just the pictures). */
+/** The channel list's width while the highlight is in it, and otherwise (just the pictures, in the middle of their highlight). */
 private val LIST_WIDTH = 260.dp
-private val LIST_WIDTH_SMALL = 60.dp
+private val LIST_WIDTH_SMALL @Composable get() = PICTURE + NuvioTheme.spacing.sm * 2
 
 /** A Short's card is this much of a video card's width. */
 internal const val SHORT_CARD_SHARE = 0.56f
@@ -311,7 +311,7 @@ private fun SubsVideos(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = FOCUS_ROOM, end = FOCUS_ROOM, top = FOCUS_ROOM, bottom = NuvioTheme.spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
-            verticalArrangement = Arrangement.spacedBy(CARD_GAP)
+            verticalArrangement = Arrangement.spacedBy(CARD_LINE_GAP)
         ) {
             fun cards(from: Int, to: Int) {
                 for (index in from until to) {

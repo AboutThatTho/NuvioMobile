@@ -3092,7 +3092,6 @@
     <string name="library_status_on_hold">"På pause"</string>
     <string name="library_status_completed">"Færdig"</string>
     <string name="library_status_dropped">"Droppet"</string>
-    <string name="library_empty_title">"Ingen elementer at vise"</string>
     <string name="library_empty_local_hint">"Skift filtre, eller begynd at gemme favoritter for at se dem her"</string>
     <string name="library_empty_trakt_hint">"Skift filtre, eller brug + på detaljesiden til at føje til seerlisten eller lister"</string>
     <string name="library_empty_simkl_hint">"Skift filtre, eller brug + på detaljesiden til at føje til en Simkl-status"</string>

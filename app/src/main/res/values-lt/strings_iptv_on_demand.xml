@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Išsaugoma į %1$s</string>
     <string name="iptv_od_saving_to_free">Išsaugoma į %1$s · laisva %2$s</string>
     <string name="iptv_od_choose_dl_folder">Pasirinkti atsisiuntimų aplanką</string>
-    <string name="iptv_od_no_downloads">Atsisiuntimų dar nėra</string>
     <string name="iptv_od_no_downloads_folder">Pasirinkite atsisiuntimų aplanką, tada atsisiųskite filmus ir serijas iš On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Čia rodomi filmai ir serijos, atsisiųsti iš On Demand.</string>
     <string name="iptv_od_more_waiting">Eilėje: %1$d</string>

@@ -162,7 +162,8 @@ internal fun MusicRoundButton(
     active: Boolean = false,
     progress: Float? = null,
     /** A picture instead of the icon (the account's). */
-    picture: String? = null
+    picture: String? = null,
+    enabled: Boolean = true
 ) = MusicNuvioSize {
     val accent = NuvioTheme.colors.Secondary
     val track = NuvioTheme.colors.Border
@@ -177,6 +178,7 @@ internal fun MusicRoundButton(
             drawArc(accent, -90f, 360f * progress.coerceIn(0f, 1f), false, at, arc, style = Stroke(width, cap = StrokeCap.Round))
         }),
         selected = active,
+        enabled = enabled,
         content = if (picture == null) null else {
             {
                 // The icon until the picture is there, so the button is never blank.

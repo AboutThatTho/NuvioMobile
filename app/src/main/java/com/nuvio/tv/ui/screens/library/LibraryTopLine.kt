@@ -134,7 +134,7 @@ private fun LibraryTitle(
                 selected = false, onClick = press, modifier = place.focusRequester(focusRequester),
                 contentPadding = PaddingValues(horizontal = LibraryTitleRoom), restColor = Color.Transparent
             ) {
-                Text(here.label, style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                Text(here.label, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, modifier = Modifier.padding(start = NuvioTheme.spacing.xs))
             }
         }

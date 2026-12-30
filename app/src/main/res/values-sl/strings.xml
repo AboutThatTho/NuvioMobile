@@ -2830,7 +2830,6 @@
     <string name="library_status_on_hold">"Zadržano"</string>
     <string name="library_status_completed">"Končano"</string>
     <string name="library_status_dropped">"Opuščeno"</string>
-    <string name="library_empty_title">"Ni elementov za prikaz"</string>
     <string name="library_empty_local_hint">"Spremenite filtre ali začnite shranjevati priljubljene, da se prikažejo tukaj"</string>
     <string name="library_empty_trakt_hint">"Spremenite filtre ali z gumbom + v podrobnostih dodajte elemente na seznam za ogled ali sezname"</string>
     <string name="library_empty_simkl_hint">"Spremenite filtre ali z gumbom + v podrobnostih dodajte elemente v stanje Simkl"</string>

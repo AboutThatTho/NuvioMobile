@@ -45,7 +45,7 @@ internal fun ColumnScope.TvMusicPage(tv: PhoneTvState, send: (PhoneSays) -> Unit
             now.party?.takeIf { it.running }?.let { PartyLine(it) { PhoneTvPages.party = true } }
         }
     ) {
-        NuvioSectionHeading(stringResource(R.string.playback_section_up_next), Modifier.padding(horizontal = NuvioTheme.spacing.lg), small = true)
+        NuvioSectionHeading(stringResource(R.string.iptv_od_queue), Modifier.padding(horizontal = NuvioTheme.spacing.lg), small = true)
         if (now.songs.isEmpty() && now.title.isNotEmpty()) Text(
             stringResource(if (now.party?.running == true) R.string.music_party_nothing_queued else R.string.music_p2_this_is_the_last_track), Modifier.padding(NuvioTheme.spacing.lg), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary
         )

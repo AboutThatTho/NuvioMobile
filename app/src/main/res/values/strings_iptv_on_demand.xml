@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Saving to %1$s</string>
     <string name="iptv_od_saving_to_free">Saving to %1$s · %2$s free</string>
     <string name="iptv_od_choose_dl_folder">Choose Download Folder</string>
-    <string name="iptv_od_no_downloads">No downloads yet</string>
     <string name="iptv_od_no_downloads_folder">Choose a download folder, then download movies and episodes from On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Movies and episodes you download from On Demand appear here.</string>
     <string name="iptv_od_more_waiting">Waiting in Queue: %1$d</string>

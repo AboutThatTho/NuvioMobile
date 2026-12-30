@@ -3087,7 +3087,6 @@
     <string name="library_sort_released_desc">"Publikimi ↓"</string>
     <string name="library_sort_released_asc">"Publikimi ↑"</string>
     <string name="library_error_sort_failed">"Radha e renditjes nuk u ngarkua dot. Po shfaqet radha e ofruesit."</string>
-    <string name="library_empty_title">"S\'ka elemente për t\'u shfaqur"</string>
     <string name="library_empty_local_hint">"Ndrysho filtrat ose fillo të ruash të preferuarat për t\'i parë këtu"</string>
     <string name="library_empty_trakt_hint">"Ndrysho filtrat ose përdor + te detajet për të shtuar te lista e shikimit ose listat"</string>
     <string name="library_empty_simkl_hint">"Ndrysho filtrat ose përdor + te detajet për të shtuar te një status Simkl"</string>

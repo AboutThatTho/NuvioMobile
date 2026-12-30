@@ -28,7 +28,6 @@
     <string name="music_p2_shuffle">"Naključno"</string>
     <string name="music_p2_stop">"Ustavi"</string>
     <string name="music_p2_this_device">"Ta naprava"</string>
-    <string name="music_p2_up_next">"Naprej"</string>
     <string name="music_p2_waiting_for_approval">"Čakanje na odobritev…"</string>
     <string name="music_p2_downloading_pct">"Prenašanje · %1$d%%"</string>
     <string name="music_p2_connected_as">"Povezan kot %1$s"</string>
@@ -188,7 +187,7 @@
     <string name="music_p2_popular">"Priljubljeno"</string>
     <string name="music_p2_preparing">"Pripravljanje …"</string>
     <string name="music_p2_previous">"Prejšnja"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_similar">Podobno</string>
     <string name="music_p2_refresh_youtube_music">"Osveži YouTube Music"</string>
     <string name="music_p2_refreshing">"Osveževanje ..."</string>
     <string name="music_p2_repeat_all">"Ponavljaj vse"</string>

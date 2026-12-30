@@ -2891,7 +2891,6 @@
     <string name="library_status_on_hold">"நிறுத்தி வைத்தது"</string>
     <string name="library_status_completed">"முடித்தது"</string>
     <string name="library_status_dropped">"கைவிட்டது"</string>
-    <string name="library_empty_title">"காட்ட எதுவும் இல்லை"</string>
     <string name="library_empty_local_hint">"வடிகட்டிகளை மாற்றவும், அல்லது பிடித்தவற்றைச் சேமித்து இங்கே காணவும்"</string>
     <string name="library_empty_trakt_hint">"வடிகட்டிகளை மாற்றவும், அல்லது விவரங்களில் + மூலம் பார்க்க வேண்டிய பட்டியலிலோ பட்டியல்களிலோ சேர்க்கவும்"</string>
     <string name="library_empty_simkl_hint">"வடிகட்டிகளை மாற்றவும், அல்லது விவரங்களில் + மூலம் Simkl நிலையில் சேர்க்கவும்"</string>

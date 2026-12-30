@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"随机"</string>
     <string name="music_p2_stop">"停止"</string>
     <string name="music_p2_this_device">"此设备"</string>
-    <string name="music_p2_up_next">"接下来"</string>
     <string name="music_p2_waiting_for_approval">"正在等待批准…"</string>
     <string name="music_p2_downloading_pct">"正在下载 · %1$d%%"</string>
     <string name="music_p2_connected_as">"以 %1$s 身份连接"</string>
@@ -186,7 +185,7 @@
     <string name="music_p2_popular">"热门"</string>
     <string name="music_p2_preparing">"正在准备…"</string>
     <string name="music_p2_previous">"上一首"</string>
-    <string name="music_p2_radio">"电台"</string>
+    <string name="music_p2_similar">相似歌曲</string>
     <string name="music_p2_refresh_youtube_music">"刷新 YouTube Music"</string>
     <string name="music_p2_refreshing">"正在刷新…"</string>
     <string name="music_p2_repeat_all">"列表循环"</string>

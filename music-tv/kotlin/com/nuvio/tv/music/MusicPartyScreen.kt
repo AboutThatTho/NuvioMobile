@@ -336,7 +336,7 @@ private fun PartyActiveContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(R.string.music_p2_up_next),
+                    text = stringResource(R.string.iptv_od_queue),
                     color = MusicPalette.text,
                     fontFamily = MusicDisplay,
                     fontSize = MusicType.Large,

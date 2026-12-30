@@ -2058,7 +2058,6 @@
     <string name="addon_tracking_consent_unchecked">"Nicht geprüft"</string>
     <string name="library_empty_local_hint">"Ändern Sie Ihre Filter oder beginnen Sie mit dem Speichern Ihrer Favoriten, um sie hier anzuzeigen"</string>
     <string name="library_empty_simkl_hint">"Ändern Sie Ihre Filter oder verwenden Sie + in den Details, um Artikel zu einem Simkl-Status hinzuzufügen"</string>
-    <string name="library_empty_title">"Keine anzuzeigenden Elemente vorhanden"</string>
     <string name="library_empty_trakt_hint">"Ändern Sie Ihre Filter oder verwenden Sie + in den Details, um Artikel zur Beobachtungsliste oder Listen hinzuzufügen"</string>
     <string name="sub_outline_width">"Umrissbreite"</string>
     <string name="update_ready_closes">"Download abgeschlossen. Die App wird während der Installation des Updates geschlossen, was eine Minute dauern kann. Öffnen Sie es anschließend erneut."</string>

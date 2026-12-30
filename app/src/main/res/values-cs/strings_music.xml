@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"Náhodně"</string>
     <string name="music_p2_stop">"Zastavit"</string>
     <string name="music_p2_this_device">"Toto zařízení"</string>
-    <string name="music_p2_up_next">"Další"</string>
     <string name="music_p2_waiting_for_approval">"Čekání na schválení…"</string>
     <string name="music_p2_downloading_pct">"Stahování · %1$d%%"</string>
     <string name="music_p2_connected_as">"Připojeno jako %1$s"</string>
@@ -185,7 +184,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Připojte USB disk se zvukovými soubory a stiskněte Prohledat."</string>
     <string name="music_p2_preparing">"Příprava…"</string>
     <string name="music_p2_previous">"Předchozí"</string>
-    <string name="music_p2_radio">"Rádio"</string>
+    <string name="music_p2_similar">Podobné</string>
     <string name="music_p2_refresh_youtube_music">"Obnovit YouTube Music"</string>
     <string name="music_p2_refreshing">"Obnovování..."</string>
     <string name="music_p2_repeat_all">"Opakovat vše"</string>

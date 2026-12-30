@@ -3228,7 +3228,6 @@
     <string name="library_sort_released_desc">"發行時間 ↓"</string>
     <string name="library_sort_released_asc">"發行時間 ↑"</string>
     <string name="library_error_sort_failed">"無法載入排序方式。依供應來源順序顯示。"</string>
-    <string name="library_empty_title">"沒有可顯示的項目"</string>
     <string name="library_empty_local_hint">"變更篩選條件，或開始收藏，內容就會顯示在這裡"</string>
     <string name="library_empty_trakt_hint">"變更篩選條件，或在詳情頁用 + 將項目加入觀看清單或其他清單"</string>
     <string name="library_empty_simkl_hint">"變更篩選條件，或在詳情頁用 + 將項目加入某個 Simkl 狀態"</string>

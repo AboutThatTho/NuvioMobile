@@ -3207,7 +3207,6 @@
     <string name="addon_tracking_consent_unchecked">Nezačiarknuté</string>
     <string name="addon_tracking_consent_cancel">Zrušiť</string>
     <string name="addon_tracking_consent_install">Inštalovať</string>
-    <string name="library_empty_title">Žiadne položky na zobrazenie</string>
     <string name="library_empty_local_hint">Zmeňte filtre alebo si začnite ukladať obľúbené položky, aby sa tu zobrazili</string>
     <string name="library_empty_trakt_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do zoznamu sledovaných alebo iných zoznamov</string>
     <string name="library_empty_simkl_hint">Zmeňte filtre alebo použite tlačidlo + v detailoch na pridanie položiek do stavu v službe Simkl</string>

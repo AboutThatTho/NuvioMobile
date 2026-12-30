@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"シャッフル"</string>
     <string name="music_p2_stop">"停止"</string>
     <string name="music_p2_this_device">"この端末"</string>
-    <string name="music_p2_up_next">"次のエピソード"</string>
     <string name="music_p2_downloading_pct">"ダウンロード中 · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s として接続中"</string>
     <string name="music_sources_on">"オン"</string>
@@ -187,7 +186,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"音声ファイルが入ったUSBドライブを接続して、「スキャン」を押してください。"</string>
     <string name="music_p2_preparing">"準備中…"</string>
     <string name="music_p2_previous">"前へ"</string>
-    <string name="music_p2_radio">"ラジオ"</string>
+    <string name="music_p2_similar">似ている曲</string>
     <string name="music_p2_refresh_youtube_music">"YouTube Music を更新"</string>
     <string name="music_p2_refreshing">"更新中..."</string>
     <string name="music_p2_repeat_all">"全曲リピート"</string>

@@ -29,7 +29,6 @@
     <string name="music_p2_shuffle">"शफ़ल"</string>
     <string name="music_p2_stop">"रोकें"</string>
     <string name="music_p2_this_device">"यह डिवाइस"</string>
-    <string name="music_p2_up_next">"अगला"</string>
     <string name="music_p2_waiting_for_approval">"स्वीकृति की प्रतीक्षा हो रही है…"</string>
     <string name="music_p2_downloading_pct">"डाउनलोड हो रहा है · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s के रूप में कनेक्टेड"</string>
@@ -186,7 +185,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"ऑडियो फ़ाइलों वाली USB ड्राइव लगाएँ, फिर स्कैन दबाएँ।"</string>
     <string name="music_p2_preparing">"तैयार हो रहा है…"</string>
     <string name="music_p2_previous">"पिछला"</string>
-    <string name="music_p2_radio">"रेडियो"</string>
+    <string name="music_p2_similar">मिलते-जुलते</string>
     <string name="music_p2_refresh_youtube_music">"YouTube Music रिफ़्रेश करें"</string>
     <string name="music_p2_refreshing">"रिफ़्रेश हो रहा है..."</string>
     <string name="music_p2_repeat_all">"सब दोहराएँ"</string>

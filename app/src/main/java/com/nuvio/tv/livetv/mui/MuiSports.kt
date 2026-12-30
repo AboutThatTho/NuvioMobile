@@ -127,6 +127,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
@@ -1071,6 +1072,9 @@ private fun Sections(
     }
     val dateFmt = remember { SimpleDateFormat(datePattern("EEEEdMMMM"), Locale.getDefault()) }
     val dates = rememberCardDates(now)
+    // The panel starts level with the first row's cards, not with the row's name.
+    var titleHeight by remember { mutableStateOf(0) }
+    val panelTop = if (headerCount == 0 && groups.isNotEmpty()) with(LocalDensity.current) { titleHeight.toDp() } + 10.dp else 4.dp
     // Board 35: the games on the left, the panel for the highlighted game on the right, and the hint line under both.
     Column(Modifier.fillMaxSize()) {
     Row(Modifier.weight(1f).fillMaxWidth()) {
@@ -1115,7 +1119,7 @@ private fun Sections(
             val rowKey = "h:$title"
             item(key = rowKey, contentType = SportsGameRow) {
                 Column {
-                    SectionTitle(title)
+                    SectionTitle(title, if (title == groups.first().first) Modifier.onSizeChanged { titleHeight = it.height } else Modifier)
                     Spacer(Modifier.height(10.dp))
                     val rowState = rememberLazyListState(
                         prefetchStrategy = remember { LazyListPrefetchStrategy(nestedPrefetchItemCount = SPORTS_NESTED_PREFETCH) },
@@ -1171,7 +1175,7 @@ private fun Sections(
         SportsHighlight(spotId, listState, ready = { id -> groups.firstNotNullOfOrNull { group -> group.second.firstOrNull { it.id == id } }?.let { onReady(it) } }) { id ->
             val highlighted = id?.let { groups.firstNotNullOfOrNull { group -> group.second.firstOrNull { it.id == id } } }
                 ?: groups.firstOrNull()?.second?.firstOrNull()
-            panel(highlighted, Modifier.width(SIDE_PANEL_W).fillMaxHeight().padding(end = 28.dp, top = 4.dp))
+            panel(highlighted, Modifier.width(SIDE_PANEL_W).fillMaxHeight().padding(end = 28.dp, top = panelTop))
         }
     }
     }

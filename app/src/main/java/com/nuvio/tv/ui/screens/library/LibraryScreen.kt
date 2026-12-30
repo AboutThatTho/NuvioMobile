@@ -403,7 +403,7 @@ fun LibraryScreen(
                     val title = when {
                         uiState.sourceMode == LibrarySourceMode.TRAKT && !uiState.isSourceAvailable -> stringResource(R.string.library_empty_trakt_not_auth_title)
                         uiState.sourceMode == LibrarySourceMode.SIMKL && !uiState.isSourceAvailable -> stringResource(R.string.library_empty_simkl_not_auth_title)
-                        else -> stringResource(R.string.library_empty_title)
+                        else -> stringResource(R.string.cloud_library_empty_title)
                     }
                     val subtitle = when {
                         uiState.sourceMode == LibrarySourceMode.TRAKT && !uiState.isSourceAvailable -> stringResource(R.string.library_empty_trakt_not_auth_subtitle)

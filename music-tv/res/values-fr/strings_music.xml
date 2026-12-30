@@ -126,7 +126,7 @@
     <string name="music_p2_popular">Populaire</string>
     <string name="music_p2_preparing">Préparation…</string>
     <string name="music_p2_previous">Précédent</string>
-    <string name="music_p2_radio">Radio</string>
+    <string name="music_p2_similar">Similaires</string>
     <string name="music_p2_refresh_youtube_music">Actualiser YouTube Music</string>
     <string name="music_p2_refreshing">Actualisation…</string>
     <string name="music_p2_repeat">Répéter</string>
@@ -159,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">Cette page ne répertorie aucune piste.</string>
     <string name="music_p2_tracks_you_play_will_appear">Les morceaux que vous écoutez apparaîtront ici.</string>
     <string name="music_p2_transfer_to_a_computer">Transfert vers un ordinateur</string>
-    <string name="music_p2_up_next">À suivre</string>
     <string name="music_p2_upload">Importer</string>
     <string name="music_p2_upload_local_music">Importer de la musique locale</string>
     <string name="music_p2_uploads_local_tracks_to_a">Télécharge les pistes locales dans un dossier « Nuvio Music » dans votre propre Drive.</string>

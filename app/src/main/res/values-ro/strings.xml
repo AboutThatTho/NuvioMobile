@@ -2009,7 +2009,6 @@
     <string name="library_status_dropped">Abandonate</string>
     <string name="library_syncing_library">Se sincronizează Biblioteca\u2026</string>
     <string name="library_type_all">Toate</string>
-    <string name="library_empty_title">Nimic de afișat</string>
     <string name="library_empty_local_hint">Schimbă filtrele sau începe să salvezi titlurile preferate ca să apară aici</string>
     <string name="library_empty_trakt_hint">Schimbă filtrele sau folosește + în detalii pentru a adăuga titluri în lista de vizionat sau în alte liste</string>
     <string name="library_empty_simkl_hint">Schimbă filtrele sau folosește + în detalii pentru a adăuga titluri la un status Simkl</string>

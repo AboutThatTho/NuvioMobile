@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Đang lưu vào %1$s</string>
     <string name="iptv_od_saving_to_free">Đang lưu vào %1$s · còn trống %2$s</string>
     <string name="iptv_od_choose_dl_folder">Chọn thư mục tải xuống</string>
-    <string name="iptv_od_no_downloads">Chưa có nội dung tải xuống</string>
     <string name="iptv_od_no_downloads_folder">Chọn thư mục tải xuống, rồi tải phim và tập phim từ On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Phim và tập phim bạn tải từ On Demand sẽ hiện ở đây.</string>
     <string name="iptv_od_more_waiting">Đang chờ: %1$d</string>

@@ -1949,7 +1949,7 @@ private fun GuideGroupTile(
                     val tint = if (lit) Mui.Text else Mui.Dim
                     when (g.id) {
                         com.nuvio.tv.livetv.model.ChannelGroup.FAVORITES ->
-                            androidx.compose.material3.Icon(Icons.Filled.Star, null, tint = Mui.Star, modifier = Modifier.size(22.dp))
+                            androidx.compose.material3.Icon(Icons.Filled.Star, null, tint = tint, modifier = Modifier.size(22.dp))
                         com.nuvio.tv.livetv.model.ChannelGroup.RECENT ->
                             androidx.compose.material3.Icon(Icons.Filled.History, null, tint = tint, modifier = Modifier.size(22.dp))
                         com.nuvio.tv.livetv.model.ChannelGroup.ALL ->

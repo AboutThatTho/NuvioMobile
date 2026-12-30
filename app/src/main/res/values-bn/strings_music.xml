@@ -32,7 +32,6 @@
     <string name="music_p2_shuffle">"এলোমেলো"</string>
     <string name="music_p2_stop">"থামান"</string>
     <string name="music_p2_this_device">"এই ডিভাইস"</string>
-    <string name="music_p2_up_next">"পরবর্তী পর্ব"</string>
     <string name="music_p2_waiting_for_approval">"অনুমোদনের অপেক্ষায়…"</string>
     <string name="music_p2_downloading_pct">"ডাউনলোড হচ্ছে · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s হিসেবে সংযুক্ত"</string>
@@ -188,7 +187,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"অডিও ফাইলসহ একটি USB ড্রাইভ লাগিয়ে স্ক্যান চাপুন।"</string>
     <string name="music_p2_preparing">"প্রস্তুত হচ্ছে…"</string>
     <string name="music_p2_previous">"আগের"</string>
-    <string name="music_p2_radio">"রেডিও"</string>
+    <string name="music_p2_similar">অনুরূপ</string>
     <string name="music_p2_refresh_youtube_music">"YouTube Music রিফ্রেশ"</string>
     <string name="music_p2_refreshing">"রিফ্রেশ হচ্ছে..."</string>
     <string name="music_p2_repeat_all">"সব পুনরাবৃত্তি"</string>

@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"Nasumično"</string>
     <string name="music_p2_stop">"Zaustavi"</string>
     <string name="music_p2_this_device">"Ovaj uređaj"</string>
-    <string name="music_p2_up_next">"Sledeće"</string>
     <string name="music_p2_waiting_for_approval">"Čeka se odobrenje…"</string>
     <string name="music_p2_downloading_pct">"Preuzimanje · %1$d%%"</string>
     <string name="music_p2_connected_as">"Povezan kao %1$s"</string>
@@ -187,7 +186,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Priključite USB disk sa audio datotekama, pa pritisnite Skeniraj."</string>
     <string name="music_p2_preparing">"Priprema se…"</string>
     <string name="music_p2_previous">"Prethodna"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_similar">Slično</string>
     <string name="music_p2_refresh_youtube_music">"Osveži YouTube Music"</string>
     <string name="music_p2_refreshing">"Osvežava se..."</string>
     <string name="music_p2_repeat_all">"Ponavljaj sve"</string>

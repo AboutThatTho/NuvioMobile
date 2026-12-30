@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Sparar i %1$s</string>
     <string name="iptv_od_saving_to_free">Sparar i %1$s · %2$s ledigt</string>
     <string name="iptv_od_choose_dl_folder">Välj nedladdningsmapp</string>
-    <string name="iptv_od_no_downloads">Inga nedladdningar än</string>
     <string name="iptv_od_no_downloads_folder">Välj en nedladdningsmapp och ladda sedan ned filmer och avsnitt från On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Filmer och avsnitt du laddar ned från On Demand visas här.</string>
     <string name="iptv_od_more_waiting">I kön: %1$d</string>

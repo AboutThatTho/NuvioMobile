@@ -444,10 +444,13 @@ internal fun NavGraphBuilder.playerDestination(
         }
         com.nuvio.tv.youtube.NuTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm, following) { ytState.info }
 
-        // TV: the row of other videos under the player's buttons
-        val moreVideos = androidx.compose.runtime.remember(ytState.related) { com.nuvio.tv.youtube.playerRowVideos(ytState.related) }
-        val moreVideosRow = if (upNextVideoId == null || youtubeVm == null || musicVideo) null else com.nuvio.tv.youtube.NuTubePlayerRowSource(moreVideos, ytPlayerVm::loadRelated, ytState.relatedRows, ytPlayerVm::loadMoreRelated) { item ->
-            youtubeVm.start(item, ytState.related) { picked ->
+        // TV: the row of other videos under the player's buttons, the playlist's while one plays
+        val playlist = youtubeVm?.playlist.orEmpty()
+        val (moreVideos, moreVideosStart) = androidx.compose.runtime.remember(ytState.related, playlist, upNextVideoId) {
+            com.nuvio.tv.youtube.playerRowFor(upNextVideoId.orEmpty(), playlist, ytState.related)
+        }
+        val moreVideosRow = if (upNextVideoId == null || youtubeVm == null || musicVideo) null else com.nuvio.tv.youtube.NuTubePlayerRowSource(moreVideos, ytPlayerVm::loadRelated, ytState.relatedRows, ytPlayerVm::loadMoreRelated, moreVideosStart) { item ->
+            youtubeVm.start(item, if (playlist.any { it.videoId == item.videoId }) playlist else ytState.related) { picked ->
                 navController.navigate(youtubeStartRoute(picked)) { popUpTo(backStackEntry.destination.id) { inclusive = true } }
             }
         }

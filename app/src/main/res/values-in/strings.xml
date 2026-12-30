@@ -3282,7 +3282,6 @@
     <plurals name="calendar_episode_count">
         <item quantity="other">"%d episode"</item>
     </plurals>
-    <string name="library_empty_title">"Tidak ada item"</string>
     <string name="library_empty_local_hint">"Ubah filter atau simpan favorit Anda agar muncul di sini"</string>
     <string name="library_empty_trakt_hint">"Ubah filter atau pakai + di detail untuk menambah item ke daftar tonton atau daftar lain"</string>
     <string name="library_empty_simkl_hint">"Ubah filter atau pakai + di detail untuk menambah item ke status Simkl"</string>

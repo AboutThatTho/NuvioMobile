@@ -126,7 +126,7 @@
     <string name="music_p2_popular">شائع</string>
     <string name="music_p2_preparing">جارٍ التحضير…</string>
     <string name="music_p2_previous">السابق</string>
-    <string name="music_p2_radio">راديو</string>
+    <string name="music_p2_similar">مشابه</string>
     <string name="music_p2_refresh_youtube_music">تحديث YouTube Music</string>
     <string name="music_p2_refreshing">جارٍ التحديث…</string>
     <string name="music_p2_repeat">تكرار</string>
@@ -159,7 +159,6 @@
     <string name="music_p2_this_page_didn_t_list">هذه الصفحة لم تدرج أي مسارات.</string>
     <string name="music_p2_tracks_you_play_will_appear">ستظهر المسارات التي تقوم بتشغيلها هنا.</string>
     <string name="music_p2_transfer_to_a_computer">نقل إلى جهاز كمبيوتر</string>
-    <string name="music_p2_up_next">التالي</string>
     <string name="music_p2_upload">رفع</string>
     <string name="music_p2_upload_local_music">رفع الموسيقى المحلية</string>
     <string name="music_p2_uploads_local_tracks_to_a">يقوم بتحميل المسارات المحلية إلى مجلد "Nuvio Music" في Drive الخاص بك.</string>

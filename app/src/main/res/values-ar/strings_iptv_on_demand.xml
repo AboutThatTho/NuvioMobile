@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">الحفظ في %1$s</string>
     <string name="iptv_od_saving_to_free">الحفظ في %1$s · المساحة الحرة %2$s</string>
     <string name="iptv_od_choose_dl_folder">اختيار مجلد التنزيل</string>
-    <string name="iptv_od_no_downloads">لا توجد تنزيلات بعد</string>
     <string name="iptv_od_no_downloads_folder">اختر مجلدًا للتنزيل، ثم نزّل الأفلام والحلقات من On Demand.</string>
     <string name="iptv_od_no_downloads_hint">تظهر هنا الأفلام والحلقات التي تنزّلها من On Demand.</string>
     <string name="iptv_od_more_waiting">في قائمة الانتظار: %1$d</string>

@@ -2797,7 +2797,6 @@
     <string name="addon_tracking_consent_unchecked">"Не проверено"</string>
     <string name="library_empty_local_hint">"Измените фильтры или начните сохранять избранное, чтобы увидеть их здесь."</string>
     <string name="library_empty_simkl_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в статус Simkl."</string>
-    <string name="library_empty_title">"Нет элементов для отображения"</string>
     <string name="library_empty_trakt_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в список или списки наблюдения."</string>
     <string name="sub_outline_width">"Ширина контура"</string>
     <string name="update_ready_closes">"Загрузка завершена. Приложение закрывается во время установки обновления, что может занять минуту. После этого откройте его снова."</string>

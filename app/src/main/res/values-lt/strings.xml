@@ -3113,7 +3113,6 @@
         <item quantity="many">"%d serijos"</item>
         <item quantity="other">"%d serijų"</item>
     </plurals>
-    <string name="library_empty_title">"Nėra ką rodyti"</string>
     <string name="library_empty_local_hint">"Pakeiskite filtrus arba išsaugokite mėgstamus, kad juos čia matytumėte"</string>
     <string name="library_empty_trakt_hint">"Pakeiskite filtrus arba informacijoje spauskite +, kad pridėtumėte į žiūrėjimo sąrašą ar kitus sąrašus"</string>
     <string name="library_empty_simkl_hint">"Pakeiskite filtrus arba informacijoje spauskite +, kad pridėtumėte prie Simkl būsenos"</string>

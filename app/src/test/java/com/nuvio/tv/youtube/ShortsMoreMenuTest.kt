@@ -31,7 +31,7 @@ class ShortsMoreMenuTest {
             ShortsMoreMenu(
                 title = "Little Blep Cat", downloaded = false, info = null, channelHidden = false, speed = 1.75f,
                 onSpeed = { picked += "speed" }, onDownload = if (download) ({ picked += "download" }) else null,
-                onPlaylists = { picked += "playlists" }, onDislike = {}, onChannel = { _, _ -> }, onHideChannel = {}, onDismiss = {},
+                onPlaylists = { picked += "playlists" }, onDislike = {}, onDescription = {}, onHideChannel = {}, onDismiss = {},
             )
         }
     }

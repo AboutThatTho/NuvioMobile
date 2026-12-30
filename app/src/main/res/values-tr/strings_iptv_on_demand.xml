@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Kaydediliyor: %1$s</string>
     <string name="iptv_od_saving_to_free">Kaydediliyor: %1$s · %2$s boş</string>
     <string name="iptv_od_choose_dl_folder">İndirme Klasörü Seç</string>
-    <string name="iptv_od_no_downloads">Henüz indirme yok</string>
     <string name="iptv_od_no_downloads_folder">Bir indirme klasörü seçin, ardından On Demand\'den film ve bölüm indirin.</string>
     <string name="iptv_od_no_downloads_hint">On Demand\'den indirdiğiniz filmler ve bölümler burada görünür.</string>
     <string name="iptv_od_more_waiting">Sırada bekleyen: %1$d</string>

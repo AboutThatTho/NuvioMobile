@@ -2069,7 +2069,6 @@
     <string name="library_status_dropped">Abandonnés</string>
     <string name="library_syncing_library">Synchronisation de la bibliothèque…</string>
     <string name="library_type_all">Tout</string>
-    <string name="library_empty_title">Aucun élément à afficher</string>
     <string name="library_empty_local_hint">Modifiez vos filtres ou commencez à enregistrer vos favoris pour les voir ici.</string>
     <string name="library_empty_trakt_hint">Modifiez vos filtres ou utilisez + dans les détails pour ajouter des éléments à la liste de suivi ou à des listes.</string>
     <string name="library_empty_simkl_hint">Modifiez vos filtres ou utilisez + dans les détails pour ajouter des éléments à un statut Simkl.</string>

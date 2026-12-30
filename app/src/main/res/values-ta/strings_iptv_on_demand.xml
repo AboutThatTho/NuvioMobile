@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">%1$s-இல் சேமிக்கிறது</string>
     <string name="iptv_od_saving_to_free">%1$s-இல் சேமிக்கிறது · %2$s காலி</string>
     <string name="iptv_od_choose_dl_folder">பதிவிறக்கக் கோப்புறையைத் தேர்ந்தெடு</string>
-    <string name="iptv_od_no_downloads">இன்னும் பதிவிறக்கங்கள் இல்லை</string>
     <string name="iptv_od_no_downloads_folder">ஒரு பதிவிறக்கக் கோப்புறையைத் தேர்ந்தெடுத்து, On Demand-இலிருந்து திரைப்படங்களையும் எபிசோடுகளையும் பதிவிறக்கவும்.</string>
     <string name="iptv_od_no_downloads_hint">On Demand-இலிருந்து நீங்கள் பதிவிறக்கும் திரைப்படங்களும் எபிசோடுகளும் இங்கே தோன்றும்.</string>
     <string name="iptv_od_more_waiting">வரிசையில்: %1$d</string>

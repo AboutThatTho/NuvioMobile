@@ -31,7 +31,6 @@
     <string name="music_p2_shuffle">"Náhodný výber"</string>
     <string name="music_p2_stop">"Zastaviť"</string>
     <string name="music_p2_this_device">"Toto zariadenie"</string>
-    <string name="music_p2_up_next">"Nasledujúca epizóda"</string>
     <string name="music_p2_waiting_for_approval">"Čaká sa na schválenie…"</string>
     <string name="music_p2_downloading_pct">"Sťahuje sa · %1$d%%"</string>
     <string name="music_p2_connected_as">"Pripojené ako %1$s"</string>
@@ -188,7 +187,7 @@
     <string name="music_p2_plug_in_a_usb_drive">"Pripojte USB disk so zvukovými súbormi a stlačte Prehľadať."</string>
     <string name="music_p2_preparing">"Pripravuje sa…"</string>
     <string name="music_p2_previous">"Predchádzajúce"</string>
-    <string name="music_p2_radio">"Rádio"</string>
+    <string name="music_p2_similar">Podobné</string>
     <string name="music_p2_refresh_youtube_music">"Obnoviť YouTube Music"</string>
     <string name="music_p2_refreshing">"Obnovuje sa..."</string>
     <string name="music_p2_repeat_all">"Opakovať všetko"</string>

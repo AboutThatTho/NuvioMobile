@@ -49,7 +49,6 @@
     <string name="iptv_od_saving_to">Menyimpan ke %1$s</string>
     <string name="iptv_od_saving_to_free">Menyimpan ke %1$s · %2$s kosong</string>
     <string name="iptv_od_choose_dl_folder">Pilih Folder Unduhan</string>
-    <string name="iptv_od_no_downloads">Belum ada unduhan</string>
     <string name="iptv_od_no_downloads_folder">Pilih folder unduhan, lalu unduh film dan episode dari On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Film dan episode yang Anda unduh dari On Demand muncul di sini.</string>
     <string name="iptv_od_more_waiting">Dalam antrean: %1$d</string>

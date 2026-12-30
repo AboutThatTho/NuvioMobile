@@ -143,7 +143,7 @@
     <string name="music_p2_popular">Popular</string>
     <string name="music_p2_preparing">Preparing…</string>
     <string name="music_p2_previous">Previous</string>
-    <string name="music_p2_radio">Radio</string>
+    <string name="music_p2_similar">Similar</string>
     <string name="music_p2_refresh_youtube_music">Refresh YouTube Music</string>
     <string name="music_p2_refreshing">Refreshing...</string>
     <string name="music_p2_repeat">Repeat</string>
@@ -176,7 +176,6 @@
     <string name="music_p2_this_page_didn_t_list">This page didn\'t list any tracks.</string>
     <string name="music_p2_tracks_you_play_will_appear">Tracks you play will appear here.</string>
     <string name="music_p2_transfer_to_a_computer">Transfer to a computer</string>
-    <string name="music_p2_up_next">Up Next</string>
     <string name="music_p2_upload">Upload</string>
     <string name="music_p2_upload_local_music">Upload Local Music</string>
     <string name="music_p2_uploads_local_tracks_to_a">Uploads local tracks to a “Nuvio Music” folder in your own Drive.</string>
@@ -327,7 +326,7 @@
     <string name="music_party_everyone">"Everyone on this Wi-Fi can add songs."</string>
     <string name="music_party_select_trash">"Select to play · trash to remove"</string>
     <string name="music_party_step_add_help">"It lands in the shared queue."</string>
-    <string name="music_party_clear_up_next">"Clear Up Next"</string>
+    <string name="music_party_clear_up_next">"Clear Queue"</string>
     <string name="music_party_approval_off">"Approval: Off"</string>
     <string name="music_new_qr">"New QR"</string>
     <string name="music_phone_wifi_help">"Only reachable on the same Wi-Fi. This link expires after five minutes."</string>

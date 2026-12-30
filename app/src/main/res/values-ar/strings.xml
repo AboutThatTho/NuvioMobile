@@ -1892,7 +1892,6 @@
     <string name="library_type_all">الكل</string>
     <string name="library_empty_local_hint">غيّر الفلاتر أو ابدأ بحفظ مفضّلاتك لتظهر هنا</string>
     <string name="library_empty_simkl_hint">غيّر الفلاتر أو استخدم + في التفاصيل لإضافة عناصر إلى حالة Simkl</string>
-    <string name="library_empty_title">لا توجد عناصر للعرض</string>
     <string name="library_empty_trakt_hint">غيّر الفلاتر أو استخدم + في التفاصيل لإضافة عناصر إلى قائمة المشاهدة أو القوائم</string>
     <string name="library_empty_trakt_not_auth_title">حساب Trakt غير متصل</string>
     <string name="library_empty_trakt_not_auth_subtitle">اربط حساب Trakt في الإعدادات لعرض مكتبة Trakt</string>

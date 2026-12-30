@@ -1491,7 +1491,7 @@ private fun CategoryRow(
                 val tint = if (lit) Mui.Text else Mui.Dim
                 when (g?.id) {
                     null, ChannelGroup.SEARCH -> Icon(Icons.Filled.Search, null, tint = tint, modifier = Modifier.size(22.dp))
-                    ChannelGroup.FAVORITES -> Icon(Icons.Filled.Star, null, tint = Mui.Star, modifier = Modifier.size(22.dp))
+                    ChannelGroup.FAVORITES -> Icon(Icons.Filled.Star, null, tint = tint, modifier = Modifier.size(22.dp))
                     ChannelGroup.RECENT -> Icon(Icons.Filled.History, null, tint = tint, modifier = Modifier.size(22.dp))
                     ChannelGroup.ALL -> Icon(Icons.Filled.GridView, null, tint = tint, modifier = Modifier.size(20.dp))
                     else -> {

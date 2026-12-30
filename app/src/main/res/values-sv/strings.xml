@@ -1504,7 +1504,6 @@
     <string name="library_status_dropped">Slutat titta</string>
     <string name="library_syncing_library">Synkroniserar bibliotek\u2026</string>
     <string name="library_type_all">Alla</string>
-    <string name="library_empty_title">Inget att visa</string>
     <string name="library_empty_local_hint">Ändra filtren eller spara favoriter så visas de här.</string>
     <string name="library_empty_trakt_hint">Ändra filtren eller använd + på detaljsidan för att lägga till titlar i bevakningslistan eller i andra listor.</string>
     <string name="library_empty_simkl_hint">Ändra filtren eller använd + på detaljsidan för att ge titlar en status i Simkl.</string>

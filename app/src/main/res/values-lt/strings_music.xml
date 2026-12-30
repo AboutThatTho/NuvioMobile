@@ -30,7 +30,6 @@
     <string name="music_p2_shuffle">"Atsitiktinės serijos"</string>
     <string name="music_p2_stop">"Stabdyti"</string>
     <string name="music_p2_this_device">"Šis įrenginys"</string>
-    <string name="music_p2_up_next">"Toliau"</string>
     <string name="music_p2_waiting_for_approval">"Laukiama patvirtinimo…"</string>
     <string name="music_p2_downloading_pct">"Siunčiama · %1$d%%"</string>
     <string name="music_p2_connected_as">"Prisijungta kaip %1$s"</string>
@@ -188,7 +187,7 @@
     <string name="music_p2_popular">"Populiaru"</string>
     <string name="music_p2_preparing">"Ruošiama…"</string>
     <string name="music_p2_previous">"Ankstesnis"</string>
-    <string name="music_p2_radio">"Radijas"</string>
+    <string name="music_p2_similar">Panašūs</string>
     <string name="music_p2_refresh_youtube_music">"Atnaujinti „YouTube Music“"</string>
     <string name="music_p2_refreshing">"Atnaujinama…"</string>
     <string name="music_p2_repeat_all">"Kartoti viską"</string>

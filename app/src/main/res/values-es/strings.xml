@@ -2074,7 +2074,6 @@
     <string name="library_status_dropped">Abandonado</string>
     <string name="library_syncing_library">Sincronizando biblioteca\u2026</string>
     <string name="library_type_all">Todos</string>
-    <string name="library_empty_title">No hay elementos que mostrar</string>
     <string name="library_empty_local_hint">Cambia los filtros o empieza a guardar tus favoritos para verlos aquí</string>
     <string name="library_empty_trakt_hint">Cambia los filtros o usa + en los detalles para añadir elementos a la lista de seguimiento o a listas</string>
     <string name="library_empty_simkl_hint">Cambia los filtros o usa + en los detalles para añadir elementos a un estado de Simkl</string>

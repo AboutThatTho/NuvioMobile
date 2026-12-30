@@ -28,7 +28,6 @@
     <string name="music_p2_retry_download">"Prøv download igen"</string>
     <string name="music_p2_shuffle">"Bland"</string>
     <string name="music_p2_this_device">"Denne enhed"</string>
-    <string name="music_p2_up_next">"Næste"</string>
     <string name="music_p2_waiting_for_approval">"Venter på godkendelse…"</string>
     <string name="music_p2_downloading_pct">"Downloader · %1$d%%"</string>
     <string name="music_p2_connected_as">"Tilknyttet som %1$s"</string>
@@ -187,7 +186,7 @@
     <string name="music_p2_popular">"Populære"</string>
     <string name="music_p2_preparing">"Forbereder…"</string>
     <string name="music_p2_previous">"Forrige"</string>
-    <string name="music_p2_radio">"Radio"</string>
+    <string name="music_p2_similar">Lignende</string>
     <string name="music_p2_refresh_youtube_music">"Opdater YouTube Music"</string>
     <string name="music_p2_refreshing">"Opdaterer..."</string>
     <string name="music_p2_repeat_all">"Gentag alle"</string>

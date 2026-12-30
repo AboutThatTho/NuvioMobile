@@ -36,6 +36,8 @@ class NuTubePlayerRowSource(
     /** The same videos and more, in YouTube's lists, for the page Down opens (NuTubeRelatedPage.kt). */
     val rows: List<YtRow> = emptyList(),
     val onLoadMore: (YtRow) -> Unit = {},
+    /** The video the row opens on: in a playlist, the one that plays next. */
+    val startAt: Int = 0,
     val onPlay: (YtItem) -> Unit
 )
 
@@ -44,6 +46,18 @@ val LocalNuTubePlayerRow = staticCompositionLocalOf<NuTubePlayerRowSource?> { nu
 
 /** What of the player's related list goes in the row: videos only, a channel has no place among them. */
 internal fun playerRowVideos(related: List<YtItem>): List<YtItem> = related.filter { it.kind == YtKind.VIDEO && it.videoId != null }
+
+/**
+ * What the row holds for [videoId]: the other videos of the playlist it plays from, opening on the next one, or else
+ * the [related] ones.
+ */
+internal fun playerRowFor(videoId: String, playlist: List<YtItem>, related: List<YtItem>): Pair<List<YtItem>, Int> {
+    val videos = playerRowVideos(playlist)
+    val at = videos.indexOfFirst { it.videoId == videoId }
+    val others = videos.filter { it.videoId != videoId }
+    if (at < 0 || others.isEmpty()) return playerRowVideos(related) to 0
+    return others to at.coerceAtMost(others.lastIndex)
+}
 
 /**
  * TV: more videos under the player's buttons, as YouTube has them. Their tops peek over the edge of the screen; Down
@@ -76,7 +90,7 @@ internal fun NuTubePlayerRow(source: NuTubePlayerRowSource, firstCard: FocusRequ
             .height(height).clipToBounds()
             .onFocusChanged { open = it.hasFocus }
     ) {
-        val cards = rememberLazyListState()
+        val cards = rememberLazyListState(source.startAt)
         LazyRow(
             Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true).rowEdgeFade(cards),
             state = cards,
@@ -90,7 +104,7 @@ internal fun NuTubePlayerRow(source: NuTubePlayerRowSource, firstCard: FocusRequ
                         detail = cardInfoLines(item).toList().filterNot { it.isNullOrBlank() }.joinToString("  ·  "),
                         thumbnail = item.thumbnail, badge = item.badge,
                         onHold = { menuFor = item }.takeIf { NuTubeQueue.canHold(item) },
-                        focusRequester = firstCard.takeIf { i == 0 },
+                        focusRequester = firstCard.takeIf { i == source.startAt },
                         upFocusRequester = buttons, onUpFromTop = { runCatching { buttons.requestFocus() } },
                         width = CARD_WIDTH,
                         onClick = { source.onPlay(item) }
