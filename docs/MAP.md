@@ -891,6 +891,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BottomScreen.kt`: BottomScreen
 - `BottomUi.kt`: BottomState, BottomDeps, BottomNav(), BottomUi(), BrightnessRow(), ThorBrightness, Label(), Section(), Pill(), RoundButton(), +1
+- `LivePage.kt`: LivePage()
 
 ## tv/thor/chat
 
