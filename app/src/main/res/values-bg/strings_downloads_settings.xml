@@ -22,4 +22,6 @@
     <string name="dls_backup">Резервно копие</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Качване на изтеглените песни от Музика › Локални</string>
+    <string name="dls_show_download_buttons">Показване на бутоните за изтегляне</string>
+    <string name="dls_show_download_buttons_hint">Показва опции за изтегляне на страниците за филми и сериали и в менютата на началния екран.</string>
 </resources>

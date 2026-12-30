@@ -177,6 +177,7 @@ class PlayerSettingsDataStore @Inject constructor(
 
     internal val enableBufferLogsKey = booleanPreferencesKey("enable_buffer_logs")
     internal val resizeModeKey = intPreferencesKey("resize_mode")
+    internal val showDownloadButtonsKey = booleanPreferencesKey("show_download_buttons")
 
     // Subtitle style keys
     internal val subtitlePreferredLanguageKey = stringPreferencesKey("subtitle_preferred_language")
@@ -673,6 +674,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 },
                 enableBufferLogs = prefs[enableBufferLogsKey] ?: false,
                 resizeMode = (prefs[resizeModeKey] ?: 0).coerceIn(0, 4),
+                showDownloadButtons = prefs[showDownloadButtonsKey] ?: true,
                 enableHttp2 = prefs[enableHttp2Key] ?: PlayerSettings.DEFAULT_ENABLE_HTTP2,
                 nuvioPerformanceModeEnabled = (prefs[nuvioPerformanceModeEnabledKey] ?: PlayerSettings.DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED) &&
                         android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O,

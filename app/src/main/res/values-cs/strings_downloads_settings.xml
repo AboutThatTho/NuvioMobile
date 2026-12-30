@@ -22,4 +22,6 @@
     <string name="dls_backup">Záloha</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Nahrát stažené skladby z Hudba › Místní</string>
+    <string name="dls_show_download_buttons">Zobrazit tlačítka pro stažení</string>
+    <string name="dls_show_download_buttons_hint">Zobrazí možnosti stažení na stránkách filmů a seriálů a v nabídkách domovské obrazovky.</string>
 </resources>

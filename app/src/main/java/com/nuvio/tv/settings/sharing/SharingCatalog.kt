@@ -444,6 +444,7 @@ internal object SharingCatalog {
         SharingField("profile:player_settings","player_preference","Preferred player",SharingCategory.PLAYBACK,"Player preferences",true,true,null,emptyList(),false,"player_settings","str",false),
         SharingField("profile:player_settings","remember_audio_delay_per_device","Remember audio delay per device",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),
         SharingField("profile:player_settings","resize_mode","Picture size",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","i",false),
+        SharingField("profile:player_settings","show_download_buttons","Show download buttons",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),
         SharingField("profile:player_settings","show_player_loading_status","Show loading status",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),
         SharingField("profile:player_settings","skip_intro_enabled","Skip intro",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),
         SharingField("profile:player_settings","still_watching_enabled","Are you still watching?",SharingCategory.PLAYBACK,"Player preferences",true,false,null,emptyList(),false,"player_settings","b",false),

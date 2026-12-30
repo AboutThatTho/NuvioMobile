@@ -11,11 +11,16 @@ class TrackingRefreshGate {
     suspend fun runIfNeeded(
         profileGeneration: Long,
         shouldRun: () -> Boolean,
+        allowRetryAfterPriorCompletion: () -> Boolean = { false },
         block: suspend () -> Unit
     ) {
         val observedSequence = completionSequence
         mutex.withLock {
-            if (completionSequence != observedSequence && lastCompletedProfileGeneration == profileGeneration) return
+            if (
+                completionSequence != observedSequence &&
+                lastCompletedProfileGeneration == profileGeneration &&
+                !allowRetryAfterPriorCompletion()
+            ) return
             if (!shouldRun()) return
             try {
                 block()

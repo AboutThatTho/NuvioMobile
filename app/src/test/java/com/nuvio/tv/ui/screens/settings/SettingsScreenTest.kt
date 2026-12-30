@@ -143,14 +143,14 @@ class SettingsScreenTest {
         open(SettingsCategory.PLAYBACK, section = PlaybackSection.DOWNLOADS)
         compose.onNode(isFocused()).assert(hasText("Downloads"))
         press(Key.DirectionDown)
-        compose.onNode(isFocused()).assert(hasText("Movies & TV"))
+        compose.onNode(isFocused()).assert(hasText("Show Download Buttons"))
     }
 
     @Test fun `Essential mode has Downloads in Playback too`() {
         open(SettingsCategory.PLAYBACK, SettingsScreenHarness(mode = ExperienceMode.ESSENTIAL), PlaybackSection.DOWNLOADS)
         compose.onNode(isFocused()).assert(hasText("Downloads"))
         press(Key.DirectionDown)
-        compose.onNode(isFocused()).assert(hasText("Movies & TV"))
+        compose.onNode(isFocused()).assert(hasText("Show Download Buttons"))
     }
 
     /** Highlights everything on the page. The rail is left out: resting on a section there opens its page. */

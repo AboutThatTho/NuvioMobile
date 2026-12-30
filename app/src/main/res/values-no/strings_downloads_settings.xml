@@ -22,4 +22,6 @@
     <string name="dls_backup">Sikkerhetskopi</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Last opp nedlastede sanger fra Musikk › Lokalt</string>
+    <string name="dls_show_download_buttons">Vis nedlastingsknapper</string>
+    <string name="dls_show_download_buttons_hint">Vis nedlastingsvalg på film- og seriesider og i menyene på startskjermen.</string>
 </resources>

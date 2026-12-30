@@ -1311,14 +1311,13 @@ private fun extractPosterStatusItemKeys(
     for (row in rows) {
         for (item in row.items) {
             val key = homeItemStatusKey(item.id, item.apiType)
-            if (!isSeriesLikeType(item.apiType)) {
-                if (key !in allMovieItemsByKey) {
-                    allMovieItemsByKey[key] = item.id
-                }
-            }
-            if (item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)) {
+            if (isSeriesLikeType(item.apiType)) {
                 if (key !in allSeriesItemsByKey) {
                     allSeriesItemsByKey[key] = item.id
+                }
+            } else {
+                if (key !in allMovieItemsByKey) {
+                    allMovieItemsByKey[key] = item.id
                 }
             }
         }
@@ -1346,7 +1345,7 @@ internal fun HomeViewModel.reconcilePosterStatusObserversPipeline(
                     .collectLatest { watchedIds ->
                         val movieStatus = buildMap(allMovieItemsByKey.size) {
                             allMovieItemsByKey.forEach { (statusKey, contentId) ->
-                                put(statusKey, contentId in watchedIds)
+                                put(statusKey, isMoviePosterWatched(contentId, watchedIds))
                             }
                         }
                         _uiState.update { state ->
@@ -1393,9 +1392,10 @@ internal fun HomeViewModel.reconcilePosterStatusObserversPipeline(
                                 profileId = observerProfileId
                             )
                         }
+                        val siblingMap = cwLastShowIdSiblings
                         buildMap(allSeriesItemsByKey.size) {
                             allSeriesItemsByKey.forEach { (statusKey, contentId) ->
-                                put(statusKey, contentId in effectiveFullyWatched)
+                                put(statusKey, isSeriesPosterWatched(contentId, effectiveFullyWatched, siblingMap))
                             }
                         }
                     }

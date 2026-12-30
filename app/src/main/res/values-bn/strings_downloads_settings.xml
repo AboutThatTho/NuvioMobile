@@ -22,4 +22,6 @@
     <string name="dls_backup">ব্যাকআপ</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">সঙ্গীত › লোকাল থেকে ডাউনলোড করা গান আপলোড করুন</string>
+    <string name="dls_show_download_buttons">ডাউনলোড বোতাম দেখান</string>
+    <string name="dls_show_download_buttons_hint">সিনেমা ও সিরিজের পৃষ্ঠায় এবং হোম মেনুতে ডাউনলোড অপশন দেখান।</string>
 </resources>

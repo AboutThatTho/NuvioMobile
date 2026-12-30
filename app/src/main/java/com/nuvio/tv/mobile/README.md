@@ -147,6 +147,7 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `AndroidManifest.xml`, `MainActivity.kt`, `ui/screens/player/PlayerScreen.kt` | Phone: player is full screen, double-tap skips 10s, home button shrinks it to picture-in-picture (`MobileMode.pipReady`) |
 | `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | Phone: Live TV and Sports full screen plays in landscape; swipe up or down changes channel (`mobileSwipeVertical`) |
 | `ModernSidebarBlurPanel.kt` | Phone: finger tap on the side menu's items (landscape) |
+| `MainActivity.kt`, `livetv/ui/LiveTvViewModel.kt`, `ui/screens/settings/LayoutHomeSettings.kt` | The side menu's blur: on a TV or tablet, not a phone (`rememberMenuBlurs`) |
 | `livetv/ui/LiveTvPlayerScreen.kt` | Phone: back button (sends a Back key) and tap the picture to show or hide the bar |
 | `core/launcher/LauncherSetup.kt` | the automatic and after-update launcher-role offers return null on a phone or tablet |
 | `MainActivity.kt` | `MobileRotationCover` over the whole app; it also hides the status bar while the app is sideways |

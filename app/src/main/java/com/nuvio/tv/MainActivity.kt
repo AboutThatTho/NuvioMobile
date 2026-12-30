@@ -310,8 +310,8 @@ open class MainActivity : ComponentActivity() {
     @Inject
     lateinit var addonRepository: AddonRepository
 
-    @Inject
-    lateinit var trackingProgressRefreshCoordinator: TrackingProgressRefreshCoordinator
+    @Inject lateinit var trackingProgressRefreshCoordinator: TrackingProgressRefreshCoordinator
+    @Inject lateinit var sourceNetworkRecovery: com.nuvio.tv.core.network.SourceNetworkRecovery
 
     @Inject
     lateinit var startupSyncService: dagger.Lazy<StartupSyncService>
@@ -386,6 +386,7 @@ open class MainActivity : ComponentActivity() {
 
     /** True until the first onResume after onCreate completes. */
     private var isFirstResumeAfterCreate = false
+    private var lastPausedAtElapsedMs = 0L
     private var launchAnimation: LaunchAnimationState? = null
 
     @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
@@ -951,8 +952,7 @@ open class MainActivity : ComponentActivity() {
                     val (modernSidebarEnabled, sidebarCollapsed) = // A phone or tablet held sideways always has the pill
                         com.nuvio.tv.mobile.menuLook(mainUiPrefs.modernSidebarEnabled, mainUiPrefs.sidebarCollapsed)
                     val modernSidebarBlurEnabled =
-                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && !com.nuvio.tv.mobile.rememberIsPhoneDevice() && // Glass, phones: no live blur
-                            android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && com.nuvio.tv.mobile.rememberMenuBlurs() // Glass, phones: no live blur
                     val hideBuiltInHeadersForFloatingPill = modernSidebarEnabled && !sidebarCollapsed
 
                     // "Open the App On": that page is the first screen, in place of
@@ -1746,14 +1746,9 @@ open class MainActivity : ComponentActivity() {
         } else {
             runForegroundResumeSync()
         }
-        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.Default) {
-            val refreshIntent = if (firstResume) {
-                TrackingRefreshIntent.INVALIDATED
-            } else {
-                TrackingRefreshIntent.AUTOMATIC
-            }
-            trackingProgressRefreshCoordinator.refreshConnected(refreshIntent)
-        }
+        val resumedAfterStandbyOrBackground = lastPausedAtElapsedMs > 0L && (android.os.SystemClock.elapsedRealtime() - lastPausedAtElapsedMs) >= 15_000L
+        lastPausedAtElapsedMs = 0L
+        trackingProgressRefreshCoordinator.onForegroundResume(lifecycleScope, lifecycle, profileManager, sourceNetworkRecovery, firstResume || resumedAfterStandbyOrBackground)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -1791,6 +1786,7 @@ open class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        lastPausedAtElapsedMs = android.os.SystemClock.elapsedRealtime()
         launcher.onPause()
         LiveTvRecordingService.onAppLeaving(applicationContext)
         super.onPause()

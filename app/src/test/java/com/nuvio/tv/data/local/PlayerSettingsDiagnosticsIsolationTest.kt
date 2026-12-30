@@ -61,6 +61,19 @@ class PlayerSettingsDiagnosticsIsolationTest {
     }
 
     @Test
+    fun `showDownloadButtons defaults to true for new profiles and persists toggles`() = runBlocking {
+        val harness = createHarness()
+        harness.awaitInitialMigration(1)
+        assertTrue(harness.dataStore.playerSettings.first().showDownloadButtons)
+
+        harness.dataStore.setShowDownloadButtons(false)
+        assertEquals(false, harness.dataStore.playerSettings.first().showDownloadButtons)
+
+        harness.dataStore.setShowDownloadButtons(true)
+        assertEquals(true, harness.dataStore.playerSettings.first().showDownloadButtons)
+    }
+
+    @Test
     fun `setLastPlaybackDiagnostics persists to separate playback_diagnostics store and emits via flow`() = runBlocking {
         val harness = createHarness()
         harness.awaitInitialMigration(1)

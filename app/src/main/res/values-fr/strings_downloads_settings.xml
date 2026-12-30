@@ -22,4 +22,6 @@
     <string name="dls_backup">Sauvegarde</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Envoyer les titres téléchargés depuis Musique › Local</string>
+    <string name="dls_show_download_buttons">Afficher les boutons de téléchargement</string>
+    <string name="dls_show_download_buttons_hint">Affiche les options de téléchargement sur les pages de films et séries et dans les menus d\'accueil.</string>
 </resources>

@@ -32,6 +32,7 @@ Everything since 1.3.0-beta.3.
 - Library on a TV: filters in use are named beside the list, and one button clears them all.
 - Poster names too long for their place fade out while they scroll instead of being cut off mid-word.
 - Starting a movie, episode, nuTube video or channel from your phone while it's connected to the TV now opens the phone's remote by itself, on the page about what's playing.
+- The modern sidebar is now dark, blurred glass by default on TVs and on tablets held sideways (Android 12 or newer). Performance Mode turns the blur off, and Modern Sidebar Blur in Settings > Sidebar, now on tablets too, switches it.
 - Collection Item Preview (Settings › Layout › Home Content): optionally show information about the highlighted title beside a collection's Tabs grid.
 - Setup: if your saved setup can't open on this TV yet, you can start from your Google Drive backup, on Setup Sync's page on the TV.
 - Setup has fewer screens: one scan of the QR code starts everything. You sign in to Nuvio on your phone while the TV sets itself up, and Home opens by itself when both are done. The playback settings that fit your TV are set by themselves (Undo is in Settings > Playback), and Nuvio is optimized the first time the TV is in standby.

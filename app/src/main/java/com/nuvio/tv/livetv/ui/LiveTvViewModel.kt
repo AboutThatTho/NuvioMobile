@@ -166,9 +166,8 @@ class LiveTvViewModel @Inject constructor(
         layoutPrefs.modernSidebarBlurEnabled.unlessPerformanceMode(PerformanceMode.Effect.MENU_BLUR)
     ) { modern, blur ->
         when {
-            com.nuvio.tv.mobile.MobileMode.isPhoneDevice(recorder.appContext) -> LiveMenuStyle.MODERN // A phone or tablet has the modern menu, without its live blur
-            !modern -> LiveMenuStyle.CLASSIC
-            blur && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S -> LiveMenuStyle.MODERN_BLUR
+            !modern && !com.nuvio.tv.mobile.MobileMode.isPhoneDevice(recorder.appContext) -> LiveMenuStyle.CLASSIC // A phone or tablet always has the modern menu
+            blur && com.nuvio.tv.mobile.MobileMode.menuBlurs(recorder.appContext) -> LiveMenuStyle.MODERN_BLUR
             else -> LiveMenuStyle.MODERN
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, LiveMenuStyle.CLASSIC)

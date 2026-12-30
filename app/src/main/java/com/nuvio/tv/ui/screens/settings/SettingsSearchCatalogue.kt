@@ -11,6 +11,8 @@ internal fun settingsSearchCatalogue(
     phone: Boolean = false,
     /** Off: Settings > Discover shows ratings only. */
     discoverOn: Boolean = true,
+    /** Modern Sidebar Blur is offered on this device. */
+    menuBlurs: Boolean = true,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -308,6 +310,7 @@ internal fun settingsSearchCatalogue(
     // Both kinds of Playback page have the section, under the same name.
     group(SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS.name, string(R.string.dls_title)) {
         row(R.string.dls_title, R.string.dls_subtitle)
+        row(R.string.dls_show_download_buttons, R.string.dls_show_download_buttons_hint)
         row(R.string.dls_movies, R.string.dls_movies_hint)
         row(R.string.dls_videos, R.string.dls_videos_hint)
         row(R.string.dl_music_tab, R.string.dls_music_hint)
@@ -349,7 +352,7 @@ internal fun settingsSearchCatalogue(
         fun look(title: Int, description: Int) = row(string(title), string(description) + before)
         if (!essentialMode) { // As LayoutSidebarSection
             if (!phone) look(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
-            if (!phone) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
+            if (menuBlurs) look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
             if (!phone) look(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
             if (!phone) look(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
         }

@@ -22,4 +22,6 @@
     <string name="dls_backup">Cópia de segurança</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Enviar músicas transferidas de Música › Local</string>
+    <string name="dls_show_download_buttons">Mostrar botões de transferência</string>
+    <string name="dls_show_download_buttons_hint">Mostra opções de transferência nas páginas de filmes e séries e nos menus do ecrã inicial.</string>
 </resources>

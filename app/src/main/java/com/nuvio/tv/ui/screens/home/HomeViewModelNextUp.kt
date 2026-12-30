@@ -396,23 +396,10 @@ internal suspend fun HomeViewModel.buildNextUpItem(
                 cwBadgeNextSeasonMs[progress.contentId] = ms
             }
         }
-        // Only mark as fully watched if meta was actually resolved (i.e. we
-        // confirmed there is no next episode). When meta is unavailable
-        // (network error, addon timeout) we must NOT treat the series as
-        // fully watched — that would incorrectly remove it from Continue
-        // Watching. The cached CW snapshot will keep it visible until the
-        // next successful meta resolution.
-        if (cachedMeta != null) {
-            val nextContentMs = cwBadgeNextSeasonMs[progress.contentId]
-            val deadline = nextContentMs
-                ?: (System.currentTimeMillis() + 7L * 24 * 60 * 60 * 1000)
-            fullyWatchedSeriesIds.updateIdsWithValidation(
-                validatedIds = setOf(progress.contentId),
-                profileId = pipelineProfileId,
-                revalidateAt = mapOf(progress.contentId to deadline),
-                forceValidation = true
-            ) { ids -> ids }
-        }
+        // Do NOT stamp a fresh validation deadline here with `{ ids -> ids }` before
+        // publishBadgeUpdate evaluates the badge — if the cycle is cancelled before
+        // publishBadgeUpdate runs, that would persist a fresh 7-day deadline without the
+        // checkmark on disk and suppress badge evaluation on subsequent launches.
         return null
     }
     val seedMeta = resolveMetaForProgress(progress, cwMetaCache, debug)

@@ -22,4 +22,6 @@
     <string name="dls_backup">Cadangan</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Unggah lagu yang diunduh dari Musik › Lokal</string>
+    <string name="dls_show_download_buttons">Tampilkan Tombol Unduh</string>
+    <string name="dls_show_download_buttons_hint">Tampilkan opsi unduh di halaman film dan serial serta di menu Beranda.</string>
 </resources>

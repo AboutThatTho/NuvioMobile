@@ -22,4 +22,6 @@
     <string name="dls_backup">Atsarginė kopija</string>
     <string name="dls_drive">Google Drive</string>
     <string name="dls_drive_hint">Įkelti atsisiųstas dainas iš Muzika › Vietiniai</string>
+    <string name="dls_show_download_buttons">Rodyti atsisiuntimo mygtukus</string>
+    <string name="dls_show_download_buttons_hint">Rodyti atsisiuntimo parinktis filmų ir serialų puslapiuose bei pagrindinio ekrano meniu.</string>
 </resources>
