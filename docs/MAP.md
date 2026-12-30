@@ -852,10 +852,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppsScreen.kt`: AppsScreen()
 
-## tv/ui/screens/cast
-
-- `CastDetailTouch.kt`: CastDetailTouch()
-
 ## tv/ui/screens/collection
 
 - `CollectionItemPreview.kt`: collectionPreviewItem(), withMissingFrom(), CollectionItemPreview()
@@ -1773,7 +1769,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/pages
 
-- `CastDetailScreenTest.kt`: PersonOnEveryScreenTest, PersonErrorOnEveryScreenTest
 - `EveryScreenTest.kt`: EpisodesOnEveryScreenTest, SearchTabsOnEveryScreenTest, SportsBarOnEveryScreenTest, PageTopOnEveryScreenTest, MessageOnEveryScreenTest, MenuOnEveryScreenTest, DialogOnEveryScreenTest
 - `ManageVodGroupsPanelTest.kt`: ManageVodGroupsPanelTest
 - `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
@@ -4018,7 +4013,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/cast
 
-- `CastDetailScreen.kt`: CastDetailScreen(), PersonCredits, personFacts(), FilmographyFilter
+- `CastDetailScreen.kt`: CastDetailScreen()
 - `CastDetailUiState.kt`: CastDetailUiState
 - `CastDetailViewModel.kt`: CastDetailViewModel
 
@@ -4448,7 +4443,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SentrySettingsDialog.kt`: SentrySettingsDialog()
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
-- `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), touchSettingsShow(), startsNewGroup()
+- `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt

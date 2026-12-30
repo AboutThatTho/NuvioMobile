@@ -434,7 +434,7 @@ internal fun YouTubeSettingsContent(
             if (!addingWord) {
                 SettingsActionRow(
                     title = stringResource(R.string.nutube_settings_add_a_word_or_phrase),
-                    subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.nutube_settings_press_ok_to_type_one, R.string.nutube_settings_tap_to_type_one)),
+                    subtitle = stringResource(R.string.nutube_settings_press_ok_to_type_one),
                     onClick = { addingWord = true }
                 )
             } else {
@@ -477,7 +477,7 @@ internal fun YouTubeSettingsContent(
             hiddenWords.forEach { word ->
                 SettingsActionRow(
                     title = word,
-                    subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.nutube_settings_press_ok_to_stop_hiding_this_word, R.string.nutube_settings_tap_to_unblock)),
+                    subtitle = stringResource(R.string.nutube_settings_press_ok_to_stop_hiding_this_word),
                     onClick = {
                         YouTubeSettings.removeHiddenKeyword(context, word)
                         hiddenWords = YouTubeSettings.hiddenKeywords(context)
@@ -487,7 +487,7 @@ internal fun YouTubeSettingsContent(
             hiddenChannels.forEach { (id, name) ->
                 SettingsActionRow(
                     title = name,
-                    subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.nutube_settings_hidden_channel_press_ok_to_show_it_again, R.string.nutube_settings_blocked_channel_touch)),
+                    subtitle = stringResource(R.string.nutube_settings_hidden_channel_press_ok_to_show_it_again),
                     onClick = {
                         YouTubeSettings.unhideChannel(context, id)
                         hiddenChannels = YouTubeSettings.hiddenChannels(context)

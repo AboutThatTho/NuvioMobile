@@ -325,7 +325,7 @@ private fun CueSelectionPanel(
             }
         }
 
-        if (com.nuvio.tv.mobile.keyHintsShown) Text(
+        Text(
             text = stringResource(R.string.subtitle_timing_press_back_cancel),
             style = MaterialTheme.typography.bodySmall,
             color = Color.White.copy(alpha = 0.55f)

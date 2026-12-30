@@ -770,8 +770,8 @@ fun SportsScreen(
                 LiveText(request.event.title, size = SportsType.Large, weight = FontWeight.Bold)
                 Spacer(Modifier.height(8.dp))
                 LiveText(
-                    stringResource(if (request.mode == SportsAutoplayMode.CHECK) com.nuvio.tv.mobile.touchHint(R.string.iptv_sports_autoplay_checking, R.string.iptv_sports_autoplay_checking_touch)
-                        else com.nuvio.tv.mobile.touchHint(R.string.iptv_sports_autoplay_finding, R.string.iptv_sports_autoplay_finding_touch)),
+                    stringResource(if (request.mode == SportsAutoplayMode.CHECK) R.string.iptv_sports_autoplay_checking
+                        else R.string.iptv_sports_autoplay_finding),
                     size = SportsType.Small, color = SportsLook.Dim,
                 )
             }

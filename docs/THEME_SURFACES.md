@@ -411,7 +411,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 35 in 21 files.
+`NuvioTab`, `NuvioTabSurface`. 33 in 20 files.
 
 - `livetv/ondemand/`
   - `OnDemandTopBar.kt`
@@ -423,8 +423,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvGuidePhoneList.kt`
 - `ui/components/`
   - `NuvioTabs.kt` ×2
-- `ui/screens/cast/`
-  - `CastDetailTouch.kt` ×2
 - `ui/screens/discover/`
   - `DiscoverKindTabs.kt` ×2
   - `DiscoverPageParts.kt`
@@ -535,7 +533,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 63 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 116 in 62 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -583,8 +581,6 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `Skeletons.kt`
 - `ui/screens/calendar/`
   - `CalendarDayPanel.kt` ×2
-- `ui/screens/cast/`
-  - `CastDetailTouch.kt`
 - `ui/screens/collection/`
   - `CollectionEditorFolderContent.kt`
 - `ui/screens/detail/`

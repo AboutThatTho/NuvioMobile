@@ -27,7 +27,7 @@ fun NuTubeSponsorChoiceRows() {
     val count = all.count { it in ask }
     SettingsActionRow(
         title = stringResource(R.string.nutube_sb_ask_title),
-        subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.nutube_sb_ask_sub, R.string.nutube_sb_ask_sub_touch)),
+        subtitle = stringResource(R.string.nutube_sb_ask_sub),
         value = when (count) {
             0 -> stringResource(R.string.nutube_sb_ask_none)
             all.size -> stringResource(R.string.nutube_sb_ask_all)

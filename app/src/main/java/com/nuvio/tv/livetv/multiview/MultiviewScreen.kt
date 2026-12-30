@@ -539,7 +539,7 @@ fun MultiviewScreen(
                         hideVideo = fullPane != null && !isFull,
                         hint = when {
                             isFull -> stringResource(R.string.iptv_bar_mv_back_all)
-                            pane.channelKey != null || pane.error != null -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_bar_mv_hold_full, R.string.iptv_bar_mv_hold_full_touch))
+                            pane.channelKey != null || pane.error != null -> stringResource(R.string.iptv_bar_mv_hold_full)
                             else -> null
                         },
                         audible = pane.id == state.focusedPane && state.hasAudioFocus,
@@ -549,12 +549,12 @@ fun MultiviewScreen(
                         use24h = use24h,
                         errorHint = nextUp?.let {
                             when (it.size) {
-                                0 -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_bar_mv_pick_game_again, R.string.iptv_bar_mv_pick_game_again_touch))
-                                1 -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_bar_mv_try_next, R.string.iptv_bar_mv_try_next_touch), it.first().channel.name)
-                                else -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_bar_mv_try_next_more, R.string.iptv_bar_mv_try_next_more_touch), it.first().channel.name, it.size - 1)
+                                0 -> stringResource(R.string.iptv_bar_mv_pick_game_again)
+                                1 -> stringResource(R.string.iptv_bar_mv_try_next, it.first().channel.name)
+                                else -> stringResource(R.string.iptv_bar_mv_try_next_more, it.first().channel.name, it.size - 1)
                             }
                         },
-                        emptyHint = if (sportsMode) stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_bar_mv_pick_game, R.string.iptv_bar_mv_pick_game_touch)) else stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_bar_mv_pick_channel, R.string.iptv_bar_mv_pick_channel_touch)),
+                        emptyHint = if (sportsMode) stringResource(R.string.iptv_bar_mv_pick_game) else stringResource(R.string.iptv_bar_mv_pick_channel),
                         modifier = Modifier.offset(availableWidth * rect.left, availableHeight * rect.top)
                             .width(availableWidth * (rect.right - rect.left))
                             .height(availableHeight * (rect.bottom - rect.top)).padding(if (isFull) 0.dp else 4.dp)

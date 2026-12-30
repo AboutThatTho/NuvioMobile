@@ -117,7 +117,7 @@ internal fun LiveTvHomeRowDialog(viewModel: HomeRowsSetupViewModel, onDismiss: (
         ) {
             SettingsToggleRow(
                 title = stringResource(R.string.settings_home_live_row_show),
-                subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.iptv_settings_for_this_profile_tucked_above_your_top_row)),
+                subtitle = stringResource(R.string.iptv_settings_for_this_profile_tucked_above_your_top_row),
                 checked = shown,
                 onToggle = viewModel::toggleLiveRow,
                 modifier = Modifier.focusRequester(focus)
@@ -148,8 +148,8 @@ internal fun LiveTvHomeRowDialog(viewModel: HomeRowsSetupViewModel, onDismiss: (
                     onToggle = { viewModel.updateLive { it.copy(homeRowHidePlaceholders = !it.homeRowHidePlaceholders) } }
                 )
                 SettingsToggleRow(
-                    title = stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_ok_opens_the_guide, R.string.iptv_settings_tap_opens_the_guide)),
-                    subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_off_ok_plays_the_channel_full_screen_on, R.string.iptv_settings_tap_opens_the_guide_sub)),
+                    title = stringResource(R.string.iptv_settings_ok_opens_the_guide),
+                    subtitle = stringResource(R.string.iptv_settings_off_ok_plays_the_channel_full_screen_on),
                     checked = settings.homeRowOpensGuide,
                     onToggle = { viewModel.updateLive { it.copy(homeRowOpensGuide = !it.homeRowOpensGuide) } }
                 )

@@ -215,7 +215,7 @@ fun SportsSettingsContent(
                     if (s.scoreOnInfoBar) {
                         SettingsToggleRow(
                             stringResource(R.string.sportsui_sx_t_game_card_on_the_info_panel),
-                            stringResource(com.nuvio.tv.mobile.touchHint(R.string.sportsui_sx_t_shows_the_game_s_card_in_the_top_right, R.string.sportsui_game_card_touch)),
+                            stringResource(R.string.sportsui_sx_t_shows_the_game_s_card_in_the_top_right),
                             s.cornerCard,
                             { update { it.copy(cornerCard = !it.cornerCard) } }
                         )
@@ -228,7 +228,7 @@ fun SportsSettingsContent(
                     )
                     SettingsToggleRow(
                         stringResource(R.string.sportsui_sx_t_score_pop_ups_while_watching),
-                        com.nuvio.tv.mobile.touchDescription(stringResource(R.string.sportsui_sx_t_when_the_game_you_re_watching_full_screen_scores)),
+                        stringResource(R.string.sportsui_sx_t_when_the_game_you_re_watching_full_screen_scores),
                         s.goalPopups,
                         { update { it.copy(goalPopups = !it.goalPopups) } }
                     )
@@ -485,7 +485,7 @@ private fun LeaguesDialog(s: SportsSettings, onToggle: (League) -> Unit, onDismi
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
         LiveText(stringResource(R.string.sportsui_settings_leagues_on_the_sports_page), size = 20.sp, weight = FontWeight.Bold)
         LiveText(
-            stringResource(com.nuvio.tv.mobile.touchHint(R.string.sportsui_settings_ok_turns_one_on_or_off_leagues_you, R.string.sportsui_settings_tap_turns_one_on_or_off)),
+            stringResource(R.string.sportsui_settings_ok_turns_one_on_or_off_leagues_you),
             color = NuvioTheme.colors.TextSecondary, size = 13.sp
         )
         Spacer(Modifier.height(10.dp))
@@ -527,7 +527,7 @@ private fun GroupsDialog(viewModel: SportsViewModel, chosen: Set<String>, onTogg
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
         LiveText(stringResource(R.string.sportsui_settings_preferred_channel_groups_heading), size = 20.sp, weight = FontWeight.Bold)
         LiveText(
-            stringResource(com.nuvio.tv.mobile.touchHint(R.string.sportsui_settings_ok_ticks_a_group_its_channels_go_to, R.string.sportsui_settings_tap_ticks_a_group)),
+            stringResource(R.string.sportsui_settings_ok_ticks_a_group_its_channels_go_to),
             color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 3
         )
         Spacer(Modifier.height(10.dp))
@@ -561,12 +561,12 @@ private fun LinksDialog(s: SportsSettings, viewModel: SportsViewModel, onForgetA
     LiveDialog(onDismiss = onDismiss, width = 620.dp) {
         LiveText(stringResource(R.string.sportsui_settings_your_channel_links_heading), size = 20.sp, weight = FontWeight.Bold)
         LiveText(
-            stringResource(com.nuvio.tv.mobile.touchHint(R.string.sportsui_settings_ok_removes_a_link_its_games_go_back, R.string.sportsui_settings_tap_removes_a_link)),
+            stringResource(R.string.sportsui_settings_ok_removes_a_link_its_games_go_back),
             color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 2
         )
         Spacer(Modifier.height(10.dp))
         if (links.isEmpty()) LiveText(
-            stringResource(com.nuvio.tv.mobile.touchHint(R.string.sportsui_settings_no_links_yet_on_a_game_hold_ok, R.string.sportsui_settings_no_links_yet_touch)),
+            stringResource(R.string.sportsui_settings_no_links_yet_on_a_game_hold_ok),
             color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 3
         )
         LazyColumn(Modifier.heightIn(max = 420.dp)) {

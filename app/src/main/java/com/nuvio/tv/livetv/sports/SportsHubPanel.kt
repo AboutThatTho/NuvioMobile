@@ -155,12 +155,12 @@ internal fun HubIdlePanel(
         LiveText(
             when {
                 !hasChannels -> stringResource(R.string.iptv_sports_no_playlist_watch_here)
-                ms.isEmpty() && ev.state == GameState.POST -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_sports_finished_ok_results, R.string.sportsui_finished_ok_results_touch))
+                ms.isEmpty() && ev.state == GameState.POST -> stringResource(R.string.iptv_sports_finished_ok_results)
                 ev.state == GameState.LIVE && settings.gameAutoplay != SportsAutoplayMode.OFF ->
-                    stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_sports_hub_live_autoplay, R.string.iptv_sports_hub_live_autoplay_touch))
-                ms.isEmpty() -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_sports_not_found_ok_page, R.string.sportsui_not_found_ok_page_touch))
-                ms.size == 1 -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_sports_on_channel_hold_ok, R.string.sportsui_on_channel_hold_touch), ms[0].channel.name)
-                else -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_sports_on_channels_hold_ok, R.string.sportsui_on_n_channels_hold_touch), ms.size)
+                    stringResource(R.string.iptv_sports_hub_live_autoplay)
+                ms.isEmpty() -> stringResource(R.string.iptv_sports_not_found_ok_page)
+                ms.size == 1 -> stringResource(R.string.iptv_sports_on_channel_hold_ok, ms[0].channel.name)
+                else -> stringResource(R.string.iptv_sports_on_channels_hold_ok, ms.size)
             },
             color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, maxLines = 1,
             modifier = Modifier.padding(start = 4.dp)

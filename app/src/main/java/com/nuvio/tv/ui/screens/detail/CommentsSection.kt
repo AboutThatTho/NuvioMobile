@@ -527,7 +527,7 @@ private fun CommentCard(
     modifier: Modifier = Modifier
 ) {
     val bodyText = if (review.hasSpoilerContent) {
-        stringResource(com.nuvio.tv.mobile.touchHint(R.string.detail_comments_spoiler_hidden, R.string.detail_comments_spoiler_hidden_touch))
+        stringResource(R.string.detail_comments_spoiler_hidden)
     } else {
         review.comment
     }
@@ -869,7 +869,7 @@ private fun CommentOverlayContent(
     val coroutineScope = rememberCoroutineScope()
     var isSpoilerRevealed by rememberSaveable(review.id) { mutableStateOf(!review.hasSpoilerContent) }
     val commentText = if (review.hasSpoilerContent && !isSpoilerRevealed) {
-        stringResource(com.nuvio.tv.mobile.touchHint(R.string.detail_comments_spoiler_hidden, R.string.detail_comments_spoiler_hidden_touch))
+        stringResource(R.string.detail_comments_spoiler_hidden)
     } else {
         review.comment
     }

@@ -713,7 +713,7 @@ private fun CardDepthStyleControls(
             )
             SettingsActionRow(
                 title = stringResource(R.string.settings_card_depth_fine_tune),
-                subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.settings_card_depth_fine_tune_hint_tv, R.string.settings_card_depth_fine_tune_hint_touch)),
+                subtitle = stringResource(R.string.settings_card_depth_fine_tune_hint_tv),
                 onClick = onFineTune,
                 trailingIcon = Icons.Default.Tune
             )
@@ -755,7 +755,7 @@ private fun CardDepthFineTuneDialog(
     NuvioDialog(
         onDismiss = onDismiss,
         title = stringResource(R.string.settings_card_depth_fine_tune_title),
-        subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.settings_card_depth_fine_tune_hint_tv, R.string.settings_card_depth_fine_tune_hint_touch)),
+        subtitle = stringResource(R.string.settings_card_depth_fine_tune_hint_tv),
         width = 680.dp,
         usePlatformDefaultWidth = false
     ) {

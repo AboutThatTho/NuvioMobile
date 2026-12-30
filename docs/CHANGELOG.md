@@ -341,9 +341,6 @@ Everything since 1.3.0-beta.3.
 - Shorts: OK on the channel's name opens the channel, and the "…" menu has the description.
 - Shorts on a phone: the play bar is at the very bottom, under the buttons.
 - Phone: the card about a TV nearby has its buttons in line with its text.
-- Phones and tablets: a person's page is one page that scrolls, with the whole name, the life story and every title in a grid.
-- Phones and tablets: texts that told you to press OK or an arrow on a remote now say tap or hold, or are gone.
-- Phones and tablets: Settings has the same pages whichever way you hold it, and on an upright tablet its rows are no longer stretched across the screen.
 - Phones, and tablets held upright: nuTube's name has its stylized "nu" at the top of its Home, in the bar at the bottom, in More and in the list of settings, as in the side menu.
 - nuTube's name has its stylized "nu" on the Search page too: on its tab, in the search box, above its results and in its settings.
 - Phones, and tablets held upright: while nuTube or Music has the bar at the bottom, Nuvio's own search in More is called Search Nuvio.

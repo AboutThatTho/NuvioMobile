@@ -49,15 +49,6 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `a phone or tablet has no remote page, and only a tablet the Launcher page`() {
-        fun shown(touch: Boolean, tablet: Boolean) = listOf(SettingsCategory.DEFAULT_LAUNCHER, SettingsCategory.LAUNCHER_BUTTONS, SettingsCategory.LAYOUT)
-            .filter { touchSettingsShow(it, touch, tablet) }
-        assertEquals(listOf(SettingsCategory.LAYOUT), shown(touch = true, tablet = false))
-        assertEquals(listOf(SettingsCategory.DEFAULT_LAUNCHER, SettingsCategory.LAYOUT), shown(touch = true, tablet = true))
-        assertEquals(3, shown(touch = false, tablet = false).size)
-    }
-
-    @Test
     fun `experience never appears in the rail`() {
         allCombinations().forEach { categories ->
             assertFalse(SettingsCategory.EXPERIENCE in categories)
