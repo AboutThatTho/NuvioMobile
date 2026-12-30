@@ -131,9 +131,10 @@ fun NuvioMessage(
 private val MESSAGE_ICON = 64.dp
 private val MESSAGE_WIDTH = 560.dp
 
-/** How a text box looks: its fill, corner and edge, and the theme's highlight while [focused]. The text's padding is the caller's. */
+/** How a text box looks: its fill, corner and edge, and the theme's highlight while [focused]. The text's padding is the caller's. Glass ([LocalGlassButtons]): as the page's buttons, with `NuvioButtonColors.focusedContent` on it while focused. */
 @Composable
 fun Modifier.nuvioFieldLook(focused: Boolean): Modifier {
+    if (LocalGlassButtons.current) return nuvioRowLook(focused, skinControlShape(), buttonRest(NuvioTheme.colors.BackgroundCard), frosted = true)
     val shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
     val rest = NuvioTheme.colors.BackgroundElevated
     return clip(shape)

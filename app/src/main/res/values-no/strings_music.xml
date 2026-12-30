@@ -187,7 +187,7 @@
     <string name="music_p2_popular">"Populært"</string>
     <string name="music_p2_preparing">"Klargjør…"</string>
     <string name="music_p2_previous">"Forrige"</string>
-    <string name="music_p2_similar">Lignende</string>
+    <string name="music_p2_mix">Mix</string>
     <string name="music_p2_refresh_youtube_music">"Oppdater YouTube Music"</string>
     <string name="music_p2_refreshing">"Oppdaterer..."</string>
     <string name="music_p2_repeat_all">"Gjenta alle"</string>

@@ -172,7 +172,7 @@ internal fun NowPlayingUpright(
             download?.let { SheetRow(it.icon, it.label, it.active) { close(it.onClick) } }
             // These stay open: Favorite shows that it is on, and Collections opens over it.
             station?.let { MusicStationButtons(it) { icon, label, on, onClick -> SheetRow(icon, label, on, onClick) } }
-            if (song != null && song.localUri == null && station == null) SheetRow(Icons.Outlined.Radio, stringResource(R.string.music_p2_similar)) { close { MusicPlayer.startRadio(song) } }
+            if (song != null && song.localUri == null && station == null) SheetRow(Icons.Outlined.Radio, stringResource(R.string.music_p2_mix)) { close { MusicPlayer.startRadio(song) } }
             if (station == null) {
                 SheetRow(Icons.Default.Fullscreen, stringResource(R.string.music_p2_canvas_lyrics)) { close { panels.lyricsExpanded = true } }
                 SheetRow(Icons.Outlined.Info, stringResource(R.string.music_p2_info)) { close { panels.lyricsExpanded = false; panels.inPlaceOfArt = NowPlayingTab.INFO } }

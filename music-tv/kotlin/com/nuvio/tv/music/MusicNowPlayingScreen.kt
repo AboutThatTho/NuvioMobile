@@ -345,7 +345,7 @@ internal fun MusicNowPlayingScreen(
         if (song?.localUri == null) {
             MusicPlayerButton(
                 icon = Icons.Outlined.Radio,
-                label = stringResource(R.string.music_p2_similar),
+                label = stringResource(R.string.music_p2_mix),
                 onClick = { song?.let { MusicPlayer.startRadio(it) } }
             )
         }
@@ -531,7 +531,7 @@ internal fun MusicNowPlayingScreen(
 
 /** Now Playing's buttons, as glass that takes on the song's colour ([LocalGlassButtons]). */
 @Composable
-private fun GlassButtons(content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassButtons provides true, content = content)
+internal fun GlassButtons(content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassButtons provides true, content = content)
 
 /**
  * The song's cover as frosted light behind its player, changing slowly from song to song: a tiny copy, blurred once per

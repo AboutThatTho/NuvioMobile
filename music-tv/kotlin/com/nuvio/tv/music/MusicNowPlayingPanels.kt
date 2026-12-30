@@ -118,11 +118,13 @@ internal fun QueuePanel(
                 }
             }
         }
-        if (onAdd != null) MusicButton(
-            stringResource(R.string.tv_link_add_songs), onAdd,
-            Modifier.fillMaxWidth().padding(top = 8.dp).then(if (addFocus != null) Modifier.focusRequester(addFocus) else Modifier),
-            icon = Icons.Default.Add, lift = false
-        )
+        if (onAdd != null) GlassButtons {
+            MusicButton(
+                stringResource(R.string.tv_link_add_songs), onAdd,
+                Modifier.fillMaxWidth().padding(top = 8.dp).then(if (addFocus != null) Modifier.focusRequester(addFocus) else Modifier),
+                icon = Icons.Default.Add, lift = false
+            )
+        }
     }
 }
 

@@ -70,10 +70,12 @@ internal fun MusicAddSongs(playing: Song?, waiting: List<Song>, onClose: () -> U
 
     val songs = if (searching) found else similar
     Column(Modifier.fillMaxSize()) {
-        MusicTextField(
-            label = stringResource(R.string.tv_link_add_songs), value = query, placeholder = stringResource(R.string.nutube_search),
-            onValueChange = { query = it }, modifier = Modifier.fillMaxWidth().focusRequester(box), downFocus = first
-        )
+        GlassButtons {
+            MusicTextField(
+                label = stringResource(R.string.tv_link_add_songs), value = query, placeholder = stringResource(R.string.nutube_search),
+                onValueChange = { query = it }, modifier = Modifier.fillMaxWidth().focusRequester(box), downFocus = first
+            )
+        }
         when {
             songs == null -> MusicLoading(Modifier.fillMaxWidth().weight(1f))
             songs.isEmpty() -> Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp), contentAlignment = Alignment.TopStart) {
