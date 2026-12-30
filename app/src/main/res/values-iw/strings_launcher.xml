@@ -567,7 +567,7 @@
     <string name="home_rows_music_shuffle_hint">הצגת השורה בסדר אקראי, חדש בכל הפעלה של האפליקציה. כבוי שומר על הסדר של השורה.</string>
     <string name="home_rows_pick_music_loading">טוען את הפלייליסטים שלכם…</string>
     <string name="home_rows_pick_music_none">עדיין אין פלייליסטים או אוספי רדיו. צרו אחד במוזיקה, או התחברו שם ל-YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">השירים, האלבומים, האמנים, הפלייליסטים ותחנות הרדיו שנעצתם במוזיקה, כאריחים קטנים. OK מנגן; החזקת OK לאפשרויות</string>
+    <string name="home_rows_pick_music_pins_hint">האלבומים, האמנים, הפלייליסטים ותחנות הרדיו שנעצתם במוזיקה, כאריחים קטנים. OK מנגן; החזקת OK לאפשרויות</string>
     <string name="home_rows_pick_music_playlist">פלייליסט או אוסף רדיו</string>
     <string name="home_rows_pick_music_playlist_hint">אחד הפלייליסטים שלכם, בטלוויזיה הזו או ב-YouTube Music, או אוסף רדיו. OK מנגן מאותו שיר או תחנה; החזקת OK לאפשרויות</string>
     <string name="home_rows_pick_radio_collection_hint">אוסף התחנות שלכם. OK מנגן אחת; החזקת OK לאפשרויות</string>

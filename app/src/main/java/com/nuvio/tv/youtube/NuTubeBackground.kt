@@ -125,6 +125,95 @@ object NuTubeBackground {
     }
     private var stayPaused = false
 
+    /** A video's own player that still sounds after its page has gone from the screen, until the background sound is there. */
+    interface StillSounding {
+        /** Not closed yet. */
+        val on: Boolean
+        fun positionMs(): Long
+        fun sounds(): Boolean
+        fun close()
+    }
+
+    /**
+     * What follows a video whose sound goes on, on a phone: [pick] finds it, [onPlayed] hears that it plays, and [atEnd]
+     * says what the end of the video brings.
+     */
+    class Following(val pick: suspend (String) -> YtItem?, val onPlayed: (YtItem) -> Unit, val atEnd: (String) -> NuTubeRepeat)
+
+    private var following: Following? = null
+    private var aheadJob: Job? = null
+    private val earlier = ArrayDeque<Snapshot>()
+    private val _upcoming = MutableStateFlow<YtItem?>(null)
+    /** The video Next goes to while a video's sound plays on a phone, or null. */
+    val upcoming: StateFlow<YtItem?> = _upcoming.asStateFlow()
+
+    /** Next on Android's own player. False when nothing follows. */
+    fun next(): Boolean {
+        val now = current ?: return false
+        val context = appContext ?: return false
+        val follows = following ?: return false
+        val item = NuTubeQueue.after(now.videoId) ?: _upcoming.value ?: return false
+        val id = item.videoId ?: return false
+        earlier.addLast(now.copy(positionMs = 0L))
+        follows.onPlayed(item)
+        // The repeat button was pressed for the video before it.
+        val after = Following(follows.pick, follows.onPlayed) { NuTubeRepeat.atEnd(context, it) }
+        start(context, Snapshot(id, item.title, item.author, item.thumbnail, 0L, item.source.durationMs, playing = true, live = false, speed = now.speed), CarryOn.AUDIO, after, atOnce = true)
+        return true
+    }
+
+    /** Previous on Android's own player, near a video's start. False when no video came before. */
+    fun previous(): Boolean {
+        val context = appContext ?: return false
+        val before = earlier.removeLastOrNull() ?: return false
+        start(context, before, CarryOn.AUDIO, following, atOnce = true)
+        return true
+    }
+
+    private fun lookAhead(videoId: String) {
+        aheadJob?.cancel()
+        _upcoming.value = null
+        val follows = following ?: return
+        aheadJob = scope.launch {
+            val item = runCatching { follows.pick(videoId) }.getOrNull()
+            if (_videoId.value == videoId) _upcoming.value = item
+        }
+    }
+
+    private var behind: StillSounding? = null
+
+    /** The screen of a phone turned off over [video]: its sound goes on, its page waits ([NuTubeScreenOff]). False for a live or ending one. */
+    internal fun carryOnBehind(context: Context, last: Snapshot, video: StillSounding, next: Following?): Boolean {
+        if (last.live || last.durationMs <= 0L || last.positionMs >= last.durationMs - END_MARGIN_MS) return false
+        behind = video
+        start(context.applicationContext, last, CarryOn.AUDIO, next, atOnce = true)
+        return true
+    }
+
+    /** The page of [videoId] is on screen again: where its video goes on, or null when it stays as it is. */
+    internal fun backToPage(context: Context, videoId: String?, stillSounds: Boolean): NuTubeScreenOff.Place? {
+        val carried = _videoId.value
+        val sound = InAppMusic.state.value
+        val plays = sound.isPlaying || sound.isBuffering
+        if (carried != null && carried != videoId) {
+            // The sound has moved on to another video. Left paused, it stays on Android's player.
+            if (plays) requestReopen(carried)
+            return null
+        }
+        behind = null
+        val at = InAppMusic.currentPositionMs().takeIf { carried != null && it > 0L } ?: reached?.takeIf { it.first == videoId }?.second
+        if (carried != null) {
+            release()
+            InAppMusic.stopAndClear(context) // The video has its own controls
+        }
+        if (stillSounds || at == null) return null // Back before the background sound had taken over
+        val length = current?.takeIf { it.videoId == videoId }?.durationMs ?: 0L
+        if (length > 0L && at >= length - END_MARGIN_MS) return null
+        return NuTubeScreenOff.Place(at, plays = carried != null && plays)
+    }
+    /** The video whose sound was heard last, and how far it got. */
+    private var reached: Pair<String, Long>? = null
+
     /** A phone's video is being pulled down: its sound is looked up meanwhile, so it carries on sooner. */
     fun getReady(context: Context, videoId: String?) {
         videoId ?: return
@@ -136,7 +225,7 @@ object NuTubeBackground {
 
     /** The nuTube player screen has gone. Carries the video on when one of its two buttons closed it, or the setting says to.
      *  A [musicVideo] left any other way goes back to its song in Music. */
-    fun onPlayerLeft(context: Context, last: Snapshot?, musicVideo: Boolean = false) {
+    fun onPlayerLeft(context: Context, last: Snapshot?, musicVideo: Boolean = false, next: Following? = null) {
         val pressed = leavingAs
         leavingAs = null
         val gone = moved
@@ -150,10 +239,10 @@ object NuTubeBackground {
             positionMs = (last.positionMs + if (last.playing) (since * last.speed).toLong() else 0L)
                 .let { if (last.durationMs > 0) it.coerceAtMost(last.durationMs) else it }
         )
-        startAfterLeaving(context, stoppedAt, mode, if (pressed != null) PRESSED_SETTLE_MS else SETTLE_MS)
+        startAfterLeaving(context, stoppedAt, mode, if (pressed != null) PRESSED_SETTLE_MS else SETTLE_MS, next)
     }
 
-    private fun startAfterLeaving(context: Context, last: Snapshot, mode: CarryOn, settle: Long) {
+    private fun startAfterLeaving(context: Context, last: Snapshot, mode: CarryOn, settle: Long, next: Following?) {
         val app = context.applicationContext
         // A live one only in the window, which plays it itself (NuTubeLiveWindow).
         if ((last.live && mode != CarryOn.WINDOW) ||
@@ -162,7 +251,7 @@ object NuTubeBackground {
         main.postDelayed({
             // Another video (up next, previous, a related pick) took its place, or the app is closing: nothing to carry on.
             if (currentRoute?.startsWith("player") == true || !mayStart(mode)) { sounding()?.close(); return@postDelayed }
-            start(app, last, mode)
+            start(app, last, mode, next)
         }, settle)
     }
 
@@ -174,7 +263,8 @@ object NuTubeBackground {
     /** Where [videoId]'s sound carries on from, for the window's picture while the sound itself is still loading. */
     internal fun startedAt(videoId: String): Long = current?.takeIf { it.videoId == videoId }?.positionMs ?: 0L
 
-    private fun start(context: Context, s: Snapshot, mode: CarryOn) {
+    /** [atOnce]: Music's player shows [s] right away; Android soon stops a locked phone from starting it. */
+    private fun start(context: Context, s: Snapshot, mode: CarryOn, next: Following? = null, atOnce: Boolean = false) {
         current = s
         Log.i(TAG, "carrying on ${s.videoId} as $mode from ${s.positionMs / 1000}s")
         appContext = context
@@ -187,6 +277,7 @@ object NuTubeBackground {
             return
         }
         _videoId.value = s.videoId
+        following = next.takeIf { mode == CarryOn.AUDIO && com.nuvio.tv.mobile.MobileMode.phoneDevice }
         val song = Song(
             videoId = s.videoId,
             title = s.title,
@@ -198,6 +289,7 @@ object NuTubeBackground {
         val quiet = stayPaused
         stayPaused = false
         startJob = scope.launch {
+            if (atOnce) InAppMusic.expect(context, song)
             // The links the video just played from. Not worth a wait: without them Music looks the video up itself.
             kotlinx.coroutines.withTimeoutOrNull(LINKS_MS) { runCatching { InAppMusic.getReady(context, s.videoId) } }
             val video = sounding()
@@ -206,23 +298,24 @@ object NuTubeBackground {
             if (quiet) InAppMusic.pause()
         }
         followProgress(context, s)
+        lookAhead(s.videoId)
     }
 
     /** The video's own player, still sounding after its page has gone. */
-    private fun sounding(): PlayerWindow.Session? = PlayerWindow.session?.takeIf { !it.picture }
+    private fun sounding(): StillSounding? = PlayerWindow.session?.takeIf { !it.picture } ?: behind?.takeIf { it.on }
 
     /**
      * The background sound loads a moment ahead of [video] and waits there; when the video arrives, it goes and the
      * video stops. Nuvio left meanwhile on a TV: both stay silent, as background sound does then.
      */
-    private suspend fun handOver(context: Context, song: Song, video: PlayerWindow.Session) {
+    private suspend fun handOver(context: Context, song: Song, video: StillSounding) {
         InAppMusic.playAlongside(true)
         try {
             var lead = nextLead(0L, speed)
             var jumped = android.os.SystemClock.elapsedRealtime()
             InAppMusic.playFrom(context, song, video.positionMs() + lead, start = false)
             kotlinx.coroutines.withTimeoutOrNull(HANDOVER_MS) {
-                while (mayStart(CarryOn.AUDIO) && PlayerWindow.session === video && !InAppMusic.isPlayingNow) {
+                while (mayStart(CarryOn.AUDIO) && video.on && !InAppMusic.isPlayingNow) {
                     if (!InAppMusic.isReady) {
                         kotlinx.coroutines.delay(HANDOVER_LOOK_MS)
                         continue
@@ -289,6 +382,7 @@ object NuTubeBackground {
                 val pos = state.positionMs
                 if (pos <= 0L || kotlin.math.abs(pos - lastSaved) < 1_000L) return@collect
                 lastSaved = pos
+                reached = s.videoId to pos
                 save(context, s, pos, state.durationMs.takeIf { it > 0 } ?: s.durationMs)
             }
         }
@@ -338,7 +432,18 @@ object NuTubeBackground {
         val s = current
         val ctx = appContext
         if (s != null && ctx != null && s.durationMs > 0) save(ctx, s, s.durationMs, s.durationMs)
+        if (s != null && ctx != null && goesOn(ctx, s)) return
         release()
+    }
+
+    /** On a phone the end of a video's sound does what the end of the video would. */
+    private fun goesOn(context: Context, s: Snapshot): Boolean {
+        val follows = following ?: return false
+        return when (follows.atEnd(s.videoId)) {
+            NuTubeRepeat.ONE -> { start(context, s.copy(positionMs = 0L), CarryOn.AUDIO, follows, atOnce = true); true }
+            NuTubeRepeat.NEXT -> !NuTubeStillWatching.shouldAsk(context) && next()
+            NuTubeRepeat.STOP -> false
+        }
     }
 
     /**
@@ -359,6 +464,10 @@ object NuTubeBackground {
         syncJob = null
         idleJob?.cancel()
         idleJob = null
+        aheadJob?.cancel()
+        following = null
+        earlier.clear()
+        _upcoming.value = null
         _videoId.value = null
         NuTubeLiveWindow.close()
         com.nuvio.tv.core.media.NowPlaying.forgetInApp()
@@ -393,6 +502,7 @@ fun NuTubeBackgroundPlayerHooks(
     arguments: android.os.Bundle?,
     videoId: String?,
     player: com.nuvio.tv.ui.screens.player.PlayerViewModel,
+    next: NuTubeBackground.Following?,
     info: () -> YtVideoInfo?
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -422,11 +532,15 @@ fun NuTubeBackgroundPlayerHooks(
             }
     }
     androidx.compose.runtime.DisposableEffect(videoId) {
-        onDispose { if (videoId != null && !PlayerWindow.shows(player)) NuTubeBackground.onPlayerLeft(context, snapshot[0], musicVideo) }
+        if (videoId != null) NuTubeScreenOff.page = NuTubeScreenOff.Page(player, musicVideo, next) { snapshot[0] }
+        onDispose {
+            NuTubeScreenOff.closed(player)
+            if (videoId != null && !PlayerWindow.shows(player)) NuTubeBackground.onPlayerLeft(context, snapshot[0], musicVideo, next)
+        }
     }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         player.uiState.collect { ui ->
-            if (!ui.isPlaying) return@collect
+            if (!ui.isPlaying || NuTubeScreenOff.waits(player)) return@collect
             val carried = NuTubeBackground.videoId.value ?: return@collect
             if (carried == videoId && NuTubeLiveWindow.videoId != carried) {
                 val audioAt = InAppMusic.currentPositionMs()
@@ -445,7 +559,7 @@ fun NuTubeBackgroundPlayerHooks(
     }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(15_000L)
-        NuTubeBackground.onVideoPlaying()
+        if (!NuTubeScreenOff.waits(player)) NuTubeBackground.onVideoPlaying()
         NuTubeHandoff.grown()
     }
 }

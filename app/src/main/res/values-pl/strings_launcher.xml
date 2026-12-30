@@ -567,7 +567,7 @@
     <string name="home_rows_music_shuffle_hint">Pokazuje wiersz w losowej kolejności, nowej przy każdym uruchomieniu aplikacji. Po wyłączeniu zostaje kolejność wiersza.</string>
     <string name="home_rows_pick_music_loading">Wczytywanie Twoich playlist…</string>
     <string name="home_rows_pick_music_none">Nie ma jeszcze playlist ani kolekcji radiowych. Utwórz je w Muzyce lub zaloguj się tam do YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Utwory, albumy, wykonawcy, playlisty i stacje radiowe przypięte w Muzyce, jako małe kafelki. OK odtwarza; przytrzymaj OK, aby zobaczyć opcje</string>
+    <string name="home_rows_pick_music_pins_hint">Albumy, wykonawcy, playlisty i stacje radiowe przypięte w Muzyce, jako małe kafelki. OK odtwarza; przytrzymaj OK, aby zobaczyć opcje</string>
     <string name="home_rows_pick_music_playlist">Playlista lub kolekcja radiowa</string>
     <string name="home_rows_pick_music_playlist_hint">Jedna z Twoich playlist, na tym telewizorze lub w YouTube Music, albo kolekcja radiowa. OK odtwarza od tego utworu lub stacji; przytrzymaj OK, aby zobaczyć opcje</string>
     <string name="home_rows_pick_radio_collection_hint">Twoja własna kolekcja stacji. OK odtwarza; przytrzymaj OK, aby zobaczyć opcje</string>

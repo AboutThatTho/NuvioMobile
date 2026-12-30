@@ -567,7 +567,7 @@
     <string name="home_rows_music_shuffle_hint">Rodyti eilutę atsitiktine tvarka, nauja kaskart paleidus programą. Išjungus paliekama eilutės tvarka.</string>
     <string name="home_rows_pick_music_loading">Įkeliami jūsų grojaraščiai…</string>
     <string name="home_rows_pick_music_none">Grojaraščių ar radijo kolekcijų dar nėra. Sukurkite skiltyje „Muzika“ arba ten prisijunkite prie YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Dainos, albumai, atlikėjai, grojaraščiai ir radijo stotys, kuriuos prisegėte skiltyje „Muzika“, kaip mažos plytelės. OK paleidžia; laikykite OK – parinktys</string>
+    <string name="home_rows_pick_music_pins_hint">Albumai, atlikėjai, grojaraščiai ir radijo stotys, kuriuos prisegėte skiltyje „Muzika“, kaip mažos plytelės. OK paleidžia; laikykite OK – parinktys</string>
     <string name="home_rows_pick_music_playlist">Grojaraštis arba radijo kolekcija</string>
     <string name="home_rows_pick_music_playlist_hint">Vienas iš jūsų grojaraščių šiame televizoriuje ar YouTube Music arba radijo kolekcija. OK leidžia nuo tos dainos ar stoties; laikykite OK – parinktys</string>
     <string name="home_rows_pick_radio_collection_hint">Jūsų stočių kolekcija. OK paleidžia; laikykite OK – parinktys</string>

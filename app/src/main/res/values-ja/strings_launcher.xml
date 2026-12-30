@@ -558,7 +558,7 @@
     <string name="home_rows_music_shuffle_hint">行をランダムな順で表示し、アプリを起動するたびに順番が変わります。オフの場合は行の元の順番のままです。</string>
     <string name="home_rows_pick_music_loading">プレイリストを読み込んでいます…</string>
     <string name="home_rows_pick_music_none">プレイリストやラジオコレクションはまだありません。「音楽」で作成するか、「音楽」でYouTube Musicにログインしてください。</string>
-    <string name="home_rows_pick_music_pins_hint">「音楽」でピン留めした曲、アルバム、アーティスト、プレイリスト、ラジオ局を小さなタイルで表示します。OKで再生、OK長押しでオプション</string>
+    <string name="home_rows_pick_music_pins_hint">「音楽」でピン留めしたアルバム、アーティスト、プレイリスト、ラジオ局を小さなタイルで表示します。OKで再生、OK長押しでオプション</string>
     <string name="home_rows_pick_music_playlist">プレイリストまたはラジオコレクション</string>
     <string name="home_rows_pick_music_playlist_hint">このテレビやYouTube Musicのプレイリスト、またはラジオコレクション。OKでその曲や局から再生、OK長押しでオプション</string>
     <string name="home_rows_pick_radio_collection_hint">自分で作った放送局コレクション。OKで再生、OK長押しでオプション</string>

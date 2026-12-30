@@ -567,7 +567,7 @@
     <string name="home_rows_music_shuffle_hint">Zobrazí riadok v náhodnom poradí, pri každom spustení aplikácie inom. Vypnuté ponechá vlastné poradie riadka.</string>
     <string name="home_rows_pick_music_loading">Načítavajú sa vaše playlisty…</string>
     <string name="home_rows_pick_music_none">Zatiaľ žiadne playlisty ani kolekcie rádií. Vytvorte si ich v Hudbe alebo sa tam prihláste do YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Skladby, albumy, interpreti, playlisty a rádiové stanice pripnuté v Hudbe ako malé dlaždice. OK prehrá; podržaním OK zobrazíte možnosti</string>
+    <string name="home_rows_pick_music_pins_hint">Albumy, interpreti, playlisty a rádiové stanice pripnuté v Hudbe ako malé dlaždice. OK prehrá; podržaním OK zobrazíte možnosti</string>
     <string name="home_rows_pick_music_playlist">Playlist alebo kolekcia rádií</string>
     <string name="home_rows_pick_music_playlist_hint">Jeden z vašich playlistov v tomto televízore alebo v YouTube Music, prípadne kolekcia rádií. OK prehrá od danej skladby alebo stanice; podržaním OK zobrazíte možnosti</string>
     <string name="home_rows_pick_radio_collection_hint">Vaša vlastná kolekcia staníc. OK prehrá; podržaním OK zobrazíte možnosti</string>

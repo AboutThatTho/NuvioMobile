@@ -101,8 +101,10 @@ internal fun rememberRadioLiked(station: Song?): Boolean {
     val library = com.nuvio.tv.music.MusicRuntime.open.collectAsState().value?.musicLibrary ?: return false
     val liked by library.liked.collectAsState()
     val onAir by RadioSongLike.onAir.collectAsState()
-    return androidx.compose.runtime.remember(station?.videoId, onAir, liked) {
-        onAir?.takeIf { it.songId == station?.videoId }?.let { RadioSongLike.parse(it.text) }
-            ?.let { com.nuvio.tv.core.media.NowPlayingLike.findAll(liked, it) }?.isNotEmpty() == true
-    }
+    return androidx.compose.runtime.remember(station?.videoId, onAir, liked) { radioLiked(station, onAir, liked) }
 }
+
+/** Whether the song [onAir] on [station] is one of the [liked]. */
+internal fun radioLiked(station: Song?, onAir: RadioSongLike.OnAir?, liked: List<com.nuvio.tv.music.StoredSong>): Boolean =
+    onAir?.takeIf { it.songId == station?.videoId }?.let { RadioSongLike.parse(it.text) }
+        ?.let { com.nuvio.tv.core.media.NowPlayingLike.findAll(liked, it) }?.isNotEmpty() == true

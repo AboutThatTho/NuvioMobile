@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">रो को बेतरतीब क्रम में दिखाएँ, हर बार ऐप शुरू होने पर नया क्रम। बंद रखने पर रो का अपना क्रम रहता है।</string>
     <string name="home_rows_pick_music_loading">आपकी प्लेलिस्ट लोड हो रही हैं…</string>
     <string name="home_rows_pick_music_none">अभी कोई प्लेलिस्ट या रेडियो कलेक्शन नहीं है। म्यूज़िक में बनाएँ, या वहाँ YouTube Music में साइन इन करें।</string>
-    <string name="home_rows_pick_music_pins_hint">म्यूज़िक में आपके पिन किए गाने, एल्बम, कलाकार, प्लेलिस्ट और रेडियो स्टेशन, छोटी टाइल के रूप में। OK से चलता है; विकल्पों के लिए OK दबाए रखें</string>
+    <string name="home_rows_pick_music_pins_hint">म्यूज़िक में आपके पिन किए एल्बम, कलाकार, प्लेलिस्ट और रेडियो स्टेशन, छोटी टाइल के रूप में। OK से चलता है; विकल्पों के लिए OK दबाए रखें</string>
     <string name="home_rows_pick_music_playlist">प्लेलिस्ट या रेडियो कलेक्शन</string>
     <string name="home_rows_pick_music_playlist_hint">इस टीवी या YouTube Music पर आपकी कोई प्लेलिस्ट, या कोई रेडियो कलेक्शन। OK उसी गाने या स्टेशन से चलाता है; विकल्पों के लिए OK दबाए रखें</string>
     <string name="home_rows_pick_radio_collection_hint">स्टेशनों का आपका अपना कलेक्शन। OK से एक चलता है; विकल्पों के लिए OK दबाए रखें</string>

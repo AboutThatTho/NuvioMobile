@@ -564,7 +564,7 @@
     <string name="home_rows_music_shuffle_hint">Prikazuje red nasumičnim redoslijedom, novim pri svakom pokretanju aplikacije. Isključeno zadržava vlastiti redoslijed reda.</string>
     <string name="home_rows_pick_music_loading">Učitavanje tvojih plejlista…</string>
     <string name="home_rows_pick_music_none">Još nema plejlista ni kolekcija radija. Napravi ih u Muzici ili se tamo prijavi na YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Pjesme, albumi, izvođači, plejliste i radio stanice koje imaš zakačene u Muzici, kao male pločice. OK pušta; drži OK za opcije</string>
+    <string name="home_rows_pick_music_pins_hint">Albumi, izvođači, plejliste i radio stanice koje imaš zakačene u Muzici, kao male pločice. OK pušta; drži OK za opcije</string>
     <string name="home_rows_pick_music_playlist">Plejlista ili kolekcija radija</string>
     <string name="home_rows_pick_music_playlist_hint">Jedna od tvojih plejlista, na ovom TV-u ili na YouTube Music, ili kolekcija radija. OK pušta od te pjesme ili stanice; drži OK za opcije</string>
     <string name="home_rows_pick_radio_collection_hint">Tvoja vlastita kolekcija stanica. OK pušta jednu; drži OK za opcije</string>

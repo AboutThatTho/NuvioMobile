@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">Zeigt die Reihe in zufälliger Reihenfolge, bei jedem App-Start neu. Aus behält die eigene Reihenfolge der Reihe.</string>
     <string name="home_rows_pick_music_loading">Deine Playlists werden geladen …</string>
     <string name="home_rows_pick_music_none">Noch keine Playlists oder Radiosammlungen. Erstelle eine in Musik oder melde dich dort bei YouTube Music an.</string>
-    <string name="home_rows_pick_music_pins_hint">Die Titel, Alben, Künstler, Playlists und Radiosender, die du in Musik angepinnt hast, als kleine Kacheln. OK spielt ab; OK halten für Optionen</string>
+    <string name="home_rows_pick_music_pins_hint">Die Alben, Künstler, Playlists und Radiosender, die du in Musik angepinnt hast, als kleine Kacheln. OK spielt ab; OK halten für Optionen</string>
     <string name="home_rows_pick_music_playlist">Eine Playlist oder Radiosammlung</string>
     <string name="home_rows_pick_music_playlist_hint">Eine deiner Playlists, auf diesem Fernseher oder bei YouTube Music, oder eine Radiosammlung. OK spielt ab diesem Titel oder Sender; OK halten für Optionen</string>
     <string name="home_rows_pick_radio_collection_hint">Deine eigene Sammlung von Sendern. OK spielt einen ab; OK halten für Optionen</string>

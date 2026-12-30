@@ -573,7 +573,7 @@
     <string name="home_rows_music_shuffle_hint">عرض الصف بترتيب عشوائي، يتجدد في كل مرة يبدأ فيها التطبيق. عند الإيقاف يبقى ترتيب الصف كما هو.</string>
     <string name="home_rows_pick_music_loading">جارٍ تحميل قوائم التشغيل…</string>
     <string name="home_rows_pick_music_none">لا توجد قوائم تشغيل أو مجموعات راديو بعد. أنشئ واحدة في الموسيقى، أو سجّل الدخول إلى YouTube Music هناك.</string>
-    <string name="home_rows_pick_music_pins_hint">الأغاني والألبومات والفنانون وقوائم التشغيل ومحطات الراديو التي ثبّتّها في الموسيقى، كمربعات صغيرة. OK للتشغيل؛ اضغط مطولًا على OK للخيارات</string>
+    <string name="home_rows_pick_music_pins_hint">الألبومات والفنانون وقوائم التشغيل ومحطات الراديو التي ثبّتّها في الموسيقى، كمربعات صغيرة. OK للتشغيل؛ اضغط مطولًا على OK للخيارات</string>
     <string name="home_rows_pick_music_playlist">قائمة تشغيل أو مجموعة راديو</string>
     <string name="home_rows_pick_music_playlist_hint">إحدى قوائم التشغيل، على هذا التلفاز أو على YouTube Music، أو مجموعة راديو. OK يبدأ من تلك الأغنية أو المحطة؛ اضغط مطولًا على OK للخيارات</string>
     <string name="home_rows_pick_radio_collection_hint">مجموعتك الخاصة من المحطات. OK يشغّل إحداها؛ اضغط مطولًا على OK للخيارات</string>

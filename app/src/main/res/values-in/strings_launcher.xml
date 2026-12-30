@@ -558,7 +558,7 @@
     <string name="home_rows_music_shuffle_hint">Tampilkan baris dalam urutan acak, yang baru setiap kali aplikasi dimulai. Mati mempertahankan urutan asli baris.</string>
     <string name="home_rows_pick_music_loading">Memuat playlist Anda…</string>
     <string name="home_rows_pick_music_none">Belum ada playlist atau koleksi radio. Buat di Musik, atau masuk ke YouTube Music di sana.</string>
-    <string name="home_rows_pick_music_pins_hint">Lagu, album, artis, playlist, dan stasiun radio yang Anda sematkan di Musik, sebagai ubin kecil. OK memutar; tahan OK untuk opsinya</string>
+    <string name="home_rows_pick_music_pins_hint">Album, artis, playlist, dan stasiun radio yang Anda sematkan di Musik, sebagai ubin kecil. OK memutar; tahan OK untuk opsinya</string>
     <string name="home_rows_pick_music_playlist">Playlist atau Koleksi Radio</string>
     <string name="home_rows_pick_music_playlist_hint">Salah satu playlist Anda, di TV ini atau di YouTube Music, atau koleksi radio. OK memutar dari lagu atau stasiun itu; tahan OK untuk opsinya</string>
     <string name="home_rows_pick_radio_collection_hint">Koleksi stasiun Anda sendiri. OK memutar; tahan OK untuk opsinya</string>

@@ -564,7 +564,7 @@
     <string name="home_rows_music_shuffle_hint">Muestra la fila en orden aleatorio, distinto cada vez que se abre la app. Desactivado, conserva el orden propio de la fila.</string>
     <string name="home_rows_pick_music_loading">Cargando tus listas…</string>
     <string name="home_rows_pick_music_none">Todavía no hay listas ni colecciones de radio. Crea una en Música o inicia sesión allí en YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Las canciones, álbumes, artistas, listas y emisoras que fijaste en Música, como mosaicos pequeños. OK reproduce; mantén OK para ver sus opciones</string>
+    <string name="home_rows_pick_music_pins_hint">Los álbumes, artistas, listas y emisoras que fijaste en Música, como mosaicos pequeños. OK reproduce; mantén OK para ver sus opciones</string>
     <string name="home_rows_pick_music_playlist">Una lista o colección de radio</string>
     <string name="home_rows_pick_music_playlist_hint">Una de tus listas, en este televisor o en YouTube Music, o una colección de radio. OK reproduce desde esa canción o emisora; mantén OK para ver sus opciones</string>
     <string name="home_rows_pick_radio_collection_hint">Tu propia colección de emisoras. OK reproduce una; mantén OK para ver sus opciones</string>

@@ -561,7 +561,7 @@
     <string name="home_rows_music_shuffle_hint">Shfaq rreshtin në renditje të rastësishme, të re sa herë që hapet aplikacioni. Çaktivizuar ruan renditjen e vetë rreshtit.</string>
     <string name="home_rows_pick_music_loading">Po ngarkohen listat e tua…</string>
     <string name="home_rows_pick_music_none">Ende nuk ka lista këngësh apo koleksione radiosh. Krijo një te Muzika, ose hyr atje në YouTube Music.</string>
-    <string name="home_rows_pick_music_pins_hint">Këngët, albumet, artistët, listat dhe stacionet e radios që ke fiksuar te Muzika, si pllaka të vogla. OK luan; mbaj OK për opsionet</string>
+    <string name="home_rows_pick_music_pins_hint">Albumet, artistët, listat dhe stacionet e radios që ke fiksuar te Muzika, si pllaka të vogla. OK luan; mbaj OK për opsionet</string>
     <string name="home_rows_pick_music_playlist">Një listë këngësh ose koleksion radiosh</string>
     <string name="home_rows_pick_music_playlist_hint">Një nga listat e tua, në këtë televizor ose në YouTube Music, ose një koleksion radiosh. OK luan nga ajo këngë ose stacion; mbaj OK për opsionet</string>
     <string name="home_rows_pick_radio_collection_hint">Koleksioni yt i stacioneve. OK luan; mbaj OK për opsionet</string>

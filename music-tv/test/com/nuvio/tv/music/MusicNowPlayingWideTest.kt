@@ -188,6 +188,45 @@ class MusicNowPlayingWideTest {
         }
     }
 
+    /** The source is a caption of the lyrics: in line with them, right under the last line that shows, and over the seek bar. */
+    private fun caption(last: String) {
+        val source = place("Lyrics: LRCLIB")
+        val line = compose.onNodeWithText(last, substring = true).getUnclippedBoundsInRoot()
+        assertTrue("The source is at $source, the last line at $line", source.top >= line.bottom && source.top <= line.bottom + 12.dp && kotlin.math.abs((source.left + LINK_ROOM - line.left).value) < 1.5f)
+        assertTrue(source.bottom <= compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot().top)
+    }
+
+    @Test fun `the lyrics' source is right under the last line, a short one, a long one and the song's last`() {
+        asTelevision()
+        open(song(1))
+        caption("noise 7")
+        val field = MusicPlayerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST") val playing = field.get(MusicPlayer) as MutableStateFlow<MusicPlayerStore.State>
+        fun at(line: Int) { playing.value = playing.value.copy(positionMs = line * 4000L + 2000); settle() }
+        val source = place("Lyrics: LRCLIB")
+        // The cover ends 14 dp over the song's name, and the lyrics with it, whichever lines show.
+        fun endsWithCover(line: String) = compose.onAllNodesWithText(line, substring = true).let { all -> (0 until all.fetchSemanticsNodes().size).maxOf { all[it].getUnclippedBoundsInRoot().bottom } }
+            .let { assertTrue("$line ends at $it", kotlin.math.abs((place("Let It Happen 1").top - 14.dp - it).value) < 2f) }
+        endsWithCover("noise 7")
+        at(7)
+        screen.picture(compose, "tv source long line")
+        endsWithCover("All this running around")
+        assertEquals("The source stays in its place", source, place("Lyrics: LRCLIB"))
+        compose.assertNothingCutOff { settle() }
+        at(28)
+        screen.picture(compose, "tv source end")
+        endsWithCover("All this running around")
+    }
+
+    @Test fun `lyrics without times have their source under them`() {
+        asTelevision()
+        every { MusicLyricsRepository.search(any()) } returns flowOf(MusicLyricsRepository.Search(listOf(MusicLyricsRepository.Lyrics("LRCLIB", List(30) { LyricLine(0L, "Plain line $it") }), MusicLyricsRepository.Lyrics("Genius", List(3) { LyricLine(0L, "Other $it") })), done = true))
+        open(song(1))
+        screen.picture(compose, "tv source untimed")
+        assertTrue(place("Lyrics: LRCLIB").bottom <= compose.onNodeWithContentDescription("Seek bar").getUnclippedBoundsInRoot().top)
+        compose.assertNothingCutOff { settle() }
+    }
+
     @Test fun `on a TV, another source for the lyrics`() {
         asTelevision()
         open(song(1))
@@ -270,7 +309,7 @@ class MusicNowPlayingWideTest {
         go(Key.DirectionDown, "Pause")
         repeat(2) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
         go(Key.DirectionRight, "Like")
-        repeat(5) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
+        repeat(4) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionRight) }; settle() }
         go(Key.DirectionRight, "Music Video")
         go(Key.DirectionUp, "Seek bar")
         compose.assertNothingCutOff { settle() }
@@ -350,15 +389,17 @@ class MusicNowPlayingWideTest {
         asTelevision()
         open(song(1))
         light("Pause")
-        listOf("Previous", "Next", "Like", "Playlist", "Pin", "Shuffle", "Repeat", "Radio", "Music Video", "Music Video").forEach { go(Key.DirectionRight, it) }
+        listOf("Previous", "Next", "Like", "Playlist", "Shuffle", "Repeat", "Radio", "Music Video", "Music Video").forEach { go(Key.DirectionRight, it) }
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionDown, "Pause")
         go(Key.DirectionLeft, "Pause")
         go(Key.DirectionUp, "Seek bar")
         go(Key.DirectionUp, "Lyrics: LRCLIB")
-        go(Key.DirectionLeft, "Lyrics: LRCLIB")
+        go(Key.DirectionRight, "Lyrics: LRCLIB")
         go(Key.DirectionUp, "Lyrics")
         go(Key.DirectionDown, "Lyrics: LRCLIB")
+        go(Key.DirectionLeft, "Tame Impala")
+        go(Key.DirectionRight, "Lyrics: LRCLIB")
         go(Key.DirectionDown, "Seek bar")
         repeat(2) { compose.onNode(isFocused()).performKeyInput { pressKey(Key.DirectionUp) }; settle() }
         listOf("Up Next", "Info").forEach { go(Key.DirectionRight, it) }
@@ -371,7 +412,7 @@ class MusicNowPlayingWideTest {
     @Test @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") fun `on a tablet on its side`() {
         screen.touch()
         open(song(1))
-        screen.picture(compose, "tablet player")
+        screen.picture(compose, "tablet wide player")
         compose.assertTapsFit()
     }
 }

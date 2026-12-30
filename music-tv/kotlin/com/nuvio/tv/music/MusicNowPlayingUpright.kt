@@ -170,8 +170,8 @@ internal fun NowPlayingUpright(
             onOpenArtist?.let { SheetRow(Icons.Default.Person, stringResource(R.string.music_p2_open_artist)) { close(it) } }
             onOpenAlbum?.let { SheetRow(Icons.Default.Album, stringResource(R.string.music_p2_open_album)) { close(it) } }
             download?.let { SheetRow(it.icon, it.label, it.active) { close(it.onClick) } }
-            // These stay open: a pin shows that it is on, and Collections opens over it.
-            song?.let { MusicNowPlayingPins(it) { icon, label, on, onClick -> SheetRow(icon, label, on, onClick) } }
+            // These stay open: Favorite shows that it is on, and Collections opens over it.
+            station?.let { MusicStationButtons(it) { icon, label, on, onClick -> SheetRow(icon, label, on, onClick) } }
             if (song != null && song.localUri == null && station == null) SheetRow(Icons.Outlined.Radio, stringResource(R.string.music_p2_radio)) { close { MusicPlayer.startRadio(song) } }
             if (station == null) {
                 SheetRow(Icons.Default.Fullscreen, stringResource(R.string.music_p2_canvas_lyrics)) { close { panels.lyricsExpanded = true } }

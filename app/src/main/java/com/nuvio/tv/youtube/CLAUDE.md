@@ -20,6 +20,8 @@ before touching it.
 - The Library tab `NuTubeLibrary` (rows from `NuTubeYours`; an upright phone draws it as the You page), in place of History and Playlists tabs; TV: the row of other videos under the player's buttons `NuTubePlayerRow`, and the page of them Down opens `NuTubeRelatedPage`; phone: sideways swipe between tabs `mobile/MobileTabSwipe`.
 - Carrying on after the player closes: a TV's picture-in-picture window is the same player with its picture moved (`launcher/PlayerWindow.kt`);
   background audio, and a phone's window (picture `NuTubeWindowPicture`, `NuTubeHandoff`), hand the sound to Music's player: `NuTubeBackground`;
+  a phone's screen turning off over a video does too, with its page waiting: `NuTubeScreenOff`; what follows then: `NuTubeBackground.Following`;
+  the lock screen's buttons: `music/LockScreenButtons.kt`;
   both keep the video's speed (`NuTubeBackground.speed`), whatever Music's own is;
   the window itself is `launcher/PipWindow*.kt`, shared with Live TV (`livetv/ui/LiveTvPip.kt`).
 - From NuvioPlusIPTV 1.2.0: the full-screen Shorts player (`ShortsPlayer`), search filters (`NuTubeSearch`), the Subscriptions page
