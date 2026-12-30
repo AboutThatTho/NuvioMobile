@@ -273,6 +273,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/party
 
 - `PartyChat.kt`: PartyChatStatus, PartyChatMessage, PartyReaction, PartyChatRoom, PartyChat, mergePartyChat(), upTo(), PartyGuest
+- `PartyGuestServer.kt`: PartyGuestPage, PartyGuestLine, PartyGuests, PartyGuestServer
 
 ## tv/core/performance
 
@@ -1635,6 +1636,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/party
 
 - `PartyChatTest.kt`: PartyChatTest
+- `PartyGuestServerTest.kt`: PartyGuestServerTest
 
 ## app/src/test/java/com/nuvio/tv/core/performance
 
