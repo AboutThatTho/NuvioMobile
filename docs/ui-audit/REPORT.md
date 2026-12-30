@@ -36,7 +36,7 @@ Full suite on the final code: 8,996 tests, 0 failures. All script checks pass.
 
 ## Checks added
 
-All run in `ui-checks.yml` on every push. Each was seen to fail on a deliberate mistake, which was then taken out.
+All run in `ui-checks.yml`: the scripts on every push, the page tests on pull requests and by hand before a build. Each was seen to fail on a deliberate mistake, which was then taken out.
 
 | Check | The mistake it caught |
 |---|---|

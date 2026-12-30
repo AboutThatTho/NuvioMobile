@@ -48,5 +48,6 @@ class MusicPlaysOnTest {
         assertTrue(musicPlaysOn())
         every { NuTubeBackground.inWindow } returns true
         assertFalse(musicPlaysOn())
+        assertTrue("only the screen went off", musicPlaysOn(screenOff = true))
     }
 }

@@ -21,6 +21,10 @@ enum class NuTubeRepeat {
     fun pressesToAutoplay(): Int = if (this == STOP) 1 else 2
 
     companion object {
+        /** What the end of [videoId] brings: Autoplay's next video, or a queued one even with Autoplay off. */
+        fun atEnd(context: Context, videoId: String): NuTubeRepeat =
+            if (YouTubeSettings.autoplayNext(context) || NuTubeQueue.after(videoId) != null) NEXT else STOP
+
         /** The mode a new video starts in: Play Next or Stop After, from the Autoplay setting. */
         fun initial(context: Context): NuTubeRepeat = if (YouTubeSettings.autoplayNext(context)) NEXT else STOP
     }

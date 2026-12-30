@@ -77,6 +77,13 @@ internal object InAppMusic {
         player.playFrom(song, positionMs, start)
     }
 
+    /** [song] is about to play ([playFrom]): it shows as loading, and Music's service starts, right away. */
+    suspend fun expect(context: Context, song: Song) {
+        val player = open(context).musicPlayer
+        player.init(context)
+        player.expect(song)
+    }
+
     /** Has the stream of [videoId] ready ahead of [playFrom], which then starts at once. */
     suspend fun getReady(context: Context, videoId: String) {
         val runtime = open(context)

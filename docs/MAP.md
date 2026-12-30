@@ -1283,6 +1283,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeRisingSheet.kt`: RisingSheet, NuTubeRisingSheet(), SheetTitle(), nuTubeSideRoom()
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll()
 - `NuTubeSabr.kt`: NuTubeSabr, SabrErrorPolicy
+- `NuTubeScreenOff.kt`: NuTubeScreenOff
 - `NuTubeSearch.java`
 - `NuTubeSearchBox.kt`: NuTubeSearchState, SEARCH_WIDTH, NuTubeSearchBox(), NuTubeSearchSuggestions()
 - `NuTubeSeekPictures.kt`: NuTubeSeekPictures
@@ -1962,6 +1963,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeRefusedLinksTest.kt`: NuTubeRefusedLinksTest
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
 - `NuTubeSabrTest.kt`: NuTubeSabrTest
+- `NuTubeScreenOffTest.kt`: NuTubeScreenOffTest
 - `NuTubeStartTest.kt`: NuTubeStartTest
 - `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
 - `NuTubeStreamRefreshTest.kt`: NuTubeStreamRefreshTest
@@ -2168,6 +2170,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `GeminiKeyStore.kt`: GeminiKeyStore
 - `InAppMusic.kt`: InAppMusic
+- `LockScreenButtons.kt`: LockScreenButtons, forSession(), connectLockScreen()
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
 - `MusicArtistSongs.kt`: releaseYear(), releasesOf(), latestRelease(), popularShown(), ArtistPopular(), ARTIST_ROW_INSET, ARTIST_COLUMN_GAP, RELEASE_WIDTH, ArtistPageRow
 - `MusicBackdrop.kt`: MusicBackdrop
@@ -2242,7 +2245,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioMenus.kt`: RadioStationMenu(), RadioCollectionsMenu(), RadioCollectionMenu(), RadioCollectionNameDialog()
 - `RadioNotesBackdrop.kt`: RadioNotesBackdrop
 - `RadioNowPlayingBackdrop.kt`: RadioNowPlayingBackdrop()
-- `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo(), RadioLiveBar(), rememberRadioLiked()
+- `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo(), RadioLiveBar(), rememberRadioLiked(), radioLiked()
 - `RadioOnAirArt.kt`: RadioOnAirArt
 - `RadioPlayback.kt`: RadioPlayback
 - `RadioReconnect.kt`: RadioReconnect
@@ -2254,6 +2257,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## music-tv/test/com/nuvio/tv/music
 
+- `LockScreenButtonsTest.kt`: LockScreenButtonsTest
 - `LyricGapsTest.kt`: LyricGapsTest
 - `MusicCuratorAnswerTest.kt`: MusicCuratorAnswerTest
 - `MusicEmbyTest.kt`: MusicEmbyTest
@@ -2271,7 +2275,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicRemoteTest.kt`: MusicRemoteTest
 - `MusicSavingTest.kt`: MusicSavingTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
-- `MusicSessionPlayerTest.kt`: MusicSessionPlayerTest
 - `MusicSpotifyLikesTest.kt`: MusicSpotifyLikesTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyMatchedTest.kt`: MusicSpotifyMatchedTest
