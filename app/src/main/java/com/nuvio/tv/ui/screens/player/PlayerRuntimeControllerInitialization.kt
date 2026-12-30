@@ -2201,6 +2201,7 @@ internal fun PlayerRuntimeController.initializePlayer(
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (e: Exception) {
+            Log.w(PlayerRuntimeController.TAG, "PLAYER_START_FAILED", e) // Often without a message: the screen can't say why
             if (!afrPreflightGate.isCurrent(afrPreflightToken)) return@launch
             startupTrace?.mark(MovieStartupStep.ERROR, (e as? PlaybackException)?.errorCode)
             if (returnToFeatureAfterExtraFailure(e.message ?: e.javaClass.simpleName)) {
