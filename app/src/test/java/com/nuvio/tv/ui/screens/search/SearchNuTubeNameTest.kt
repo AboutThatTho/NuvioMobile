@@ -53,8 +53,7 @@ class SearchNuTubeNameTest {
                     SearchInputField(
                         query = "", canMoveToResults = false, voiceFocusRequester = null, searchFocusRequester = FocusRequester(), onSearchFieldFocusChanged = {},
                         onVoiceFocusChanged = {}, onQueryChanged = { _, _ -> }, onSubmit = {}, showVoiceSearch = true, isVoiceListening = false, voiceRmsLevel = 0f,
-                        onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {}, showDiscoverButton = false, placeholder = box, keyboardController = null,
-                        clearHistoryFocusRequester = null
+                        onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {}, showDiscoverButton = false, placeholder = box, keyboardController = null
                     )
                     MuiTheme { MuiSearchTabs(model, FocusRequester(), null, null, FocusRequester(), {}) }
                     SearchResultsRow("nuTube · Channels") {}

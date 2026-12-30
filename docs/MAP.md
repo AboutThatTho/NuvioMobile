@@ -1936,6 +1936,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ManageVodGroupsPanelTest.kt`: ManageVodGroupsPanelTest
 - `OnDemandTopBarTest.kt`: OnDemandTopBarOnEveryScreenTest
 - `PageEdgesTest.kt`: PageEdgesTest
+- `RecentSearchesTest.kt`: RecentSearchesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 

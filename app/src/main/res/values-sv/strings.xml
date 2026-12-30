@@ -2657,7 +2657,6 @@
     <!-- SearchScreen -->
     <string name="search_recent_title">Senaste sökningar</string>
     <string name="search_recent_clear">Rensa historik</string>
-    <string name="cd_remove_recent_search">Ta bort %1$s från de senaste sökningarna</string>
 
     <!-- LibraryScreen -->
     <string name="library_empty_trakt_not_auth_title">Trakt inte anslutet</string>

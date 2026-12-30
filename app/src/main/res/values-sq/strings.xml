@@ -3040,7 +3040,6 @@
     <string name="player_post_play_trailer_countdown">"Traileri pas %1$d"</string>
     <string name="player_post_play_trailer_playing">"Po luhet traileri"</string>
     <string name="player_post_play_trailer">"Traileri"</string>
-    <string name="cd_remove_recent_search">"Hiq %1$s nga kërkimet e fundit"</string>
     <string name="search_placeholder_live">"Kërko kanale dhe emisione"</string>
     <string name="search_placeholder_on_demand">"Kërko në On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Kërko kanale, emisione dhe On Demand"</string>

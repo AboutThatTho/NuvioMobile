@@ -2410,7 +2410,6 @@
     <string name="still_watching_setting_sub">"Pitaj nakon uzastopno automatski reproduciranih epizoda."</string>
     <string name="still_watching_threshold_title">"Prag epizoda"</string>
     <string name="still_watching_threshold_sub">"Broj automatski reproduciranih epizoda prije pitanja."</string>
-    <string name="cd_remove_recent_search">"Ukloni %1$s iz nedavnih pretraga"</string>
     <string name="search_placeholder_live">"Pretraži kanale i emisije"</string>
     <string name="search_placeholder_on_demand">"Pretraži On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Pretraži kanale, emisije i On Demand"</string>

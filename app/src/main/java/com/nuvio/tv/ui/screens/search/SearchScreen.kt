@@ -131,7 +131,6 @@ fun SearchScreen(
     val strVoiceUnavailable = stringResource(R.string.search_voice_unavailable)
     val voiceFocusRequester = remember { FocusRequester() }
     val searchFocusRequester = remember { FocusRequester() }
-    val recentClearHistoryFocusRequester = remember { FocusRequester() }
     val discoverButtonFocusRequester = remember { FocusRequester() }
     var isSearchFieldFocused by remember { mutableStateOf(false) }
     // Track the whole input row, including voice and Discover.
@@ -749,7 +748,6 @@ fun SearchScreen(
                     showDiscoverButton = searchScope.catalog && uiState.discoverLocation == DiscoverLocation.IN_SEARCH,
                     placeholder = searchPlaceholder,
                     keyboardController = keyboardController,
-                    clearHistoryFocusRequester = if (showRecentSearches) recentClearHistoryFocusRequester else null,
                     isScreenActive = isScreenActive
                 )
             }
@@ -853,9 +851,8 @@ fun SearchScreen(
                                 onSectionFocusChanged = { focused ->
                                     isRecentSearchSectionFocused = focused
                                 },
-                                clearHistoryFocusRequester = recentClearHistoryFocusRequester,
                                 emptyHistoryFocusRequester = searchFocusRequester,
-                                modifier = Modifier.padding(horizontal = SEARCH_EDGE)
+                                modifier = Modifier.padding(horizontal = com.nuvio.tv.mobile.mobileDp(SEARCH_EDGE, NuvioTheme.spacing.lg))
                             )
                         } else {
                             EmptyScreenState(

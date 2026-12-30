@@ -88,8 +88,7 @@ class PageEdgesTest {
                 SearchInputField(
                     query = "", canMoveToResults = false, voiceFocusRequester = null, searchFocusRequester = FocusRequester(), onSearchFieldFocusChanged = {},
                     onVoiceFocusChanged = {}, onQueryChanged = { _, _ -> }, onSubmit = {}, showVoiceSearch = true, isVoiceListening = false, voiceRmsLevel = 0f,
-                    onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {}, showDiscoverButton = false, placeholder = "Search", keyboardController = null,
-                    clearHistoryFocusRequester = null
+                    onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {}, showDiscoverButton = false, placeholder = "Search", keyboardController = null
                 )
                 MuiTheme { MuiSearchTabs(model, FocusRequester(), null, null, FocusRequester(), {}) }
             }

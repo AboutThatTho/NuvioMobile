@@ -6,13 +6,13 @@ import org.junit.Test
 
 class RtlKeyUtilsTest {
     @Test
-    fun `getClearHistoryDpadKey returns LEFT when RTL is true`() {
-        assertEquals(KeyEvent.KEYCODE_DPAD_LEFT, RtlKeyUtils.getClearHistoryDpadKey(isRtl = true))
+    fun `endDpadKey returns LEFT when RTL is true`() {
+        assertEquals(KeyEvent.KEYCODE_DPAD_LEFT, RtlKeyUtils.endDpadKey(isRtl = true))
     }
 
     @Test
-    fun `getClearHistoryDpadKey returns RIGHT when RTL is false`() {
-        assertEquals(KeyEvent.KEYCODE_DPAD_RIGHT, RtlKeyUtils.getClearHistoryDpadKey(isRtl = false))
+    fun `endDpadKey returns RIGHT when RTL is false`() {
+        assertEquals(KeyEvent.KEYCODE_DPAD_RIGHT, RtlKeyUtils.endDpadKey(isRtl = false))
     }
 
     @Test

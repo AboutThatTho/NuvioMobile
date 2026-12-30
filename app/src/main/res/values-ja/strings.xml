@@ -2008,7 +2008,6 @@
     <string name="search_start_subtitle_no_discover">ディスカバーは無効です。2文字以上入力してください</string>
     <string name="search_recent_title">最近の検索</string>
     <string name="search_recent_clear">履歴をクリア</string>
-    <string name="cd_remove_recent_search">%1$sを最近の検索から削除</string>
     <string name="search_voice_no_speech">音声が検出されませんでした。もう一度お試しください</string>
     <string name="search_voice_mic_permission">音声検索にはマイクの権限が必要です</string>
     <string name="search_voice_failed">音声認識に失敗しました。もう一度お試しください</string>

@@ -1937,7 +1937,6 @@
     <string name="search_start_subtitle_no_discover">Ontdekken is uitgeschakeld. Voer minimaal 2 tekens in</string>
     <string name="search_recent_title">Recente zoekopdrachten</string>
     <string name="search_recent_clear">Geschiedenis wissen</string>
-    <string name="cd_remove_recent_search">%1$s verwijderen uit recente zoekopdrachten</string>
     <string name="search_voice_no_speech">Geen spraak gedetecteerd. Probeer het opnieuw.</string>
     <string name="search_voice_mic_permission">Toestemming voor de microfoon is vereist voor spraakzoeken.</string>
     <string name="search_voice_failed">Spraakherkenning mislukt. Probeer het opnieuw.</string>

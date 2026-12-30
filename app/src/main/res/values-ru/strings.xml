@@ -1067,7 +1067,6 @@
     <string name="search_start_subtitle_no_discover">Навигатор отключен. Введите минимум 2 символа</string>
     <string name="search_recent_title">Недавние поиски</string>
     <string name="search_recent_clear">Очистить историю</string>
-    <string name="cd_remove_recent_search">Удалить «%1$s» из недавних запросов</string>
     <string name="search_voice_no_speech">Речь не распознана. Попробуйте еще раз.</string>
     <string name="search_voice_mic_permission">Для голосового поиска требуется разрешение на использование микрофона.</string>
     <string name="search_voice_failed">Ошибка распознавания голоса. Попробуйте еще раз.</string>

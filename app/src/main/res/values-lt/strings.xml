@@ -1954,7 +1954,6 @@
     <string name="still_watching_threshold_sub">Automatiškai paleistų serijų skaičius prieš paklausiant.</string>
     <string name="search_recent_title">Paskutinės paieškos</string>
     <string name="search_recent_clear">Išvalyti istoriją</string>
-    <string name="cd_remove_recent_search">Pašalinti %1$s iš paskutinių paieškų</string>
     <string name="search_no_results_title">Rezultatų nėra</string>
     <string name="search_no_results_subtitle">Pabandykite ieškoti pagal kitus raktažodžius</string>
     <string name="search_error_no_catalogs">Įdiegtuose prieduose nerasta katalogų, kuriuose galima ieškoti</string>

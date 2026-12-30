@@ -1782,7 +1782,6 @@
     <string name="search_start_subtitle_no_discover">Discover е деактивиран. Въведете поне 2 символа</string>
     <string name="search_recent_title">Последни търсения</string>
     <string name="search_recent_clear">Изчистване на историята</string>
-    <string name="cd_remove_recent_search">Премахване на %1$s от последните търсения</string>
     <string name="search_voice_no_speech">Не е открита реч. Опитайте отново.</string>
     <string name="search_voice_mic_permission">За гласово търсене е необходимо разрешение за достъп до микрофона.</string>
     <string name="search_voice_failed">Разпознаването на глас не бе успешно. Опитайте отново.</string>

@@ -3078,7 +3078,6 @@
     <string name="player_post_play_trailer_countdown">"Trailer za %1$d"</string>
     <string name="player_post_play_trailer_playing">"Přehrává se trailer"</string>
     <string name="player_post_play_trailer">"Trailer"</string>
-    <string name="cd_remove_recent_search">"Odebrat %1$s z posledních hledání"</string>
     <string name="search_placeholder_live">"Hledat kanály a pořady"</string>
     <string name="search_placeholder_on_demand">"Hledat v On Demand"</string>
     <string name="search_placeholder_live_on_demand">"Hledat kanály, pořady a On Demand"</string>

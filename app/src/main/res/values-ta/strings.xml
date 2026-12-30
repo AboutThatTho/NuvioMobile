@@ -2833,7 +2833,6 @@
     <string name="player_post_play_trailer_countdown">"ட்ரெய்லர் %1$d இல்"</string>
     <string name="player_post_play_trailer_playing">"ட்ரெய்லர் ஓடுகிறது"</string>
     <string name="player_post_play_trailer">"ட்ரெய்லர்"</string>
-    <string name="cd_remove_recent_search">"சமீபத்திய தேடல்களில் இருந்து %1$s ஐ அகற்று"</string>
     <string name="search_placeholder_live">"சேனல் &amp; நிகழ்ச்சி தேடு"</string>
     <string name="search_placeholder_on_demand">"On Demand இல் தேடு"</string>
     <string name="search_placeholder_live_on_demand">"சேனல்கள், நிகழ்ச்சிகள் &amp; On Demand தேடு"</string>

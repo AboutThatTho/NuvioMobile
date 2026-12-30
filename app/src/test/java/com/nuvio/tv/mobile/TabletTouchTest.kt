@@ -234,7 +234,7 @@ class TabletTouchTest {
                         query = "", canMoveToResults = false, voiceFocusRequester = null, searchFocusRequester = remember { FocusRequester() },
                         onSearchFieldFocusChanged = {}, onVoiceFocusChanged = {}, onQueryChanged = { _, _ -> }, onSubmit = {}, showVoiceSearch = true,
                         isVoiceListening = false, voiceRmsLevel = 0f, onVoiceSearch = {}, onMoveToResults = {}, onOpenDiscover = {},
-                        showDiscoverButton = true, placeholder = "Search movies and series", keyboardController = null, clearHistoryFocusRequester = null
+                        showDiscoverButton = true, placeholder = "Search movies and series", keyboardController = null
                     )
                 }
             }

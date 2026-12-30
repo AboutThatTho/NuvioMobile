@@ -3,7 +3,6 @@ package com.nuvio.tv.ui.screens.search
 import androidx.compose.ui.layout.onGloballyPositioned
 import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.components.skinShape
-import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.os.SystemClock
 import android.view.KeyEvent
@@ -50,7 +49,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import com.nuvio.tv.ui.util.RtlKeyUtils
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
@@ -85,12 +83,10 @@ internal fun SearchInputField(
     showDiscoverButton: Boolean,
     placeholder: String,
     keyboardController: androidx.compose.ui.platform.SoftwareKeyboardController?,
-    clearHistoryFocusRequester: FocusRequester?,
     isScreenActive: Boolean = true
 ) {
     var isDiscoverButtonFocused by remember { mutableStateOf(false) }
     var isVoiceButtonFocused by remember { mutableStateOf(false) }
-    val isRtl = isRtlLayout()
     // Upright on a phone the buttons are smaller, so the box has room for a line of text.
     val buttonSize = NuvioTheme.spacing.huge // As tall as the box beside it
     val gap = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.md, NuvioTheme.spacing.sm)
@@ -297,19 +293,6 @@ internal fun SearchInputField(
                                     onMoveToResults()
                                 }
                                 return@onPreviewKeyEvent true
-                            }
-                        }
-
-                        else -> {
-                            val clearHistoryKey = RtlKeyUtils.getClearHistoryDpadKey(isRtl)
-                            if (keyEvent.nativeKeyEvent.keyCode == clearHistoryKey) {
-                                if (clearHistoryFocusRequester != null) {
-                                    if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN) {
-                                        keyboardController?.hide()
-                                        runCatching { clearHistoryFocusRequester.requestFocus() }
-                                    }
-                                    return@onPreviewKeyEvent true
-                                }
                             }
                         }
                     }
