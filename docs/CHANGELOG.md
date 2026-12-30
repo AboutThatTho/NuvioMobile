@@ -17,6 +17,7 @@ Everything since 1.3.0-beta.3.
 - Watch Party: anyone on your Wi-Fi can scan the code in the TV's party panel and chat from their phone's browser, with just a name. No app or account needed.
 - Watch Party: with No Spoilers, on by default, messages wait until you reach that moment in the movie. Quiet Mode keeps them off the TV.
 - The phone's remote has a Watch Party tab while a movie or show plays on the TV: start or join a party there, then chat, react, go back 10 seconds, pause, or ask for a break.
+- Watch Party chat is in all of the app's languages. Where the BRB button's word is too long for a small phone, it shows just its cup so the reactions keep their room.
 - Library on a TV: the list's name at the top left is smaller, the same size as the app's other headings.
 - Library on a TV: the list's name lights up when the page opens with the highlight on it.
 - Settings: clearer names for Live TV and Sports options, such as Starting Page, Starting Group, Channel List Over the Picture and Leagues From. Info Panel Artwork can now be switched in Settings too.

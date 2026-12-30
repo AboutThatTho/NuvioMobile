@@ -13,7 +13,6 @@ RecordingsOpened
 RecordingSettings
 Sports
 Tracking
-WatchParty
 TmdbSettings
 ThemeSettings
 PlaybackSettings

@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -67,6 +68,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -267,9 +270,18 @@ private fun Bubble(message: OnTvPartyMessage, fill: androidx.compose.ui.graphics
 private fun Face(name: String, person: OnTvPartyPerson?, size: androidx.compose.ui.unit.Dp) = PartyAvatar(name, person?.picture, person?.color ?: partyColorOf(name), size = size)
 
 @Composable
-private fun Reactions(send: (PhoneSays) -> Unit) = Row(
-    Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.xs, end = NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically
-) {
+private fun Reactions(send: (PhoneSays) -> Unit) = BoxWithConstraints(Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.xs, end = NuvioTheme.spacing.lg)) {
+    val brb = stringResource(R.string.party_chat_brb)
+    val style = MaterialTheme.typography.titleSmall
+    val measurer = rememberTextMeasurer()
+    val wide = with(LocalDensity.current) { measurer.measure(brb, style, maxLines = 1).size.width.toDp() }
+    // The cup alone where its word, longer in some languages, would squeeze the reactions together.
+    val named = maxWidth - wide - 18.dp - NuvioTheme.spacing.md * 2 - NuvioTheme.spacing.sm - NuvioTheme.spacing.xs >= 42.dp * PartyChat.REACTIONS.size
+    ReactionsRow(brb.takeIf { named }, brb, send)
+}
+
+@Composable
+private fun ReactionsRow(label: String?, brb: String, send: (PhoneSays) -> Unit) = Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
     val haptics = LocalHapticFeedback.current
     PartyChat.REACTIONS.forEach { emoji ->
         Box(
@@ -282,8 +294,8 @@ private fun Reactions(send: (PhoneSays) -> Unit) = Row(
             Modifier.background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.12f), CircleShape).padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
             Arrangement.spacedBy(NuvioTheme.spacing.xs), Alignment.CenterVertically
         ) {
-            Icon(Icons.Default.LocalCafe, null, Modifier.size(18.dp), tint = NuvioTheme.colors.TextPrimary)
-            Text(stringResource(R.string.party_chat_brb), style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
+            Icon(Icons.Default.LocalCafe, brb.takeIf { label == null }, Modifier.size(18.dp), tint = NuvioTheme.colors.TextPrimary)
+            if (label != null) Text(label, style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
         }
     }
 }

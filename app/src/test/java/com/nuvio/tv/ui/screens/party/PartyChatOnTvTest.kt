@@ -16,8 +16,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.ActiveParty
@@ -36,7 +38,16 @@ import com.nuvio.tv.core.party.PartyReaction
 import com.nuvio.tv.core.party.PartyShown
 import com.nuvio.tv.core.party.PartyTextSize
 import com.nuvio.tv.core.party.PartyUiState
+import com.nuvio.tv.data.local.SubtitleStyleSettings
+import com.nuvio.tv.ui.screens.player.PlaybackTimelineState
+import com.nuvio.tv.ui.screens.player.PlayerPartyLayer
+import com.nuvio.tv.ui.screens.player.PlayerUiState
+import com.nuvio.tv.ui.screens.player.PlayerViewModel
+import com.nuvio.tv.ui.screens.player.StyledSubtitleBlock
+import com.nuvio.tv.ui.screens.player.StyledSubtitleCues
+import com.nuvio.tv.ui.screens.player.StyledSubtitleOverlay
 import com.nuvio.tv.ui.testing.TabletPill
+import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.every
@@ -156,6 +167,43 @@ class PartyChatOnTvTest {
         screen.picture(compose, "party-drawer")
         compose.assertNothingCutOff { settle(600) }
         screen.picture(compose, "party-drawer-end")
+    }
+
+    @Test fun `the full page`() {
+        asTelevision()
+        show { PartyScreen("", {}, {}, model) }
+        screen.picture(compose, "party-page")
+        compose.assertNothingCutOff { settle(600) }
+        screen.picture(compose, "party-page-end")
+    }
+
+    @Test fun `messages stay off the subtitles`() {
+        val line = "I heard something upstairs, and I am quite sure that\nthis lighthouse has been empty for years."
+        val live = MutableStateFlow(listOf(old))
+        every { repository.chat } returns mockk { every { messages } returns live; every { reactions } returns this@PartyChatOnTvTest.reactions }
+        every { repository.playback } returns MutableStateFlow(null)
+        every { repository.notices } returns MutableSharedFlow()
+        val player = mockk<PlayerViewModel>(relaxed = true) {
+            every { party } returns repository
+            every { partyMedia } returns movie
+            every { playbackTimeline } returns MutableStateFlow(PlaybackTimelineState())
+        }
+        val store = PartyLookStore.of(RuntimeEnvironment.getApplication())
+        show {
+            StyledSubtitleOverlay(StyledSubtitleCues(listOf(StyledSubtitleBlock(AnnotatedString(line)))), SubtitleStyleSettings(), textSizePx = 58f, liftPx = 0f)
+            PlayerPartyLayer(player, party, PlayerUiState(showLoadingOverlay = false, showControls = false, selectedSubtitleTrackIndex = 0), onTv = true, raised = false, dim = Modifier)
+        }
+        PartyShown.entries.filter { it != PartyShown.PHONE }.forEach { shown -> PartyCorner.entries.forEach { corner ->
+            store.save(PartyLook(shown, corner, PartyTextSize.LARGE))
+            live.value = listOf(old)
+            settle(300)
+            live.value = listOf(old) + talk
+            settle()
+            screen.picture(compose, "party-subtitles-$shown-$corner".lowercase())
+            val words = compose.onNodeWithText("ok this lighthouse is NOT empty", substring = true).getBoundsInRoot()
+            val subtitle = compose.onNodeWithText(line).getBoundsInRoot()
+            assertTrue("$shown $corner: $words over $subtitle", words.bottom <= subtitle.top)
+        } }
     }
 
     @Test fun `the guests' page has its words, and none of its marks are left`() {

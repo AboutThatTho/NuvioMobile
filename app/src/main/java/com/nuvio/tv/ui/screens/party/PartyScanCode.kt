@@ -78,7 +78,7 @@ internal fun PartyMessagesRow() {
 
 @Composable
 internal fun PartyMessagesMenu(look: PartyLook, onChange: (PartyLook) -> Unit, onDismiss: () -> Unit) = NuvioMenuDialog(stringResource(R.string.party_chat_on_tv), onDismiss, suppressFirstKeyUp = false) {
-    fun switch(on: Boolean) = if (on) R.string.subtitle_on else R.string.subtitle_off
+    fun switch(on: Boolean) = if (on) R.string.diag_value_on else R.string.diag_value_off
     NuvioMenuRow(stringResource(R.string.party_chat_show_as), { onChange(look.copy(shown = look.shown.next())) }, value = stringResource(look.shown.label))
     if (look.onScreen) {
         NuvioMenuRow(stringResource(R.string.party_chat_corner), { onChange(look.copy(corner = look.corner.next())) }, value = stringResource(look.corner.label))

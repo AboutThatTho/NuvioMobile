@@ -10,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -117,7 +119,9 @@ class MobileTvWatchPartyTest {
         compose.onNodeWithText(text(R.string.party_chat_guest_of, "Alex", "Sam")).assertIsDisplayed()
         tap("🔥")
         assertEquals(PhoneSays.React("🔥"), sent.last())
-        tap(text(R.string.party_chat_brb))
+        val brb = text(R.string.party_chat_brb)
+        compose.onNode(hasText(brb) or hasContentDescription(brb)).performClick()
+        settle()
         assertEquals(PhoneSays.Say(text(R.string.party_chat_brb_message)), sent.last())
         compose.onNode(hasSetTextAction()).performTextInput("  hello there  ")
         compose.onNodeWithContentDescription(text(R.string.party_chat_send)).performClick()
@@ -134,6 +138,7 @@ class MobileTvWatchPartyTest {
 
     @Test fun `the chat`() = chat("phone")
     @Test @Config(qualifiers = "w360dp-h640dp-port-xhdpi") fun `the chat on a small phone`() = chat("small")
+    @Test @Config(qualifiers = "ta-w360dp-h640dp-port-xhdpi") fun `the chat on a small phone with long words`() = chat("small-tamil")
     @Test @Config(qualifiers = "w924dp-h411dp-land-xhdpi") fun `the chat sideways`() = chat("side")
 
     private fun options(name: String) {
