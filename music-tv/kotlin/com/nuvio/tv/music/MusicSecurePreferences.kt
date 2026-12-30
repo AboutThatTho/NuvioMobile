@@ -10,6 +10,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import java.io.File
 
 /** Profile-scoped keysets. Never fall back to an unencrypted credential store. */
 internal class MusicSecurePreferencesStore internal constructor(private val library: MusicRuntime) {
@@ -25,6 +26,13 @@ internal class MusicSecurePreferencesStore internal constructor(private val libr
     }
 
     companion object {
+        /** Whether [profile] has [key] in [encryptedName], also while Music is closed. A file that isn't there isn't made. */
+        fun has(context: Context, encryptedName: String, profile: Int, key: String): Boolean {
+            val name = "${encryptedName}_p$profile"
+            if (!File(context.applicationInfo.dataDir, "shared_prefs/$name.xml").exists()) return false
+            return runCatching { !create(context.applicationContext, name).getString(key, null).isNullOrBlank() }.getOrDefault(false)
+        }
+
         fun create(context: Context, name: String): SharedPreferences {
             val key = MasterKey.Builder(context)
                 .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)

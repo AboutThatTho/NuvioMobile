@@ -73,6 +73,11 @@ internal fun QueuePanel(
         return
     }
     val listState = rememberLazyListState()
+    // A song keeps its key as it moves, so its open menu and the highlight go with it. The same song twice is numbered.
+    val keys = remember(state.upNext) {
+        val seen = HashMap<String, Int>()
+        state.upNext.map { "${it.videoId}#${seen.merge(it.videoId, 1, Int::plus)}" }
+    }
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize().then(if (rememberIsMobileView()) Modifier.listEdgeFade(listState) else Modifier.listTopFade(listState)),
@@ -81,7 +86,7 @@ internal fun QueuePanel(
     ) {
         itemsIndexed(
             items = state.upNext,
-            key = { index, item -> "${item.videoId}#$index" }
+            key = { index, _ -> keys[index] }
         ) { index, item ->
             UpNextRow(
                 song = item,

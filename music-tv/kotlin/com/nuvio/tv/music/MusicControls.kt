@@ -366,17 +366,17 @@ internal fun MusicServiceCard(
                 contentAlignment = Alignment.Center
             ) { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(19.dp)) }
             Spacer(Modifier.width(11.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    color = MusicPalette.text,
-                    fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.spokenHeading()
-                )
-                Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = MusicType.Small)
-            }
+            Text(
+                text = title,
+                color = MusicPalette.text,
+                fontSize = MusicType.Large,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f).spokenHeading()
+            )
         }
+        // Under the icon, so it, the text and the buttons start at one line.
+        Spacer(Modifier.height(10.dp))
+        Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = MusicType.Small, lineHeight = MusicType.SmallLine)
         Spacer(Modifier.height(14.dp))
         content()
     }

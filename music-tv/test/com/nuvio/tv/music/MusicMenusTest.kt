@@ -162,6 +162,26 @@ open class MusicMenusTest {
     }
 
     @Test
+    fun `a song waiting in the queue moves up and down, not past the one on`() {
+        playing(Song("v1", "One", "Artist 1", null))
+        val field = MusicPlayerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        val state = field.get(MusicPlayer) as MutableStateFlow<MusicPlayerStore.State>
+        state.value = state.value.copy(queue = listOf("v1", "v2", "v3").map { Song(it, it, "Artist", null) })
+        fun order() = MusicPlayer.state.value.queue.joinToString(" ") { it.videoId }
+        songMenu("song menu in the queue")
+        compose.onNodeWithText(app.getString(R.string.cd_move_up)).assertDoesNotExist()
+        compose.onNodeWithText(app.getString(R.string.cd_move_down)).performSemanticsAction(SemanticsActions.OnClick)
+        page.settle()
+        assertEquals("v1 v3 v2", order())
+        compose.onNodeWithText(app.getString(R.string.cd_move_down)).assertDoesNotExist()
+        compose.onNodeWithText(app.getString(R.string.cd_move_up)).performSemanticsAction(SemanticsActions.OnClick)
+        page.settle()
+        assertEquals("v1 v2 v3", order())
+        assertEquals(false, MusicPlayer.moveUpcoming(1, -1))
+    }
+
+    @Test
     fun `radio has no queue to add a song to`() {
         playing(station.toSong())
         songMenu("song menu during radio")
