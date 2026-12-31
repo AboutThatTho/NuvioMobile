@@ -1,7 +1,13 @@
 package com.nuvio.tv.thor.ds
 
 import android.content.Context
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -90,7 +96,7 @@ internal fun ActiveParty.statusOf(memberId: String): Pair<String, Color> {
     }
 }
 
-/** The home screen's Watch Party card. */
+/** The home screen's Watch Party card (v2 pages 09 and 10). */
 @Composable
 internal fun WatchPartyCard(accent: Color, tap: (() -> Unit) -> Unit, onJoin: () -> Unit) {
     val repo = remember { ThorData.deps()?.partyRepository() } ?: return
@@ -100,153 +106,145 @@ internal fun WatchPartyCard(accent: Color, tap: (() -> Unit) -> Unit, onJoin: ()
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(DualSurface)
-            .padding(12.dp),
+            .animateContentSize(tween(240))
+            .clip(RoundedCornerShape(px(46f)))
+            .background(V2.SURFACE)
+            .padding(start = px(33f), end = px(33f), top = px(26f), bottom = px(33f)),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Groups, contentDescription = null, tint = accent, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
-            Text("Watch Party", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-            if (party != null) {
-                Text(formatPartyCode(party.code), color = accent, fontSize = 18.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-        if (party == null) {
+            Text("Watch Party", color = V2.PAPER, fontSize = pxSp(47f), fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f).padding(start = px(3f)))
             Text(
-                if (canUse) "Same film, same moment, with friends anywhere. Join with their code, or start one from the player."
-                else "Sign in to your Nuvio account to watch together.",
-                color = DualMuted, fontSize = 12.sp,
+                if (party != null) formatPartyCode(party.code) else "No party",
+                color = if (party != null) V2.GOLD else V2.MUTED, fontSize = pxSp(35f), fontWeight = FontWeight.Bold,
             )
-            if (canUse) {
-                Spacer(Modifier.height(10.dp))
-                // The last party, one tap away (as the 360 put you back in after a drop).
-                val context = LocalContext.current
-                val scope = rememberCoroutineScope()
-                val last = remember { RecentParties.all(context).firstOrNull() }
-                var rejoin by remember { mutableStateOf<String?>(null) }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    HubButton("Join with a code", accent, filled = true) { tap(onJoin) }
-                    if (last != null) {
-                        HubButton(if (rejoin == "…") "Joining…" else "Rejoin " + formatPartyCode(last), accent, filled = false) {
-                            if (rejoin == "…") return@HubButton
-                            tap {
-                                rejoin = "…"
-                                scope.launch {
-                                    val error = repo.join(last)
-                                    rejoin = if (error == null) null else "That party has ended or can't be reached."
-                                    if (error == null) DualScreenAppBridge.navigator?.openParty()
-                                }
+        }
+        Spacer(Modifier.height(px(26f)))
+        if (party == null) {
+            if (!canUse) {
+                Text("Sign in to your Nuvio account to watch together.", color = V2.MUTED, fontSize = pxSp(33f))
+                return@Column
+            }
+            // The last party, one tap away (as the 360 put you back in after a drop). Hidden when there's none.
+            val context = LocalContext.current
+            val scope = rememberCoroutineScope()
+            val last = remember { RecentParties.all(context).firstOrNull() }
+            var rejoin by remember { mutableStateOf<String?>(null) }
+            Row(horizontalArrangement = Arrangement.spacedBy(px(16f))) {
+                V2Button("Join with a code", Modifier.weight(412f), filled = true) { tap(onJoin) }
+                if (last != null) {
+                    V2Button(if (rejoin == "…") "Joining…" else "Rejoin " + formatPartyCode(last), Modifier.weight(517f), color = V2.RAISED) {
+                        if (rejoin == "…") return@V2Button
+                        tap {
+                            rejoin = "…"
+                            scope.launch {
+                                // A fresh look first: an ended party says so instead of failing.
+                                val preview = repo.preview(last)
+                                if (preview.error != null || preview.media == null) { rejoin = "That party has ended or can't be reached."; return@launch }
+                                val error = repo.join(last)
+                                rejoin = if (error == null) null else "That party has ended or can't be reached."
+                                if (error == null) DualScreenAppBridge.navigator?.openParty()
                             }
                         }
                     }
                 }
-                rejoin?.takeIf { it != "…" }?.let {
-                    Spacer(Modifier.height(6.dp))
-                    Text(it, color = DualMuted, fontSize = 12.sp)
-                }
+            }
+            rejoin?.takeIf { it != "…" }?.let {
+                Spacer(Modifier.height(px(16f)))
+                Text(it, color = V2.MUTED, fontSize = pxSp(32f))
             }
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AsyncImage(
-                    model = party.media.poster ?: party.media.background,
+                    model = party.media.background ?: party.media.poster,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(width = 44.dp, height = 64.dp).clip(RoundedCornerShape(8.dp)).background(DualSurfaceRaised),
+                    modifier = Modifier.width(px(243f)).height(px(97f)).clip(RoundedCornerShape(px(14f))).background(V2.RAISED),
                 )
-                Spacer(Modifier.width(10.dp))
+                Spacer(Modifier.width(px(27f)))
                 Column(Modifier.weight(1f)) {
-                    Text(party.media.title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    party.media.episodeTitle?.let { Text(it, color = DualMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                    Text(
-                        "${party.members.size} of ${party.maxMembers} · " + if (party.isHost) "you're the host" else "hosted by ${party.member(party.hostMemberId)?.displayName ?: "?"}",
-                        color = DualMuted, fontSize = 11.sp,
-                    )
+                    Text(party.media.title, color = V2.PAPER, fontSize = pxSp(39f), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Spacer(Modifier.height(px(10f)))
+                    MemberLine(party)
                 }
             }
-            Spacer(Modifier.height(8.dp))
-            MemberList(party, accent)
-            Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (!party.isWatchingHere) {
-                    HubButton("Watch with the party", accent, filled = true, icon = Icons.Rounded.PlayArrow) {
-                        tap { DualScreenAppBridge.navigator?.openParty() }
+            Spacer(Modifier.height(px(34f)))
+            var confirmEnd by remember { mutableStateOf(false) }
+            LaunchedEffect(confirmEnd) { if (confirmEnd) { kotlinx.coroutines.delay(3_000L); confirmEnd = false } }
+            Row(horizontalArrangement = Arrangement.spacedBy(px(19f))) {
+                if (party.isWatchingHere) V2Button("Open the theater", Modifier.weight(673f), filled = true) { tap { CinemaView.openTheater() } }
+                else V2Button("Watch with the party", Modifier.weight(673f), filled = true) { tap { DualScreenAppBridge.navigator?.openParty() } }
+                V2Button(
+                    if (party.isHost) (if (confirmEnd) "End for all?" else "End") else "Leave", Modifier.weight(246f), color = V2.RAISED,
+                ) {
+                    tap {
+                        when {
+                            !party.isHost -> repo.leave()
+                            confirmEnd -> repo.end() // closes the room for everyone, so it asks first
+                            else -> confirmEnd = true
+                        }
                     }
                 }
-                HubButton(if (party.isHost) "End" else "Leave", accent, filled = false, icon = Icons.AutoMirrored.Rounded.Logout) {
-                    tap { if (party.isHost) repo.end() else repo.leave() }
-                }
             }
         }
     }
 }
 
-/** Everyone in the party: name, host crown, and how they're doing. */
+/** Who's in: "Dre · Maya · Sam · You", anyone not ready yet in gold at the end ("Kenji …"), "away" said plainly. */
 @Composable
-internal fun MemberList(party: ActiveParty, accent: Color) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        party.members.forEach { m ->
-            val (status, color) = party.statusOf(m.id)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(8.dp).clip(CircleShape).background(color))
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    (if (m.id == party.hostMemberId) "👑 " else "") + m.displayName + if (m.id == party.memberId) " (you)" else "",
-                    color = if (m.id == party.memberId) accent else Color.White, fontSize = 13.sp, modifier = Modifier.weight(1f),
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                )
-                Text(status, color = color, fontSize = 11.sp)
-            }
-        }
+private fun MemberLine(party: ActiveParty) {
+    val waiting = party.members.filter { m ->
+        val st = party.presence[m.id]?.status
+        st == PartyMemberStatus.Loading || st == PartyMemberStatus.Buffering || st == PartyMemberStatus.Behind
     }
-}
-
-@Composable
-private fun HubButton(label: String, accent: Color, filled: Boolean, icon: androidx.compose.ui.graphics.vector.ImageVector? = null, onClick: () -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(if (filled) accent else DualSurfaceRaised)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 9.dp),
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = if (filled) Color.Black else Color.White, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
+    val here = party.members.filter { it !in waiting }.sortedBy { if (it.id == party.memberId) 1 else 0 }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            here.joinToString(" · ") { m ->
+                val name = if (m.id == party.memberId) "You" else m.displayName
+                val p = party.presence[m.id]
+                val away = p != null && (p.status == PartyMemberStatus.Browsing || (p.mediaKey != null && p.mediaKey != party.media.key))
+                if (away) "$name (away)" else name
+            },
+            color = V2.MUTED, fontSize = pxSp(32f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+        )
+        if (waiting.isNotEmpty()) {
+            Spacer(Modifier.width(px(16f)))
+            Text(waiting.joinToString(", ") { it.displayName } + " …", color = V2.GOLD, fontSize = pxSp(32f), fontWeight = FontWeight.Bold, maxLines = 1)
         }
-        Text(label, color = if (filled) Color.Black else Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
 /**
- * Join with a code: six big slots, the code's letters and numbers as keys (the codes never use 0, 1, I or O, so the pad
- * only has the ones that can be in one), and the party shown before you join.
+ * Join a party (v2 page 11): six big slots, the code's letters and numbers as keys (codes never use 0, 1, I or O),
+ * and the party shown before you join; Join lights up once there's a party to join.
  */
 @Composable
 internal fun JoinPartyPad(accent: Color, tap: (() -> Unit) -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
-    val repo = remember { ThorData.deps()?.partyRepository() } ?: return
+    val repo = remember { ThorData.deps()?.partyRepository() }
     val scope = rememberCoroutineScope()
     var code by remember { mutableStateOf("") }
     var preview by remember { mutableStateOf<PartyPreview?>(null) }
     var looking by remember { mutableStateOf(false) }
     var joining by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
+    var showRecent by remember { mutableStateOf(false) }
     val recent = remember { RecentParties.all(context) }
+    val scale by DualScreenSettings.uiScale.collectAsState()
 
+    // The preview comes after the sixth character; a change cancels the old look (the effect restarts).
     LaunchedEffect(code) {
         preview = null
         problem = null
         if (code.length == PARTY_CODE_LENGTH) {
             looking = true
-            preview = repo.preview(code)
+            preview = repo?.preview(code)
             looking = false
         }
     }
     fun join() {
-        if (joining || code.length != PARTY_CODE_LENGTH) return
+        if (joining || code.length != PARTY_CODE_LENGTH || repo == null) return
         joining = true
         scope.launch {
             val error = repo.join(code)
@@ -269,110 +267,86 @@ internal fun JoinPartyPad(accent: Color, tap: (() -> Unit) -> Unit, onClose: () 
         }
     }
 
-    Column(Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = Color.White,
-                modifier = Modifier.size(36.dp).clip(CircleShape).clickable { tap(onClose) }.padding(6.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text("Join a Watch Party", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+    Column(Modifier.fillMaxSize().background(V2.INK).v2Glow()) {
+        Box(Modifier.fillMaxWidth().height(px(160f))) {
+            Text("Join a party", color = V2.PAPER, fontSize = pxSp(56f), fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = px(36f), top = px(38f)))
+            V2Button("Back", Modifier.align(Alignment.TopEnd).padding(top = px(21f), end = px(36f)).width(px(253f)), filled = true) { tap(onClose) }
         }
-        Spacer(Modifier.height(10.dp))
-        // The code, in six slots.
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+        // The code, in six slots: three, a gold dash, three.
+        Row(Modifier.fillMaxWidth().padding(horizontal = px(36f)), verticalAlignment = Alignment.CenterVertically) {
             repeat(PARTY_CODE_LENGTH) { i ->
                 val ch = code.getOrNull(i)?.toString() ?: ""
                 Box(
                     contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(52.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(DualSurface)
-                        .border(2.dp, if (i == code.length) accent else Color.White.copy(alpha = 0.08f), RoundedCornerShape(10.dp)),
+                    modifier = Modifier.weight(1f).height(px(134f)).clip(RoundedCornerShape(px(36f))).background(V2.SURFACE)
+                        .border(if (i == code.length) px(4f) else 0.dp, if (i == code.length) V2.GOLD.copy(alpha = 0.7f) else Color.Transparent, RoundedCornerShape(px(36f))),
                 ) {
-                    Text(ch, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+                    androidx.compose.animation.AnimatedContent(ch, transitionSpec = { androidx.compose.animation.fadeIn(tween(90)) togetherWith androidx.compose.animation.fadeOut(tween(90)) }, label = "slot") { c ->
+                        Text(c, color = V2.PAPER, fontSize = pxSp(55f), fontWeight = FontWeight.Bold)
+                    }
                 }
-                if (i == 2) Spacer(Modifier.width(6.dp))
+                if (i == 2) Box(Modifier.width(px(62f)), contentAlignment = Alignment.Center) { Box(Modifier.width(px(20f)).height(px(6f)).clip(RoundedCornerShape(px(3f))).background(V2.GOLD)) }
+                else if (i < PARTY_CODE_LENGTH - 1) Spacer(Modifier.width(px(14f)))
             }
         }
-        Spacer(Modifier.height(8.dp))
-        // What you're about to join.
-        Box(Modifier.fillMaxWidth().height(64.dp)) {
+        // What you're about to join, or what's wrong.
+        Row(Modifier.fillMaxWidth().height(px(170f)).padding(horizontal = px(36f)), verticalAlignment = Alignment.CenterVertically) {
             val p = preview
             when {
-                problem != null -> Text(problem!!, color = Color(0xFFFF7A6B), fontSize = 13.sp)
-                looking -> Text("Looking for the party…", color = DualMuted, fontSize = 13.sp)
-                p != null && p.error != null -> Text(if (p.error == "network") "Couldn't reach the party." else "No watch party with that code.", color = Color(0xFFFF7A6B), fontSize = 13.sp)
-                p?.media != null -> Row(verticalAlignment = Alignment.CenterVertically) {
+                showRecent -> Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(px(14f))) {
+                    if (recent.isEmpty()) Text("No codes yet.", color = V2.MUTED, fontSize = pxSp(35f))
+                    recent.forEach { r -> V2Button(formatPartyCode(r), color = V2.RAISED) { tap { code = r; showRecent = false } } }
+                }
+                problem != null -> Text(problem!!, color = Color(0xFFFF7A6B), fontSize = pxSp(35f))
+                looking -> Text("Looking for the party…", color = V2.MUTED, fontSize = pxSp(35f))
+                p != null && p.error != null -> Text(if (p.error == "network") "Couldn't reach the party." else "No watch party with that code.", color = Color(0xFFFF7A6B), fontSize = pxSp(35f))
+                p?.media != null -> {
                     AsyncImage(
-                        model = p.media.poster ?: p.media.background, contentDescription = null, contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(width = 42.dp, height = 60.dp).clip(RoundedCornerShape(6.dp)).background(DualSurfaceRaised),
+                        model = p.media.background ?: p.media.poster, contentDescription = null, contentScale = ContentScale.Crop,
+                        modifier = Modifier.width(px(279f)).height(px(112f)).clip(RoundedCornerShape(px(14f))).background(V2.RAISED),
                     )
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(px(27f)))
                     Column(Modifier.weight(1f)) {
-                        Text(p.media.title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(p.media.title, color = V2.PAPER, fontSize = pxSp(39f), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        val host = p.host?.displayName
                         Text(
-                            listOfNotNull(p.host?.displayName?.let { "Hosted by $it" }, "${p.members} of ${p.maxMembers}").joinToString(" · "),
-                            color = DualMuted, fontSize = 12.sp,
+                            if (p.isFull) "Full" else if (host != null) "$host + ${(p.members - 1).coerceAtLeast(0)} friends" else "${p.members} watching",
+                            color = if (p.isFull) Color(0xFFFF7A6B) else V2.MUTED, fontSize = pxSp(35f), maxLines = 1,
                         )
-                        if (p.isFull) Text("Full", color = Color(0xFFFF7A6B), fontSize = 12.sp)
                     }
-                    HubButton(if (joining) "Joining…" else "Join", accent, filled = true) { tap(::join) }
+                    if (!p.isFull) V2Button(if (joining) "Joining…" else "Join", Modifier.width(px(298f)), filled = true) { tap(::join) }
                 }
-                code.isEmpty() && recent.isNotEmpty() -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Recent", color = DualMuted, fontSize = 12.sp)
-                    recent.forEach { r -> HubButton(formatPartyCode(r), accent, filled = false) { tap { code = r } } }
-                }
-                else -> Text("Type the 6-character code your friend shared.", color = DualMuted, fontSize = 13.sp)
+                else -> Text("Type the 6-character code your friend shared.", color = V2.MUTED, fontSize = pxSp(35f))
             }
         }
-        Spacer(Modifier.height(6.dp))
-        // The keys: every letter and number a code can have, and delete.
-        val keys = PARTY_CODE_ALPHABET.toList()
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
-            keys.chunked(8).forEachIndexed { row, chunk ->
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
-                    chunk.forEach { k ->
-                        Key(k.toString(), Modifier.weight(1f)) { tap { if (code.length < PARTY_CODE_LENGTH) code += k } }
-                    }
+        // The keys: 8 across (6 at Extra large, scrolling), letters dark, numbers a step lighter.
+        val columns = if (scale >= 2) 6 else 8
+        Column(
+            Modifier.weight(1f).fillMaxWidth().padding(horizontal = px(20f)).verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(px(8f)),
+        ) {
+            PARTY_CODE_ALPHABET.toList().chunked(columns).forEach { chunk ->
+                Row(Modifier.fillMaxWidth()) {
+                    chunk.forEach { k -> Key(k.toString(), k.isDigit(), Modifier.weight(1f)) { tap { if (code.length < PARTY_CODE_LENGTH) code += k } } }
+                    repeat(columns - chunk.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.weight(1f).fillMaxSize().clip(RoundedCornerShape(10.dp)).background(DualSurfaceRaised)
-                        .clickable { tap { code = code.dropLast(1) } },
-                ) { Icon(Icons.AutoMirrored.Rounded.Backspace, contentDescription = "Delete", tint = Color.White) }
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.weight(1f).fillMaxSize().clip(RoundedCornerShape(10.dp)).background(DualSurfaceRaised)
-                        .clickable { tap { code = "" } },
-                ) { Text("Clear", color = Color.White, fontSize = 14.sp) }
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier.weight(2f).fillMaxSize().clip(RoundedCornerShape(10.dp))
-                        .background(if (code.length == PARTY_CODE_LENGTH) accent else DualSurface)
-                        .clickable { tap(::join) },
-                ) {
-                    Text(
-                        if (joining) "Joining…" else "Join",
-                        color = if (code.length == PARTY_CODE_LENGTH) Color.Black else DualMuted,
-                        fontSize = 16.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-                    )
-                }
-            }
+        }
+        Row(Modifier.fillMaxWidth().padding(start = px(24f), end = px(24f), top = px(16f), bottom = px(44f)), horizontalArrangement = Arrangement.spacedBy(px(17f))) {
+            V2Button("Recent codes", Modifier.weight(432f), focused = showRecent) { tap { showRecent = !showRecent } }
+            V2Button("Clear", Modifier.weight(240f)) { tap { code = ""; showRecent = false } }
+            V2Button("Delete", Modifier.weight(325f)) { tap { code = code.dropLast(1) } }
         }
     }
 }
 
 @Composable
-private fun Key(label: String, modifier: Modifier, onClick: () -> Unit) {
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = modifier.fillMaxSize().clip(RoundedCornerShape(10.dp)).background(DualSurface).clickable(onClick = onClick),
-    ) {
-        Text(label, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace)
+private fun Key(label: String, digit: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    // A 130 px hit box with its face 4 px in on each side.
+    Box(modifier.height(px(130f)).clickable(onClick = onClick).padding(px(4f))) {
+        Box(
+            Modifier.fillMaxSize().clip(RoundedCornerShape(px(32f))).background(if (digit) V2.RAISED else V2.SURFACE),
+            contentAlignment = Alignment.Center,
+        ) { Text(label, color = V2.PAPER, fontSize = pxSp(44f), fontWeight = FontWeight.Bold) }
     }
 }

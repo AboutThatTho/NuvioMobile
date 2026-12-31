@@ -48,6 +48,12 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Masks
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.LiveTv
+import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.rounded.Bolt
@@ -280,89 +286,61 @@ private fun HomePage(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .v2Glow()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = px(36f)),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        // The clock (v2 page 09): big time, gold AM/PM, the date; the battery; Cinema view.
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = px(26f))) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = formatClock(context, now),
-                    color = Color.White,
-                    fontSize = 34.sp,
-                    fontWeight = FontWeight.Light,
-                )
-                Text(
-                    text = listOf(formatDate(context, now), battery.label()).filter { it.isNotBlank() }.joinToString("  ·  "),
-                    color = DualMuted,
-                    fontSize = 13.sp,
-                )
+                val clock = formatClock(context, now)
+                val (time, half) = clock.split(' ', limit = 2).let { it[0] to it.getOrNull(1) }
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(time, color = V2.PAPER, fontSize = pxSp(105f), fontWeight = FontWeight.SemiBold, lineHeight = pxSp(110f))
+                    if (half != null) {
+                        Spacer(Modifier.width(px(24f)))
+                        Text(half, color = V2.GOLD, fontSize = pxSp(36f), fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = px(22f)))
+                    }
+                }
+                Text(formatDate(context, now), color = V2.PAPER, fontSize = pxSp(36f), fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = px(4f)))
             }
-            RoundButton(Icons.Rounded.Theaters, "Cinema view") { tap { CinemaView.open() } }
-            Spacer(Modifier.width(6.dp))
-            RoundButton(Icons.Default.Power, "Turn this screen dark") { tap { DualScreenGamepad.setBlanked(true) } }
-            Spacer(Modifier.width(6.dp))
-            RoundButton(Icons.Rounded.VisibilityOff, "Hide this screen", onHide)
+            Text(battery.label(), color = V2.PAPER, fontSize = pxSp(36f), fontWeight = FontWeight.Bold, modifier = Modifier.padding(end = px(76f)))
+            V2Button("Cinema view", Modifier.width(px(309f))) { tap { CinemaView.open() } }
         }
-
-        Spacer(Modifier.height(12.dp))
-        Spacer(Modifier.height(14.dp))
-        if (inParty) {
-            WatchPartyCard(accent = accent, tap = tap, onJoin = onJoinParty)
-            Spacer(Modifier.height(14.dp))
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-            SectionButton("Back", Icons.AutoMirrored.Rounded.ArrowBack, Modifier.weight(1f)) { tap(host::goBack) }
-            SectionButton("Home", Icons.Rounded.Home, Modifier.weight(1f)) {
-                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Home) }
-            }
-            SectionButton("Search", Icons.Rounded.Search, Modifier.weight(1f)) {
-                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Search) }
-            }
-            SectionButton("Library", Icons.Rounded.GridView, Modifier.weight(1f)) {
-                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Library) }
-            }
-            SectionButton("Settings", Icons.Rounded.Settings, Modifier.weight(1f)) {
-                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Settings) }
+        Spacer(Modifier.height(px(28f)))
+        // Where to go on the top screen, four across.
+        val navigator = DualScreenAppBridge.navigator
+        val places: List<Triple<String, ImageVector, () -> Unit>> = listOf(
+            Triple("Back", Icons.AutoMirrored.Rounded.ArrowBack) { host.goBack() },
+            Triple("Home", Icons.Outlined.Home) { navigator?.openSection(DualScreenSection.Home) },
+            Triple("Search", Icons.Rounded.Search) { navigator?.openSection(DualScreenSection.Search) },
+            Triple("Library", Icons.Outlined.VideoLibrary) { navigator?.openSection(DualScreenSection.Library) },
+            Triple("Live TV", Icons.Outlined.LiveTv) { navigator?.openSection(DualScreenSection.LiveTv) },
+            Triple("Daily Dose", Icons.Outlined.AutoAwesome) { navigator?.openSection(DualScreenSection.Dose) },
+            Triple("Anime", Icons.Outlined.Masks) { navigator?.openSection(DualScreenSection.Anime) },
+            Triple("Settings", Icons.Outlined.Tune) { navigator?.openSection(DualScreenSection.Settings) },
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(px(13f))) {
+            places.chunked(4).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(px(12f)), modifier = Modifier.fillMaxWidth()) {
+                    row.forEach { (label, icon, go) -> PlaceTile(label, icon, home = label == "Home", modifier = Modifier.weight(1f)) { tap(go) } }
+                }
             }
         }
-        Spacer(Modifier.height(6.dp))
-        // The sections shared with Nuvio TV Thor.
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-            SectionButton("Live TV", Icons.Rounded.LiveTv, Modifier.weight(1f)) {
-                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.LiveTv) }
-            }
-            SectionButton("Daily Dose", Icons.Rounded.AutoAwesome, Modifier.weight(1f)) {
-                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Dose) }
-            }
-            SectionButton("Anime", Icons.Rounded.Animation, Modifier.weight(1f)) {
-                tap { DualScreenAppBridge.navigator?.openSection(DualScreenSection.Anime) }
-            }
-        }
-
-        if (!inParty) {
-            Spacer(Modifier.height(14.dp))
-            WatchPartyCard(accent = accent, tap = tap, onJoin = onJoinParty)
-        }
-        Spacer(Modifier.height(16.dp))
-        FavoriteChannelsRow(accent = accent) { channel ->
-            tap { DualScreenAppBridge.navigator?.playLiveChannel(channel.key) }
-        }
-        Spacer(Modifier.height(16.dp))
-        Text("Continue watching", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(px(33f)))
+        WatchPartyCard(accent = accent, tap = tap, onJoin = onJoinParty)
+        Spacer(Modifier.height(px(48f)))
+        Text("Continue watching", color = V2.PAPER, fontSize = pxSp(47f), fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(px(26f)))
         if (continueItems.isEmpty()) {
             Text(
                 text = "Things you start watching show up here.",
-                color = DualMuted,
-                fontSize = 13.sp,
-                modifier = Modifier.padding(vertical = 18.dp),
+                color = V2.MUTED,
+                fontSize = pxSp(35f),
+                modifier = Modifier.padding(vertical = px(30f)),
             )
         } else {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                contentPadding = PaddingValues(end = 8.dp),
-                modifier = Modifier.fillMaxWidth().height(132.dp),
-            ) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(px(22f)), modifier = Modifier.fillMaxWidth()) {
                 items(continueItems) { item ->
                     ContinueCard(item = item, accent = accent) {
                         tap { DualScreenAppBridge.navigator?.resume(item) }
@@ -370,7 +348,16 @@ private fun HomePage(
                 }
             }
         }
-
+        Spacer(Modifier.height(px(40f)))
+        FavoriteChannelsRow(accent = accent) { channel ->
+            tap { DualScreenAppBridge.navigator?.playLiveChannel(channel.key) }
+        }
+        // The screen itself: dark, or hidden.
+        Spacer(Modifier.height(px(30f)))
+        Row(horizontalArrangement = Arrangement.spacedBy(px(16f)), modifier = Modifier.fillMaxWidth()) {
+            V2Button("Screen off", Modifier.weight(1f)) { tap { DualScreenGamepad.setBlanked(true) } }
+            V2Button("Hide this screen", Modifier.weight(1f), onClick = onHide)
+        }
         Spacer(Modifier.height(18.dp))
         val ambilightOn by Ambilight.enabled.collectAsState()
         val features by DualScreenSettings.features.collectAsState()
@@ -523,50 +510,30 @@ private fun ContinueCard(
     accent: Color,
     onClick: () -> Unit,
 ) {
+    Column(Modifier.width(px(486f)).clickable(onClick = onClick)) {
+        Box(Modifier.fillMaxWidth().height(px(195f)).clip(RoundedCornerShape(px(20f))).background(V2.SURFACE)) {
+            AsyncImage(model = item.image, contentDescription = item.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(px(8f)).background(Color.White.copy(alpha = 0.2f))) {
+                Box(Modifier.fillMaxHeight().fillMaxWidth(item.progressFraction.coerceIn(0f, 1f)).background(V2.GOLD))
+            }
+        }
+        Spacer(Modifier.height(px(12f)))
+        Text(item.title, color = V2.PAPER, fontSize = pxSp(33f), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(item.subtitle, color = V2.MUTED, fontSize = pxSp(30f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** A place on the home screen: icon over its name, 163 high; Home in gold. */
+@Composable
+private fun PlaceTile(label: String, icon: ImageVector, home: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Column(
-        modifier = Modifier
-            .width(168.dp)
-            .fillMaxHeight()
-            .clip(RoundedCornerShape(12.dp))
-            .background(DualSurface)
-            .clickable(onClick = onClick),
+        modifier.height(px(163f)).clip(RoundedCornerShape(px(36f))).background(if (home) V2.RAISED else V2.SURFACE).clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
     ) {
-        Box(modifier = Modifier.fillMaxWidth().height(86.dp)) {
-            AsyncImage(
-                model = item.image,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(34.dp)
-                    .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.55f)),
-            ) {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = "Resume", tint = Color.White, modifier = Modifier.size(22.dp))
-            }
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .fillMaxWidth()
-                    .height(3.dp)
-                    .background(Color.White.copy(alpha = 0.2f)),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .fillMaxWidth(item.progressFraction.coerceIn(0f, 1f))
-                        .background(accent),
-                )
-            }
-        }
-        Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
-            Text(item.title, color = Color.White, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(item.subtitle, color = DualMuted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
+        Icon(icon, contentDescription = null, tint = if (home) V2.GOLD else V2.PAPER, modifier = Modifier.size(px(62f)))
+        Spacer(Modifier.height(px(12f)))
+        Text(label, color = if (home) V2.GOLD else V2.PAPER, fontSize = pxSp(35f), fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 

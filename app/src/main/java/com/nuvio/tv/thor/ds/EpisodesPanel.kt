@@ -86,52 +86,57 @@ internal fun EpisodesPanel(
     LaunchedEffect(focusedIndex) { if (focusedIndex in shown.indices) list.animateScrollToItem((focusedIndex - 1).coerceAtLeast(0)) }
     Column(Modifier.fillMaxSize()) {
         if (seasons.size > 1) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(px(13f))) {
                 itemsIndexed(seasons) { _, s ->
                     val on = s == season
-                    Text(
-                        if (s == 0) "Specials" else "Season $s",
-                        color = if (on) Color.Black else Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.clip(RoundedCornerShape(18.dp)).background(if (on) accent else DualSurfaceRaised)
-                            .clickable { EpisodesPick.pick(s) }.padding(horizontal = 14.dp, vertical = 10.dp),
-                    )
+                    Box(
+                        Modifier.height(px(100f)).clip(RoundedCornerShape(px(30f))).background(if (on) V2.GOLD else V2.SURFACE)
+                            .clickable { EpisodesPick.pick(s) }.padding(horizontal = px(36f)),
+                        contentAlignment = Alignment.Center,
+                    ) { Text(if (s == 0) "Specials" else "Season $s", color = if (on) V2.INK else V2.PAPER, fontSize = pxSp(33f), fontWeight = FontWeight.Bold) }
                 }
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(px(15f)))
         }
-        LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
+        // The design's cards (v2 page 13): the still on the left, "03 The crossing", then "Playing" in gold or "Up next".
+        val playingAt = shown.indexOfFirst { it.season == state.seasonNumber && it.episode == state.episodeNumber }
+        LazyColumn(state = list, verticalArrangement = Arrangement.spacedBy(px(15f)), modifier = Modifier.weight(1f)) {
             itemsIndexed(shown) { index, ep ->
-                val current = ep.season == state.seasonNumber && ep.episode == state.episodeNumber
+                val current = index == playingAt
+                val next = playingAt >= 0 && index == playingAt + 1
                 val focused = index == focusedIndex
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (current) accent.copy(alpha = 0.16f) else DualSurface)
-                        .border(1.dp, if (focused) accent else Color.Transparent, RoundedCornerShape(12.dp))
+                        .height(px(163f))
+                        .clip(RoundedCornerShape(px(32f)))
+                        .background(V2.SURFACE)
+                        .border(if (focused) px(5f) else 0.dp, if (focused) V2.GOLD else Color.Transparent, RoundedCornerShape(px(32f)))
                         .clickable { onPick(index, ep) }
-                        .padding(8.dp),
+                        .padding(start = px(21f)),
                 ) {
-                    Box(Modifier.size(width = 96.dp, height = 54.dp).clip(RoundedCornerShape(8.dp)).background(DualSurfaceRaised)) {
+                    Box(Modifier.width(px(306f)).height(px(122f)).clip(RoundedCornerShape(px(10f))).background(V2.RAISED)) {
                         if (ep.thumbnail != null) {
                             AsyncImage(ep.thumbnail, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                         }
                     }
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
+                    Spacer(Modifier.width(px(36f)))
+                    Column(Modifier.weight(1f).padding(end = px(24f))) {
                         Text(
-                            "E${ep.episode}" + (ep.runtimeMin?.let { " · ${it}m" } ?: "") + if (current) " · Playing" else "",
-                            color = if (current) accent else DualMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                            ep.episode.toString().padStart(2, '0') + " " + ep.title,
+                            color = V2.PAPER, fontSize = pxSp(39f), fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
-                        Text(ep.title, color = Color.White, fontSize = 14.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        val minutes = ep.runtimeMin?.let { "$it min" }
+                        val meta = listOfNotNull(if (current) "Playing" else if (next) "Up next" else null, minutes).joinToString(" · ")
+                        if (meta.isNotEmpty()) Text(meta, color = if (current) V2.GOLD else V2.MUTED, fontSize = pxSp(34f), fontWeight = FontWeight.Bold, maxLines = 1)
                     }
                 }
             }
             item {
                 Text(
-                    "All episodes", color = accent, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clip(RoundedCornerShape(12.dp)).clickable(onClick = onOpenAll).padding(12.dp),
+                    "All episodes", color = V2.GOLD, fontSize = pxSp(34f), fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clip(RoundedCornerShape(px(30f))).clickable(onClick = onOpenAll).padding(px(30f)),
                 )
             }
         }

@@ -96,4 +96,31 @@ class SecondScreenShots {
         compose.mainClock.advanceTimeBy(800)
         compose.onRoot().captureRoboImage("$out/ds-episodes.png")
     }
+
+    private val lastLight = film.copy(
+        title = "Last Light", episodeLabel = "S1 · E3 The crossing", skipLabel = null, kind = "series", hasEpisodes = true,
+        positionMs = 1_094_000L, durationMs = 2_880_000L, seasonNumber = 1, episodeNumber = 3,
+        subtitleTracks = listOf(DualScreenTrack("0", "English", selected = true), DualScreenTrack("1", "Spanish")),
+        markers = listOf(DualScreenMarker(380_000L, 400_000L, "intro"), DualScreenMarker(1_440_000L, 1_460_000L, "chapter"), DualScreenMarker(2_270_000L, 2_290_000L, "chapter")),
+        episodes = listOf(DualScreenEpisode("e3", 1, 3, "The crossing", runtimeMin = 48), DualScreenEpisode("e4", 1, 4, "The return", runtimeMin = 46)),
+    )
+
+    private fun remoteOn(tab: RemoteTab, name: String) {
+        val h = host()
+        DualScreenGamepad.selectTab(tab)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { ThorDsTheme { DualScreenRemote(state = lastLight, actions = null, host = h, onHide = {}) } }
+        compose.mainClock.advanceTimeBy(800)
+        compose.onRoot().captureRoboImage("$out/$name.png")
+    }
+
+    @Test fun remoteSubtitles() = remoteOn(RemoteTab.Subtitles, "v2-12-remote-subtitles")
+    @Test fun remoteEpisodes() = remoteOn(RemoteTab.Episodes, "v2-13-remote-episodes")
+
+    @Test fun join() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent { ThorDsTheme { JoinPartyPad(accent = Color(0xFFFFC94A), tap = { it() }, onClose = {}) } }
+        compose.mainClock.advanceTimeBy(800)
+        compose.onRoot().captureRoboImage("$out/v2-11-join.png")
+    }
 }

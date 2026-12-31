@@ -415,11 +415,12 @@ internal object DualScreenGamepad {
                     true
                 }
             }
+            // L1 / R1: 10 seconds (live TV: the channel); L2 / R2: the episode (a film: 30 seconds), as the remote shows.
             KeyEvent.KEYCODE_BUTTON_L1 -> {
                 if (state.liveChannelKey != null) {
                     if (!repeat) DualScreenLiveTv.neighbor(state.liveChannelKey, -1)?.let { actions.switchLiveChannel(it.key) }
                 } else {
-                    actions.seekBy(-SEEK_LONG_MS)
+                    actions.seekBy(-SEEK_SHORT_MS)
                 }
                 true
             }
@@ -427,7 +428,14 @@ internal object DualScreenGamepad {
                 if (state.liveChannelKey != null) {
                     if (!repeat) DualScreenLiveTv.neighbor(state.liveChannelKey, 1)?.let { actions.switchLiveChannel(it.key) }
                 } else {
-                    actions.seekBy(SEEK_LONG_MS)
+                    actions.seekBy(SEEK_SHORT_MS)
+                }
+                true
+            }
+            KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_BUTTON_R2 -> {
+                val dir = if (code == KeyEvent.KEYCODE_BUTTON_R2) 1 else -1
+                if (state.liveChannelKey == null) {
+                    if (state.hasEpisodes) { if (!repeat) episodeStep(dir, state, actions) } else actions.seekBy(dir * SEEK_LONG_MS)
                 }
                 true
             }
@@ -534,8 +542,22 @@ internal object DualScreenGamepad {
         KeyEvent.KEYCODE_DPAD_DOWN,
         KeyEvent.KEYCODE_BUTTON_L1,
         KeyEvent.KEYCODE_BUTTON_R1,
+        KeyEvent.KEYCODE_BUTTON_L2,
+        KeyEvent.KEYCODE_BUTTON_R2,
         KeyEvent.KEYCODE_BUTTON_X,
         KeyEvent.KEYCODE_BUTTON_Y,
         KeyEvent.KEYCODE_BUTTON_SELECT,
     )
+}
+
+/** The episode before or after the one playing (the previous one from its start; past the last, Up Next). */
+internal fun episodeStep(dir: Int, state: DualScreenPlayerState, actions: DualScreenPlayerActions) {
+    val list = state.episodes.sortedWith(compareBy({ it.season }, { it.episode }))
+    val at = list.indexOfFirst { it.season == state.seasonNumber && it.episode == state.episodeNumber }
+    val target = if (at >= 0) list.getOrNull(at + dir) else null
+    when {
+        target != null -> actions.playEpisode(target.videoId)
+        dir > 0 -> actions.playNextEpisode()
+        else -> actions.seekTo(0L)
+    }
 }

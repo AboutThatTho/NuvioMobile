@@ -40,6 +40,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Theaters
@@ -216,7 +218,8 @@ internal fun DualScreenRemote(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .v2Glow()
+                .padding(horizontal = px(36f), vertical = px(28f)),
         ) {
             if (expanded) {
                 CompactBar(
@@ -264,7 +267,7 @@ internal fun DualScreenRemote(
                 }
             }
 
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(px(20f)))
             TabSelector(
                 tabs = tabs,
                 selected = pad.tab,
@@ -281,7 +284,7 @@ internal fun DualScreenRemote(
                     }
                 },
             )
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(px(21f)))
 
             Box(
                 modifier = Modifier
@@ -421,26 +424,30 @@ private fun HeaderRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = state.title,
-                color = Color.White,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 18.sp,
+                color = V2.PAPER,
+                fontWeight = FontWeight.Bold,
+                fontSize = pxSp(52f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             state.episodeLabel?.let {
                 Text(
-                    text = it,
-                    color = RemoteMuted,
-                    fontSize = 13.sp,
+                    text = it.replace(" · ", " / "),
+                    color = V2.MUTED,
+                    fontSize = pxSp(34f),
+                    fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
         }
-        Spacer(Modifier.width(8.dp))
-        SmallIconButton(icon = Icons.Rounded.Theaters, description = "Cinema view", onClick = { CinemaView.open() })
-        Spacer(Modifier.width(6.dp))
-        SmallIconButton(icon = Icons.Rounded.MoreVert, description = "More", onClick = { tools = true })
+        Spacer(Modifier.width(px(18f)))
+        V2Button("Cinema view", Modifier.width(px(320f))) { CinemaView.open() }
+        Spacer(Modifier.width(px(18f)))
+        Box(
+            Modifier.width(px(136f)).height(px(132f)).clip(RoundedCornerShape(px(42f))).background(V2.SURFACE).clickable { tools = true },
+            contentAlignment = Alignment.Center,
+        ) { Icon(Icons.Rounded.MoreHoriz, contentDescription = "More", tint = V2.PAPER, modifier = Modifier.size(px(64f))) }
     }
 }
 
@@ -467,47 +474,49 @@ private fun Timeline(
     accent: Color,
     onSeekTo: (Long) -> Unit,
 ) {
-    val context = LocalContext.current
+    // The design's bar: 16 px, gold up to a white knob, white ticks at the chapters; a 130 px band to grab it by.
     var scrubFraction by remember { mutableStateOf<Float?>(null) }
     val duration = state.durationMs.coerceAtLeast(0L)
     val liveFraction = if (duration > 0L) (state.positionMs.toFloat() / duration).coerceIn(0f, 1f) else 0f
     val shownFraction = scrubFraction ?: liveFraction
     val shownPositionMs = if (duration > 0L) (shownFraction * duration).toLong() else state.positionMs
     val remainingMs = (duration - shownPositionMs).coerceAtLeast(0L)
-    val endsAt = if (duration > 0L && !state.isEnded) {
-        val wallMs = (remainingMs / state.playbackSpeed.coerceAtLeast(0.1f)).toLong()
-        "Ends " + android.text.format.DateFormat.getTimeFormat(context).format(Date(System.currentTimeMillis() + wallMs))
-    } else {
-        ""
-    }
-
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Slider(
-            value = shownFraction,
-            onValueChange = { scrubFraction = it },
-            onValueChangeFinished = {
-                scrubFraction?.let { fraction ->
-                    if (duration > 0L) onSeekTo((fraction * duration).toLong())
+    val seek by androidx.compose.runtime.rememberUpdatedState(onSeekTo)
+    Column(modifier = Modifier.fillMaxWidth().padding(top = px(8f))) {
+        androidx.compose.foundation.Canvas(
+            Modifier.fillMaxWidth().height(px(130f)).padding(horizontal = px(4f))
+                .pointerInput(duration) {
+                    if (duration <= 0L) return@pointerInput
+                    androidx.compose.foundation.gestures.detectHorizontalDragGestures(
+                        onDragStart = { o -> scrubFraction = (o.x / size.width).coerceIn(0f, 1f) },
+                        onDragEnd = { scrubFraction?.let { seek((it * duration).toLong()) }; scrubFraction = null },
+                        onDragCancel = { scrubFraction = null },
+                    ) { change, _ -> scrubFraction = (change.position.x / size.width).coerceIn(0f, 1f) }
                 }
-                scrubFraction = null
-            },
-            enabled = duration > 0L,
-            colors = SliderDefaults.colors(
-                thumbColor = accent,
-                activeTrackColor = accent,
-                inactiveTrackColor = Color.White.copy(alpha = 0.18f),
-                disabledThumbColor = Color.White.copy(alpha = 0.3f),
-                disabledInactiveTrackColor = Color.White.copy(alpha = 0.12f),
-            ),
-            modifier = Modifier.fillMaxWidth().height(32.dp),
-        )
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(formatTime(shownPositionMs), color = Color.White, fontSize = 12.sp, modifier = Modifier.weight(1f))
-            Text(endsAt, color = RemoteMuted, fontSize = 12.sp)
+                .pointerInput(duration) {
+                    if (duration <= 0L) return@pointerInput
+                    androidx.compose.foundation.gestures.detectTapGestures { o -> seek(((o.x / size.width).coerceIn(0f, 1f) * duration).toLong()) }
+                },
+        ) {
+            val u = size.width / 1000f
+            val y = size.height / 2f
+            val h = 16f * u
+            val r = androidx.compose.ui.geometry.CornerRadius(8f * u)
+            drawRoundRect(V2.RAISED, androidx.compose.ui.geometry.Offset(0f, y - h / 2), androidx.compose.ui.geometry.Size(size.width, h), r)
+            drawRoundRect(V2.GOLD, androidx.compose.ui.geometry.Offset(0f, y - h / 2), androidx.compose.ui.geometry.Size(size.width * shownFraction, h), r)
+            if (duration > 0L) state.markers.forEach { m ->
+                val x = size.width * (m.startMs.toFloat() / duration).coerceIn(0f, 1f)
+                drawRect(V2.PAPER, androidx.compose.ui.geometry.Offset(x - 2f * u, y - 12f * u), androidx.compose.ui.geometry.Size(4f * u, 24f * u))
+            }
+            drawCircle(V2.PAPER, 20f * u, androidx.compose.ui.geometry.Offset(size.width * shownFraction, y))
+        }
+        Row(modifier = Modifier.fillMaxWidth().padding(top = px(0f)), verticalAlignment = Alignment.CenterVertically) {
+            Text(formatTime(shownPositionMs), color = V2.PAPER, fontSize = pxSp(35f), fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             Text(
                 text = if (duration > 0L) "-" + formatTime(remainingMs) else "--:--",
-                color = RemoteMuted,
-                fontSize = 12.sp,
+                color = V2.MUTED,
+                fontSize = pxSp(35f),
+                fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.End,
                 modifier = Modifier.weight(1f),
             )
@@ -522,54 +531,58 @@ private fun TransportRow(
     actions: DualScreenPlayerActions?,
     tap: (() -> Unit) -> Unit,
 ) {
+    // Five across (v2 page 12): previous (L2), back 10 (L1), play (A), forward 10 (R1), next (R2). A film has no episodes:
+    // L2 and R2 go 30 seconds; live TV: L1 and R1 change channel.
     Row(
-        verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier.fillMaxWidth().height(px(250f)),
     ) {
         val liveKey = state.liveChannelKey
+        if (liveKey == null && state.hasEpisodes) {
+            TransportButton(Icons.Rounded.SkipPrevious, "Previous episode", "L2") { tap { actions?.let { episodeStep(-1, state, it) } } }
+        } else {
+            TransportButton(Icons.Rounded.FastRewind, "Back 30 seconds", "L2") { tap { actions?.seekBy(-30_000L) } }
+        }
         if (liveKey != null) {
-            TransportButton(Icons.Rounded.KeyboardArrowDown, "Channel down", 48.dp, "L1") {
+            TransportButton(Icons.Rounded.KeyboardArrowDown, "Channel down", "L1") {
                 tap { DualScreenLiveTv.neighbor(liveKey, -1)?.let { actions?.switchLiveChannel(it.key) } }
             }
         } else {
-            TransportButton(Icons.Rounded.FastRewind, "Back 30 seconds", 48.dp, "L1") { tap { actions?.seekBy(-30_000L) } }
+            TransportButton(Icons.Rounded.Replay10, "Back 10 seconds", "L1") { tap { actions?.seekBy(-10_000L) } }
         }
-        TransportButton(Icons.Rounded.Replay10, "Back 10 seconds", 54.dp, "◀") { tap { actions?.seekBy(-10_000L) } }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(80.dp)) {
-                if (state.isLoading && !state.isEnded) {
-                    CircularProgressIndicator(
-                        color = accent,
-                        strokeWidth = 3.dp,
-                        modifier = Modifier.size(80.dp),
-                    )
-                }
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(70.dp)
-                        .clip(CircleShape)
-                        .background(accent)
-                        .clickable { tap { actions?.togglePlayback() } },
-                ) {
-                    Icon(
-                        imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                        contentDescription = if (state.isPlaying) "Pause" else "Play",
-                        tint = readableOn(accent),
-                        modifier = Modifier.size(40.dp),
-                    )
-                }
-                ButtonBadge("A", Modifier.align(Alignment.BottomEnd))
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(px(232f))) {
+            if (state.isLoading && !state.isEnded) {
+                CircularProgressIndicator(color = V2.PAPER.copy(alpha = 0.6f), strokeWidth = px(8f), modifier = Modifier.size(px(232f)))
             }
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(px(232f))
+                    .clip(CircleShape)
+                    .background(V2.GOLD)
+                    .clickable { tap { actions?.togglePlayback() } },
+            ) {
+                Icon(
+                    imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    contentDescription = if (state.isPlaying) "Pause" else "Play",
+                    tint = V2.INK,
+                    modifier = Modifier.size(px(120f)),
+                )
+            }
+            ButtonBadge("A", Modifier.align(Alignment.BottomEnd).padding(end = px(32f), bottom = px(6f)))
         }
-        TransportButton(Icons.Rounded.Forward10, "Forward 10 seconds", 54.dp, "▶") { tap { actions?.seekBy(10_000L) } }
         if (liveKey != null) {
-            TransportButton(Icons.Rounded.KeyboardArrowUp, "Channel up", 48.dp, "R1") {
+            TransportButton(Icons.Rounded.KeyboardArrowUp, "Channel up", "R1") {
                 tap { DualScreenLiveTv.neighbor(liveKey, 1)?.let { actions?.switchLiveChannel(it.key) } }
             }
         } else {
-            TransportButton(Icons.Rounded.FastForward, "Forward 30 seconds", 48.dp, "R1") { tap { actions?.seekBy(30_000L) } }
+            TransportButton(Icons.Rounded.Forward10, "Forward 10 seconds", "R1") { tap { actions?.seekBy(10_000L) } }
+        }
+        if (liveKey == null && state.hasEpisodes) {
+            TransportButton(Icons.Rounded.SkipNext, "Next episode", "R2") { tap { actions?.let { episodeStep(1, state, it) } } }
+        } else {
+            TransportButton(Icons.Rounded.FastForward, "Forward 30 seconds", "R2") { tap { actions?.seekBy(30_000L) } }
         }
     }
 }
@@ -578,23 +591,22 @@ private fun TransportRow(
 private fun TransportButton(
     icon: ImageVector,
     description: String,
-    size: Dp,
     badge: String,
     onClick: () -> Unit,
 ) {
-    // The Thor button that does the same, on the button's corner (it used to take a row of its own under them).
-    Box(contentAlignment = Alignment.Center, modifier = Modifier.height(80.dp).width(size + 10.dp)) {
+    // 164 across, the Thor button that does the same on its corner.
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.size(px(176f))) {
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(size)
+                .size(px(164f))
                 .clip(CircleShape)
-                .background(RemoteSurface)
+                .background(V2.SURFACE)
                 .clickable(onClick = onClick),
         ) {
-            Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(size * 0.52f))
+            Icon(icon, contentDescription = description, tint = V2.PAPER, modifier = Modifier.size(px(84f)))
         }
-        ButtonBadge(badge, Modifier.align(Alignment.BottomEnd).padding(bottom = 8.dp))
+        ButtonBadge(badge, Modifier.align(Alignment.BottomEnd))
     }
 }
 
@@ -602,14 +614,13 @@ private fun TransportButton(
 private fun ButtonBadge(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        color = Color.White.copy(alpha = 0.85f),
-        fontSize = 10.sp,
-        fontWeight = FontWeight.SemiBold,
+        color = V2.PAPER,
+        fontSize = pxSp(30f),
+        fontWeight = FontWeight.Bold,
         modifier = modifier
-            .clip(RoundedCornerShape(5.dp))
-            .background(Color(0xFF2E343A))
-            .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(5.dp))
-            .padding(horizontal = 4.dp, vertical = 1.dp),
+            .clip(RoundedCornerShape(px(16f)))
+            .background(V2.RAISED)
+            .padding(horizontal = px(16f), vertical = px(4f)),
     )
 }
 
@@ -621,30 +632,28 @@ private fun TabSelector(
     accent: Color,
     onSelect: (RemoteTab) -> Unit,
 ) {
+    // Pills as wide as their names, 132 high; the chosen one gold.
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(RemoteSurface)
-            .border(1.dp, if (menuOpen) accent.copy(alpha = 0.5f) else Color.Transparent, RoundedCornerShape(12.dp))
-            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(px(13f)),
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
     ) {
         tabs.forEach { tab ->
             val isSelected = tab == selected
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .weight(1f)
-                    .height(46.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(if (isSelected) RemoteSurfaceRaised else Color.Transparent)
-                    .clickable { onSelect(tab) },
+                    .height(px(132f))
+                    .clip(RoundedCornerShape(px(36f)))
+                    .background(if (isSelected) V2.GOLD else V2.SURFACE)
+                    .border(if (menuOpen && isSelected) px(5f) else 0.dp, if (menuOpen && isSelected) V2.PAPER.copy(alpha = 0.7f) else Color.Transparent, RoundedCornerShape(px(36f)))
+                    .clickable { onSelect(tab) }
+                    .padding(horizontal = px(44f)),
             ) {
                 Text(
                     text = tab.label,
-                    color = if (isSelected) accent else RemoteMuted,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                    fontSize = if (tabs.size > 4) 13.sp else 15.sp,
+                    color = if (isSelected) V2.INK else V2.PAPER,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = pxSp(35f),
                     maxLines = 1,
                 )
             }
@@ -666,8 +675,8 @@ private fun TrackList(
     }
     LazyColumn(
         state = listState,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-        contentPadding = PaddingValues(bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(px(6f)),
+        contentPadding = PaddingValues(bottom = px(8f)),
         modifier = Modifier.fillMaxSize(),
     ) {
         itemsIndexed(rows) { index, track ->
@@ -702,38 +711,34 @@ private fun TrackRow(
     accent: Color,
     onClick: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(10.dp)
+    // 130 high, 32 round; the one in use a step lighter, gold, with a check.
+    val shape = RoundedCornerShape(px(32f))
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
+            .height(px(130f))
             .clip(shape)
-            .background(if (selected) accent.copy(alpha = 0.16f) else RemoteSurface)
-            .focusRing(focused, accent, shape)
+            .background(if (selected) V2.RAISED else V2.SURFACE)
+            .focusRing(focused, V2.GOLD, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 11.dp),
+            .padding(horizontal = px(42f)),
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
-                color = if (selected) accent else Color.White,
-                fontSize = 15.sp,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                color = if (selected) V2.GOLD else V2.PAPER,
+                fontSize = pxSp(37f),
+                fontWeight = FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             if (!detail.isNullOrBlank()) {
-                Text(
-                    text = detail,
-                    color = RemoteMuted,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                Text(text = detail, color = V2.MUTED, fontSize = pxSp(30f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (selected) {
-            Icon(Icons.Rounded.Check, contentDescription = "Selected", tint = accent, modifier = Modifier.size(20.dp))
+        androidx.compose.animation.AnimatedVisibility(selected, enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(120)), exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120))) {
+            Icon(Icons.Rounded.Check, contentDescription = "Selected", tint = V2.GOLD, modifier = Modifier.size(px(64f)))
         }
     }
 }
@@ -813,18 +818,19 @@ private fun MoreGrid(
 @Composable
 private fun ControlsHint(menuOpen: Boolean, live: Boolean) {
     val text = when {
-        menuOpen -> "▲▼ Move   ◀▶ Tab   A Choose   B Close"
-        live -> "L1/R1 Channel   X Last channel   ▲▼ Menu   Select Screen off"
-        else -> "▲▼ Menu   X Skip   Y Subtitles   Select Screen off"
+        menuOpen -> "▲▼ Move / ◀▶ Tab / A Choose / B Close"
+        live -> "L1 R1 Channel / X Last channel / Select Screen off"
+        else -> "X Skip / Y Subtitles / Select Screen off"
     }
     Text(
         text = text,
-        color = RemoteFaint,
-        fontSize = 11.sp,
+        color = V2.MUTED,
+        fontSize = pxSp(31f),
+        fontWeight = FontWeight.Medium,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = px(14f)),
     )
 }
 
