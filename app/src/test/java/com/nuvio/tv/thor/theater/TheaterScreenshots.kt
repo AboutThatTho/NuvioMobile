@@ -33,7 +33,7 @@ class TheaterScreenshots {
     private val now = 100_000L
 
     private fun guests(reaction: Boolean = false, arrival: Boolean = false) = listOf(
-        Guest("1", "Ron", TheaterLook(2, 1, 0, 5, 0), 7, me = false, me = true, reaction = if (reaction) "😂" else null, reactedAt = if (reaction) now - 250 else 0L),
+        Guest("1", "Ron", TheaterLook(2, 1, 0, 5, 0), 7, me = true, reaction = if (reaction) "😂" else null, reactedAt = if (reaction) now - 250 else 0L),
         Guest("2", "Maya", TheaterLook(1, 2, 4, 7, 1), 6, me = false),
         Guest("3", "Dre", TheaterLook(4, 5, 0, 0, 2), 8, me = false),
         Guest("4", "Kenji", TheaterLook(0, 4, 1, 3, 3), 2, me = false, arrivedAt = if (arrival) now - 260 else 0L),
