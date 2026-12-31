@@ -213,8 +213,9 @@ object TheaterScene {
     fun DrawScope.drawRoom(
         framing: Framing, guests: List<Guest>, light: FilmLight, now: Long, text: TextMeasurer,
         throws: List<Throw> = emptyList(),
-        /** Popcorn in hand: friends are outlined to be picked. */
+        /** Popcorn in hand: friends are outlined to be picked, [pick] (an id) brightest. */
         picking: Boolean = false,
+        pick: String? = null,
     ) {
         val h = framing.height
         val l = light
@@ -262,7 +263,7 @@ object TheaterScene {
                     val s = spot(index, framing, guests.size)
                     val g = bySeat[index]
                     withTransform({ translate(s.x, s.y); scale(s.k, s.k, Offset.Zero) }) {
-                        if (g != null) drawPerson(g, l, now, picking && !g.me)
+                        if (g != null) drawPerson(g, l, now, if (picking && !g.me) (if (g.id == pick) 1f else 0.3f) else 0f)
                         translate(0f, s.seatDy) { drawSeat(l, if (rowEmpty) 0.64f else 1f) }
                     }
                 }
@@ -297,14 +298,14 @@ object TheaterScene {
 
     // ------------------------------------------------------------------------------------------------ people
 
-    private fun DrawScope.drawPerson(g: Guest, l: FilmLight, now: Long, outlined: Boolean) {
+    private fun DrawScope.drawPerson(g: Guest, l: FilmLight, now: Long, outlined: Float) {
         val alpha = if (g.status == GuestStatus.Away) 0.38f else 1f
         val a = Motion.of(g, now)
         withTransform({
             translate(a.dx, a.dy)
             scale(a.scale, a.scale, Offset(0f, 145f))
         }) {
-            if (outlined) drawOval(GOLD, Offset(-88f, -100f), Size(176f, 186f), alpha = 0.6f, style = Stroke(6f))
+            if (outlined > 0f) drawOval(GOLD, Offset(-88f, -100f), Size(176f, 186f), alpha = outlined, style = Stroke(if (outlined >= 1f) 9f else 5f))
             drawAvatar(g.look, front = false, light = l, alpha = alpha, arms = a.arms, armSpread = a.spread, throwSide = a.throwSide)
         }
     }

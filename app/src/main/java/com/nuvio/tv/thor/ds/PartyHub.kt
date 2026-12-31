@@ -102,7 +102,41 @@ internal fun WatchPartyCard(accent: Color, tap: (() -> Unit) -> Unit, onJoin: ()
     val repo = remember { ThorData.deps()?.partyRepository() } ?: return
     val state by repo.state.collectAsState()
     val canUse by repo.canUse.collectAsState()
-    val party = state.party
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val last = remember { RecentParties.all(context).firstOrNull() }
+    var rejoin by remember { mutableStateOf<String?>(null) }
+    WatchPartyCardContent(
+        party = state.party, canUse = canUse, last = last, rejoin = rejoin, tap = tap, onJoin = onJoin,
+        onRejoin = {
+            if (rejoin != "…" && last != null) {
+                rejoin = "…"
+                scope.launch {
+                    // A fresh look first: an ended party says so instead of failing.
+                    val ok = try {
+                        val preview = repo.preview(last)
+                        preview.error == null && preview.media != null && repo.join(last) == null
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        false
+                    }
+                    rejoin = if (ok) null else "That party has ended or can't be reached."
+                    if (ok) DualScreenAppBridge.navigator?.openParty()
+                }
+            }
+        },
+        onLeave = { repo.leave() },
+        onEnd = { repo.end() },
+    )
+}
+
+/** The card itself, from what's known: no party (Join / Rejoin), or the party (the film, who's in, Watch / Leave / End). */
+@Composable
+internal fun WatchPartyCardContent(
+    party: ActiveParty?, canUse: Boolean, last: String?, rejoin: String?, tap: (() -> Unit) -> Unit,
+    onJoin: () -> Unit, onRejoin: () -> Unit, onLeave: () -> Unit, onEnd: () -> Unit,
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -125,27 +159,10 @@ internal fun WatchPartyCard(accent: Color, tap: (() -> Unit) -> Unit, onJoin: ()
                 return@Column
             }
             // The last party, one tap away (as the 360 put you back in after a drop). Hidden when there's none.
-            val context = LocalContext.current
-            val scope = rememberCoroutineScope()
-            val last = remember { RecentParties.all(context).firstOrNull() }
-            var rejoin by remember { mutableStateOf<String?>(null) }
             Row(horizontalArrangement = Arrangement.spacedBy(px(16f))) {
                 V2Button("Join with a code", Modifier.weight(412f), filled = true) { tap(onJoin) }
                 if (last != null) {
-                    V2Button(if (rejoin == "…") "Joining…" else "Rejoin " + formatPartyCode(last), Modifier.weight(517f), color = V2.RAISED) {
-                        if (rejoin == "…") return@V2Button
-                        tap {
-                            rejoin = "…"
-                            scope.launch {
-                                // A fresh look first: an ended party says so instead of failing.
-                                val preview = repo.preview(last)
-                                if (preview.error != null || preview.media == null) { rejoin = "That party has ended or can't be reached."; return@launch }
-                                val error = repo.join(last)
-                                rejoin = if (error == null) null else "That party has ended or can't be reached."
-                                if (error == null) DualScreenAppBridge.navigator?.openParty()
-                            }
-                        }
-                    }
+                    V2Button(if (rejoin == "…") "Joining…" else "Rejoin " + formatPartyCode(last), Modifier.weight(517f), color = V2.RAISED) { tap(onRejoin) }
                 }
             }
             rejoin?.takeIf { it != "…" }?.let {
@@ -178,12 +195,16 @@ internal fun WatchPartyCard(accent: Color, tap: (() -> Unit) -> Unit, onJoin: ()
                 ) {
                     tap {
                         when {
-                            !party.isHost -> repo.leave()
-                            confirmEnd -> repo.end() // closes the room for everyone, so it asks first
+                            !party.isHost -> onLeave()
+                            confirmEnd -> onEnd() // closes the room for everyone, so it asks first
                             else -> confirmEnd = true
                         }
                     }
                 }
+            }
+            if (party.members.size >= party.maxMembers && party.maxMembers > 0) {
+                Spacer(Modifier.height(px(16f)))
+                Text("Full · ${party.members.size} of ${party.maxMembers}", color = V2.MUTED, fontSize = pxSp(32f))
             }
         }
     }
@@ -237,18 +258,26 @@ internal fun JoinPartyPad(accent: Color, tap: (() -> Unit) -> Unit, onClose: () 
     LaunchedEffect(code) {
         preview = null
         problem = null
-        if (code.length == PARTY_CODE_LENGTH) {
+        looking = false
+        if (code.length == PARTY_CODE_LENGTH && repo != null) {
             looking = true
-            preview = repo?.preview(code)
-            looking = false
+            // Changing the code cancels this look; "looking" ends with it either way.
+            preview = try {
+                repo.preview(code)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                PartyPreview(error = "network")
+            } finally {
+                looking = false
+            }
         }
     }
     fun join() {
         if (joining || code.length != PARTY_CODE_LENGTH || repo == null) return
         joining = true
         scope.launch {
-            val error = repo.join(code)
-            joining = false
+            val error = try { repo.join(code) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { PartyError.Network } finally { joining = false }
             if (error == null) {
                 RecentParties.add(context, code)
                 DualScreenAppBridge.navigator?.openParty()
@@ -295,7 +324,7 @@ internal fun JoinPartyPad(accent: Color, tap: (() -> Unit) -> Unit, onClose: () 
             when {
                 showRecent -> Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(px(14f))) {
                     if (recent.isEmpty()) Text("No codes yet.", color = V2.MUTED, fontSize = pxSp(35f))
-                    recent.forEach { r -> V2Button(formatPartyCode(r), color = V2.RAISED) { tap { code = r; showRecent = false } } }
+                    recent.forEach { r -> V2Button(formatPartyCode(r), color = V2.RAISED) { if (!joining) tap { code = r; showRecent = false } } }
                 }
                 problem != null -> Text(problem!!, color = Color(0xFFFF7A6B), fontSize = pxSp(35f))
                 looking -> Text("Looking for the party…", color = V2.MUTED, fontSize = pxSp(35f))
@@ -327,15 +356,15 @@ internal fun JoinPartyPad(accent: Color, tap: (() -> Unit) -> Unit, onClose: () 
         ) {
             PARTY_CODE_ALPHABET.toList().chunked(columns).forEach { chunk ->
                 Row(Modifier.fillMaxWidth()) {
-                    chunk.forEach { k -> Key(k.toString(), k.isDigit(), Modifier.weight(1f)) { tap { if (code.length < PARTY_CODE_LENGTH) code += k } } }
+                    chunk.forEach { k -> Key(k.toString(), k.isDigit(), Modifier.weight(1f)) { if (!joining) tap { if (code.length < PARTY_CODE_LENGTH) code += k } } }
                     repeat(columns - chunk.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
         Row(Modifier.fillMaxWidth().padding(start = px(24f), end = px(24f), top = px(16f), bottom = px(44f)), horizontalArrangement = Arrangement.spacedBy(px(17f))) {
             V2Button("Recent codes", Modifier.weight(432f), focused = showRecent) { tap { showRecent = !showRecent } }
-            V2Button("Clear", Modifier.weight(240f)) { tap { code = ""; showRecent = false } }
-            V2Button("Delete", Modifier.weight(325f)) { tap { code = code.dropLast(1) } }
+            V2Button("Clear", Modifier.weight(240f)) { if (!joining) tap { code = ""; showRecent = false } }
+            V2Button("Delete", Modifier.weight(325f)) { if (!joining) tap { code = code.dropLast(1) } }
         }
     }
 }

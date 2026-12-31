@@ -261,7 +261,7 @@ class PartyRepository @Inject constructor(
     private fun showReaction(party: ActiveParty, reaction: PartyReactionPayload): Boolean {
         val member = party.member(reaction.memberId) ?: return false
         if (reaction.emoji !in PartyChat.REACTIONS) return false
-        chat.react(PartyReaction(reaction.emoji, reaction.guest?.let(PartyGuest::cleanName) ?: member.displayName))
+        chat.react(PartyReaction(reaction.emoji, reaction.guest?.let(PartyGuest::cleanName) ?: member.displayName, member.id.takeIf { reaction.guest == null }))
         return true
     }
 

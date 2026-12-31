@@ -266,7 +266,9 @@ internal object DualScreenGamepad {
             }
             return true
         }
-        if (CinemaView.on.value && !CinemaView.docked.value && code == KeyEvent.KEYCODE_BUTTON_A && mutableUi.value.emoteIndex < 0) {
+        if (CinemaView.on.value && !CinemaView.docked.value && code == KeyEvent.KEYCODE_BUTTON_A && mutableUi.value.emoteIndex < 0 &&
+            !com.nuvio.tv.thor.theater.TheaterUi.picking.value && !com.nuvio.tv.thor.theater.TheaterUi.chat.value && !com.nuvio.tv.thor.theater.TheaterUi.editing.value
+        ) {
             if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) CinemaView.showControls()
             return true
         }
@@ -284,6 +286,38 @@ internal object DualScreenGamepad {
         if (code !in HANDLED_KEYS) return false
         if (event.action == KeyEvent.ACTION_UP) return consumedDownKeys.remove(code)
         if (event.action != KeyEvent.ACTION_DOWN) return false
+
+        // The theater filling the bottom screen (whether or not anything plays): Y opens the emote bar (◀ ▶ pick, A
+        // sends; popcorn then picks a friend); otherwise the layer on top gets the key: popcorn's target, the
+        // theater's buttons, chat's quick replies, My look. Anything left over still reaches the player.
+        if (CinemaView.on.value) {
+            val ui = com.nuvio.tv.thor.theater.TheaterUi
+            val repeat = event.repeatCount > 0
+            val bar = mutableUi.value.emoteIndex >= 0
+            val dpad = code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT || code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_DPAD_DOWN
+            val used = when {
+                code == KeyEvent.KEYCODE_BUTTON_Y && !ui.chat.value && !ui.editing.value && TheaterControls.onEmote != null -> {
+                    if (!repeat) { ui.picking.value = false; mutableUi.update { it.copy(emoteIndex = if (bar) -1 else 0) } }
+                    true
+                }
+                bar && code == KeyEvent.KEYCODE_DPAD_LEFT -> { mutableUi.update { it.copy(emoteIndex = (it.emoteIndex - 1).mod(TheaterControls.COUNT)) }; true }
+                bar && code == KeyEvent.KEYCODE_DPAD_RIGHT -> { mutableUi.update { it.copy(emoteIndex = (it.emoteIndex + 1).mod(TheaterControls.COUNT)) }; true }
+                bar && (code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_DPAD_CENTER) -> {
+                    if (!repeat) {
+                        val index = mutableUi.value.emoteIndex
+                        if (index == TheaterControls.COUNT - 1) mutableUi.update { it.copy(emoteIndex = -1) } // popcorn: now pick a friend
+                        TheaterControls.onEmote?.invoke(index)
+                    }
+                    true
+                }
+                repeat && !dpad -> code in consumedDownKeys
+                else -> ui.keys?.invoke(code) == true
+            }
+            if (used) {
+                consumedDownKeys += code
+                return true
+            }
+        }
 
         // A title's trailer playing full screen: A plays the title, X pauses the trailer.
         val detailActions = DualScreenDetailBridge.actions

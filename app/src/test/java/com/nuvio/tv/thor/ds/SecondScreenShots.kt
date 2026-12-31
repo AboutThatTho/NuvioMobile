@@ -123,4 +123,46 @@ class SecondScreenShots {
         compose.mainClock.advanceTimeBy(800)
         compose.onRoot().captureRoboImage("$out/v2-11-join.png")
     }
+
+    // The Watch Party card, signed in, from made-up parties (nothing is fetched).
+    private val media = com.nuvio.tv.core.party.PartyMedia(type = "series", metaId = "tt0", metaType = "series", title = "Last Light")
+    private fun member(id: String, name: String) = com.nuvio.tv.core.party.PartyMember(id, name)
+    private fun presence(id: String, status: com.nuvio.tv.core.party.PartyMemberStatus, here: Boolean = true) =
+        com.nuvio.tv.core.party.PartyPresence(id, status, if (here) media.key else null)
+    private fun party(me: String, host: String, count: Int = 5, max: Int = 8): com.nuvio.tv.core.party.ActiveParty {
+        val names = listOf("Ron", "Dre", "Maya", "Sam", "Kenji", "Liv", "Kai", "Ivy")
+        val members = names.take(count).mapIndexed { i, n -> member("m$i", n) }
+        val W = com.nuvio.tv.core.party.PartyMemberStatus.Ready
+        val presence = members.associate { m ->
+            m.id to when (m.displayName) {
+                "Kenji" -> presence(m.id, com.nuvio.tv.core.party.PartyMemberStatus.Buffering)
+                "Maya" -> presence(m.id, com.nuvio.tv.core.party.PartyMemberStatus.Browsing, here = false)
+                else -> presence(m.id, W)
+            }
+        }
+        return com.nuvio.tv.core.party.ActiveParty("p", "K7M4QD", me, host, members, presence, media, max, connected = true)
+    }
+
+    private fun card(name: String, content: @androidx.compose.runtime.Composable () -> Unit) {
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            ThorDsTheme {
+                androidx.compose.foundation.layout.Box(
+                    Modifier.fillMaxSize().background(Color(0xFF050607)).padding(horizontal = px(36f), vertical = px(36f)),
+                ) { content() }
+            }
+        }
+        compose.mainClock.advanceTimeBy(500)
+        compose.onRoot().captureRoboImage("$out/$name.png")
+    }
+
+    private fun shoot(name: String, party: com.nuvio.tv.core.party.ActiveParty?, canUse: Boolean = true, last: String? = "K7M4QD") = card(name) {
+        WatchPartyCardContent(party, canUse, last, null, { it() }, {}, {}, {}, {})
+    }
+
+    @Test fun cardNoParty() = shoot("v2-party-none", null)
+    @Test fun cardSignedOut() = shoot("v2-party-signed-out", null, canUse = false)
+    @Test fun cardHost() = shoot("v2-party-host", party(me = "m0", host = "m0"))
+    @Test fun cardGuest() = shoot("v2-party-guest", party(me = "m0", host = "m1"))
+    @Test fun cardFull() = shoot("v2-party-full", party(me = "m2", host = "m1", count = 8, max = 8))
 }

@@ -40,7 +40,8 @@ data class PartyChatMessage(
 )
 
 /** An emoji to float up on the screen. */
-data class PartyReaction(val emoji: String, val name: String)
+/** [memberId]: who sent it (null for a guest chatting from a TV's web page, who has no seat of their own). */
+data class PartyReaction(val emoji: String, val name: String, val memberId: String? = null)
 
 /** What the chat needs from the party it is in. */
 internal interface PartyChatRoom {

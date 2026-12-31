@@ -114,15 +114,36 @@ object TheaterUi {
     var openedFor: String? = null
     val chat = kotlinx.coroutines.flow.MutableStateFlow(false)
     val editing = kotlinx.coroutines.flow.MutableStateFlow(false)
+    /** Popcorn in hand: picking a friend (◀ ▶ and A, or a tap). */
+    val picking = kotlinx.coroutines.flow.MutableStateFlow(false)
 
-    /** B: closes My look (keeping the old look) or chat; false when there was nothing to close. */
+    /**
+     * The controller on whatever is on top (the theater's buttons, popcorn, chat's quick replies, My look): a key
+     * press (down) the layer used, else false. Set by that layer while it's showing.
+     */
+    @Volatile var keys: ((Int) -> Boolean)? = null
+
+    /** B: puts the popcorn down, closes My look (keeping the old look) or chat; false when there was nothing to close. */
     fun back(): Boolean = when {
+        picking.value -> { picking.value = false; true }
         editing.value -> { editing.value = false; true }
         chat.value -> { chat.value = false; true }
         else -> false
     }
 
-    fun reset() { chat.value = false; editing.value = false }
+    fun reset() { chat.value = false; editing.value = false; picking.value = false }
+}
+
+/** Installs [handler] as the controller's layer while this is on screen (the newest one wins; the old one comes back). */
+@Composable
+private fun ControllerLayer(handler: (Int) -> Boolean) {
+    val current by rememberUpdatedState(handler)
+    DisposableEffect(Unit) {
+        val before = TheaterUi.keys
+        val mine: (Int) -> Boolean = { current(it) }
+        TheaterUi.keys = mine
+        onDispose { if (TheaterUi.keys === mine) TheaterUi.keys = before }
+    }
 }
 
 /** Sizes from the design's 1080-wide pixels: [u] is one of them in dp. */
@@ -163,8 +184,11 @@ internal fun TheaterTab(cinema: Boolean = false) {
     val flying = remember { mutableStateListOf<Pair<Pair<String, String>, Long>>() }
     var banner by remember { mutableStateOf<Pair<String, Long>?>(null) }
     var bannerPaused by remember { mutableStateOf(false) }
-    var picking by remember { mutableStateOf(false) }
+    val picking by TheaterUi.picking.collectAsState()
+    var pickFocus by remember { mutableStateOf(0) }
+    var actionFocus by remember { mutableStateOf(-1) }
 
+    // Everything here goes by member id (two Alexes are two people); a guest typing on a TV's web page has no seat.
     if (repo != null && party != null) {
         val messages by repo.chat.messages.collectAsState()
         val partyPlayback by repo.playback.collectAsState()
@@ -172,7 +196,8 @@ internal fun TheaterTab(cinema: Boolean = false) {
         val known = remember { mutableSetOf<String>().apply { party.members.forEach { add(it.id) } } }
         LaunchedEffect(repo) {
             repo.chat.reactions.collect { r ->
-                reacted[r.name] = r.emoji to SystemClock.uptimeMillis()
+                val id = r.memberId ?: return@collect
+                reacted[id] = r.emoji to SystemClock.uptimeMillis()
                 ThorFx.flash(emojiColor(r.emoji).toArgb(), 180L) // one soft pulse on the sticks
                 ThorFx.tap(context, strong = false)
             }
@@ -196,17 +221,20 @@ internal fun TheaterTab(cinema: Boolean = false) {
             banner = (if (pb.paused) "$who paused" else "$who pressed play") to SystemClock.uptimeMillis()
             bannerPaused = pb.paused
         }
-        LaunchedEffect(messages.size) {
+        // New messages by their keys, not the count: the chat keeps its last 200, so a full list stays at 200.
+        LaunchedEffect(messages) {
             val now = SystemClock.uptimeMillis()
             messages.filter { it.key !in seen }.forEach { m ->
                 seen += m.key
-                val sender = m.guest ?: m.name
+                if (m.guest != null) return@forEach
                 if (m.body.startsWith(POPCORN)) {
-                    val target = m.body.removePrefix(POPCORN).trim()
-                    thrown[sender] = now
-                    flying += (sender to target) to now
-                    if (target == party.member(party.memberId)?.displayName) ThorFx.tap(context, strong = false)
-                } else bubbles[sender] = m.body to now
+                    // Popcorn names its target ("🍿 → Maya", readable in any Nuvio app): the one of that name who isn't the thrower.
+                    val name = m.body.removePrefix(POPCORN).trim()
+                    val target = party.members.firstOrNull { it.displayName == name && it.id != m.memberId } ?: return@forEach
+                    thrown[m.memberId] = now
+                    flying += (m.memberId to target.id) to now
+                    if (target.id == party.memberId) ThorFx.tap(context, strong = false)
+                } else bubbles[m.memberId] = m.body to now
             }
             flying.removeAll { now - it.second > 2_000L }
         }
@@ -225,19 +253,20 @@ internal fun TheaterTab(cinema: Boolean = false) {
 
     val guests = if (party != null) guestsOf(party, mine, reacted, arrived, bubbles, thrown)
         else listOf(Guest("me", "You", mine ?: TheaterLook.of("me", "You", null), TheaterScene.seatFor(0), true))
-    val byName = guests.associateBy { it.name }
+    val byId = guests.associateBy { it.id }
     val throws = flying.mapNotNull { (who, at) ->
-        val from = byName[who.first]?.seat ?: return@mapNotNull null
-        val to = byName[who.second]?.seat ?: return@mapNotNull null
+        val from = byId[who.first]?.seat ?: return@mapNotNull null
+        val to = byId[who.second]?.seat ?: return@mapNotNull null
         Throw(from, to, at)
     }
-    val friends = guests.filter { !it.me }
-    fun throwAt(target: Guest) { repo?.chat?.send(POPCORN + target.name); picking = false }
+    // Friends left to right, near row first: the order ◀ ▶ picks them in.
+    val friends = guests.filter { !it.me }.sortedWith(compareBy({ it.seat / 5 }, { it.seat % 5 }))
+    fun throwAt(target: Guest) { repo?.chat?.send(POPCORN + target.name); TheaterUi.picking.value = false }
     fun popcorn() {
         when {
             friends.isEmpty() -> Unit
             friends.size == 1 -> throwAt(friends.first())
-            else -> { picking = !picking; if (picking) { banner = "Tap a friend to throw popcorn" to SystemClock.uptimeMillis(); bannerPaused = false } }
+            else -> { pickFocus = 0; TheaterUi.picking.value = !picking }
         }
     }
     fun react(index: Int) {
@@ -255,12 +284,35 @@ internal fun TheaterTab(cinema: Boolean = false) {
     val paused = partyPlayback?.paused ?: (player?.isPlaying == false)
     val waitingOn = guests.filter { it.status == GuestStatus.Waiting }.map { it.name }
     val bannerNow = when {
-        picking -> Banner("Tap a friend to throw popcorn", false, banner?.second ?: 0L)
+        picking -> Banner("Throw popcorn at ${friends.getOrNull(pickFocus)?.name ?: "a friend"} · A", false, 0L)
         partyPlayback?.waiting == true && waitingOn.isNotEmpty() -> Banner("Waiting for " + waitingOn.joinToString(", ") + "…", false, 0L)
         banner != null -> Banner(banner!!.first, bannerPaused, banner!!.second)
         else -> null
     }
     LaunchedEffect(banner) { if (banner != null && !picking) { kotlinx.coroutines.delay(2_400L); banner = null } }
+
+    // The controller: popcorn's target with ◀ ▶ and A; ▼ to the buttons below, ◀ ▶ along them, A to press, ▲ back up;
+    // X: Glow in cinema view. (Y and the emote bar, and B, are the gamepad's own.)
+    val actionsCount = 4
+    ControllerLayer { code ->
+        when {
+            picking && friends.isNotEmpty() -> when (code) {
+                android.view.KeyEvent.KEYCODE_DPAD_LEFT -> { pickFocus = (pickFocus - 1).mod(friends.size); true }
+                android.view.KeyEvent.KEYCODE_DPAD_RIGHT -> { pickFocus = (pickFocus + 1).mod(friends.size); true }
+                android.view.KeyEvent.KEYCODE_BUTTON_A, android.view.KeyEvent.KEYCODE_DPAD_CENTER -> { throwAt(friends[pickFocus.coerceIn(0, friends.lastIndex)]); true }
+                else -> false
+            }
+            cinema -> if (code == android.view.KeyEvent.KEYCODE_BUTTON_X) { CinemaView.toggleGlow(); CinemaView.showControls(); true } else false
+            else -> when (code) {
+                android.view.KeyEvent.KEYCODE_DPAD_DOWN -> { if (actionFocus < 0) actionFocus = 0; true }
+                android.view.KeyEvent.KEYCODE_DPAD_UP -> { val was = actionFocus >= 0; actionFocus = -1; was }
+                android.view.KeyEvent.KEYCODE_DPAD_LEFT -> if (actionFocus >= 0) { actionFocus = (actionFocus - 1).mod(actionsCount); true } else false
+                android.view.KeyEvent.KEYCODE_DPAD_RIGHT -> if (actionFocus >= 0) { actionFocus = (actionFocus + 1).mod(actionsCount); true } else false
+                android.view.KeyEvent.KEYCODE_BUTTON_A, android.view.KeyEvent.KEYCODE_DPAD_CENTER -> if (actionFocus >= 0) { dockAction(actionFocus); true } else false
+                else -> false
+            }
+        }
+    }
 
     if (editing) {
         LookEditor(mine ?: guests.firstOrNull { it.me }?.look ?: TheaterLook.of("me", "You", null), onDone = { TheaterUi.editing.value = false })
@@ -272,7 +324,7 @@ internal fun TheaterTab(cinema: Boolean = false) {
         val onGuest: (Guest?) -> Unit = { g ->
             when {
                 g != null && !g.me && (picking || friends.isNotEmpty()) && repo != null -> throwAt(g)
-                !cinema -> picking = false
+                !cinema -> TheaterUi.picking.value = false
                 else -> CinemaView.showControls()
             }
         }
@@ -284,12 +336,12 @@ internal fun TheaterTab(cinema: Boolean = false) {
             }
             cinema -> {
                 if (glow) com.nuvio.tv.thor.ds.CinemaGlow { CinemaView.showControls() }
-                else RoomCanvas(Framing.Cinema, guests, light, clock, throws, picking, bannerNow, paused, Modifier.fillMaxSize(), onTap = onGuest)
+                else RoomCanvas(Framing.Cinema, guests, light, clock, throws, picking, bannerNow, paused, Modifier.fillMaxSize(), pick = friends.getOrNull(pickFocus)?.id, onTap = onGuest)
                 CinemaButtons(px, inParty = party != null)
             }
             else -> Column(Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
-                    RoomCanvas(Framing.Theater, guests, light, clock, throws, picking, bannerNow, paused, Modifier.fillMaxSize(), onTap = onGuest)
+                    RoomCanvas(Framing.Theater, guests, light, clock, throws, picking, bannerNow, paused, Modifier.fillMaxSize(), pick = friends.getOrNull(pickFocus)?.id, onTap = onGuest)
                     // Out of the theater, back to the remote (B on the controller).
                     Box(
                         Modifier.padding(start = px(24f), top = px(24f)).size(px(110f)).clip(CircleShape)
@@ -297,7 +349,7 @@ internal fun TheaterTab(cinema: Boolean = false) {
                         contentAlignment = Alignment.Center,
                     ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back to the remote", tint = PAPER, modifier = Modifier.size(px(52f))) }
                 }
-                Dock(px, pad.emoteIndex, picking, ::react)
+                Dock(px, pad.emoteIndex, picking, actionFocus, ::react)
             }
         }
     }
@@ -326,7 +378,7 @@ internal fun TheaterStill(
                 Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
                     RoomCanvas(Framing.Theater, guests, l, c, throws, false, b, paused, Modifier.fillMaxSize()) {}
                 }
-                Dock(px, 0, false) {}
+                Dock(px, 0, false, -1) {}
             }
         }
     }
@@ -336,7 +388,7 @@ internal fun TheaterStill(
 @Composable
 private fun RoomCanvas(
     framing: Framing, guests: List<Guest>, light: State<FilmLight>, clock: State<Long>, throws: List<Throw>, picking: Boolean,
-    banner: Banner?, paused: Boolean, modifier: Modifier, shiftY: Float = 0f, onTap: (Guest?) -> Unit,
+    banner: Banner?, paused: Boolean, modifier: Modifier, shiftY: Float = 0f, pick: String? = null, onTap: (Guest?) -> Unit,
 ) {
     val text = rememberTextMeasurer()
     val current by rememberUpdatedState(guests)
@@ -352,7 +404,7 @@ private fun RoomCanvas(
         val s = size.width / TheaterScene.W
         val now = clock.value
         withTransform({ scale(s, s, Offset.Zero); translate(0f, shiftY) }) {
-            drawRoom(framing, guests, light.value, now, text, throws, picking)
+            drawRoom(framing, guests, light.value, now, text, throws, picking, pick)
             if (banner != null && (now - banner.at < 2_400L || banner.at == 0L)) drawBanner(banner.line, banner.paused, if (banner.at == 0L) 1_000L else now - banner.at, text)
             else if (paused && shiftY == 0f) drawPausePill()
         }
@@ -361,7 +413,7 @@ private fun RoomCanvas(
 
 /** The reactions (Y on the controller, then ◀ ▶ and A) and the theater's four buttons. */
 @Composable
-private fun Dock(px: Px, focus: Int, picking: Boolean, onReact: (Int) -> Unit) {
+private fun Dock(px: Px, focus: Int, picking: Boolean, actionFocus: Int, onReact: (Int) -> Unit) {
     val lighting by TheaterPrefs.lighting.collectAsState()
     Column(Modifier.fillMaxWidth().height(px(340f)).background(INK).padding(start = px(36f), end = px(36f), top = px(22f))) {
         Row(horizontalArrangement = Arrangement.spacedBy(px(14f))) {
@@ -377,18 +429,30 @@ private fun Dock(px: Px, focus: Int, picking: Boolean, onReact: (Int) -> Unit) {
         }
         Spacer(Modifier.height(px(20f)))
         Row(horizontalArrangement = Arrangement.spacedBy(px(12f))) {
-            DockButton(px, Icons.Outlined.ChatBubbleOutline, "Chat") { TheaterUi.chat.value = true }
-            DockButton(px, Icons.Rounded.CropFree, "Cinema") { CinemaView.open() }
-            DockButton(px, if (lighting) Icons.Outlined.LightMode else Icons.Outlined.DarkMode, if (lighting) "Lights" else "Lights down") { TheaterPrefs.setLighting(!lighting) }
-            DockButton(px, Icons.Outlined.PersonOutline, "My look") { TheaterUi.editing.value = true }
+            DockButton(px, Icons.Outlined.ChatBubbleOutline, "Chat", actionFocus == 0) { dockAction(0) }
+            DockButton(px, Icons.Rounded.CropFree, "Cinema", actionFocus == 1) { dockAction(1) }
+            DockButton(px, if (lighting) Icons.Outlined.LightMode else Icons.Outlined.DarkMode, if (lighting) "Lights" else "Lights down", actionFocus == 2) { dockAction(2) }
+            DockButton(px, Icons.Outlined.PersonOutline, "My look", actionFocus == 3) { dockAction(3) }
         }
     }
 }
 
+/** The theater's four buttons: Chat, Cinema, Lights, My look. */
+private fun dockAction(index: Int) {
+    when (index) {
+        0 -> TheaterUi.chat.value = true
+        1 -> CinemaView.open()
+        2 -> TheaterPrefs.setLighting(!TheaterPrefs.lighting.value)
+        3 -> TheaterUi.editing.value = true
+    }
+}
+
 @Composable
-private fun DockButton(px: Px, icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+private fun DockButton(px: Px, icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, focused: Boolean, onClick: () -> Unit) {
     Column(
-        Modifier.width(px(243f)).height(px(138f)).clip(RoundedCornerShape(px(36f))).background(SURFACE).clickable(onClick = onClick),
+        Modifier.width(px(243f)).height(px(138f)).clip(RoundedCornerShape(px(36f))).background(if (focused) RAISED else SURFACE)
+            .border(if (focused) px(5f) else 0.dp, if (focused) GOLD else Color.Transparent, RoundedCornerShape(px(36f)))
+            .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -526,13 +590,13 @@ private fun guestsOf(
     val ordered = party.members.sortedBy { if (it.id == party.memberId) 0 else 1 }
     return ordered.mapIndexed { order, m ->
         val me = m.id == party.memberId
-        val r = reacted[m.displayName]
-        val b = bubbles[m.displayName]
+        val r = reacted[m.id]
+        val b = bubbles[m.id]
         Guest(
             m.id, m.displayName, if (me) mine ?: TheaterLook.of(m.id, m.displayName, m.avatarColor) else TheaterLook.of(m.id, m.displayName, m.avatarColor),
             TheaterScene.seatFor(order), me, arrived[m.id] ?: 0L, r?.first, r?.second ?: 0L,
             host = m.id == party.hostMemberId, status = statusOf(m.id),
-            bubble = b?.first, bubbleAt = b?.second ?: 0L, throwAt = thrown[m.displayName] ?: 0L,
+            bubble = b?.first, bubbleAt = b?.second ?: 0L, throwAt = thrown[m.id] ?: 0L,
         )
     }
 }
@@ -555,8 +619,20 @@ private fun ChatSheet(px: Px, messages: List<com.nuvio.tv.core.party.PartyChatMe
     var text by remember { mutableStateOf("") }
     val list = rememberLazyListState()
     val looks = guests.associate { it.name to it.look }
-    // Stay with the newest, unless they've scrolled up to read.
-    LaunchedEffect(messages.size) {
+    // Stay with the newest, unless they've scrolled up to read (by the newest's key: a full chat stays at 200).
+    var replyFocus by remember { mutableStateOf(-1) }
+    val replies = rememberLazyListState()
+    ControllerLayer { code ->
+        when (code) {
+            android.view.KeyEvent.KEYCODE_DPAD_LEFT -> { replyFocus = (replyFocus - 1).coerceAtLeast(0); true }
+            android.view.KeyEvent.KEYCODE_DPAD_RIGHT -> { replyFocus = (replyFocus + 1).coerceAtMost(QUICK_REPLIES.lastIndex); true }
+            android.view.KeyEvent.KEYCODE_BUTTON_A, android.view.KeyEvent.KEYCODE_DPAD_CENTER ->
+                if (replyFocus >= 0) { onSend(QUICK_REPLIES[replyFocus]); true } else { replyFocus = 0; true }
+            else -> false
+        }
+    }
+    LaunchedEffect(replyFocus) { if (replyFocus >= 0) replies.animateScrollToItem((replyFocus - 1).coerceAtLeast(0)) }
+    LaunchedEffect(messages.lastOrNull()?.key) {
         val last = list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
         if (messages.isNotEmpty() && last >= messages.size - 3) list.animateScrollToItem(messages.size - 1)
     }
@@ -593,10 +669,13 @@ private fun ChatSheet(px: Px, messages: List<com.nuvio.tv.core.party.PartyChatMe
                 }
             }
         }
-        LazyRow(Modifier.fillMaxWidth().padding(top = px(12f)), horizontalArrangement = Arrangement.spacedBy(px(14f)), contentPadding = PaddingValues(horizontal = px(36f))) {
+        LazyRow(Modifier.fillMaxWidth().padding(top = px(12f)), state = replies, horizontalArrangement = Arrangement.spacedBy(px(14f)), contentPadding = PaddingValues(horizontal = px(36f))) {
             items(QUICK_REPLIES.size) { i ->
+                val on = i == replyFocus
                 Box(
-                    Modifier.height(px(132f)).clip(RoundedCornerShape(px(40f))).background(SURFACE).clickable { onSend(QUICK_REPLIES[i]) }
+                    Modifier.height(px(132f)).clip(RoundedCornerShape(px(40f))).background(if (on) RAISED else SURFACE)
+                        .border(if (on) px(5f) else 0.dp, if (on) GOLD else Color.Transparent, RoundedCornerShape(px(40f)))
+                        .clickable { onSend(QUICK_REPLIES[i]) }
                         .padding(horizontal = px(56f)),
                     contentAlignment = Alignment.Center,
                 ) { Text(QUICK_REPLIES[i], color = PAPER, fontSize = px.sp(35f), fontWeight = FontWeight.Bold, maxLines = 1) }
@@ -632,6 +711,30 @@ private fun ChatSheet(px: Px, messages: List<com.nuvio.tv.core.party.PartyChatMe
 internal fun LookEditor(start: TheaterLook, onDone: () -> Unit) {
     var look by remember { mutableStateOf(start) }
     var back by remember { mutableStateOf(false) }
+    var row by remember { mutableStateOf(-1) }
+    fun step(d: Int) {
+        look = when (row) {
+            0 -> look.copy(skin = (look.skin + d).mod(TheaterLook.SKINS.size))
+            1 -> look.copy(hair = (look.hair + d).mod(HairStyle.entries.size))
+            2 -> look.copy(hairColor = (look.hairColor + d).mod(TheaterLook.HAIR_COLORS.size))
+            3 -> look.copy(top = (look.top + d).mod(TheaterLook.TOPS.size))
+            4 -> look.copy(eyes = (look.eyes + d).mod(EyeStyle.entries.size))
+            else -> look
+        }
+    }
+    ControllerLayer { code ->
+        when (code) {
+            android.view.KeyEvent.KEYCODE_DPAD_UP -> { row = (row - 1).coerceAtLeast(0); true }
+            android.view.KeyEvent.KEYCODE_DPAD_DOWN -> { row = (row + 1).coerceAtMost(4); true }
+            android.view.KeyEvent.KEYCODE_DPAD_LEFT -> { if (row < 0) row = 0; step(-1); true }
+            android.view.KeyEvent.KEYCODE_DPAD_RIGHT -> { if (row < 0) row = 0; step(1); true }
+            android.view.KeyEvent.KEYCODE_BUTTON_X -> { back = !back; true }
+            android.view.KeyEvent.KEYCODE_BUTTON_A, android.view.KeyEvent.KEYCODE_BUTTON_START, android.view.KeyEvent.KEYCODE_DPAD_CENTER -> {
+                TheaterPrefs.setMine(look); onDone(); true
+            }
+            else -> false
+        }
+    }
     val turn by animateFloatAsState(if (back) 1f else 0f, tween(220), label = "turn")
     BoxWithConstraints(Modifier.fillMaxSize().background(INK)) {
         val px = Px(maxWidth / 1080f, LocalDensity.current)
@@ -654,8 +757,8 @@ internal fun LookEditor(start: TheaterLook, onDone: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) { Text("Save", color = INK, fontSize = px.sp(35f), fontWeight = FontWeight.Bold) }
         Column(Modifier.padding(top = px(545f)), verticalArrangement = Arrangement.spacedBy(px(7f))) {
-            ChoiceRow(px, "Skin", TheaterLook.SKINS.size, look.skin, { look = look.copy(skin = it) }) { i -> Swatch(px, TheaterLook.SKINS[i]) }
-            ChoiceRow(px, "Hair", HairStyle.entries.size, look.hair.mod(HairStyle.entries.size), { look = look.copy(hair = it) }) { i ->
+            ChoiceRow(px, "Skin", row == 0, TheaterLook.SKINS.size, look.skin, { look = look.copy(skin = it) }) { i -> Swatch(px, TheaterLook.SKINS[i]) }
+            ChoiceRow(px, "Hair", row == 1, HairStyle.entries.size, look.hair.mod(HairStyle.entries.size), { look = look.copy(hair = it) }) { i ->
                 Canvas(Modifier.fillMaxSize().clipToBounds()) {
                     val s = size.width / 134f
                     withTransform({ scale(s, s, Offset.Zero); translate(67f, 74f); scale(0.42f, 0.42f, Offset.Zero) }) {
@@ -663,19 +766,20 @@ internal fun LookEditor(start: TheaterLook, onDone: () -> Unit) {
                     }
                 }
             }
-            ChoiceRow(px, "Hair color", TheaterLook.HAIR_COLORS.size, look.hairColor, { look = look.copy(hairColor = it) }) { i -> Swatch(px, TheaterLook.HAIR_COLORS[i]) }
-            ChoiceRow(px, "Shirt", TheaterLook.TOPS.size, look.top, { look = look.copy(top = it) }) { i -> Swatch(px, TheaterLook.TOPS[i]) }
-            ChoiceRow(px, "Eyes", EyeStyle.entries.size, look.eyes.mod(EyeStyle.entries.size), { look = look.copy(eyes = it) }) { i -> EyesGlyph(EyeStyle.entries[i]) }
+            ChoiceRow(px, "Hair color", row == 2, TheaterLook.HAIR_COLORS.size, look.hairColor, { look = look.copy(hairColor = it) }) { i -> Swatch(px, TheaterLook.HAIR_COLORS[i]) }
+            ChoiceRow(px, "Shirt", row == 3, TheaterLook.TOPS.size, look.top, { look = look.copy(top = it) }) { i -> Swatch(px, TheaterLook.TOPS[i]) }
+            ChoiceRow(px, "Eyes", row == 4, EyeStyle.entries.size, look.eyes.mod(EyeStyle.entries.size), { look = look.copy(eyes = it) }) { i -> EyesGlyph(EyeStyle.entries[i]) }
         }
     }
 }
 
 @Composable
-private fun ChoiceRow(px: Px, label: String, count: Int, chosen: Int, onPick: (Int) -> Unit, tile: @Composable (Int) -> Unit) {
+private fun ChoiceRow(px: Px, label: String, active: Boolean, count: Int, chosen: Int, onPick: (Int) -> Unit, tile: @Composable (Int) -> Unit) {
     val list = rememberLazyListState()
     LaunchedEffect(Unit) { if (chosen > 3) list.scrollToItem(chosen - 2) }
+    LaunchedEffect(chosen, active) { if (active) list.animateScrollToItem((chosen - 2).coerceAtLeast(0)) }
     Row(Modifier.fillMaxWidth().height(px(130f)), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, color = PAPER, fontSize = px.sp(35f), fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = px(36f)).width(px(282f)))
+        Text(label, color = if (active) GOLD else PAPER, fontSize = px.sp(35f), fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = px(36f)).width(px(282f)))
         LazyRow(state = list, horizontalArrangement = Arrangement.spacedBy(px(14f)), contentPadding = PaddingValues(end = px(36f))) {
             items(count) { i ->
                 val on = i == chosen

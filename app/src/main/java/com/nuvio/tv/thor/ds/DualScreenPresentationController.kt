@@ -315,6 +315,7 @@ private class RemotePresentation(
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (!com.nuvio.tv.thor.ThorTriggers.digital(event)) return true // the trigger's axis already pressed it
         if (DualScreenGamepad.handle(event)) return true
         // Back pressed while this screen has focus acts on the app, not on this window.
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {
@@ -333,6 +334,7 @@ private class RemotePresentation(
     }
 
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        com.nuvio.tv.thor.ThorTriggers.motion(event, activity)
         if (DualScreenInput.onGenericMotion(event)) return true
         return super.dispatchGenericMotionEvent(event)
     }
