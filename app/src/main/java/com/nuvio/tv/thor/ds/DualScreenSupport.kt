@@ -38,6 +38,7 @@ internal object DualScreenSettings {
         val loaded = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         prefs = loaded
         mutableDimDelaySeconds.value = loaded.getInt(KEY_DIM_DELAY, 20)
+        mutableUiScale.value = loaded.getInt("ui_scale", 1).coerceIn(0, 2)
         DualScreenAppBridge.setAutoTrailers(loaded.getBoolean(KEY_AUTO_TRAILERS, true))
         Feature.entries.forEach { feature ->
             featureFlows.getValue(feature).value = loaded.getBoolean(feature.key, feature.default)
@@ -120,6 +121,18 @@ internal object DualScreenSettings {
         mutableDimDelaySeconds.value = seconds
         prefs?.edit()?.putInt(KEY_DIM_DELAY, seconds)?.apply()
     }
+
+    // ---- Size: how big the bottom screen's text and buttons are (0 Normal, 1 Large, 2 Extra large) ----
+    private val mutableUiScale = MutableStateFlow(1)
+    val uiScale: StateFlow<Int> = mutableUiScale.asStateFlow()
+    fun cycleUiScale() {
+        val next = (uiScale.value + 1) % 3
+        mutableUiScale.value = next
+        prefs?.edit()?.putInt("ui_scale", next)?.apply()
+    }
+    fun uiScaleLabel(): String = when (uiScale.value) { 0 -> "Normal"; 2 -> "Extra large"; else -> "Large" }
+    /** The bottom screen's width in dp for each size: fewer dp across means everything is drawn bigger. */
+    fun uiWidthDp(): Float = when (uiScale.value) { 0 -> 460f; 2 -> 350f; else -> 400f }
 
     // ---- Touch lock: the bottom screen ignores touches (buttons still work) ----
     private val mutableTouchLocked = MutableStateFlow(false)

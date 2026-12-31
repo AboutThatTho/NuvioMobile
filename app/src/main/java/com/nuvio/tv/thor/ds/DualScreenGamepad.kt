@@ -166,6 +166,7 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
         ) { RingSetup.start() },
     )
     add(MoreEntry("Battery saver", Icons.Rounded.Brightness6, DualScreenSettings.dimLabel()) { DualScreenSettings.cycleDimDelay() })
+    add(MoreEntry("Text & buttons", Icons.Rounded.Fullscreen, DualScreenSettings.uiScaleLabel()) { DualScreenSettings.cycleUiScale() })
     if (state.hasEpisodes) add(MoreEntry("Episodes", Icons.AutoMirrored.Rounded.ListAlt) { it.openEpisodes() })
     if (state.hasSources) add(MoreEntry("Sources", Icons.Default.Layers) { it.openSources() })
     if (state.hasChapters) add(MoreEntry("Chapters", Icons.AutoMirrored.Rounded.Toc) { it.openChapters() })
@@ -250,6 +251,16 @@ internal object DualScreenGamepad {
     fun handle(event: KeyEvent): Boolean {
         val code = event.keyCode
         if (event.action == KeyEvent.ACTION_DOWN) mutableLastButtonPress.value = android.os.SystemClock.uptimeMillis()
+        // Cinema view: B leaves it.
+        if (CinemaView.on.value && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_BACK)) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) CinemaView.close()
+            return true
+        }
+        // Touch locked: Select unlocks it (as well as holding a finger on the screen).
+        if (code == KeyEvent.KEYCODE_BUTTON_SELECT && DualScreenSettings.touchLocked.value) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) DualScreenSettings.setTouchLocked(false)
+            return true
+        }
         // With the stick pointer showing, A taps where it points, anywhere in the app.
         if (code == KeyEvent.KEYCODE_BUTTON_A && event.action == KeyEvent.ACTION_DOWN && DualScreenInput.pointerActive()) {
             if (event.repeatCount == 0) DualScreenInput.clickAtPointer()
@@ -318,7 +329,7 @@ internal object DualScreenGamepad {
         val repeat = event.repeatCount > 0
         val menu = remoteVisible && mutableUi.value.menuOpen
         // The theater's emote bar: Y opens it, left / right pick, A sends, B closes.
-        if (remoteVisible && mutableUi.value.tab == RemoteTab.Theater && TheaterControls.onEmote != null) {
+        if (remoteVisible && (mutableUi.value.tab == RemoteTab.Theater || CinemaView.on.value) && TheaterControls.onEmote != null) {
             val open = mutableUi.value.emoteIndex >= 0
             val used = when {
                 code == KeyEvent.KEYCODE_BUTTON_Y -> {

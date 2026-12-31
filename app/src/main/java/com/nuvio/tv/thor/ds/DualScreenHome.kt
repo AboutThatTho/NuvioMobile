@@ -4,6 +4,7 @@ import androidx.compose.ui.draw.blur
 
 import androidx.compose.ui.graphics.asImageBitmap
 
+import androidx.compose.material.icons.rounded.Theaters
 import androidx.compose.material.icons.rounded.Lock
 
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -293,6 +294,8 @@ private fun HomePage(
                     fontSize = 13.sp,
                 )
             }
+            RoundButton(Icons.Rounded.Theaters, "Cinema view") { tap { CinemaView.open() } }
+            Spacer(Modifier.width(6.dp))
             RoundButton(Icons.Default.Power, "Turn this screen dark") { tap { DualScreenGamepad.setBlanked(true) } }
             Spacer(Modifier.width(6.dp))
             RoundButton(Icons.Rounded.VisibilityOff, "Hide this screen", onHide)
@@ -453,6 +456,15 @@ private fun HomePage(
                 }
             }
         }
+        Spacer(Modifier.height(8.dp))
+        val uiScale by DualScreenSettings.uiScale.collectAsState()
+        TogglePill(
+            label = "Text & buttons · " + listOf("Normal", "Large", "Extra large")[uiScale],
+            on = uiScale > 0,
+            accent = accent,
+            modifier = Modifier.fillMaxWidth(),
+            showState = false,
+        ) { tap { DualScreenSettings.cycleUiScale() } }
         Spacer(Modifier.height(8.dp))
         val updateAvailable by DualScreenAppBridge.updateAvailable.collectAsState()
         Row(
@@ -749,7 +761,7 @@ private fun TogglePill(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
         modifier = modifier
-            .height(42.dp)
+            .height(48.dp)
             .clip(RoundedCornerShape(21.dp))
             .background(if (on) accent.copy(alpha = 0.22f) else DualSurface)
             .border(1.dp, if (on) accent.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.08f), RoundedCornerShape(21.dp))
@@ -767,6 +779,8 @@ private fun TogglePill(
 /** Touch lock: the bottom screen ignores touches until you hold the pill; the buttons still work. */
 @Composable
 private fun TouchLockOverlay() {
+    // Every touch stops here; holding a finger anywhere for a moment unlocks (the bar fills), and so does Select.
+    var progress by remember { mutableStateOf(0f) }
     Box(
         contentAlignment = Alignment.BottomCenter,
         modifier = Modifier
@@ -774,25 +788,42 @@ private fun TouchLockOverlay() {
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {
-                        awaitPointerEvent().changes.forEach { it.consume() }
+                        val down = awaitPointerEvent().changes.firstOrNull { it.pressed } ?: continue
+                        down.consume()
+                        val start = SystemClock.uptimeMillis()
+                        var held = true
+                        while (held) {
+                            val event = withTimeoutOrNull(40L) { awaitPointerEvent() }
+                            event?.changes?.forEach { it.consume() }
+                            if (event != null && event.changes.none { it.pressed }) held = false
+                            progress = ((SystemClock.uptimeMillis() - start) / 900f).coerceIn(0f, 1f)
+                            if (progress >= 1f) {
+                                DualScreenSettings.setTouchLocked(false)
+                                held = false
+                            }
+                        }
+                        progress = 0f
                     }
                 }
             }
-            .padding(bottom = 14.dp),
+            .padding(bottom = 18.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
-                .clip(RoundedCornerShape(20.dp))
-                .background(Color.Black.copy(alpha = 0.75f))
-                .pointerInput(Unit) {
-                    detectTapGestures(onLongPress = { DualScreenSettings.setTouchLocked(false) })
-                }
-                .padding(horizontal = 16.dp, vertical = 9.dp),
+                .clip(RoundedCornerShape(22.dp))
+                .background(Color.Black.copy(alpha = 0.8f))
+                .padding(horizontal = 20.dp, vertical = 12.dp),
         ) {
-            Icon(Icons.Rounded.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(8.dp))
-            Text("Touch locked · hold here to unlock", color = Color.White, fontSize = 13.sp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text("Touch locked · hold anywhere, or press Select", color = Color.White, fontSize = 14.sp)
+            }
+            Spacer(Modifier.height(8.dp))
+            Box(Modifier.width(220.dp).height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color.White.copy(alpha = 0.2f))) {
+                Box(Modifier.fillMaxWidth(progress).height(4.dp).background(MaterialTheme.colorScheme.primary))
+            }
         }
     }
 }

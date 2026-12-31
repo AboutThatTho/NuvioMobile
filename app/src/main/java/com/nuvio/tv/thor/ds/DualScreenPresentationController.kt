@@ -18,6 +18,7 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -242,6 +243,14 @@ private class RemotePresentation(
             id = View.generateViewId()
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
             setContent {
+                // One size on any screen: the bottom screen's width is set in dp (the size setting), so text and buttons
+                // are as big as chosen whatever the display's own density.
+                val scale by DualScreenSettings.uiScale.collectAsStateWithLifecycle()
+                val metrics = context.resources.displayMetrics
+                val density = remember(scale, metrics.widthPixels) {
+                    androidx.compose.ui.unit.Density(metrics.widthPixels / DualScreenSettings.uiWidthDp(), 1f)
+                }
+                androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides density) {
                 ThorDsTheme {
                     val state by DualScreenBridge.state.collectAsStateWithLifecycle()
                     val detail by DualScreenDetailBridge.state.collectAsStateWithLifecycle()
@@ -250,8 +259,11 @@ private class RemotePresentation(
                     val currentDetail = detail
                     val currentQuery = searchQuery
                     val editing by DualScreenKeyboard.editing.collectAsStateWithLifecycle()
+                    val cinema by CinemaView.on.collectAsStateWithLifecycle()
                     val currentEditing = editing
-                    if (currentEditing != null) {
+                    if (cinema) {
+                        com.nuvio.tv.thor.theater.TheaterTab(cinema = true)
+                    } else if (currentEditing != null) {
                         DualScreenSearchKeyboard(
                             query = currentEditing.text,
                             placeholder = currentEditing.request.placeholder,
@@ -277,6 +289,7 @@ private class RemotePresentation(
                             onBrowse = null,
                         )
                     }
+                }
                 }
             }
         }

@@ -89,14 +89,13 @@ private const val POPCORN = "🍿 → "
  * loading or buffering shows a spinner, and anyone in the menus is faded. Y opens the emote bar on the controller.
  */
 @Composable
-internal fun TheaterTab() {
+internal fun TheaterTab(cinema: Boolean = false) {
     val context = LocalContext.current
     remember { TheaterPrefs.init(context.applicationContext); 0 }
-    val repo = remember { ThorData.deps()?.partyRepository() } ?: return
-    val partyState by repo.state.collectAsState()
-    val party = partyState.party
-    if (party == null) {
-        Text("Join or start a watch party to fill the theater.", color = Muted, fontSize = 13.sp, modifier = Modifier.padding(12.dp))
+    val repo = remember { ThorData.deps()?.partyRepository() }
+    val party = repo?.state?.collectAsState()?.value?.party
+    if (repo == null || party == null) {
+        if (cinema) SoloCinema() else Text("Join or start a watch party to fill the theater.", color = Muted, fontSize = 13.sp, modifier = Modifier.padding(12.dp))
         return
     }
     val player by DualScreenBridge.state.collectAsState()
@@ -212,6 +211,49 @@ internal fun TheaterTab() {
     // Everyone waiting on someone's player (Jellyfin SyncPlay-style): who.
     val waitingOn = guests.filter { it.status == GuestStatus.Waiting }.map { it.name }
 
+    if (cinema) {
+        // Cinema view: only the theater, the whole screen. A tap on the room brings back the emotes and Exit for a moment.
+        var controls by remember { mutableStateOf(0L) }
+        Box(Modifier.fillMaxSize().background(Color.Black)) {
+            TheaterView(
+                guests, playing, front = false, lighting = lighting, modifier = Modifier.fillMaxSize(), throws = throws,
+                onBackground = { controls = SystemClock.uptimeMillis() },
+            ) { seat: Int ->
+                val target = guests.firstOrNull { it.seat == seat }
+                when {
+                    target == null -> TheaterPrefs.setSeat(seat)
+                    !target.me -> throwAt(target)
+                    else -> controls = SystemClock.uptimeMillis()
+                }
+            }
+            val nowMs = SystemClock.uptimeMillis()
+            val line = if (partyPlayback?.waiting == true && waitingOn.isNotEmpty()) "Waiting for " + waitingOn.joinToString(", ") + "…"
+                else banner?.takeIf { nowMs - it.second < 3_500L }?.first
+            if (line != null) {
+                Text(
+                    line, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 14.dp).clip(RoundedCornerShape(14.dp))
+                        .background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+            if (banner != null) LaunchedEffect(banner) { kotlinx.coroutines.delay(3_600L); banner = null }
+            CinemaControls(controls, onHide = { controls = 0L }) {
+                (PartyChat.REACTIONS + "🍿").forEachIndexed { index, emoji ->
+                    val focused = pad.emoteIndex == index
+                    Box(
+                        Modifier.size(46.dp).clip(CircleShape).background(if (focused) accent.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.55f))
+                            .clickable {
+                                controls = SystemClock.uptimeMillis()
+                                if (emoji == "🍿") guests.firstOrNull { !it.me }?.let { throwAt(it) } else repo.react(emoji)
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) { Text(emoji, fontSize = 21.sp) }
+                }
+            }
+        }
+        return
+    }
+
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(16.dp))) {
             TheaterView(guests, playing, front = false, lighting = lighting, modifier = Modifier.fillMaxSize(), throws = throws) { seat: Int ->
@@ -253,6 +295,7 @@ internal fun TheaterTab() {
             }
             Spacer(Modifier.weight(1f))
             Chip("Chat", selected = false, accent = accent) { chatting = true }
+            Chip("⛶", selected = false, accent = accent) { com.nuvio.tv.thor.ds.CinemaView.open() }
         }
         Spacer(Modifier.height(6.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -285,6 +328,7 @@ internal fun TheaterView(
     /** Pictures for checking the look: a fixed light and moment instead of the live ones. */
     still: Pair<TheaterLight?, Long>? = null,
     throws: List<Throw> = emptyList(),
+    onBackground: () -> Unit = {},
     onSeat: (Int) -> Unit = {},
 ) {
     val strip by Ambilight.ambientStrip.collectAsState()
@@ -308,7 +352,10 @@ internal fun TheaterView(
     )
     Canvas(
         modifier.pointerInput(front) {
-            detectTapGestures { o -> TheaterScene.seatAt(o, size.width.toFloat(), size.height.toFloat(), front)?.let(onSeat) }
+            detectTapGestures { o ->
+                val seat = TheaterScene.seatAt(o, size.width.toFloat(), size.height.toFloat(), front)
+                if (seat != null) onSeat(seat) else onBackground()
+            }
         },
     ) {
         now.let { drawTheater(guests, light, front, it, text, throws, if (still == null) pictureImage else null) }
@@ -480,4 +527,47 @@ private fun PartyChatView(repo: com.nuvio.tv.core.party.PartyRepository, accent:
             Chip("Send", selected = true, accent = accent) { send() }
         }
     }
+}
+
+
+// ------------------------------------------------------------------------------------------------ cinema view
+
+/** Cinema view with no party: you in your seat, the film lighting the room. */
+@Composable
+private fun SoloCinema() {
+    val mine by TheaterPrefs.mine.collectAsState()
+    val seatPick by TheaterPrefs.seat.collectAsState()
+    val lighting by TheaterPrefs.lighting.collectAsState()
+    val player by DualScreenBridge.state.collectAsState()
+    var controls by remember { mutableStateOf(0L) }
+    val me = Guest("me", "You", mine ?: TheaterLook.of("me", "You", null), seatPick.takeIf { it in 0 until TheaterScene.SEATS } ?: MY_USUAL_SEAT, true)
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
+        TheaterView(
+            listOf(me), player?.isPlaying ?: false, front = false, lighting = lighting, modifier = Modifier.fillMaxSize(),
+            onBackground = { controls = SystemClock.uptimeMillis() },
+        ) { seat: Int ->
+            if (seat != me.seat) TheaterPrefs.setSeat(seat) else controls = SystemClock.uptimeMillis()
+        }
+        CinemaControls(controls, onHide = { controls = 0L }) {}
+    }
+}
+
+/** What a tap brings up over cinema view for a few seconds: Exit, and [content] along the bottom (the emotes). */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.CinemaControls(shownAt: Long, onHide: () -> Unit, content: @Composable () -> Unit) {
+    if (shownAt == 0L) return
+    LaunchedEffect(shownAt) {
+        kotlinx.coroutines.delay(4_000L)
+        onHide()
+    }
+    Text(
+        "Exit cinema view", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.align(Alignment.TopEnd).padding(12.dp).clip(RoundedCornerShape(20.dp))
+            .background(Color.Black.copy(alpha = 0.6f)).clickable { com.nuvio.tv.thor.ds.CinemaView.close() }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    )
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp),
+    ) { content() }
 }

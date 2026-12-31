@@ -36,6 +36,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Theaters
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Tv
@@ -275,12 +276,12 @@ internal fun DualScreenRemote(
                     .weight(1f)
                     .fillMaxWidth()
                     .pointerInput(Unit) {
-                        // Any touch or scroll in the panel keeps it open.
+                        // Any touch or scroll in the panel keeps it open. It doesn't open the panel by itself: that moved
+                        // the rows under the finger mid-tap, so the tap landed somewhere else.
                         awaitPointerEventScope {
                             while (true) {
                                 awaitPointerEvent(PointerEventPass.Initial)
                                 lastPanelTouch = SystemClock.uptimeMillis()
-                                if (!expanded) touchExpanded = true
                             }
                         }
                     },
@@ -394,6 +395,8 @@ private fun HeaderRow(
                 )
             }
         }
+        SmallIconButton(icon = Icons.Rounded.Theaters, description = "Cinema view", onClick = { CinemaView.open() })
+        Spacer(Modifier.width(6.dp))
         SmallIconButton(icon = Icons.Rounded.Lock, description = "Lock touch", onClick = { DualScreenSettings.setTouchLocked(true) })
         Spacer(Modifier.width(6.dp))
         SmallIconButton(icon = Icons.Default.Power, description = "Turn this screen dark", onClick = onBlank)
@@ -575,7 +578,7 @@ private fun TabSelector(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .weight(1f)
-                    .height(36.dp)
+                    .height(46.dp)
                     .clip(RoundedCornerShape(9.dp))
                     .background(if (isSelected) RemoteSurfaceRaised else Color.Transparent)
                     .clickable { onSelect(tab) },
@@ -584,7 +587,7 @@ private fun TabSelector(
                     text = tab.label,
                     color = if (isSelected) accent else RemoteMuted,
                     fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                    fontSize = if (tabs.size > 4) 12.sp else 14.sp,
+                    fontSize = if (tabs.size > 4) 13.sp else 15.sp,
                     maxLines = 1,
                 )
             }
@@ -826,12 +829,12 @@ private fun SmallIconButton(
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .size(40.dp)
+            .size(48.dp)
             .clip(CircleShape)
             .background(RemoteSurface.copy(alpha = 0.85f))
             .clickable(onClick = onClick),
     ) {
-        Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(20.dp))
+        Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(24.dp))
     }
 }
 

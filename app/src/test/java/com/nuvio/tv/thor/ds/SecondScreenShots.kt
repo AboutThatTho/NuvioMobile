@@ -21,7 +21,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @ConscryptMode(ConscryptMode.Mode.OFF)
-@Config(sdk = [34], qualifiers = "w540dp-h620dp-port-xhdpi", application = Application::class)
+@Config(sdk = [34], qualifiers = "w400dp-h460dp-port-xxhdpi", application = Application::class)
 class SecondScreenShots {
     @get:Rule val compose = createComposeRule()
     private val out = "build/thor-screens"

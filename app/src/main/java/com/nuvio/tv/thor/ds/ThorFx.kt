@@ -43,3 +43,15 @@ internal object ThorFx {
         }
     }
 }
+
+/**
+ * Cinema view: the bottom screen shows only the theater, nothing else on it (B or Exit leave). Opened from the remote's
+ * header, the Theater tab and the home screen.
+ */
+internal object CinemaView {
+    private val mutableOn = kotlinx.coroutines.flow.MutableStateFlow(false)
+    val on: kotlinx.coroutines.flow.StateFlow<Boolean> = mutableOn
+
+    fun open() { mutableOn.value = true }
+    fun close() { mutableOn.value = false }
+}
