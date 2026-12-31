@@ -5,6 +5,7 @@ import com.nuvio.tv.ui.screens.player.PlayerViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /**
  * Nuvio Thor's own parts, started from one place: Daily Dose, Anime, and the second screen's data. It also keeps the
@@ -28,6 +29,12 @@ object ThorHub {
         com.nuvio.tv.thor.ds.ThorData.init(application)
         com.nuvio.tv.thor.ds.DualScreenSettings.initialize(application)
         com.nuvio.tv.thor.ds.LiveShim.start(application, scope)
+        // Your theater look goes to the rest of the party (PartyRepository.shareLook), now and whenever it changes.
+        com.nuvio.tv.thor.theater.TheaterPrefs.init(application)
+        scope.launch {
+            val repo = com.nuvio.tv.thor.ds.ThorData.deps()?.partyRepository() ?: return@launch
+            com.nuvio.tv.thor.theater.TheaterPrefs.mine.collect { repo.shareLook(it?.encode()) }
+        }
     }
 
     private val _live = kotlinx.coroutines.flow.MutableStateFlow<com.nuvio.tv.livetv.ui.LiveTvViewModel?>(null)

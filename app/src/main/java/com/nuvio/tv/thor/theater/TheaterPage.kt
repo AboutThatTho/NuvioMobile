@@ -251,7 +251,9 @@ internal fun TheaterTab(cinema: Boolean = false) {
         }
     }
 
-    val guests = if (party != null) guestsOf(party, mine, reacted, arrived, bubbles, thrown)
+    // Friends as they made themselves (their Thor sends it), else the look made from their name.
+    val looks = repo?.looks?.collectAsState()?.value ?: emptyMap()
+    val guests = if (party != null) guestsOf(party, mine, looks, reacted, arrived, bubbles, thrown)
         else listOf(Guest("me", "You", mine ?: TheaterLook.of("me", "You", null), TheaterScene.seatFor(0), true))
     val byId = guests.associateBy { it.id }
     val throws = flying.mapNotNull { (who, at) ->
@@ -570,6 +572,7 @@ private fun srgb(v: FloatArray) = Color(v[0].coerceIn(0f, 1f).pow(1 / 2.2f), v[1
 private fun guestsOf(
     party: ActiveParty,
     mine: TheaterLook?,
+    looks: Map<String, String>,
     reacted: Map<String, Pair<String, Long>>,
     arrived: Map<String, Long>,
     bubbles: Map<String, Pair<String, Long>>,
@@ -593,7 +596,8 @@ private fun guestsOf(
         val r = reacted[m.id]
         val b = bubbles[m.id]
         Guest(
-            m.id, m.displayName, if (me) mine ?: TheaterLook.of(m.id, m.displayName, m.avatarColor) else TheaterLook.of(m.id, m.displayName, m.avatarColor),
+            m.id, m.displayName,
+            (if (me) mine else TheaterLook.decode(looks[m.id])) ?: TheaterLook.of(m.id, m.displayName, m.avatarColor),
             TheaterScene.seatFor(order), me, arrived[m.id] ?: 0L, r?.first, r?.second ?: 0L,
             host = m.id == party.hostMemberId, status = statusOf(m.id),
             bubble = b?.first, bubbleAt = b?.second ?: 0L, throwAt = thrown[m.id] ?: 0L,

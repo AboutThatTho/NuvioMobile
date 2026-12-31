@@ -248,6 +248,29 @@ class PartyRepository @Inject constructor(
         }
     }
 
+    // Nuvio Thor: each member's theater look ("skin,hair,hair colour,shirt,eyes", five small numbers), passed round on
+    // the party's own channel as "thor_look": sent on joining, again whenever someone asks for the party's state (a
+    // newcomer does), and when it changes. Apps that don't know the event pass it by; nothing is stored on the server.
+    private val _looks = MutableStateFlow<Map<String, String>>(emptyMap())
+    val looks: StateFlow<Map<String, String>> = _looks.asStateFlow()
+    @Volatile private var ownLook: String? = null
+
+    fun shareLook(look: String?) {
+        if (look != null && !LOOK.matches(look)) return
+        val changed = look != ownLook
+        ownLook = look
+        if (changed) sendLook()
+    }
+
+    private fun sendLook() {
+        val look = ownLook ?: return
+        scope.launch {
+            val party = _state.value.party ?: return@launch
+            _looks.update { it + (party.memberId to look) }
+            runCatching { channel?.send("thor_look", buildJsonObject { put("member_id", party.memberId); put("look", look) }) }
+        }
+    }
+
     /** An emoji from this device's member, or a [guest] of it, for everyone's screen. It isn't kept. */
     fun react(emoji: String, guest: String? = null) {
         scope.launch {
@@ -356,6 +379,7 @@ class PartyRepository @Inject constructor(
 
     private fun finish(event: PartyEvent) {
         val partyId = _state.value.party?.id ?: return
+        _looks.value = emptyMap()
         scope.launch {
             mutex.withLock {
                 if (_state.value.party?.id != partyId) return@withLock
@@ -378,6 +402,7 @@ class PartyRepository @Inject constructor(
         _playback.value?.let { current -> runCatching { channel?.send("state", encodePlayback(current)) } }
         if (party.isHost && party.sharing) _sharedStream.value?.let { sendStream(it) }
         requestState(party)
+        sendLook()
         chat.refresh()
     }
 
@@ -388,6 +413,7 @@ class PartyRepository @Inject constructor(
             "state_request" -> {
                 if (payload.string("member_id") == party.memberId) return
                 runCatching { channel?.send("status", encodePresence(ownPresence(party))) }
+                sendLook()
                 if (party.isHost && party.sharing) _sharedStream.value?.let { sendStream(it) }
                 val current = _playback.value ?: return
                 runCatching { channel?.send("state", encodePlayback(current)) }
@@ -410,6 +436,11 @@ class PartyRepository @Inject constructor(
                 finish(PartyEvent.Ended)
             }
             "chat" -> decode(payload, PartyChatPayload.serializer())?.let(chat::receive)
+            "thor_look" -> {
+                val id = payload.string("member_id")?.takeIf { party.member(it) != null } ?: return
+                val look = payload.string("look")?.takeIf { LOOK.matches(it) } ?: return
+                _looks.update { it + (id to look) }
+            }
             "reaction" -> decode(payload, PartyReactionPayload.serializer())?.let { showReaction(party, it) }
             "media" -> {
                 val media = payload["media"]?.let { decode(it, PartyMedia.serializer()) } ?: return
@@ -766,3 +797,6 @@ fun formatPartyCode(code: String): String =
 
 const val PARTY_CODE_LENGTH = 6
 const val PARTY_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+/** A Nuvio Thor theater look on the wire: five numbers 0-99. */
+private val LOOK = Regex("^\\d{1,2}(,\\d{1,2}){4}$")

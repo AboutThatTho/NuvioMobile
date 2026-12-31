@@ -18,6 +18,9 @@ data class TheaterLook(val skin: Int, val hair: Int, val hairColor: Int, val top
     val style: HairStyle get() = HairStyle.entries[hair.mod(HairStyle.entries.size)]
     val eyeStyle: EyeStyle get() = EyeStyle.entries[eyes.mod(EyeStyle.entries.size)]
 
+    /** As it goes to the rest of the party: "skin,hair,hair colour,shirt,eyes". */
+    fun encode(): String = "$skin,$hair,$hairColor,$top,$eyes"
+
     companion object {
         val SKINS = listOf(
             Color(0xFFFFE0B3), Color(0xFFFFC38C), Color(0xFFE8A67F), Color(0xFFD99058),
@@ -32,6 +35,12 @@ data class TheaterLook(val skin: Int, val hair: Int, val hairColor: Int, val top
             Color(0xFF5E8CDC), Color(0xFF81D284), Color(0xFFEF6150), Color(0xFFEDEDED), Color(0xFF3A3F47),
         )
         val HAIR_NAMES = HairStyle.entries.map { it.label }
+
+        /** Someone's look as their Thor sent it (null when it isn't one). */
+        fun decode(wire: String?): TheaterLook? {
+            val n = wire?.split(',')?.mapNotNull { it.trim().toIntOrNull() }?.takeIf { it.size == 5 } ?: return null
+            return TheaterLook(n[0].mod(SKINS.size), n[1].mod(HairStyle.entries.size), n[2].mod(HAIR_COLORS.size), n[3].mod(TOPS.size), n[4].mod(EyeStyle.entries.size))
+        }
         val EYE_NAMES = EyeStyle.entries.map { it.label }
 
         /** A look of their own for someone, made from their id and name; [profileColor] picks the shirt when given. */
