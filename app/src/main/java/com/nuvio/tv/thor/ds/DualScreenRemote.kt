@@ -1,5 +1,11 @@
 package com.nuvio.tv.thor.ds
 
+import androidx.compose.material.icons.rounded.Fullscreen
+
+import androidx.compose.material.icons.rounded.Close
+
+import androidx.compose.material.icons.rounded.MoreVert
+
 import androidx.compose.foundation.rememberScrollState
 
 import androidx.compose.foundation.horizontalScroll
@@ -375,13 +381,31 @@ private fun HeaderRow(
     onBlank: () -> Unit,
     onHide: () -> Unit,
 ) {
+    // The title gets the room; Cinema view sits beside it, the rest behind ⋮ (lock, screen off, hide, size).
+    var tools by remember { mutableStateOf(false) }
+    val accent = MaterialTheme.colorScheme.primary
+    if (tools) {
+        val scale by DualScreenSettings.uiScale.collectAsState()
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        ) {
+            ToolChip(Icons.Rounded.Lock, "Lock touch") { tools = false; DualScreenSettings.setTouchLocked(true) }
+            ToolChip(Icons.Default.Power, "Screen off") { tools = false; onBlank() }
+            ToolChip(Icons.Rounded.VisibilityOff, "Hide") { tools = false; onHide() }
+            ToolChip(Icons.Rounded.Fullscreen, "Size: " + listOf("Normal", "Large", "Extra large")[scale]) { DualScreenSettings.cycleUiScale() }
+            SmallIconButton(icon = Icons.Rounded.Close, description = "Close", onClick = { tools = false })
+        }
+        return
+    }
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = state.title,
                 color = Color.White,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 17.sp,
+                fontSize = 18.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -395,13 +419,27 @@ private fun HeaderRow(
                 )
             }
         }
+        Spacer(Modifier.width(8.dp))
         SmallIconButton(icon = Icons.Rounded.Theaters, description = "Cinema view", onClick = { CinemaView.open() })
         Spacer(Modifier.width(6.dp))
-        SmallIconButton(icon = Icons.Rounded.Lock, description = "Lock touch", onClick = { DualScreenSettings.setTouchLocked(true) })
+        SmallIconButton(icon = Icons.Rounded.MoreVert, description = "More", onClick = { tools = true })
+    }
+}
+
+@Composable
+private fun ToolChip(icon: ImageVector, label: String, onClick: () -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .height(48.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(RemoteSurfaceRaised)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp),
+    ) {
+        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(6.dp))
-        SmallIconButton(icon = Icons.Default.Power, description = "Turn this screen dark", onClick = onBlank)
-        Spacer(Modifier.width(6.dp))
-        SmallIconButton(icon = Icons.Rounded.VisibilityOff, description = "Hide remote", onClick = onHide)
+        Text(label, color = Color.White, fontSize = 14.sp, maxLines = 1)
     }
 }
 
