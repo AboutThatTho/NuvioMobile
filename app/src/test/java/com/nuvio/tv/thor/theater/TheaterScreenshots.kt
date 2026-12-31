@@ -1,15 +1,18 @@
 package com.nuvio.tv.thor.theater
 
 import android.app.Application
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
-
+import com.nuvio.tv.core.party.PartyChatMessage
+import com.nuvio.tv.thor.theater.TheaterScene.drawAvatar
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -19,9 +22,9 @@ import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Pictures of the watch-party theater as the Thor's bottom screen shows it (about 1080 × 1240), under different film
- * light: from behind and from the screen, a warm scene and a cold one, paused with the house lights up, a reaction and
- * an arrival. Written to app/build/thor-screens/ with -Droborazzi.test.record=true (.github/workflows/launcher-ayn-screens.yml).
+ * The watch-party theater as the Thor's bottom screen shows it (1080 x 1240 at the size of the screen), the same
+ * moments as the v2 design's pages 01-08, to compare side by side. Written to app/build/thor-screens/ with
+ * -Droborazzi.test.record=true (.github/workflows/launcher-ayn-screens.yml).
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -32,34 +35,63 @@ class TheaterScreenshots {
     private val out = "build/thor-screens"
     private val now = 100_000L
 
-    private fun guests(reaction: Boolean = false, arrival: Boolean = false, all: Boolean = true) = listOf(
-        Guest("1", "Ron", TheaterLook(2, 1, 0, 5, 0), 2, me = true, reaction = if (reaction) "🔥" else null, reactedAt = if (reaction) now - 600 else 0L),
-        Guest("2", "Maya", TheaterLook(1, 2, 4, 7, 1), 1, me = false, host = true, bubble = if (reaction) "no way he just did that" else null, bubbleAt = if (reaction) now - 1_000 else 0L),
-        Guest("3", "Dre", TheaterLook(4, 5, 0, 0, 2), 3, me = false, status = GuestStatus.Waiting, reaction = if (reaction) "😂" else null, reactedAt = if (reaction) now - 900 else 0L),
-        Guest("4", "Kenji", TheaterLook(0, 4, 1, 3, 3), 0, me = false, arrivedAt = if (arrival) now - 260 else 0L, reaction = if (reaction) "😍" else null, reactedAt = if (reaction) now - 700 else 0L),
-        Guest("5", "Sam", TheaterLook(3, 3, 3, 9, 0), 4, me = false, reaction = if (reaction) "👏" else null, reactedAt = if (reaction) now - 500 else 0L, throwAt = if (reaction) now - 200 else 0L),
-        Guest("6", "Lena", TheaterLook(2, 0, 2, 1, 1), 7, me = false, status = GuestStatus.Away),
-    ).let { if (all) it else it.take(3) }
+    private val ron = TheaterLook(3, 3, 2, 3, 2)
+    private val maya = TheaterLook(6, 2, 3, 2, 0)
+    private val dre = TheaterLook(7, 4, 0, 4, 2)
+    private val sam = TheaterLook(4, 0, 4, 0, 2)
+    private val kenji = TheaterLook(1, 1, 1, 1, 4)
 
-    private val sunset = TheaterLight(Color(0xFFE8741C).toArgb(), Color(0xFF7A2FB8).toArgb(), Color(0xFFC0582C).toArgb(), 0.62f, 0f)
-    private val ocean = TheaterLight(Color(0xFF1E6FD9).toArgb(), Color(0xFF1FB5A8).toArgb(), Color(0xFF2A7EC0).toArgb(), 0.4f, 0f)
-    private val flash = TheaterLight(Color(0xFFFFE9B0).toArgb(), Color(0xFFFFB347).toArgb(), Color(0xFFFFD27A).toArgb(), 0.95f, 0.9f)
+    private fun party(
+        laugh: Boolean = false, fire: Boolean = false, popcorn: Boolean = false, bubble: Boolean = false, statuses: Boolean = false,
+    ) = listOf(
+        Guest("1", "Ron", ron, 2, me = true, reaction = if (laugh) "😂" else null, reactedAt = if (laugh) now - 300 else 0L),
+        Guest("2", "Maya", maya, 1, me = false, throwAt = if (popcorn) now - 200 else 0L, status = if (statuses) GuestStatus.Away else GuestStatus.Watching),
+        Guest("3", "Dre", dre, 3, me = false, host = true, reaction = if (fire) "🔥" else null, reactedAt = if (fire) now - 400 else 0L),
+        Guest("4", "Sam", sam, 6, me = false, bubble = if (bubble) "NO WAY" else null, bubbleAt = if (bubble) now - 1_000 else 0L),
+        Guest("5", "Kenji", kenji, 8, me = false, status = if (statuses) GuestStatus.Waiting else GuestStatus.Watching),
+    )
 
-    private fun shoot(name: String, light: TheaterLight?, playing: Boolean = true, reaction: Boolean = false, arrival: Boolean = false, all: Boolean = true, front: Boolean = false) {
-        compose.setContent {
-            TheaterView(
-                guests(reaction, arrival, all), playing, front, lighting = true, Modifier.fillMaxSize().background(Color.Black), still = light to now,
-                throws = if (reaction) listOf(Throw(4, 2, now - 380)) else emptyList(),
-            )
-        }
-        compose.mainClock.advanceTimeBy(5_000)
+    private val sunset = FilmLight(Color(0xFFFFB458), Color(0xFFC83E56), 1f)
+    private val ocean = FilmLight(Color(0xFF74E6FF), Color(0xFF344EC7), 1f)
+
+    private fun shoot(name: String, content: @androidx.compose.runtime.Composable () -> Unit) {
+        compose.setContent(content)
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(500)
         compose.onRoot().captureRoboImage("$out/$name.png")
     }
 
-    @Test fun sunset() = shoot("theater-sunset", sunset)
-    @Test fun ocean() = shoot("theater-ocean-three", ocean, all = false)
-    @Test fun flashReaction() = shoot("theater-flash-reaction", flash, reaction = true)
-    @Test fun arrival() = shoot("theater-arrival", sunset, arrival = true)
-    @Test fun paused() = shoot("theater-paused", sunset, playing = false)
-    @Test fun lookPreview() = shoot("theater-look-preview", sunset, playing = false, all = false, front = true)
+    @Test fun sunset() = shoot("v2-01-sunset") { TheaterStill(party(), sunset, now) }
+    @Test fun ocean() = shoot("v2-02-ocean") { TheaterStill(party(), ocean, now) }
+    @Test fun reactions() = shoot("v2-03-reactions") {
+        TheaterStill(party(laugh = true, fire = true, popcorn = true, bubble = true), sunset, now, throws = listOf(Throw(1, 3, now - 390)))
+    }
+    @Test fun paused() = shoot("v2-04-paused") { TheaterStill(party(statuses = true), sunset, now, banner = "Dre paused" to true, paused = true) }
+    @Test fun cinema() = shoot("v2-05-cinema") { TheaterStill(party(), sunset, now, framing = Framing.Cinema) }
+    @Test fun chat() = shoot("v2-06-chat") {
+        val lines = listOf("Maya" to "That little boat…", "Dre" to "Wait for it", "Sam" to "NO WAY", "Ron" to "Rewind that!")
+        TheaterStill(party(), sunset, now, chat = lines.mapIndexed { i, (who, body) ->
+            PartyChatMessage("m$i", i.toLong(), who, who, body, now, mine = who == "Ron")
+        })
+    }
+    @Test fun myLook() = shoot("v2-07-my-look") { LookEditor(ron) {} }
+    @Test fun avatars() = shoot("v2-08-avatars") {
+        val all = listOf(sam, kenji, maya, ron, dre, TheaterLook(0, 5, 5, 5, 0), TheaterLook(5, 6, 7, 6, 4), TheaterLook(2, 7, 6, 7, 2))
+        Canvas(Modifier.fillMaxSize().background(Color(0xFF050607))) {
+            val s = size.width / 1080f
+            withTransform({ scale(s, s, Offset.Zero) }) {
+                all.forEachIndexed { i, look ->
+                    val cx = 36f + (i % 2) * 512f; val cy = 153f + (i / 2) * 268f
+                    drawRoundRect(Color(0xFF15181B), Offset(cx, cy), androidx.compose.ui.geometry.Size(496f, 251f), androidx.compose.ui.geometry.CornerRadius(40f))
+                    withTransform({ translate(cx + 131f, cy + 135f); scale(0.78f, 0.78f, Offset.Zero) }) { drawAvatar(look, front = true, light = null) }
+                    withTransform({ translate(cx + 365f, cy + 135f); scale(0.78f, 0.78f, Offset.Zero) }) { drawAvatar(look, front = false, light = sunset) }
+                }
+            }
+        }
+    }
+    @Test fun fullHouse() = shoot("v2-09-full-house") {
+        val looks = listOf(ron, maya, dre, sam, kenji, TheaterLook(0, 5, 5, 5, 0), TheaterLook(5, 6, 7, 6, 4), TheaterLook(2, 7, 6, 7, 2), TheaterLook(3, 8, 0, 8, 1), TheaterLook(1, 2, 4, 9, 3), TheaterLook(6, 0, 2, 2, 0))
+        TheaterStill(looks.mapIndexed { i, l -> Guest("$i", if (i == 0) "Ron" else "Guest$i", l, TheaterScene.seatFor(i), me = i == 0) }, ocean, now)
+    }
+    @Test fun dark() = shoot("v2-10-dark-scene") { TheaterStill(party().take(2), FilmLight(Color(0xFFFFB458), Color(0xFFC83E56), 0f), now) }
 }

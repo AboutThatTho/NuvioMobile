@@ -7,27 +7,34 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.sp
 import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
-/** Someone in a seat. [arrivedAt] / [reaction]: uptime ms, for the pop-in and the emoji over their head. */
+/** Someone in a seat. Times are uptime ms. */
 data class Guest(
     val id: String,
     val name: String,
     val look: TheaterLook,
+    /** 0-14: row * 5 + column; row 0 is the nearest, columns left to right. */
     val seat: Int,
     val me: Boolean,
     val arrivedAt: Long = 0L,
@@ -36,10 +43,10 @@ data class Guest(
     /** The party's host (a crown on the name). */
     val host: Boolean = false,
     val status: GuestStatus = GuestStatus.Watching,
-    /** Their last chat message, shown over their head for a few seconds from [bubbleAt]. */
+    /** Their last chat message, over their head for five seconds from [bubbleAt]. */
     val bubble: String? = null,
     val bubbleAt: Long = 0L,
-    /** They threw popcorn at this moment (their arm swings). */
+    /** They threw popcorn at this moment (an arm swings). */
     val throwAt: Long = 0L,
 )
 
@@ -50,496 +57,533 @@ enum class GuestStatus { Watching, Waiting, Away }
 data class Throw(val from: Int, val to: Int, val at: Long)
 
 /**
- * The light in the room at one moment. [left] / [right] / [average]: the picture's colours (from Ambilight),
- * [brightness] / [pulse] 0..1, [house] 0..1 how far the house lights are up (paused), [filmOn] the film lights the room.
+ * The film's light as the room takes it: [a] the light falling on heads (the bottom of the picture), [b] the walls'
+ * colour (the picture's sides), [k] 0..1 how strong (the square root of the picture's brightness, eased to nothing in
+ * dark scenes, x 0.45 with the lights down).
  */
-data class RoomLight(val left: Color, val right: Color, val average: Color, val brightness: Float, val pulse: Float, val house: Float, val filmOn: Boolean)
+data class FilmLight(val a: Color, val b: Color, val k: Float) {
+    companion object {
+        /** No picture yet: a warm room, as in the design's sunset. */
+        val DEFAULT = FilmLight(Color(0xFFFFB458), Color(0xFFC83E56), 0.8f)
+    }
+}
+
+/** Seen with the controls below (the room 1080 x 900) or as cinema view (the whole 1080 x 1240). */
+enum class Framing(val height: Float) { Theater(900f), Cinema(1240f) }
 
 /**
- * The watch-party theater on the Thor's bottom screen, seen from behind the audience: rows of seats rising toward the
- * top screen, which is the cinema's screen, the party in the row along the bottom with the backs of their heads to you,
- * everyone looking up at it. The film's light comes down from the top edge into the dark room (its left edge's colour on
- * the left, its right edge's on the right), strongest on the rows nearest the screen. It lights the tops of heads,
- * shoulders and seat tops, throws their shadows down onto the seat backs, shows in the haze, flashes with the picture,
- * and gives way to the warm house lights when the film is paused. (Seen from the front only in the My look preview.)
+ * The watch-party theater (Nuvio Thor v2 design, pages 01-05, 14 and 15), drawn in the design's own 1080-wide pixels:
+ * a dark room below the top screen, which is the only movie screen (nothing here pretends to be one). The film's light
+ * pours down from the hinge: a glow overhead, a projector beam with dust in it, curtains and aisle lights down both
+ * walls, three rows of seats with cup holders on the seams. The party sits in them seen from behind, the light catching
+ * the crowns of their heads and their shoulders and fading to nothing at the neck.
  */
 object TheaterScene {
-    /** Three rows of five: 0-4 along the bottom (the party's row), 5-9 and 10-14 rising toward the screen. */
     const val SEATS = 15
-    private val WARM = Color(1f, 0.88f, 0.72f)
-    private val SEAT = Color(0xFF7A1F2B)
-    private val WALL = Color(0xFF0E0C12)
-    private val ROW_BASE = floatArrayOf(0.985f, 0.745f, 0.56f)
-    private val ROW_SCALE = floatArrayOf(1f, 0.76f, 0.57f)
-    private val ROW_FROM = floatArrayOf(0.12f, 0.2f, 0.27f)
-    /** Rows nearer the screen catch more of its light. */
-    private val ROW_LIGHT = floatArrayOf(1f, 1.15f, 1.3f)
+    const val W = 1080f
 
-    /** Where seat [index] is: centre x, the floor line under it, its size (1 = nearest) and its row. */
-    data class Spot(val x: Float, val base: Float, val scale: Float, val unit: Float, val row: Int = 0)
+    /** Seats filled as people come: near centre first, then near flanks, middle flanks, middle centre, middle ends; then (9+) everything. */
+    private val FILL = listOf(2, 1, 3, 6, 8, 7, 5, 9, 0, 4, 12, 11, 13, 10, 14)
+    fun seatFor(order: Int): Int = FILL.getOrElse(order) { order }
 
-    fun spot(index: Int, width: Float, height: Float, front: Boolean): Spot {
+    /** Where a seat's person sits: head origin, size, row and column (design units). */
+    data class Spot(val x: Float, val y: Float, val k: Float, val row: Int, val col: Int) {
+        /** The seat drawn in front, in the person's own units. */
+        val seatDy: Float get() = if (row == 0) -30f else 0f
+        /** Middle and far tags a little bigger, and never under 30 px of text on screen. */
+        val tagScale: Float get() = max(if (row == 0) 1f else 1.12f, 30f / (34f * k))
+    }
+
+    fun full(count: Int) = count > 8
+
+    fun spot(index: Int, framing: Framing, count: Int): Spot {
         val row = (index / 5).coerceIn(0, 2)
-        var col = index % 5
-        if (front) col = 4 - col // facing them, their left is our right
-        val from = ROW_FROM[row]
-        val x = width * (from + (1f - 2 * from) * col / 4f)
-        val base = height * if (front) 0.96f else ROW_BASE[row]
-        val scale = ROW_SCALE[row]
-        val unit = min(width * 0.058f, height * 0.052f) * scale
-        return Spot(x, base, scale, unit, row)
+        val col = index % 5
+        val ys: FloatArray; val ks: FloatArray; val pitch: FloatArray
+        if (full(count)) {
+            if (framing == Framing.Theater) {
+                ys = floatArrayOf(706f, 423f, 170f); ks = floatArrayOf(0.84f, 0.70f, 0.56f); pitch = floatArrayOf(200f, 166.7f, 133.3f)
+            } else {
+                ys = floatArrayOf(960f, 600f, 262f); ks = floatArrayOf(1.0f, 0.84f, 0.67f); pitch = floatArrayOf(238f, 199f, 159f)
+            }
+        } else if (framing == Framing.Theater) {
+            ys = floatArrayOf(648f, 338f, 30f); ks = floatArrayOf(1.34f, 1f, 0.72f); pitch = floatArrayOf(316.24f, 236f, 169.92f)
+        } else {
+            ys = floatArrayOf(862f, 430f, 100f); ks = floatArrayOf(1.46f, 1.10f, 0.78f); pitch = floatArrayOf(345f, 260f, 184f)
+        }
+        return Spot(W / 2 + (col - 2) * pitch[row], ys[row], ks[row], row, col)
     }
 
-    /** The seat under a tap, if any (nearest rows first). */
-    fun seatAt(point: Offset, width: Float, height: Float, front: Boolean): Int? =
-        (0 until SEATS).firstOrNull { i ->
-            val s = spot(i, width, height, front)
-            Rect(s.x - 1.6f * s.unit, s.base - 5.4f * s.unit, s.x + 1.6f * s.unit, s.base).contains(point)
-        }
+    /** One to three people: the audience comes 12% closer. */
+    fun zoom(count: Int) = if (count in 1..3) 1.12f else 1f
 
-    fun DrawScope.drawTheater(
-        guests: List<Guest>, light: RoomLight, front: Boolean, now: Long, text: TextMeasurer,
+    /** The person under a tap ([point] in design units). */
+    fun guestAt(point: Offset, framing: Framing, guests: List<Guest>): Guest? {
+        val z = zoom(guests.size)
+        val pivot = Offset(W / 2, framing.height)
+        val p = pivot + (point - pivot) / z
+        return guests.sortedBy { it.seat / 5 }.firstOrNull { g ->
+            val s = spot(g.seat, framing, guests.size)
+            Rect(s.x - 100f * s.k, s.y - 165f * s.k, s.x + 100f * s.k, s.y + 150f * s.k).contains(p)
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------------ shapes
+
+    private fun path(d: String): Path = PathParser().parsePathString(d).toPath()
+    private val SHIRT = path("M-93 145Q-94 77 -52 71L-19 61H19L52 71Q94 77 93 145Z")
+    private val SEAT = path("M-110 215L-107 146Q-105 116 -79 113Q0 100 79 113Q105 116 107 146L110 215Z")
+    private val PIPING = path("M-97 175L-96 145Q-93 125 -72 124Q0 114 72 124Q93 125 96 145L97 175")
+    private val BUN = path("M-66 16Q-82 -72 0 -70Q84 -73 66 16L49 -21Q2 -13 -39 -38Z")
+    private val SPIKY = path("M-67 11Q-83 -47 -43 -59L-57 -74L-9 -66Q28 -91 66 -71L51 -58Q84 -47 66 10L43 -34L35 -20L21 -33Q-5 -9 -48 -14L-40 -29Z")
+    private val SHORT = path("M-66 9Q-77 -67 -38 -66Q-20 -87 17 -72Q45 -81 59 -55Q77 -41 65 9L49 -25Q12 -42 -36 -28L-48 -34Z")
+    private val BEARD = path("M-61 24Q-51 47 -25 44Q0 35 25 44Q51 47 61 24Q53 70 0 70Q-53 70 -61 24")
+    private val PONY = path("M-65 15Q-81 -81 7 -71Q80 -66 66 17L38 -36Q5 -6 -48 -12Z")
+    private val BEANIE = path("M-68 9Q-88 -72 4 -77Q83 -76 67 16L49 -19H-50Z")
+    private val KNOT = path("M-68 14Q-75 -77 0 -66Q81 -65 66 15Q46 -30 0 -43Q-33 -17 -54 -23Z")
+    private val ARM = path("M65 95Q103 70 105 -8")
+    private val SLEEVE = path("M61 99L94 59")
+    private val THUMB = path("M99 -6l-12 -13")
+    private val HEART = path("M15 2C-18 -24 13 -29 15 -17C23 -32 49 -18 15 2")
+    private val CROWN = path("M-57 -145l10 8 6 -11 6 11 10 -8 -4 23h-24Z")
+    private val SMILE = path("M-11 34Q0 43 11 34")
+    private val BROW_L = path("M-35 -8q9 -5 18 -1")
+    private val BROW_R = path("M17 -8q9 -5 18 -1")
+    private val HAPPY_L = path("M-34 12q8 -11 16 0")
+    private val HAPPY_R = path("M18 12q8 -11 16 0")
+    private val SHINE = listOf(path("M-41 -45q9 -10 24 -11"), path("M-14 -45q9 -10 24 -11"), path("M13 -45q9 -10 24 -11"))
+    private val CURTAIN = (0 until 7).map { i -> path("M${26 * i} 0h26l-150 550h-55Z") to path("M${26 * i + 22} 0l-152 550") }
+    private val BEAM = path("M150 0H930L1200 770H-120Z")
+    /** The design's curls: circles round the crown of the head, every 22.5 degrees. */
+    private val RING = (0..8).map { i -> val t = PI * i / 8; Offset((-58 * cos(t)).toFloat(), (-44 * sin(t)).toFloat()) }
+    private val DUST = run {
+        val r = java.util.Random(42)
+        List(66) { Offset(130f + r.nextFloat() * 840f, r.nextFloat() * 280f) }
+    }
+
+    private val SKIN_INNER = Color(0xFF773129)
+    private val INK = Color(0xFF050607)
+    private val PAPER = Color(0xFFF6F8FB)
+    private val GOLD = Color(0xFFFFC94A)
+    private val MOUTH = Color(0xFF501E28)
+    private val BLUSH = Color(0xFFE74346)
+
+    private fun vertical(top: Float, bottom: Float, vararg stops: Pair<Float, Color>) =
+        Brush.verticalGradient(colorStops = stops, startY = top, endY = bottom)
+
+    /** The film's light on a shape: [FilmLight.a] at the top, gone by halfway (the design's "light"), x [strength]. */
+    private fun lightOn(top: Float, bottom: Float, l: FilmLight, strength: Float) = vertical(
+        top, bottom,
+        0f to l.a.copy(alpha = (0.77f * l.k * strength).coerceIn(0f, 1f)),
+        0.5f to l.a.copy(alpha = (0.06f * l.k * strength).coerceIn(0f, 1f)),
+        1f to l.b.copy(alpha = 0f),
+    )
+
+    private fun cloth(top: Float, bottom: Float) = vertical(top, bottom, 0f to Color.White.copy(alpha = 0.18f), 0.5f to Color.White.copy(alpha = 0f), 1f to Color(0xFF090819).copy(alpha = 0.6f))
+
+    private fun DrawScope.ellipse(cx: Float, cy: Float, rx: Float, ry: Float, color: Color, alpha: Float = 1f) =
+        drawOval(color, Offset(cx - rx, cy - ry), Size(2 * rx, 2 * ry), alpha = alpha.coerceIn(0f, 1f))
+
+    private fun DrawScope.ellipse(cx: Float, cy: Float, rx: Float, ry: Float, brush: Brush, alpha: Float = 1f) =
+        drawOval(brush, Offset(cx - rx, cy - ry), Size(2 * rx, 2 * ry), alpha = alpha.coerceIn(0f, 1f))
+
+    private fun DrawScope.round(x: Float, y: Float, w: Float, h: Float, r: Float, color: Color, alpha: Float = 1f) =
+        drawRoundRect(color, Offset(x, y), Size(w, h), CornerRadius(r), alpha = alpha.coerceIn(0f, 1f))
+
+    private fun DrawScope.round(x: Float, y: Float, w: Float, h: Float, r: Float, brush: Brush, alpha: Float = 1f) =
+        drawRoundRect(brush, Offset(x, y), Size(w, h), CornerRadius(r), alpha = alpha.coerceIn(0f, 1f))
+
+    private fun DrawScope.line(p: Path, color: Color, width: Float, alpha: Float = 1f) =
+        drawPath(p, color, alpha = alpha.coerceIn(0f, 1f), style = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round))
+
+    /** An elliptical radial glow (SVG's radialGradient on an ellipse). */
+    private fun DrawScope.glow(cx: Float, cy: Float, rx: Float, ry: Float, alpha: Float, vararg stops: Pair<Float, Color>) {
+        if (alpha <= 0.003f) return
+        withTransform({ translate(cx, cy); scale(1f, ry / rx, Offset.Zero) }) {
+            drawCircle(Brush.radialGradient(colorStops = stops, center = Offset.Zero, radius = rx), rx, Offset.Zero, alpha = alpha.coerceIn(0f, 1f))
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------------ the room
+
+    /**
+     * Everything: the room, the rows far to near (each person before their own seat back), then popcorn and floating
+     * reactions, then name tags and speech bubbles. In design units: the caller scales to the screen.
+     */
+    fun DrawScope.drawRoom(
+        framing: Framing, guests: List<Guest>, light: FilmLight, now: Long, text: TextMeasurer,
         throws: List<Throw> = emptyList(),
-        /** The bottom of the picture on the top screen, mirrored: it spills down into the room as the projector's light. */
-        picture: androidx.compose.ui.graphics.ImageBitmap? = null,
+        /** Popcorn in hand: friends are outlined to be picked. */
+        picking: Boolean = false,
     ) {
-        val w = size.width
-        val h = size.height
-        val film = if (light.filmOn) (0.25f + 1.25f * light.brightness) * (1f - 0.6f * light.house) + light.pulse * 0.6f else 0f
-        val ambient = if (light.filmOn) 0.1f + 0.7f * light.house else 0.75f
-        fun lit(base: Color, filmColor: Color = light.average, amount: Float = film, extra: Float = 0f): Color {
-            val a = ambient + extra
-            return Color(
-                (base.red * (a * WARM.red + filmColor.red * amount)).coerceIn(0f, 1f),
-                (base.green * (a * WARM.green + filmColor.green * amount)).coerceIn(0f, 1f),
-                (base.blue * (a * WARM.blue + filmColor.blue * amount)).coerceIn(0f, 1f),
-            )
-        }
-        if (front) {
-            drawRect(lit(Color(0xFF221C26), amount = film * 0.6f, extra = 0.1f))
-            for (i in 0 until 5) drawFrontSeat(spot(i, w, h, true), guests.firstOrNull { it.seat == i }, light, film, ::lit, now, text)
-            return
-        }
-
-        // ---- The dark room, and the screen's light pouring down from the top edge.
-        val room = lit(WALL, amount = film * 0.35f, extra = 0.05f)
-        drawRect(room)
-        val beam = (0.18f + 0.55f * min(film, 1.6f) / 1.6f).coerceIn(0f, 0.75f) * (1f - 0.7f * light.house)
-        if (picture != null && light.filmOn) {
-            // The film itself, soft and fading as it falls into the room.
-            val spill = (h * 0.55f).toInt().coerceAtLeast(1)
-            drawImage(
-                picture,
-                srcOffset = androidx.compose.ui.unit.IntOffset.Zero,
-                srcSize = androidx.compose.ui.unit.IntSize(picture.width, picture.height),
-                dstOffset = androidx.compose.ui.unit.IntOffset.Zero,
-                dstSize = androidx.compose.ui.unit.IntSize(w.toInt(), spill),
-                alpha = (0.5f * (1f - 0.8f * light.house)).coerceIn(0f, 1f),
-                filterQuality = androidx.compose.ui.graphics.FilterQuality.High,
-            )
-            drawRect(Brush.verticalGradient(listOf(Color.Transparent, room.copy(alpha = 0.6f), room), 0f, spill.toFloat()), Offset.Zero, Size(w, spill.toFloat()))
-        }
-        if (light.filmOn) {
-            drawRect(Brush.verticalGradient(listOf(light.average.copy(alpha = beam), light.average.copy(alpha = beam * 0.35f), Color.Transparent), 0f, h * 0.75f), Offset.Zero, Size(w, h * 0.75f))
-            drawRect(Brush.radialGradient(listOf(light.left.vivid().copy(alpha = beam * 0.8f), Color.Transparent), Offset(w * 0.15f, -h * 0.05f), w * 0.75f))
-            drawRect(Brush.radialGradient(listOf(light.right.vivid().copy(alpha = beam * 0.8f), Color.Transparent), Offset(w * 0.85f, -h * 0.05f), w * 0.75f))
-            // The screen's lower edge glowing just above the frame.
-            drawRect(Brush.horizontalGradient(listOf(light.left, light.average, light.right).map { it.vivid().copy(alpha = (0.35f + 0.6f * beam).coerceAtMost(1f)) }), Offset.Zero, Size(w, h * 0.012f))
-            // Haze drifting in the light.
-            for (k in 0 until 26) {
-                val seed = k * 7919
-                val x = ((seed % 1000) / 1000f * w + now * (0.004f + (k % 5) * 0.002f)) % w
-                val y = ((seed / 1000 % 1000) / 1000f * h * 0.6f + sin(now / 2400.0 + k).toFloat() * 14f).coerceAtLeast(0f)
-                val mote = lerp(light.left, light.right, x / w).vivid()
-                drawCircle(mote.copy(alpha = beam * 0.35f * (1f - y / (h * 0.65f)).coerceIn(0f, 1f)), 1.6f + (k % 3), Offset(x, y))
+        val h = framing.height
+        val l = light
+        val kw = 0.22f + 0.78f * l.k
+        // The walls: the picture's sides at the top, falling into the dark.
+        drawRect(INK, Offset.Zero, Size(W, h))
+        drawRect(vertical(0f, h, 0f to l.b.copy(alpha = 0.53f * kw), 0.5f to Color(0xFF211729), 1f to Color(0xFF080811)), Offset.Zero, Size(W, h))
+        // The overhead glow from the screen above.
+        glow(540f, -100f, 960f, h * 0.95f, 0.92f * l.k, 0f to l.a, 0.5f to l.b.copy(alpha = 0.42f), 1f to l.b.copy(alpha = 0f))
+        glow(540f, -100f, 710f, 260f, l.k, 0f to l.a.copy(alpha = 0.9f), 1f to l.a.copy(alpha = 0f))
+        // Curtains and aisle lights down both walls.
+        for (side in 0..1) {
+            withTransform({ if (side == 1) { translate(W, 0f); scale(-1f, 1f, Offset.Zero) } }) {
+                val drape = vertical(0f, 550f, 0f to l.b.copy(alpha = 0.35f * kw), 1f to Color(0xFF080610).copy(alpha = 0.8f))
+                CURTAIN.forEach { (strip, fold) ->
+                    drawPath(strip, drape)
+                    line(fold, Color(0x55050607), 6f)
+                }
+                val aisle = 0.08f + 0.92f * l.k
+                for (i in 0 until 10) {
+                    val x = 133f - 15f * i; val y = 56f + 49f * i
+                    glow(x, y, 65f, 34f, aisle, 0f to l.a, 0.5f to l.b.copy(alpha = 0.42f), 1f to l.b.copy(alpha = 0f))
+                    round(x - 18f, y - 3f, 36f, 6f, 3f, lerp(Color(0xFFFFB458), l.a, 0.6f), alpha = 0.3f + 0.7f * aisle)
+                }
             }
-            val flashAlpha = (light.pulse * 0.25f).coerceIn(0f, 0.25f)
-            if (flashAlpha > 0f) drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = flashAlpha), Color.White.copy(alpha = flashAlpha * 0.4f), Color.Transparent), 0f, h * 0.9f), Offset.Zero, Size(w, h * 0.9f))
         }
-        // Wall lights at the sides: warm and bright with the house lights up, a faint glow while the film plays.
-        val sconce = 0.15f + 0.85f * light.house
-        for (x in listOf(w * 0.03f, w * 0.97f)) for (y in listOf(h * 0.2f, h * 0.42f)) {
-            drawCircle(Brush.radialGradient(listOf(WARM.copy(alpha = 0.55f * sconce), Color.Transparent), Offset(x, y), w * 0.12f), w * 0.12f, Offset(x, y))
-            drawRoundRect(WARM.copy(alpha = 0.4f + 0.6f * sconce), Offset(x - 5f, y - 12f), Size(10f, 24f), CornerRadius(5f))
-        }
-        // Step lights along the aisles, one per row.
-        for (x in listOf(w * 0.035f, w * 0.965f)) for (row in 0 until 3) {
-            drawCircle(Color(0xFFFFB347).copy(alpha = 0.8f), 3.5f * ROW_SCALE[row] + 1f, Offset(x, h * ROW_BASE[row] - 6f))
+        // The projector's beam, and dust drifting in it.
+        drawPath(BEAM, vertical(0f, 770f, 0f to l.a.copy(alpha = (0.22f * l.k).coerceIn(0f, 1f)), 1f to l.b.copy(alpha = 0f)))
+        if (l.k > 0.02f) {
+            val drift = (now % 40_000L) / 40_000f
+            DUST.forEachIndexed { i, d ->
+                val y = (d.y + drift * 280f * (0.6f + (i % 5) * 0.1f)) % 280f
+                ellipse(d.x + 6f * sin(now / 2_400f + i), y, 1.7f, 1.7f, PAPER, alpha = 0.35f * l.k)
+            }
         }
 
+        // The audience, far row first.
+        val z = zoom(guests.size)
         val bySeat = guests.associateBy { it.seat }
-        for (row in 2 downTo 0) for (col in 0 until 5) {
-            val i = row * 5 + col
-            drawBackSeat(spot(i, w, h, false), bySeat[i], light, film * ROW_LIGHT[row], ::lit, now, text, w)
-        }
-        // Popcorn in the air: an arc from the thrower's head to the target's, then a scatter.
-        for (t in throws) {
-            val from = spot(t.from, w, h, false)
-            val to = spot(t.to, w, h, false)
-            val a = Offset(from.x, from.base - 4.6f * from.unit)
-            val b = Offset(to.x, to.base - 4.6f * to.unit)
-            val p = (now - t.at) / 750f
-            if (p < 0f || p > 1.5f) continue
-            for (k in 0 until 6) {
-                val jitter = (k - 2.5f) * 0.11f
-                val q = (p - k * 0.03f).coerceIn(0f, 1f)
-                val pos = if (p <= 1f) {
-                    val arc = (0.9f + kotlin.math.abs(b.x - a.x) / w) * 2.4f * from.unit
-                    Offset(a.x + (b.x - a.x) * q + jitter * from.unit, a.y + (b.y - a.y) * q - arc * 4f * q * (1f - q))
-                } else {
-                    // Landed: bouncing off and falling away.
-                    val f = (p - 1f) / 0.5f
-                    Offset(b.x + jitter * 3f * to.unit * f, b.y - to.unit * 0.6f * sin(f * PI).toFloat() + to.unit * 1.8f * f * f)
+        withTransform({ scale(z, z, Offset(W / 2, h)) }) {
+            for (row in 2 downTo 0) {
+                val rowEmpty = (0 until 5).none { bySeat.containsKey(row * 5 + it) }
+                for (col in 0 until 5) {
+                    val index = row * 5 + col
+                    val s = spot(index, framing, guests.size)
+                    val g = bySeat[index]
+                    withTransform({ translate(s.x, s.y); scale(s.k, s.k, Offset.Zero) }) {
+                        if (g != null) drawPerson(g, l, now, picking && !g.me)
+                        translate(0f, s.seatDy) { drawSeat(l, if (rowEmpty) 0.64f else 1f) }
+                    }
                 }
-                val alpha = if (p > 1f) (1f - (p - 1f) / 0.5f).coerceIn(0f, 1f) else 1f
-                val r = 0.13f * from.unit * (0.8f + 0.2f * (k % 3))
-                drawCircle(Color(0xFFFFF4D6).copy(alpha = alpha), r, pos)
-                drawCircle(Color(0xFFF2C14E).copy(alpha = alpha * 0.8f), r * 0.55f, Offset(pos.x + r * 0.3f, pos.y + r * 0.25f))
             }
+            // Particles, then the tags and bubbles above everything.
+            throws.forEach { drawPopcorn(it, framing, guests.size, now) }
+            guests.forEach { g -> drawFloaters(g, spot(g.seat, framing, guests.size), now, text) }
+            guests.sortedBy { -(it.seat / 5) }.forEach { g -> drawTag(g, spot(g.seat, framing, guests.size), now, text) }
+            guests.forEach { g -> drawBubble(g, spot(g.seat, framing, guests.size), now, text) }
         }
     }
 
-    // ------------------------------------------------------------------------------------------ from behind
-
-    private fun DrawScope.drawBackSeat(s: Spot, g: Guest?, light: RoomLight, film: Float, lit: (Color, Color, Float, Float) -> Color, now: Long, text: TextMeasurer, w: Float) {
-        val u = s.unit
-        // The light where this seat is: the screen's left colour on the left of the room, its right colour on the right.
-        val here = lerp(light.left, light.right, (s.x / w).coerceIn(0f, 1f))
-        val rim = if (light.filmOn) ((0.3f + 0.7f * light.brightness + light.pulse) * ROW_LIGHT[s.row]).coerceIn(0f, 1f) * (1f - light.house * 0.75f) else 0f
-        val stroke = Stroke(width = max(2f, 0.15f * u))
-        var layer = false
-        if (g != null) {
-            // Away in the menus: shown faded.
-            if (g.status == GuestStatus.Away) {
-                drawContext.canvas.saveLayer(Rect(s.x - 3f * u, s.base - 8f * u, s.x + 3f * u, s.base), androidx.compose.ui.graphics.Paint().apply { alpha = 0.42f })
-                layer = true
-            }
-            val pop = popScale(now, g.arrivedAt)
-            val bounce = bounce(now, g.reactedAt) * u
-            // Alive: breathing, and now and then a glance to the side.
-            val phase = g.seat * 1.7
-            val breath = sin(now / 1500.0 + phase).toFloat() * 0.035f * u
-            var sway = sin(now / 5300.0 + phase * 2).toFloat().let { if (kotlin.math.abs(it) > 0.75f) it * 0.13f * u else it * 0.04f * u }
-            // The emote they're doing.
-            val et = if (g.reaction != null && g.reactedAt > 0L) (now - g.reactedAt) / 2_200f else 2f
-            val emote = if (et in 0f..1f) g.reaction else null
-            val env = if (emote != null) sin((et * PI).toFloat()).coerceAtLeast(0f) else 0f
-            var lift = 0f
-            var grow = 1f
-            when (emote) {
-                "😂" -> sway += sin(et * 46f) * 0.14f * u * env
-                "😮" -> { lift = -0.32f * u * env; grow = 1f + 0.07f * env }
-                "😭" -> lift = -0.38f * u * env
-            }
-            // Looking up: the head tipped back a little, the neck showing.
-            val headC = Offset(s.x + sway, s.base - 4.25f * u * pop - bounce - breath - lift)
-            val headR = 1.02f * u * pop * grow
-            val back = 0.55f
-            val top = lit(g.look.topColor, here, film * back, -0.03f)
-            val hair = lit(g.look.hairTint, here, film * back, 0f)
-            val skin = lit(g.look.skinColor, here, film * back, 0f)
-            val shoulderY = s.base - 3.3f * u * pop - bounce - breath * 0.5f
-            drawRoundRect(skin, Offset(headC.x - 0.32f * u * pop, headC.y + 0.4f * headR), Size(0.64f * u * pop, (shoulderY - headC.y).coerceAtLeast(0f)), CornerRadius(0.2f * u))
-            drawRoundRect(top, Offset(s.x - 1.25f * u * pop, shoulderY), Size(2.5f * u * pop, 2.4f * u * pop), CornerRadius(0.95f * u))
-            // Arms, when the emote calls for them: cheering, clapping, throwing popcorn.
-            val throwT = if (g.throwAt > 0L) (now - g.throwAt) / 420f else 2f
-            val lShoulder = Offset(s.x - 0.95f * u * pop, shoulderY + 0.35f * u)
-            val rShoulder = Offset(s.x + 0.95f * u * pop, shoulderY + 0.35f * u)
-            when {
-                throwT in 0f..1f -> {
-                    val back2 = 1f - throwT
-                    arm(rShoulder, Offset(s.x + (1.2f + 0.5f * back2) * u, headC.y - (0.4f + 1.4f * throwT) * u), top, skin, u)
-                }
-                emote == "🔥" -> {
-                    val wave = sin(et * 30f) * 0.18f * u
-                    arm(lShoulder, Offset(s.x - 1.55f * u + wave, headC.y - 1.35f * u * env), top, skin, u)
-                    arm(rShoulder, Offset(s.x + 1.55f * u - wave, headC.y - 1.35f * u * env), top, skin, u)
-                }
-                emote == "👏" -> {
-                    val gap = 0.16f * u + kotlin.math.abs(sin(et * 24f)) * 0.38f * u
-                    arm(lShoulder, Offset(s.x - gap, headC.y - 1.3f * u * env), top, skin, u)
-                    arm(rShoulder, Offset(s.x + gap, headC.y - 1.3f * u * env), top, skin, u)
-                }
-            }
-            drawCircle(skin, 0.24f * headR, Offset(headC.x - 0.97f * headR, headC.y + 0.12f * headR))
-            drawCircle(skin, 0.24f * headR, Offset(headC.x + 0.97f * headR, headC.y + 0.12f * headR))
-            drawHairBack(g.look, headC, headR, hair, skin, lit(g.look.topColor, here, film * back, 0f))
-            if (rim > 0f) {
-                // The screen's light from above: a soft glow over the top of the head and shoulders, a bright rim at the edge.
-                val glowColor = here.vivid()
-                clipPath(Path().apply { addOval(Rect(headC, headR)) }) {
-                    drawRect(Brush.verticalGradient(listOf(glowColor.copy(alpha = rim * 0.75f), glowColor.copy(alpha = rim * 0.2f), Color.Transparent), headC.y - headR, headC.y + 0.4f * headR),
-                        Offset(headC.x - headR, headC.y - headR), Size(2 * headR, 1.4f * headR))
-                }
-                val shoulders = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(Rect(Offset(s.x - 1.25f * u * pop, shoulderY), Size(2.5f * u * pop, 2.4f * u * pop)), CornerRadius(0.95f * u))) }
-                clipPath(shoulders) {
-                    drawRect(Brush.verticalGradient(listOf(glowColor.copy(alpha = rim * 0.6f), Color.Transparent), shoulderY, shoulderY + 0.9f * u),
-                        Offset(s.x - 1.3f * u, shoulderY), Size(2.6f * u, 0.9f * u))
-                }
-                val box = Size(2 * headR, 2 * headR)
-                val corner = Offset(headC.x - headR, headC.y - headR)
-                drawArc(lerp(light.left, here, 0.5f).vivid().copy(alpha = rim * 0.9f), 200f, 72f, false, corner, box, style = stroke)
-                drawArc(lerp(here, light.right, 0.5f).vivid().copy(alpha = rim * 0.9f), 268f, 72f, false, corner, box, style = stroke)
-            }
-            // Hearts rising, tears falling.
-            if (emote == "😍") for (k in 0 until 3) {
-                val q = ((et * 1.6f - k * 0.22f)).coerceIn(0f, 1f)
-                if (q > 0f) heart(Offset(headC.x + (k - 1) * 0.7f * u + sin(q * 9f + k) * 0.15f * u, headC.y - headR - q * 2.2f * u), 0.32f * u, Color(0xFFFF4F8B).copy(alpha = 1f - q))
-            }
-            if (emote == "😭") for (k in 0 until 4) {
-                val q = ((et * 2.2f - k * 0.25f) % 1f).coerceIn(0f, 1f)
-                val side = if (k % 2 == 0) -1f else 1f
-                drawCircle(Color(0xFF7FC4FF).copy(alpha = (1f - q) * env), 0.1f * u, Offset(headC.x + side * 1.05f * headR, headC.y + 0.3f * headR + q * 1.2f * u))
-            }
-        }
-        // The seat back, between us and them, its top edge catching the screen's light; their shadow falls on it.
-        val seatTop = s.base - 2.35f * u
-        drawRoundRect(lit(SEAT, here, film * 0.45f, 0f), Offset(s.x - 1.5f * u, seatTop), Size(3f * u, 2.35f * u + 4f), CornerRadius(0.55f * u))
-        if (g != null && light.filmOn) {
-            val shade = (0.12f + 0.3f * rim).coerceAtMost(0.4f)
-            val centre = Offset(s.x, seatTop + 0.2f * u)
-            drawOval(Brush.radialGradient(listOf(Color.Black.copy(alpha = shade), Color.Black.copy(alpha = shade * 0.4f), Color.Transparent), centre, 1.1f * u),
-                Offset(s.x - 1.1f * u, seatTop - 0.15f * u), Size(2.2f * u, 0.9f * u))
-        }
-        drawRoundRect(lit(SEAT, here, film * 1.25f, 0.06f), Offset(s.x - 1.5f * u, seatTop), Size(3f * u, 0.2f * u), CornerRadius(0.4f * u))
-        if (rim > 0f) drawRoundRect(here.vivid().copy(alpha = rim * 0.45f), Offset(s.x - 1.4f * u, seatTop), Size(2.8f * u, 0.07f * u), CornerRadius(0.1f * u))
-        // Arm rests between seats.
-        drawRoundRect(lit(Color(0xFF2A2026), here, film * 0.5f, 0f), Offset(s.x + 1.47f * u, s.base - 1.25f * u), Size(0.22f * u, 1.25f * u), CornerRadius(0.08f * u))
-        if (g != null) {
-            val tagBottom = Offset(s.x, s.base - 5.6f * u - bounce(now, g.reactedAt) * u)
-            val tagTop = nameTag(g, tagBottom, s.scale, text)
-            if (g.status == GuestStatus.Waiting) spinner(Offset(tagBottom.x, tagTop - 0.45f * u), 0.28f * u, now)
-            reaction(g, Offset(s.x, s.base - 6.4f * u), u, now, text)
-            bubble(g, Offset(s.x, tagTop - (if (g.status == GuestStatus.Waiting) 0.9f else 0.2f) * u), now, text)
-        }
-        if (layer) drawContext.canvas.restore()
-    }
-
-    private fun DrawScope.arm(shoulder: Offset, hand: Offset, sleeve: Color, skin: Color, u: Float) {
-        drawLine(sleeve, shoulder, hand, strokeWidth = 0.42f * u, cap = androidx.compose.ui.graphics.StrokeCap.Round)
-        drawCircle(skin, 0.24f * u, hand)
-    }
-
-    private fun DrawScope.heart(c: Offset, r: Float, color: Color) {
-        drawCircle(color, r * 0.55f, Offset(c.x - r * 0.45f, c.y))
-        drawCircle(color, r * 0.55f, Offset(c.x + r * 0.45f, c.y))
-        drawPath(Path().apply { moveTo(c.x - r, c.y + r * 0.12f); lineTo(c.x, c.y + r * 1.1f); lineTo(c.x + r, c.y + r * 0.12f); close() }, color)
-    }
-
-    /** Waiting on their player: a turning ring. */
-    private fun DrawScope.spinner(c: Offset, r: Float, now: Long) {
-        val start = (now % 900L) / 900f * 360f
-        drawCircle(Color.Black.copy(alpha = 0.55f), r * 1.5f, c)
-        drawArc(Color(0xFFFFC94A), start, 260f, false, Offset(c.x - r, c.y - r), Size(2 * r, 2 * r), style = Stroke(r * 0.35f, cap = androidx.compose.ui.graphics.StrokeCap.Round))
-    }
-
-    /** Their last chat message, in a speech bubble over their head. */
-    private fun DrawScope.bubble(g: Guest, bottomCentre: Offset, now: Long, text: TextMeasurer) {
-        val words = g.bubble ?: return
-        val age = now - g.bubbleAt
-        if (g.bubbleAt == 0L || age !in 0L..5_000L) return
-        val alpha = when {
-            age < 200L -> age / 200f
-            age > 4_400L -> (5_000L - age) / 600f
-            else -> 1f
-        }.coerceIn(0f, 1f)
-        val layout = text.measure(
-            words, TextStyle(color = Color(0xFF16141A), fontSize = 12.sp, fontWeight = FontWeight.Medium),
-            overflow = TextOverflow.Ellipsis, maxLines = 2, constraints = Constraints(maxWidth = (size.width * 0.36f).toInt().coerceAtLeast(1)),
+    /** A cinema seat: a padded back tinted by the room's light, piping, and cup holders on its seams. */
+    fun DrawScope.drawSeat(l: FilmLight, alpha: Float = 1f) {
+        // The design's stops: #A13D46 → #140E17 at sunset, #505581 → #090A12 by the ocean: the walls' colour, muted.
+        val lit = lerp(lerp(l.b, Color(0xFF7A7484), 0.3f), Color.Black, 0.15f)
+        val top = lerp(Color(0xFF4A2630), lit, (0.35f + 0.65f * l.k).coerceIn(0f, 1f))
+        drawPath(
+            SEAT,
+            vertical(106f, 215f, 0f to top, 0.333f to lerp(top, Color(0xFF1C0F22), 0.45f), 0.667f to lerp(top, Color(0xFF120C1A), 0.72f), 1f to lerp(top, Color(0xFF0A0A12), 0.9f)),
+            alpha = alpha,
         )
-        val pad = 8f
-        val bw = layout.size.width + 2 * pad
-        val bh = layout.size.height + 2 * pad
-        val left = (bottomCentre.x - bw / 2).coerceIn(4f, size.width - bw - 4f)
-        val top = bottomCentre.y - bh - 8f
-        drawRoundRect(Color.White.copy(alpha = alpha), Offset(left, top), Size(bw, bh), CornerRadius(10f))
-        drawPath(Path().apply {
-            moveTo(bottomCentre.x - 7f, top + bh - 1f); lineTo(bottomCentre.x, top + bh + 8f); lineTo(bottomCentre.x + 7f, top + bh - 1f); close()
-        }, Color.White.copy(alpha = alpha))
-        drawText(layout, topLeft = Offset(left + pad, top + pad), alpha = alpha)
+        drawPath(SEAT, lightOn(106f, 215f, l, 1f), alpha = 0.4f * alpha)
+        line(PIPING, Color(0xFF160D21), 3f, alpha)
+        for (side in listOf(-1f, 1f)) {
+            val cx = 111f * side
+            round(cx - 16f, 154f, 32f, 70f, 13f, Color(0xFF171320), alpha)
+            ellipse(cx, 159f, 16f, 10f, Color(0xFF494050), alpha)
+            ellipse(cx, 159f, 12f, 7f, INK, alpha)
+        }
     }
 
-    private fun DrawScope.drawHairBack(look: TheaterLook, c: Offset, r: Float, hair: Color, skin: Color, beanie: Color) {
-        val style = look.hair.mod(6)
-        drawCircle(hair, r, c)
-        if (style != 2) {
-            clipPath(Path().apply { addOval(Rect(c, r)) }) {
-                drawRoundRect(skin, Offset(c.x - 0.34f * r, c.y + 0.62f * r), Size(0.68f * r, 0.5f * r), CornerRadius(0.2f * r))
+    // ------------------------------------------------------------------------------------------------ people
+
+    private fun DrawScope.drawPerson(g: Guest, l: FilmLight, now: Long, outlined: Boolean) {
+        val alpha = if (g.status == GuestStatus.Away) 0.38f else 1f
+        val a = Motion.of(g, now)
+        withTransform({
+            translate(a.dx, a.dy)
+            scale(a.scale, a.scale, Offset(0f, 145f))
+        }) {
+            if (outlined) drawOval(GOLD, Offset(-88f, -100f), Size(176f, 186f), alpha = 0.6f, style = Stroke(6f))
+            drawAvatar(g.look, front = false, light = l, alpha = alpha, arms = a.arms, armSpread = a.spread, throwSide = a.throwSide)
+        }
+    }
+
+    /** What a reaction does to someone's body right now. */
+    private class Motion(
+        val dx: Float = 0f, val dy: Float = 0f, val scale: Float = 1f,
+        /** 0 down (hidden behind the seat), 1 straight up. */
+        val arms: Float = 0f, val spread: Float = 0f,
+        /** Popcorn: the throwing arm (1 right, -1 left), 0 none. */
+        val throwSide: Int = 0,
+    ) {
+        companion object {
+            fun of(g: Guest, now: Long): Motion {
+                var arrive = 1f
+                if (g.arrivedAt > 0L) arrive = ((now - g.arrivedAt) / 420f).coerceIn(0f, 1f)
+                val pop = if (arrive < 1f) 0.6f + 0.4f * easeOutBack(arrive) else 1f
+                val t = (now - g.reactedAt).toFloat()
+                val throwT = (now - g.throwAt).toFloat()
+                if (g.reaction == null || g.reactedAt == 0L || t < 0f || t > 1_100f) {
+                    return if (g.throwAt > 0L && throwT in 0f..520f) Motion(scale = pop, throwSide = 1, spread = sin(PI * throwT / 520f).toFloat())
+                    else Motion(scale = pop, dy = (1f - arrive) * 30f)
+                }
+                return when (g.reaction) {
+                    // Laugh: three shakes in 600 ms.
+                    "😂" -> if (t < 600f) Motion(dx = 7f * sin(2 * PI * 3 * t / 600f).toFloat(), dy = -4f * abs(sin(2 * PI * 3 * t / 600f)).toFloat()) else Motion()
+                    // Wow: leans back, towards you, for 420 ms.
+                    "😮" -> { val e = bell(t, 420f); Motion(dy = 10f * e, scale = 1f + 0.05f * e) }
+                    // Cry: the head drops 14 px.
+                    "😭" -> Motion(dy = 14f * bell(t, 750f, hold = 0.6f))
+                    // Clap: arms half up, hands meeting twice in 620 ms.
+                    "👏" -> if (t < 620f) Motion(arms = 0.55f, spread = (0.5f + 0.5f * cos(2 * PI * 2 * t / 620f)).toFloat()) else Motion()
+                    // Fire: arms up in 210 ms, held 420, down in 240.
+                    "🔥" -> Motion(arms = when {
+                        t < 210f -> easeOut(t / 210f)
+                        t < 630f -> 1f
+                        t < 870f -> 1f - easeOut((t - 630f) / 240f)
+                        else -> 0f
+                    }, spread = 1f)
+                    else -> Motion()
+                }
+            }
+
+            private fun bell(t: Float, d: Float, hold: Float = 0.3f): Float {
+                if (t >= d) return 0f
+                val p = t / d
+                return when {
+                    p < 0.25f -> easeOut(p / 0.25f)
+                    p < 0.25f + hold -> 1f
+                    else -> 1f - easeOut(((p - 0.25f - hold) / (0.75f - hold)).coerceIn(0f, 1f))
+                }
             }
         }
+    }
+
+    /**
+     * One of the characters at its own origin (the centre of the head, 130 x 121 plus ears and hair): from behind for
+     * the theater, from the front for My look. [light] null: no film light (only the fabric's shading).
+     */
+    fun DrawScope.drawAvatar(
+        look: TheaterLook, front: Boolean, light: FilmLight?, alpha: Float = 1f,
+        arms: Float = 0f, armSpread: Float = 0f, throwSide: Int = 0,
+    ) {
+        val hair = look.hairTint
+        val skin = look.skinColor
+        val shirt = look.topColor
+        val style = look.style
+        val l = if (front) null else light
+
+        // Behind the body: long hair, ponytails, raised arms.
         when (style) {
-            1 -> for (k in -2..2) spike(Offset(c.x + k * 0.4f * r, c.y - 0.85f * r + kotlin.math.abs(k) * 0.12f * r), 0.32f * r, 0.55f * r, hair)
-            2 -> drawRoundRect(hair, Offset(c.x - 1.02f * r, c.y), Size(2.04f * r, 1.55f * r), CornerRadius(0.5f * r)) // long
-            3 -> drawCircle(hair, 0.42f * r, Offset(c.x, c.y - 1.05f * r)) // bun
-            4 -> for (k in 0 until 9) { // curly
-                val a = PI * (0.95 + k * 0.137)
-                drawCircle(hair, 0.42f * r, Offset(c.x + (0.78f * r * kotlin.math.cos(a)).toFloat(), c.y + (0.78f * r * sin(a)).toFloat()))
-            }
-            5 -> { // beanie, in their top's colour
-                drawArc(beanie, 175f, 190f, true, Offset(c.x - 1.04f * r, c.y - 1.06f * r), Size(2.08f * r, 2.08f * r))
-                drawCircle(beanie, 0.22f * r, Offset(c.x, c.y - 1.08f * r))
-            }
+            HairStyle.Curls -> ellipse(0f, 8f, 78f, 84f, hair, alpha)
+            HairStyle.Ponytail -> ellipse(50f, 39f, 36f, 78f, hair, alpha)
             else -> Unit
         }
-    }
-
-    // ------------------------------------------------------------------------------------------ from the screen
-
-    private fun DrawScope.drawFrontSeat(s: Spot, g: Guest?, light: RoomLight, film: Float, lit: (Color, Color, Float, Float) -> Color, now: Long, text: TextMeasurer) {
-        val u = s.unit
-        // The seat back behind them, with the shadow they cast on it.
-        drawRoundRect(lit(SEAT, light.average, film * 0.9f, 0f), Offset(s.x - 1.5f * u, s.base - 4.2f * u), Size(3f * u, 4.2f * u), CornerRadius(0.6f * u))
-        if (g == null) {
-            drawRoundRect(lit(SEAT, light.average, film * 0.7f, -0.03f), Offset(s.x - 1.5f * u, s.base - 1.3f * u), Size(3f * u, 1.3f * u), CornerRadius(0.4f * u))
-            return
-        }
-        val pop = popScale(now, g.arrivedAt)
-        val bounce = bounce(now, g.reactedAt) * u
-        val headC = Offset(s.x, s.base - 3.55f * u * pop - bounce)
-        val headR = u * pop
-        val shadow = ((0.2f + 0.45f * min(film, 1.2f) / 1.2f) * (1f - light.house * 0.7f)).coerceIn(0f, 0.6f)
-        drawOval(Color.Black.copy(alpha = shadow), Offset(headC.x - 0.9f * headR + 0.15f * u, headC.y - 0.7f * headR - 0.2f * u), Size(1.9f * headR, 1.9f * headR))
-
-        // Lit from the screen: their left (our right) takes the picture's left edge, their right its right edge.
-        val wash = Brush.horizontalGradient(
-            listOf(light.right.vivid().copy(alpha = (0.32f * film).coerceIn(0f, 0.55f)), Color.Transparent, light.left.vivid().copy(alpha = (0.32f * film).coerceIn(0f, 0.55f))),
-            headC.x - 1.3f * u, headC.x + 1.3f * u,
-        )
-        val bloom = Color.White.copy(alpha = (light.pulse * 0.45f).coerceIn(0f, 0.45f))
-
-        // Body.
-        val bodyTop = Offset(s.x - 1.15f * u * pop, s.base - 2.55f * u * pop - bounce)
-        val bodySize = Size(2.3f * u * pop, 2.45f * u * pop)
-        drawRoundRect(lit(g.look.topColor, light.average, film, 0f), bodyTop, bodySize, CornerRadius(0.85f * u))
-        drawRoundRect(wash, bodyTop, bodySize, CornerRadius(0.85f * u))
-        // Arm rests and the seat front, over the bottom of them.
-        drawRoundRect(lit(SEAT, light.average, film * 0.8f, -0.02f), Offset(s.x - 1.5f * u, s.base - 1.05f * u), Size(3f * u, 1.05f * u), CornerRadius(0.4f * u))
-
-        // Head.
-        val skin = lit(g.look.skinColor, light.average, film, 0.04f)
-        val hair = lit(g.look.hairTint, light.average, film, 0f)
-        drawHairFrontBack(g.look, headC, headR, hair)
-        drawCircle(skin, headR, headC)
-        val head = Path().apply { addOval(Rect(headC, headR)) }
-        clipPath(head) {
-            drawRect(wash, Offset(headC.x - headR, headC.y - headR), Size(2 * headR, 2 * headR))
-            drawRect(bloom, Offset(headC.x - headR, headC.y - headR), Size(2 * headR, 2 * headR))
-        }
-        drawFace(g, headC, headR, now)
-        drawHairFront(g.look, headC, headR, hair, lit(g.look.topColor, light.average, film, 0f))
-
-        nameTag(g, Offset(s.x, headC.y - 1.75f * headR), s.scale, text)
-        reaction(g, Offset(s.x, headC.y - 2.4f * headR), u, now, text)
-    }
-
-    private fun DrawScope.drawHairFrontBack(look: TheaterLook, c: Offset, r: Float, hair: Color) {
-        when (look.hair.mod(6)) {
-            2 -> drawRoundRect(hair, Offset(c.x - 1.12f * r, c.y - 0.6f * r), Size(2.24f * r, 2.05f * r), CornerRadius(0.6f * r)) // long, behind the face
-            3 -> drawCircle(hair, 0.42f * r, Offset(c.x, c.y - 1.08f * r))
-            else -> Unit
-        }
-    }
-
-    private fun DrawScope.drawHairFront(look: TheaterLook, c: Offset, r: Float, hair: Color, beanie: Color) {
-        val box = Offset(c.x - r, c.y - r)
-        when (look.hair.mod(6)) {
-            0 -> drawArc(hair, 185f, 170f, true, box, Size(2 * r, 1.5f * r))
-            1 -> {
-                drawArc(hair, 185f, 170f, true, box, Size(2 * r, 1.4f * r))
-                for (k in -2..2) spike(Offset(c.x + k * 0.38f * r, c.y - 0.82f * r + kotlin.math.abs(k) * 0.1f * r), 0.3f * r, 0.5f * r, hair)
+        if (arms > 0.01f || throwSide != 0) {
+            for (side in listOf(-1, 1)) {
+                val up = if (throwSide != 0) (if (side == throwSide) armSpread else 0f) else arms
+                if (up <= 0.01f) continue
+                // 160 degrees: hand down behind the seat; 0: straight up as in the design. Clapping brings the hands in.
+                val angle = 160f * (1f - up) - (if (throwSide == 0) (1f - armSpread) * 28f else 0f)
+                withTransform({ if (side < 0) scale(-1f, 1f, Offset.Zero); rotate(angle, Offset(62f, 100f)) }) {
+                    line(ARM, skin, 25f, alpha)
+                    line(SLEEVE, shirt, 46f, alpha)
+                    ellipse(107f, -15f, 17f, 22f, skin, alpha)
+                    line(THUMB, skin, 9f, alpha)
+                }
             }
-            2 -> drawArc(hair, 180f, 180f, true, box, Size(2 * r, 1.6f * r))
-            3 -> drawArc(hair, 185f, 170f, true, box, Size(2 * r, 1.25f * r))
-            4 -> for (k in 0 until 8) {
-                val a = PI * (1.05 + k * 0.13)
-                drawCircle(hair, 0.36f * r, Offset(c.x + (0.82f * r * kotlin.math.cos(a)).toFloat(), c.y + (0.82f * r * sin(a)).toFloat()))
+        }
+
+        // Shoulders, neck, ears, head.
+        drawPath(SHIRT, shirt, alpha = alpha)
+        drawPath(SHIRT, cloth(61f, 145f), alpha = alpha)
+        if (l != null) drawPath(SHIRT, lightOn(61f, 145f, l, 0.65f), alpha = alpha)
+        ellipse(0f, 76f, 43f, 17f, Color(0xFF0E0A23), 0.35f * alpha)
+        round(-21f, 32f, 42f, 49f, 15f, skin, alpha)
+        for (side in listOf(-1f, 1f)) {
+            ellipse(63f * side, 13f, 15f, 20f, skin, alpha)
+            ellipse(66f * side, 14f, 6f, 10f, SKIN_INNER, 0.38f * alpha)
+        }
+        round(-65f, -55f, 130f, 121f, 52f, skin, alpha)
+
+        if (front) drawFace(look, hair, alpha)
+        else {
+            // The back of the head is hair, shaded towards the neck.
+            round(-67f, -59f, 134f, 112f, 46f, hair, alpha)
+            round(-67f, -59f, 134f, 112f, 46f, vertical(-59f, 53f, 0f to Color(0xFF090714).copy(alpha = 0f), 1f to Color(0xFF080611).copy(alpha = 0.65f)), alpha)
+        }
+
+        fun fill(p: Path, top: Float, bottom: Float) {
+            drawPath(p, hair, alpha = alpha)
+            if (l != null) drawPath(p, lightOn(top, bottom, l, 1f), alpha = alpha) else drawPath(p, cloth(top, bottom), alpha = alpha)
+        }
+        fun blob(cx: Float, cy: Float, rx: Float, ry: Float) {
+            ellipse(cx, cy, rx, ry, hair, alpha)
+            if (l != null) ellipse(cx, cy, rx, ry, lightOn(cy - ry, cy + ry, l, 1f), alpha) else ellipse(cx, cy, rx, ry, cloth(cy - ry, cy + ry), alpha)
+        }
+        fun shine() = SHINE.forEach { line(it, Color(0x26F6F8FB), 4f, alpha) }
+
+        when (style) {
+            HairStyle.Bun -> { blob(0f, -72f, 36f, 33f); round(-29f, -58f, 58f, 16f, 8f, shirt, alpha); fill(BUN, -73f, 16f); shine() }
+            HairStyle.Spiky -> { fill(SPIKY, -82f, 11f); shine() }
+            HairStyle.Curls -> { RING.forEach { blob(it.x, it.y - 13f, 29f, 29f) }; ellipse(0f, -43f, 51f, 26f, hair, alpha) }
+            HairStyle.Beard, HairStyle.Short -> { fill(SHORT, -80f, 9f); shine() }
+            HairStyle.Coils -> { RING.forEach { blob(it.x, it.y - 25f, 21f, 21f) }; ellipse(0f, -43f, 51f, 26f, hair, alpha) }
+            HairStyle.Ponytail -> { blob(33f, -72f, 36f, 33f); round(4f, -58f, 58f, 16f, 8f, shirt, alpha); fill(PONY, -78f, 17f); shine() }
+            HairStyle.Beanie -> {
+                fill(BEANIE, -77f, 16f)
+                round(-76f, -50f, 152f, 34f, 14f, lerp(hair, Color.White, 0.22f), alpha)
+                ellipse(0f, -84f, 19f, 19f, shirt, alpha)
             }
-            else -> {
-                drawArc(beanie, 180f, 180f, true, Offset(c.x - 1.05f * r, c.y - 1.08f * r), Size(2.1f * r, 1.75f * r))
-                drawRoundRect(beanie.scaled(0.85f), Offset(c.x - 1.06f * r, c.y - 0.32f * r), Size(2.12f * r, 0.3f * r), CornerRadius(0.15f * r))
-                drawCircle(beanie, 0.2f * r, Offset(c.x, c.y - 1.1f * r))
+            HairStyle.TopKnot -> {
+                blob(0f, -72f, 36f, 33f); round(-29f, -58f, 58f, 16f, 8f, shirt, alpha); fill(KNOT, -70f, 15f); shine()
+                if (!front) ellipse(0f, 46f, 22f, 57f, hair, alpha)
             }
         }
     }
 
-    private fun DrawScope.drawFace(g: Guest, c: Offset, r: Float, now: Long) {
-        val ink = Color(0xFF231A16)
-        val reacting = g.reaction != null && now - g.reactedAt < 2_000
-        val ey = c.y + 0.08f * r
-        val ex = 0.36f * r
-        when (if (reacting && g.reaction == "😮") 2 else g.look.eyes.mod(4)) {
-            0 -> { drawCircle(ink, 0.11f * r, Offset(c.x - ex, ey)); drawCircle(ink, 0.11f * r, Offset(c.x + ex, ey)) }
-            1 -> for (x in listOf(c.x - ex, c.x + ex)) drawArc(ink, 200f, 140f, false, Offset(x - 0.15f * r, ey - 0.08f * r), Size(0.3f * r, 0.25f * r), style = Stroke(0.07f * r))
-            2 -> for (x in listOf(c.x - ex, c.x + ex)) {
-                drawCircle(Color.White, 0.17f * r, Offset(x, ey)); drawCircle(ink, 0.09f * r, Offset(x, ey))
+    private fun DrawScope.drawFace(look: TheaterLook, hair: Color, alpha: Float) {
+        val eyes = look.eyeStyle
+        for (side in listOf(-1f, 1f)) {
+            when (eyes) {
+                EyeStyle.Happy -> line(if (side < 0) HAPPY_L else HAPPY_R, INK, 5f, alpha)
+                EyeStyle.Small -> ellipse(26f * side, 10f, 5f, 5f, INK, alpha)
+                EyeStyle.Bold -> {
+                    ellipse(26f * side, 11f, 9f, 7f, INK, alpha)
+                    drawLine(hair, Offset(37f * side, -9f), Offset(15f * side, -2f), 6f, StrokeCap.Round, alpha = alpha)
+                }
+                EyeStyle.Dots, EyeStyle.Glasses -> {
+                    ellipse(26f * side, 9f, 7f, 10f, INK, alpha)
+                    ellipse(26f * side + 2f, 6f, 2f, 2f, PAPER, alpha)
+                }
             }
-            else -> for (x in listOf(c.x - ex, c.x + ex)) drawLine(ink, Offset(x - 0.13f * r, ey), Offset(x + 0.13f * r, ey), 0.07f * r)
+            if (eyes != EyeStyle.Bold) line(if (side < 0) BROW_L else BROW_R, hair, 5f, alpha)
+            ellipse(38.48f * side, 26f, 11f, 5f, BLUSH, 0.34f * alpha)
+            if (eyes == EyeStyle.Glasses) drawOval(INK, Offset(26f * side - 21f, -10f), Size(42f, 38f), alpha = alpha, style = Stroke(4f))
         }
-        // Cheeks.
-        drawCircle(Color(0xFFE86A6A).copy(alpha = 0.28f), 0.13f * r, Offset(c.x - 0.58f * r, c.y + 0.32f * r))
-        drawCircle(Color(0xFFE86A6A).copy(alpha = 0.28f), 0.13f * r, Offset(c.x + 0.58f * r, c.y + 0.32f * r))
-        val my = c.y + 0.45f * r
-        when {
-            reacting && (g.reaction == "😮" || g.reaction == "😂") -> drawOval(ink, Offset(c.x - 0.14f * r, my - 0.1f * r), Size(0.28f * r, 0.26f * r))
-            reacting && g.reaction == "😭" -> drawArc(ink, 200f, 140f, false, Offset(c.x - 0.2f * r, my), Size(0.4f * r, 0.25f * r), style = Stroke(0.07f * r))
-            else -> drawArc(ink, 20f, 140f, false, Offset(c.x - 0.22f * r, my - 0.18f * r), Size(0.44f * r, 0.3f * r), style = Stroke(0.07f * r))
+        if (eyes == EyeStyle.Glasses) drawLine(INK, Offset(-5f, 7f), Offset(5f, 7f), 4f, StrokeCap.Round, alpha = alpha)
+        if (look.style == HairStyle.Beard) drawPath(BEARD, hair, alpha = alpha)
+        line(SMILE, MOUTH, 4f, alpha)
+    }
+
+    // ------------------------------------------------------------------------------------------------ over the audience
+
+    /** Popcorn: a stream of pieces arcing from the thrower to their friend over 780 ms, 32 ms apart. */
+    private fun DrawScope.drawPopcorn(t: Throw, framing: Framing, count: Int, now: Long) {
+        val a = spot(t.from, framing, count); val b = spot(t.to, framing, count)
+        val dir = if (b.x >= a.x) 1f else -1f
+        val start = Offset(a.x + 80f * a.k * dir, a.y - 30f * a.k)
+        val end = Offset(b.x - 81f * b.k * dir, b.y - 78f * b.k)
+        val lift = min(430f, 0.62f * abs(end.x - start.x) + 140f)
+        for (i in 0 until 12) {
+            val p = (now - t.at - i * 32L) / 780f
+            if (p < 0f || p > 1f) continue
+            val c = Offset(start.x + (end.x - start.x) * p, start.y + (end.y - start.y) * p - lift * sin(PI * p).toFloat())
+            val fade = if (p > 0.9f) (1f - p) / 0.1f else 1f
+            ellipse(c.x, c.y - 7f, 8f, 8f, Color(0xFFFFF0AF), fade)
+            ellipse(c.x - 6f, c.y + 1f, 8f, 8f, Color(0xFFFFF0AF), fade)
+            ellipse(c.x + 7f, c.y + 1f, 8f, 8f, Color(0xFFFFF0AF), fade)
         }
     }
 
-    // ------------------------------------------------------------------------------------------ shared
+    private fun tagTop(s: Spot) = s.y + s.k * (-3f + s.tagScale * -159f)
 
-    private fun DrawScope.spike(at: Offset, half: Float, tall: Float, color: Color) {
-        drawPath(Path().apply { moveTo(at.x - half, at.y + 0.2f * tall); lineTo(at.x, at.y - tall); lineTo(at.x + half, at.y + 0.2f * tall); close() }, color)
-    }
-
-    /** The name over their head (a crown for the host); returns the tag's top. */
-    private fun DrawScope.nameTag(g: Guest, bottomCentre: Offset, scale: Float, text: TextMeasurer): Float {
-        val style = TextStyle(color = Color.White, fontSize = (11f + 3f * scale).sp, fontWeight = if (g.me) FontWeight.Bold else FontWeight.Medium)
-        val label = text.measure((if (g.host) "👑 " else "") + g.name, style, overflow = TextOverflow.Ellipsis, maxLines = 1, constraints = Constraints(maxWidth = (size.width * 0.22f).toInt().coerceAtLeast(1)))
-        val padX = 8f * scale + 4f
-        val tagW = label.size.width + 2 * padX
-        val tagH = label.size.height + 6f
-        val topLeft = Offset(bottomCentre.x - tagW / 2, bottomCentre.y - tagH)
-        drawRoundRect(Color.Black.copy(alpha = 0.6f), topLeft, Size(tagW, tagH), CornerRadius(tagH / 2))
-        if (g.me) drawRoundRect(g.look.topColor, topLeft, Size(tagW, tagH), CornerRadius(tagH / 2), style = Stroke(2.5f))
-        drawText(label, topLeft = Offset(topLeft.x + padX, topLeft.y + 3f))
-        return topLeft.y
-    }
-
-    private fun DrawScope.reaction(g: Guest, from: Offset, u: Float, now: Long, text: TextMeasurer) {
+    /** The reaction floating up (100 px over 950 ms, fading in the last 240), hearts and tears. */
+    private fun DrawScope.drawFloaters(g: Guest, s: Spot, now: Long, text: TextMeasurer) {
         val emoji = g.reaction ?: return
-        val t = (now - g.reactedAt) / 2_200f
-        if (t !in 0f..1f) return
-        val layout = text.measure(emoji, TextStyle(fontSize = (22f + 10f * (1f - t)).sp))
-        val y = from.y - t * 2.2f * u - layout.size.height
-        drawText(layout, topLeft = Offset(from.x - layout.size.width / 2f, y), alpha = (1f - t * t).coerceIn(0f, 1f))
+        val t = (now - g.reactedAt).toFloat()
+        if (g.reactedAt == 0L || t < 0f || t > 950f) return
+        val alpha = if (t > 710f) (950f - t) / 240f else (t / 90f).coerceAtMost(1f)
+        val y = tagTop(s) - 52f - 100f * (t / 950f)
+        val m = text.measure(emoji, TextStyle(fontSize = (81f / (density * fontScale)).sp))
+        drawText(m, topLeft = Offset(s.x - m.size.width / 2f, y - m.size.height / 2f), alpha = alpha.coerceIn(0f, 1f))
+        when (emoji) {
+            "😍" -> for (i in 0 until 3) {
+                val p = (t - i * 300f) / 600f
+                if (p !in 0f..1f) continue
+                withTransform({ translate(s.x + (i - 1) * 46f * s.k, s.y - 60f * s.k - 140f * p); scale(1.3f * s.k, 1.3f * s.k, Offset.Zero); translate(-15f, 11f) }) {
+                    drawPath(HEART, Color(0xFFEF2851), alpha = 1f - p)
+                }
+            }
+            "😭" -> if (t < 750f) for (side in listOf(-1f, 1f)) {
+                val p = t / 750f
+                ellipse(s.x + 58f * side * s.k, s.y + (10f + 70f * p) * s.k, 6f * s.k, 9f * s.k, Color(0xFF4FC9FF), 1f - p)
+            }
+            else -> Unit
+        }
     }
 
-    /** A little hop while they react. */
-    private fun bounce(now: Long, at: Long): Float {
-        val t = (now - at) / 700f
-        if (at == 0L || t !in 0f..1f) return 0f
-        return (sin(t * PI * 3).toFloat().coerceAtLeast(0f)) * 0.35f * (1f - t)
+    /** The name tag: "You" in gold, a crown for the host, a spinner while they wait, faded "· Away". */
+    private fun DrawScope.drawTag(g: Guest, s: Spot, now: Long, text: TextMeasurer) {
+        val away = g.status == GuestStatus.Away
+        val label = if (g.me) "You" else if (away) "${g.name} · Away" else g.name
+        val fontPx = if (away) 33f else 34f
+        val color = if (g.me) INK else if (away) Color(0xFFA9B2BD) else PAPER
+        val m = text.measure(label.take(18), TextStyle(fontSize = (fontPx / (density * fontScale)).sp, fontWeight = FontWeight.Bold, color = color), maxLines = 1)
+        val icon = if (g.host || g.status == GuestStatus.Waiting) 40f else 0f
+        val w = m.size.width + 44f + icon
+        withTransform({ translate(s.x, s.y); scale(s.k, s.k, Offset.Zero); translate(0f, -3f); scale(s.tagScale, s.tagScale, Offset.Zero) }) {
+            val left = -w / 2f
+            if (g.me) round(left, -159f, w, 52f, 26f, GOLD)
+            else {
+                round(left, -159f, w, 52f, 26f, Color(0xFF090A14))
+                drawRoundRect(Color(0x40FFFFFF), Offset(left, -159f), Size(w, 52f), CornerRadius(26f), style = Stroke(2f))
+            }
+            if (g.host) translate(left + 12f + 57f, 0f) { drawPath(CROWN, GOLD) }
+            else if (g.status == GuestStatus.Waiting) {
+                val angle = (now % 900L) / 900f * 360f
+                rotate(angle, Offset(left + 34f, -133f)) {
+                    drawArc(GOLD, 0f, 270f, false, Offset(left + 22f, -145f), Size(24f, 24f), style = Stroke(5f, cap = StrokeCap.Round))
+                }
+            }
+            drawText(m, topLeft = Offset(left + 22f + icon, -133f - m.size.height / 2f))
+        }
     }
 
-    /** Someone who just arrived pops into their seat. */
-    private fun popScale(now: Long, at: Long): Float {
-        val t = (now - at) / 550f
-        if (at == 0L || t >= 1f) return 1f
-        if (t <= 0f) return 0.01f
-        return (1f + 0.18f * sin(t * PI).toFloat()) * min(1f, t * 2.2f)
+    /** Their chat message over their tag for five seconds: dark 42 px on white, the tail pointing at them. */
+    private fun DrawScope.drawBubble(g: Guest, s: Spot, now: Long, text: TextMeasurer) {
+        val body = g.bubble ?: return
+        val t = now - g.bubbleAt
+        if (g.bubbleAt == 0L || t !in 0L..5_000L) return
+        val alpha = when { t < 160L -> t / 160f; t > 4_760L -> (5_000L - t) / 240f; else -> 1f }
+        val m = text.measure(
+            body.take(42), TextStyle(fontSize = (42f / (density * fontScale)).sp, fontWeight = FontWeight.Bold, color = INK),
+            constraints = Constraints(maxWidth = 640), maxLines = 2,
+        )
+        val w = m.size.width + 90f
+        val h = max(93f, m.size.height + 40f)
+        val bottom = tagTop(s) - 41f
+        val left = (s.x + 75f - w).coerceIn(16f, W - 16f - w)
+        val top = max(8f, bottom - h)
+        round(left, top, w, h, 38f, PAPER, alpha)
+        val tailX = (s.x - 26f).coerceIn(left + 40f, left + w - 60f)
+        drawPath(Path().apply { moveTo(tailX, top + h - 8f); relativeLineTo(40f, 31f); relativeLineTo(-5f, -36f); close() }, PAPER, alpha = alpha)
+        drawText(m, topLeft = Offset(left + 45f, top + (h - m.size.height) / 2f), alpha = alpha)
     }
 
-    private fun Color.scaled(f: Float) = Color((red * f).coerceIn(0f, 1f), (green * f).coerceIn(0f, 1f), (blue * f).coerceIn(0f, 1f), alpha)
-
-    /** Screen colours made a little stronger, so the light on them reads. */
-    private fun Color.vivid(): Color {
-        val hsv = FloatArray(3)
-        android.graphics.Color.RGBToHSV((red * 255).toInt(), (green * 255).toInt(), (blue * 255).toInt(), hsv)
-        hsv[1] = (hsv[1] * 1.3f).coerceAtMost(1f)
-        hsv[2] = (hsv[2] * 1.2f).coerceIn(0.35f, 1f)
-        return Color(android.graphics.Color.HSVToColor(hsv))
+    /** The banner along the top: "Dre paused" with gold pause bars, or what just happened. */
+    fun DrawScope.drawBanner(line: String, paused: Boolean, shownFor: Long, text: TextMeasurer) {
+        val alpha = (shownFor / 160f).coerceIn(0f, 1f)
+        val m = text.measure(line, TextStyle(fontSize = (43f / (density * fontScale)).sp, fontWeight = FontWeight.Bold, color = PAPER), maxLines = 1)
+        val icon = if (paused) 58f else 0f
+        val w = min(W - 40f, max(392f, m.size.width + 96f + icon))
+        val left = (W - w) / 2f
+        round(left, 21f, w, 111f, 55f, INK, alpha)
+        if (paused) {
+            round(left + 48f, 55f, 12f, 42f, 4f, GOLD, alpha)
+            round(left + 68f, 55f, 12f, 42f, 4f, GOLD, alpha)
+        }
+        drawText(m, topLeft = Offset(left + 48f + icon, 76f - m.size.height / 2f), alpha = alpha)
     }
 
-    internal fun mix(a: Color, b: Color, t: Float) = lerp(a, b, t)
+    /** Paused, after the banner has gone: a small pause pill. */
+    fun DrawScope.drawPausePill() {
+        round(W / 2f - 50f, 26f, 100f, 70f, 35f, INK, 0.85f)
+        round(W / 2f - 16f, 44f, 10f, 34f, 4f, GOLD)
+        round(W / 2f + 6f, 44f, 10f, 34f, 4f, GOLD)
+    }
+
+    private fun easeOut(p: Float) = 1f - (1f - p) * (1f - p)
+    private fun easeOutBack(p: Float): Float { val c = 1.7f; val q = p - 1f; return 1f + (c + 1f) * q * q * q + c * q * q }
 }

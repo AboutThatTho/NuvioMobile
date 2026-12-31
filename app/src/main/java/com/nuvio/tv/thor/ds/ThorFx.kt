@@ -57,14 +57,24 @@ internal object ThorFx {
  */
 internal object CinemaView {
     private val mutableOn = kotlinx.coroutines.flow.MutableStateFlow(false)
+    /** The theater fills the bottom screen (with its controls, or as cinema view). */
     val on: kotlinx.coroutines.flow.StateFlow<Boolean> = mutableOn
+    private val mutableDocked = kotlinx.coroutines.flow.MutableStateFlow(false)
+    /** The theater with its reactions and buttons below (else cinema view: the room alone). */
+    val docked: kotlinx.coroutines.flow.StateFlow<Boolean> = mutableDocked
     private val mutableGlow = kotlinx.coroutines.flow.MutableStateFlow(false)
     /** Glow instead of the theater: the picture carrying on below the top screen, as a TV's ambilight on the wall. */
     val glow: kotlinx.coroutines.flow.StateFlow<Boolean> = mutableGlow
+    /** Cinema view's buttons, brought back by a tap or A (uptime ms; 0 hidden). */
+    val reveal = kotlinx.coroutines.flow.MutableStateFlow(0L)
 
-    fun open() { mutableOn.value = true }
-    fun close() { mutableOn.value = false }
+    /** Cinema view: the room alone, the whole screen. */
+    fun open() { mutableDocked.value = false; mutableOn.value = true }
+    /** The watch party's theater, with its controls. */
+    fun openTheater() { mutableDocked.value = true; mutableGlow.value = false; mutableOn.value = true }
+    fun close() { mutableOn.value = false; com.nuvio.tv.thor.theater.TheaterUi.reset() }
     fun toggleGlow() { mutableGlow.value = !mutableGlow.value }
+    fun showControls() { reveal.value = android.os.SystemClock.uptimeMillis() }
 }
 
 /** Cinema view's Glow: nothing on screen but the light of the film, spilling down from the top screen. */

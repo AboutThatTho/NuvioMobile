@@ -69,7 +69,6 @@ internal fun tabsFor(state: DualScreenPlayerState?): List<RemoteTab> =
             RemoteTab.Audio,
             RemoteTab.Episodes.takeIf { state?.hasEpisodes == true },
             RemoteTab.Info,
-            RemoteTab.Theater.takeIf { com.nuvio.tv.thor.ThorHub.inParty() },
             RemoteTab.More,
         )
     }
@@ -92,7 +91,8 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     val party = com.nuvio.tv.thor.ThorHub.party()
     val partyRepo = ThorData.deps()?.partyRepository()
     if (party != null && partyRepo != null) {
-        add(MoreEntry("Party code " + com.nuvio.tv.core.party.formatPartyCode(party.code), Icons.Rounded.Groups, "${party.members.size} watching") { })
+        add(MoreEntry("Theater", Icons.Rounded.Groups, "${party.members.size} watching") { CinemaView.openTheater() })
+        add(MoreEntry("Party code " + com.nuvio.tv.core.party.formatPartyCode(party.code), Icons.Rounded.Groups) { })
         if (party.isHost) {
             add(MoreEntry("Only I control playback", Icons.Rounded.Lock, if (party.hostOnly) "On" else "Off") { partyRepo.setHostOnly(!party.hostOnly) })
         }
@@ -254,8 +254,20 @@ internal object DualScreenGamepad {
         val code = event.keyCode
         if (event.action == KeyEvent.ACTION_DOWN) mutableLastButtonPress.value = android.os.SystemClock.uptimeMillis()
         // Cinema view: B leaves it.
+        // The theater: B steps back (emote bar, chat, My look, cinema view, then out); A shows cinema view's buttons.
         if (CinemaView.on.value && (code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_BACK)) {
-            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) CinemaView.close()
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                when {
+                    mutableUi.value.emoteIndex >= 0 -> mutableUi.update { it.copy(emoteIndex = -1) }
+                    com.nuvio.tv.thor.theater.TheaterUi.back() -> Unit
+                    !CinemaView.docked.value && com.nuvio.tv.thor.ThorHub.inParty() -> CinemaView.openTheater()
+                    else -> CinemaView.close()
+                }
+            }
+            return true
+        }
+        if (CinemaView.on.value && !CinemaView.docked.value && code == KeyEvent.KEYCODE_BUTTON_A && mutableUi.value.emoteIndex < 0) {
+            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) CinemaView.showControls()
             return true
         }
         // Touch locked: Select unlocks it (as well as holding a finger on the screen).

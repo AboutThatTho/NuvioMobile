@@ -261,8 +261,9 @@ private class RemotePresentation(
                     val editing by DualScreenKeyboard.editing.collectAsStateWithLifecycle()
                     val cinema by CinemaView.on.collectAsStateWithLifecycle()
                     val currentEditing = editing
+                    val docked by CinemaView.docked.collectAsStateWithLifecycle()
                     if (cinema) {
-                        com.nuvio.tv.thor.theater.TheaterTab(cinema = true)
+                        com.nuvio.tv.thor.theater.TheaterTab(cinema = !docked)
                     } else if (currentEditing != null) {
                         DualScreenSearchKeyboard(
                             query = currentEditing.text,

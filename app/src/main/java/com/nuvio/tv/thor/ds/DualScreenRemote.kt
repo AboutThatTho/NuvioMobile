@@ -113,10 +113,16 @@ internal fun DualScreenRemote(
     host: DualScreenHost,
     onHide: () -> Unit,
 ) {
-    // In a watch party, the remote opens on the Theater tab.
+    // Joining a watch party opens its theater (once per party: leaving the theater stays left).
     val partyRepo = remember { ThorData.deps()?.partyRepository() }
     val partyNow = partyRepo?.state?.collectAsState()?.value?.party
-    LaunchedEffect(partyNow?.id) { if (partyNow != null) DualScreenGamepad.selectTab(RemoteTab.Theater) }
+    LaunchedEffect(partyNow?.id) {
+        val id = partyNow?.id ?: return@LaunchedEffect
+        if (com.nuvio.tv.thor.theater.TheaterUi.openedFor != id) {
+            com.nuvio.tv.thor.theater.TheaterUi.openedFor = id
+            CinemaView.openTheater()
+        }
+    }
     val pad by DualScreenGamepad.ui.collectAsState()
     val dimSeconds by DualScreenSettings.dimDelaySeconds.collectAsState()
     val ambilightOn by Ambilight.enabled.collectAsState()
@@ -350,7 +356,7 @@ internal fun DualScreenRemote(
                         },
                     )
                     RemoteTab.Game -> Unit
-                    RemoteTab.Theater -> com.nuvio.tv.thor.theater.TheaterTab()
+                    RemoteTab.Theater -> LaunchedEffect(Unit) { CinemaView.openTheater() }
                     RemoteTab.Lineup -> LineupPanel(
                         focusedIndex = focusedIndex,
                         accent = accent,
