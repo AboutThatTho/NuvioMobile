@@ -39,8 +39,9 @@ internal object Ambilight {
     private const val KEY_ENABLED = "ambilight_enabled"
     private const val SAMPLE_MS = 120L
     private const val VIDEO_SAMPLE_MS = 40L
-    private const val SAMPLE_WIDTH = 48
-    private const val SAMPLE_HEIGHT = 27
+    // A finer grid than before (48 x 27): each light's stretch of picture is placed more precisely.
+    private const val SAMPLE_WIDTH = 64
+    private const val SAMPLE_HEIGHT = 36
     private const val EDGE_COLUMNS = 8
     private const val SMOOTHING = 0.35f
 
@@ -305,9 +306,10 @@ internal object Ambilight {
 
     /** Finds black bars that stay put (a dark scene isn't mistaken for them). */
     private fun updateBars(pixels: IntArray, width: Int, height: Int) {
-        fun dark(pixel: Int) = maxOf(Color.red(pixel), Color.green(pixel), Color.blue(pixel)) <= 14
-        fun rowDark(y: Int) = (0 until width).all { dark(pixels[y * width + it]) }
-        fun columnDark(x: Int) = (0 until height).all { dark(pixels[it * width + x]) }
+        fun dark(pixel: Int) = maxOf(Color.red(pixel), Color.green(pixel), Color.blue(pixel)) <= 16
+        // A bar may carry subtitles or a channel logo: a row counts as bar when nearly all of it is black.
+        fun rowDark(y: Int) = (0 until width).count { dark(pixels[y * width + it]) } >= width * 0.9f
+        fun columnDark(x: Int) = (0 until height).count { dark(pixels[it * width + x]) } >= height * 0.9f
         var top = 0
         while (top < height / 3 && rowDark(top)) top++
         if (top >= height / 3) return // nearly all black: a fade, not bars
@@ -325,7 +327,10 @@ internal object Ambilight {
             barsCandidate = found
             barsVotes = 1
         }
-        if (barsVotes >= 4) bars = found
+        // As Hyperion's border detector: picture showing where a bar was proves the bar gone (quick); more black
+        // must hold for a second first, or a dark scene would read as bars and the lights would jump.
+        val growing = found.indices.any { found[it] > bars[it] }
+        if (barsVotes >= if (growing) 25 else 3) bars = found
     }
 
     /** Where each colour is used: the bottom screen's top edge, its sides, and each ring's halves. */
@@ -376,11 +381,18 @@ internal object Ambilight {
 
         // Timing: jump with a scene cut; quick in action, gentle in calm scenes.
         val previous = smoothed?.takeIf { it.size == raw.size }
+        // Dark scenes move slower (HyperHDR's anti-flicker for the backlight), and between cuts no light may jump
+        // more than a step per frame (inertia), so noise and compression flicker don't reach the rings.
+        val darkScene = luma < 45f
         val follow = when {
             analysis.cut > 38f -> 1f
-            else -> (0.22f + (analysis.motion / 30f).coerceIn(0f, 1f) * 0.4f)
+            else -> (0.22f + (analysis.motion / 30f).coerceIn(0f, 1f) * 0.4f) * if (darkScene) 0.55f else 1f
         }
-        val next = if (previous == null) raw else FloatArray(raw.size) { previous[it] + (raw[it] - previous[it]) * follow }
+        val maxStep = if (analysis.cut > 38f) 255f else if (darkScene) 10f else 26f
+        val next = if (previous == null) raw else FloatArray(raw.size) {
+            val step = ((raw[it] - previous[it]) * follow).coerceIn(-maxStep, maxStep)
+            previous[it] + step
+        }
         smoothed = next
 
         fun color(slot: Int): Int = boost(next[slot * 3], next[slot * 3 + 1], next[slot * 3 + 2], vivid)
