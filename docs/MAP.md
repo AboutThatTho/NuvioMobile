@@ -887,12 +887,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ThorKeys.kt`: ThorKeys
 - `ThorRoutes.kt`: ThorRoutes
 
-## tv/thor/bottom
-
-- `BottomScreen.kt`: BottomScreen
-- `BottomUi.kt`: BottomState, BottomDeps, BottomNav(), BottomUi(), BrightnessRow(), ThorBrightness, Label(), Section(), Pill(), RoundButton(), +1
-- `LivePage.kt`: LivePage()
-
 ## tv/thor/chat
 
 - `PhoneChatServer.kt`: PhoneChatServer
@@ -902,12 +896,27 @@ shared helpers: `docs/HELPERS.md`.
 - `DoseData.kt`: DoseRow, DoseDetail, DoseData
 - `DoseScreen.kt`: DoseScreen()
 
-## tv/thor/effects
+## tv/thor/ds
 
-- `Ambilight.kt`: Ambilight
+- `AmbilightAnalysis.kt`: AmbilightAnalysis
+- `AmbilightLayout.kt`: ThorLayout, RingSide, RingSetup, LinearColor, WhiteBalance, RoomLight
+- `Compat.kt`: RadioRings, ThorDiagnostics, ThorDiagnosticsOverlay()
+- `DualScreenAmbilight.kt`: AmbiColors, Ambilight, JoystickLights
+- `DualScreenBridge.kt`: DualScreenTrack, DualScreenMarker, DualScreenPerson, DualScreenPlayerState, DualScreenEpisode, DualScreenPlayerActions, DualScreenBridge, DualScreenSection, DualScreenAppNavigator, ContinueItem, +6
+- `DualScreenDetail.kt`: DualScreenDetailCard(), ambilightGlow()
+- `DualScreenEffects.kt`: DualScreenFeatures, RingEffects, Thunder, BasicRumble, FourDLighting
+- `DualScreenGamepad.kt`: RemoteTab, LineupRow, lineupRows(), tabsFor(), MoreEntry, moreEntries(), formatSpeed(), formatDelay(), GamepadUi, DualScreenGamepad
+- `DualScreenHome.kt`: DualBackground, DualSurface, DualSurfaceRaised, DualMuted, DualFaint, DimmableScreen(), DualScreenHome(), BatteryInfo, rememberClock(), rememberBattery(), +1
+- `DualScreenInput.kt`: DualScreenInput
+- `DualScreenKeyboard.kt`: KeyboardUi, DualScreenKeyboard, DualScreenSearchKeyboard()
+- `DualScreenLive.kt`: DualScreenLiveTv, LiveChannelsPanel(), FavoriteChannelsRow()
+- `DualScreenPresentationController.kt`: DualScreenPresentationController
+- `DualScreenRemote.kt`: DualScreenRemote()
+- `DualScreenSupport.kt`: DualScreenSettings, DualScreenHost, ActivityDualScreenHost, TouchpadCursor
 - `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
-- `JoystickLights.kt`: JoystickLights
-- `Rumble.kt`: Rumble
+- `LiveShim.kt`: LiveTvClock, LiveGroup, LiveGroupSection, LiveListState, LiveTvViewState, LiveTvRepository, LiveShim
+- `ThorFx.kt`: ThorFx
+- `ThorGlue.kt`: ThorDsDeps, ThorDsTheme(), ThorData, PlayerBridge, LiveBridge, ThorNav()
 
 ## tv/thor/live
 
@@ -921,7 +930,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/thor/theater
 
 - `TheaterLook.kt`: TheaterLook, TheaterPrefs
-- `TheaterPage.kt`: TheaterPage(), TheaterView()
+- `TheaterPage.kt`: TheaterLight, forTheater(), TheaterTab(), TheaterView()
 - `TheaterScene.kt`: Guest, RoomLight, TheaterScene
 
 ## tv/thor/ui/redesign
