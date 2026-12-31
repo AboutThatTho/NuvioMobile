@@ -2101,6 +2101,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ThorScreenshots.kt`: ThorScreenshots
 
+## app/src/test/java/com/nuvio/tv/thor/theater
+
+- `TheaterScreenshots.kt`: TheaterScreenshots
+
 ## app/src/test/java/com/nuvio/tv/ui/components
 
 - `CardFitTest.kt`: CardFitTest
