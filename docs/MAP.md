@@ -905,7 +905,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DualScreenBridge.kt`: DualScreenTrack, DualScreenMarker, DualScreenPerson, DualScreenPlayerState, DualScreenEpisode, DualScreenPlayerActions, DualScreenBridge, DualScreenSection, DualScreenAppNavigator, ContinueItem, +6
 - `DualScreenDetail.kt`: DualScreenDetailCard(), ambilightGlow()
 - `DualScreenEffects.kt`: DualScreenFeatures, RingEffects, Thunder, BasicRumble, FourDLighting
-- `DualScreenGamepad.kt`: RemoteTab, LineupRow, lineupRows(), tabsFor(), MoreEntry, moreEntries(), formatSpeed(), formatDelay(), GamepadUi, TheaterControls, +1
+- `DualScreenGamepad.kt`: RemoteTab, LineupRow, lineupRows(), tabsFor(), MoreEntry, moreEntries(), formatSpeed(), formatDelay(), GamepadUi, TheaterControls, +2
 - `DualScreenHome.kt`: DualBackground, DualSurface, DualSurfaceRaised, DualMuted, DualFaint, DimmableScreen(), DualScreenHome(), BatteryInfo, rememberClock(), rememberBattery(), +2
 - `DualScreenInput.kt`: DualScreenInput
 - `DualScreenKeyboard.kt`: KeyboardUi, DualScreenKeyboard, DualScreenSearchKeyboard()
@@ -916,9 +916,10 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodesPanel.kt`: EpisodesPick, EpisodesPanel()
 - `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
 - `LiveShim.kt`: LiveTvClock, LiveGroup, LiveGroupSection, LiveListState, LiveTvViewState, LiveTvRepository, LiveShim
-- `PartyHub.kt`: RecentParties, statusOf(), WatchPartyCard(), MemberList(), JoinPartyPad()
+- `PartyHub.kt`: RecentParties, statusOf(), WatchPartyCard(), JoinPartyPad()
 - `ThorFx.kt`: ThorFx, CinemaView, CinemaGlow()
 - `ThorGlue.kt`: ThorDsDeps, ThorDsTheme(), ThorData, PlayerBridge, LiveBridge, ThorNav()
+- `V2Style.kt`: V2, px(), pxSp(), v2Glow(), V2Button()
 
 ## tv/thor/live
 
