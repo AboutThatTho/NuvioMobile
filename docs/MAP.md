@@ -916,7 +916,7 @@ shared helpers: `docs/HELPERS.md`.
 - `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
 - `LiveShim.kt`: LiveTvClock, LiveGroup, LiveGroupSection, LiveListState, LiveTvViewState, LiveTvRepository, LiveShim
 - `PartyHub.kt`: RecentParties, statusOf(), WatchPartyCard(), MemberList(), JoinPartyPad()
-- `ThorFx.kt`: ThorFx
+- `ThorFx.kt`: ThorFx, CinemaView
 - `ThorGlue.kt`: ThorDsDeps, ThorDsTheme(), ThorData, PlayerBridge, LiveBridge, ThorNav()
 
 ## tv/thor/live
