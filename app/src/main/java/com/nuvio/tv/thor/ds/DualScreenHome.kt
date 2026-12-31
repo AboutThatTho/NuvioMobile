@@ -908,7 +908,7 @@ private fun RingSetupOverlay(step: RingSetup.Step) {
  * downward, blown up and blurred, fading out toward the bottom of the screen.
  */
 @Composable
-private fun AmbientPicture(strip: android.graphics.Bitmap) {
+internal fun AmbientPicture(strip: android.graphics.Bitmap) {
     val image = remember(strip) { strip.asImageBitmap() }
     Box(modifier = Modifier.fillMaxSize()) {
         androidx.compose.foundation.Image(

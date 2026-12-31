@@ -1,5 +1,12 @@
 package com.nuvio.tv.thor.ds
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+
 import android.content.Context
 import android.os.Build
 import android.os.Handler
@@ -51,7 +58,30 @@ internal object ThorFx {
 internal object CinemaView {
     private val mutableOn = kotlinx.coroutines.flow.MutableStateFlow(false)
     val on: kotlinx.coroutines.flow.StateFlow<Boolean> = mutableOn
+    private val mutableGlow = kotlinx.coroutines.flow.MutableStateFlow(false)
+    /** Glow instead of the theater: the picture carrying on below the top screen, as a TV's ambilight on the wall. */
+    val glow: kotlinx.coroutines.flow.StateFlow<Boolean> = mutableGlow
 
     fun open() { mutableOn.value = true }
     fun close() { mutableOn.value = false }
+    fun toggleGlow() { mutableGlow.value = !mutableGlow.value }
+}
+
+/** Cinema view's Glow: nothing on screen but the light of the film, spilling down from the top screen. */
+@androidx.compose.runtime.Composable
+internal fun CinemaGlow(onTap: () -> Unit) {
+    val colors by Ambilight.colors.collectAsState()
+    val strip by Ambilight.ambientStrip.collectAsState()
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        Ambilight.theaterOpen = true
+        onDispose { Ambilight.theaterOpen = false }
+    }
+    androidx.compose.foundation.layout.Box(
+        androidx.compose.ui.Modifier.fillMaxSize()
+            .background(androidx.compose.ui.graphics.Color.Black)
+            .ambilightGlow(colors)
+            .pointerInput(Unit) { detectTapGestures { onTap() } },
+    ) {
+        strip?.let { AmbientPicture(it) }
+    }
 }

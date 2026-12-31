@@ -214,7 +214,9 @@ internal fun TheaterTab(cinema: Boolean = false) {
     if (cinema) {
         // Cinema view: only the theater, the whole screen. A tap on the room brings back the emotes and Exit for a moment.
         var controls by remember { mutableStateOf(0L) }
+        val glow by com.nuvio.tv.thor.ds.CinemaView.glow.collectAsState()
         Box(Modifier.fillMaxSize().background(Color.Black)) {
+            if (glow) com.nuvio.tv.thor.ds.CinemaGlow { controls = SystemClock.uptimeMillis() } else
             TheaterView(
                 guests, playing, front = false, lighting = lighting, modifier = Modifier.fillMaxSize(), throws = throws,
                 onBackground = { controls = SystemClock.uptimeMillis() },
@@ -540,8 +542,10 @@ private fun SoloCinema() {
     val lighting by TheaterPrefs.lighting.collectAsState()
     val player by DualScreenBridge.state.collectAsState()
     var controls by remember { mutableStateOf(0L) }
+    val glow by com.nuvio.tv.thor.ds.CinemaView.glow.collectAsState()
     val me = Guest("me", "You", mine ?: TheaterLook.of("me", "You", null), seatPick.takeIf { it in 0 until TheaterScene.SEATS } ?: MY_USUAL_SEAT, true)
     Box(Modifier.fillMaxSize().background(Color.Black)) {
+        if (glow) com.nuvio.tv.thor.ds.CinemaGlow { controls = SystemClock.uptimeMillis() } else
         TheaterView(
             listOf(me), player?.isPlaying ?: false, front = false, lighting = lighting, modifier = Modifier.fillMaxSize(),
             onBackground = { controls = SystemClock.uptimeMillis() },
@@ -560,12 +564,24 @@ private fun androidx.compose.foundation.layout.BoxScope.CinemaControls(shownAt: 
         kotlinx.coroutines.delay(4_000L)
         onHide()
     }
-    Text(
-        "Exit cinema view", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-        modifier = Modifier.align(Alignment.TopEnd).padding(12.dp).clip(RoundedCornerShape(20.dp))
-            .background(Color.Black.copy(alpha = 0.6f)).clickable { com.nuvio.tv.thor.ds.CinemaView.close() }
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-    )
+    val glow by com.nuvio.tv.thor.ds.CinemaView.glow.collectAsState()
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+    ) {
+        Text(
+            if (glow) "Theater" else "Glow", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clip(RoundedCornerShape(20.dp))
+                .background(Color.Black.copy(alpha = 0.6f)).clickable { com.nuvio.tv.thor.ds.CinemaView.toggleGlow() }
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        )
+        Text(
+            "Exit", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clip(RoundedCornerShape(20.dp))
+                .background(Color.Black.copy(alpha = 0.6f)).clickable { com.nuvio.tv.thor.ds.CinemaView.close() }
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        )
+    }
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp),
