@@ -913,6 +913,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DualScreenPresentationController.kt`: DualScreenPresentationController
 - `DualScreenRemote.kt`: DualScreenRemote()
 - `DualScreenSupport.kt`: DualScreenSettings, DualScreenHost, ActivityDualScreenHost, TouchpadCursor
+- `EpisodesPanel.kt`: EpisodesPick, EpisodesPanel()
 - `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
 - `LiveShim.kt`: LiveTvClock, LiveGroup, LiveGroupSection, LiveListState, LiveTvViewState, LiveTvRepository, LiveShim
 - `PartyHub.kt`: RecentParties, statusOf(), WatchPartyCard(), MemberList(), JoinPartyPad()
