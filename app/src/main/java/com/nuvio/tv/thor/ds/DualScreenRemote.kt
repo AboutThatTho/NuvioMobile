@@ -337,6 +337,18 @@ internal fun DualScreenRemote(
                         }
                     }
                     RemoteTab.Info -> InfoPanel(state = state)
+                    RemoteTab.Episodes -> EpisodesPanel(
+                        state = state,
+                        focusedIndex = focusedIndex,
+                        accent = accent,
+                        onOpenAll = { tap { actions?.openEpisodes() } },
+                        onPick = { index, episode ->
+                            tap {
+                                DualScreenGamepad.touched(RemoteTab.Episodes, index)
+                                actions?.playEpisode(episode.videoId)
+                            }
+                        },
+                    )
                     RemoteTab.Game -> Unit
                     RemoteTab.Theater -> com.nuvio.tv.thor.theater.TheaterTab()
                     RemoteTab.Lineup -> LineupPanel(

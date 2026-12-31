@@ -34,6 +34,7 @@ internal enum class RemoteTab(val label: String) {
     Guide("Guide"),
     Subtitles("Subtitles"),
     Audio("Audio"),
+    Episodes("Episodes"),
     Info("Info"),
     Theater("Theater"),
     Lineup("Up next"),
@@ -66,6 +67,7 @@ internal fun tabsFor(state: DualScreenPlayerState?): List<RemoteTab> =
         listOfNotNull(
             RemoteTab.Subtitles,
             RemoteTab.Audio,
+            RemoteTab.Episodes.takeIf { state?.hasEpisodes == true },
             RemoteTab.Info,
             RemoteTab.Theater.takeIf { com.nuvio.tv.thor.ThorHub.inParty() },
             RemoteTab.More,
@@ -462,6 +464,7 @@ internal object DualScreenGamepad {
         RemoteTab.Subtitles -> 1 + state.subtitleTracks.size
         RemoteTab.Audio -> state.audioTracks.size
         RemoteTab.Info, RemoteTab.Game, RemoteTab.Theater -> 0
+        RemoteTab.Episodes -> EpisodesPick.shown(state).size
         RemoteTab.Lineup -> lineupRows().size
         RemoteTab.More -> moreEntries(state).size
     }
@@ -480,6 +483,7 @@ internal object DualScreenGamepad {
             }
             RemoteTab.Audio -> state.audioTracks.getOrNull(index)?.let { actions.selectAudio(it.key) }
             RemoteTab.Info, RemoteTab.Game, RemoteTab.Theater -> Unit
+            RemoteTab.Episodes -> EpisodesPick.shown(state).getOrNull(index)?.let { actions.playEpisode(it.videoId) }
             RemoteTab.Lineup -> lineupRows().getOrNull(index)?.run?.invoke()
             RemoteTab.More -> moreEntries(state).getOrNull(index)?.run?.invoke(actions)
         }

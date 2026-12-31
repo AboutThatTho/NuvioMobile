@@ -168,6 +168,9 @@ internal object PlayerBridge {
             kind = if (series) "series" else "movie",
             seasonNumber = ui.currentSeason,
             episodeNumber = ui.currentEpisode,
+            episodes = ui.episodesAll.mapNotNull { v ->
+                DualScreenEpisode(v.id, v.season ?: return@mapNotNull null, v.episode ?: return@mapNotNull null, v.title, v.thumbnail, v.runtime)
+            },
             markers = listOfNotNull(skip?.let { DualScreenMarker((it.startTime * 1000).toLong(), (it.endTime * 1000).toLong(), it.type) }),
             metaId = ui.contentId,
             metaType = ui.contentType,
@@ -206,6 +209,12 @@ internal object PlayerBridge {
         override fun nudgeSubtitleDelay(deltaMs: Int) = vm.onEvent(PlayerEvent.OnAdjustSubtitleDelay(deltaMs))
         override fun switchLiveChannel(key: String) = Unit
         override fun openPartyPanel() = vm.onEvent(PlayerEvent.OnShowPartyPanel)
+        override fun playEpisode(videoId: String) {
+            // Like picking it in the player's own list: auto-play finds a source when it's on, else its sources show up top.
+            val video = vm.uiState.value.episodesAll.firstOrNull { it.id == videoId } ?: return
+            openEpisodes()
+            vm.onEvent(PlayerEvent.OnEpisodeSelected(video))
+        }
     }
 }
 
