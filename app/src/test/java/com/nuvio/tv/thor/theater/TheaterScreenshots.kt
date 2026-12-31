@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.nuvio.tv.thor.effects.Ambilight
+
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,11 +41,11 @@ class TheaterScreenshots {
         Guest("6", "Lena", TheaterLook(2, 0, 2, 1, 1), 7, me = false),
     ).let { if (all) it else it.take(3) }
 
-    private val sunset = Ambilight.Light(Color(0xFFE8741C).toArgb(), Color(0xFF7A2FB8).toArgb(), Color(0xFFC0582C).toArgb(), 0.62f, 0f)
-    private val ocean = Ambilight.Light(Color(0xFF1E6FD9).toArgb(), Color(0xFF1FB5A8).toArgb(), Color(0xFF2A7EC0).toArgb(), 0.4f, 0f)
-    private val flash = Ambilight.Light(Color(0xFFFFE9B0).toArgb(), Color(0xFFFFB347).toArgb(), Color(0xFFFFD27A).toArgb(), 0.95f, 0.9f)
+    private val sunset = TheaterLight(Color(0xFFE8741C).toArgb(), Color(0xFF7A2FB8).toArgb(), Color(0xFFC0582C).toArgb(), 0.62f, 0f)
+    private val ocean = TheaterLight(Color(0xFF1E6FD9).toArgb(), Color(0xFF1FB5A8).toArgb(), Color(0xFF2A7EC0).toArgb(), 0.4f, 0f)
+    private val flash = TheaterLight(Color(0xFFFFE9B0).toArgb(), Color(0xFFFFB347).toArgb(), Color(0xFFFFD27A).toArgb(), 0.95f, 0.9f)
 
-    private fun shoot(name: String, light: Ambilight.Light?, playing: Boolean = true, reaction: Boolean = false, arrival: Boolean = false, all: Boolean = true, front: Boolean = false) {
+    private fun shoot(name: String, light: TheaterLight?, playing: Boolean = true, reaction: Boolean = false, arrival: Boolean = false, all: Boolean = true, front: Boolean = false) {
         compose.setContent {
             TheaterView(guests(reaction, arrival, all), playing, front, lighting = true, Modifier.fillMaxSize().background(Color.Black), still = light to now)
         }

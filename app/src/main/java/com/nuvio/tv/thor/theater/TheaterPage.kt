@@ -1,7 +1,6 @@
 package com.nuvio.tv.thor.theater
 
 import android.os.SystemClock
-import androidx.activity.ComponentActivity
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -19,16 +18,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -43,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -52,40 +50,57 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyChat
-import com.nuvio.tv.core.party.PartyRepository
-import com.nuvio.tv.thor.bottom.BrightnessRow
-import com.nuvio.tv.thor.bottom.Label
-import com.nuvio.tv.thor.bottom.Pill
-import com.nuvio.tv.thor.bottom.RoundButton
-import com.nuvio.tv.thor.effects.Ambilight
-import com.nuvio.tv.thor.effects.Rumble
+import com.nuvio.tv.thor.ds.AmbiColors
+import com.nuvio.tv.thor.ds.Ambilight
+import com.nuvio.tv.thor.ds.DualScreenBridge
+import com.nuvio.tv.thor.ds.ThorData
+import com.nuvio.tv.thor.ds.ThorFx
 import com.nuvio.tv.thor.theater.TheaterScene.drawTheater
-import com.nuvio.tv.ui.screens.player.PlayerEvent
-import com.nuvio.tv.ui.screens.player.PlayerViewModel
-import com.nuvio.tv.livetv.mui.Mui
 
-/** Seats filled in this order: the middle of the front row first, then outwards and back. */
+private val Surface = Color(0xFF15181B)
+private val Muted = Color(0xFF9AA1A8)
+
+/** Seats filled in this order: the middle of the party's row first, then outwards, then the rows ahead. */
 private val FILL = listOf(2, 1, 3, 0, 4, 7, 6, 8, 5, 9, 12, 11, 13, 10, 14)
 private const val MY_USUAL_SEAT = 2
 
+/** The picture's light, as the theater uses it (from Ambilight's colours, or fixed for pictures of the look). */
+data class TheaterLight(val left: Int, val right: Int, val average: Int, val brightness: Float, val pulse: Float)
+
+internal fun AmbiColors.forTheater(): TheaterLight {
+    val all = edge.ifEmpty { listOf(left, right) }
+    val r = all.sumOf { android.graphics.Color.red(it) } / all.size
+    val g = all.sumOf { android.graphics.Color.green(it) } / all.size
+    val b = all.sumOf { android.graphics.Color.blue(it) } / all.size
+    val average = android.graphics.Color.rgb(r, g, b)
+    return TheaterLight(left, right, average, Color(average).luminance().coerceIn(0f, 1f), pulse)
+}
+
 /**
- * The watch party as a movie theater on the Thor's bottom screen, like Netflix parties on the Xbox 360: everyone in a
- * seat with their name over their head, seen from behind them or from the screen. The film lights the room and the
- * characters; the house lights come up on pause; reactions pop over heads, flash the joystick lights and tap the motors,
- * and so does someone arriving. Tap an empty seat to move there.
+ * The remote's Theater tab: the watch party as a movie theater, like Netflix parties on the Xbox 360. Everyone sits in
+ * the row along the bottom, seen from behind, looking up at the top screen; the film lights them and the room (from
+ * Ambilight); the house lights come up on pause; reactions pop over heads, flash the joystick lights and tap the
+ * motors, and so does someone arriving. Tap an empty seat to move there.
  */
 @Composable
-internal fun TheaterPage(activity: ComponentActivity, repo: PartyRepository, vm: PlayerViewModel?) {
+internal fun TheaterTab() {
     val context = LocalContext.current
     remember { TheaterPrefs.init(context.applicationContext); 0 }
-    val state by repo.state.collectAsState()
-    val party = state.party ?: return
-    val playing = vm?.uiState?.collectAsState()?.value?.isPlaying ?: false
-    val front = false // seen from behind the audience, looking up at the top screen
+    val repo = remember { ThorData.deps()?.partyRepository() } ?: return
+    val partyState by repo.state.collectAsState()
+    val party = partyState.party
+    if (party == null) {
+        Text("Join or start a watch party to fill the theater.", color = Muted, fontSize = 13.sp, modifier = Modifier.padding(12.dp))
+        return
+    }
+    val player by DualScreenBridge.state.collectAsState()
+    val playing = player?.isPlaying ?: false
     val lighting by TheaterPrefs.lighting.collectAsState()
     val mine by TheaterPrefs.mine.collectAsState()
     val seatPick by TheaterPrefs.seat.collectAsState()
     var editing by remember { mutableStateOf(false) }
+    var chatting by remember { mutableStateOf(false) }
+    val accent = MaterialTheme.colorScheme.primary
 
     // Reactions (by name, as the party sends them) and arrivals (by member id).
     val reacted = remember { mutableStateMapOf<String, Pair<String, Long>>() }
@@ -94,8 +109,8 @@ internal fun TheaterPage(activity: ComponentActivity, repo: PartyRepository, vm:
     LaunchedEffect(repo) {
         repo.chat.reactions.collect { r ->
             reacted[r.name] = r.emoji to SystemClock.uptimeMillis()
-            Ambilight.flash(emojiColor(r.emoji).toArgb(), 380L)
-            Rumble.tap(strong = false)
+            ThorFx.flash(emojiColor(r.emoji).toArgb(), 380L)
+            ThorFx.tap(context, strong = false)
         }
     }
     val ids = party.members.map { it.id }
@@ -106,8 +121,8 @@ internal fun TheaterPage(activity: ComponentActivity, repo: PartyRepository, vm:
         val now = SystemClock.uptimeMillis()
         fresh.forEach { arrived[it] = now }
         val first = party.members.first { it.id == fresh.first() }
-        Ambilight.flash(TheaterLook.of(first.id, first.displayName, first.avatarColor).topColor.toArgb(), 700L)
-        Rumble.tap(strong = true)
+        ThorFx.flash(TheaterLook.of(first.id, first.displayName, first.avatarColor).topColor.toArgb(), 700L)
+        ThorFx.tap(context, strong = true)
     }
 
     val guests = guestsOf(party, mine, seatPick, reacted, arrived)
@@ -117,27 +132,40 @@ internal fun TheaterPage(activity: ComponentActivity, repo: PartyRepository, vm:
         return
     }
 
+    if (chatting) {
+        PartyChatView(repo, accent, onTheater = { chatting = false })
+        return
+    }
+
     Column(Modifier.fillMaxSize()) {
-        TheaterView(guests, playing, front, lighting, Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(16.dp))) { seat: Int ->
+        TheaterView(guests, playing, front = false, lighting = lighting, modifier = Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(16.dp))) { seat: Int ->
             if (guests.none { it.seat == seat }) TheaterPrefs.setSeat(seat)
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             PartyChat.REACTIONS.forEach { emoji ->
-                Box(Modifier.size(44.dp).clip(CircleShape).background(Mui.Card).clickable { repo.react(emoji) }, contentAlignment = Alignment.Center) {
-                    androidx.tv.material3.Text(emoji, fontSize = 21.sp)
+                Box(Modifier.size(42.dp).clip(CircleShape).background(Surface).clickable { repo.react(emoji) }, contentAlignment = Alignment.Center) {
+                    Text(emoji, fontSize = 20.sp)
                 }
             }
             Spacer(Modifier.weight(1f))
-            if (vm != null) RoundButton(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, 48.dp, primary = true) { vm.onEvent(PlayerEvent.OnPlayPause) }
+            Chip("Chat", selected = false, accent = accent) { chatting = true }
+            Chip("Lights", selected = lighting, accent = accent) { TheaterPrefs.setLighting(!lighting) }
+            Chip("My look", selected = false, accent = accent) { editing = true }
         }
-        Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill("Film lighting", selected = lighting) { TheaterPrefs.setLighting(!lighting) }
-            Pill("My look") { editing = true }
-        }
-        BrightnessRow(activity)
     }
+}
+
+@Composable
+private fun Chip(label: String, selected: Boolean, accent: Color, onClick: () -> Unit) {
+    Text(
+        label,
+        color = if (selected) Color.Black else Color.White,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.clip(RoundedCornerShape(20.dp)).background(if (selected) accent else Surface).clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+    )
 }
 
 /** The theater itself, drawn live; [onSeat] gets the seat under a tap. */
@@ -145,12 +173,12 @@ internal fun TheaterPage(activity: ComponentActivity, repo: PartyRepository, vm:
 internal fun TheaterView(
     guests: List<Guest>, playing: Boolean, front: Boolean, lighting: Boolean, modifier: Modifier,
     /** Pictures for checking the look: a fixed light and moment instead of the live ones. */
-    still: Pair<Ambilight.Light?, Long>? = null,
+    still: Pair<TheaterLight?, Long>? = null,
     onSeat: (Int) -> Unit = {},
 ) {
     val text = rememberTextMeasurer()
-    val live by Ambilight.light.collectAsState()
-    val picture = if (still != null) still.first else live
+    val live by Ambilight.colors.collectAsState()
+    val picture = if (still != null) still.first else live?.forTheater()
     val house by animateFloatAsState(if (playing && picture != null) 0f else 1f, tween(if (playing) 2_400 else 1_200), label = "house")
     val now by produceState(still?.second ?: SystemClock.uptimeMillis()) {
         if (still == null) while (true) withFrameMillis { value = SystemClock.uptimeMillis() }
@@ -230,21 +258,21 @@ private fun LookEditor(start: TheaterLook, onDone: () -> Unit) {
         }
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill("Save", selected = true) { TheaterPrefs.setMine(look); onDone() }
-            Pill("Cancel") { onDone() }
+            Chip("Save", selected = true, accent = MaterialTheme.colorScheme.primary) { TheaterPrefs.setMine(look); onDone() }
+            Chip("Cancel", selected = false, accent = MaterialTheme.colorScheme.primary) { onDone() }
         }
     }
 }
 
 @Composable
 private fun Swatches(title: String, colors: List<Color>, chosen: Int, onPick: (Int) -> Unit) {
-    Label(title, 14.sp, FontWeight.Bold, color = Mui.Dim)
+    Text(title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Muted)
     Spacer(Modifier.height(6.dp))
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         itemsIndexed(colors) { i, c ->
             Box(
                 Modifier.size(40.dp).clip(CircleShape).background(c)
-                    .border(if (i == chosen) 3.dp else 1.dp, if (i == chosen) Color.White else Mui.Line, CircleShape)
+                    .border(if (i == chosen) 3.dp else 1.dp, if (i == chosen) Color.White else Color.White.copy(alpha = 0.15f), CircleShape)
                     .clickable { onPick(i) },
             )
         }
@@ -253,9 +281,70 @@ private fun Swatches(title: String, colors: List<Color>, chosen: Int, onPick: (I
 
 @Composable
 private fun Choices(title: String, names: List<String>, chosen: Int, onPick: (Int) -> Unit) {
-    Label(title, 14.sp, FontWeight.Bold, color = Mui.Dim)
+    Text(title, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Muted)
     Spacer(Modifier.height(6.dp))
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        itemsIndexed(names) { i, name -> Pill(name, selected = i == chosen.mod(names.size)) { onPick(i) } }
+        itemsIndexed(names) { i, name -> Chip(name, selected = i == chosen.mod(names.size), accent = MaterialTheme.colorScheme.primary) { onPick(i) } }
+    }
+}
+
+
+// ------------------------------------------------------------------------------------------------ chat
+
+/** The party's chat on the bottom screen: messages, reactions, and a line to type in. */
+@Composable
+private fun PartyChatView(repo: com.nuvio.tv.core.party.PartyRepository, accent: Color, onTheater: () -> Unit) {
+    val state by repo.state.collectAsState()
+    val party = state.party ?: return
+    val messages by repo.chat.messages.collectAsState()
+    var text by remember { mutableStateOf("") }
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(messages.size) { if (messages.isNotEmpty()) list.animateScrollToItem(messages.size - 1) }
+    fun send() {
+        if (text.isNotBlank()) {
+            repo.chat.send(text.trim())
+            text = ""
+        }
+    }
+    Column(Modifier.fillMaxSize()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(party.members.joinToString("  ·  ") { it.displayName }, color = Muted, fontSize = 13.sp, maxLines = 1, modifier = Modifier.weight(1f))
+            Chip("Theater", selected = false, accent = accent, onClick = onTheater)
+        }
+        Spacer(Modifier.height(8.dp))
+        androidx.compose.foundation.lazy.LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (messages.isEmpty()) item { Text("No messages yet. Say hi, or send a reaction.", color = Muted, fontSize = 14.sp) }
+            items(messages.size, key = { messages[it].key }) { i ->
+                val m = messages[i]
+                Row {
+                    Text((m.guest ?: m.name) + "  ", color = if (m.mine) accent else Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text(m.body, color = Color.White.copy(alpha = 0.9f), fontSize = 14.sp, maxLines = 4)
+                }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            PartyChat.REACTIONS.forEach { emoji ->
+                Box(Modifier.size(42.dp).clip(CircleShape).background(Surface).clickable { repo.react(emoji) }, contentAlignment = Alignment.Center) {
+                    Text(emoji, fontSize = 20.sp)
+                }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f).height(46.dp).clip(RoundedCornerShape(23.dp)).background(Surface).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+                if (text.isEmpty()) Text("Message", color = Muted, fontSize = 15.sp)
+                androidx.compose.foundation.text.BasicTextField(
+                    value = text, onValueChange = { text = it.take(300) }, singleLine = true,
+                    textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 15.sp),
+                    cursorBrush = androidx.compose.ui.graphics.SolidColor(Color.White),
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Send),
+                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSend = { send() }),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            Spacer(Modifier.size(8.dp))
+            Chip("Send", selected = true, accent = accent) { send() }
+        }
     }
 }

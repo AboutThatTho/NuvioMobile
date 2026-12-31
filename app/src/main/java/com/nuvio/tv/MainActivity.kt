@@ -380,7 +380,7 @@ open class MainActivity : ComponentActivity() {
         if (com.nuvio.tv.core.launcher.LauncherSafeMode.redirect(this)) return // A start-up crash loop: safe mode instead
         isFirstResumeAfterCreate = true
         window?.setBackgroundDrawable(ColorDrawable(android.graphics.Color.TRANSPARENT))
-        com.nuvio.tv.thor.ThorDevice.onCreate(this) // Nuvio Thor: the second screen, the brightness chosen there
+        com.nuvio.tv.thor.ThorDevice.onCreate(this) // Nuvio Thor: the second screen
 
         // Wire the Activity-level launcher to the tracker
         externalPlaybackTracker.activityLauncher = externalPlayerLauncher
@@ -1792,7 +1792,7 @@ open class MainActivity : ComponentActivity() {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        com.nuvio.tv.thor.ThorKeys.translate(event)?.let { return dispatchKeyEvent(it) } // Nuvio Thor: the Thor's buttons as the remote's
+        com.nuvio.tv.thor.ThorDevice.key(event)?.let { return it === event || dispatchKeyEvent(it) } // Nuvio Thor: the Thor's buttons
         if (launcher.onDispatchKeyEvent(event)) return true
         // Remember when the remote was last used (the home screen's Live TV row
         // only claims the first highlight while nobody has pressed anything yet).

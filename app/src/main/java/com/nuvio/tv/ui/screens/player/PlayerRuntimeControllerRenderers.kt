@@ -147,7 +147,7 @@ internal class SubtitleOffsetRenderersFactory(
         // unselected codecs keep native IEC/passthrough support.
         var speedAwareSink: PlaybackSpeedAwareAudioSink? = null
         val iecAudioSink = IecPassthroughAudioSink(
-            sink = AudioSyncTaps.wrapAudioSink(com.nuvio.tv.ui.screens.player.openings.OpeningSound.wrapAudioSink(com.nuvio.tv.thor.effects.FourDAudioTap(baseAudioSink))), // Nuvio Thor: 4D Rumble hears the film
+            sink = AudioSyncTaps.wrapAudioSink(com.nuvio.tv.ui.screens.player.openings.OpeningSound.wrapAudioSink(com.nuvio.tv.thor.ds.FourDAudioTap(baseAudioSink))), // Nuvio Thor: 4D Rumble hears the film
             hbrIecEnabled = !bluetoothForcePcm,
             outputRouteKey = { AudioOutputRouteDetector.detect(context)?.key },
             receiverTakes = IecReceiverReader(context)::takes,
@@ -292,7 +292,7 @@ private class CueNormalizingTextOutput(
     private var lastRtlBuiltIn: Boolean? = null
 
     override fun onCues(cueGroup: CueGroup) {
-        com.nuvio.tv.thor.effects.FourDDirector.onSubtitleText(cueGroup.cues.mapNotNull { it.text?.toString() }) // Nuvio Thor: [EXPLOSION] etc.
+        com.nuvio.tv.thor.ds.FourDDirector.onSubtitleText(cueGroup.cues.mapNotNull { it.text?.toString() }) // Nuvio Thor: [EXPLOSION] etc.
         if (isSidecarAddonSubtitleActiveProvider()) {
             return
         }

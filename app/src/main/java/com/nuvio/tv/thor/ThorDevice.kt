@@ -1,18 +1,33 @@
 package com.nuvio.tv.thor
 
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import com.nuvio.tv.thor.ds.DualScreenGamepad
+import com.nuvio.tv.thor.ds.DualScreenPresentationController
 
-/** What Nuvio Thor sets up on the app's window when it opens: MainActivity.onCreate calls [onCreate] (one line). */
+/**
+ * What Nuvio Thor sets up on the app's window: the second screen (MainActivity.onCreate calls [onCreate], one line)
+ * and the Thor's buttons (MainActivity.dispatchKeyEvent calls [key], one line).
+ */
 object ThorDevice {
     fun onCreate(activity: ComponentActivity) {
-        com.nuvio.tv.thor.bottom.BottomScreen.attach(activity)
-        com.nuvio.tv.thor.bottom.ThorBrightness.restore(activity)
-        // Ambilight reads the picture while the app is in front.
+        com.nuvio.tv.thor.ds.ThorData.setActivity(activity)
+        val controller = DualScreenPresentationController(activity)
         activity.lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onStart(owner: LifecycleOwner) = com.nuvio.tv.thor.effects.Ambilight.attach(activity)
-            override fun onStop(owner: LifecycleOwner) = com.nuvio.tv.thor.effects.Ambilight.detach(activity)
+            override fun onStart(owner: LifecycleOwner) = controller.onStart()
+            override fun onStop(owner: LifecycleOwner) = controller.onStop()
+            override fun onDestroy(owner: LifecycleOwner) = controller.onDestroy()
         })
+    }
+
+    /**
+     * The Thor's buttons: the remote's controls while something plays (returns [event], handled), otherwise the
+     * Thor's face buttons as the remote's (a new event to dispatch), or null to leave the event to the app.
+     */
+    fun key(event: KeyEvent): KeyEvent? {
+        if (DualScreenGamepad.handle(event)) return event
+        return ThorKeys.translate(event)
     }
 }

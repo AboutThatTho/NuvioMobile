@@ -1,6 +1,6 @@
 @file:OptIn(androidx.media3.common.util.UnstableApi::class)
 
-package com.nuvio.tv.thor.effects
+package com.nuvio.tv.thor.ds
 
 import android.content.Context
 import android.os.Build
@@ -469,7 +469,7 @@ internal object FourDDirector {
         val busy = activeCount / activeWindow.size.toFloat()
         val fatigue = ((busy - 0.25f) / 0.25f).coerceIn(0f, 1f)
 
-        val strength = Rumble.strength.value
+        val strength = DualScreenSettings.thunderStrength.value
         val strengthOffset = when (strength) { 1 -> 3f; 3 -> -3f; else -> 0f }
 
         // ---- The bar a moment has to clear to be felt ----
@@ -672,7 +672,7 @@ internal object FourDRenderer {
             wasActive = false
             return
         }
-        val strength = when (Rumble.strength.value) { 1 -> 0.65f; 3 -> 1f; else -> 0.82f }
+        val strength = when (DualScreenSettings.thunderStrength.value) { 1 -> 0.65f; 3 -> 1f; else -> 0.82f }
         val flashBoost = if (FourDDirector.recentFlash()) 1.2f else 1f
         val amps = IntArray(STEPS)
         var any = false
