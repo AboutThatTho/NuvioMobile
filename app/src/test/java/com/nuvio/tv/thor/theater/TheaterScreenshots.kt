@@ -33,11 +33,11 @@ class TheaterScreenshots {
     private val now = 100_000L
 
     private fun guests(reaction: Boolean = false, arrival: Boolean = false) = listOf(
-        Guest("1", "Ron", TheaterLook(2, 1, 0, 5, 0), 7, me = true, reaction = if (reaction) "😂" else null, reactedAt = if (reaction) now - 250 else 0L),
-        Guest("2", "Maya", TheaterLook(1, 2, 4, 7, 1), 6),
-        Guest("3", "Dre", TheaterLook(4, 5, 0, 0, 2), 8),
-        Guest("4", "Kenji", TheaterLook(0, 4, 1, 3, 3), 2, arrivedAt = if (arrival) now - 260 else 0L),
-        Guest("5", "Sam", TheaterLook(3, 3, 3, 9, 0), 1, reaction = if (reaction) "🔥" else null, reactedAt = if (reaction) now - 900 else 0L),
+        Guest("1", "Ron", TheaterLook(2, 1, 0, 5, 0), 7, me = false, me = true, reaction = if (reaction) "😂" else null, reactedAt = if (reaction) now - 250 else 0L),
+        Guest("2", "Maya", TheaterLook(1, 2, 4, 7, 1), 6, me = false),
+        Guest("3", "Dre", TheaterLook(4, 5, 0, 0, 2), 8, me = false),
+        Guest("4", "Kenji", TheaterLook(0, 4, 1, 3, 3), 2, me = false, arrivedAt = if (arrival) now - 260 else 0L),
+        Guest("5", "Sam", TheaterLook(3, 3, 3, 9, 0), 1, me = false, reaction = if (reaction) "🔥" else null, reactedAt = if (reaction) now - 900 else 0L),
     )
 
     private val sunset = Ambilight.Light(Color(0xFFE8741C).toArgb(), Color(0xFF7A2FB8).toArgb(), Color(0xFFC0582C).toArgb(), 0.62f, 0f)
