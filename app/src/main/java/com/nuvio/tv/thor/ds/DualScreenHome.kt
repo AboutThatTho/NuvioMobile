@@ -292,7 +292,7 @@ private fun HomePage(
                     fontWeight = FontWeight.Light,
                 )
                 Text(
-                    text = formatDate(context, now) + "  ·  " + battery.label(),
+                    text = listOf(formatDate(context, now), battery.label()).filter { it.isNotBlank() }.joinToString("  ·  "),
                     color = DualMuted,
                     fontSize = 13.sp,
                 )
@@ -700,7 +700,7 @@ private fun BoxScope.StandByClock(now: Long, battery: BatteryInfo) {
             fontWeight = FontWeight.Light,
         )
         Text(
-            text = formatDate(context, now) + "  ·  " + battery.label(),
+            text = listOf(formatDate(context, now), battery.label()).filter { it.isNotBlank() }.joinToString("  ·  "),
             color = Color.White.copy(alpha = 0.22f),
             fontSize = 14.sp,
         )

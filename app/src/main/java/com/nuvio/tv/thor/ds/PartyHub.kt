@@ -121,8 +121,30 @@ internal fun WatchPartyCard(accent: Color, tap: (() -> Unit) -> Unit, onJoin: ()
             )
             if (canUse) {
                 Spacer(Modifier.height(10.dp))
+                // The last party, one tap away (as the 360 put you back in after a drop).
+                val context = LocalContext.current
+                val scope = rememberCoroutineScope()
+                val last = remember { RecentParties.all(context).firstOrNull() }
+                var rejoin by remember { mutableStateOf<String?>(null) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     HubButton("Join with a code", accent, filled = true) { tap(onJoin) }
+                    if (last != null) {
+                        HubButton(if (rejoin == "…") "Joining…" else "Rejoin " + formatPartyCode(last), accent, filled = false) {
+                            if (rejoin == "…") return@HubButton
+                            tap {
+                                rejoin = "…"
+                                scope.launch {
+                                    val error = repo.join(last)
+                                    rejoin = if (error == null) null else "That party has ended or can't be reached."
+                                    if (error == null) DualScreenAppBridge.navigator?.openParty()
+                                }
+                            }
+                        }
+                    }
+                }
+                rejoin?.takeIf { it != "…" }?.let {
+                    Spacer(Modifier.height(6.dp))
+                    Text(it, color = DualMuted, fontSize = 12.sp)
                 }
             }
         } else {
