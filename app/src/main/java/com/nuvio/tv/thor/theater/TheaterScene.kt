@@ -55,9 +55,9 @@ object TheaterScene {
     private val WARM = Color(1f, 0.88f, 0.72f)
     private val SEAT = Color(0xFF7A1F2B)
     private val WALL = Color(0xFF0E0C12)
-    private val ROW_BASE = floatArrayOf(0.995f, 0.71f, 0.5f)
-    private val ROW_SCALE = floatArrayOf(1f, 0.72f, 0.52f)
-    private val ROW_FROM = floatArrayOf(0.1f, 0.19f, 0.26f)
+    private val ROW_BASE = floatArrayOf(0.985f, 0.745f, 0.56f)
+    private val ROW_SCALE = floatArrayOf(1f, 0.76f, 0.57f)
+    private val ROW_FROM = floatArrayOf(0.12f, 0.2f, 0.27f)
     /** Rows nearer the screen catch more of its light. */
     private val ROW_LIGHT = floatArrayOf(1f, 1.15f, 1.3f)
 
@@ -72,7 +72,7 @@ object TheaterScene {
         val x = width * (from + (1f - 2 * from) * col / 4f)
         val base = height * if (front) 0.96f else ROW_BASE[row]
         val scale = ROW_SCALE[row]
-        val unit = min(width * 0.082f, height * 0.072f) * scale
+        val unit = min(width * 0.058f, height * 0.052f) * scale
         return Spot(x, base, scale, unit, row)
     }
 
@@ -153,7 +153,7 @@ object TheaterScene {
             // Looking up: the head tipped back a little, the neck showing.
             val headC = Offset(s.x, s.base - 4.25f * u * pop - bounce)
             val headR = 1.02f * u * pop
-            val back = 0.4f
+            val back = 0.55f
             val top = lit(g.look.topColor, here, film * back, -0.03f)
             val hair = lit(g.look.hairTint, here, film * back, 0f)
             val skin = lit(g.look.skinColor, here, film * back, 0f)
@@ -164,15 +164,21 @@ object TheaterScene {
             drawCircle(skin, 0.24f * headR, Offset(headC.x + 0.97f * headR, headC.y + 0.12f * headR))
             drawHairBack(g.look, headC, headR, hair, skin, lit(g.look.topColor, here, film * back, 0f))
             if (rim > 0f) {
-                // The screen's light on the top of the head and along the shoulders.
+                // The screen's light from above: a soft glow over the top of the head and shoulders, a bright rim at the edge.
+                val glowColor = here.vivid()
+                clipPath(Path().apply { addOval(Rect(headC, headR)) }) {
+                    drawRect(Brush.verticalGradient(listOf(glowColor.copy(alpha = rim * 0.75f), glowColor.copy(alpha = rim * 0.2f), Color.Transparent), headC.y - headR, headC.y + 0.4f * headR),
+                        Offset(headC.x - headR, headC.y - headR), Size(2 * headR, 1.4f * headR))
+                }
+                val shoulders = Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(Rect(Offset(s.x - 1.25f * u * pop, shoulderY), Size(2.5f * u * pop, 2.4f * u * pop)), CornerRadius(0.95f * u))) }
+                clipPath(shoulders) {
+                    drawRect(Brush.verticalGradient(listOf(glowColor.copy(alpha = rim * 0.6f), Color.Transparent), shoulderY, shoulderY + 0.9f * u),
+                        Offset(s.x - 1.3f * u, shoulderY), Size(2.6f * u, 0.9f * u))
+                }
                 val box = Size(2 * headR, 2 * headR)
                 val corner = Offset(headC.x - headR, headC.y - headR)
-                drawArc(lerp(light.left, here, 0.5f).vivid().copy(alpha = rim), 190f, 82f, false, corner, box, style = stroke)
-                drawArc(lerp(here, light.right, 0.5f).vivid().copy(alpha = rim), 268f, 82f, false, corner, box, style = stroke)
-                drawArc(Color.White.copy(alpha = rim * 0.35f), 240f, 60f, false, corner, box, style = Stroke(stroke.width * 0.6f))
-                val sy = shoulderY + 0.12f * u
-                drawLine(here.vivid().copy(alpha = rim * 0.85f), Offset(s.x - 1.05f * u * pop, sy + 0.25f * u), Offset(s.x - 0.4f * u, sy), stroke.width)
-                drawLine(here.vivid().copy(alpha = rim * 0.85f), Offset(s.x + 0.4f * u, sy), Offset(s.x + 1.05f * u * pop, sy + 0.25f * u), stroke.width)
+                drawArc(lerp(light.left, here, 0.5f).vivid().copy(alpha = rim * 0.9f), 200f, 72f, false, corner, box, style = stroke)
+                drawArc(lerp(here, light.right, 0.5f).vivid().copy(alpha = rim * 0.9f), 268f, 72f, false, corner, box, style = stroke)
             }
         }
         // The seat back, between us and them, its top edge catching the screen's light; their shadow falls on it.
