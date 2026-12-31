@@ -83,7 +83,7 @@ object TheaterScene {
     fun DrawScope.drawTheater(guests: List<Guest>, light: RoomLight, front: Boolean, now: Long, text: TextMeasurer) {
         val w = size.width
         val h = size.height
-        val film = if (light.filmOn) (0.25f + 1.25f * light.brightness) * (1f - 0.55f * light.house) + light.pulse * 0.9f else 0f
+        val film = if (light.filmOn) (0.25f + 1.25f * light.brightness) * (1f - 0.55f * light.house) + light.pulse * 0.6f else 0f
         val ambient = if (light.filmOn) 0.12f + 0.68f * light.house else 0.75f
         fun lit(base: Color, filmColor: Color = light.average, amount: Float = film, extra: Float = 0f): Color {
             val a = ambient + extra
@@ -151,8 +151,7 @@ object TheaterScene {
             // Ears, then the back of the head.
             drawCircle(skin, 0.24f * headR, Offset(headC.x - 0.97f * headR, headC.y + 0.1f * headR))
             drawCircle(skin, 0.24f * headR, Offset(headC.x + 0.97f * headR, headC.y + 0.1f * headR))
-            drawCircle(skin, headR, headC)
-            drawHairBack(g.look, headC, headR, hair, lit(g.look.topColor, light.average, film * back, 0f))
+            drawHairBack(g.look, headC, headR, hair, skin, lit(g.look.topColor, light.average, film * back, 0f))
             // Rim light: the picture's left edge on their left side, its right edge on their right.
             if (light.filmOn) {
                 val rim = (0.25f + 0.75f * light.brightness + light.pulse).coerceIn(0f, 1f) * (1f - light.house * 0.8f)
@@ -175,29 +174,28 @@ object TheaterScene {
         }
     }
 
-    private fun DrawScope.drawHairBack(look: TheaterLook, c: Offset, r: Float, hair: Color, beanie: Color) {
-        when (look.hair.mod(6)) {
-            0 -> drawArc(hair, 160f, 220f, true, Offset(c.x - r, c.y - r), Size(2 * r, 2 * r)) // short
-            1 -> { // spiky
-                drawArc(hair, 160f, 220f, true, Offset(c.x - r, c.y - r), Size(2 * r, 2 * r))
-                for (k in -2..2) spike(Offset(c.x + k * 0.4f * r, c.y - 0.85f * r + kotlin.math.abs(k) * 0.12f * r), 0.32f * r, 0.55f * r, hair)
+    /** The back of the head: hair over almost all of it, the nape of the neck showing at the bottom. */
+    private fun DrawScope.drawHairBack(look: TheaterLook, c: Offset, r: Float, hair: Color, skin: Color, beanie: Color) {
+        val style = look.hair.mod(6)
+        drawCircle(hair, r, c)
+        if (style != 2) {
+            clipPath(Path().apply { addOval(Rect(c, r)) }) {
+                drawRoundRect(skin, Offset(c.x - 0.34f * r, c.y + 0.62f * r), Size(0.68f * r, 0.5f * r), CornerRadius(0.2f * r))
             }
-            2 -> { // long
-                drawCircle(hair, r * 1.02f, c)
-                drawRoundRect(hair, Offset(c.x - 1.02f * r, c.y), Size(2.04f * r, 1.55f * r), CornerRadius(0.5f * r))
-            }
-            3 -> { // bun
-                drawArc(hair, 160f, 220f, true, Offset(c.x - r, c.y - r), Size(2 * r, 2 * r))
-                drawCircle(hair, 0.42f * r, Offset(c.x, c.y - 1.05f * r))
-            }
+        }
+        when (style) {
+            1 -> for (k in -2..2) spike(Offset(c.x + k * 0.4f * r, c.y - 0.85f * r + kotlin.math.abs(k) * 0.12f * r), 0.32f * r, 0.55f * r, hair)
+            2 -> drawRoundRect(hair, Offset(c.x - 1.02f * r, c.y), Size(2.04f * r, 1.55f * r), CornerRadius(0.5f * r)) // long
+            3 -> drawCircle(hair, 0.42f * r, Offset(c.x, c.y - 1.05f * r)) // bun
             4 -> for (k in 0 until 9) { // curly
                 val a = PI * (0.95 + k * 0.137)
                 drawCircle(hair, 0.42f * r, Offset(c.x + (0.78f * r * kotlin.math.cos(a)).toFloat(), c.y + (0.78f * r * sin(a)).toFloat()))
             }
-            else -> { // beanie, in their top's colour
+            5 -> { // beanie, in their top's colour
                 drawArc(beanie, 175f, 190f, true, Offset(c.x - 1.04f * r, c.y - 1.06f * r), Size(2.08f * r, 2.08f * r))
                 drawCircle(beanie, 0.22f * r, Offset(c.x, c.y - 1.08f * r))
             }
+            else -> Unit
         }
     }
 
