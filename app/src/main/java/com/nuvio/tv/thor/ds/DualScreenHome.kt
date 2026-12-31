@@ -223,6 +223,7 @@ internal fun DualScreenHome(
     onBrowse: (() -> Unit)? = null,
 ) {
     var touchpad by remember { mutableStateOf(false) }
+    var joiningParty by remember { mutableStateOf(false) }
     val accent = MaterialTheme.colorScheme.primary
     val haptic = LocalHapticFeedback.current
     val tap: (() -> Unit) -> Unit = { action ->
@@ -239,6 +240,8 @@ internal fun DualScreenHome(
     ) {
         if (touchpad) {
             TouchpadPage(host = host, accent = accent, onClose = { tap { touchpad = false } })
+        } else if (joiningParty) {
+            JoinPartyPad(accent = accent, tap = tap, onClose = { joiningParty = false })
         } else {
             HomePage(
                 now = now,
@@ -249,6 +252,7 @@ internal fun DualScreenHome(
                 onTouchpad = { tap { touchpad = true; host.cursor.wake() } },
                 onHide = { tap(onHide) },
                 onBrowse = onBrowse?.let { browse -> { tap(browse) } },
+                onJoinParty = { joiningParty = true },
             )
         }
     }
@@ -264,9 +268,10 @@ private fun HomePage(
     onTouchpad: () -> Unit,
     onHide: () -> Unit,
     onBrowse: (() -> Unit)?,
+    onJoinParty: () -> Unit,
 ) {
     val context = LocalContext.current
-    val continueItems by ThorData.continueItems().collectAsState(initial = emptyList())
+    val continueItems by remember { ThorData.continueItems() }.collectAsState(initial = emptyList())
 
     Column(
         modifier = Modifier
@@ -324,6 +329,8 @@ private fun HomePage(
             }
         }
 
+        Spacer(Modifier.height(14.dp))
+        WatchPartyCard(accent = accent, tap = tap, onJoin = onJoinParty)
         Spacer(Modifier.height(16.dp))
         FavoriteChannelsRow(accent = accent) { channel ->
             tap { DualScreenAppBridge.navigator?.playLiveChannel(channel.key) }

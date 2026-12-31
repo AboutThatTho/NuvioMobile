@@ -86,6 +86,9 @@ internal object Ambilight {
 
     fun isSampling(): Boolean = running
 
+    /** The watch-party theater is on screen: it wants the picture's bottom strip for its projector light. */
+    @Volatile var theaterOpen = false
+
     /** Glow everywhere: follow the main screen in menus and trailers too, not only videos. */
     fun setGlowEverywhere(on: Boolean) {
         glowEverywhere = on
@@ -358,7 +361,7 @@ internal object Ambilight {
         for ((index, w) in weights.withIndex()) AmbilightAnalysis.spot(analysis, w, vivid, raw, index * 3)
 
         // Ambient mode: the strip of picture under the bottom screen, for its blurred continuation.
-        if (DualScreenSettings.isOn(DualScreenSettings.Feature.AmbientMode)) {
+        if (DualScreenSettings.isOn(DualScreenSettings.Feature.AmbientMode) || theaterOpen) {
             mutableAmbientStrip.value = AmbilightAnalysis.ambientStrip(pixels, width, top, left, columns, rows)
         }
 

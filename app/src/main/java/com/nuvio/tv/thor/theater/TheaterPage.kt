@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -76,11 +77,16 @@ internal fun AmbiColors.forTheater(): TheaterLight {
     return TheaterLight(left, right, average, Color(average).luminance().coerceIn(0f, 1f), pulse)
 }
 
+/** The popcorn message in the party chat: "🍿 → Name". Other Nuvio apps show it as a line of chat. */
+private const val POPCORN = "🍿 → "
+
 /**
- * The remote's Theater tab: the watch party as a movie theater, like Netflix parties on the Xbox 360. Everyone sits in
- * the row along the bottom, seen from behind, looking up at the top screen; the film lights them and the room (from
- * Ambilight); the house lights come up on pause; reactions pop over heads, flash the joystick lights and tap the
- * motors, and so does someone arriving. Tap an empty seat to move there.
+ * The remote's Theater tab: the watch party as a movie theater, like the Xbox 360's Netflix parties and past them.
+ * Everyone sits in the row along the bottom, seen from behind, looking up at the top screen; the film's own picture
+ * spills down as the projector's light and lights them (from Ambilight); the house lights come up on pause. Reactions are
+ * acted out (cheer, clap, laugh, gasp, hearts, tears) and flash the joystick lights; chat appears in speech bubbles;
+ * tap someone to throw popcorn at them, tap an empty seat to move there. The host wears a crown; anyone whose player is
+ * loading or buffering shows a spinner, and anyone in the menus is faded. Y opens the emote bar on the controller.
  */
 @Composable
 internal fun TheaterTab() {
@@ -98,20 +104,65 @@ internal fun TheaterTab() {
     val lighting by TheaterPrefs.lighting.collectAsState()
     val mine by TheaterPrefs.mine.collectAsState()
     val seatPick by TheaterPrefs.seat.collectAsState()
+    val pad by com.nuvio.tv.thor.ds.DualScreenGamepad.ui.collectAsState()
+    val messages by repo.chat.messages.collectAsState()
+    val partyPlayback by repo.playback.collectAsState()
     var editing by remember { mutableStateOf(false) }
     var chatting by remember { mutableStateOf(false) }
     val accent = MaterialTheme.colorScheme.primary
 
-    // Reactions (by name, as the party sends them) and arrivals (by member id).
+    // Reactions (by name, as the party sends them), arrivals (by member id), speech bubbles and popcorn.
     val reacted = remember { mutableStateMapOf<String, Pair<String, Long>>() }
     val arrived = remember { mutableStateMapOf<String, Long>() }
+    val bubbles = remember { mutableStateMapOf<String, Pair<String, Long>>() }
+    val thrown = remember { mutableStateMapOf<String, Long>() }
+    val flying = remember { androidx.compose.runtime.mutableStateListOf<Pair<Pair<String, String>, Long>>() }
+    val seen = remember { mutableSetOf<String>().apply { messages.forEach { add(it.key) } } }
     val known = remember { mutableSetOf<String>().apply { party.members.forEach { add(it.id) } } }
+    var banner by remember { mutableStateOf<Pair<String, Long>?>(null) }
+
     LaunchedEffect(repo) {
         repo.chat.reactions.collect { r ->
             reacted[r.name] = r.emoji to SystemClock.uptimeMillis()
             ThorFx.flash(emojiColor(r.emoji).toArgb(), 380L)
             ThorFx.tap(context, strong = false)
         }
+    }
+    LaunchedEffect(repo) {
+        repo.events.collect { e ->
+            val text = when (e) {
+                is com.nuvio.tv.core.party.PartyEvent.MemberJoined -> "${e.name} joined"
+                is com.nuvio.tv.core.party.PartyEvent.MemberLeft -> "${e.name} left"
+                is com.nuvio.tv.core.party.PartyEvent.MediaChanged -> "Now watching ${e.media.title}"
+                is com.nuvio.tv.core.party.PartyEvent.ControlChanged -> if (e.hostOnly) "Only the host controls playback" else "Everyone can control playback"
+                else -> null
+            }
+            if (text != null) banner = text to SystemClock.uptimeMillis()
+        }
+    }
+    // Who paused or played, from the party's playback.
+    LaunchedEffect(partyPlayback?.seq) {
+        val pb = partyPlayback ?: return@LaunchedEffect
+        val who = party.member(pb.memberId)?.displayName ?: return@LaunchedEffect
+        if (pb.memberId == party.memberId) return@LaunchedEffect
+        banner = (if (pb.paused) "$who paused" else "$who pressed play") to SystemClock.uptimeMillis()
+    }
+    // New chat: a bubble over the sender, or popcorn flying.
+    LaunchedEffect(messages.size) {
+        val now = SystemClock.uptimeMillis()
+        messages.filter { it.key !in seen }.forEach { m ->
+            seen += m.key
+            val sender = m.guest ?: m.name
+            if (m.body.startsWith(POPCORN)) {
+                val target = m.body.removePrefix(POPCORN).trim()
+                thrown[sender] = now
+                flying += (sender to target) to now
+                if (target == party.member(party.memberId)?.displayName) ThorFx.tap(context, strong = false)
+            } else {
+                bubbles[sender] = m.body to now
+            }
+        }
+        flying.removeAll { now - it.second > 2_000L }
     }
     val ids = party.members.map { it.id }
     LaunchedEffect(ids) {
@@ -125,31 +176,90 @@ internal fun TheaterTab() {
         ThorFx.tap(context, strong = true)
     }
 
-    val guests = guestsOf(party, mine, seatPick, reacted, arrived)
+    val guests = guestsOf(party, mine, seatPick, reacted, arrived, bubbles, thrown)
+    val byName = guests.associateBy { it.name }
+    val throws = flying.mapNotNull { (who, at) ->
+        val from = byName[who.first]?.seat ?: return@mapNotNull null
+        val to = byName[who.second]?.seat ?: return@mapNotNull null
+        Throw(from, to, at)
+    }
+    val me = guests.firstOrNull { it.me }
+    fun throwAt(target: Guest) = repo.chat.send(POPCORN + target.name)
 
-    if (editing) {
-        LookEditor(mine ?: guests.firstOrNull { it.me }?.look ?: TheaterLook.of(party.memberId, "", null), onDone = { editing = false })
-        return
+    // The controller's emote bar sends from here.
+    androidx.compose.runtime.DisposableEffect(repo) {
+        com.nuvio.tv.thor.ds.TheaterControls.onEmote = { index ->
+            val emoji = PartyChat.REACTIONS.getOrNull(index)
+            if (emoji != null) repo.react(emoji)
+            else guests.firstOrNull { !it.me }?.let { throwAt(it) } // popcorn: at the nearest friend
+        }
+        Ambilight.theaterOpen = true
+        onDispose {
+            com.nuvio.tv.thor.ds.TheaterControls.onEmote = null
+            Ambilight.theaterOpen = false
+        }
     }
 
+    if (editing) {
+        LookEditor(mine ?: me?.look ?: TheaterLook.of(party.memberId, "", null), onDone = { editing = false })
+        return
+    }
     if (chatting) {
         PartyChatView(repo, accent, onTheater = { chatting = false })
         return
     }
 
+    // Everyone waiting on someone's player (Jellyfin SyncPlay-style): who.
+    val waitingOn = guests.filter { it.status == GuestStatus.Waiting }.map { it.name }
+
     Column(Modifier.fillMaxSize()) {
-        TheaterView(guests, playing, front = false, lighting = lighting, modifier = Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(16.dp))) { seat: Int ->
-            if (guests.none { it.seat == seat }) TheaterPrefs.setSeat(seat)
+        Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(16.dp))) {
+            TheaterView(guests, playing, front = false, lighting = lighting, modifier = Modifier.fillMaxSize(), throws = throws) { seat: Int ->
+                val target = guests.firstOrNull { it.seat == seat }
+                when {
+                    target == null -> TheaterPrefs.setSeat(seat)
+                    !target.me -> throwAt(target)
+                }
+            }
+            // News along the top: who joined, left, paused.
+            val b = banner
+            val nowMs = SystemClock.uptimeMillis()
+            val line = when {
+                partyPlayback?.waiting == true && waitingOn.isNotEmpty() -> "Waiting for " + waitingOn.joinToString(", ") + "…"
+                b != null && nowMs - b.second < 3_500L -> b.first
+                else -> null
+            }
+            if (line != null) {
+                Text(
+                    line, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 10.dp).clip(RoundedCornerShape(14.dp))
+                        .background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+            if (banner != null) LaunchedEffect(banner) { kotlinx.coroutines.delay(3_600L); banner = null }
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            PartyChat.REACTIONS.forEach { emoji ->
-                Box(Modifier.size(42.dp).clip(CircleShape).background(Surface).clickable { repo.react(emoji) }, contentAlignment = Alignment.Center) {
-                    Text(emoji, fontSize = 20.sp)
-                }
+            (PartyChat.REACTIONS + "🍿").forEachIndexed { index, emoji ->
+                val focused = pad.emoteIndex == index
+                Box(
+                    Modifier.size(40.dp).clip(CircleShape).background(if (focused) accent.copy(alpha = 0.35f) else Surface)
+                        .border(if (focused) 2.dp else 0.dp, if (focused) accent else Color.Transparent, CircleShape)
+                        .clickable {
+                            if (emoji == "🍿") guests.firstOrNull { !it.me }?.let { throwAt(it) } else repo.react(emoji)
+                        },
+                    contentAlignment = Alignment.Center,
+                ) { Text(emoji, fontSize = 19.sp) }
             }
             Spacer(Modifier.weight(1f))
             Chip("Chat", selected = false, accent = accent) { chatting = true }
+        }
+        Spacer(Modifier.height(6.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                if (pad.emoteIndex >= 0) "◀ ▶ pick · A send · B close" else "Tap a friend to throw popcorn · Y emotes",
+                color = Muted, fontSize = 11.sp, modifier = Modifier.weight(1f),
+            )
             Chip("Lights", selected = lighting, accent = accent) { TheaterPrefs.setLighting(!lighting) }
             Chip("My look", selected = false, accent = accent) { editing = true }
         }
@@ -174,8 +284,11 @@ internal fun TheaterView(
     guests: List<Guest>, playing: Boolean, front: Boolean, lighting: Boolean, modifier: Modifier,
     /** Pictures for checking the look: a fixed light and moment instead of the live ones. */
     still: Pair<TheaterLight?, Long>? = null,
+    throws: List<Throw> = emptyList(),
     onSeat: (Int) -> Unit = {},
 ) {
+    val strip by Ambilight.ambientStrip.collectAsState()
+    val pictureImage = remember(strip) { strip?.asImageBitmap() }
     val text = rememberTextMeasurer()
     val live by Ambilight.colors.collectAsState()
     val picture = if (still != null) still.first else live?.forTheater()
@@ -198,7 +311,7 @@ internal fun TheaterView(
             detectTapGestures { o -> TheaterScene.seatAt(o, size.width.toFloat(), size.height.toFloat(), front)?.let(onSeat) }
         },
     ) {
-        now.let { drawTheater(guests, light, front, it, text) }
+        now.let { drawTheater(guests, light, front, it, text, throws, if (still == null) pictureImage else null) }
     }
 }
 
@@ -208,21 +321,41 @@ private fun guestsOf(
     seatPick: Int,
     reacted: Map<String, Pair<String, Long>>,
     arrived: Map<String, Long>,
+    bubbles: Map<String, Pair<String, Long>> = emptyMap(),
+    thrown: Map<String, Long> = emptyMap(),
 ): List<Guest> {
     val taken = mutableSetOf<Int>()
     val me = party.members.firstOrNull { it.id == party.memberId }
     val mySeat = seatPick.takeIf { it in 0 until TheaterScene.SEATS } ?: MY_USUAL_SEAT
     val out = ArrayList<Guest>()
+    fun statusOf(id: String): GuestStatus {
+        val p = party.presence[id] ?: return GuestStatus.Watching
+        return when {
+            p.mediaKey != null && p.mediaKey != party.media.key -> GuestStatus.Away
+            p.status == com.nuvio.tv.core.party.PartyMemberStatus.Browsing -> GuestStatus.Away
+            p.status == com.nuvio.tv.core.party.PartyMemberStatus.Loading ||
+                p.status == com.nuvio.tv.core.party.PartyMemberStatus.Buffering ||
+                p.status == com.nuvio.tv.core.party.PartyMemberStatus.Behind -> GuestStatus.Waiting
+            else -> GuestStatus.Watching
+        }
+    }
+    fun guest(m: com.nuvio.tv.core.party.PartyMember, seat: Int, isMe: Boolean, look: TheaterLook): Guest {
+        val r = reacted[m.displayName]
+        val b = bubbles[m.displayName]
+        return Guest(
+            m.id, m.displayName, look, seat, isMe, arrived[m.id] ?: 0L, r?.first, r?.second ?: 0L,
+            host = m.id == party.hostMemberId, status = statusOf(m.id),
+            bubble = b?.first, bubbleAt = b?.second ?: 0L, throwAt = thrown[m.displayName] ?: 0L,
+        )
+    }
     if (me != null) {
         taken += mySeat
-        val r = reacted[me.displayName]
-        out += Guest(me.id, me.displayName, mine ?: TheaterLook.of(me.id, me.displayName, me.avatarColor), mySeat, true, arrived[me.id] ?: 0L, r?.first, r?.second ?: 0L)
+        out += guest(me, mySeat, true, mine ?: TheaterLook.of(me.id, me.displayName, me.avatarColor))
     }
     party.members.filter { it.id != party.memberId }.forEach { m ->
         val seat = FILL.firstOrNull { it !in taken } ?: return@forEach
         taken += seat
-        val r = reacted[m.displayName]
-        out += Guest(m.id, m.displayName, TheaterLook.of(m.id, m.displayName, m.avatarColor), seat, false, arrived[m.id] ?: 0L, r?.first, r?.second ?: 0L)
+        out += guest(m, seat, false, TheaterLook.of(m.id, m.displayName, m.avatarColor))
     }
     return out
 }

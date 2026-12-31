@@ -19,6 +19,9 @@ import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.ui.graphics.vector.ImageVector
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -83,6 +86,20 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     add(
         MoreEntry("Ambilight", Icons.Rounded.LightMode, if (Ambilight.enabled.value) "On" else "Off") { Ambilight.toggle() },
     )
+    // Watch Together: the code to read out, who controls playback, leaving; or starting one.
+    val party = com.nuvio.tv.thor.ThorHub.party()
+    val partyRepo = ThorData.deps()?.partyRepository()
+    if (party != null && partyRepo != null) {
+        add(MoreEntry("Party code " + com.nuvio.tv.core.party.formatPartyCode(party.code), Icons.Rounded.Groups, "${party.members.size} watching") { })
+        if (party.isHost) {
+            add(MoreEntry("Only I control playback", Icons.Rounded.Lock, if (party.hostOnly) "On" else "Off") { partyRepo.setHostOnly(!party.hostOnly) })
+        }
+        add(MoreEntry(if (party.isHost) "End watch party" else "Leave watch party", Icons.AutoMirrored.Rounded.Logout) {
+            if (party.isHost) partyRepo.end() else partyRepo.leave()
+        })
+    } else if (state.liveChannelKey == null && partyRepo?.canUse?.value == true) {
+        add(MoreEntry("Start a watch party", Icons.Rounded.Groups, "Friends join with a code") { it.openPartyPanel() })
+    }
     add(MoreEntry("Speed " + formatSpeed(state.playbackSpeed), Icons.Rounded.Speed) { it.cycleSpeed() })
     add(MoreEntry(state.resizeModeLabel.ifBlank { "Resize" }, Icons.Rounded.Fullscreen) { it.cycleResizeMode() })
     if (!state.subtitlesOff) {
@@ -176,7 +193,16 @@ internal data class GamepadUi(
     val blanked: Boolean = false,
     /** The Live TV group shown in the Channels and Guide tabs (null: the playing channel's group). */
     val liveGroupId: String? = null,
+    /** The theater's emote bar (Y, like the Xbox 360's movie parties): the highlighted emote, or -1 when closed. */
+    val emoteIndex: Int = -1,
 )
+
+/** What the theater does with the controller's emote bar (set while the Theater tab is showing). */
+internal object TheaterControls {
+    /** Emotes in the bar: the party's reactions, then popcorn. */
+    const val COUNT = 7
+    @Volatile var onEmote: ((Int) -> Unit)? = null
+}
 
 /**
  * Maps the AYN Thor's buttons (or any gamepad) to the player while the dual-screen remote
@@ -291,6 +317,32 @@ internal object DualScreenGamepad {
 
         val repeat = event.repeatCount > 0
         val menu = remoteVisible && mutableUi.value.menuOpen
+        // The theater's emote bar: Y opens it, left / right pick, A sends, B closes.
+        if (remoteVisible && mutableUi.value.tab == RemoteTab.Theater && TheaterControls.onEmote != null) {
+            val open = mutableUi.value.emoteIndex >= 0
+            val used = when {
+                code == KeyEvent.KEYCODE_BUTTON_Y -> {
+                    if (!repeat) mutableUi.update { it.copy(emoteIndex = if (open) -1 else 0) }
+                    true
+                }
+                !open -> false
+                code == KeyEvent.KEYCODE_DPAD_LEFT -> { mutableUi.update { it.copy(emoteIndex = (it.emoteIndex - 1).mod(TheaterControls.COUNT)) }; true }
+                code == KeyEvent.KEYCODE_DPAD_RIGHT -> { mutableUi.update { it.copy(emoteIndex = (it.emoteIndex + 1).mod(TheaterControls.COUNT)) }; true }
+                code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_DPAD_CENTER -> {
+                    if (!repeat) TheaterControls.onEmote?.invoke(mutableUi.value.emoteIndex)
+                    true
+                }
+                code == KeyEvent.KEYCODE_BUTTON_B || code == KeyEvent.KEYCODE_BACK -> {
+                    mutableUi.update { it.copy(emoteIndex = -1) }
+                    true
+                }
+                else -> false
+            }
+            if (used) {
+                consumedDownKeys += code
+                return true
+            }
+        }
         // Live TV keeps its own D-pad (channel up / down, the guide) unless the bottom-screen menu is open.
         if (state.liveChannelKey != null && !menu && code in LIVE_OWN_KEYS) return false
         val consumed = when (code) {

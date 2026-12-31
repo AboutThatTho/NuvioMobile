@@ -124,6 +124,9 @@ interface DualScreenPlayerActions {
     /** Changes to another Live TV channel in place, keeping the player open. */
     fun switchLiveChannel(key: String)
 
+    /** Opens the player's Watch Party panel (to start one). */
+    fun openPartyPanel() {}
+
     /** Local playback controls used while the picture is cast to a TV. */
     fun setLocalMuted(muted: Boolean) {}
     fun setLocalPlaying(playing: Boolean) {}
@@ -181,6 +184,9 @@ interface DualScreenAppNavigator {
 
     /** Opens a title's page. */
     fun openDetails(type: String, id: String, title: String)
+
+    /** Watch with the watch party this device is in (its title's sources, unless it's already playing here). */
+    fun openParty()
 }
 
 /** A Continue watching card on the bottom screen's home. */

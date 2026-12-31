@@ -13,6 +13,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.preview
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.openParty
 import com.nuvio.tv.ui.screens.player.PlayerEvent
 import com.nuvio.tv.ui.screens.player.PlayerUiState
 import com.nuvio.tv.ui.screens.player.PlaybackTimelineState
@@ -204,6 +205,7 @@ internal object PlayerBridge {
         override fun exitPlayer() = ThorData.back()
         override fun nudgeSubtitleDelay(deltaMs: Int) = vm.onEvent(PlayerEvent.OnAdjustSubtitleDelay(deltaMs))
         override fun switchLiveChannel(key: String) = Unit
+        override fun openPartyPanel() = vm.onEvent(PlayerEvent.OnShowPartyPanel)
     }
 }
 
@@ -316,6 +318,11 @@ fun ThorNav(nav: NavHostController) {
                 val channel = deps.liveTvRepository().channels.value.firstOrNull { it.key == key } ?: return
                 deps.livePlayback().play(channel)
                 runCatching { nav.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true } }
+            }
+
+            override fun openParty() {
+                val party = ThorData.deps()?.partyRepository()?.state?.value?.party ?: return
+                runCatching { nav.openParty(party) }
             }
 
             override fun openDetails(type: String, id: String, title: String) {

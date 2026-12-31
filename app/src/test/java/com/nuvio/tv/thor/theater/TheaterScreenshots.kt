@@ -33,12 +33,12 @@ class TheaterScreenshots {
     private val now = 100_000L
 
     private fun guests(reaction: Boolean = false, arrival: Boolean = false, all: Boolean = true) = listOf(
-        Guest("1", "Ron", TheaterLook(2, 1, 0, 5, 0), 2, me = true, reaction = if (reaction) "😂" else null, reactedAt = if (reaction) now - 250 else 0L),
-        Guest("2", "Maya", TheaterLook(1, 2, 4, 7, 1), 1, me = false),
-        Guest("3", "Dre", TheaterLook(4, 5, 0, 0, 2), 3, me = false, reaction = if (reaction) "🔥" else null, reactedAt = if (reaction) now - 900 else 0L),
-        Guest("4", "Kenji", TheaterLook(0, 4, 1, 3, 3), 0, me = false, arrivedAt = if (arrival) now - 260 else 0L),
-        Guest("5", "Sam", TheaterLook(3, 3, 3, 9, 0), 4, me = false),
-        Guest("6", "Lena", TheaterLook(2, 0, 2, 1, 1), 7, me = false),
+        Guest("1", "Ron", TheaterLook(2, 1, 0, 5, 0), 2, me = true, reaction = if (reaction) "🔥" else null, reactedAt = if (reaction) now - 600 else 0L),
+        Guest("2", "Maya", TheaterLook(1, 2, 4, 7, 1), 1, me = false, host = true, bubble = if (reaction) "no way he just did that" else null, bubbleAt = if (reaction) now - 1_000 else 0L),
+        Guest("3", "Dre", TheaterLook(4, 5, 0, 0, 2), 3, me = false, status = GuestStatus.Waiting, reaction = if (reaction) "😂" else null, reactedAt = if (reaction) now - 900 else 0L),
+        Guest("4", "Kenji", TheaterLook(0, 4, 1, 3, 3), 0, me = false, arrivedAt = if (arrival) now - 260 else 0L, reaction = if (reaction) "😍" else null, reactedAt = if (reaction) now - 700 else 0L),
+        Guest("5", "Sam", TheaterLook(3, 3, 3, 9, 0), 4, me = false, reaction = if (reaction) "👏" else null, reactedAt = if (reaction) now - 500 else 0L, throwAt = if (reaction) now - 200 else 0L),
+        Guest("6", "Lena", TheaterLook(2, 0, 2, 1, 1), 7, me = false, status = GuestStatus.Away),
     ).let { if (all) it else it.take(3) }
 
     private val sunset = TheaterLight(Color(0xFFE8741C).toArgb(), Color(0xFF7A2FB8).toArgb(), Color(0xFFC0582C).toArgb(), 0.62f, 0f)
@@ -47,7 +47,10 @@ class TheaterScreenshots {
 
     private fun shoot(name: String, light: TheaterLight?, playing: Boolean = true, reaction: Boolean = false, arrival: Boolean = false, all: Boolean = true, front: Boolean = false) {
         compose.setContent {
-            TheaterView(guests(reaction, arrival, all), playing, front, lighting = true, Modifier.fillMaxSize().background(Color.Black), still = light to now)
+            TheaterView(
+                guests(reaction, arrival, all), playing, front, lighting = true, Modifier.fillMaxSize().background(Color.Black), still = light to now,
+                throws = if (reaction) listOf(Throw(4, 2, now - 380)) else emptyList(),
+            )
         }
         compose.mainClock.advanceTimeBy(5_000)
         compose.onRoot().captureRoboImage("$out/$name.png")
