@@ -886,6 +886,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThorHub.kt`: ThorHub
 - `ThorKeys.kt`: ThorKeys
 - `ThorRoutes.kt`: ThorRoutes
+- `ThorTriggers.kt`: ThorTriggers
 
 ## tv/thor/chat
 
@@ -916,7 +917,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodesPanel.kt`: EpisodesPick, EpisodesPanel()
 - `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
 - `LiveShim.kt`: LiveTvClock, LiveGroup, LiveGroupSection, LiveListState, LiveTvViewState, LiveTvRepository, LiveShim
-- `PartyHub.kt`: RecentParties, statusOf(), WatchPartyCard(), JoinPartyPad()
+- `PartyHub.kt`: RecentParties, statusOf(), WatchPartyCard(), WatchPartyCardContent(), JoinPartyPad()
 - `ThorFx.kt`: ThorFx, CinemaView, CinemaGlow()
 - `ThorGlue.kt`: ThorDsDeps, ThorDsTheme(), ThorData, PlayerBridge, LiveBridge, ThorNav()
 - `V2Style.kt`: V2, px(), pxSp(), v2Glow(), V2Button()
