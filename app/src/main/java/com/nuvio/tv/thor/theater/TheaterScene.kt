@@ -42,49 +42,52 @@ data class Guest(
 data class RoomLight(val left: Color, val right: Color, val average: Color, val brightness: Float, val pulse: Float, val house: Float, val filmOn: Boolean)
 
 /**
- * The watch-party theater, drawn: two rows of five seats, the screen, and the guests as Nuvio Thor's own characters.
- * Seen [front] (from the screen, looking at their faces) or from behind them (the screen ahead). The film's light falls on
- * everyone: faces and tops take its colours, from behind they are rim-lit outlines with shadows cast toward you, and it
- * all dims into film light when the movie plays and warms up when it's paused.
+ * The watch-party theater on the Thor's bottom screen, seen from behind the audience: rows of seats rising toward the
+ * top screen, which is the cinema's screen, the party in the row along the bottom with the backs of their heads to you,
+ * everyone looking up at it. The film's light comes down from the top edge into the dark room (its left edge's colour on
+ * the left, its right edge's on the right), strongest on the rows nearest the screen. It lights the tops of heads,
+ * shoulders and seat tops, throws their shadows down onto the seat backs, shows in the haze, flashes with the picture,
+ * and gives way to the warm house lights when the film is paused. (Seen from the front only in the My look preview.)
  */
 object TheaterScene {
-    const val SEATS = 10
-    private val WARM = Color(1f, 0.9f, 0.76f)
+    /** Three rows of five: 0-4 along the bottom (the party's row), 5-9 and 10-14 rising toward the screen. */
+    const val SEATS = 15
+    private val WARM = Color(1f, 0.88f, 0.72f)
     private val SEAT = Color(0xFF7A1F2B)
-    private val WALL = Color(0xFF14121A)
+    private val WALL = Color(0xFF0E0C12)
+    private val ROW_BASE = floatArrayOf(0.995f, 0.71f, 0.5f)
+    private val ROW_SCALE = floatArrayOf(1f, 0.72f, 0.52f)
+    private val ROW_FROM = floatArrayOf(0.1f, 0.19f, 0.26f)
+    /** Rows nearer the screen catch more of its light. */
+    private val ROW_LIGHT = floatArrayOf(1f, 1.15f, 1.3f)
 
-    /** Where seat [index] is: centre x, the floor line under it, and its size (1 = nearest). */
-    data class Spot(val x: Float, val base: Float, val scale: Float, val unit: Float)
+    /** Where seat [index] is: centre x, the floor line under it, its size (1 = nearest) and its row. */
+    data class Spot(val x: Float, val base: Float, val scale: Float, val unit: Float, val row: Int = 0)
 
     fun spot(index: Int, width: Float, height: Float, front: Boolean): Spot {
-        val row = index / 5 // 0: near the screen, 1: further back
+        val row = (index / 5).coerceIn(0, 2)
         var col = index % 5
-        val near = if (front) row == 0 else row == 1 // nearer the camera
-        if (front) col = 4 - col // looking back at the audience, their left is our right
-        val scale = if (near) 1f else 0.74f
-        val (from, to) = if (near) 0.1f to 0.9f else 0.19f to 0.81f
-        val x = width * (from + (to - from) * col / 4f)
-        val base = height * if (near) 0.96f else if (front) 0.6f else 0.66f
-        val unit = min(width * 0.062f, height * 0.085f) * scale
-        return Spot(x, base, scale, unit)
+        if (front) col = 4 - col // facing them, their left is our right
+        val from = ROW_FROM[row]
+        val x = width * (from + (1f - 2 * from) * col / 4f)
+        val base = height * if (front) 0.96f else ROW_BASE[row]
+        val scale = ROW_SCALE[row]
+        val unit = min(width * 0.082f, height * 0.072f) * scale
+        return Spot(x, base, scale, unit, row)
     }
 
-    /** The seat under a tap, if any. */
-    fun seatAt(point: Offset, width: Float, height: Float, front: Boolean): Int? {
-        val order = drawOrder(front).reversed() // nearest first
-        return order.firstOrNull { i ->
+    /** The seat under a tap, if any (nearest rows first). */
+    fun seatAt(point: Offset, width: Float, height: Float, front: Boolean): Int? =
+        (0 until SEATS).firstOrNull { i ->
             val s = spot(i, width, height, front)
-            Rect(s.x - 1.6f * s.unit, s.base - 5.2f * s.unit, s.x + 1.6f * s.unit, s.base).contains(point)
+            Rect(s.x - 1.6f * s.unit, s.base - 5.4f * s.unit, s.x + 1.6f * s.unit, s.base).contains(point)
         }
-    }
-
-    private fun drawOrder(front: Boolean): List<Int> = if (front) (5 until 10) + (0 until 5) else (0 until 5) + (5 until 10)
 
     fun DrawScope.drawTheater(guests: List<Guest>, light: RoomLight, front: Boolean, now: Long, text: TextMeasurer) {
         val w = size.width
         val h = size.height
-        val film = if (light.filmOn) (0.25f + 1.25f * light.brightness) * (1f - 0.55f * light.house) + light.pulse * 0.6f else 0f
-        val ambient = if (light.filmOn) 0.12f + 0.68f * light.house else 0.75f
+        val film = if (light.filmOn) (0.25f + 1.25f * light.brightness) * (1f - 0.6f * light.house) + light.pulse * 0.6f else 0f
+        val ambient = if (light.filmOn) 0.1f + 0.7f * light.house else 0.75f
         fun lit(base: Color, filmColor: Color = light.average, amount: Float = film, extra: Float = 0f): Color {
             val a = ambient + extra
             return Color(
@@ -93,88 +96,101 @@ object TheaterScene {
                 (base.blue * (a * WARM.blue + filmColor.blue * amount)).coerceIn(0f, 1f),
             )
         }
-
-        // ---- The room
-        drawRect(lit(WALL, amount = film * 0.6f, extra = 0.1f))
-        if (!front) {
-            // The screen, with the picture's colours across it, and the beam it throws into the room.
-            val screen = Rect(w * 0.1f, h * 0.05f, w * 0.9f, h * 0.36f)
-            val glow = 0.35f + 0.65f * light.brightness
-            val picture = if (light.filmOn && light.house < 0.98f) listOf(light.left, light.average, light.right).map { it.scaled(glow) } else listOf(Color(0xFF2A2A30), Color(0xFF33333A), Color(0xFF2A2A30))
-            drawRect(
-                Brush.radialGradient(listOf(light.average.copy(alpha = (0.45f * film).coerceIn(0f, 0.6f)), Color.Transparent), Offset(w / 2, screen.bottom), w * 0.75f),
-            )
-            drawRoundRect(Color.Black, Offset(screen.left - 6f, screen.top - 6f), Size(screen.width + 12f, screen.height + 12f), CornerRadius(8f))
-            drawRect(Brush.horizontalGradient(picture, screen.left, screen.right), screen.topLeft, screen.size)
-            drawRect(Color.White.copy(alpha = (light.pulse * 0.5f).coerceIn(0f, 0.5f)), screen.topLeft, screen.size)
-            // Curtains at the sides.
-            val curtain = lit(Color(0xFF5A0F1A), amount = film * 0.5f)
-            drawRect(curtain, Offset(0f, 0f), Size(w * 0.08f, h * 0.42f))
-            drawRect(curtain, Offset(w * 0.92f, 0f), Size(w * 0.08f, h * 0.42f))
-        } else {
-            // The back wall behind the audience, its exit signs, and the projector's beam over their heads.
-            drawRect(Brush.verticalGradient(listOf(lit(Color(0xFF221C26), amount = film * 0.8f), lit(WALL, amount = film * 0.4f)), 0f, h * 0.5f), Offset.Zero, Size(w, h * 0.5f))
-            drawRoundRect(Color(0xFF2BD46A).copy(alpha = 0.9f), Offset(w * 0.06f, h * 0.08f), Size(w * 0.07f, h * 0.035f), CornerRadius(3f))
-            drawRoundRect(Color(0xFF2BD46A).copy(alpha = 0.9f), Offset(w * 0.87f, h * 0.08f), Size(w * 0.07f, h * 0.035f), CornerRadius(3f))
-            drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.85f), light.average.copy(alpha = 0.4f), Color.Transparent), Offset(w / 2, h * 0.12f), w * 0.09f), w * 0.09f, Offset(w / 2, h * 0.12f))
+        if (front) {
+            drawRect(lit(Color(0xFF221C26), amount = film * 0.6f, extra = 0.1f))
+            for (i in 0 until 5) drawFrontSeat(spot(i, w, h, true), guests.firstOrNull { it.seat == i }, light, film, ::lit, now, text)
+            return
         }
-        // The floor.
-        drawRect(lit(Color(0xFF1C1418), amount = film * 0.35f), Offset(0f, h * if (front) 0.5f else 0.42f), Size(w, h))
+
+        // ---- The dark room, and the screen's light pouring down from the top edge.
+        drawRect(lit(WALL, amount = film * 0.35f, extra = 0.05f))
+        val beam = (0.18f + 0.55f * min(film, 1.6f) / 1.6f).coerceIn(0f, 0.75f) * (1f - 0.7f * light.house)
+        if (light.filmOn) {
+            drawRect(Brush.verticalGradient(listOf(light.average.copy(alpha = beam), light.average.copy(alpha = beam * 0.35f), Color.Transparent), 0f, h * 0.75f), Offset.Zero, Size(w, h * 0.75f))
+            drawRect(Brush.radialGradient(listOf(light.left.vivid().copy(alpha = beam * 0.8f), Color.Transparent), Offset(w * 0.15f, -h * 0.05f), w * 0.75f))
+            drawRect(Brush.radialGradient(listOf(light.right.vivid().copy(alpha = beam * 0.8f), Color.Transparent), Offset(w * 0.85f, -h * 0.05f), w * 0.75f))
+            // The screen's lower edge glowing just above the frame.
+            drawRect(Brush.horizontalGradient(listOf(light.left, light.average, light.right).map { it.vivid().copy(alpha = (0.35f + 0.6f * beam).coerceAtMost(1f)) }), Offset.Zero, Size(w, h * 0.012f))
+            // Haze drifting in the light.
+            for (k in 0 until 26) {
+                val seed = k * 7919
+                val x = ((seed % 1000) / 1000f * w + now * (0.004f + (k % 5) * 0.002f)) % w
+                val y = ((seed / 1000 % 1000) / 1000f * h * 0.6f + sin(now / 2400.0 + k).toFloat() * 14f).coerceAtLeast(0f)
+                val mote = lerp(light.left, light.right, x / w).vivid()
+                drawCircle(mote.copy(alpha = beam * 0.35f * (1f - y / (h * 0.65f)).coerceIn(0f, 1f)), 1.6f + (k % 3), Offset(x, y))
+            }
+            drawRect(Color.White.copy(alpha = (light.pulse * 0.25f).coerceIn(0f, 0.25f)), Offset.Zero, Size(w, h * 0.6f))
+        }
+        // Wall lights at the sides: warm and bright with the house lights up, a faint glow while the film plays.
+        val sconce = 0.15f + 0.85f * light.house
+        for (x in listOf(w * 0.03f, w * 0.97f)) for (y in listOf(h * 0.2f, h * 0.42f)) {
+            drawCircle(Brush.radialGradient(listOf(WARM.copy(alpha = 0.55f * sconce), Color.Transparent), Offset(x, y), w * 0.12f), w * 0.12f, Offset(x, y))
+            drawRoundRect(WARM.copy(alpha = 0.4f + 0.6f * sconce), Offset(x - 5f, y - 12f), Size(10f, 24f), CornerRadius(5f))
+        }
+        // Step lights along the aisles, one per row.
+        for (x in listOf(w * 0.035f, w * 0.965f)) for (row in 0 until 3) {
+            drawCircle(Color(0xFFFFB347).copy(alpha = 0.8f), 3.5f * ROW_SCALE[row] + 1f, Offset(x, h * ROW_BASE[row] - 6f))
+        }
 
         val bySeat = guests.associateBy { it.seat }
-        for (index in drawOrder(front)) {
-            val s = spot(index, w, h, front)
-            val guest = bySeat[index]
-            if (front) drawFrontSeat(s, guest, light, film, ::lit, now, text) else drawBackSeat(s, guest, light, film, ::lit, now, text)
+        for (row in 2 downTo 0) for (col in 0 until 5) {
+            val i = row * 5 + col
+            drawBackSeat(spot(i, w, h, false), bySeat[i], light, film * ROW_LIGHT[row], ::lit, now, text, w)
         }
     }
 
     // ------------------------------------------------------------------------------------------ from behind
 
-    private fun DrawScope.drawBackSeat(s: Spot, g: Guest?, light: RoomLight, film: Float, lit: (Color, Color, Float, Float) -> Color, now: Long, text: TextMeasurer) {
+    private fun DrawScope.drawBackSeat(s: Spot, g: Guest?, light: RoomLight, film: Float, lit: (Color, Color, Float, Float) -> Color, now: Long, text: TextMeasurer, w: Float) {
         val u = s.unit
-        val seatColor = lit(SEAT, light.average, film * 0.5f, 0f)
+        // The light where this seat is: the screen's left colour on the left of the room, its right colour on the right.
+        val here = lerp(light.left, light.right, (s.x / w).coerceIn(0f, 1f))
+        val rim = if (light.filmOn) ((0.3f + 0.7f * light.brightness + light.pulse) * ROW_LIGHT[s.row]).coerceIn(0f, 1f) * (1f - light.house * 0.75f) else 0f
+        val stroke = Stroke(width = max(2f, 0.15f * u))
         if (g != null) {
             val pop = popScale(now, g.arrivedAt)
             val bounce = bounce(now, g.reactedAt) * u
-            val headC = Offset(s.x, s.base - 4.1f * u * pop - bounce)
-            val headR = u * pop
-            // Shadow thrown toward us by the screen's light.
-            val shadowAlpha = (0.15f + 0.4f * min(film, 1.2f) / 1.2f) * (1f - light.house * 0.6f)
-            drawOval(Color.Black.copy(alpha = shadowAlpha.coerceIn(0f, 0.55f)), Offset(s.x - 1.5f * u, s.base - 0.2f * u), Size(3f * u, 1.1f * u))
-            // In silhouette: the light is ahead of them.
-            val back = 0.45f
-            val top = lit(g.look.topColor, light.average, film * back, -0.04f)
-            val hair = lit(g.look.hairTint, light.average, film * back, 0f)
-            val skin = lit(g.look.skinColor, light.average, film * back, 0f)
-            drawRoundRect(top, Offset(s.x - 1.2f * u * pop, s.base - 3.15f * u * pop - bounce), Size(2.4f * u * pop, 2.2f * u * pop), CornerRadius(0.9f * u))
-            // Ears, then the back of the head.
-            drawCircle(skin, 0.24f * headR, Offset(headC.x - 0.97f * headR, headC.y + 0.1f * headR))
-            drawCircle(skin, 0.24f * headR, Offset(headC.x + 0.97f * headR, headC.y + 0.1f * headR))
-            drawHairBack(g.look, headC, headR, hair, skin, lit(g.look.topColor, light.average, film * back, 0f))
-            // Rim light: the picture's left edge on their left side, its right edge on their right.
-            if (light.filmOn) {
-                val rim = (0.25f + 0.75f * light.brightness + light.pulse).coerceIn(0f, 1f) * (1f - light.house * 0.8f)
-                val stroke = Stroke(width = max(2f, 0.16f * u))
+            // Looking up: the head tipped back a little, the neck showing.
+            val headC = Offset(s.x, s.base - 4.25f * u * pop - bounce)
+            val headR = 1.02f * u * pop
+            val back = 0.4f
+            val top = lit(g.look.topColor, here, film * back, -0.03f)
+            val hair = lit(g.look.hairTint, here, film * back, 0f)
+            val skin = lit(g.look.skinColor, here, film * back, 0f)
+            val shoulderY = s.base - 3.3f * u * pop - bounce
+            drawRoundRect(skin, Offset(s.x - 0.32f * u * pop, headC.y + 0.4f * headR), Size(0.64f * u * pop, shoulderY - headC.y), CornerRadius(0.2f * u))
+            drawRoundRect(top, Offset(s.x - 1.25f * u * pop, shoulderY), Size(2.5f * u * pop, 2.4f * u * pop), CornerRadius(0.95f * u))
+            drawCircle(skin, 0.24f * headR, Offset(headC.x - 0.97f * headR, headC.y + 0.12f * headR))
+            drawCircle(skin, 0.24f * headR, Offset(headC.x + 0.97f * headR, headC.y + 0.12f * headR))
+            drawHairBack(g.look, headC, headR, hair, skin, lit(g.look.topColor, here, film * back, 0f))
+            if (rim > 0f) {
+                // The screen's light on the top of the head and along the shoulders.
                 val box = Size(2 * headR, 2 * headR)
                 val corner = Offset(headC.x - headR, headC.y - headR)
-                drawArc(light.left.vivid().copy(alpha = rim), 185f, 80f, false, corner, box, style = stroke)
-                drawArc(light.right.vivid().copy(alpha = rim), 275f, 80f, false, corner, box, style = stroke)
-                val sy = s.base - 3.15f * u * pop - bounce + 0.1f * u
-                drawLine(light.left.vivid().copy(alpha = rim * 0.8f), Offset(s.x - 1.1f * u * pop, sy + 0.3f * u), Offset(s.x - 0.35f * u, sy), stroke.width)
-                drawLine(light.right.vivid().copy(alpha = rim * 0.8f), Offset(s.x + 0.35f * u, sy), Offset(s.x + 1.1f * u * pop, sy + 0.3f * u), stroke.width)
+                drawArc(lerp(light.left, here, 0.5f).vivid().copy(alpha = rim), 190f, 82f, false, corner, box, style = stroke)
+                drawArc(lerp(here, light.right, 0.5f).vivid().copy(alpha = rim), 268f, 82f, false, corner, box, style = stroke)
+                drawArc(Color.White.copy(alpha = rim * 0.35f), 240f, 60f, false, corner, box, style = Stroke(stroke.width * 0.6f))
+                val sy = shoulderY + 0.12f * u
+                drawLine(here.vivid().copy(alpha = rim * 0.85f), Offset(s.x - 1.05f * u * pop, sy + 0.25f * u), Offset(s.x - 0.4f * u, sy), stroke.width)
+                drawLine(here.vivid().copy(alpha = rim * 0.85f), Offset(s.x + 0.4f * u, sy), Offset(s.x + 1.05f * u * pop, sy + 0.25f * u), stroke.width)
             }
         }
-        // The seat back, between us and them.
-        drawRoundRect(seatColor, Offset(s.x - 1.45f * u, s.base - 2.25f * u), Size(2.9f * u, 2.25f * u), CornerRadius(0.5f * u))
-        drawRoundRect(lit(SEAT, light.average, film * 1.1f, 0.05f), Offset(s.x - 1.45f * u, s.base - 2.25f * u), Size(2.9f * u, 0.22f * u), CornerRadius(0.4f * u))
+        // The seat back, between us and them, its top edge catching the screen's light; their shadow falls on it.
+        val seatTop = s.base - 2.35f * u
+        drawRoundRect(lit(SEAT, here, film * 0.45f, 0f), Offset(s.x - 1.5f * u, seatTop), Size(3f * u, 2.35f * u + 4f), CornerRadius(0.55f * u))
+        if (g != null && light.filmOn) {
+            drawOval(Color.Black.copy(alpha = (0.18f + 0.35f * rim).coerceAtMost(0.5f)), Offset(s.x - 0.95f * u, seatTop + 0.05f * u), Size(1.9f * u, 0.8f * u))
+        }
+        drawRoundRect(lit(SEAT, here, film * 1.25f, 0.06f), Offset(s.x - 1.5f * u, seatTop), Size(3f * u, 0.2f * u), CornerRadius(0.4f * u))
+        if (rim > 0f) drawRoundRect(here.vivid().copy(alpha = rim * 0.45f), Offset(s.x - 1.4f * u, seatTop), Size(2.8f * u, 0.07f * u), CornerRadius(0.1f * u))
+        // Arm rests between seats.
+        drawRoundRect(lit(Color(0xFF2A2026), here, film * 0.5f, 0f), Offset(s.x + 1.47f * u, s.base - 1.25f * u), Size(0.22f * u, 1.25f * u), CornerRadius(0.08f * u))
         if (g != null) {
-            nameTag(g, Offset(s.x, s.base - 5.55f * u - bounce(now, g.reactedAt) * u), s.scale, text)
-            reaction(g, Offset(s.x, s.base - 6.3f * u), u, now, text)
+            nameTag(g, Offset(s.x, s.base - 5.6f * u - bounce(now, g.reactedAt) * u), s.scale, text)
+            reaction(g, Offset(s.x, s.base - 6.4f * u), u, now, text)
         }
     }
 
-    /** The back of the head: hair over almost all of it, the nape of the neck showing at the bottom. */
     private fun DrawScope.drawHairBack(look: TheaterLook, c: Offset, r: Float, hair: Color, skin: Color, beanie: Color) {
         val style = look.hair.mod(6)
         drawCircle(hair, r, c)

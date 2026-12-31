@@ -71,7 +71,7 @@ object TheaterPrefs {
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         _front.value = p.getBoolean("front", false)
         _lighting.value = p.getBoolean("lighting", true)
-        _seat.value = p.getInt("seat", -1)
+        _seat.value = p.getInt("seat2", -1)
         if (p.contains("skin")) _mine.value = TheaterLook(p.getInt("skin", 0), p.getInt("hair", 0), p.getInt("hair_color", 0), p.getInt("top", 0), p.getInt("eyes", 0))
     }
 
@@ -86,5 +86,5 @@ object TheaterPrefs {
 
     fun setFront(on: Boolean) { _front.value = on; edit { putBoolean("front", on) } }
     fun setLighting(on: Boolean) { _lighting.value = on; edit { putBoolean("lighting", on) } }
-    fun setSeat(index: Int) { _seat.value = index; edit { putInt("seat", index) } }
+    fun setSeat(index: Int) { _seat.value = index; edit { putInt("seat2", index) } }
 }

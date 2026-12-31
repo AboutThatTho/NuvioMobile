@@ -65,8 +65,8 @@ import com.nuvio.tv.ui.screens.player.PlayerViewModel
 import com.nuvio.tv.livetv.mui.Mui
 
 /** Seats filled in this order: the middle of the front row first, then outwards and back. */
-private val FILL = listOf(2, 1, 3, 7, 6, 8, 0, 4, 5, 9)
-private const val MY_USUAL_SEAT = 7
+private val FILL = listOf(2, 1, 3, 0, 4, 7, 6, 8, 5, 9, 12, 11, 13, 10, 14)
+private const val MY_USUAL_SEAT = 2
 
 /**
  * The watch party as a movie theater on the Thor's bottom screen, like Netflix parties on the Xbox 360: everyone in a
@@ -81,7 +81,7 @@ internal fun TheaterPage(activity: ComponentActivity, repo: PartyRepository, vm:
     val state by repo.state.collectAsState()
     val party = state.party ?: return
     val playing = vm?.uiState?.collectAsState()?.value?.isPlaying ?: false
-    val front by TheaterPrefs.front.collectAsState()
+    val front = false // seen from behind the audience, looking up at the top screen
     val lighting by TheaterPrefs.lighting.collectAsState()
     val mine by TheaterPrefs.mine.collectAsState()
     val seatPick by TheaterPrefs.seat.collectAsState()
@@ -133,8 +133,6 @@ internal fun TheaterPage(activity: ComponentActivity, repo: PartyRepository, vm:
         }
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Pill("From behind", selected = !front) { TheaterPrefs.setFront(false) }
-            Pill("From the screen", selected = front) { TheaterPrefs.setFront(true) }
             Pill("Film lighting", selected = lighting) { TheaterPrefs.setLighting(!lighting) }
             Pill("My look") { editing = true }
         }
