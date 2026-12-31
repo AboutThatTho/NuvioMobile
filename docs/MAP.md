@@ -2110,6 +2110,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ThorScreenshots.kt`: ThorScreenshots
 
+## app/src/test/java/com/nuvio/tv/thor/ds
+
+- `SecondScreenShots.kt`: SecondScreenShots
+
 ## app/src/test/java/com/nuvio/tv/thor/theater
 
 - `TheaterScreenshots.kt`: TheaterScreenshots
