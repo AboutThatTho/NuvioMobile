@@ -118,7 +118,7 @@ internal fun TheaterPage(activity: ComponentActivity, repo: PartyRepository, vm:
     }
 
     Column(Modifier.fillMaxSize()) {
-        TheaterView(guests, playing, front, lighting, Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(16.dp))) { seat ->
+        TheaterView(guests, playing, front, lighting, Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(16.dp))) { seat: Int ->
             if (guests.none { it.seat == seat }) TheaterPrefs.setSeat(seat)
         }
         Spacer(Modifier.height(10.dp))
@@ -144,12 +144,18 @@ internal fun TheaterPage(activity: ComponentActivity, repo: PartyRepository, vm:
 
 /** The theater itself, drawn live; [onSeat] gets the seat under a tap. */
 @Composable
-internal fun TheaterView(guests: List<Guest>, playing: Boolean, front: Boolean, lighting: Boolean, modifier: Modifier, onSeat: (Int) -> Unit = {}) {
+internal fun TheaterView(
+    guests: List<Guest>, playing: Boolean, front: Boolean, lighting: Boolean, modifier: Modifier,
+    /** Pictures for checking the look: a fixed light and moment instead of the live ones. */
+    still: Pair<Ambilight.Light?, Long>? = null,
+    onSeat: (Int) -> Unit = {},
+) {
     val text = rememberTextMeasurer()
-    val picture by Ambilight.light.collectAsState()
+    val live by Ambilight.light.collectAsState()
+    val picture = if (still != null) still.first else live
     val house by animateFloatAsState(if (playing && picture != null) 0f else 1f, tween(if (playing) 2_400 else 1_200), label = "house")
-    val now by produceState(SystemClock.uptimeMillis()) {
-        while (true) withFrameMillis { value = SystemClock.uptimeMillis() }
+    val now by produceState(still?.second ?: SystemClock.uptimeMillis()) {
+        if (still == null) while (true) withFrameMillis { value = SystemClock.uptimeMillis() }
     }
     val p = picture
     val light = RoomLight(
