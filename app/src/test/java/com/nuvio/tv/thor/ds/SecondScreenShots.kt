@@ -98,7 +98,7 @@ class SecondScreenShots {
     }
 
     private val lastLight = film.copy(
-        title = "Last Light", episodeLabel = "S1 · E3 The crossing", skipLabel = null, kind = "series", hasEpisodes = true,
+        title = "Last Light", subtitlesOff = false, episodeLabel = "S1 · E3 The crossing", skipLabel = null, kind = "series", hasEpisodes = true,
         positionMs = 1_094_000L, durationMs = 2_880_000L, seasonNumber = 1, episodeNumber = 3,
         subtitleTracks = listOf(DualScreenTrack("0", "English", selected = true), DualScreenTrack("1", "Spanish")),
         markers = listOf(DualScreenMarker(380_000L, 400_000L, "intro"), DualScreenMarker(1_440_000L, 1_460_000L, "chapter"), DualScreenMarker(2_270_000L, 2_290_000L, "chapter")),

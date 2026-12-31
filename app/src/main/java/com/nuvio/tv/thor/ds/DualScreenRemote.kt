@@ -484,7 +484,7 @@ private fun Timeline(
     val shownPositionMs = if (duration > 0L) (shownFraction * duration).toLong() else state.positionMs
     val remainingMs = (duration - shownPositionMs).coerceAtLeast(0L)
     val seek by androidx.compose.runtime.rememberUpdatedState(onSeekTo)
-    Column(modifier = Modifier.fillMaxWidth().padding(top = px(8f))) {
+    Box(modifier = Modifier.fillMaxWidth().height(px(178f))) {
         androidx.compose.foundation.Canvas(
             Modifier.fillMaxWidth().height(px(130f)).padding(horizontal = px(4f))
                 .pointerInput(duration) {
@@ -512,7 +512,7 @@ private fun Timeline(
             }
             drawCircle(V2.PAPER, 20f * u, androidx.compose.ui.geometry.Offset(size.width * shownFraction, y))
         }
-        Row(modifier = Modifier.fillMaxWidth().padding(top = px(0f)), verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier = Modifier.fillMaxWidth().align(Alignment.BottomStart), verticalAlignment = Alignment.CenterVertically) {
             Text(formatTime(shownPositionMs), color = V2.PAPER, fontSize = pxSp(35f), fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             Text(
                 text = if (duration > 0L) "-" + formatTime(remainingMs) else "--:--",
@@ -572,7 +572,7 @@ private fun TransportRow(
                     modifier = Modifier.size(px(120f)),
                 )
             }
-            ButtonBadge("A", Modifier.align(Alignment.BottomEnd).padding(end = px(32f), bottom = px(6f)))
+            ButtonBadge("A", Modifier.align(Alignment.BottomEnd).padding(end = px(32f), bottom = px(30f)))
         }
         if (liveKey != null) {
             TransportButton(Icons.Rounded.KeyboardArrowUp, "Channel up", "R1") {
@@ -649,7 +649,7 @@ private fun TabSelector(
                     .background(if (isSelected) V2.GOLD else V2.SURFACE)
                     .border(if (menuOpen && isSelected) px(5f) else 0.dp, if (menuOpen && isSelected) V2.PAPER.copy(alpha = 0.7f) else Color.Transparent, RoundedCornerShape(px(36f)))
                     .clickable { onSelect(tab) }
-                    .padding(horizontal = px(44f)),
+                    .padding(horizontal = px(30f)),
             ) {
                 Text(
                     text = tab.label,
