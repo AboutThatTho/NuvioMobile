@@ -273,6 +273,9 @@ private fun HomePage(
 ) {
     val context = LocalContext.current
     val continueItems by remember { ThorData.continueItems() }.collectAsState(initial = emptyList())
+    // In a watch party, its card comes first: it's what you're doing.
+    val partyRepo = remember { ThorData.deps()?.partyRepository() }
+    val inParty = partyRepo?.state?.collectAsState()?.value?.party != null
 
     Column(
         modifier = Modifier
@@ -303,6 +306,10 @@ private fun HomePage(
 
         Spacer(Modifier.height(12.dp))
         Spacer(Modifier.height(14.dp))
+        if (inParty) {
+            WatchPartyCard(accent = accent, tap = tap, onJoin = onJoinParty)
+            Spacer(Modifier.height(14.dp))
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
             SectionButton("Back", Icons.AutoMirrored.Rounded.ArrowBack, Modifier.weight(1f)) { tap(host::goBack) }
             SectionButton("Home", Icons.Rounded.Home, Modifier.weight(1f)) {
@@ -332,8 +339,10 @@ private fun HomePage(
             }
         }
 
-        Spacer(Modifier.height(14.dp))
-        WatchPartyCard(accent = accent, tap = tap, onJoin = onJoinParty)
+        if (!inParty) {
+            Spacer(Modifier.height(14.dp))
+            WatchPartyCard(accent = accent, tap = tap, onJoin = onJoinParty)
+        }
         Spacer(Modifier.height(16.dp))
         FavoriteChannelsRow(accent = accent) { channel ->
             tap { DualScreenAppBridge.navigator?.playLiveChannel(channel.key) }

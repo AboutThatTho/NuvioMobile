@@ -542,8 +542,8 @@ private fun TransportRow(
                         modifier = Modifier.size(40.dp),
                     )
                 }
+                ButtonBadge("A", Modifier.align(Alignment.BottomEnd))
             }
-            ButtonBadge("A")
         }
         TransportButton(Icons.Rounded.Forward10, "Forward 10 seconds", 54.dp, "▶") { tap { actions?.seekBy(10_000L) } }
         if (liveKey != null) {
@@ -564,33 +564,34 @@ private fun TransportButton(
     badge: String,
     onClick: () -> Unit,
 ) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.height(80.dp)) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(size)
-                    .clip(CircleShape)
-                    .background(RemoteSurface)
-                    .clickable(onClick = onClick),
-            ) {
-                Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(size * 0.52f))
-            }
+    // The Thor button that does the same, on the button's corner (it used to take a row of its own under them).
+    Box(contentAlignment = Alignment.Center, modifier = Modifier.height(80.dp).width(size + 10.dp)) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(size)
+                .clip(CircleShape)
+                .background(RemoteSurface)
+                .clickable(onClick = onClick),
+        ) {
+            Icon(icon, contentDescription = description, tint = Color.White, modifier = Modifier.size(size * 0.52f))
         }
-        ButtonBadge(badge)
+        ButtonBadge(badge, Modifier.align(Alignment.BottomEnd).padding(bottom = 8.dp))
     }
 }
 
 @Composable
-private fun ButtonBadge(text: String) {
+private fun ButtonBadge(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        color = RemoteFaint,
+        color = Color.White.copy(alpha = 0.85f),
         fontSize = 10.sp,
         fontWeight = FontWeight.SemiBold,
-        modifier = Modifier
-            .border(1.dp, RemoteFaint.copy(alpha = 0.6f), RoundedCornerShape(4.dp))
-            .padding(horizontal = 4.dp),
+        modifier = modifier
+            .clip(RoundedCornerShape(5.dp))
+            .background(Color(0xFF2E343A))
+            .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(5.dp))
+            .padding(horizontal = 4.dp, vertical = 1.dp),
     )
 }
 

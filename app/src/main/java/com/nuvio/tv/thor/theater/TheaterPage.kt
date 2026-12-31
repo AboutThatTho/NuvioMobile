@@ -80,6 +80,8 @@ internal fun AmbiColors.forTheater(): TheaterLight {
 /** The popcorn message in the party chat: "🍿 → Name". Other Nuvio apps show it as a line of chat. */
 private const val POPCORN = "🍿 → "
 
+private val QUICK_REPLIES = listOf("LOL", "No way!", "Pause?", "Rewind that", "This part 🔥", "brb", "I'm back", "Good night!")
+
 /**
  * The remote's Theater tab: the watch party as a movie theater, like the Xbox 360's Netflix parties and past them.
  * Everyone sits in the row along the bottom, seen from behind, looking up at the top screen; the film's own picture
@@ -511,6 +513,11 @@ private fun PartyChatView(repo: com.nuvio.tv.core.party.PartyRepository, accent:
                     Text(emoji, fontSize = 20.sp)
                 }
             }
+        }
+        Spacer(Modifier.height(8.dp))
+        // Quick replies, one tap each (as in console party chat): no typing mid-film.
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            items(QUICK_REPLIES.size) { i -> Chip(QUICK_REPLIES[i], selected = false, accent = accent) { repo.chat.send(QUICK_REPLIES[i]) } }
         }
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
