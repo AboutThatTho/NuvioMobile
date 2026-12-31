@@ -931,9 +931,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/thor/theater
 
-- `TheaterLook.kt`: TheaterLook, TheaterPrefs
-- `TheaterPage.kt`: TheaterLight, forTheater(), TheaterTab(), TheaterView()
-- `TheaterScene.kt`: Guest, GuestStatus, Throw, RoomLight, TheaterScene
+- `TheaterLook.kt`: TheaterLook, HairStyle, EyeStyle, TheaterPrefs
+- `TheaterPage.kt`: TheaterUi, TheaterTab(), TheaterStill(), filmLightOf(), LookEditor()
+- `TheaterScene.kt`: Guest, GuestStatus, Throw, FilmLight, Framing, TheaterScene
 
 ## tv/thor/ui/redesign
 
