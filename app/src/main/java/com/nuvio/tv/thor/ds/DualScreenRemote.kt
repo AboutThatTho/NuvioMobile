@@ -16,6 +16,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 
 import android.os.SystemClock
 
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.background
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.border
@@ -487,7 +489,7 @@ private fun Timeline(
             Modifier.fillMaxWidth().height(px(130f)).padding(horizontal = px(4f))
                 .pointerInput(duration) {
                     if (duration <= 0L) return@pointerInput
-                    androidx.compose.foundation.gestures.detectHorizontalDragGestures(
+                    detectHorizontalDragGestures(
                         onDragStart = { o -> scrubFraction = (o.x / size.width).coerceIn(0f, 1f) },
                         onDragEnd = { scrubFraction?.let { seek((it * duration).toLong()) }; scrubFraction = null },
                         onDragCancel = { scrubFraction = null },
@@ -495,7 +497,7 @@ private fun Timeline(
                 }
                 .pointerInput(duration) {
                     if (duration <= 0L) return@pointerInput
-                    androidx.compose.foundation.gestures.detectTapGestures { o -> seek(((o.x / size.width).coerceIn(0f, 1f) * duration).toLong()) }
+                    detectTapGestures { o -> seek(((o.x / size.width).coerceIn(0f, 1f) * duration).toLong()) }
                 },
         ) {
             val u = size.width / 1000f
