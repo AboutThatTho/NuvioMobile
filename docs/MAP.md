@@ -906,7 +906,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DualScreenDetail.kt`: DualScreenDetailCard(), ambilightGlow()
 - `DualScreenEffects.kt`: DualScreenFeatures, RingEffects, Thunder, BasicRumble, FourDLighting
 - `DualScreenGamepad.kt`: RemoteTab, LineupRow, lineupRows(), tabsFor(), MoreEntry, moreEntries(), formatSpeed(), formatDelay(), GamepadUi, TheaterControls, +1
-- `DualScreenHome.kt`: DualBackground, DualSurface, DualSurfaceRaised, DualMuted, DualFaint, DimmableScreen(), DualScreenHome(), BatteryInfo, rememberClock(), rememberBattery(), +1
+- `DualScreenHome.kt`: DualBackground, DualSurface, DualSurfaceRaised, DualMuted, DualFaint, DimmableScreen(), DualScreenHome(), BatteryInfo, rememberClock(), rememberBattery(), +2
 - `DualScreenInput.kt`: DualScreenInput
 - `DualScreenKeyboard.kt`: KeyboardUi, DualScreenKeyboard, DualScreenSearchKeyboard()
 - `DualScreenLive.kt`: DualScreenLiveTv, LiveChannelsPanel(), FavoriteChannelsRow()
@@ -916,7 +916,7 @@ shared helpers: `docs/HELPERS.md`.
 - `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
 - `LiveShim.kt`: LiveTvClock, LiveGroup, LiveGroupSection, LiveListState, LiveTvViewState, LiveTvRepository, LiveShim
 - `PartyHub.kt`: RecentParties, statusOf(), WatchPartyCard(), MemberList(), JoinPartyPad()
-- `ThorFx.kt`: ThorFx, CinemaView
+- `ThorFx.kt`: ThorFx, CinemaView, CinemaGlow()
 - `ThorGlue.kt`: ThorDsDeps, ThorDsTheme(), ThorData, PlayerBridge, LiveBridge, ThorNav()
 
 ## tv/thor/live
