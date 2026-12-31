@@ -119,7 +119,8 @@ object TheaterScene {
                 val mote = lerp(light.left, light.right, x / w).vivid()
                 drawCircle(mote.copy(alpha = beam * 0.35f * (1f - y / (h * 0.65f)).coerceIn(0f, 1f)), 1.6f + (k % 3), Offset(x, y))
             }
-            drawRect(Color.White.copy(alpha = (light.pulse * 0.25f).coerceIn(0f, 0.25f)), Offset.Zero, Size(w, h * 0.6f))
+            val flashAlpha = (light.pulse * 0.25f).coerceIn(0f, 0.25f)
+            if (flashAlpha > 0f) drawRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = flashAlpha), Color.White.copy(alpha = flashAlpha * 0.4f), Color.Transparent), 0f, h * 0.9f), Offset.Zero, Size(w, h * 0.9f))
         }
         // Wall lights at the sides: warm and bright with the house lights up, a faint glow while the film plays.
         val sconce = 0.15f + 0.85f * light.house
@@ -185,7 +186,10 @@ object TheaterScene {
         val seatTop = s.base - 2.35f * u
         drawRoundRect(lit(SEAT, here, film * 0.45f, 0f), Offset(s.x - 1.5f * u, seatTop), Size(3f * u, 2.35f * u + 4f), CornerRadius(0.55f * u))
         if (g != null && light.filmOn) {
-            drawOval(Color.Black.copy(alpha = (0.18f + 0.35f * rim).coerceAtMost(0.5f)), Offset(s.x - 0.95f * u, seatTop + 0.05f * u), Size(1.9f * u, 0.8f * u))
+            val shade = (0.12f + 0.3f * rim).coerceAtMost(0.4f)
+            val centre = Offset(s.x, seatTop + 0.2f * u)
+            drawOval(Brush.radialGradient(listOf(Color.Black.copy(alpha = shade), Color.Black.copy(alpha = shade * 0.4f), Color.Transparent), centre, 1.1f * u),
+                Offset(s.x - 1.1f * u, seatTop - 0.15f * u), Size(2.2f * u, 0.9f * u))
         }
         drawRoundRect(lit(SEAT, here, film * 1.25f, 0.06f), Offset(s.x - 1.5f * u, seatTop), Size(3f * u, 0.2f * u), CornerRadius(0.4f * u))
         if (rim > 0f) drawRoundRect(here.vivid().copy(alpha = rim * 0.45f), Offset(s.x - 1.4f * u, seatTop), Size(2.8f * u, 0.07f * u), CornerRadius(0.1f * u))
