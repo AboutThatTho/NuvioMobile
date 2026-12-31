@@ -2,6 +2,13 @@ package com.nuvio.tv.thor.ds
 
 import android.app.Application
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -68,5 +75,25 @@ class SecondScreenShots {
         compose.setContent { ThorDsTheme { DualScreenRemote(state = film, actions = null, host = h, onHide = {}) } }
         compose.mainClock.advanceTimeBy(800)
         compose.onRoot().captureRoboImage("$out/ds-remote.png")
+    }
+
+    @Test fun episodes() {
+        val names = listOf("Conspiracy", "Glorio", "Hatch", "Tamagami", "Arinsu", "Panzy", "Gomah", "Neva")
+        val show = film.copy(
+            title = "Dragon Ball Daima", episodeLabel = "S1 · E3", kind = "anime", hasEpisodes = true,
+            seasonNumber = 1, episodeNumber = 3,
+            episodes = names.mapIndexed { i, n -> DualScreenEpisode("ep$i", 1, i + 1, n, runtimeMin = 24) } +
+                (1..4).map { DualScreenEpisode("s2ep$it", 2, it, "Episode $it") },
+        )
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            ThorDsTheme {
+                Box(Modifier.fillMaxSize().background(DualBackground).padding(12.dp)) {
+                    EpisodesPanel(state = show, focusedIndex = 3, accent = Color(0xFFFFC94A), onOpenAll = {}, onPick = { _, _ -> })
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(800)
+        compose.onRoot().captureRoboImage("$out/ds-episodes.png")
     }
 }
