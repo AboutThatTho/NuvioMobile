@@ -2,11 +2,11 @@
 #include "xr.cpp"
 static int nAcq[2],nWait[2],nRel[2],failAcq=-1,failWait=-1,begins,ends,layers,eyesOk=1;static bool orient=true,pos=true,failBegin=false,render=true,notFocused=false;static float trigV=0;static XrTime T0=1000000000;static int gap=1;static V3 headP{0,1.6f,0};static V3 sent[2];static int held[2];static bool wrong=false;static std::string calls;static double now=0;static XrResult rAcq=XR_ERROR_RUNTIME_FAILURE,rWait=(XrResult)XR_TIMEOUT_EXPIRED,rRel=XR_ERROR_RUNTIME_FAILURE,rEnd=XR_SUCCESS,rFw=XR_SUCCESS,rBegin=XR_ERROR_RUNTIME_FAILURE;static int failRel=-1,made=0,gone=0;static bool headPos=true,eyePos=true,tracked=true,blankMs=false;static GLuint shared[2];
 static std::string id(XrSwapchain s){return std::to_string(((long)s-1)%2);}
-static std::string evs,word;static int stops;
+static std::string evs,word,news;static int stops;
 template<class F>static void jn(F&f,void*p){f=(F)p;}
 static XrPosef hp(float dx){XrPosef p{};p.orientation.w=orient?1:0;if(pos&&(dx?eyePos:headPos))p.position={headP.x+dx,headP.y,headP.z};else p.position={NAN,NAN,NAN};return p;}
 static JNINativeInterface_ tbl{};static JNIEnv_ je;
-static void JNICALL vV(JNIEnv*,jclass,jmethodID m,va_list a){long id=(long)m;if(id==3){int t=va_arg(a,int),k=va_arg(a,int);if(k)evs+="p"+std::to_string(t)+"."+std::to_string(k)+" ";}if(id==6){int c=va_arg(a,int);if(c!=5)evs+="say"+std::to_string(c)+(c==6?word:"")+" ";}}
+static void JNICALL vV(JNIEnv*,jclass,jmethodID m,va_list a){long id=(long)m;if(id==3){int t=va_arg(a,int),k=va_arg(a,int);if(k)evs+="p"+std::to_string(t)+"."+std::to_string(k)+" ";}if(id==6){int c=va_arg(a,int);if(c==7)news=word;else if(c!=5)evs+="say"+std::to_string(c)+(c==6?word:"")+" ";}}
 static jboolean JNICALL bV(JNIEnv*,jclass,jmethodID,va_list){return 0;}
 static jstring JNICALL ns(JNIEnv*,const char*t){word=t;return nullptr;}static void JNICALL dl(JNIEnv*,jobject){}static jboolean JNICALL ec(JNIEnv*){return 0;}
 int main(int,char**arg){
@@ -73,4 +73,16 @@ int main(int,char**arg){
   trigV=1;go(3);evs.clear();notFocused=true;go(3);ck("controllers stop answering: the press is cancelled",evs=="p0.4 ");notFocused=false;trigV=0;go(3);
   v->s.fade=1;v->wantSteady=true;v->steady=Quality();auto eq=[&](int k,bool late){for(int i=0;i<k;i++){gap=late&&i%8==0?2:1;v->frame();}gap=1;};eq(150,true);ck("steady: late frames lower the room detail first",v->s.Q==0&&v->rs==1);eq(300,true);ck("then sharpness",v->rs<1);int lv=v->steady.level;eq(144*14,false);ck("and it comes back by itself",v->steady.level<lv);
   {int lv2=v->steady.level,fr=L.frames;v->focused=false;eq(400,true);ck("frames behind the headset's own menu don't count",v->steady.level==lv2&&L.frames==fr);v->focused=true;}
+  puts("-- the 60-second check");
+  for(int hz:{72,60,48}){Trial t;double n=100;t.start(1,n,0);int k=0;while(!t.done&&k<99999){n+=1./hz;t.step(n,true,true,false,false,false,100,1,0);k++;}char w[99];snprintf(w,sizeof w,"%d pictures a second: 60 seconds, %d pictures, no freeze",hz,t.frames);ck(w,fabs(t.active-60)<1e-9&&fabs(t.elapsed-60)<.05&&abs(t.frames-60*hz)<=1&&!t.freezes);}
+  for(int hz:{72,60,48}){Trial t;double n=0;t.start(1,n,0);while(!t.done){n+=1./hz;t.step(n,n<20||n>=30,true,false,false,false,100,1,0);}char w[99];snprintf(w,sizeof w,"%d a second with a 10-second pause: 60 seconds in 70",hz);ck(w,t.active==60&&fabs(t.elapsed-70)<.1&&!t.freezes);}
+  {Trial t;double n=0;t.start(1,n,0);while(!t.done){n+=1./72;t.step(n,true,false,false,false,false,100,1,0);}ck("no picture at all: it still ends, as one freeze of 60 seconds",!t.frames&&t.freezes==1&&fabs(t.frozen-60)<.1);}
+  {Trial t;double n=0;t.start(1,n,0);for(int i=0;i<72*10;i++)t.step(n+=1./72,true,true,false,false,false,100,1,0);t.step(n+=3,true,true,true,false,false,100,1,0);ck("three seconds without a turn of the loop: a freeze, not a clean run",t.freezes==1&&fabs(t.frozen-3)<.02&&fabs(t.active-13)<.05);
+   t.pause();t.step(n+=100,true,true,false,false,false,100,1,0);ck("headset off for 100 seconds: none of it counts",t.freezes==1&&t.active<13.1&&t.elapsed>112);}
+  {Trial t;t.start(1,0,500);double n=0;auto st=[&](bool on,int f){t.step(n+=.1,on,true,false,false,false,100,1,f);};st(true,500);st(true,502);st(true,1);ck("the count of faults starts over: 2 and 1 are 3",t.failed==3);st(false,9);st(true,9);st(true,9);ck("faults while paused don't count",t.failed==3);}
+  {Trial t;t.start(1,0,0);double n=0;auto st=[&](bool on,bool gone,int sharp){t.step(n+=.1,on,true,false,gone,false,sharp,1,0);};st(true,false,100);st(true,true,100);st(false,true,70);st(true,true,86);st(true,true,86);st(true,false,86);ck("lost places and sharpness only while it counts",t.place.times==2&&fabs(t.place.seconds-.2)<1e-6&&t.from==100&&t.to==86&&t.lowest==86&&t.changes==1);}
+  {Trial t;t.start(1,0,0);ck("nothing measured yet: unavailable, not 0",t.drawing()<0&&t.thinking()<0);t.step(.1,true,true,false,false,false,100,1,0);t.sample(-1,4);t.sample(-1,-1);t.sample(-1,8);ck("processor 4, missing, 8 is 6 without the graphics chip",t.thinking()==6&&t.drawing()<0);}
+  {fresh();go(2);v->s.fade=1;v->s.playing=true;v->focused=true;news.clear();int f0=v->log.frames;v->trial.start(7,now,v->log.failed);go(72*20);bool mid=news.rfind("7|0|",0)==0;v->s.playing=false;go(720);v->s.playing=true;int k=0;while(v->trial.on&&k++<9999)v->frame();
+   ck("through the whole frame loop, with a 10-second pause",mid&&v->trial.done&&news.rfind("7|1|60.0|70.",0)==0&&abs(v->trial.frames-60*72)<4&&!v->trial.freezes);
+   v->trial.start(8,now,v->log.failed);go(100);v->trial.cancel(7);ck("taking back an older check leaves this one",v->trial.on);rFw=XR_ERROR_RUNTIME_FAILURE;go(72);rFw=XR_SUCCESS;go(3);ck("a second of failed frames is a freeze with faults",v->trial.freezes==1&&v->trial.failed==72);v->trial.cancel(8);news.clear();go(100);ck("taken back: no more news",news.empty());}
   printf(bad?"%d BAD\n":"all good\n",bad);return bad;}

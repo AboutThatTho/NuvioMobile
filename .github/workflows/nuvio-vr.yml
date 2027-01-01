@@ -102,5 +102,13 @@ jobs:
       - name: Keep it as the trial build
         run: |
           echo "${{ steps.version.outputs.version }} $GITHUB_SHA" > out/version.txt
-          gh release delete nuvio-vr-test --yes --cleanup-tag || true
+          # The trial builds named in keep-trials stay, as nuvio-vr-trial-<number>; the in-app updater doesn't look at those.
+          last=$(gh release download nuvio-vr-test -p version.txt -O - 2>/dev/null || true)
+          n=$(sed -E 's/.*\.vr\.([0-9]+) .*/\1/' <<< "$last")
+          if [ -n "$n" ] && grep -qx "$n" .github/launcher-quest/keep-trials; then
+            gh release edit nuvio-vr-test --tag "nuvio-vr-trial-$n" --target "${last##* }" --title "Nuvio VR trial build vr.$n (kept)" --notes "Kept to compare with. Use nuvio-vr-latest." --prerelease --latest=false
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/nuvio-vr-test" || true
+          else
+            gh release delete nuvio-vr-test --yes --cleanup-tag || true
+          fi
           gh release create nuvio-vr-test out/* --target "$GITHUB_SHA" --title "Nuvio VR trial build" --notes "Not tested yet. Use nuvio-vr-latest." --prerelease --latest=false

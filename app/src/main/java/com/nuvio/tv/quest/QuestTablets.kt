@@ -148,6 +148,8 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         override fun run() {
             if (!running) return
             if (n++ % 5 == 0) look()
+            if (wind.lost(QuestVr.film?.invoke())) all.forEach { it.held = null; it.stale = true }
+            if (runs.moved(where())) say(s(R.string.quest_run_moved), s(R.string.quest_run_moved_more), 6_000)
             val tiny = small
             show(if (tiny) main else bar, false, over = open && !typing)
             show(if (tiny) bar else main, open && !typing)
@@ -169,7 +171,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     private fun show(t: Tablet, on: Boolean, over: Boolean = false) {
         if (t.shown == on) return
         t.shown = on
-        if (on) t.redraw() else { t.hover = -1; t.held = null; windTo = -1f }
+        if (on) t.redraw() else { t.hover = -1; t.held = null; wind.cancel() }
         if (!over) QuestNative.showTablet(t.index, on)
     }
 
@@ -239,7 +241,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
                 val on = t.spotAt(px, py)?.id ?: -1
                 if (on != t.hover) { t.hover = on; t.stale = true; if (on >= 0) QuestNative.tick(0) }
             }
-            QuestVrActivity.LEAVE -> { t.hover = -1; t.stale = true; t.held = null; windTo = -1f }
+            QuestVrActivity.LEAVE -> { t.hover = -1; t.stale = true; t.held = null; wind.cancel() }
             QuestVrActivity.DOWN -> {
                 if (wakeOnly()) return
                 val spot = t.spotAt(px, py) ?: return
@@ -253,7 +255,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             QuestVrActivity.UP -> {
                 t.held = null
                 // Only in the film it was pulled in: another one may have started meanwhile
-                if (windTo >= 0) { QuestVr.film?.invoke()?.let { if (it.long == windLong) QuestVr.seekTo?.invoke((windTo * it.long).toLong().coerceAtMost(it.long - 5_000)) }; windTo = -1f; t.stale = true }
+                if (wind.to >= 0) { wind.release(QuestVr.film?.invoke())?.let { QuestVr.seekTo?.invoke(it) }; t.stale = true }
             }
         }
     }
@@ -547,23 +549,21 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     }
 
     /** Where in the film the viewer is dragging to; the film goes there when the trigger is let go. */
-    private var windTo = -1f
-
-    private var windLong = 0L
+    private val wind = QuestWind()
 
     private fun wind(c: Canvas, film: QuestVr.Film, t: Tablet, y: Float) {
-        val at = if (windTo >= 0) (windTo * film.long).toLong() else film.at
+        val at = if (wind.to >= 0) (wind.to * film.long).toLong() else film.at
         val end = android.text.format.DateFormat.getTimeFormat(activity).format(java.util.Date(System.currentTimeMillis() + film.long - at))
         fun time(ms: Long) = android.text.format.DateUtils.formatElapsedTime(ms / 1000)
-        text(c, time(at), 28f, y, 24f, if (windTo >= 0) AMBER else WHITE, true)
+        text(c, time(at), 28f, y, 24f, if (wind.to >= 0) AMBER else WHITE, true)
         text(c, s(R.string.quest_film_ends, time(film.long - at), end), 1172f, y, 22f, GREY, false, Paint.Align.RIGHT)
         val r = RectF(150f, y - 22, 800f, y + 22)
-        val over = t.spot(r, drag = { if (windTo < 0) windLong = film.long; windTo = it })
+        val over = t.spot(r, drag = { f -> QuestVr.film?.invoke()?.let { wind.pull(it, f) } })
         val x = r.left + r.width() * (at / film.long.toFloat()).coerceIn(0f, 1f)
         fill(c, RectF(r.left, y - 6, r.right, y + 6), 6f, TRACK)
         fill(c, RectF(r.left, y - 6, x.coerceAtLeast(r.left + 12), y + 6), 6f, AMBER)
-        paint.color = if (over || windTo >= 0) AMBER_LIT else AMBER
-        c.drawCircle(x, y, if (over || windTo >= 0) 17f else 12f, paint)
+        paint.color = if (over || wind.to >= 0) AMBER_LIT else AMBER
+        c.drawCircle(x, y, if (over || wind.to >= 0) 17f else 12f, paint)
     }
 
     /** Nobody else is watching along. */
@@ -810,18 +810,21 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     var check: QuestCheck? = null
         set(value) {
             field = value
-            if (value != null && runs.left != null) {
-                val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date())
-                when (runs.add(value, where(), playing, com.nuvio.tv.BuildConfig.VERSION_NAME, date)) {
-                    QuestRuns.Step.DONE -> { showing = 0; say(s(R.string.quest_run_done), s(R.string.quest_run_done_more), 6_000) }
-                    QuestRuns.Step.MOVED -> say(s(R.string.quest_run_moved), s(R.string.quest_run_moved_more), 6_000)
-                    QuestRuns.Step.NOTHING -> Unit
-                }
-            }
             if (page == Page.CHECK) main.stale = true
         }
 
-    private val runs = QuestRuns(activity.getSharedPreferences("quest_vr", Context.MODE_PRIVATE))
+    private val runs = QuestRuns(activity.getSharedPreferences("quest_vr", Context.MODE_PRIVATE)) { id, on -> QuestNative.trial(id, on) }
+
+    /** News of the 60-second check. */
+    fun trialNews(text: String) {
+        val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date())
+        if (runs.news(text, check?.headset.orEmpty(), com.nuvio.tv.BuildConfig.VERSION_NAME, date)) { showing = 0; say(s(R.string.quest_run_done), s(R.string.quest_run_done_more), 6_000) }
+        if (page == Page.CHECK) main.stale = true
+    }
+
+    /** Somebody else's pins and setups: a question about the last one's is off. */
+    fun newProfile() { ask = null; main.stale = true }
+
     /** Which saved check the page shows; -1: how it is going now. */
     private var showing = -1
 
@@ -835,8 +838,9 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             QuestCheck.Verdict.SMOOTH -> R.string.quest_check_smooth
             QuestCheck.Verdict.UNEVEN -> R.string.quest_check_uneven
             QuestCheck.Verdict.HEAVY -> R.string.quest_check_heavy
+            QuestCheck.Verdict.FROZE -> R.string.quest_check_froze
         }
-        text(c, s(word), 44f, 128f, 36f, if (v == QuestCheck.Verdict.HEAVY) RED else AMBER, true, width = 1112f)
+        text(c, s(word), 44f, 128f, 36f, if (v == QuestCheck.Verdict.HEAVY || v == QuestCheck.Verdict.FROZE) RED else AMBER, true, width = 1112f)
         text(c, here, 44f, 170f, 24f, WHITE, width = 1112f)
     }
 
@@ -846,7 +850,8 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         text(c, value, 450f, y, 24f, WHITE, true, width = 710f)
     }
 
-    private fun times(drawing: Float?, thinking: Float?) = if (drawing == null) s(R.string.quest_unavailable) else s(R.string.quest_check_times, drawing, thinking ?: 0f)
+    private fun ms(t: Float?) = if (t == null) s(R.string.quest_unavailable) else s(R.string.quest_check_ms, t)
+    private fun times(drawing: Float?, thinking: Float?) = s(R.string.quest_two, ms(drawing), ms(thinking))
     private fun faults(n: Int, problem: String) = if (n == 0) "0" else s(R.string.quest_check_failed_value, n, problem)
 
     /** How well this headset keeps up, in words that fit in one picture of the tablet: now, or in a finished check. */
@@ -855,10 +860,11 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         val q = check
         val run = runs.done.getOrNull(showing)
         if (run != null) {
-            verdict(c, QuestCheck.verdict(run.int("frames"), run.lateShare), s(R.string.quest_run_here, run.text("place"), run.text("seat"), crowdWord(run.int("crowd")), run.text("date")))
+            verdict(c, run.verdict, s(R.string.quest_run_here, run.text("place"), run.text("seat"), crowdWord(run.int("crowd")), run.text("date")))
             rows(c, listOf(
-                R.string.quest_run_length to s(R.string.quest_run_length_value, run.int("seconds"), run.int("frames")),
-                R.string.quest_check_late to s(R.string.quest_check_late_value, run.int("late"), run.int("frames"), run.lateShare),
+                R.string.quest_run_length to if (run.old) s(R.string.quest_run_length_old) else s(R.string.quest_run_length_value, run.int("seconds"), run.int("elapsed"), run.int("frames")),
+                R.string.quest_run_freezes to if (run.old) s(R.string.quest_unavailable) else s(R.string.quest_run_freezes_value, run.int("freezes"), run.number("frozen")),
+                R.string.quest_check_late to s(R.string.quest_check_late_value, run.int("late"), run.int("frames"), run.share),
                 R.string.quest_check_sharp to s(R.string.quest_run_sharp, run.int("from"), run.int("to"), run.int("lowest"), run.int("changes")),
                 R.string.quest_steady_short to s(if (run.int("steady") == 1) R.string.quest_on else R.string.quest_off),
                 R.string.quest_check_size_name to size(run.int("width"), run.int("height")),
@@ -889,7 +895,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         else t.button(c, low(0), if (q?.first == false) s(R.string.quest_steady_only) else pick(R.string.quest_off, R.string.quest_on, at = room.steady), size = 25f, note = s(R.string.quest_steady)) { if (q?.first != false) room.steady = 1 - room.steady }
         val left = runs.left
         t.button(c, low(1), if (left == null) s(R.string.quest_run_start) else s(R.string.quest_run_left, left), hot = left != null, size = 25f, note = s(if (left == null) R.string.quest_run_start_note else if (playing) R.string.quest_run_stop else R.string.quest_run_waits)) {
-            if (left != null) runs.cancel() else if (q != null) { runs.start(where(), q); showing = -1 }
+            if (left != null) runs.cancel() else if (q != null) { runs.start(where()); showing = -1 }
         }
         t.button(c, low(2), if (runs.done.isEmpty()) s(R.string.quest_run_none) else if (run == null) s(R.string.quest_run_show) else s(R.string.quest_run_which, showing + 1, runs.done.size), size = 25f, note = s(R.string.quest_run_saved)) {
             showing = if (showing + 1 < runs.done.size) showing + 1 else -1

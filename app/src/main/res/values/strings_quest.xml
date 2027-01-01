@@ -236,7 +236,6 @@
     <string name="quest_check_size" translatable="false">%1$d × %2$d</string>
     <string name="quest_check_size_name" translatable="false">Picture per eye</string>
     <string name="quest_check_both" translatable="false">Graphics, processor</string>
-    <string name="quest_check_times" translatable="false">%1$.1f ms, %2$.1f ms</string>
     <string name="quest_steady_short" translatable="false">Steady quality</string>
     <string name="quest_steady_only" translatable="false">Original Quest only</string>
     <string name="quest_run_start" translatable="false">60-second check</string>
@@ -256,6 +255,11 @@
     <string name="quest_run_moved_more" translatable="false">Something changed. Start it again.</string>
     <string name="quest_run_here" translatable="false">%1$s, %2$s. Audience: %3$s. %4$s</string>
     <string name="quest_run_length" translatable="false">Time and frames</string>
-    <string name="quest_run_length_value" translatable="false">%1$d s, %2$d frames</string>
+    <string name="quest_run_length_value" translatable="false">%1$d s of film in %2$d s, %3$d frames</string>
     <string name="quest_run_sharp" translatable="false">%1$d%% to %2$d%%, lowest %3$d%%, %4$d changes</string>
+    <string name="quest_run_length_old" translatable="false">Counted the old way</string>
+    <string name="quest_run_freezes" translatable="false">Freezes</string>
+    <string name="quest_run_freezes_value" translatable="false">%1$d, %2$.1f s</string>
+    <string name="quest_check_froze" translatable="false">The picture froze for a moment.</string>
+    <string name="quest_check_ms" translatable="false">%1$.1f ms</string>
 </resources>

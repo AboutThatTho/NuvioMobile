@@ -80,7 +80,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         QuestNative.start(this, if (preview) getExternalFilesDir(null)?.path else null)
         started = true
         val rooms = QuestRoom(this).also { room = it }
-        lifecycleScope.launch { profileManager.activeProfileId.collect { rooms.setups.profile = it; rooms.onChange?.invoke() } }
+        lifecycleScope.launch { profileManager.resolvedActiveProfileId.collect { if (it != null) { rooms.profile(it); tablets?.newProfile() } } }
         val friends = QuestParty(this, lifecycleScope, rooms, partyRepository)
         rooms.onMoved = friends::moved
         tablets = QuestTablets(this, rooms, friends)
@@ -91,7 +91,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
 
     /**
      * A preview is driven from outside, by lines in the file `do.txt` beside its picture: `tap target x y`,
-     * `hold target x y`, `move target x y`, `press hand button`, `stick hand x y`, `remote code`.
+     * `hold target x y`, `move target x y`, `press hand button`, `stick hand x y`, `remote code`, `profile id`.
      */
     private fun followFile() {
         if (!preview || isDestroyed) return
@@ -108,6 +108,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
                 "press" -> { button(on, x.toInt(), true); button(on, x.toInt(), false) }
                 "stick" -> { stick(on, x, y); handler.postDelayed({ stick(on, 0f, 0f) }, 60) }
                 "remote" -> key(on)
+                "profile" -> { room?.profile(on); tablets?.newProfile() }
                 "place" -> tablets?.placeNote(on == 1)
             }
         }
@@ -157,15 +158,17 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         // Back after a break: the film goes back a few seconds, to pick up the thread. Not in a party, where it would move everyone.
         val away = android.os.SystemClock.elapsedRealtime() - leftAt
         if (leftAt > 0 && away > 60_000 && tablets?.alone == true && (room?.replay ?: 0) > 0) android.os.Handler(mainLooper).postDelayed({
-            QuestVr.film?.invoke()?.let { if (it.at > 15_000) QuestVr.seekTo?.invoke(it.at - (room?.replay ?: 0) * 1_000L) }
+            QuestVr.film?.invoke()?.let { if (it.at > 15_000 && it.id == leftFilm) QuestVr.seekTo?.invoke(it.at - (room?.replay ?: 0) * 1_000L) }
         }, 1_200)
         leftAt = 0
     }
 
     private var leftAt = 0L
+    private var leftFilm: String? = null
 
     override fun onPause() {
         leftAt = android.os.SystemClock.elapsedRealtime()
+        leftFilm = QuestVr.film?.invoke()?.id
         room?.pause()
         tablets?.pause()
         super.onPause()
@@ -319,6 +322,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
             EXITED -> leave()
             READY -> room?.push()
             REPORT -> tablets?.check = QuestCheck(text)
+            TRIAL -> tablets?.trialNews(text)
             PLACE -> tablets?.placeNote(text == "moved")
             FAILED -> {
                 Log.e("NuvioVR", text)
@@ -345,5 +349,6 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         private const val READY = 4
         private const val REPORT = 5
         private const val PLACE = 6
+        private const val TRIAL = 7
     }
 }

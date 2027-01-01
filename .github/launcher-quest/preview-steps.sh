@@ -48,5 +48,13 @@ tap 0 0.08 0.06; do_ move 0 0.177 0.156; shot 41-star 1; tap 0 0.177 0.156; tap 
 tap 0 0.95 0.516; shot 43-fourth 2; tap 0 0.5 0.782; tap 0 0.113 0.2; sleep 9; tap 0 0.18 0.06; sleep 1; shot 44-seats 2
 do_ stick 0 1 0; sleep 1; do_ stick 0 1 0; shot 45-undo 0; tap 4 0.5 0.5; sleep 1; shot 46-undone 1
 tap 0 0.79 0.789; sleep 1; shot 47-saved 2; tap 0 0.88 0.789; sleep 1; shot 48-reset 2; tap 0 0.5 0.653
-tap 0 0.39 0.06; tap 0 0.17 0.765; shot 49-movie-options 2
+tap 0 0.39 0.06; tap 0 0.17 0.765; shot 49-movie-options 2; tap 0 0.83 0.263; shot 49b-locked-on 1
 tap 0 0.5 0.765; tap 0 0.83 0.765; sleep 2; tap 0 0.37 0.765; sleep 2; shot 50-check 1
+# A whole 60-second check, from the start of the film, with a pause of ten seconds and a try at the locked seat
+tap 0 0.14 0.971; sleep 2; tap 0 0.5 0.893; sleep 14; do_ stick 0 1 0; shot 51-seat-locked 1
+do_ press 1 0; sleep 10; do_ press 1 0; sleep 58; do_ press 1 3; sleep 2; tap 0 0.902 0.733; shot 52-check-done 2; tap 0 0.5 0.893; sleep 1
+# Two profiles: pins and setups apart, also after a restart
+do_ profile 2; tap 0 0.08 0.06; shot 53-second-profile 2; tap 0 0.18 0.06; tap 0 0.596 0.789; sleep 1; tap 0 0.79 0.789; shot 54-second-saved 2
+do_ profile 1; tap 0 0.08 0.06; shot 55-first-again 2; tap 0 0.307 0.2; sleep 9; tap 0 0.113 0.2; sleep 9; tap 0 0.18 0.06; shot 56-first-back 2
+adb shell am force-stop com.nuvio.vr; sleep 2; go --ez preview true; sleep 45; look 0 -0.45; tap 0 0.08 0.06; shot 57-restarted 2; tap 0 0.18 0.06; shot 58-restarted-seat 2
+do_ profile 2; shot 59-restarted-second 2; tap 0 0.88 0.789; sleep 1; tap 0 0.5 0.542; shot 60-second-reset 2; do_ profile 1; shot 61-first-unchanged 2

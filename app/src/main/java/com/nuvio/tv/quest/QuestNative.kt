@@ -54,6 +54,8 @@ object QuestNative {
     @JvmStatic external fun guestSays(slot: Int, wave: Boolean, seconds: Float)
     @JvmStatic external fun guestBusy(slot: Int, on: Boolean)
     @JvmStatic external fun names(mode: Int)
+    /** Starts the 60-second check number [id], or takes it back. Its news comes as state 7. */
+    @JvmStatic external fun trial(id: Int, on: Boolean)
     /** The short note below the screen can be pressed: it offers Undo. */
     @JvmStatic external fun noteButton(on: Boolean)
     /** Puts tablets that were moved back in front of the viewer. */

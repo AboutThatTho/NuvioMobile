@@ -145,12 +145,26 @@ class QuestRoom(private val context: Context) {
         push()
     }
 
-    fun saveSetup() { setups.save(place.key, setup()); onChange?.invoke() }
+    fun saveSetup() {
+        if (setups.profile == null) return
+        setups.save(place.key, setup())
+        setups.applied = true
+        onChange?.invoke()
+    }
+
+    /** The launcher's profile, or another one: its own pins and setups from now on. Nobody is moved by it. */
+    fun profile(id: Int) {
+        if (setups.applied == null) { setups.profile = id; setups.applied = setups.saved(place.key) != null }
+        setups.profile = id
+        onChange?.invoke()
+    }
 
     /** Forgets this place's setup: the place's best seat, and everything else as it usually is. */
     fun resetSetup() {
+        if (setups.profile == null) return
         setups.save(place.key, null)
         take(setups.usual ?: NORMAL)
+        setups.applied = false
         soundChanged()
         sit(place.best)
         onChange?.invoke()
@@ -189,7 +203,7 @@ class QuestRoom(private val context: Context) {
 
     fun go(i: Int) {
         if (i == index || i !in places.indices) return
-        val own = setups.saved(place.key) != null
+        val own = setups.applied == true
         if (!own) setups.usual = setup()
         index = i
         before = -1
@@ -199,6 +213,7 @@ class QuestRoom(private val context: Context) {
         seat = if (there != null && there >= 0) there else if (mine != null) place.best else savedSeat(i)
         if (there == -1) mine?.let { onMissing?.invoke(it.seat) }
         (mine ?: if (own) setups.usual else null)?.let { take(it) }
+        setups.applied = mine != null
         prefs.edit().putString("place", place.key).apply()
         val s = seat
         work.execute { if (i == index) { send(i, s); android.os.Handler(context.mainLooper).post { if (i == index) onMoved?.invoke(true) } } }

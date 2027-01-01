@@ -34,7 +34,7 @@ class QuestCheck(text: String) {
     val lateShare get() = if (frames == 0) 0f else late * 100f / frames
     val verdict get() = verdict(frames, lateShare)
 
-    enum class Verdict { COUNTING, SMOOTH, UNEVEN, HEAVY }
+    enum class Verdict { COUNTING, SMOOTH, UNEVEN, HEAVY, FROZE }
 
     companion object {
         /** In a word; [late] in percent. */

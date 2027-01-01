@@ -25,7 +25,8 @@ internal fun QuestMediaKeys(viewModel: PlayerViewModel) {
             } else viewModel.handleRemoteMediaKey(event, viewModel.uiState.value.showPauseOverlay)
         }
         val start: () -> Unit = { viewModel.startParty() }
-        val film: () -> QuestVr.Film? = { viewModel.playbackTimeline.value.let { if (it.isLive || it.duration <= 0) null else QuestVr.Film(it.currentPosition, it.duration) } }
+        val id: () -> String = { viewModel.uiState.value.run { "${System.identityHashCode(viewModel)} $currentVideoId $currentSeason $currentEpisode $currentStreamUrl" } }
+        val film: () -> QuestVr.Film? = { viewModel.playbackTimeline.value.let { if (it.isLive || it.duration <= 0) null else QuestVr.Film(it.currentPosition, it.duration, id()) } }
         val seek: (Long) -> Unit = { viewModel.onEvent(PlayerEvent.OnSeekTo(it)) }
         val panel: () -> Boolean = {
             viewModel.uiState.value.run {

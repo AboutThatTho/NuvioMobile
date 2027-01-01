@@ -44,8 +44,8 @@ object QuestVr {
     /** The film's own play, pause and skip ([QuestMediaKeys]); null when no film is open. */
     var playerKeys: ((android.view.KeyEvent) -> Boolean)? = null
 
-    /** Where the film is and how long it runs, in milliseconds; null: no film, or it can't be wound (live television). */
-    class Film(val at: Long, val long: Long)
+    /** Where the film is and how long it runs, in milliseconds, and which one it is (this opening of this video from this source); null: no film, or it can't be wound (live television). */
+    class Film(val at: Long, val long: Long, val id: String)
     var film: (() -> Film?)? = null
     var seekTo: ((Long) -> Unit)? = null
 

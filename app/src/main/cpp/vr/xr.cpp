@@ -24,6 +24,7 @@
 #include "control.h"
 #include "quality.h"
 #include "health.h"
+#include "trial.h"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO,"NuvioVR",__VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,"NuvioVR",__VA_ARGS__)
 
@@ -60,11 +61,12 @@ struct Vr{
   V3 lastHead;bool rough=false,told=false;float apart=.064f;Patience patience;bool ended=false,gone=false;double mendAt=0,blind=0;std::function<double()> clock=nowS;
                             // where the head was last seen, and how far the eyes are apart
   struct{int frames=0,late=0,failed=0;Lapse place,turn,guess;std::string problem;XrPath gpu=0,cpu=0,drop=0;}log;
+  Trial trial;bool noPlace=false,noTurn=false;double reportAt=0;
   void post(std::function<void()> f){std::lock_guard<std::mutex> l(mx);q.push_back(std::move(f));}
   void drain(){std::vector<std::function<void()>> v;{std::lock_guard<std::mutex> l(mx);v.swap(q);}for(auto&f:v)f();}
   void say(int code,const char*t){jstring j=env->NewStringUTF(t);env->CallStaticVoidMethod(cls,mState,code,j);env->DeleteLocalRef(j);if(env->ExceptionCheck())env->ExceptionClear();}
   bool ck(XrResult r,const char*what){if(XR_SUCCEEDED(r))return true;LOGE("%s failed: %d",what,(int)r);return false;}
-  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();bool initActions();void events();void frame();void input(XrTime t,V3 eye,float dt);void wire();void hands(const Pad p[2],V3 eye,float dt);void go(int i,float a,int ms);void rumble(double now);void center(const M4&h,bool lieDown);void release();void trouble(const char*what,int r);bool bindEye(Eye&e);bool openEye(Eye&e);bool closeEye(Eye&e);bool over(XrResult r);void mend();void settle(Frame f);void locate(XrTime t,XrPosef&hp,XrView v[2],bool&turn,bool&known,double dt);void adapt(bool late,bool drawn);void report();void placeTablets();void posture(V3 p);void picture();void loop();void preview();void shutdown();std::string shots;void applyFoveation();
+  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();bool initActions();void events();void frame();void input(XrTime t,V3 eye,float dt);void wire();void hands(const Pad p[2],V3 eye,float dt);void go(int i,float a,int ms);void rumble(double now);void center(const M4&h,bool lieDown);void release();void trouble(const char*what,int r);bool bindEye(Eye&e);bool openEye(Eye&e);bool closeEye(Eye&e);bool over(XrResult r);void mend();void settle(Frame f);void locate(XrTime t,XrPosef&hp,XrView v[2],bool&turn,bool&known,double dt);void adapt(bool late,bool drawn);void tally(Frame f,bool late);void tell();void report();void placeTablets();void posture(V3 p);void picture();void loop();void preview();void shutdown();std::string shots;void applyFoveation();
 };
 static Vr*V=nullptr;
 
@@ -168,7 +170,7 @@ void Vr::events(){
         if(running)say(1,device.c_str());}
       else if(state==XR_SESSION_STATE_STOPPING){running=false;lastT=0;x.EndSession(ses);}
       else if(state==XR_SESSION_STATE_EXITING||state==XR_SESSION_STATE_LOSS_PENDING){run=false;say(2,"");}
-      bool f=state==XR_SESSION_STATE_FOCUSED;if(f!=focused){focused=f;if(!f)release();lastT=0;steady.pause();say(3,f?"1":"0");}
+      bool f=state==XR_SESSION_STATE_FOCUSED;if(f!=focused){focused=f;if(!f)release();trial.pause();lastT=0;steady.pause();say(3,f?"1":"0");}
     }else if(e.type==XR_TYPE_EVENT_DATA_REFERENCE_SPACE_CHANGE_PENDING)centered=false;
     else if(e.type==XR_TYPE_EVENT_DATA_INSTANCE_LOSS_PENDING){run=false;say(2,"");}
     e={XR_TYPE_EVENT_DATA_BUFFER};
@@ -277,10 +279,18 @@ void Vr::adapt(bool late,bool drawn){
   if(wantSteady){if(steady.sample(late)){int q=s.Q;s.Q=steady.detail();rs=steady.scale();if(q!=s.Q)applyFoveation();LOGI("steady: step %d, detail %d, scale %.2f",steady.level,s.Q,rs);}return;}
   cnt++;if(late)bad++;if(cnt>=216){if(bad>60){if(rs>.86f)rs-=.08f;else if(s.Q>0){s.Q--;applyFoveation();}else if(rs>.7f)rs-=.05f;LOGI("late frames %d: scale %.2f detail %d",bad,rs,s.Q);}cnt=bad=0;}
 }
+// The 60-second check goes on, or is finished.
+void Vr::tally(Frame f,bool late){
+  if(!trial.on)return;trial.step(clock(),focused&&s.playing&&s.fade>.9f&&f!=Frame::HIDDEN,f==Frame::SHOWN,late,noPlace,noTurn,(int)(rs*100+.5f),s.Q,log.failed);if(trial.done)tell();
+}
+void Vr::tell(){
+  const Trial&t=trial;char b[420];snprintf(b,sizeof b,"%d|%d|%.1f|%.1f|%d|%d|%d|%.1f|%d|%d|%d|%d|%d|%d|%d|%d|%.1f|%d|%.1f|%d|%.1f|%.1f|%s",t.id,t.done,t.active,t.elapsed,t.frames,t.late,t.freezes,t.frozen,t.from,t.to,t.lowest,t.changes,t.detail,eye[0].w,eye[0].h,t.place.times,t.place.seconds,t.turn.times,t.turn.seconds,t.failed,t.drawing(),t.thinking(),t.failed?log.problem.c_str():"");say(7,b);
+}
 // For the Headset test page, once a second.
 void Vr::report(){
-  static int n=0;if(++n%72)return;auto ask=[&](XrPath p){if(!p||!x.QueryPerformanceMetricsCounterMETA)return -1.f;XrPerformanceMetricsCounterMETA c{XR_TYPE_PERFORMANCE_METRICS_COUNTER_META};if(XR_FAILED(x.QueryPerformanceMetricsCounterMETA(ses,p,&c)))return -1.f;return c.counterFlags&XR_PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_META?c.floatValue:c.counterFlags&XR_PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_META?(float)c.uintValue:-1.f;};
-  char b[420];snprintf(b,sizeof b,"%s|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%.1f|%.1f|%.0f|%d|%s",device.c_str(),eye[0].w,eye[0].h,s.Q,(int)(rs*100+.5f),log.frames,log.late,log.place.times,(int)log.place.seconds,(int)log.guess.seconds,log.turn.times,(int)log.turn.seconds,log.failed,ask(log.gpu),ask(log.cpu),ask(log.drop),first,log.problem.c_str());say(5,b);
+  double now=clock();if(now<reportAt)return;reportAt=now+1;auto ask=[&](XrPath p){if(!p||!x.QueryPerformanceMetricsCounterMETA)return -1.f;XrPerformanceMetricsCounterMETA c{XR_TYPE_PERFORMANCE_METRICS_COUNTER_META};if(XR_FAILED(x.QueryPerformanceMetricsCounterMETA(ses,p,&c)))return -1.f;return c.counterFlags&XR_PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_META?c.floatValue:c.counterFlags&XR_PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_META?(float)c.uintValue:-1.f;};
+  float g=ask(log.gpu),c=ask(log.cpu);trial.sample(g,c);if(trial.on)tell();
+  char b[420];snprintf(b,sizeof b,"%s|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%.1f|%.1f|%.0f|%d|%s",device.c_str(),eye[0].w,eye[0].h,s.Q,(int)(rs*100+.5f),log.frames,log.late,log.place.times,(int)log.place.seconds,(int)log.guess.seconds,log.turn.times,(int)log.turn.seconds,log.failed,g,c,ask(log.drop),first,log.problem.c_str());say(5,b);
 }
 // Where the head and the eyes are. In a dark room the headset can lose its place while it still knows which way it looks:
 // the film goes on then, seen from where the head was last, instead of going black. [known]: the place is real.
@@ -289,7 +299,7 @@ void Vr::locate(XrTime t,XrPosef&hp,XrView v[2],bool&turn,bool&known,double dt){
   XrResult hr=x.LocateSpace(head,local,t,&hl),vr=x.LocateViews(ses,&li,&vs,2,&n,v);if(!over(hr)&&XR_FAILED(hr))trouble("head",hr);if(!over(vr)&&XR_FAILED(vr))trouble("views",vr);
   bool seen=XR_SUCCEEDED(vr)&&n==2;auto hf=XR_SUCCEEDED(hr)?hl.locationFlags:0;auto vf=seen?vs.viewStateFlags:0;
   turn=(hf&XR_SPACE_LOCATION_ORIENTATION_VALID_BIT)&&(vf&XR_VIEW_STATE_ORIENTATION_VALID_BIT);bool headAt=turn&&(hf&XR_SPACE_LOCATION_POSITION_VALID_BIT),eyesAt=turn&&(vf&XR_VIEW_STATE_POSITION_VALID_BIT);known=headAt||eyesAt;
-  log.turn.step(!turn,dt);if(!turn)return;
+  noTurn=!turn;noPlace=turn&&(!headAt||!eyesAt);log.turn.step(!turn,dt);if(!turn)return;
   log.place.step(!headAt||!eyesAt,dt);log.guess.step(known&&(!(hf&XR_SPACE_LOCATION_POSITION_TRACKED_BIT)||!(vf&XR_VIEW_STATE_POSITION_TRACKED_BIT)),dt);
   hp=hl.pose;V3 was=lastHead;auto at=[](const XrVector3f&p){return V3{p.x,p.y,p.z};};
   if(eyesAt){V3 a=at(v[0].pose.position),b=at(v[1].pose.position);float d=len(b-a);if(d>.04f&&d<.09f)apart=d;if(!headAt)lastHead=(a+b)*.5f;}
@@ -303,7 +313,7 @@ void Vr::locate(XrTime t,XrPosef&hp,XrView v[2],bool&turn,bool&known,double dt){
 void Vr::frame(){
   XrFrameWaitInfo wi{XR_TYPE_FRAME_WAIT_INFO};XrFrameState fs{XR_TYPE_FRAME_STATE};XrFrameBeginInfo bi{XR_TYPE_FRAME_BEGIN_INFO};
   XrResult r=x.WaitFrame(ses,&wi,&fs);over(r);const char*what="frame wait";if(XR_SUCCEEDED(r)){r=x.BeginFrame(ses,&bi);over(r);what="frame begin";}
-  if(XR_FAILED(r)){trouble(what,r);lastT=0;steady.pause();drain();picture();settle(Frame::FAILED);if(run)std::this_thread::sleep_for(std::chrono::milliseconds(5));return;}
+  if(XR_FAILED(r)){trouble(what,r);lastT=0;steady.pause();drain();picture();tally(Frame::FAILED,false);settle(Frame::FAILED);if(run)std::this_thread::sleep_for(std::chrono::milliseconds(5));return;}
   double t=fs.predictedDisplayTime*1e-9,per=fs.predictedDisplayPeriod*1e-9;float dt=lastT>0?(float)std::min(.1,std::max(.001,t-lastT)):.014f;bool timed=lastT>0&&per>0,late=timed&&t-lastT>per*1.5;lastT=fs.shouldRender?t:0;
   XrCompositionLayerProjectionView pv[2];XrCompositionLayerProjection lay{XR_TYPE_COMPOSITION_LAYER_PROJECTION};const XrCompositionLayerBaseHeader*ls[1]={(XrCompositionLayerBaseHeader*)&lay};Frame f=Frame::HIDDEN;
   drain();s.bassL=bassL;s.bassR=bassR;picture();mend();
@@ -326,7 +336,7 @@ void Vr::frame(){
   bool show=f==Frame::SHOWN;XrFrameEndInfo ei{XR_TYPE_FRAME_END_INFO};ei.displayTime=fs.predictedDisplayTime;ei.environmentBlendMode=XR_ENVIRONMENT_BLEND_MODE_OPAQUE;ei.layerCount=show?1:0;ei.layers=show?ls:nullptr;
   if(!gone){XrResult er=x.EndFrame(ses,&ei);over(er);if(XR_FAILED(er)){trouble("frame end",er);f=Frame::FAILED;}}
   if(f!=Frame::SHOWN){lastT=0;steady.pause();}else if(timed)adapt(late,true);
-  report();settle(f);
+  tally(f,late);report();settle(f);
 }
 void Vr::shutdown(){
   if(ses){x.DestroySession(ses);ses=XR_NULL_HANDLE;}if(inst){x.DestroyInstance(inst);inst=XR_NULL_HANDLE;}
@@ -342,8 +352,8 @@ static void readPads(FILE*f,Pad p[2],V3 eye){
 void Vr::preview(){
   const int W=1280,H=800;GLuint f,rb[2];glGenFramebuffers(1,&f);glGenRenderbuffers(2,rb);glBindRenderbuffer(GL_RENDERBUFFER,rb[0]);glRenderbufferStorage(GL_RENDERBUFFER,GL_RGBA8,W,H);glBindRenderbuffer(GL_RENDERBUFFER,rb[1]);glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,W,H);
   glBindFramebuffer(GL_FRAMEBUFFER,f);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,rb[0]);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,rb[1]);glBindFramebuffer(GL_FRAMEBUFFER,0);
-  s.Q=1;first=true;device="Preview";placeTablets();say(4,"");LOGI("preview without a headset");std::vector<uint8_t> px(W*H*4);double shot=0,last=nowS();float fy=1.35f;M4 cam=trs(-.12f,1.25f,.25f,.06f,-.24f);
-  int n=0;double fed=nowS();while(run){double t0=nowS();drain();{Pad p[2];V3 e{cam.m[12],cam.m[13],cam.m[14]};if(FILE*hf=fopen((shots+"/hands.txt").c_str(),"r")){readPads(hf,p,e);fclose(hf);}hands(p,e,(float)std::min(.1,t0-fed));fed=t0;}if(FILE*lk=fopen((shots+"/look.txt").c_str(),"r")){float yy=.06f,pp=-.24f;if(fscanf(lk,"%f %f",&yy,&pp)==2)cam=trs(0,1.2f+sit.y,sit.z,yy,pp);fclose(lk);}s.bassL=bassL;s.bassR=bassR;picture();report();double t=nowS();if(n++<5||n%50==0)LOGI("preview %d: prep %.2fs, room %d, picture %d, gl %x",n,t-t0,s.room!=nullptr,hasPic,glGetError());s.step((float)std::min(.1,t-last));last=t;
+  s.Q=1;first=focused=true;device="Preview";placeTablets();say(4,"");LOGI("preview without a headset");std::vector<uint8_t> px(W*H*4);double shot=0,last=nowS();float fy=1.35f;M4 cam=trs(-.12f,1.25f,.25f,.06f,-.24f);
+  int n=0;double fed=nowS();while(run){double t0=nowS();drain();{Pad p[2];V3 e{cam.m[12],cam.m[13],cam.m[14]};if(FILE*hf=fopen((shots+"/hands.txt").c_str(),"r")){readPads(hf,p,e);fclose(hf);}hands(p,e,(float)std::min(.1,t0-fed));fed=t0;}if(FILE*lk=fopen((shots+"/look.txt").c_str(),"r")){float yy=.06f,pp=-.24f;if(fscanf(lk,"%f %f",&yy,&pp)==2)cam=trs(0,1.2f+sit.y,sit.z,yy,pp);fclose(lk);}s.bassL=bassL;s.bassR=bassR;picture();tally(Frame::SHOWN,false);report();double t=nowS();if(n++<5||n%50==0)LOGI("preview %d: prep %.2fs, room %d, picture %d, gl %x",n,t-t0,s.room!=nullptr,hasPic,glGetError());s.step((float)std::min(.1,t-last));last=t;
     if(t-shot>1.0&&s.room){shot=t;glBindFramebuffer(GL_FRAMEBUFFER,f);glViewport(0,0,W,H);glDepthMask(GL_TRUE);glClearColor(0,0,0,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);s.view(mul(persp(fy,W/(float)H,.05f,250),rigidInv(cam)),{cam.m[12],cam.m[13],cam.m[14]},0,H/2/tanf(fy/2));
       glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,px.data());GLenum e=glGetError();if(e)LOGE("preview GL %x",e);glBindFramebuffer(GL_FRAMEBUFFER,0);std::string p=shots+"/eye.tmp";FILE*o=fopen(p.c_str(),"wb");LOGI("preview drew in %.2fs, file %d",nowS()-t,o!=nullptr);if(o){fwrite(px.data(),1,px.size(),o);fclose(o);rename(p.c_str(),(shots+"/eye.rgba").c_str());}}
     std::this_thread::sleep_for(std::chrono::milliseconds(30));}
@@ -362,7 +372,7 @@ void Vr::loop(){
   if(!ok){run=false;say(-1,why);}
   else if(!initActions()){run=false;say(-1,"VR didn't start: the controllers couldn't be set up.");}
   else{first=device=="Oculus Quest"||device=="Quest";say(4,"");s.Q=device.find("Quest 2")!=std::string::npos||device.find("Quest 3")!=std::string::npos||device.find("Pro")!=std::string::npos?2:1;applyFoveation();}
-  while(run){events();if(!run)break;if(running)frame();else{drain();picture();std::this_thread::sleep_for(std::chrono::milliseconds(20));}}
+  while(run){events();if(!run)break;if(running)frame();else{trial.pause();drain();picture();std::this_thread::sleep_for(std::chrono::milliseconds(20));}}
   shutdown();env->DeleteGlobalRef(jmat);vm->DetachCurrentThread();
 }
 
@@ -380,6 +390,7 @@ JN(void,seats)(JNIEnv*e,jclass,jbyteArray d){if(!V)return;auto b=std::make_share
 JN(void,room)(JNIEnv*e,jclass,jbyteArray d,jint seat){if(!V)return;auto b=std::make_shared<std::vector<uint8_t>>(bytes(e,d));V->post([=]{if(!V->s.loadRoom(b->data(),b->size(),seat))LOGE("room file");V->cnt=V->bad=0;V->steady.newRoom();V->log.frames=V->log.late=0;});}
 // The gentler way to keep up, for the original Quest: it starts from full quality each time it is switched on.
 JN(void,steady)(JNIEnv*,jclass,jboolean on){if(V)V->post([=]{Vr&v=*V;if(!v.first||v.wantSteady==(bool)on)return;v.wantSteady=on;v.steady=Quality();v.rs=1;v.s.Q=1;v.cnt=v.bad=0;v.log.frames=v.log.late=0;v.applyFoveation();});}
+JN(void,trial)(JNIEnv*,jclass,jint id,jboolean on){if(V)V->post([=]{if(on)V->trial.start(id,V->clock(),V->log.failed);else V->trial.cancel(id);});}
 JN(void,seat)(JNIEnv*,jclass,jint i){if(V)V->post([=]{V->s.goSeat(i);});}
 JN(void,tablet)(JNIEnv*e,jclass,jint i,jobject bmp,jfloat w){
   if(!V)return;AndroidBitmapInfo in;void*p=nullptr;if(AndroidBitmap_getInfo(e,bmp,&in)<0||AndroidBitmap_lockPixels(e,bmp,&p)<0)return;auto b=std::make_shared<std::vector<uint8_t>>(in.width*in.height*4);

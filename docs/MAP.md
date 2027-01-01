@@ -653,6 +653,7 @@ shared helpers: `docs/HELPERS.md`.
 - `QuestTablets.kt`: QuestTablets
 - `QuestVr.kt`: QuestVr, QuestScaffold(), TheaterContext
 - `QuestVrActivity.kt`: QuestVrActivity
+- `QuestWind.kt`: QuestWind
 
 ## tv/ui/components
 
@@ -1415,6 +1416,10 @@ shared helpers: `docs/HELPERS.md`.
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
+
+## app/src/test/java/com/nuvio/tv/quest
+
+- `QuestKeepsTest.kt`: QuestKeepsTest
 
 ## app/src/test/java/com/nuvio/tv/radio
 

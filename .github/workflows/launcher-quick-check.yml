@@ -34,3 +34,7 @@ jobs:
         uses: ./.github/actions/android-setup
 
       - run: bash scripts/launcher_quick_check.sh
+
+      - name: The theater's own tests
+        if: contains(github.ref_name, 'vr')
+        run: ./gradlew :app:testFullDebugUnitTest --tests "com.nuvio.tv.quest.*" --console=plain

@@ -8,8 +8,8 @@ import org.json.JSONObject
  * how they like it there. Kept for each Nuvio profile. Seats go by their names, so a changed seat map can't mix them up.
  */
 class QuestSetups(private val prefs: SharedPreferences) {
-    /** The Nuvio profile whose choices these are. */
-    var profile = 0
+    /** The Nuvio profile whose choices these are. Null until the launcher knows it: nothing is read or kept before that. */
+    var profile: Int? = null
 
     /** A place the way somebody left it. */
     class Setup(val seat: String, val glow: Int, val lights: Int, val crowd: Int, val sound: Int, val size: Int, val curve: Int) {
@@ -29,13 +29,15 @@ class QuestSetups(private val prefs: SharedPreferences) {
         }
     }
 
-    private fun key(what: String) = "${what}_$profile"
+    private fun key(what: String) = profile?.let { "${what}_$it" }
+    private fun text(what: String) = key(what)?.let { prefs.getString(it, null) }
 
     /** The pinned places' keys, in the order they were pinned. */
-    val pins: List<String> get() = prefs.getString(key("pins"), "").orEmpty().split(',').filter { it.isNotEmpty() }
+    val pins: List<String> get() = text("pins").orEmpty().split(',').filter { it.isNotEmpty() }
 
     /** Pins a place or takes its pin off. False: there are [MOST] already, and the viewer has to say which one goes. */
     fun pin(place: String, instead: String? = null): Boolean {
+        val key = key("pins") ?: return true
         val now = pins
         val next = when {
             place in now -> now - place
@@ -43,17 +45,28 @@ class QuestSetups(private val prefs: SharedPreferences) {
             now.size >= MOST -> return false
             else -> now + place
         }
-        prefs.edit().putString(key("pins"), next.joinToString(",")).apply()
+        prefs.edit().putString(key, next.joinToString(",")).apply()
         return true
     }
 
-    fun saved(place: String): Setup? = Setup.of(prefs.getString(key("setup_$place"), null))
-    fun save(place: String, setup: Setup?) = prefs.edit().apply { if (setup == null) remove(key("setup_$place")) else putString(key("setup_$place"), setup.json()) }.apply()
+    fun saved(place: String): Setup? = Setup.of(text("setup_$place"))
+    fun save(place: String, setup: Setup?) {
+        val key = key("setup_$place") ?: return
+        prefs.edit().apply { if (setup == null) remove(key) else putString(key, setup.json()) }.apply()
+    }
 
-    /** How everything was before a place with a setup of its own changed it: it comes back in places without one. */
+    /**
+     * How everything was before a place with a setup of its own changed it: it comes back in places without one. The theater
+     * has one brightness, screen size and so on for everybody, so this is everybody's too.
+     */
     var usual: Setup?
-        get() = Setup.of(prefs.getString(key("usual"), null))
-        set(v) = prefs.edit().apply { if (v == null) remove(key("usual")) else putString(key("usual"), v.json()) }.apply()
+        get() = Setup.of(prefs.getString("usual", null) ?: text("usual"))
+        set(v) = prefs.edit().apply { if (v == null) remove("usual") else putString("usual", v.json()) }.apply()
+
+    /** Somebody's setup is in force now, and [usual] waits to come back. Null: never noted (vr.23 and before). */
+    var applied: Boolean?
+        get() = if (prefs.contains("applied")) prefs.getBoolean("applied", false) else null
+        set(v) = prefs.edit().apply { if (v == null) remove("applied") else putBoolean("applied", v) }.apply()
 
     companion object {
         const val VERSION = 1
