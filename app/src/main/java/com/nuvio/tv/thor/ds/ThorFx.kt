@@ -88,10 +88,28 @@ internal fun CinemaGlow(onTap: () -> Unit) {
         Ambilight.theaterOpen = true
         onDispose { Ambilight.theaterOpen = false }
     }
+    // The 16 colours read straight from the strip are eased here, in linear light: up in 120 ms, down in 320.
+    val target = androidx.compose.runtime.rememberUpdatedState(edgeColors(colors, strip))
+    val smoothed = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(target.value) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        var last = 0L
+        var current = smoothed.value.map { linearRgb(it) }
+        while (true) androidx.compose.runtime.withFrameMillis { t ->
+            val dt = if (last == 0L) 16f else (t - last).toFloat().coerceIn(1f, 100f)
+            last = t
+            val goal = target.value.map { linearRgb(it) }
+            current = if (current.size != goal.size) goal else List(goal.size) { i ->
+                val rising = goal[i].sum() > current[i].sum()
+                val k = 1f - kotlin.math.exp(-dt / if (rising) 120f else 320f)
+                FloatArray(3) { c -> current[i][c] + (goal[i][c] - current[i][c]) * k }
+            }
+            smoothed.value = current.map { srgbColor(it) }
+        }
+    }
     androidx.compose.foundation.layout.Box(
         androidx.compose.ui.Modifier.fillMaxSize()
             .background(androidx.compose.ui.graphics.Color.Black)
-            .castLight(colors, strip)
+            .drawBehind { drawCast(smoothed.value, colors, 1f) }
             .pointerInput(Unit) { detectTapGestures { onTap() } },
     )
 }
@@ -158,6 +176,15 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCast(
         // The hinge line itself glows a little: where the light comes from.
         if (n >= 2) drawRect(
             androidx.compose.ui.graphics.Brush.horizontalGradient(edge.map { it.copy(alpha = 0.85f * strength) }),
-            size = androidx.compose.ui.geometry.Size(w, h * 0.012f),
+            size = androidx.compose.ui.geometry.Size(w, 5f * w / 1080f), // 5 px of the design
         )
     }
+
+private fun linearRgb(c: androidx.compose.ui.graphics.Color) =
+    floatArrayOf(Math.pow(c.red.toDouble(), 2.2).toFloat(), Math.pow(c.green.toDouble(), 2.2).toFloat(), Math.pow(c.blue.toDouble(), 2.2).toFloat())
+
+private fun srgbColor(v: FloatArray) = androidx.compose.ui.graphics.Color(
+    Math.pow(v[0].coerceIn(0f, 1f).toDouble(), 1 / 2.2).toFloat(),
+    Math.pow(v[1].coerceIn(0f, 1f).toDouble(), 1 / 2.2).toFloat(),
+    Math.pow(v[2].coerceIn(0f, 1f).toDouble(), 1 / 2.2).toFloat(),
+)

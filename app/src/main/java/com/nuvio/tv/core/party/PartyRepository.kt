@@ -248,26 +248,60 @@ class PartyRepository @Inject constructor(
         }
     }
 
-    // Nuvio Thor: each member's theater look ("skin,hair,hair colour,shirt,eyes", five small numbers), passed round on
-    // the party's own channel as "thor_look": sent on joining, again whenever someone asks for the party's state (a
-    // newcomer does), and when it changes. Apps that don't know the event pass it by; nothing is stored on the server.
+    // Nuvio Thor: each member's theater look ("skin,hair,hair colour,shirt,eyes") on the party's own channel.
+    // "thor_look" {member_id, look, rev, v}: sent on connecting, when it changes, and when asked; "thor_look_request"
+    // {member_id}: someone is missing looks (sent after each roster, again at 2 and 5 s while any are missing).
+    // Revisions are per member session, so a late, older look never replaces a newer one; a look that beats its
+    // sender's roster entry is held until the roster catches up (PartyLooks). Apps that don't know the events pass
+    // them by; nothing is stored on the server. The look made from someone's name stays the fallback.
+    private val lookCache = PartyLooks()
     private val _looks = MutableStateFlow<Map<String, String>>(emptyMap())
     val looks: StateFlow<Map<String, String>> = _looks.asStateFlow()
     @Volatile private var ownLook: String? = null
+    @Volatile private var ownRevision = 0L
+    private var lookRequests: Job? = null
 
     fun shareLook(look: String?) {
-        if (look != null && !LOOK.matches(look)) return
-        val changed = look != ownLook
+        if (look != null && !PartyLooks.LOOK.matches(look)) return
+        if (look == ownLook) return
         ownLook = look
-        if (changed) sendLook()
+        ownRevision = maxOf(ownRevision + 1, System.currentTimeMillis())
+        sendLook()
     }
 
     private fun sendLook() {
         val look = ownLook ?: return
+        val partyId = _state.value.party?.id ?: return
+        val revision = ownRevision
         scope.launch {
-            val party = _state.value.party ?: return@launch
-            _looks.update { it + (party.memberId to look) }
-            runCatching { channel?.send("thor_look", buildJsonObject { put("member_id", party.memberId); put("look", look) }) }
+            // Bound to this party: a send queued for an old room never reaches a new one.
+            val party = _state.value.party?.takeIf { it.id == partyId } ?: return@launch
+            lookCache.receive(party.memberId, look, revision)
+            publishLooks()
+            runCatching {
+                channel?.send("thor_look", buildJsonObject {
+                    put("member_id", party.memberId); put("look", look); put("rev", revision); put("v", 1)
+                })
+            }
+        }
+    }
+
+    private fun publishLooks() { _looks.value = lookCache.visible() }
+
+    /** After a roster: looks of who left go, and anyone whose look hasn't come is asked (now, at 2 s, at 5 s). */
+    private fun onRoster() {
+        val party = _state.value.party ?: return
+        lookCache.roster(party.members.map { it.id }.toSet())
+        publishLooks()
+        val partyId = party.id
+        lookRequests?.cancel()
+        lookRequests = scope.launch {
+            for (wait in longArrayOf(0L, 2_000L, 3_000L)) {
+                delay(wait)
+                val current = _state.value.party?.takeIf { it.id == partyId } ?: return@launch
+                if (lookCache.missing(current.memberId).isEmpty()) return@launch
+                runCatching { channel?.send("thor_look_request", buildJsonObject { put("member_id", current.memberId) }) }
+            }
         }
     }
 
@@ -379,6 +413,8 @@ class PartyRepository @Inject constructor(
 
     private fun finish(event: PartyEvent) {
         val partyId = _state.value.party?.id ?: return
+        lookCache.clear()
+        lookRequests?.cancel()
         _looks.value = emptyMap()
         scope.launch {
             mutex.withLock {
@@ -403,6 +439,7 @@ class PartyRepository @Inject constructor(
         if (party.isHost && party.sharing) _sharedStream.value?.let { sendStream(it) }
         requestState(party)
         sendLook()
+        onRoster()
         chat.refresh()
     }
 
@@ -437,10 +474,12 @@ class PartyRepository @Inject constructor(
             }
             "chat" -> decode(payload, PartyChatPayload.serializer())?.let(chat::receive)
             "thor_look" -> {
-                val id = payload.string("member_id")?.takeIf { party.member(it) != null } ?: return
-                val look = payload.string("look")?.takeIf { LOOK.matches(it) } ?: return
-                _looks.update { it + (id to look) }
+                val id = payload.string("member_id")?.takeIf { it != party.memberId } ?: return
+                val look = payload.string("look") ?: return
+                val revision = payload.string("rev")?.toLongOrNull() ?: 0L
+                if (lookCache.receive(id, look, revision)) publishLooks()
             }
+            "thor_look_request" -> if (payload.string("member_id") != party.memberId) sendLook()
             "reaction" -> decode(payload, PartyReactionPayload.serializer())?.let { showReaction(party, it) }
             "media" -> {
                 val media = payload["media"]?.let { decode(it, PartyMedia.serializer()) } ?: return
@@ -503,6 +542,8 @@ class PartyRepository @Inject constructor(
             )
         }
         ignoredWaiting.remove(memberId)
+        lookCache.left(memberId)
+        publishLooks()
         if (name != null) _events.tryEmit(PartyEvent.MemberLeft(name))
     }
 
@@ -540,6 +581,7 @@ class PartyRepository @Inject constructor(
                 presence = current.presence.filterKeys { key -> members.any { it.id == key } },
             )
         }
+        onRoster()
         if (info.media.key != _state.value.party?.media?.key) applyMedia(info.media, info.playback)
         info.playback?.let(::accept)
     }
@@ -797,6 +839,3 @@ fun formatPartyCode(code: String): String =
 
 const val PARTY_CODE_LENGTH = 6
 const val PARTY_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
-
-/** A Nuvio Thor theater look on the wire: five numbers 0-99. */
-private val LOOK = Regex("^\\d{1,2}(,\\d{1,2}){4}$")

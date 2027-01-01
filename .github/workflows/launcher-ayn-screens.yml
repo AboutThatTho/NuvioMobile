@@ -49,7 +49,7 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           for attempt in 1 2 3; do
-            if ./gradlew --console=plain :app:testFullDebugUnitTest --tests 'com.nuvio.tv.thor.ThorScreenshots' --tests 'com.nuvio.tv.thor.theater.TheaterScreenshots' --tests 'com.nuvio.tv.thor.ds.SecondScreenShots' --no-daemon --max-workers=2 \
+            if ./gradlew --console=plain :app:testFullDebugUnitTest --tests 'com.nuvio.tv.thor.ThorScreenshots' --tests 'com.nuvio.tv.thor.theater.TheaterScreenshots' --tests 'com.nuvio.tv.thor.ds.SecondScreenShots' --tests 'com.nuvio.tv.thor.theater.FilmLightTest' --tests 'com.nuvio.tv.core.party.PartyLooksTest' --no-daemon --max-workers=2 \
               -Droborazzi.test.record=true \
               -Dorg.gradle.jvmargs="-Xmx12288m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
               -Pkotlin.compiler.execution.strategy=in-process 2>&1 | tee screens.log; then break; fi

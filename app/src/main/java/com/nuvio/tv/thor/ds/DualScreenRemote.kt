@@ -169,10 +169,12 @@ internal fun DualScreenRemote(
     // Opening a tab gives it the screen: the big controls fold into a slim bar until you're done.
     var touchExpanded by remember { mutableStateOf(false) }
     var lastPanelTouch by remember { mutableStateOf(0L) }
+    var touching by remember { mutableStateOf(false) }
     val expanded = touchExpanded || pad.menuOpen
     val expandedState = androidx.compose.runtime.rememberUpdatedState(expanded)
-    LaunchedEffect(touchExpanded, lastPanelTouch) {
-        if (touchExpanded) {
+    LaunchedEffect(touchExpanded, lastPanelTouch, touching) {
+        // A finger on the panel (and the fling after it) holds it open; the wait starts when it lifts.
+        if (touchExpanded && !touching) {
             delay(PANEL_IDLE_COLLAPSE_MS)
             touchExpanded = false
         }
@@ -228,6 +230,7 @@ internal fun DualScreenRemote(
                     state = state,
                     accent = accent,
                     onPlayPause = { tap { actions?.togglePlayback() } },
+                    onSeek = { by -> tap { actions?.seekBy(by) } },
                     onShowControls = { tap(collapse) },
                 )
             } else {
@@ -300,6 +303,7 @@ internal fun DualScreenRemote(
                             while (true) {
                                 val event = awaitPointerEvent(PointerEventPass.Initial)
                                 lastPanelTouch = SystemClock.uptimeMillis()
+                                touching = event.changes.any { it.pressed }
                                 val change = event.changes.firstOrNull() ?: continue
                                 if (change.pressed && !change.previousPressed) downY = change.position.y
                                 if (!change.pressed) downY = Float.NaN
@@ -493,9 +497,10 @@ private fun Timeline(
     val shownPositionMs = if (duration > 0L) (shownFraction * duration).toLong() else state.positionMs
     val remainingMs = (duration - shownPositionMs).coerceAtLeast(0L)
     val seek by androidx.compose.runtime.rememberUpdatedState(onSeekTo)
-    Box(modifier = Modifier.fillMaxWidth().height(px(150f))) {
+    // The bar's touch band is 130 px (48 dp), the times tucked under its lower edge.
+    Box(modifier = Modifier.fillMaxWidth().height(px(166f))) {
         androidx.compose.foundation.Canvas(
-            Modifier.fillMaxWidth().height(px(110f)).padding(horizontal = px(4f))
+            Modifier.fillMaxWidth().height(px(130f)).padding(horizontal = px(4f))
                 .pointerInput(duration) {
                     if (duration <= 0L) return@pointerInput
                     detectHorizontalDragGestures(
@@ -1119,6 +1124,7 @@ private fun CompactBar(
     state: DualScreenPlayerState,
     accent: Color,
     onPlayPause: () -> Unit,
+    onSeek: (Long) -> Unit,
     onShowControls: () -> Unit,
 ) {
     val fraction = if (state.durationMs > 0) (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f) else 0f
@@ -1168,7 +1174,16 @@ private fun CompactBar(
             }
         }
         Spacer(Modifier.width(8.dp))
-        Spacer(Modifier.width(10.dp))
+        // Back and forward 10 s stay at hand with the panel open.
+        if (state.liveChannelKey == null) {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(44.dp).clip(CircleShape).clickable { onSeek(-10_000L) }) {
+                Icon(Icons.Rounded.Replay10, contentDescription = "Back 10 seconds", tint = Color.White, modifier = Modifier.size(26.dp))
+            }
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(44.dp).clip(CircleShape).clickable { onSeek(10_000L) }) {
+                Icon(Icons.Rounded.Forward10, contentDescription = "Forward 10 seconds", tint = Color.White, modifier = Modifier.size(26.dp))
+            }
+        }
+        Spacer(Modifier.width(6.dp))
         Text(
             text = formatTime(state.positionMs),
             color = RemoteMuted,

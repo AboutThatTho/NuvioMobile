@@ -100,4 +100,32 @@ class TheaterScreenshots {
         val edge = listOf(0xFFBFDFFF, 0xFFD2E4FF, 0xFFE6DCF5, 0xFFF4D2DC, 0xFFFFD0B0, 0xFFFFC090).map { Color(it) }
         TheaterStill(party().take(1), FilmLight(Color(0xFFE8DDF2), Color(0xFFB6CCF0), 0.85f, edge), now, framing = Framing.Cinema)
     }
+
+    // ---- The real colour path (filmLightOf), for the pictures Ron saw go wrong.
+    private fun lit(edge: List<Long>, left: Long, right: Long) =
+        filmLightOf(com.nuvio.tv.thor.ds.AmbiColors(edge.map { it.toInt() }, left.toInt(), right.toInt()), true)
+    @Test fun pathWhite() = shoot("v3-path-white") { TheaterStill(party(), lit(List(8) { 0xFFFFFFFF }, 0xFFFFFFFF, 0xFFFFFFFF), now, framing = Framing.Cinema) }
+    @Test fun pathSky() = shoot("v3-path-pale-sky") { TheaterStill(party(), lit(List(8) { 0xFFD8E6F7 }, 0xFFE9D9EC, 0xFFD2E2F5), now, framing = Framing.Cinema) }
+    @Test fun pathBlack() = shoot("v3-path-black") { TheaterStill(party(), lit(List(8) { 0xFF000000 }, 0xFF000000, 0xFF000000), now, framing = Framing.Cinema) }
+    @Test fun pathRedBlue() = shoot("v3-path-red-left-blue-right") {
+        TheaterStill(party(), lit(List(4) { 0xFFE02020 } + List(4) { 0xFF2040E0 }, 0xFFE02020, 0xFF2040E0), now, framing = Framing.Cinema)
+    }
+
+    // ---- 1, 5 and 15 viewers.
+    private fun crowd(n: Int): List<Guest> {
+        val looks = listOf(ron, maya, dre, sam, kenji) + (0 until 10).map { TheaterLook(it % 8, it % 9, it % 10, (it + 3) % 10, it % 5) }
+        return (0 until n).map { i -> Guest("$i", if (i == 0) "Ron" else listOf("Maya", "Dre", "Sam", "Kenji", "Liv", "Kai", "Ivy", "Alex", "Bo", "Cy", "Di", "Ed", "Flo", "Gus")[i - 1], looks[i], TheaterScene.seatFor(i), me = i == 0, host = i == 2) }
+    }
+    @Test fun viewers1() = shoot("v3-viewers-1") { TheaterStill(crowd(1), sunset, now) }
+    @Test fun viewers5() = shoot("v3-viewers-5") { TheaterStill(crowd(5), sunset, now) }
+    @Test fun viewers15() = shoot("v3-viewers-15") { TheaterStill(crowd(15), sunset, now) }
+    @Test fun viewers15Cinema() = shoot("v3-viewers-15-cinema") { TheaterStill(crowd(15), sunset, now, framing = Framing.Cinema) }
+
+    // ---- The screen less the system bar (1080 x 1118: 45 dp at Large).
+    @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
+    @Test fun shortTheater() = shoot("v3-short-theater-5") { TheaterStill(crowd(5), sunset, now) }
+    @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
+    @Test fun shortCinema() = shoot("v3-short-cinema-5") { TheaterStill(crowd(5), sunset, now, framing = Framing.Cinema) }
+    @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
+    @Test fun shortCinema1() = shoot("v3-short-cinema-1") { TheaterStill(crowd(1), sunset, now, framing = Framing.Cinema) }
 }

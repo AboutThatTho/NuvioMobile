@@ -154,8 +154,9 @@ internal object AmbilightAnalysis {
      * mirrored so it carries on downward from the picture's edge. Tiny: it's shown blurred.
      */
     fun ambientStrip(pixels: IntArray, width: Int, top: Int, left: Int, columns: Int, rows: Int): Bitmap {
-        val from = left + (columns * 0.12f).toInt()
-        val to = left + (columns * 0.88f).toInt().coerceAtLeast(from + 1)
+        // The whole width of the picture (black bars already cut away): the light's left and right are the picture's.
+        val from = left
+        val to = left + columns.coerceAtLeast(1)
         val stripWidth = to - from
         val stripRows = (rows * 0.5f).toInt().coerceAtLeast(2)
         val out = IntArray(stripWidth * stripRows)

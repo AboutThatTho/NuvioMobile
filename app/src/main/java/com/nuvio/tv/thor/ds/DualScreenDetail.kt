@@ -208,6 +208,7 @@ internal fun Modifier.ambilightGlow(colors: AmbiColors?): Modifier =
         // Light from the top screen down over this one (ThorFx.drawCast), swelling on a 4D hit.
         drawWithContent {
             drawContent()
-            drawCast(colors.edge.map { Color(it) }, colors, (0.7f * (1f + colors.pulse * 0.6f)).coerceAtMost(1f))
+            // Over the controls: beams at about a third (0.6 x 0.57), more on a 4D hit.
+            drawCast(colors.edge.map { Color(it) }, colors, (0.57f * (1f + colors.pulse * 0.6f)).coerceAtMost(1f))
         }
     }

@@ -192,4 +192,35 @@ class SecondScreenShots {
         compose.mainClock.advanceTimeBy(800)
         compose.onRoot().captureRoboImage("$out/v2-remote-lit.png")
     }
+
+    // ---- Glow from a real strip: red on the left of the picture's bottom edge, blue on the right.
+    @Test fun castGlowStrip() {
+        val strip = android.graphics.Bitmap.createBitmap(64, 8, android.graphics.Bitmap.Config.ARGB_8888)
+        for (x in 0 until 64) for (y in 0 until 8) strip.setPixel(x, y, if (x < 32) 0xFFE02020.toInt() else 0xFF2040E0.toInt())
+        val colors = AmbiColors(List(4) { 0xFFE02020.toInt() } + List(4) { 0xFF2040E0.toInt() }, 0xFFE02020.toInt(), 0xFF2040E0.toInt())
+        compose.mainClock.autoAdvance = false
+        compose.setContent { androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(Color.Black).castLight(colors, strip)) }
+        compose.mainClock.advanceTimeBy(300)
+        compose.onRoot().captureRoboImage("$out/v3-glow-red-left-blue-right.png")
+    }
+
+    // ---- The remote at each size, and with the system bar showing, with Skip intro and Next episode up.
+    private val busy = lastLight.copy(skipLabel = "Skip intro", nextEpisodeLabel = "Next: The return")
+    private fun remoteAt(name: String, tab: RemoteTab, state: DualScreenPlayerState = busy) {
+        val h = host()
+        DualScreenGamepad.selectTab(tab)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { ThorDsTheme { DualScreenRemote(state = state, actions = null, host = h, onHide = {}) } }
+        compose.mainClock.advanceTimeBy(800)
+        compose.onRoot().captureRoboImage("$out/$name.png")
+    }
+    @Config(qualifiers = "w460dp-h528dp-port-xxhdpi")
+    @Test fun remoteNormal() = remoteAt("v3-remote-normal", RemoteTab.Subtitles)
+    @Test fun remoteLarge() = remoteAt("v3-remote-large", RemoteTab.Subtitles)
+    @Config(qualifiers = "w350dp-h403dp-port-xxhdpi")
+    @Test fun remoteExtraLarge() = remoteAt("v3-remote-extra-large", RemoteTab.Subtitles)
+    @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
+    @Test fun remoteShortAudio() = remoteAt("v3-remote-short-audio", RemoteTab.Audio)
+    @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
+    @Test fun remoteShortMore() = remoteAt("v3-remote-short-more", RemoteTab.More)
 }

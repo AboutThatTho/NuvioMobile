@@ -229,15 +229,16 @@ object TheaterScene {
         val kw = 0.22f + 0.78f * l.k
         // The walls: the picture's sides at the top, falling into the dark.
         drawRect(INK, Offset.Zero, Size(W, h))
-        drawRect(vertical(0f, h, 0f to l.b.copy(alpha = 0.45f * kw), 0.45f to Color(0xFF1A1322), 1f to Color(0xFF080811)), Offset.Zero, Size(W, h))
+        // Walls take about a fifth of the film's colour, so a pale picture doesn't turn them grey.
+        drawRect(vertical(0f, h, 0f to l.b.copy(alpha = 0.26f * kw), 0.45f to Color(0xFF1A1322), 1f to Color(0xFF080811)), Offset.Zero, Size(W, h))
         // The light from the screen above: a soft spill, then each stretch of the picture's bottom edge shining down
         // from the hinge in its own colour (tall beams that blend with their neighbours), brightest at the top.
-        glow(540f, -100f, 960f, h * 0.72f, 0.5f * l.k, 0f to l.a, 0.5f to l.b.copy(alpha = 0.3f), 1f to l.b.copy(alpha = 0f))
+        glow(540f, -100f, 960f, h * 0.72f, 0.4f * l.k, 0f to l.a, 0.5f to l.b.copy(alpha = 0.3f), 1f to l.b.copy(alpha = 0f))
         val edge = l.edge.ifEmpty { listOf(l.b, l.a, l.a, l.a, l.b) }
         val n = edge.size
         edge.forEachIndexed { i, c ->
             glow(
-                (i + 0.5f) * W / n, -60f, 2.1f * W / n, h * 0.78f, 0.75f * l.k,
+                (i + 0.5f) * W / n, -60f, 2.1f * W / n, h * 0.78f, 0.6f * l.k,
                 0f to c, 0.4f to c.copy(alpha = 0.38f), 0.75f to c.copy(alpha = 0.1f), 1f to c.copy(alpha = 0f),
                 blend = androidx.compose.ui.graphics.BlendMode.Screen,
             )
@@ -246,7 +247,7 @@ object TheaterScene {
         // Curtains and aisle lights down both walls.
         for (side in 0..1) {
             withTransform({ if (side == 1) { translate(W, 0f); scale(-1f, 1f, Offset.Zero) } }) {
-                val drape = vertical(0f, 550f, 0f to l.b.copy(alpha = 0.35f * kw), 1f to Color(0xFF080610).copy(alpha = 0.8f))
+                val drape = vertical(0f, 550f, 0f to l.b.copy(alpha = 0.25f * kw), 1f to Color(0xFF080610).copy(alpha = 0.8f))
                 CURTAIN.forEach { (strip, fold) ->
                     drawPath(strip, drape)
                     line(fold, Color(0x55050607), 6f)
@@ -259,6 +260,8 @@ object TheaterScene {
                 }
             }
         }
+        // A little of it back up off the floor (about 6%).
+        glow(540f, h + 60f, 760f, 240f, 0.06f * l.k, 0f to l.a, 1f to l.a.copy(alpha = 0f))
         // The projector's beam, and dust drifting in it.
         drawPath(BEAM, vertical(0f, 770f, 0f to l.a.copy(alpha = (0.22f * l.k).coerceIn(0f, 1f)), 1f to l.b.copy(alpha = 0f)))
         if (l.k > 0.02f) {
@@ -303,7 +306,7 @@ object TheaterScene {
             vertical(106f, 215f, 0f to top, 0.333f to lerp(top, Color(0xFF1C0F22), 0.45f), 0.667f to lerp(top, Color(0xFF120C1A), 0.72f), 1f to lerp(top, Color(0xFF0A0A12), 0.9f)),
             alpha = alpha,
         )
-        drawPath(SEAT, lightOn(106f, 215f, l, 1f), alpha = 0.4f * alpha)
+        drawPath(SEAT, lightOn(106f, 215f, l, 1f), alpha = 0.45f * alpha) // its top edge: about 35%
         line(PIPING, Color(0xFF160D21), 3f, alpha)
         for (side in listOf(-1f, 1f)) {
             val cx = 111f * side
@@ -416,7 +419,7 @@ object TheaterScene {
         // Shoulders, neck, ears, head.
         drawPath(SHIRT, shirt, alpha = alpha)
         drawPath(SHIRT, cloth(61f, 145f), alpha = alpha)
-        if (l != null) drawPath(SHIRT, lightOn(61f, 145f, l, 0.65f), alpha = alpha)
+        if (l != null) drawPath(SHIRT, lightOn(61f, 145f, l, 0.72f), alpha = alpha) // shoulders: about 55%
         ellipse(0f, 76f, 43f, 17f, Color(0xFF0E0A23), 0.35f * alpha)
         round(-21f, 32f, 42f, 49f, 15f, skin, alpha)
         for (side in listOf(-1f, 1f)) {
