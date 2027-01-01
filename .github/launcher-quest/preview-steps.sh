@@ -45,8 +45,8 @@ look 0 -0.1; do_ press 1 3; sleep 1; do_ place 0; shot 39-dark 1; sleep 3; do_ p
 # Pins, a saved setup, undo and the film's small tablet. Cards: column (28+col*232+c)/1200, row (108+row*162+c)/900; the star is 184 and 32 into a card
 do_ press 1 3; sleep 2; tap 0 0.902 0.733; look -0.55 -0.15
 tap 0 0.08 0.06; do_ move 0 0.177 0.156; shot 41-star 1; tap 0 0.177 0.156; tap 0 0.564 0.156; tap 0 0.757 0.336; shot 42-pinned 2
-tap 0 0.95 0.696; shot 43-fourth 2; tap 0 0.5 0.747; tap 0 0.113 0.2; sleep 9; tap 0 0.18 0.06; sleep 1; shot 44-seats 2
+tap 0 0.95 0.516; shot 43-fourth 2; tap 0 0.5 0.782; tap 0 0.113 0.2; sleep 9; tap 0 0.18 0.06; sleep 1; shot 44-seats 2
 do_ stick 0 1 0; sleep 1; do_ stick 0 1 0; shot 45-undo 0; tap 4 0.5 0.5; sleep 1; shot 46-undone 1
-tap 0 0.69 0.789; sleep 1; shot 47-saved 2; tap 0 0.88 0.789; sleep 1; shot 48-reset 2; tap 0 0.5 0.604
+tap 0 0.79 0.789; sleep 1; shot 47-saved 2; tap 0 0.88 0.789; sleep 1; shot 48-reset 2; tap 0 0.5 0.653
 tap 0 0.39 0.06; tap 0 0.17 0.765; shot 49-movie-options 2
 tap 0 0.5 0.765; tap 0 0.83 0.765; sleep 2; tap 0 0.37 0.765; sleep 2; shot 50-check 1

@@ -620,7 +620,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         val over = q.getOrNull(main.hover - firstSpot)
         text(c, p.name, 40f, 124f, 32f, WHITE, true)
         val saved = room.setups.saved(p.key)
-        text(c, if (saved == null) s(R.string.quest_setup_none) else s(R.string.quest_setup_saved, brief(saved.seat), setupWords(saved)), 40f, 162f, 22f, GREY, width = 640f)
+        text(c, if (saved == null) s(R.string.quest_setup_none) else s(R.string.quest_setup_saved, brief(saved.seat), setupWords(saved)), 40f, 162f, 22f, GREY, width = 780f)
         val told = if (over != null) main.hover - firstSpot else room.seat
         text(c, over?.name ?: s(R.string.quest_seat_now, q[room.seat].name), 1160f, 124f, 28f, if (over != null) AMBER else WHITE, false, Paint.Align.RIGHT)
         text(c, describe(told), 1160f, 160f, 23f, GREY, false, Paint.Align.RIGHT)

@@ -201,8 +201,8 @@ void Vr::wire(){
   ctl.buzz=[this](int h,float a,int ms){if(ticks)go(h,a,ms);};
 }
 void Vr::hands(const Pad p[2],V3 eye,float dt){
-  // The short note stays clear of the tablet in front: above a tall one, and below the picture otherwise.
-  {bool tall=s.tab[0].show&&s.tab[0].h>.5f;s.tab[4].m=tall?trs(0,1.14f+sit.y,-1.24f+sit.z,0,0):trs(0,.96f+sit.y,-1.24f+sit.z,0,-.2f);}
+  // The short note hangs under the tablet in front, wherever that was opened or carried to; without one it is below the picture.
+  s.tab[4].m=s.tab[0].show?mul(s.tab[0].m,trs(0,-s.tab[0].h*.5f-s.tab[4].h*.5f-.025f,.01f,0,0)):trs(0,.96f+sit.y,-1.24f+sit.z,0,-.2f);
   double now=nowS();ctl.step(s,p,eye,dt,now);
   for(int i=0;i<2;i++){auto&w=s.pad[i];const Pad&q=p[i];w.on=q.ok&&(s.tab[0].show||s.tab[2].show||now-ctl.h[i].lastMove<3.5);if(!q.ok)continue;w.aim=q.aim;w.hold=q.hold;w.trig=q.trig;w.grip=q.grip;w.sx=q.sx;w.sy=q.sy;w.raw=ctl.h[i].raw;}
 }
