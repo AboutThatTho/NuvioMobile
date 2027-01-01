@@ -70,7 +70,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
     }
 
-    private enum class Page(val title: Int) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort), PARTY(R.string.quest_tab_party), CONTROLS(R.string.quest_tab_controls) }
+    private enum class Page(val title: Int, val tab: Boolean = true) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort), PARTY(R.string.quest_tab_party), CONTROLS(R.string.quest_tab_controls), CHECK(R.string.quest_check, tab = false) }
 
     private val main: Tablet = Tablet(MAIN, 1200, 900, 0.92f, ::paintMain)
     private val menu: Tablet = Tablet(MENU, 520, 900, 0.40f, ::paintMenu)
@@ -409,7 +409,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     private fun paintMain(c: Canvas) {
         val t = main
         var x = 28f
-        Page.entries.forEach { p ->
+        Page.entries.filter { it.tab }.forEach { p ->
             val label = s(p.title)
             paint.typeface = medium; paint.textSize = 28f
             val wide = paint.measureText(label) + 44
@@ -434,6 +434,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             Page.COMFORT -> comfort(c)
             Page.PARTY -> party(c)
             Page.CONTROLS -> controlsPage(c)
+            Page.CHECK -> checkPage(c)
         }
         // Always there: what a remote is for
         val y = 772f
@@ -661,9 +662,48 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
         t.button(c, cell(1, 0, 2, 384f, 122f), s(R.string.quest_surprise), note = s(R.string.quest_surprise_note)) { room.surprise() }
         t.slider(c, RectF(44f, 526f, 1156f, 616f), s(R.string.quest_eyes), if (room.eyes == 0) s(R.string.quest_timing_normal) else s(R.string.quest_lift_cm, room.eyes * 2), (room.eyes + 15) / 30f) { room.eyes = (it * 30 + 0.5f).toInt() - 15 }
-        t.button(c, cell(0, 0, 2, 634f, 110f), pick(R.string.quest_off, R.string.quest_on, at = room.ticks), note = s(R.string.quest_ticks)) { room.ticks = 1 - room.ticks }
-        t.button(c, cell(1, 0, 2, 634f, 110f), s(R.string.quest_tab_controls), note = s(R.string.quest_controls_note)) { page = Page.CONTROLS }
+        t.button(c, cell(0, 0, 3, 634f, 110f), pick(R.string.quest_off, R.string.quest_on, at = room.ticks), note = s(R.string.quest_ticks)) { room.ticks = 1 - room.ticks }
+        t.button(c, cell(1, 0, 3, 634f, 110f), s(R.string.quest_tab_controls), note = s(R.string.quest_controls_note)) { page = Page.CONTROLS }
+        t.button(c, cell(2, 0, 3, 634f, 110f), s(R.string.quest_check), note = s(R.string.quest_check_note)) { page = Page.CHECK }
         if (counting > 0) { fill(c, RectF(300f, 250f, 900f, 420f), 30f, AMBER); text(c, s(R.string.quest_lie_count, counting), 600f, 335f, 38f, INK, true, Paint.Align.CENTER, 560f) }
+    }
+
+    /** What the headset last told about keeping up. */
+    var check: QuestCheck? = null
+        set(value) { field = value; if (page == Page.CHECK) main.stale = true }
+
+    /** How well this headset keeps up, here and now, in words that fit in one picture of the tablet. */
+    private fun checkPage(c: Canvas) {
+        val q = check
+        if (q == null) { text(c, s(R.string.quest_check_wait), 600f, 400f, 30f, GREY, false, Paint.Align.CENTER, 1100f); return }
+        val verdict = when (q.verdict) {
+            QuestCheck.Verdict.COUNTING -> R.string.quest_check_counting
+            QuestCheck.Verdict.SMOOTH -> R.string.quest_check_smooth
+            QuestCheck.Verdict.UNEVEN -> R.string.quest_check_uneven
+            QuestCheck.Verdict.HEAVY -> R.string.quest_check_heavy
+        }
+        text(c, s(verdict), 44f, 138f, 38f, if (q.verdict == QuestCheck.Verdict.HEAVY) RED else AMBER, true, width = 1112f)
+        val crowd = s(intArrayOf(R.string.quest_crowd_none, R.string.quest_crowd_few, R.string.quest_crowd_many)[room.crowd.coerceIn(0, 2)])
+        text(c, s(R.string.quest_check_here, room.place.name, room.place.seats.getOrNull(room.seat)?.name.orEmpty(), crowd), 44f, 182f, 24f, GREY, width = 1112f)
+        val rows = listOfNotNull(
+            R.string.quest_check_late to s(R.string.quest_check_late_value, q.late, q.frames, q.lateShare),
+            R.string.quest_check_sharp to s(R.string.quest_check_sharp_value, q.sharp, q.width, q.height),
+            R.string.quest_check_detail to pick(R.string.quest_check_low, R.string.quest_check_normal, R.string.quest_check_high, at = q.detail),
+            q.drawing?.let { R.string.quest_check_drawing to s(R.string.quest_check_ms, it) },
+            q.thinking?.let { R.string.quest_check_thinking to s(R.string.quest_check_ms, it) },
+            R.string.quest_check_lost to q.lost.toString(),
+            R.string.quest_check_failed to if (q.failed == 0) "0" else s(R.string.quest_check_failed_value, q.failed, q.problem),
+            R.string.quest_check_headset to q.headset,
+        )
+        rows.forEachIndexed { i, (name, value) ->
+            val y = 236f + i * 43
+            text(c, s(name), 44f, y, 25f, GREY, width = 400f)
+            text(c, value, 460f, y, 25f, WHITE, true, width = 700f)
+        }
+        if (room.stopped.isNotEmpty()) text(c, s(R.string.quest_check_stopped, room.stopped), 44f, 592f, 22f, RED, width = 1112f)
+        val t = main
+        if (q.first) t.button(c, cell(0, 0, 2, 634f, 110f), pick(R.string.quest_off, R.string.quest_on, at = room.steady), note = s(R.string.quest_steady)) { room.steady = 1 - room.steady }
+        t.button(c, cell(1, 0, 2, 634f, 110f), s(R.string.quest_tab_comfort), note = s(R.string.quest_check_back)) { page = Page.COMFORT }
     }
 
     /** Both controllers, with what every button does; whatever is pressed lights up. */

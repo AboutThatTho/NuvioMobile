@@ -22,21 +22,22 @@
 #include <mutex>
 #include <thread>
 #include "control.h"
+#include "quality.h"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO,"NuvioVR",__VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,"NuvioVR",__VA_ARGS__)
 
 #define XR_FNS(F) F(CreateInstance) F(DestroyInstance) F(GetInstanceProperties) F(PollEvent) F(GetSystem) F(GetSystemProperties) F(EnumerateViewConfigurationViews) F(CreateSession) F(DestroySession) F(BeginSession) F(EndSession) F(RequestExitSession) \
  F(CreateReferenceSpace) F(LocateSpace) F(DestroySpace) F(CreateSwapchain) F(DestroySwapchain) F(EnumerateSwapchainFormats) F(EnumerateSwapchainImages) F(AcquireSwapchainImage) F(WaitSwapchainImage) F(ReleaseSwapchainImage) \
- F(WaitFrame) F(BeginFrame) F(EndFrame) F(LocateViews) F(StringToPath) F(CreateActionSet) F(CreateAction) F(SuggestInteractionProfileBindings) F(AttachSessionActionSets) F(SyncActions) F(GetActionStateFloat) F(GetActionStateBoolean) F(GetActionStateVector2f) F(GetActionStatePose) F(CreateActionSpace) F(ApplyHapticFeedback) \
+ F(WaitFrame) F(BeginFrame) F(EndFrame) F(LocateViews) F(StringToPath) F(CreateActionSet) F(CreateAction) F(SuggestInteractionProfileBindings) F(AttachSessionActionSets) F(SyncActions) F(GetActionStateFloat) F(GetActionStateBoolean) F(GetActionStateVector2f) F(GetActionStatePose) F(CreateActionSpace) F(ApplyHapticFeedback) F(StopHapticFeedback) \
  F(GetOpenGLESGraphicsRequirementsKHR)
-#define XR_OPT(F) F(PerfSettingsSetPerformanceLevelEXT) F(RequestDisplayRefreshRateFB) F(EnumerateDisplayRefreshRatesFB) F(CreateFoveationProfileFB) F(DestroyFoveationProfileFB) F(UpdateSwapchainFB) F(SetColorSpaceFB)
+#define XR_OPT(F) F(PerfSettingsSetPerformanceLevelEXT) F(RequestDisplayRefreshRateFB) F(EnumerateDisplayRefreshRatesFB) F(CreateFoveationProfileFB) F(DestroyFoveationProfileFB) F(UpdateSwapchainFB) F(SetColorSpaceFB) F(SetPerformanceMetricsStateMETA) F(QueryPerformanceMetricsCounterMETA)
 struct Fns{
 #define D(n) PFN_xr##n n=nullptr;
   XR_FNS(D) XR_OPT(D)
 #undef D
 };
 
-struct Eye{XrSwapchain sc=XR_NULL_HANDLE;std::vector<XrSwapchainImageOpenGLESKHR> img;GLuint fbo=0,depth=0;int w=0,h=0;};
+struct Eye{XrSwapchain sc=XR_NULL_HANDLE;std::vector<XrSwapchainImageOpenGLESKHR> img;GLuint fbo=0,depth=0;int w=0,h=0;std::vector<char> good;int held=0;uint32_t at=0;}; // held: 1 an image was taken, 2 it is ready to draw in
 struct Hand{XrPath path=0;XrSpace aim=XR_NULL_HANDLE,hold=XR_NULL_HANDLE;};
 
 struct Vr{
@@ -52,11 +53,14 @@ struct Vr{
   GLuint oes=0,picFbo=0,blitP=0,blitV=0;GLint blitM=-1;bool hasPic=false;
   PFNGLFRAMEBUFFERTEXTURE2DMULTISAMPLEEXTPROC fbMs=nullptr;PFNGLRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC rbMs=nullptr;
   bool fov=false,hadFocus=false,ticks=true;
+  Quality steady;bool wantSteady=false,first=false;       // the original Quest only
+  V3 lastHead;bool rough=false;float apart=.064f;                           // where the head was last seen, and how far the eyes are apart
+  struct{int frames=0,late=0,lost=0,failed=0,inRow=0;std::string problem;XrPath gpu=0,cpu=0,drop=0;}log;
   void post(std::function<void()> f){std::lock_guard<std::mutex> l(mx);q.push_back(std::move(f));}
   void drain(){std::vector<std::function<void()>> v;{std::lock_guard<std::mutex> l(mx);v.swap(q);}for(auto&f:v)f();}
   void say(int code,const char*t){jstring j=env->NewStringUTF(t);env->CallStaticVoidMethod(cls,mState,code,j);env->DeleteLocalRef(j);if(env->ExceptionCheck())env->ExceptionClear();}
   bool ck(XrResult r,const char*what){if(XR_SUCCEEDED(r))return true;LOGE("%s failed: %d",what,(int)r);return false;}
-  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();void initActions();void events();void frame();void input(XrTime t,V3 eye,float dt);void wire();void hands(const Pad p[2],V3 eye,float dt);void go(int i,float a,int ms);void rumble(double now);void center(const M4&h,bool lieDown);void placeTablets();void posture(V3 p);void picture();void loop();void preview();void shutdown();std::string shots;void applyFoveation();
+  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();bool initActions();void events();void frame();void input(XrTime t,V3 eye,float dt);void wire();void hands(const Pad p[2],V3 eye,float dt);void go(int i,float a,int ms);void rumble(double now);void center(const M4&h,bool lieDown);void release();void trouble(const char*what,int r);bool bindEye(Eye&e);bool openEye(Eye&e);void adapt(bool late,bool drawn);void report();void placeTablets();void posture(V3 p);void picture();void loop();void preview();void shutdown();std::string shots;void applyFoveation();
 };
 static Vr*V=nullptr;
 static double nowS(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec*1e-9;}
@@ -72,7 +76,7 @@ bool Vr::createInstance(){
   PFN_xrEnumerateInstanceExtensionProperties en=nullptr;gpa(XR_NULL_HANDLE,"xrEnumerateInstanceExtensionProperties",(PFN_xrVoidFunction*)&en);gpa(XR_NULL_HANDLE,"xrCreateInstance",(PFN_xrVoidFunction*)&x.CreateInstance);if(!en||!x.CreateInstance)return false;
   uint32_t n=0;if(!ck(en(nullptr,0,&n,nullptr),"extensions"))return false;std::vector<XrExtensionProperties> ep(n,{XR_TYPE_EXTENSION_PROPERTIES});en(nullptr,n,&n,ep.data());
   auto has=[&](const char*e){for(auto&p:ep)if(!strcmp(p.extensionName,e))return true;return false;};std::vector<const char*> ex{XR_KHR_ANDROID_CREATE_INSTANCE_EXTENSION_NAME,XR_KHR_OPENGL_ES_ENABLE_EXTENSION_NAME};
-  for(const char*e:{XR_EXT_PERFORMANCE_SETTINGS_EXTENSION_NAME,XR_FB_DISPLAY_REFRESH_RATE_EXTENSION_NAME,XR_FB_COLOR_SPACE_EXTENSION_NAME})if(has(e))ex.push_back(e);
+  for(const char*e:{XR_EXT_PERFORMANCE_SETTINGS_EXTENSION_NAME,XR_FB_DISPLAY_REFRESH_RATE_EXTENSION_NAME,XR_FB_COLOR_SPACE_EXTENSION_NAME,XR_META_PERFORMANCE_METRICS_EXTENSION_NAME})if(has(e))ex.push_back(e);
   fov=has(XR_FB_FOVEATION_EXTENSION_NAME)&&has(XR_FB_FOVEATION_CONFIGURATION_EXTENSION_NAME)&&has(XR_FB_SWAPCHAIN_UPDATE_STATE_EXTENSION_NAME);
   if(fov){ex.push_back(XR_FB_FOVEATION_EXTENSION_NAME);ex.push_back(XR_FB_FOVEATION_CONFIGURATION_EXTENSION_NAME);ex.push_back(XR_FB_SWAPCHAIN_UPDATE_STATE_EXTENSION_NAME);}
   XrInstanceCreateInfoAndroidKHR a{XR_TYPE_INSTANCE_CREATE_INFO_ANDROID_KHR};a.applicationVM=vm;a.applicationActivity=activity;XrInstanceCreateInfo ci{XR_TYPE_INSTANCE_CREATE_INFO};ci.next=&a;strcpy(ci.applicationInfo.applicationName,"Nuvio VR");strcpy(ci.applicationInfo.engineName,"Nuvio");ci.applicationInfo.apiVersion=XR_MAKE_VERSION(1,0,0);
@@ -114,7 +118,8 @@ bool Vr::initSession(){
   XrSystemProperties sp{XR_TYPE_SYSTEM_PROPERTIES};if(XR_SUCCEEDED(x.GetSystemProperties(inst,sys,&sp)))device=sp.systemName;LOGI("headset: %s",device.c_str());
   XrGraphicsRequirementsOpenGLESKHR gr{XR_TYPE_GRAPHICS_REQUIREMENTS_OPENGL_ES_KHR};x.GetOpenGLESGraphicsRequirementsKHR(inst,sys,&gr);
   XrGraphicsBindingOpenGLESAndroidKHR gb{XR_TYPE_GRAPHICS_BINDING_OPENGL_ES_ANDROID_KHR};gb.display=dpy;gb.config=cfg;gb.context=ctx;XrSessionCreateInfo ci{XR_TYPE_SESSION_CREATE_INFO};ci.next=&gb;ci.systemId=sys;if(!ck(x.CreateSession(inst,&ci,&ses),"xrCreateSession"))return false;
-  XrReferenceSpaceCreateInfo rc{XR_TYPE_REFERENCE_SPACE_CREATE_INFO};rc.poseInReferenceSpace.orientation.w=1;rc.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_LOCAL;if(!ck(x.CreateReferenceSpace(ses,&rc,&local),"local space"))return false;rc.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_VIEW;x.CreateReferenceSpace(ses,&rc,&head);
+  XrReferenceSpaceCreateInfo rc{XR_TYPE_REFERENCE_SPACE_CREATE_INFO};rc.poseInReferenceSpace.orientation.w=1;rc.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_LOCAL;if(!ck(x.CreateReferenceSpace(ses,&rc,&local),"local space"))return false;rc.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_VIEW;if(!ck(x.CreateReferenceSpace(ses,&rc,&head),"head space"))return false;
+  if(x.SetPerformanceMetricsStateMETA&&x.QueryPerformanceMetricsCounterMETA){XrPerformanceMetricsStateMETA st{XR_TYPE_PERFORMANCE_METRICS_STATE_META};st.enabled=XR_TRUE;x.SetPerformanceMetricsStateMETA(ses,&st);x.StringToPath(inst,"/perfmetrics_meta/app/gpu_frametime",&log.gpu);x.StringToPath(inst,"/perfmetrics_meta/app/cpu_frametime",&log.cpu);x.StringToPath(inst,"/perfmetrics_meta/compositor/dropped_frame_count",&log.drop);}
   return initSwap();
 }
 bool Vr::initSwap(){
@@ -126,7 +131,7 @@ bool Vr::initSwap(){
     XrSwapchainCreateInfo c{XR_TYPE_SWAPCHAIN_CREATE_INFO};XrSwapchainCreateInfoFoveationFB fc{XR_TYPE_SWAPCHAIN_CREATE_INFO_FOVEATION_FB};fc.flags=XR_SWAPCHAIN_CREATE_FOVEATION_SCALED_BIN_BIT_FB;
     c.usageFlags=XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT|XR_SWAPCHAIN_USAGE_SAMPLED_BIT;c.format=fmt;c.sampleCount=1;c.width=e.w;c.height=e.h;c.faceCount=1;c.arraySize=1;c.mipCount=1;if(fov)c.next=&fc;
     XrResult r=x.CreateSwapchain(ses,&c,&e.sc);if(XR_FAILED(r)&&fov){fov=false;c.next=nullptr;r=x.CreateSwapchain(ses,&c,&e.sc);}if(!ck(r,"swapchain"))return false;
-    x.EnumerateSwapchainImages(e.sc,0,&n,nullptr);e.img.assign(n,{XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_ES_KHR});x.EnumerateSwapchainImages(e.sc,n,&n,(XrSwapchainImageBaseHeader*)e.img.data());
+    x.EnumerateSwapchainImages(e.sc,0,&n,nullptr);e.img.assign(n,{XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_ES_KHR});x.EnumerateSwapchainImages(e.sc,n,&n,(XrSwapchainImageBaseHeader*)e.img.data());if(!n){LOGE("no eye images");return false;}e.good.assign(n,0);
     glGenFramebuffers(1,&e.fbo);glGenRenderbuffers(1,&e.depth);glBindRenderbuffer(GL_RENDERBUFFER,e.depth);if(rbMs&&fbMs)rbMs(GL_RENDERBUFFER,msaa,GL_DEPTH_COMPONENT24,e.w,e.h);else glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,e.w,e.h);
     glBindFramebuffer(GL_FRAMEBUFFER,e.fbo);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,e.depth);glBindFramebuffer(GL_FRAMEBUFFER,0);}
   LOGI("eye %dx%d, format %x, foveation %d",eye[0].w,eye[0].h,(int)fmt,fov);applyFoveation();return true;
@@ -136,18 +141,20 @@ void Vr::applyFoveation(){
   XrFoveationProfileCreateInfoFB c{XR_TYPE_FOVEATION_PROFILE_CREATE_INFO_FB};c.next=&l;XrFoveationProfileFB p=XR_NULL_HANDLE;if(XR_FAILED(x.CreateFoveationProfileFB(ses,&c,&p)))return;
   for(Eye&e:eye){XrSwapchainStateFoveationFB st{XR_TYPE_SWAPCHAIN_STATE_FOVEATION_FB};st.profile=p;x.UpdateSwapchainFB(e.sc,(XrSwapchainStateBaseHeaderFB*)&st);}x.DestroyFoveationProfileFB(p);
 }
-void Vr::initActions(){
-  XrActionSetCreateInfo ac{XR_TYPE_ACTION_SET_CREATE_INFO};strcpy(ac.actionSetName,"cinema");strcpy(ac.localizedActionSetName,"Cinema");ck(x.CreateActionSet(inst,&ac,&set),"action set");
+// Everything but the vibration has to work: a theater without controls would be a trap.
+bool Vr::initActions(){
+  bool ok=true;int known=0;
+  XrActionSetCreateInfo ac{XR_TYPE_ACTION_SET_CREATE_INFO};strcpy(ac.actionSetName,"cinema");strcpy(ac.localizedActionSetName,"Cinema");if(!ck(x.CreateActionSet(inst,&ac,&set),"action set"))return false;
   x.StringToPath(inst,"/user/hand/left",&hand[0].path);x.StringToPath(inst,"/user/hand/right",&hand[1].path);XrPath sub[2]={hand[0].path,hand[1].path};
-  auto mk=[&](XrAction&a,const char*n,const char*l,XrActionType t){XrActionCreateInfo c{XR_TYPE_ACTION_CREATE_INFO};strcpy(c.actionName,n);strcpy(c.localizedActionName,l);c.actionType=t;c.countSubactionPaths=2;c.subactionPaths=sub;ck(x.CreateAction(set,&c,&a),n);};
+  auto mk=[&](XrAction&a,const char*n,const char*l,XrActionType t){XrActionCreateInfo c{XR_TYPE_ACTION_CREATE_INFO};strcpy(c.actionName,n);strcpy(c.localizedActionName,l);c.actionType=t;c.countSubactionPaths=2;c.subactionPaths=sub;if(!ck(x.CreateAction(set,&c,&a),n)){a=XR_NULL_HANDLE;if(t!=XR_ACTION_TYPE_VIBRATION_OUTPUT)ok=false;}};
   mk(aAim,"aim","Point",XR_ACTION_TYPE_POSE_INPUT);mk(aHold,"hold","Controller",XR_ACTION_TYPE_POSE_INPUT);mk(aTrig,"select","Select or drag",XR_ACTION_TYPE_FLOAT_INPUT);mk(aGrip,"grip","Tablets: show, hide, or move",XR_ACTION_TYPE_FLOAT_INPUT);mk(aStick,"stick","Scroll, skip, volume or seat",XR_ACTION_TYPE_VECTOR2F_INPUT);
-  mk(aBtn,"lower","Play, pause or select",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aBtn2,"upper","Back; hold: home",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aClick,"stickclick","Hold: recenter",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aMenu,"menu","Tablets",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aHap,"rumble","Rumble",XR_ACTION_TYPE_VIBRATION_OUTPUT);
-  auto bind=[&](const char*prof,std::vector<std::pair<XrAction,const char*>> l){std::vector<XrActionSuggestedBinding> b;for(auto&p:l){XrPath q;x.StringToPath(inst,p.second,&q);b.push_back({p.first,q});}XrInteractionProfileSuggestedBinding s_{XR_TYPE_INTERACTION_PROFILE_SUGGESTED_BINDING};x.StringToPath(inst,prof,&s_.interactionProfile);s_.countSuggestedBindings=(uint32_t)b.size();s_.suggestedBindings=b.data();ck(x.SuggestInteractionProfileBindings(inst,&s_),prof);};
+  mk(aBtn,"lower","Play, pause or select",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aBtn2,"upper","Back; hold: home",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aClick,"stickclick","Hold: recenter",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aMenu,"menu","Tablets",XR_ACTION_TYPE_BOOLEAN_INPUT);mk(aHap,"rumble","Rumble",XR_ACTION_TYPE_VIBRATION_OUTPUT);if(!ok)return false;
+  auto bind=[&](const char*prof,std::vector<std::pair<XrAction,const char*>> l){std::vector<XrActionSuggestedBinding> b;for(auto&p:l)if(p.first){XrPath q;x.StringToPath(inst,p.second,&q);b.push_back({p.first,q});}XrInteractionProfileSuggestedBinding s_{XR_TYPE_INTERACTION_PROFILE_SUGGESTED_BINDING};x.StringToPath(inst,prof,&s_.interactionProfile);s_.countSuggestedBindings=(uint32_t)b.size();s_.suggestedBindings=b.data();if(ck(x.SuggestInteractionProfileBindings(inst,&s_),prof))known++;};
   bind("/interaction_profiles/oculus/touch_controller",{{aHold,"/user/hand/left/input/grip/pose"},{aHold,"/user/hand/right/input/grip/pose"},{aAim,"/user/hand/left/input/aim/pose"},{aAim,"/user/hand/right/input/aim/pose"},{aTrig,"/user/hand/left/input/trigger/value"},{aTrig,"/user/hand/right/input/trigger/value"},{aGrip,"/user/hand/left/input/squeeze/value"},{aGrip,"/user/hand/right/input/squeeze/value"},
     {aStick,"/user/hand/left/input/thumbstick"},{aStick,"/user/hand/right/input/thumbstick"},{aBtn,"/user/hand/left/input/x/click"},{aBtn,"/user/hand/right/input/a/click"},{aBtn2,"/user/hand/left/input/y/click"},{aBtn2,"/user/hand/right/input/b/click"},{aClick,"/user/hand/left/input/thumbstick/click"},{aClick,"/user/hand/right/input/thumbstick/click"},{aMenu,"/user/hand/left/input/menu/click"},{aHap,"/user/hand/left/output/haptic"},{aHap,"/user/hand/right/output/haptic"}});
   bind("/interaction_profiles/khr/simple_controller",{{aHold,"/user/hand/left/input/grip/pose"},{aHold,"/user/hand/right/input/grip/pose"},{aAim,"/user/hand/left/input/aim/pose"},{aAim,"/user/hand/right/input/aim/pose"},{aTrig,"/user/hand/left/input/select/click"},{aTrig,"/user/hand/right/input/select/click"},{aMenu,"/user/hand/left/input/menu/click"},{aHap,"/user/hand/left/output/haptic"},{aHap,"/user/hand/right/output/haptic"}});
-  for(Hand&h:hand)for(int k=0;k<2;k++){XrActionSpaceCreateInfo c{XR_TYPE_ACTION_SPACE_CREATE_INFO};c.action=k?aHold:aAim;c.subactionPath=h.path;c.poseInActionSpace.orientation.w=1;x.CreateActionSpace(ses,&c,k?&h.hold:&h.aim);}
-  XrSessionActionSetsAttachInfo at{XR_TYPE_SESSION_ACTION_SETS_ATTACH_INFO};at.countActionSets=1;at.actionSets=&set;ck(x.AttachSessionActionSets(ses,&at),"attach actions");
+  for(Hand&h:hand)for(int k=0;k<2;k++){XrActionSpaceCreateInfo c{XR_TYPE_ACTION_SPACE_CREATE_INFO};c.action=k?aHold:aAim;c.subactionPath=h.path;c.poseInActionSpace.orientation.w=1;if(!ck(x.CreateActionSpace(ses,&c,k?&h.hold:&h.aim),"controller space")&&!k)ok=false;}
+  XrSessionActionSetsAttachInfo at{XR_TYPE_SESSION_ACTION_SETS_ATTACH_INFO};at.countActionSets=1;at.actionSets=&set;return ck(x.AttachSessionActionSets(ses,&at),"attach actions")&&ok&&known>0;
 }
 void Vr::events(){
   XrEventDataBuffer e{XR_TYPE_EVENT_DATA_BUFFER};
@@ -156,9 +163,9 @@ void Vr::events(){
       if(state==XR_SESSION_STATE_READY){XrSessionBeginInfo b{XR_TYPE_SESSION_BEGIN_INFO};b.primaryViewConfigurationType=XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;running=ck(x.BeginSession(ses,&b),"xrBeginSession");
         if(running&&x.PerfSettingsSetPerformanceLevelEXT){x.PerfSettingsSetPerformanceLevelEXT(ses,XR_PERF_SETTINGS_DOMAIN_CPU_EXT,XR_PERF_SETTINGS_LEVEL_SUSTAINED_HIGH_EXT);x.PerfSettingsSetPerformanceLevelEXT(ses,XR_PERF_SETTINGS_DOMAIN_GPU_EXT,XR_PERF_SETTINGS_LEVEL_SUSTAINED_HIGH_EXT);}
         if(running)say(1,device.c_str());}
-      else if(state==XR_SESSION_STATE_STOPPING){running=false;x.EndSession(ses);}
+      else if(state==XR_SESSION_STATE_STOPPING){running=false;lastT=0;x.EndSession(ses);}
       else if(state==XR_SESSION_STATE_EXITING||state==XR_SESSION_STATE_LOSS_PENDING){run=false;say(2,"");}
-      bool f=state==XR_SESSION_STATE_FOCUSED;if(f!=focused){focused=f;say(3,f?"1":"0");}
+      bool f=state==XR_SESSION_STATE_FOCUSED;if(f!=focused){focused=f;if(!f)release();lastT=0;steady.pause();say(3,f?"1":"0");}
     }else if(e.type==XR_TYPE_EVENT_DATA_REFERENCE_SPACE_CHANGE_PENDING)centered=false;
     else if(e.type==XR_TYPE_EVENT_DATA_INSTANCE_LOSS_PENDING){run=false;say(2,"");}
     e={XR_TYPE_EVENT_DATA_BUFFER};
@@ -194,10 +201,14 @@ void Vr::hands(const Pad p[2],V3 eye,float dt){
   double now=nowS();ctl.step(s,p,eye,dt,now);
   for(int i=0;i<2;i++){auto&w=s.pad[i];const Pad&q=p[i];w.on=q.ok&&(s.tab[0].show||s.tab[2].show||now-ctl.h[i].lastMove<3.5);if(!q.ok)continue;w.aim=q.aim;w.hold=q.hold;w.trig=q.trig;w.grip=q.grip;w.sx=q.sx;w.sy=q.sy;w.raw=ctl.h[i].raw;}
 }
+// Not in front any more (the headset's own menu is open, or it came off), or the headset lost its way: nothing stays pressed.
+void Vr::release(){
+  if(!hadFocus)return;hadFocus=false;ctl.lost();for(auto&p:s.pad)p.on=false;s.rays.clear();
+  if(aHap)for(Hand&h:hand){XrHapticActionInfo i{XR_TYPE_HAPTIC_ACTION_INFO};i.action=aHap;i.subactionPath=h.path;x.StopHapticFeedback(ses,&i);}
+}
 void Vr::input(XrTime t,V3 eye,float dt){
-  // Not in front any more (the headset's own menu is open): nothing stays pressed.
-  if(state!=XR_SESSION_STATE_FOCUSED){if(hadFocus){hadFocus=false;ctl.lost();for(auto&p:s.pad)p.on=false;s.rays.clear();}return;}hadFocus=true;
-  XrActiveActionSet as{set,XR_NULL_PATH};XrActionsSyncInfo si{XR_TYPE_ACTIONS_SYNC_INFO};si.countActiveActionSets=1;si.activeActionSets=&as;x.SyncActions(ses,&si);
+  XrActiveActionSet as{set,XR_NULL_PATH};XrActionsSyncInfo si{XR_TYPE_ACTIONS_SYNC_INFO};si.countActiveActionSets=1;si.activeActionSets=&as;
+  XrResult sr=x.SyncActions(ses,&si);if(!focused||sr!=XR_SUCCESS){if(XR_FAILED(sr))trouble("controllers",sr);release();return;}hadFocus=true;
   auto get=[&](XrAction a,Hand&h){XrActionStateGetInfo g{XR_TYPE_ACTION_STATE_GET_INFO};g.action=a;g.subactionPath=h.path;return g;};
   auto fl=[&](XrAction a,Hand&h){auto g=get(a,h);XrActionStateFloat v{XR_TYPE_ACTION_STATE_FLOAT};x.GetActionStateFloat(ses,&g,&v);return v.isActive?v.currentState:0.f;};
   auto bo=[&](XrAction a,Hand&h){auto g=get(a,h);XrActionStateBoolean v{XR_TYPE_ACTION_STATE_BOOLEAN};x.GetActionStateBoolean(ses,&g,&v);return v.isActive&&v.currentState;};
@@ -212,28 +223,67 @@ void Vr::rumble(double now){
   int k=wantTick.exchange(-1);if(k>=0&&ticks){go(ctl.active,k?.55f:.18f,k?24:10);return;}
   if(!s.rumbleOn()||s.fx.level<=0||now-rumbleAt<.045)return;rumbleAt=now;for(int i=0;i<2;i++){float side=i?1.f:-1.f;go(i,std::max(.05f,s.fx.level*(1+std::min(0.f,side*s.fx.pan*1.2f))),70);}
 }
+// Something went wrong with a picture or the controllers: counted, and shown on the Headset test page.
+void Vr::trouble(const char*what,int r){log.failed++;char b[96];snprintf(b,sizeof b,"%s (%d)",what,r);if(log.problem!=b){log.problem=b;LOGE("trouble: %s",b);}}
+// Gets an eye's next image. One that was taken but isn't ready yet is asked for again next time: it can't be handed back before.
+bool Vr::openEye(Eye&e){
+  if(!e.held){XrResult r=x.AcquireSwapchainImage(e.sc,nullptr,&e.at);if(XR_FAILED(r)){trouble("eye image",r);return false;}e.held=1;}
+  if(e.held==1){XrSwapchainImageWaitInfo w{XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO};w.timeout=100000000;XrResult r=x.WaitSwapchainImage(e.sc,&w);if(r!=XR_SUCCESS){trouble("eye image wait",r);return false;}e.held=2;}
+  return e.at<e.img.size()&&bindEye(e);
+}
+bool Vr::bindEye(Eye&e){
+  glBindFramebuffer(GL_FRAMEBUFFER,e.fbo);GLuint t=e.img[e.at].image;
+  for(;;){
+    if(fbMs)fbMs(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,t,0,msaa);else glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,t,0);
+    if(e.good[e.at])return true;GLenum st=glCheckFramebufferStatus(GL_FRAMEBUFFER);if(st==GL_FRAMEBUFFER_COMPLETE)return e.good[e.at]=1;
+    trouble("eye buffer",(int)st);if(!fbMs)return false;
+    // Without the smooth edges, then: better than no picture
+    fbMs=nullptr;for(Eye&o:eye){glBindRenderbuffer(GL_RENDERBUFFER,o.depth);glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,o.w,o.h);std::fill(o.good.begin(),o.good.end(),0);}
+  }
+}
+// Too many late frames: a little less.
+void Vr::adapt(bool late,bool drawn){
+  if(!drawn||s.fade<=.9f){if(wantSteady)steady.pause();return;}
+  log.frames++;log.late+=late;
+  if(wantSteady){if(steady.sample(late)){int q=s.Q;s.Q=steady.detail();rs=steady.scale();if(q!=s.Q)applyFoveation();LOGI("steady: step %d, detail %d, scale %.2f",steady.level,s.Q,rs);}return;}
+  cnt++;if(late)bad++;if(cnt>=216){if(bad>60){if(rs>.86f)rs-=.08f;else if(s.Q>0){s.Q--;applyFoveation();}else if(rs>.7f)rs-=.05f;LOGI("late frames %d: scale %.2f detail %d",bad,rs,s.Q);}cnt=bad=0;}
+}
+// For the Headset test page, once a second.
+void Vr::report(){
+  static int n=0;if(++n%72)return;auto ask=[&](XrPath p){if(!p||!x.QueryPerformanceMetricsCounterMETA)return -1.f;XrPerformanceMetricsCounterMETA c{XR_TYPE_PERFORMANCE_METRICS_COUNTER_META};if(XR_FAILED(x.QueryPerformanceMetricsCounterMETA(ses,p,&c)))return -1.f;return c.counterFlags&XR_PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_META?c.floatValue:c.counterFlags&XR_PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_META?(float)c.uintValue:-1.f;};
+  char b[420];snprintf(b,sizeof b,"%s|%d|%d|%d|%d|%d|%d|%d|%d|%.1f|%.1f|%.0f|%d|%s",device.c_str(),eye[0].w,eye[0].h,s.Q,(int)(rs*100+.5f),log.frames,log.late,log.lost,log.failed,ask(log.gpu),ask(log.cpu),ask(log.drop),first,log.problem.c_str());say(5,b);
+}
 void Vr::frame(){
-  XrFrameWaitInfo wi{XR_TYPE_FRAME_WAIT_INFO};XrFrameState fs{XR_TYPE_FRAME_STATE};if(!ck(x.WaitFrame(ses,&wi,&fs),"wait"))return;XrFrameBeginInfo bi{XR_TYPE_FRAME_BEGIN_INFO};x.BeginFrame(ses,&bi);
-  double t=fs.predictedDisplayTime*1e-9,per=fs.predictedDisplayPeriod*1e-9;float dt=lastT>0?(float)std::min(.1,std::max(.001,t-lastT)):.014f;bool late=lastT>0&&t-lastT>per*1.5;lastT=t;
+  XrFrameWaitInfo wi{XR_TYPE_FRAME_WAIT_INFO};XrFrameState fs{XR_TYPE_FRAME_STATE};if(!ck(x.WaitFrame(ses,&wi,&fs),"wait")){lastT=0;return;}
+  XrFrameBeginInfo bi{XR_TYPE_FRAME_BEGIN_INFO};XrResult br=x.BeginFrame(ses,&bi);if(XR_FAILED(br)){trouble("frame begin",br);lastT=0;drain();picture();return;}
+  double t=fs.predictedDisplayTime*1e-9,per=fs.predictedDisplayPeriod*1e-9;float dt=lastT>0?(float)std::min(.1,std::max(.001,t-lastT)):.014f;bool timed=lastT>0&&per>0,late=timed&&t-lastT>per*1.5;lastT=fs.shouldRender?t:0;
   XrCompositionLayerProjectionView pv[2];XrCompositionLayerProjection lay{XR_TYPE_COMPOSITION_LAYER_PROJECTION};const XrCompositionLayerBaseHeader*ls[1]={(XrCompositionLayerBaseHeader*)&lay};bool drawn=false;
   drain();s.bassL=bassL;s.bassR=bassR;picture();
   if(fs.shouldRender){
     XrViewState vs{XR_TYPE_VIEW_STATE};XrView v[2]={{XR_TYPE_VIEW},{XR_TYPE_VIEW}};uint32_t n=0;XrViewLocateInfo li{XR_TYPE_VIEW_LOCATE_INFO};li.viewConfigurationType=XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;li.displayTime=fs.predictedDisplayTime;li.space=local;
-    XrSpaceLocation hl{XR_TYPE_SPACE_LOCATION};x.LocateSpace(head,local,fs.predictedDisplayTime,&hl);bool hok=(hl.locationFlags&XR_SPACE_LOCATION_ORIENTATION_TRACKED_BIT)&&(hl.locationFlags&XR_SPACE_LOCATION_POSITION_VALID_BIT);
-    if(hok){bool w=wantCenter.exchange(false);if(!centered||w)center(poseM(hl.pose),wantLie);}
-    if(hok){M4 hm=mul(base,poseM(hl.pose));input(fs.predictedDisplayTime,{hm.m[12],hm.m[13],hm.m[14]},dt);}rumble(nowS());s.step(dt);
-    if(ck(x.LocateViews(ses,&li,&vs,2,&n,v),"views")&&n==2){drawn=true;
-      for(int i=0;i<2;i++){Eye&e=eye[i];uint32_t k=0;x.AcquireSwapchainImage(e.sc,nullptr,&k);XrSwapchainImageWaitInfo ww{XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO};ww.timeout=XR_INFINITE_DURATION;x.WaitSwapchainImage(e.sc,&ww);
-        int w=(int)(e.w*rs)&~1,h=(int)(e.h*rs)&~1;glBindFramebuffer(GL_FRAMEBUFFER,e.fbo);if(fbMs)fbMs(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,e.img[k].image,0,msaa);else glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,e.img[k].image,0);
+    XrSpaceLocation hl{XR_TYPE_SPACE_LOCATION};bool turn=XR_SUCCEEDED(x.LocateSpace(head,local,fs.predictedDisplayTime,&hl))&&(hl.locationFlags&XR_SPACE_LOCATION_ORIENTATION_VALID_BIT),place=turn&&(hl.locationFlags&XR_SPACE_LOCATION_POSITION_VALID_BIT);
+    XrResult vr=x.LocateViews(ses,&li,&vs,2,&n,v);bool see=XR_SUCCEEDED(vr)&&n==2&&(vs.viewStateFlags&XR_VIEW_STATE_ORIENTATION_VALID_BIT);if(XR_FAILED(vr))trouble("views",vr);
+    if(!turn||!see){log.lost++;release();lastT=0;steady.pause();s.step(dt);}
+    else{
+      // In a dark room the headset can lose where it is while it still knows which way it looks. The film goes on then,
+      // seen from where the head was last, instead of going black.
+      if(place){lastHead={hl.pose.position.x,hl.pose.position.y,hl.pose.position.z};}else{log.lost++;hl.pose.position={lastHead.x,lastHead.y,lastHead.z};}
+      if(vs.viewStateFlags&XR_VIEW_STATE_POSITION_VALID_BIT){auto&a=v[0].pose.position,&b=v[1].pose.position;float d=len(V3{b.x-a.x,b.y-a.y,b.z-a.z});if(d>.04f&&d<.09f)apart=d;}
+      else for(int i=0;i<2;i++){V3 p=lastHead+rot(poseM(hl.pose),{(i?.5f:-.5f)*apart,0,0});v[i].pose.position={p.x,p.y,p.z};}
+      bool w=wantCenter.exchange(false);if(!centered||w||(rough&&place)){center(poseM(hl.pose),wantLie);rough=!place;}
+      M4 hm=mul(base,poseM(hl.pose));input(fs.predictedDisplayTime,{hm.m[12],hm.m[13],hm.m[14]},dt);if(focused)rumble(nowS());s.step(dt);
+      drawn=true;
+      for(int i=0;i<2;i++){Eye&e=eye[i];if(!openEye(e)){drawn=false;glBindFramebuffer(GL_FRAMEBUFFER,0);if(e.held==2){x.ReleaseSwapchainImage(e.sc,nullptr);e.held=0;}continue;}
+        int w=(int)(e.w*rs)&~1,h=(int)(e.h*rs)&~1;
         if(srgbCtl)glDisable(GL_FRAMEBUFFER_SRGB_EXT);glViewport(0,0,w,h);glEnable(GL_SCISSOR_TEST);glScissor(0,0,w,h);glDepthMask(GL_TRUE);glClearColor(0,0,0,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
         M4 em=mul(base,poseM(v[i].pose));auto&f=v[i].fov;M4 P=perspFov(f.angleLeft,f.angleRight,f.angleUp,f.angleDown,.05f,250);s.view(mul(P,rigidInv(em)),{em.m[12],em.m[13],em.m[14]},i,h*P.m[5]/2);
-        const GLenum dz=GL_DEPTH_ATTACHMENT;glInvalidateFramebuffer(GL_FRAMEBUFFER,1,&dz);glDisable(GL_SCISSOR_TEST);glBindFramebuffer(GL_FRAMEBUFFER,0);x.ReleaseSwapchainImage(e.sc,nullptr);
+        const GLenum dz=GL_DEPTH_ATTACHMENT;glInvalidateFramebuffer(GL_FRAMEBUFFER,1,&dz);glDisable(GL_SCISSOR_TEST);glBindFramebuffer(GL_FRAMEBUFFER,0);XrResult r=x.ReleaseSwapchainImage(e.sc,nullptr);e.held=0;if(XR_FAILED(r)){trouble("eye image release",r);drawn=false;}
         pv[i]={XR_TYPE_COMPOSITION_LAYER_PROJECTION_VIEW};pv[i].pose=v[i].pose;pv[i].fov=v[i].fov;pv[i].subImage.swapchain=e.sc;pv[i].subImage.imageRect={{0,0},{w,h}};}
-      lay.space=local;lay.viewCount=2;lay.views=pv;}
-    // Too many late frames: a little less detail, then a little softer.
-    cnt++;if(late)bad++;if(cnt>=216){if(bad>60&&s.fade>.9f){if(rs>.86f)rs-=.08f;else if(s.Q>0){s.Q--;applyFoveation();}else if(rs>.7f)rs-=.05f;LOGI("late frames %d: scale %.2f detail %d",bad,rs,s.Q);}cnt=bad=0;}
+      lay.space=local;lay.viewCount=2;lay.views=pv;log.inRow=drawn?0:log.inRow+1;}
   }
-  XrFrameEndInfo ei{XR_TYPE_FRAME_END_INFO};ei.displayTime=fs.predictedDisplayTime;ei.environmentBlendMode=XR_ENVIRONMENT_BLEND_MODE_OPAQUE;ei.layerCount=drawn?1:0;ei.layers=drawn?ls:nullptr;ck(x.EndFrame(ses,&ei),"end");
+  XrFrameEndInfo ei{XR_TYPE_FRAME_END_INFO};ei.displayTime=fs.predictedDisplayTime;ei.environmentBlendMode=XR_ENVIRONMENT_BLEND_MODE_OPAQUE;ei.layerCount=drawn?1:0;ei.layers=drawn?ls:nullptr;XrResult er=x.EndFrame(ses,&ei);if(XR_FAILED(er)){trouble("frame end",er);log.inRow++;drawn=false;}
+  if(!drawn){lastT=0;steady.pause();}if(fs.shouldRender&&timed)adapt(late,drawn);report();
+  if(log.inRow>360){run=false;say(-1,("VR stopped: the headset couldn't show a picture. "+log.problem).c_str());}
 }
 void Vr::shutdown(){
   if(ses){x.DestroySession(ses);ses=XR_NULL_HANDLE;}if(inst){x.DestroyInstance(inst);inst=XR_NULL_HANDLE;}
@@ -249,8 +299,8 @@ static void readPads(FILE*f,Pad p[2],V3 eye){
 void Vr::preview(){
   const int W=1280,H=800;GLuint f,rb[2];glGenFramebuffers(1,&f);glGenRenderbuffers(2,rb);glBindRenderbuffer(GL_RENDERBUFFER,rb[0]);glRenderbufferStorage(GL_RENDERBUFFER,GL_RGBA8,W,H);glBindRenderbuffer(GL_RENDERBUFFER,rb[1]);glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,W,H);
   glBindFramebuffer(GL_FRAMEBUFFER,f);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_RENDERBUFFER,rb[0]);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,rb[1]);glBindFramebuffer(GL_FRAMEBUFFER,0);
-  s.Q=1;placeTablets();say(4,"");LOGI("preview without a headset");std::vector<uint8_t> px(W*H*4);double shot=0,last=nowS();float fy=1.35f;M4 cam=trs(-.12f,1.25f,.25f,.06f,-.24f);
-  int n=0;double fed=nowS();while(run){double t0=nowS();drain();{Pad p[2];V3 e{cam.m[12],cam.m[13],cam.m[14]};if(FILE*hf=fopen((shots+"/hands.txt").c_str(),"r")){readPads(hf,p,e);fclose(hf);}hands(p,e,(float)std::min(.1,t0-fed));fed=t0;}if(FILE*lk=fopen((shots+"/look.txt").c_str(),"r")){float yy=.06f,pp=-.24f;if(fscanf(lk,"%f %f",&yy,&pp)==2)cam=trs(0,1.2f+sit.y,sit.z,yy,pp);fclose(lk);}s.bassL=bassL;s.bassR=bassR;picture();double t=nowS();if(n++<5||n%50==0)LOGI("preview %d: prep %.2fs, room %d, picture %d, gl %x",n,t-t0,s.room!=nullptr,hasPic,glGetError());s.step((float)std::min(.1,t-last));last=t;
+  s.Q=1;first=true;device="Preview";placeTablets();say(4,"");LOGI("preview without a headset");std::vector<uint8_t> px(W*H*4);double shot=0,last=nowS();float fy=1.35f;M4 cam=trs(-.12f,1.25f,.25f,.06f,-.24f);
+  int n=0;double fed=nowS();while(run){double t0=nowS();drain();{Pad p[2];V3 e{cam.m[12],cam.m[13],cam.m[14]};if(FILE*hf=fopen((shots+"/hands.txt").c_str(),"r")){readPads(hf,p,e);fclose(hf);}hands(p,e,(float)std::min(.1,t0-fed));fed=t0;}if(FILE*lk=fopen((shots+"/look.txt").c_str(),"r")){float yy=.06f,pp=-.24f;if(fscanf(lk,"%f %f",&yy,&pp)==2)cam=trs(0,1.2f+sit.y,sit.z,yy,pp);fclose(lk);}s.bassL=bassL;s.bassR=bassR;picture();report();double t=nowS();if(n++<5||n%50==0)LOGI("preview %d: prep %.2fs, room %d, picture %d, gl %x",n,t-t0,s.room!=nullptr,hasPic,glGetError());s.step((float)std::min(.1,t-last));last=t;
     if(t-shot>1.0&&s.room){shot=t;glBindFramebuffer(GL_FRAMEBUFFER,f);glViewport(0,0,W,H);glDepthMask(GL_TRUE);glClearColor(0,0,0,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);s.view(mul(persp(fy,W/(float)H,.05f,250),rigidInv(cam)),{cam.m[12],cam.m[13],cam.m[14]},0,H/2/tanf(fy/2));
       glReadPixels(0,0,W,H,GL_RGBA,GL_UNSIGNED_BYTE,px.data());GLenum e=glGetError();if(e)LOGE("preview GL %x",e);glBindFramebuffer(GL_FRAMEBUFFER,0);std::string p=shots+"/eye.tmp";FILE*o=fopen(p.c_str(),"wb");LOGI("preview drew in %.2fs, file %d",nowS()-t,o!=nullptr);if(o){fwrite(px.data(),1,px.size(),o);fclose(o);rename(p.c_str(),(shots+"/eye.rgba").c_str());}}
     std::this_thread::sleep_for(std::chrono::milliseconds(30));}
@@ -267,8 +317,9 @@ void Vr::loop(){
   if(!ok&&!shots.empty()){if(initGl())preview();else say(-1,"preview: no graphics");run=false;shutdown();vm->DetachCurrentThread();return;}
   if(ok){ok=initGl();why="VR didn't start: the graphics couldn't be set up.";}if(ok){ok=initSession();why="VR didn't start: the headset refused the session.";}
   if(!ok){run=false;say(-1,why);}
-  else{initActions();say(4,"");s.Q=device.find("Quest 2")!=std::string::npos||device.find("Quest 3")!=std::string::npos||device.find("Pro")!=std::string::npos?2:1;applyFoveation();}
-  while(run){events();if(!run)break;if(running)frame();else{drain();std::this_thread::sleep_for(std::chrono::milliseconds(20));}}
+  else if(!initActions()){run=false;say(-1,"VR didn't start: the controllers couldn't be set up.");}
+  else{first=device=="Oculus Quest"||device=="Quest";say(4,"");s.Q=device.find("Quest 2")!=std::string::npos||device.find("Quest 3")!=std::string::npos||device.find("Pro")!=std::string::npos?2:1;applyFoveation();}
+  while(run){events();if(!run)break;if(running)frame();else{drain();picture();std::this_thread::sleep_for(std::chrono::milliseconds(20));}}
   shutdown();env->DeleteGlobalRef(jmat);vm->DetachCurrentThread();
 }
 
@@ -283,7 +334,9 @@ JN(void,start)(JNIEnv*e,jclass c,jobject act,jstring dir){
 JN(void,stop)(JNIEnv*e,jclass){if(!V)return;V->run=false;if(V->th.joinable())V->th.join();e->DeleteGlobalRef(V->activity);e->DeleteGlobalRef(V->cls);delete V;V=nullptr;}
 JN(void,texture)(JNIEnv*e,jclass,jint which,jint layers,jint size,jbyteArray d){if(!V)return;auto b=std::make_shared<std::vector<uint8_t>>(bytes(e,d));V->post([=]{V->s.texArray(which,layers,size,b->data());});}
 JN(void,seats)(JNIEnv*e,jclass,jbyteArray d){if(!V)return;auto b=std::make_shared<std::vector<uint8_t>>(bytes(e,d));V->post([=]{if(!V->s.loadSeats(b->data(),b->size()))LOGE("seat file");});}
-JN(void,room)(JNIEnv*e,jclass,jbyteArray d,jint seat){if(!V)return;auto b=std::make_shared<std::vector<uint8_t>>(bytes(e,d));V->post([=]{if(!V->s.loadRoom(b->data(),b->size(),seat))LOGE("room file");V->cnt=V->bad=0;});}
+JN(void,room)(JNIEnv*e,jclass,jbyteArray d,jint seat){if(!V)return;auto b=std::make_shared<std::vector<uint8_t>>(bytes(e,d));V->post([=]{if(!V->s.loadRoom(b->data(),b->size(),seat))LOGE("room file");V->cnt=V->bad=0;V->steady.newRoom();V->log.frames=V->log.late=0;});}
+// The gentler way to keep up, for the original Quest: it starts from full quality each time it is switched on.
+JN(void,steady)(JNIEnv*,jclass,jboolean on){if(V)V->post([=]{Vr&v=*V;if(!v.first||v.wantSteady==(bool)on)return;v.wantSteady=on;v.steady=Quality();v.rs=1;v.s.Q=1;v.cnt=v.bad=0;v.log.frames=v.log.late=0;v.applyFoveation();});}
 JN(void,seat)(JNIEnv*,jclass,jint i){if(V)V->post([=]{V->s.goSeat(i);});}
 JN(void,tablet)(JNIEnv*e,jclass,jint i,jobject bmp,jfloat w){
   if(!V)return;AndroidBitmapInfo in;void*p=nullptr;if(AndroidBitmap_getInfo(e,bmp,&in)<0||AndroidBitmap_lockPixels(e,bmp,&p)<0)return;auto b=std::make_shared<std::vector<uint8_t>>(in.width*in.height*4);

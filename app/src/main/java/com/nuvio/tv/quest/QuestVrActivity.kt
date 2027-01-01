@@ -315,8 +315,10 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         when (code) {
             EXITED -> leave()
             READY -> room?.push()
+            REPORT -> tablets?.check = QuestCheck(text)
             FAILED -> {
                 Log.e("NuvioVR", text)
+                room?.keepStop(text)
                 android.widget.Toast.makeText(applicationContext, text, android.widget.Toast.LENGTH_LONG).show()
                 leave()
             }
@@ -337,5 +339,6 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         private const val FAILED = -1
         private const val EXITED = 2
         private const val READY = 4
+        private const val REPORT = 5
     }
 }

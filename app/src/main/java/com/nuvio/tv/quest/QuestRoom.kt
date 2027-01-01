@@ -92,6 +92,10 @@ class QuestRoom(private val context: Context) {
     var hand by Kept("hand", 1)
     /** A small tap in the hand for every press. */
     var ticks by Kept("ticks", 1)
+    /** Steady quality on the original Quest: a trial, off until it is switched on. */
+    var steady by Kept("steady", 0)
+    /** Why the theater last stopped by itself, and when; empty: it never did. */
+    val stopped: String get() = prefs.getString("stopped", "").orEmpty()
     var lying = false
         private set
 
@@ -209,6 +213,12 @@ class QuestRoom(private val context: Context) {
         QuestNative.posture(DOWN[posture.coerceIn(0, 2)] + eyes * 0.02f, BACK[posture.coerceIn(0, 2)])
         QuestNative.look(0.6f + contrast * 0.04f, colour * 0.1f, curve, lift * 0.25f)
         QuestNative.options(size, format, sides, rumble, lights == 1, 0.25f + dim * 0.075f, glow / 10f, warm / 10f, sharp == 1)
+        QuestNative.steady(steady == 1)
+    }
+
+    fun keepStop(why: String) {
+        val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date())
+        prefs.edit().putString("stopped", "$date: $why").apply()
     }
 
     // ---- the room's own quiet sound ----

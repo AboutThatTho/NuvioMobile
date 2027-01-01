@@ -40,3 +40,4 @@ pads "0 -1,0,-3 0 0 0 0 0" "1 0.55,-0.1,-0.9 0 0 0 0 0"
 WAIT=0.6; pads "1 0,2,-9 0 0 0 0 0"; pads "1 0,2,-9 0 0 0 1 0"; pads "1 0,2,-9 0 0 0 0 0"; look 0 0; WAIT=1; shot 34-stick-up 1
 pads "1 0,2,-9 0 0 0 0 4"; pads "1 0,2,-9 0 0 0 0 0"; look 0 -0.2; shot 35-centered 1
 nopads
+look 0 -0.5; tap 0 0.39 0.06; shot 36-comfort 2; tap 0 0.83 0.765; sleep 20; shot 37-headset-test 2; tap 0 0.25 0.765; sleep 2; shot 38-steady-on 2

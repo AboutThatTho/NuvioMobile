@@ -3257,6 +3257,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
+## tv/quest
+
+- `QuestCheck.kt`: QuestCheck
+
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches

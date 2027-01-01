@@ -24,16 +24,17 @@ struct Controls{
   int active=1;
 
   struct Hand{
-    bool ok=false,trig=false,sel=false,low=false,up=false,click=false,menu=false,grip=false,drag=false,used=false,homed=false,centred=false;
+    bool ok=false,trig=false,sel=false,low=false,up=false,click=false,menu=false,grip=false,drag=false,used=false,homed=false,centred=false,stale=false;
     V3 o,d{0,0,-1},pressD,lastD{0,0,-1};int target=-1,axis=0,grab=-1;float u=0,v=0,sx=0,sy=0,t=1.5f,grabT=1;V3 off;
     double lastMove=-99,upAt=0,clickAt=0,gripAt=0,lostAt=0,stickAt=0,hoverAt=0;int raw=0;
   }h[2];
   bool moved[4]={},alone=false;M4 rel[3];               // tablets that were put somewhere else; the side menu was moved by itself
 
   // The system took over (its own menu, or the headset came off): let go of everything without pressing anything.
+  // What is still held when it comes back doesn't count until it has been let go of.
   void lost(){
     for(int i=0;i<2;i++){Hand&k=h[i];if(k.sel&&k.target>=0)pointer(k.target,LEAVE,k.u,k.v);if(k.sx||k.sy){stick(i,0,0);stick(i+2,0,0);}
-      for(int b=0;b<6;b++)if(k.raw>>b&1)button(i,RAW+b,false);V3 o=k.o,d=k.d;k=Hand();k.o=o;k.d=d;}
+      for(int b=0;b<6;b++)if(k.raw>>b&1)button(i,RAW+b,false);V3 o=k.o,d=k.d;k=Hand();k.o=o;k.d=d;k.stale=true;}
   }
   void use(int i){if(i==active)return;Hand&k=h[active];if(k.target>=0)pointer(k.target,LEAVE,k.u,k.v);k.sel=k.drag=false;k.target=-1;active=i;h[i].lastMove=0;button(i,HAND,true);}
 
@@ -51,8 +52,9 @@ struct Controls{
   }
   static float clamp01(float v){return std::min(1.f,std::max(0.f,v));}
 
-  void step(Scene&s,const Pad in[2],V3 eye,float dt,double now){
-    s.rays.clear();
+  void step(Scene&s,const Pad raw[2],V3 eye,float dt,double now){
+    s.rays.clear();Pad in[2]={raw[0],raw[1]};
+    for(int i=0;i<2;i++)if(h[i].stale&&in[i].ok){Pad&p=in[i];h[i].stale=p.trig>.1f||p.grip>.1f||p.low||p.up||p.click||p.menu||p.sx*p.sx+p.sy*p.sy>.04f;if(h[i].stale){p.trig=p.grip=p.sx=p.sy=0;p.low=p.up=p.click=p.menu=false;}}
     for(int i=0;i<2;i++){Hand&k=h[i];const Pad&p=in[i];if(p.ok)steady(k,p,dt);if(p.ok!=k.ok){k.ok=p.ok;if(!p.ok)k.lostAt=now;}if(k.ok&&dot(k.d,k.lastD)<.99985f){k.lastMove=now;k.lastD=k.d;}}
     // The pointing hand's controller is asleep or put away: the other one points.
     if(!h[active].ok&&h[1-active].ok&&now-h[active].lostAt>.8)use(1-active);

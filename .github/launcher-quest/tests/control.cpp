@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <string>
 #include "control.h"
+#include "quality.h"
 static int bad=0;
 struct Try{
   Scene s;Controls c;Pad p[2];double t=100;std::string log;float u=-1,v=-1;V3 eye{0,1.2f,0};
@@ -51,6 +52,13 @@ int main(){
   {Try x;x.s.tab[0].show=true;x.aim(1,{0,.74f,-.98f});x.run(1);x.p[1].trig=1;x.p[1].sx=1;x.run(.02f);x.log.clear();x.c.lost();x.want("the headset's own menu opens: the press is cancelled","leave0");
     Try y;y.aim(1,scr);y.run(.5f);y.log.clear();y.p[1].ok=false;y.run(1);y.check("a controller that is put away hands the pointer over",y.c.active==0);
     x.s.tab[0].show=true;x.aim(1,{0,.74f,-.98f});x.p[1].trig=0;x.p[1].sx=0;x.run(.5f);x.p[1].trig=1;x.run(.05f);x.s.tab[0].show=false;x.log.clear();x.run(.05f);x.p[1].trig=0;x.run(.05f);x.want("a tablet that disappears under the pointer","leave0");}
+  {Try x;x.s.tab[0].show=true;x.aim(1,{0,.74f,-.98f});x.run(1);x.p[1].trig=1;x.run(.05f);x.c.lost();x.log.clear();x.run(.5f);x.want("still held when the headset's menu closes: nothing is pressed","");
+    x.p[1].trig=0;x.run(.1f);x.p[1].trig=1;x.run(.05f);x.p[1].trig=0;x.run(.05f);x.want("let go and pressed again: it counts","down0 move0 up0");
+    x.p[1].up=true;x.run(.05f);x.c.lost();x.run(1.5f);x.log.clear();x.run(.5f);x.want("nor does a held B go home","");}
+  // the gentler way to keep up
+  {auto win=[](Quality&q,int g){bool c=false;for(int i=0;i<Quality::WINDOW;i++)c|=q.sample(i<g);return c;};Quality q;bool ok=!win(q,7)&&win(q,8)&&q.detail()==0&&q.scale()==1;float e[]={.92f,.84f,.76f,.70f};for(float v:e)ok=ok&&win(q,40)&&q.scale()==v;ok=ok&&!win(q,144);printf("%s room detail goes first, then sharpness, no lower than 70%%\n",ok?"ok  ":"BAD ");bad+=!ok;
+    int n=0;while(q.level&&n<100){win(q,0);n++;}ok=q.level==0&&n==30;printf("%s with time to spare everything comes back, a step every 12 seconds\n",ok?"ok  ":"BAD ");bad+=!ok;
+    int most=0;for(int need=1;need<=5;need++){Quality h;int ch=0;for(long i=0;i<72L*7200;i++)ch+=h.sample(h.level<need&&i%8==0);most=std::max(most,ch);}ok=most<60;printf("%s a room that is a little too heavy: at most %d changes in a two-hour film\n",ok?"ok  ":"BAD ",most);bad+=!ok;}
   // squeezing the trigger tips the controller: how far the pointer strays on a screen fourteen metres away
   {Try x;x.aim(1,scr);x.run(1);for(int k=1;k<=8;k++){x.p[1].trig=k*.08f;x.aim(1,scr+V3{0,-.04f*k,0});x.run(1/72.f);}x.check("squeezing the trigger hardly moves the pointer",fabsf(x.v-.5f)<.02f);printf("     it strayed %.1f cm; the hand %.1f cm\n",fabsf(x.v-.5f)*900,32.);}
   printf(bad?"%d BAD\n":"all good\n",bad);return bad;

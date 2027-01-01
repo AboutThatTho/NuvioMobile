@@ -127,7 +127,7 @@
     <string name="quest_party_send" translatable="false">Send</string>
     <string name="quest_party_not_sent" translatable="false">Your message couldn\'t be sent.</string>
     <string name="quest_tab_controls" translatable="false">Controls</string>
-    <string name="quest_ticks" translatable="false">Tap in the hand on every press</string>
+    <string name="quest_ticks" translatable="false">Tap in the hand per press</string>
     <string name="quest_controls_note" translatable="false">What every button does</string>
     <string name="quest_note_centered" translatable="false">Centered</string>
     <string name="quest_note_screen" translatable="false">Screen: %1$s</string>
@@ -155,4 +155,30 @@
     <string name="quest_controls_both" translatable="false">Side button and thumbstick:</string>
     <string name="quest_controls_both_2" translatable="false">screen size, or skip one minute.</string>
     <string name="quest_controls_hand" translatable="false">The hand that points can be either: pull the other trigger once to switch.   Live TV: the thumbstick changes channel.</string>
+    <string name="quest_check" translatable="false">Headset test</string>
+    <string name="quest_check_note" translatable="false">Is it keeping up?</string>
+    <string name="quest_check_back" translatable="false">Back to</string>
+    <string name="quest_steady" translatable="false">Steady quality (trial)</string>
+    <string name="quest_check_wait" translatable="false">Counting starts in a moment.</string>
+    <string name="quest_check_counting" translatable="false">Counting. Watch for a few seconds.</string>
+    <string name="quest_check_smooth" translatable="false">Smooth here</string>
+    <string name="quest_check_uneven" translatable="false">A little uneven here</string>
+    <string name="quest_check_heavy" translatable="false">Too heavy here</string>
+    <string name="quest_check_here" translatable="false">%1$s, seat %2$s. Audience: %3$s</string>
+    <string name="quest_check_late" translatable="false">Late frames in this place</string>
+    <string name="quest_check_late_value" translatable="false">%1$d of %2$d (%3$.1f%%)</string>
+    <string name="quest_check_sharp" translatable="false">Picture sharpness</string>
+    <string name="quest_check_sharp_value" translatable="false">%1$d%% of %2$d × %3$d per eye</string>
+    <string name="quest_check_detail" translatable="false">Room detail</string>
+    <string name="quest_check_low" translatable="false">Reduced</string>
+    <string name="quest_check_normal" translatable="false">Normal</string>
+    <string name="quest_check_high" translatable="false">High</string>
+    <string name="quest_check_drawing" translatable="false">Graphics time per frame</string>
+    <string name="quest_check_thinking" translatable="false">Processor time per frame</string>
+    <string name="quest_check_ms" translatable="false">%1$.1f ms</string>
+    <string name="quest_check_lost" translatable="false">Times tracking was lost</string>
+    <string name="quest_check_failed" translatable="false">Picture or controller faults</string>
+    <string name="quest_check_failed_value" translatable="false">%1$d, last: %2$s</string>
+    <string name="quest_check_headset" translatable="false">Headset</string>
+    <string name="quest_check_stopped" translatable="false">Last stopped: %1$s</string>
 </resources>
