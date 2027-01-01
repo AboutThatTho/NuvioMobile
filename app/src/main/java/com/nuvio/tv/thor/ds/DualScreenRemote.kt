@@ -205,11 +205,11 @@ internal fun DualScreenRemote(
     LaunchedEffect(hintUntil, lastPanelTouch) {
         val now = SystemClock.uptimeMillis()
         if (now < hintUntil) {
-            while (touching || SystemClock.uptimeMillis() - lastPanelTouch < SETTLE_MS) delay(100)
+            while (touching || (lastPanelTouch > 0L && SystemClock.uptimeMillis() - lastPanelTouch < SETTLE_MS)) delay(100)
             hintOn = true
             delay((hintUntil - SystemClock.uptimeMillis()).coerceAtLeast(0L))
         }
-        while (touching || SystemClock.uptimeMillis() - lastPanelTouch < SETTLE_MS) delay(100)
+        while (touching || (lastPanelTouch > 0L && SystemClock.uptimeMillis() - lastPanelTouch < SETTLE_MS)) delay(100)
         hintOn = false
     }
     val density = androidx.compose.ui.platform.LocalDensity.current

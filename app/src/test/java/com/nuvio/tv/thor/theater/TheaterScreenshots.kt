@@ -132,4 +132,57 @@ class TheaterScreenshots {
     @Test fun shortCinema() = shoot("v3-short-cinema-5") { TheaterStill(crowd(5), sunset, now, framing = Framing.Cinema) }
     @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
     @Test fun shortCinema1() = shoot("v3-short-cinema-1") { TheaterStill(crowd(1), sunset, now, framing = Framing.Cinema) }
+
+    // ---- thor.20: audiences of 1, 3, 5, 8, 9 and 15 in both framings (the room's carpet, shadows and seat details).
+    @Test fun audience3() = shoot("v4-audience-3-theater") { TheaterStill(crowd(3), sunset, now) }
+    @Test fun audience8() = shoot("v4-audience-8-theater") { TheaterStill(crowd(8), sunset, now) }
+    @Test fun audience9() = shoot("v4-audience-9-theater") { TheaterStill(crowd(9), sunset, now) }
+    @Test fun audience1C() = shoot("v4-audience-1-cinema") { TheaterStill(crowd(1), sunset, now, framing = Framing.Cinema) }
+    @Test fun audience3C() = shoot("v4-audience-3-cinema") { TheaterStill(crowd(3), sunset, now, framing = Framing.Cinema) }
+    @Test fun audience5C() = shoot("v4-audience-5-cinema") { TheaterStill(crowd(5), sunset, now, framing = Framing.Cinema) }
+    @Test fun audience8C() = shoot("v4-audience-8-cinema") { TheaterStill(crowd(8), sunset, now, framing = Framing.Cinema) }
+    @Test fun audience9C() = shoot("v4-audience-9-cinema") { TheaterStill(crowd(9), sunset, now, framing = Framing.Cinema) }
+
+    // ---- Idle motion, on a fixed clock with a fixed seed: each gesture caught at its height.
+    private fun idleFor(guests: List<Guest>, vararg gestures: Triple<String, String, Long>, side: Int = 1): RoomIdle {
+        val idle = RoomIdle(7L)
+        idle.update(guests, now - 10_000L)
+        gestures.forEach { (id, g, ago) -> idle.force(id, g, now - ago, side) }
+        return idle
+    }
+    @Test fun soloEat() = shoot("v4-idle-solo-popcorn") {
+        val g = crowd(1); TheaterStill(g, sunset, now, idle = idleFor(g, Triple("0", "eat", 900L), side = -1))
+    }
+    @Test fun soloSip() = shoot("v4-idle-solo-drink") {
+        val g = crowd(1); TheaterStill(g, sunset, now, idle = idleFor(g, Triple("0", "sip", 1_100L)))
+    }
+    @Test fun soloStill() = shoot("v4-idle-solo-props") { val g = crowd(1); TheaterStill(g, sunset, now, idle = idleFor(g)) }
+    @Test fun fiveIdle() = shoot("v4-idle-five") {
+        val g = crowd(5)
+        TheaterStill(g, sunset, now, idle = idleFor(g, Triple("1", "stretch", 1_200L), Triple("3", "head", 900L), Triple("4", "shift", 1_400L)))
+    }
+    @Test fun arrivalWave() = shoot("v4-idle-new-arrival-waves") {
+        val g = crowd(5).mapIndexed { i, x -> if (i == 4) x.copy(arrivedAt = now - 700L) else x }
+        TheaterStill(g, sunset, now, idle = idleFor(g))
+    }
+    @Test fun awayNodding() = shoot("v4-idle-away-nodding-off") {
+        val g = crowd(5).mapIndexed { i, x -> if (i == 3) x.copy(status = GuestStatus.Away) else x }
+        TheaterStill(g, sunset, now, idle = idleFor(g, Triple("3", "away", 95_000L)))
+    }
+
+    // ---- Popcorn both ways: the arm swings towards the target; the target ducks as the kernels land.
+    private fun throwParty(from: Int, to: Int, age: Long): Pair<List<Guest>, List<Throw>> {
+        val g = crowd(5)
+        val thrower = g[from]
+        return g.map { if (it.id == thrower.id) it.copy(throwAt = now - age) else it } to listOf(Throw(thrower.seat, g[to].seat, now - age))
+    }
+    @Test fun throwLeftSwing() = shoot("v4-throw-left-swing") { val (g, t) = throwParty(2, 1, 240L); TheaterStill(g, sunset, now, throws = t) }
+    @Test fun throwRightSwing() = shoot("v4-throw-right-swing") { val (g, t) = throwParty(1, 2, 240L); TheaterStill(g, sunset, now, throws = t) }
+    @Test fun throwDuck() = shoot("v4-throw-duck") { val (g, t) = throwParty(1, 2, 1_040L); TheaterStill(g, sunset, now, throws = t) }
+    @Test fun throwAndReaction() = shoot("v4-throw-with-reaction") {
+        val (g, t) = throwParty(1, 0, 700L)
+        TheaterStill(g.mapIndexed { i, x -> if (i == 3) x.copy(reaction = "😂", reactedAt = now - 300L) else x }, sunset, now, throws = t)
+    }
+    @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
+    @Test fun shortSolo() = shoot("v4-short-theater-1") { val g = crowd(1); TheaterStill(g, sunset, now, idle = idleFor(g)) }
 }

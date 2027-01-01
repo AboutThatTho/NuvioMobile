@@ -238,12 +238,12 @@ class SecondScreenShots {
 
     // ---- The remote at each size, and with the system bar showing, with Skip intro and Next episode up.
     private val busy = lastLight.copy(skipLabel = "Skip intro", nextEpisodeLabel = "Next: The return")
-    private fun remoteAt(name: String, tab: RemoteTab, state: DualScreenPlayerState = busy) {
+    private fun remoteAt(name: String, tab: RemoteTab, state: DualScreenPlayerState = busy, ms: Long = 800L) {
         val h = host()
         DualScreenGamepad.selectTab(tab)
         compose.mainClock.autoAdvance = false
         compose.setContent { ThorDsTheme { DualScreenRemote(state = state, actions = null, host = h, onHide = {}) } }
-        compose.mainClock.advanceTimeBy(800)
+        compose.mainClock.advanceTimeBy(ms)
         compose.onRoot().captureRoboImage("$out/$name.png")
     }
     @Config(qualifiers = "w460dp-h528dp-port-xxhdpi")
@@ -255,4 +255,16 @@ class SecondScreenShots {
     @Test fun remoteShortAudio() = remoteAt("v3-remote-short-audio", RemoteTab.Audio)
     @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
     @Test fun remoteShortMore() = remoteAt("v3-remote-short-more", RemoteTab.More)
+
+    // ---- thor.20: the hint goes after 3 s without the controller; a long next title becomes "Next episode"; too
+    // short for two rows, the slim bar takes the big controls' place.
+    @Test fun remoteHintGone() = remoteAt("v4-remote-large-after-3s", RemoteTab.Subtitles, ms = 3_800L)
+    @Config(qualifiers = "w460dp-h528dp-port-xxhdpi")
+    @Test fun remoteNormalHintGone() = remoteAt("v4-remote-normal-after-3s", RemoteTab.Subtitles, ms = 3_800L)
+    @Config(qualifiers = "w350dp-h403dp-port-xxhdpi")
+    @Test fun remoteExtraLargeLongNext() = remoteAt("v4-remote-extra-large-next-episode", RemoteTab.Subtitles, busy.copy(nextEpisodeLabel = "Next: The return of the long title"), ms = 3_800L)
+    @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
+    @Test fun remoteShortAudioLater() = remoteAt("v4-remote-short-audio-after-3s", RemoteTab.Audio, ms = 3_800L)
+    @Config(qualifiers = "w350dp-h360dp-port-xxhdpi")
+    @Test fun remoteTinyCompact() = remoteAt("v4-remote-extra-large-short-compact", RemoteTab.Subtitles, ms = 3_800L)
 }
