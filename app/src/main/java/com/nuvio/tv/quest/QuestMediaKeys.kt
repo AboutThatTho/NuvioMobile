@@ -33,12 +33,15 @@ internal fun QuestMediaKeys(viewModel: PlayerViewModel) {
                     showChaptersPanel || showStreamInfoOverlay || showEpisodesPanel || showSourcesPanel || showSpeedDialog || showZoomDialog || showDiscTitlesDialog
             }
         }
+        val captions: () -> Unit = { viewModel.onEvent(PlayerEvent.OnShowSubtitleOverlay) }
+        QuestVr.captions = captions
         QuestVr.panelOpen = panel
         QuestVr.film = film
         QuestVr.seekTo = seek
         QuestVr.playerKeys = keys
         QuestVr.startParty = start
         onDispose {
+            if (QuestVr.captions === captions) QuestVr.captions = null
             if (QuestVr.panelOpen === panel) QuestVr.panelOpen = null
             if (QuestVr.film === film) QuestVr.film = null
             if (QuestVr.seekTo === seek) QuestVr.seekTo = null

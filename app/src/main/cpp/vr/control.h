@@ -20,6 +20,7 @@ struct Controls{
   std::function<void(int,int,bool)> button;
   std::function<void(int,float,float)> stick;            // hand 0 or 1; 2 or 3 with the side button held
   std::function<void(int,float,int)> buzz;               // hand, strength, milliseconds
+  bool noteOn=false;                                     // the short note below the screen can be pressed (Undo)
   bool panel=false;                                      // a film plays, but A picks things on its screen (a list is open there)
   int active=1;
 
@@ -70,6 +71,7 @@ struct Controls{
     // what it points at: tablets first, then the screen, then the seats
     int tg=-1;float bt=1.5f,u=0,v=0;
     if(k.ok){float best=1e9f,a,b,c;for(int t=0;t<3;t++)if(Scene::hitTablet(s.tab[t],k.o,k.d,a,b,c)&&c<best){tg=t;bt=best=c;u=a;v=b;}
+      if(noteOn&&Scene::hitTablet(s.tab[4],k.o,k.d,a,b,c)&&c<best){tg=4;bt=best=c;u=a;v=b;}
       if(tg<0){int q;if(s.hitScreen(k.o,k.d,a,b,c)){tg=SCREEN;bt=c;u=a;v=b;}else if(s.tab[0].show&&s.hitSeat(k.o,k.d,q,c)){tg=SEAT;bt=c;u=(float)q;}}}
     if(k.grab<0)trigger(s,i,p,tr,tg,u,v,now);
     k.trig=tr;k.t=bt;
@@ -85,7 +87,7 @@ struct Controls{
     k.click=p.click;
     thumb(i,p,now);
     // The beam fades from view while a film plays and the controller rests.
-    if(k.ok&&i==active&&(now-k.lastMove<3.5||s.tab[0].show)){int t=k.grab>=0?k.grab:tg;Ray r;r.o=k.o;r.d=k.d;r.t=k.grab>=0?k.grabT:tg>=0?bt:1.5f;r.hit=t>=0;r.onScreen=t>=10;r.onSeat=t==SEAT;if(t>=0&&t<4){const M4&m=s.tab[t].m;r.nx={m.m[0],m.m[1],m.m[2]};r.ny={m.m[4],m.m[5],m.m[6]};}s.rays.push_back(r);}
+    if(k.ok&&i==active&&(now-k.lastMove<3.5||s.tab[0].show)){int t=k.grab>=0?k.grab:tg;Ray r;r.o=k.o;r.d=k.d;r.t=k.grab>=0?k.grabT:tg>=0?bt:1.5f;r.hit=t>=0;r.onScreen=t>=10;r.onSeat=t==SEAT;if(t>=0&&t<5){const M4&m=s.tab[t].m;r.nx={m.m[0],m.m[1],m.m[2]};r.ny={m.m[4],m.m[5],m.m[6]};}s.rays.push_back(r);}
   }
 
   // The trigger, and A where there is something to pick.
@@ -96,10 +98,10 @@ struct Controls{
     if(press&&i!=active){use(i);buzz(i,.3f,14);return;} // The first press of the other hand only takes the pointer over
     if(i!=active){k.target=tg;return;}
     if(k.sel){
-      bool gone=k.target>=0&&k.target<4&&!s.tab[k.target].show;
+      bool gone=k.target>=0&&k.target<5&&!s.tab[k.target].show;
       if(gone||!k.ok){if(k.target>=0)pointer(k.target,LEAVE,k.u,k.v);k.sel=k.drag=false;k.target=-1;return;}
       // Held: it stays with what it pressed, up to its very edges. On the screen a small tremble isn't a drag.
-      if(k.target<4&&k.target>=0){float a,b,c;if(plane(s.tab[k.target],k.o,k.d,a,b,c)){k.u=clamp01(a);k.v=clamp01(b);}k.drag=true;}
+      if(k.target<5&&k.target>=0){float a,b,c;if(plane(s.tab[k.target],k.o,k.d,a,b,c)){k.u=clamp01(a);k.v=clamp01(b);}k.drag=true;}
       else if(k.target==SCREEN){if(!k.drag&&dot(k.d,k.pressD)<cosf(.017f))k.drag=true;float a=-9,b=-9,c=0;if(k.drag&&(s.hitScreen(k.o,k.d,a,b,c)||(c>0&&a>-8&&b>-8))){k.u=clamp01(a);k.v=clamp01(b);}}
       if(held){if(k.drag&&k.target>=0&&now-k.hoverAt>.012){k.hoverAt=now;pointer(k.target,MOVE,k.u,k.v);}}
       else{if(k.target>=0)pointer(k.target,UP,k.u,k.v);k.sel=k.drag=false;k.target=tg;k.u=u;k.v=v;}

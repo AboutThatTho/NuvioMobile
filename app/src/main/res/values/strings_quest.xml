@@ -165,17 +165,13 @@
     <string name="quest_check_uneven" translatable="false">A little uneven here</string>
     <string name="quest_check_heavy" translatable="false">Too heavy here</string>
     <string name="quest_check_here" translatable="false">%1$s, %2$s. Audience: %3$s</string>
-    <string name="quest_check_late" translatable="false">Late frames in this place</string>
+    <string name="quest_check_late" translatable="false">Late frames (estimate)</string>
     <string name="quest_check_late_value" translatable="false">%1$d of %2$d (%3$.1f%%)</string>
     <string name="quest_check_sharp" translatable="false">Picture sharpness</string>
-    <string name="quest_check_sharp_value" translatable="false">%1$d%% of %2$d × %3$d per eye</string>
     <string name="quest_check_detail" translatable="false">Room detail</string>
     <string name="quest_check_low" translatable="false">Reduced</string>
     <string name="quest_check_normal" translatable="false">Normal</string>
     <string name="quest_check_high" translatable="false">High</string>
-    <string name="quest_check_drawing" translatable="false">Graphics time per frame</string>
-    <string name="quest_check_thinking" translatable="false">Processor time per frame</string>
-    <string name="quest_check_ms" translatable="false">%1$.1f ms</string>
     <string name="quest_check_failed" translatable="false">Picture or controller faults</string>
     <string name="quest_check_failed_value" translatable="false">%1$d, last: %2$s</string>
     <string name="quest_check_headset" translatable="false">Headset</string>
@@ -188,4 +184,78 @@
     <string name="quest_dark_more" translatable="false">Your movie keeps playing. A little light helps.</string>
     <string name="quest_moved" translatable="false">You have moved</string>
     <string name="quest_moved_more" translatable="false">Hold a thumbstick in to face the screen again.</string>
+    <string name="quest_movie" translatable="false">Movie options</string>
+    <string name="quest_movie_note" translatable="false">While you watch</string>
+    <string name="quest_two" translatable="false">%1$s, %2$s</string>
+    <string name="quest_live" translatable="false">Live</string>
+    <string name="quest_less_10" translatable="false">−10 sec</string>
+    <string name="quest_more_10" translatable="false">+10 sec</string>
+    <string name="quest_channel_down" translatable="false">Channel −</string>
+    <string name="quest_channel_up" translatable="false">Channel +</string>
+    <string name="quest_captions" translatable="false">Captions</string>
+    <string name="quest_seats" translatable="false">Seats</string>
+    <string name="quest_more" translatable="false">More</string>
+    <string name="quest_pin" translatable="false">Pin to the front</string>
+    <string name="quest_unpin" translatable="false">Unpin</string>
+    <string name="quest_pin_full" translatable="false">Pin %1$s instead of which?</string>
+    <string name="quest_pin_full_more" translatable="false">You can pin three places.</string>
+    <string name="quest_cancel" translatable="false">Cancel</string>
+    <string name="quest_undo" translatable="false">Undo</string>
+    <string name="quest_undo_what" translatable="false">%1$s to %2$s</string>
+    <string name="quest_seat_gone" translatable="false">Seat %1$s isn\'t here any more</string>
+    <string name="quest_seat_gone_more" translatable="false">You have the best seat. Your setup is still saved.</string>
+    <string name="quest_seat_locked" translatable="false">Your seat is locked</string>
+    <string name="quest_seat_locked_more" translatable="false">Change that in Comfort, Movie options.</string>
+    <string name="quest_setup_none" translatable="false">Save how you like this place, seat included.</string>
+    <string name="quest_setup_saved" translatable="false">Saved: %1$s. %2$s</string>
+    <string name="quest_setup_words" translatable="false">Audience: %1$s. Light %2$d%%, %3$s. Screen: %4$s</string>
+    <string name="quest_setup_lights_on" translatable="false">stays on</string>
+    <string name="quest_setup_lights_auto" translatable="false">dims for films</string>
+    <string name="quest_setup_save" translatable="false">Save this setup</string>
+    <string name="quest_setup_kept" translatable="false">Saved</string>
+    <string name="quest_setup_reset" translatable="false">Reset this room</string>
+    <string name="quest_setup_reset_title" translatable="false">Reset %1$s?</string>
+    <string name="quest_setup_reset_now" translatable="false">Now: %1$s. %2$s</string>
+    <string name="quest_setup_reset_then" translatable="false">Then: %1$s. %2$s</string>
+    <string name="quest_setup_reset_rest" translatable="false">Pins and other places stay as they are.</string>
+    <string name="quest_film_panel" translatable="false">Tablet during a movie</string>
+    <string name="quest_film_panel_small" translatable="false">Small</string>
+    <string name="quest_film_panel_whole" translatable="false">Whole</string>
+    <string name="quest_stay" translatable="false">While a movie plays</string>
+    <string name="quest_stay_hide" translatable="false">Tablets hide</string>
+    <string name="quest_stay_stay" translatable="false">Tablets stay</string>
+    <string name="quest_seat_lock" translatable="false">Lock seat while playing</string>
+    <string name="quest_replay" translatable="false">Go back after a break</string>
+    <string name="quest_seconds" translatable="false">%1$d seconds</string>
+    <string name="quest_tablets_home" translatable="false">Bring tablets back</string>
+    <string name="quest_tablets_home_note" translatable="false">Lost one?</string>
+    <string name="quest_movie_more_1" translatable="false">The small tablet has pause, skip, captions and seats. More opens everything.</string>
+    <string name="quest_movie_more_2" translatable="false">A locked seat only stops the thumbstick. The seat map still works.</string>
+    <string name="quest_controls_last" translatable="false">%1$s: %2$s</string>
+    <string name="quest_unavailable" translatable="false">Unavailable</string>
+    <string name="quest_check_size" translatable="false">%1$d × %2$d</string>
+    <string name="quest_check_size_name" translatable="false">Picture per eye</string>
+    <string name="quest_check_both" translatable="false">Graphics, processor</string>
+    <string name="quest_check_times" translatable="false">%1$.1f ms, %2$.1f ms</string>
+    <string name="quest_steady_short" translatable="false">Steady quality</string>
+    <string name="quest_steady_only" translatable="false">Original Quest only</string>
+    <string name="quest_run_start" translatable="false">60-second check</string>
+    <string name="quest_run_start_note" translatable="false">Start a</string>
+    <string name="quest_run_left" translatable="false">%1$d s to go</string>
+    <string name="quest_run_stop" translatable="false">Press to stop</string>
+    <string name="quest_run_waits" translatable="false">Play a movie</string>
+    <string name="quest_run_saved" translatable="false">Saved checks</string>
+    <string name="quest_run_none" translatable="false">None yet</string>
+    <string name="quest_run_show" translatable="false">Show</string>
+    <string name="quest_run_which" translatable="false">%1$d of %2$d</string>
+    <string name="quest_run_clear" translatable="false">Clear all</string>
+    <string name="quest_run_clear_note" translatable="false">Saved checks</string>
+    <string name="quest_run_done" translatable="false">Check finished</string>
+    <string name="quest_run_done_more" translatable="false">See Comfort, Headset test.</string>
+    <string name="quest_run_moved" translatable="false">Check stopped</string>
+    <string name="quest_run_moved_more" translatable="false">Something changed. Start it again.</string>
+    <string name="quest_run_here" translatable="false">%1$s, %2$s. Audience: %3$s. %4$s</string>
+    <string name="quest_run_length" translatable="false">Time and frames</string>
+    <string name="quest_run_length_value" translatable="false">%1$d s, %2$d frames</string>
+    <string name="quest_run_sharp" translatable="false">%1$d%% to %2$d%%, lowest %3$d%%, %4$d changes</string>
 </resources>

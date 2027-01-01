@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.PlayCircleFilled
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -70,14 +71,16 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
     }
 
-    private enum class Page(val title: Int, val tab: Boolean = true) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort), PARTY(R.string.quest_tab_party), CONTROLS(R.string.quest_tab_controls), CHECK(R.string.quest_check, tab = false) }
+    private enum class Page(val title: Int, val tab: Boolean = true) { PLACES(R.string.quest_tab_places), SEAT(R.string.quest_tab_seat), PICTURE(R.string.quest_tab_picture), COMFORT(R.string.quest_tab_comfort), PARTY(R.string.quest_tab_party), CONTROLS(R.string.quest_tab_controls), MOVIE(R.string.quest_movie, tab = false), CHECK(R.string.quest_check, tab = false) }
 
     private val main: Tablet = Tablet(MAIN, 1200, 900, 0.92f, ::paintMain)
+    /** In the same spot as [main]: the small one for while a film is on. */
+    private val bar: Tablet = Tablet(MAIN, 1200, 300, 0.92f, ::paintBar)
     private val menu: Tablet = Tablet(MENU, 520, 900, 0.40f, ::paintMenu)
     private val keys: Tablet = Tablet(KEYS, 1400, 560, 1.0f, ::paintKeys)
     private val hint: Tablet = Tablet(HINT, 760, 150, 0.62f, ::paintHint)
     private val note: Tablet = Tablet(NOTE, 560, 110, 0.42f, ::paintNote)
-    private val all = listOf(main, menu, keys, hint, note)
+    private val all = listOf(main, bar, menu, keys, hint, note)
     /** The seat pointed at in the room itself, or -1. */
     private var aimed = -1
     private var page = Page.PLACES
@@ -104,7 +107,8 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
 
     init {
         QuestVr.onMenuChanged = { menu.stale = true; main.stale = true }
-        room.onChange = { main.stale = true }
+        room.onChange = { main.stale = true; bar.stale = true }
+        room.onMissing = { say(s(R.string.quest_seat_gone, it), s(R.string.quest_seat_gone_more), 7_000) }
         party.onChange = { main.stale = true }
     }
 
@@ -144,11 +148,16 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         override fun run() {
             if (!running) return
             if (n++ % 5 == 0) look()
-            show(main, open && !typing)
+            val tiny = small
+            show(if (tiny) main else bar, false, over = open && !typing)
+            show(if (tiny) bar else main, open && !typing)
             show(menu, open && !typing)
             show(keys, typing)
             show(hint, open && !typing && aimed in room.place.seats.indices)
-            show(note, now() - notedAt < notedFor)
+            val undo = room.undo
+            val kind = if (now() - notedAt < notedFor && (undo == null || notedAt >= room.movedAt)) 1 else if (undo != null) 2 + undo * 1_000 + room.seat else 0
+            if (kind != noteKind) { noteKind = kind; note.stale = true; QuestNative.noteButton(kind > 1) }
+            show(note, kind > 0)
             val list = QuestVr.panelOpen?.invoke() == true
             if (list != told || room.ticks != toldTicks) { told = list; toldTicks = room.ticks; QuestNative.pointing(if (n == 1) room.hand else -1, list, room.ticks == 1) }
             all.forEach { if (it.shown && it.stale) it.redraw() }
@@ -156,11 +165,12 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
     }
 
-    private fun show(t: Tablet, on: Boolean) {
+    /** [over]: another tablet takes its place at once, so the spot isn't empty in between. */
+    private fun show(t: Tablet, on: Boolean, over: Boolean = false) {
         if (t.shown == on) return
         t.shown = on
-        if (on) t.redraw() else { t.hover = -1; t.held = null }
-        QuestNative.showTablet(t.index, on)
+        if (on) t.redraw() else { t.hover = -1; t.held = null; windTo = -1f }
+        if (!over) QuestNative.showTablet(t.index, on)
     }
 
     private fun look() {
@@ -170,10 +180,15 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             audio.activePlaybackConfigurations.any { it.audioAttributes.usage == AudioAttributes.USAGE_MEDIA || it.audioAttributes.contentType == AudioAttributes.CONTENT_TYPE_MOVIE }
         }.getOrDefault(false)
         val on = media && QuestVr.watching
-        if (open && on && page != Page.PARTY) main.stale = true // The film's time moves on
-        if (on != playing) { playing = on; lastTouch = now(); main.stale = true }
+        if (!QuestVr.watching) { whole = false; lockTold = false }
+        if (open && QuestVr.watching) { // The film's time moves on
+            val second = (QuestVr.film?.invoke()?.at ?: 0L) / 1_000
+            if (second != shownSecond) { shownSecond = second; if (small) bar.stale = true else if (page != Page.PARTY) main.stale = true }
+        }
+        if (on != playing) { playing = on; lastTouch = now(); main.stale = true; bar.stale = true }
         QuestNative.playing(playing, QuestVr.watching)
-        if (open && playing && now() - lastTouch > 9_000) open = false
+        if (open && playing && room.stay == 0 && ask == null && now() - lastTouch > (if (small) 4_000 else 9_000)) open = false
+        if (!open) { whole = false; ask = null }
         if (!open && !QuestVr.watching && !typing && !asleep) open = true
         checkTyping()
         sleepCheck()
@@ -216,7 +231,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     fun pointer(target: Int, type: Int, x: Float, y: Float) {
         lastTouch = now()
         if (target == QuestVrActivity.SEATS) { seatPointer(type, x.toInt()); return }
-        val t = all.firstOrNull { it.index == target } ?: return
+        val t = all.firstOrNull { it.index == target && it.shown } ?: return
         val px = x * t.w
         val py = y * t.h
         when (type) {
@@ -237,7 +252,8 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             QuestVrActivity.DRAG -> t.held?.let { spot -> spot.drag?.let { it(((px - spot.at.left) / spot.at.width()).coerceIn(0f, 1f)); t.stale = true } }
             QuestVrActivity.UP -> {
                 t.held = null
-                if (windTo >= 0) { QuestVr.film?.invoke()?.let { QuestVr.seekTo?.invoke((windTo * it.long).toLong().coerceAtMost(it.long - 5_000)) }; windTo = -1f; t.stale = true }
+                // Only in the film it was pulled in: another one may have started meanwhile
+                if (windTo >= 0) { QuestVr.film?.invoke()?.let { if (it.long == windLong) QuestVr.seekTo?.invoke((windTo * it.long).toLong().coerceAtMost(it.long - 5_000)) }; windTo = -1f; t.stale = true }
             }
         }
     }
@@ -276,7 +292,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
 
     val controls = QuestControls(activity, room, object : QuestControls.Host {
         override val typing get() = this@QuestTablets.typing
-        override val trying get() = open && !this@QuestTablets.typing && page == Page.CONTROLS
+        override val trying get() = main.shown && page == Page.CONTROLS
         override val overMenu get() = menu.shown && menu.hover >= 0
         override fun touched() = this@QuestTablets.touched()
         override fun wakeOnly() = this@QuestTablets.wakeOnly()
@@ -289,6 +305,12 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
         override fun note(text: String) { say(text, "", 1_500) }
         override fun lit() { main.stale = true }
+        override fun cancel(): Boolean { if (ask == null) return false; ask = null; main.stale = true; return true }
+        override fun seatLocked(): Boolean {
+            if (room.seatLock == 0 || !QuestVr.watching || !playing) return false
+            if (!lockTold) { lockTold = true; say(s(R.string.quest_seat_locked), s(R.string.quest_seat_locked_more), 5_000) }
+            return true
+        }
     })
 
     /** A few words below the screen, for a moment: the volume, or where the film is after a skip. */
@@ -302,7 +324,21 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     /** The headset lost its place, as in a dark room, or found it again somewhere else ([moved]). */
     fun placeNote(moved: Boolean) = if (moved) say(s(R.string.quest_moved), s(R.string.quest_moved_more), 7_000) else say(s(R.string.quest_dark), s(R.string.quest_dark_more), 7_000)
 
+    private var noteKind = 0
+    private var lockTold = false
+
+    /** "Row H, seat 14" as "H14". */
+    private fun brief(seat: String) = Regex("Row (\\w+), seat (\\d+)").matchEntire(seat)?.destructured?.let { (row, n) -> row + n } ?: seat
+
     private fun paintNote(c: Canvas) {
+        val back = room.undo
+        if (noteKind > 1 && back != null) {
+            val over = note.spot(RectF(0f, 0f, 560f, 110f)) { room.undoSeat() }
+            if (over) fill(c, RectF(0f, 0f, 560f, 110f), 40f, LIFTED)
+            text(c, s(R.string.quest_undo_what, brief(room.place.seats[back].name), brief(room.place.seats[room.seat].name)), 280f, 36f, 27f, WHITE, true, Paint.Align.CENTER, 530f)
+            text(c, s(R.string.quest_undo), 280f, 78f, 28f, AMBER, true, Paint.Align.CENTER, 530f)
+            return
+        }
         if (notedMore.isEmpty()) return text(c, noted, 280f, 55f, 40f, WHITE, true, Paint.Align.CENTER, 520f)
         text(c, noted, 280f, 36f, 29f, WHITE, true, Paint.Align.CENTER, 530f)
         text(c, notedMore, 280f, 76f, 24f, GREY, false, Paint.Align.CENTER, 530f)
@@ -417,8 +453,54 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
 
     // ---- the controls ----
 
+    /** The small tablet of a film: what is needed most, clear of the picture. "More" brings the whole one. */
+    private var whole = false
+    private var shownSecond = -1L
+    private val small get() = room.filmPanel == 0 && !whole && ask == null && QuestVr.watching && (QuestVr.film?.invoke() != null || QuestVr.channel != null)
+
+    private fun paintBar(c: Canvas) {
+        val t = bar
+        val film = QuestVr.film?.invoke()
+        val channel = QuestVr.channel
+        text(c, s(R.string.quest_two, room.place.name, brief(room.place.seats[room.seat].name)), 32f, 42f, 24f, GREY, width = 760f)
+        text(c, clock, 1168f, 42f, 24f, WHITE, true, Paint.Align.RIGHT)
+        if (film != null) wind(c, film, t, 108f)
+        else { fill(c, RectF(32f, 88f, 132f, 128f), 20f, RED); text(c, s(R.string.quest_live), 82f, 108f, 23f, WHITE, true, Paint.Align.CENTER) }
+        val list = buildList<Pair<String, () -> Unit>> {
+            if (film != null) add(s(R.string.quest_less_10) to { activity.key(KeyEvent.KEYCODE_MEDIA_REWIND) }) else if (channel != null) add(s(R.string.quest_channel_down) to { channel(-1) })
+            add(s(if (playing) R.string.quest_pause else R.string.quest_play) to { activity.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) })
+            if (film != null) add(s(R.string.quest_more_10) to { activity.key(KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) }) else if (channel != null) add(s(R.string.quest_channel_up) to { channel(1) })
+            QuestVr.captions?.takeIf { film != null }?.let { show -> add(s(R.string.quest_captions) to { open = false; show() }) }
+            add(s(R.string.quest_seats) to { page = Page.SEAT; whole = true; main.stale = true })
+            add(s(R.string.quest_more) to { whole = true; main.stale = true })
+        }
+        list.forEachIndexed { i, (label, press) ->
+            t.button(c, cell(i, 0, list.size, 164f, 108f), label, hot = i == 1) { press() }
+        }
+    }
+
+    /** A question that takes the whole tablet until it is answered. The last of [choices] changes nothing. */
+    private class Ask(val title: String, val lines: List<String>, val choices: List<Pair<String, () -> Unit>>)
+    private var ask: Ask? = null
+
+    private fun paintAsk(c: Canvas, q: Ask) {
+        text(c, q.title, 600f, 200f, 40f, WHITE, true, Paint.Align.CENTER, 1100f)
+        q.lines.forEachIndexed { i, line -> text(c, line, 600f, 272f + i * 42, 27f, GREY, false, Paint.Align.CENTER, 1100f) }
+        val top = 320f + q.lines.size * 42
+        q.choices.forEachIndexed { i, (label, press) ->
+            main.button(c, RectF(330f, top + i * 100, 870f, top + i * 100 + 84), label, hot = i < q.choices.size - 1 && q.choices.size == 2) { ask = null; press(); main.stale = true }
+        }
+    }
+
+    private fun pin(place: QuestRoom.Place) {
+        if (room.setups.pin(place.key)) return
+        val cancel: Pair<String, () -> Unit> = s(R.string.quest_cancel) to {}
+        ask = Ask(s(R.string.quest_pin_full, place.name), listOf(s(R.string.quest_pin_full_more)), room.setups.pins.mapNotNull { k -> room.places.firstOrNull { it.key == k } }.map { old -> old.name to { room.setups.pin(place.key, old.key); Unit } } + cancel)
+    }
+
     private fun paintMain(c: Canvas) {
         val t = main
+        ask?.let { paintAsk(c, it); return }
         var x = 28f
         Page.entries.filter { it.tab }.forEach { p ->
             val label = s(p.title)
@@ -445,6 +527,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             Page.COMFORT -> comfort(c)
             Page.PARTY -> party(c)
             Page.CONTROLS -> controlsPage(c)
+            Page.MOVIE -> moviePage(c)
             Page.CHECK -> checkPage(c)
         }
         // Always there: what a remote is for
@@ -460,21 +543,22 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         t.button(c, at(720f, 134f), s(R.string.quest_skip_forward)) { activity.key(KeyEvent.KEYCODE_MEDIA_FAST_FORWARD) }
         t.button(c, at(864f, 134f), s(R.string.quest_volume_up)) { volume(1) }
         t.button(c, at(1022f, 150f), s(R.string.quest_hide)) { open = false }
-        if (film != null) wind(c, film)
+        if (film != null) wind(c, film, t, 874f)
     }
 
     /** Where in the film the viewer is dragging to; the film goes there when the trigger is let go. */
     private var windTo = -1f
 
-    private fun wind(c: Canvas, film: QuestVr.Film) {
+    private var windLong = 0L
+
+    private fun wind(c: Canvas, film: QuestVr.Film, t: Tablet, y: Float) {
         val at = if (windTo >= 0) (windTo * film.long).toLong() else film.at
         val end = android.text.format.DateFormat.getTimeFormat(activity).format(java.util.Date(System.currentTimeMillis() + film.long - at))
         fun time(ms: Long) = android.text.format.DateUtils.formatElapsedTime(ms / 1000)
-        val y = 874f
         text(c, time(at), 28f, y, 24f, if (windTo >= 0) AMBER else WHITE, true)
         text(c, s(R.string.quest_film_ends, time(film.long - at), end), 1172f, y, 22f, GREY, false, Paint.Align.RIGHT)
         val r = RectF(150f, y - 22, 800f, y + 22)
-        val over = main.spot(r, drag = { windTo = it })
+        val over = t.spot(r, drag = { if (windTo < 0) windLong = film.long; windTo = it })
         val x = r.left + r.width() * (at / film.long.toFloat()).coerceIn(0f, 1f)
         fill(c, RectF(r.left, y - 6, r.right, y + 6), 6f, TRACK)
         fill(c, RectF(r.left, y - 6, x.coerceAtLeast(r.left + 12), y + 6), 6f, AMBER)
@@ -493,8 +577,11 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         val cw = 216f
         val ch = 152f
         val clip = RectF()
-        list.forEachIndexed { i, p ->
-            val r = RectF(28f + (i % 5) * (cw + 16), 108f + (i / 5) * (ch + 10), 0f, 0f).apply { this.right = left + cw; bottom = top + ch }
+        val pins = room.setups.pins
+        val order = pins.mapNotNull { k -> list.indexOfFirst { it.key == k }.takeIf { it >= 0 } }.let { first -> first + (list.indices - first.toSet()) }
+        order.forEachIndexed { spot, i ->
+            val p = list[i]
+            val r = RectF(28f + (spot % 5) * (cw + 16), 108f + (spot / 5) * (ch + 10), 0f, 0f).apply { this.right = left + cw; bottom = top + ch }
             val over = main.spot(r) { room.go(i) }
             fill(c, r, 22f, if (over) LIFTED else CARD)
             clip.set(r.left + 8, r.top + 8, r.right - 8, r.top + 114)
@@ -506,7 +593,15 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
                 c.drawBitmap(b, Rect(side, 0, b.width - side, b.height), clip, paint.apply { color = WHITE })
                 c.restore()
             } else fill(c, clip, 16f, PANEL)
-            text(c, p.name, r.left + 14, r.top + 133, 23f, WHITE, true, width = cw - 24)
+            val pinned = p.key in pins
+            val star = RectF(r.right - 58, r.top + 6, r.right - 6, r.top + 58)
+            val onStar = main.spot(star) { pin(p) }
+            if (pinned || over || onStar) {
+                paint.style = Paint.Style.FILL; paint.color = if (onStar) LIFTED else PANEL
+                c.drawCircle(star.centerX(), star.centerY(), 22f, paint)
+                icon(c, Icons.Default.Star, star.centerX(), star.centerY(), 32f, if (pinned) AMBER else GREY)
+            }
+            text(c, if (onStar) s(if (pinned) R.string.quest_unpin else R.string.quest_pin) else p.name, r.left + 14, r.top + 133, 23f, if (onStar) AMBER else WHITE, true, width = cw - 24)
             if (i == room.index) {
                 paint.style = Paint.Style.STROKE; paint.strokeWidth = 5f; paint.color = AMBER
                 c.drawRoundRect(RectF(r).apply { inset(2.5f, 2.5f) }, 20f, 20f, paint)
@@ -523,7 +618,9 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         fun pz(s: QuestRoom.Seat) = 246f + (if (z1 > z0) (s.z - z0) / (z1 - z0) else 0.5f) * 350f
         val firstSpot = main.spots.size
         val over = q.getOrNull(main.hover - firstSpot)
-        text(c, p.name, 40f, 134f, 32f, WHITE, true)
+        text(c, p.name, 40f, 124f, 32f, WHITE, true)
+        val saved = room.setups.saved(p.key)
+        text(c, if (saved == null) s(R.string.quest_setup_none) else s(R.string.quest_setup_saved, brief(saved.seat), setupWords(saved)), 40f, 162f, 22f, GREY, width = 640f)
         val told = if (over != null) main.hover - firstSpot else room.seat
         text(c, over?.name ?: s(R.string.quest_seat_now, q[room.seat].name), 1160f, 124f, 28f, if (over != null) AMBER else WHITE, false, Paint.Align.RIGHT)
         text(c, describe(told), 1160f, 160f, 23f, GREY, false, Paint.Align.RIGHT)
@@ -544,8 +641,38 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             if (big) { add(R.string.quest_front_row to room.row(false)); add(R.string.quest_back_row to room.row(true)) }
         }
         if (big) text(c, s(R.string.quest_seat_legend), 600f, 640f, 23f, GREY, false, Paint.Align.CENTER, 1130f)
-        val from = 600f - (b.size * 230f - 14) / 2
-        b.forEachIndexed { i, (label, to) -> main.button(c, RectF(from + i * 230, 672f, from + i * 230 + 216, 748f), s(label)) { room.sit(to) } }
+        val same = saved == room.setup()
+        val from = 600f - ((b.size + if (saved == null) 1 else 2) * 230f - 14) / 2
+        fun low(i: Int) = RectF(from + i * 230, 672f, from + i * 230 + 216, 748f)
+        b.forEachIndexed { i, (label, to) -> main.button(c, low(i), s(label), size = 25f) { room.sit(to) } }
+        main.button(c, low(b.size), s(if (same) R.string.quest_setup_kept else R.string.quest_setup_save), size = 25f) { room.saveSetup() }
+        if (saved != null) main.button(c, low(b.size + 1), s(R.string.quest_setup_reset), size = 25f) {
+            val to = room.setups.usual ?: QuestRoom.NORMAL
+            ask = Ask(s(R.string.quest_setup_reset_title, p.name), listOf(s(R.string.quest_setup_reset_now, brief(q[room.seat].name), setupWords(room.setup())), s(R.string.quest_setup_reset_then, brief(q[p.best].name), setupWords(to)), s(R.string.quest_setup_reset_rest)),
+                listOf(s(R.string.quest_setup_reset) to { room.resetSetup() }, s(R.string.quest_cancel) to {}))
+        }
+    }
+
+    /** What a setup holds beside the seat, in a few words. */
+    private fun setupWords(x: QuestSetups.Setup) = s(
+        R.string.quest_setup_words, pick(R.string.quest_crowd_none, R.string.quest_crowd_few, R.string.quest_crowd_many, at = x.crowd), x.glow * 10,
+        pick(R.string.quest_setup_lights_on, R.string.quest_setup_lights_auto, at = x.lights), pick(R.string.quest_small, R.string.quest_medium, R.string.quest_large, at = x.size),
+    )
+
+    /** What matters while a film is on. */
+    private fun moviePage(c: Canvas) {
+        val t = main
+        fun at(i: Int) = cell(i % 3, i / 3, 3, 176f, 122f)
+        text(c, s(R.string.quest_movie), 40f, 134f, 32f, WHITE, true)
+        t.button(c, at(0), pick(R.string.quest_film_panel_small, R.string.quest_film_panel_whole, at = room.filmPanel), note = s(R.string.quest_film_panel)) { room.filmPanel = 1 - room.filmPanel }
+        t.button(c, at(1), pick(R.string.quest_stay_hide, R.string.quest_stay_stay, at = room.stay), note = s(R.string.quest_stay)) { room.stay = 1 - room.stay }
+        t.button(c, at(2), pick(R.string.quest_off, R.string.quest_on, at = room.seatLock), note = s(R.string.quest_seat_lock)) { room.seatLock = 1 - room.seatLock }
+        t.button(c, at(3), if (room.replay == 0) s(R.string.quest_off) else s(R.string.quest_seconds, room.replay), note = s(R.string.quest_replay)) { room.replay = REPLAYS[(REPLAYS.indexOf(room.replay) + 1) % REPLAYS.size] }
+        t.button(c, at(4), pick(R.string.quest_off, R.string.quest_on, at = room.ticks), note = s(R.string.quest_ticks)) { room.ticks = 1 - room.ticks }
+        t.button(c, at(5), s(R.string.quest_tablets_home), note = s(R.string.quest_tablets_home_note)) { QuestNative.tabletsHome() }
+        text(c, s(R.string.quest_movie_more_1), 600f, 490f, 24f, GREY, false, Paint.Align.CENTER, 1120f)
+        text(c, s(R.string.quest_movie_more_2), 600f, 526f, 24f, GREY, false, Paint.Align.CENTER, 1120f)
+        t.button(c, RectF(330f, 634f, 870f, 744f), s(R.string.quest_tab_comfort), note = s(R.string.quest_check_back)) { page = Page.COMFORT }
     }
 
     private fun cell(col: Int, row: Int, cols: Int = 3, top: Float = 120f, h: Float = 112f): RectF {
@@ -673,7 +800,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         }
         t.button(c, cell(1, 0, 2, 384f, 122f), s(R.string.quest_surprise), note = s(R.string.quest_surprise_note)) { room.surprise() }
         t.slider(c, RectF(44f, 526f, 1156f, 616f), s(R.string.quest_eyes), if (room.eyes == 0) s(R.string.quest_timing_normal) else s(R.string.quest_lift_cm, room.eyes * 2), (room.eyes + 15) / 30f) { room.eyes = (it * 30 + 0.5f).toInt() - 15 }
-        t.button(c, cell(0, 0, 3, 634f, 110f), pick(R.string.quest_off, R.string.quest_on, at = room.ticks), note = s(R.string.quest_ticks)) { room.ticks = 1 - room.ticks }
+        t.button(c, cell(0, 0, 3, 634f, 110f), s(R.string.quest_movie), note = s(R.string.quest_movie_note)) { page = Page.MOVIE }
         t.button(c, cell(1, 0, 3, 634f, 110f), s(R.string.quest_tab_controls), note = s(R.string.quest_controls_note)) { page = Page.CONTROLS }
         t.button(c, cell(2, 0, 3, 634f, 110f), s(R.string.quest_check), note = s(R.string.quest_check_note)) { page = Page.CHECK }
         if (counting > 0) { fill(c, RectF(300f, 250f, 900f, 420f), 30f, AMBER); text(c, s(R.string.quest_lie_count, counting), 600f, 335f, 38f, INK, true, Paint.Align.CENTER, 560f) }
@@ -681,41 +808,93 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
 
     /** What the headset last told about keeping up. */
     var check: QuestCheck? = null
-        set(value) { field = value; if (page == Page.CHECK) main.stale = true }
+        set(value) {
+            field = value
+            if (value != null && runs.left != null) {
+                val date = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).format(java.util.Date())
+                when (runs.add(value, where(), playing, com.nuvio.tv.BuildConfig.VERSION_NAME, date)) {
+                    QuestRuns.Step.DONE -> { showing = 0; say(s(R.string.quest_run_done), s(R.string.quest_run_done_more), 6_000) }
+                    QuestRuns.Step.MOVED -> say(s(R.string.quest_run_moved), s(R.string.quest_run_moved_more), 6_000)
+                    QuestRuns.Step.NOTHING -> Unit
+                }
+            }
+            if (page == Page.CHECK) main.stale = true
+        }
 
-    /** How well this headset keeps up, here and now, in words that fit in one picture of the tablet. */
-    private fun checkPage(c: Canvas) {
-        val q = check
-        if (q == null) { text(c, s(R.string.quest_check_wait), 600f, 400f, 30f, GREY, false, Paint.Align.CENTER, 1100f); return }
-        val verdict = when (q.verdict) {
+    private val runs = QuestRuns(activity.getSharedPreferences("quest_vr", Context.MODE_PRIVATE))
+    /** Which saved check the page shows; -1: how it is going now. */
+    private var showing = -1
+
+    private fun where() = QuestRuns.Where(room.place.name, brief(room.place.seats[room.seat].name), room.crowd, room.steady)
+    private fun crowdWord(n: Int) = pick(R.string.quest_crowd_none, R.string.quest_crowd_few, R.string.quest_crowd_many, at = n)
+    private fun size(w: Int, h: Int) = if (w == 0) s(R.string.quest_unavailable) else s(R.string.quest_check_size, w, h)
+
+    private fun verdict(c: Canvas, v: QuestCheck.Verdict, here: String) {
+        val word = when (v) {
             QuestCheck.Verdict.COUNTING -> R.string.quest_check_counting
             QuestCheck.Verdict.SMOOTH -> R.string.quest_check_smooth
             QuestCheck.Verdict.UNEVEN -> R.string.quest_check_uneven
             QuestCheck.Verdict.HEAVY -> R.string.quest_check_heavy
         }
-        text(c, s(verdict), 44f, 138f, 38f, if (q.verdict == QuestCheck.Verdict.HEAVY) RED else AMBER, true, width = 1112f)
-        val crowd = s(intArrayOf(R.string.quest_crowd_none, R.string.quest_crowd_few, R.string.quest_crowd_many)[room.crowd.coerceIn(0, 2)])
-        text(c, s(R.string.quest_check_here, room.place.name, room.place.seats.getOrNull(room.seat)?.name.orEmpty(), crowd), 44f, 182f, 24f, GREY, width = 1112f)
-        val rows = listOfNotNull(
-            R.string.quest_check_late to s(R.string.quest_check_late_value, q.late, q.frames, q.lateShare),
-            R.string.quest_check_sharp to s(R.string.quest_check_sharp_value, q.sharp, q.width, q.height),
-            R.string.quest_check_detail to pick(R.string.quest_check_low, R.string.quest_check_normal, R.string.quest_check_high, at = q.detail),
-            q.drawing?.let { R.string.quest_check_drawing to s(R.string.quest_check_ms, it) },
-            q.thinking?.let { R.string.quest_check_thinking to s(R.string.quest_check_ms, it) },
-            R.string.quest_check_place to s(R.string.quest_check_place_value, q.placeLost, q.placeSeconds, q.guessedSeconds),
-            R.string.quest_check_turn to s(R.string.quest_check_turn_value, q.turnLost, q.turnSeconds),
-            R.string.quest_check_failed to if (q.failed == 0) "0" else s(R.string.quest_check_failed_value, q.failed, q.problem),
-            R.string.quest_check_headset to q.headset,
-        )
-        rows.forEachIndexed { i, (name, value) ->
-            val y = 230f + i * 40
-            text(c, s(name), 44f, y, 25f, GREY, width = 400f)
-            text(c, value, 460f, y, 25f, WHITE, true, width = 700f)
-        }
-        if (room.stopped.isNotEmpty()) text(c, s(R.string.quest_check_stopped, room.stopped), 44f, 592f, 22f, RED, width = 1112f)
+        text(c, s(word), 44f, 128f, 36f, if (v == QuestCheck.Verdict.HEAVY) RED else AMBER, true, width = 1112f)
+        text(c, here, 44f, 170f, 24f, WHITE, width = 1112f)
+    }
+
+    private fun rows(c: Canvas, rows: List<Pair<Int, String>>) = rows.forEachIndexed { i, (name, value) ->
+        val y = 212f + i * 38
+        text(c, s(name), 44f, y, 24f, GREY, width = 400f)
+        text(c, value, 450f, y, 24f, WHITE, true, width = 710f)
+    }
+
+    private fun times(drawing: Float?, thinking: Float?) = if (drawing == null) s(R.string.quest_unavailable) else s(R.string.quest_check_times, drawing, thinking ?: 0f)
+    private fun faults(n: Int, problem: String) = if (n == 0) "0" else s(R.string.quest_check_failed_value, n, problem)
+
+    /** How well this headset keeps up, in words that fit in one picture of the tablet: now, or in a finished check. */
+    private fun checkPage(c: Canvas) {
         val t = main
-        if (q.first) t.button(c, cell(0, 0, 2, 634f, 110f), pick(R.string.quest_off, R.string.quest_on, at = room.steady), note = s(R.string.quest_steady)) { room.steady = 1 - room.steady }
-        t.button(c, cell(1, 0, 2, 634f, 110f), s(R.string.quest_tab_comfort), note = s(R.string.quest_check_back)) { page = Page.COMFORT }
+        val q = check
+        val run = runs.done.getOrNull(showing)
+        if (run != null) {
+            verdict(c, QuestCheck.verdict(run.int("frames"), run.lateShare), s(R.string.quest_run_here, run.text("place"), run.text("seat"), crowdWord(run.int("crowd")), run.text("date")))
+            rows(c, listOf(
+                R.string.quest_run_length to s(R.string.quest_run_length_value, run.int("seconds"), run.int("frames")),
+                R.string.quest_check_late to s(R.string.quest_check_late_value, run.int("late"), run.int("frames"), run.lateShare),
+                R.string.quest_check_sharp to s(R.string.quest_run_sharp, run.int("from"), run.int("to"), run.int("lowest"), run.int("changes")),
+                R.string.quest_steady_short to s(if (run.int("steady") == 1) R.string.quest_on else R.string.quest_off),
+                R.string.quest_check_size_name to size(run.int("width"), run.int("height")),
+                R.string.quest_check_both to times(run.time("drawing"), run.time("thinking")),
+                R.string.quest_check_place to s(R.string.quest_check_turn_value, run.int("placeLost"), run.int("placeSeconds")),
+                R.string.quest_check_turn to s(R.string.quest_check_turn_value, run.int("turnLost"), run.int("turnSeconds")),
+                R.string.quest_check_failed to faults(run.int("failed"), run.text("problem")),
+                R.string.quest_check_headset to s(R.string.quest_two, run.text("headset"), run.text("build")),
+            ))
+        } else if (q == null) text(c, s(R.string.quest_check_wait), 600f, 400f, 30f, GREY, false, Paint.Align.CENTER, 1100f)
+        else {
+            verdict(c, q.verdict, s(R.string.quest_check_here, room.place.name, brief(room.place.seats[room.seat].name), crowdWord(room.crowd)))
+            rows(c, listOf(
+                R.string.quest_check_late to s(R.string.quest_check_late_value, q.late, q.frames, q.lateShare),
+                R.string.quest_check_sharp to s(R.string.quest_percent, q.sharp),
+                R.string.quest_check_size_name to size(q.width, q.height),
+                R.string.quest_check_detail to pick(R.string.quest_check_low, R.string.quest_check_normal, R.string.quest_check_high, at = q.detail),
+                R.string.quest_check_both to times(q.drawing, q.thinking),
+                R.string.quest_check_place to s(R.string.quest_check_place_value, q.placeLost, q.placeSeconds, q.guessedSeconds),
+                R.string.quest_check_turn to s(R.string.quest_check_turn_value, q.turnLost, q.turnSeconds),
+                R.string.quest_check_failed to faults(q.failed, q.problem),
+                R.string.quest_check_headset to s(R.string.quest_two, q.headset, com.nuvio.tv.BuildConfig.VERSION_NAME),
+            ))
+            if (room.stopped.isNotEmpty()) text(c, s(R.string.quest_check_stopped, room.stopped), 44f, 596f, 21f, RED, width = 1112f)
+        }
+        fun low(i: Int) = cell(i, 0, 4, 634f, 110f)
+        if (run != null) t.button(c, low(0), s(R.string.quest_run_clear), size = 25f, note = s(R.string.quest_run_clear_note)) { runs.clear(); showing = -1 }
+        else t.button(c, low(0), if (q?.first == false) s(R.string.quest_steady_only) else pick(R.string.quest_off, R.string.quest_on, at = room.steady), size = 25f, note = s(R.string.quest_steady)) { if (q?.first != false) room.steady = 1 - room.steady }
+        val left = runs.left
+        t.button(c, low(1), if (left == null) s(R.string.quest_run_start) else s(R.string.quest_run_left, left), hot = left != null, size = 25f, note = s(if (left == null) R.string.quest_run_start_note else if (playing) R.string.quest_run_stop else R.string.quest_run_waits)) {
+            if (left != null) runs.cancel() else if (q != null) { runs.start(where(), q); showing = -1 }
+        }
+        t.button(c, low(2), if (runs.done.isEmpty()) s(R.string.quest_run_none) else if (run == null) s(R.string.quest_run_show) else s(R.string.quest_run_which, showing + 1, runs.done.size), size = 25f, note = s(R.string.quest_run_saved)) {
+            showing = if (showing + 1 < runs.done.size) showing + 1 else -1
+        }
+        t.button(c, low(3), s(R.string.quest_tab_comfort), size = 25f, note = s(R.string.quest_check_back)) { page = Page.COMFORT }
     }
 
     /** Both controllers, with what every button does; whatever is pressed lights up. */
@@ -746,7 +925,9 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         text(c, s(R.string.quest_controls_try_2), 600f, 548f, 21f, GREY, false, Paint.Align.CENTER, 270f)
         text(c, s(R.string.quest_controls_both), 820f, 620f, 21f, GREY, width = 350f)
         text(c, s(R.string.quest_controls_both_2), 820f, 648f, 21f, GREY, width = 350f)
-        text(c, s(R.string.quest_controls_hand), 600f, 716f, 22f, GREY, false, Paint.Align.CENTER, 1120f)
+        val last = controls.lastPressed()
+        if (last == null) text(c, s(R.string.quest_controls_hand), 600f, 716f, 22f, GREY, false, Paint.Align.CENTER, 1120f)
+        else text(c, s(R.string.quest_controls_last, s(last.name), last.does), 600f, 716f, 32f, AMBER, true, Paint.Align.CENTER, 1140f)
     }
 
     private var counting = 0
@@ -873,6 +1054,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         const val KEYS = 2
         const val HINT = 3
         const val NOTE = 4
+        val REPLAYS = listOf(0, 5, 8, 15)
         const val PANEL = 0xF217141D.toInt()
         const val CARD = 0xFF26222E.toInt()
         const val KEY = 0xFF2B2733.toInt()

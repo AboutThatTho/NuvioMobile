@@ -32,12 +32,17 @@ class QuestCheck(text: String) {
     val problem = parts.getOrNull(17).orEmpty()
 
     val lateShare get() = if (frames == 0) 0f else late * 100f / frames
-    val verdict get() = when {
-        frames < 300 -> Verdict.COUNTING
-        lateShare < 0.5f -> Verdict.SMOOTH
-        lateShare < 5f -> Verdict.UNEVEN
-        else -> Verdict.HEAVY
-    }
+    val verdict get() = verdict(frames, lateShare)
 
     enum class Verdict { COUNTING, SMOOTH, UNEVEN, HEAVY }
+
+    companion object {
+        /** In a word; [late] in percent. */
+        fun verdict(frames: Int, late: Float) = when {
+            frames < 300 -> Verdict.COUNTING
+            late < 0.5f -> Verdict.SMOOTH
+            late < 5f -> Verdict.UNEVEN
+            else -> Verdict.HEAVY
+        }
+    }
 }

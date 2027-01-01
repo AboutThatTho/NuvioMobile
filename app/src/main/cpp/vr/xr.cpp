@@ -201,6 +201,8 @@ void Vr::wire(){
   ctl.buzz=[this](int h,float a,int ms){if(ticks)go(h,a,ms);};
 }
 void Vr::hands(const Pad p[2],V3 eye,float dt){
+  // The short note stays clear of the tablet in front: above a tall one, and below the picture otherwise.
+  {bool tall=s.tab[0].show&&s.tab[0].h>.5f;s.tab[4].m=tall?trs(0,1.14f+sit.y,-1.24f+sit.z,0,0):trs(0,.96f+sit.y,-1.24f+sit.z,0,-.2f);}
   double now=nowS();ctl.step(s,p,eye,dt,now);
   for(int i=0;i<2;i++){auto&w=s.pad[i];const Pad&q=p[i];w.on=q.ok&&(s.tab[0].show||s.tab[2].show||now-ctl.h[i].lastMove<3.5);if(!q.ok)continue;w.aim=q.aim;w.hold=q.hold;w.trig=q.trig;w.grip=q.grip;w.sx=q.sx;w.sy=q.sy;w.raw=ctl.h[i].raw;}
 }
@@ -401,4 +403,6 @@ JN(void,posture)(JNIEnv*,jclass,jfloat up,jfloat back){if(V)V->post([=]{V->postu
 JN(void,look)(JNIEnv*,jclass,jfloat contrast,jfloat colour,jint curve,jfloat lift){if(V)V->post([=]{V->contrast=contrast;V->colour=colour;V->s.curveMode=curve;V->s.lift=lift;});}
 JN(void,hoverSeat)(JNIEnv*,jclass,jint i){if(V)V->post([=]{V->s.hoverSeat=i;});}
 JN(void,pointing)(JNIEnv*,jclass,jint hand,jboolean panel,jboolean ticks){if(V)V->post([=]{if(hand>=0)V->ctl.active=hand&1;V->ctl.panel=panel;V->ticks=ticks;});}
+JN(void,noteButton)(JNIEnv*,jclass,jboolean on){if(V)V->post([=]{V->ctl.noteOn=on;});}
+JN(void,tabletsHome)(JNIEnv*,jclass){if(V)V->post([=]{for(bool&m:V->ctl.moved)m=false;V->ctl.alone=false;V->placeTablets();});}
 JN(void,names)(JNIEnv*,jclass,jint m){if(V)V->post([=]{V->s.names=m;});}

@@ -52,6 +52,9 @@ object QuestVr {
     /** A list or a menu of the player is open over the film: the thumbstick scrolls it and A picks from it. */
     var panelOpen: (() -> Boolean)? = null
 
+    /** Opens the film's subtitles; null when no film is open. */
+    var captions: (() -> Unit)? = null
+
     /** The next or the previous channel; null when no channel is on. */
     var channel: ((Int) -> Unit)? = null
 

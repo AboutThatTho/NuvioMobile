@@ -23,11 +23,21 @@ class QuestControls(private val activity: QuestVrActivity, private val room: Que
         fun changeVolume(by: Int): Int
         fun note(text: String)
         fun lit()
+        /** The thumbstick may not change the seat now; says so, once. */
+        fun seatLocked(): Boolean
+        /** Closes the question on the tablet, if there is one. */
+        fun cancel(): Boolean
     }
 
     /** The parts of each controller that are pressed right now. */
     private val down = Array(2) { BooleanArray(PARTS) }
     fun pressed(hand: Int, part: Int) = down[hand][part]
+
+    private var last = 0 to -1
+    private var lastAt = -9_000L
+
+    /** What was pressed last, for a few seconds: its name and what it does, to say it in large letters. */
+    fun lastPressed(): Line? = if (now() - lastAt > 4_000) null else lines(last.first).firstOrNull { it.part == last.second }
 
     private fun s(id: Int, vararg a: Any): String = activity.getString(id, *a)
     private fun now() = android.os.SystemClock.uptimeMillis()
@@ -35,6 +45,7 @@ class QuestControls(private val activity: QuestVrActivity, private val room: Que
     fun button(hand: Int, button: Int, on: Boolean) {
         if (button >= RAW) { // Only for the picture of the controllers
             down[hand and 1][(button - RAW).coerceIn(0, PARTS - 1)] = on
+            if (on) { last = hand and 1 to button - RAW; lastAt = now() }
             if (host.trying) host.lit()
             return
         }
@@ -45,7 +56,7 @@ class QuestControls(private val activity: QuestVrActivity, private val room: Que
         if (host.trying && button != MENU) return
         when (button) {
             A -> if (QuestVr.watching) activity.key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
-            B -> if (host.typing) host.closeKeys() else activity.key(KeyEvent.KEYCODE_BACK)
+            B -> if (host.typing) host.closeKeys() else if (!host.cancel()) activity.key(KeyEvent.KEYCODE_BACK)
             HOME -> if (!QuestVr.watching && QuestVr.dialogs.isEmpty()) QuestVr.goHome()
             RECENTER -> { room.recenter(room.lying); host.note(s(R.string.quest_note_centered)) }
             TAP, MENU -> if (host.typing) host.closeKeys() else host.toggle()
@@ -75,8 +86,8 @@ class QuestControls(private val activity: QuestVrActivity, private val room: Que
             return
         }
         if (hand != room.hand) { // The hand that doesn't point: change seat
-            flick(2, x)?.let { room.step(it, 0) }
-            flick(3, y)?.let { room.step(0, -it) }
+            flick(2, x)?.let { if (!host.seatLocked()) room.step(it, 0) }
+            flick(3, y)?.let { if (!host.seatLocked()) room.step(0, -it) }
             return
         }
         val list = QuestVr.panelOpen?.invoke() == true

@@ -26,7 +26,7 @@ V nuvio://movie/tt0099785; sleep 14
 tap 10 0.11 0.62; shot 20-film 25
 look -1.25 -0.1; shot 21-friend-film 4
 look 0 0; do_ press 1 0; shot 22-paused 4
-do_ press 1 3; sleep 3; look 0 -0.45; tap 0 0.08 0.06; shot 23-tablets 3
+do_ press 1 3; sleep 3; look 0 -0.35; shot 23a-small 2; tap 0 0.902 0.733; sleep 1; look 0 -0.45; tap 0 0.08 0.06; shot 23-tablets 3
 tap 0 0.396 0.971; sleep 6; shot 24-wound 2
 tap 0 0.693 0.384; sleep 9; look 0 0; shot 24b-kid-film 4
 tap 0 0.5 0.744; sleep 9; look 0 0; shot 25-void 5
@@ -42,3 +42,11 @@ pads "1 0,2,-9 0 0 0 0 4"; pads "1 0,2,-9 0 0 0 0 0"; look 0 -0.2; shot 35-cente
 nopads
 look -0.55 -0.15; tap 0 0.39 0.06; shot 36-comfort 2; tap 0 0.83 0.765; sleep 20; shot 37-headset-test 2; tap 0 0.25 0.765; sleep 2; shot 38-steady-on 2
 look 0 -0.1; do_ press 1 3; sleep 1; do_ place 0; shot 39-dark 1; sleep 3; do_ place 1; shot 40-moved 1
+# Pins, a saved setup, undo and the film's small tablet. Cards: column (28+col*232+c)/1200, row (108+row*162+c)/900; the star is 184 and 32 into a card
+do_ press 1 3; sleep 2; tap 0 0.902 0.733; look -0.55 -0.15
+tap 0 0.08 0.06; do_ move 0 0.177 0.156; shot 41-star 1; tap 0 0.177 0.156; tap 0 0.564 0.156; tap 0 0.757 0.336; shot 42-pinned 2
+tap 0 0.95 0.696; shot 43-fourth 2; tap 0 0.5 0.747; tap 0 0.113 0.2; sleep 9; tap 0 0.18 0.06; sleep 1; shot 44-seats 2
+do_ stick 0 1 0; sleep 1; do_ stick 0 1 0; shot 45-undo 0; tap 4 0.5 0.5; sleep 1; shot 46-undone 1
+tap 0 0.69 0.789; sleep 1; shot 47-saved 2; tap 0 0.88 0.789; sleep 1; shot 48-reset 2; tap 0 0.5 0.604
+tap 0 0.39 0.06; tap 0 0.17 0.765; shot 49-movie-options 2
+tap 0 0.5 0.765; tap 0 0.83 0.765; sleep 2; tap 0 0.37 0.765; sleep 2; shot 50-check 1

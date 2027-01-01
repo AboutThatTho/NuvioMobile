@@ -54,6 +54,10 @@ object QuestNative {
     @JvmStatic external fun guestSays(slot: Int, wave: Boolean, seconds: Float)
     @JvmStatic external fun guestBusy(slot: Int, on: Boolean)
     @JvmStatic external fun names(mode: Int)
+    /** The short note below the screen can be pressed: it offers Undo. */
+    @JvmStatic external fun noteButton(on: Boolean)
+    /** Puts tablets that were moved back in front of the viewer. */
+    @JvmStatic external fun tabletsHome()
     @JvmStatic external fun people(data: ByteArray)
     /** Strangers in the other seats: 0 nobody, 1 a few, 2 many. */
     @JvmStatic external fun crowd(amount: Int)

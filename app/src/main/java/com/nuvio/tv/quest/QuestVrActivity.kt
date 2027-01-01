@@ -20,6 +20,7 @@ import android.view.Window
 import android.view.WindowManager
 import androidx.lifecycle.lifecycleScope
 import com.nuvio.tv.MainActivity
+import kotlinx.coroutines.launch
 
 /**
  * Nuvio in a VR theater. It is the launcher's own activity; its window is shown on a display of our own, whose picture
@@ -79,6 +80,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         QuestNative.start(this, if (preview) getExternalFilesDir(null)?.path else null)
         started = true
         val rooms = QuestRoom(this).also { room = it }
+        lifecycleScope.launch { profileManager.activeProfileId.collect { rooms.setups.profile = it; rooms.onChange?.invoke() } }
         val friends = QuestParty(this, lifecycleScope, rooms, partyRepository)
         rooms.onMoved = friends::moved
         tablets = QuestTablets(this, rooms, friends)
@@ -154,8 +156,8 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         tablets?.resume()
         // Back after a break: the film goes back a few seconds, to pick up the thread. Not in a party, where it would move everyone.
         val away = android.os.SystemClock.elapsedRealtime() - leftAt
-        if (leftAt > 0 && away > 60_000 && tablets?.alone == true) android.os.Handler(mainLooper).postDelayed({
-            QuestVr.film?.invoke()?.let { if (it.at > 15_000) QuestVr.seekTo?.invoke(it.at - 8_000) }
+        if (leftAt > 0 && away > 60_000 && tablets?.alone == true && (room?.replay ?: 0) > 0) android.os.Handler(mainLooper).postDelayed({
+            QuestVr.film?.invoke()?.let { if (it.at > 15_000) QuestVr.seekTo?.invoke(it.at - (room?.replay ?: 0) * 1_000L) }
         }, 1_200)
         leftAt = 0
     }

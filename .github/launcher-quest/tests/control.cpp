@@ -55,6 +55,8 @@ int main(){
   {Try x;x.s.tab[0].show=true;x.aim(1,{0,.74f,-.98f});x.run(1);x.p[1].trig=1;x.run(.05f);x.c.lost();x.log.clear();x.run(.5f);x.want("still held when the headset's menu closes: nothing is pressed","");
     x.p[1].trig=0;x.run(.1f);x.p[1].trig=1;x.run(.05f);x.p[1].trig=0;x.run(.05f);x.want("let go and pressed again: it counts","down0 move0 up0");
     x.p[1].up=true;x.run(.05f);x.c.lost();x.run(1.5f);x.log.clear();x.run(.5f);x.want("nor does a held B go home","");}
+  {Try x;x.s.tab[4].show=true;x.s.tab[4].m=trs(0,.96f,-1.24f,0,-.2f);x.s.tab[4].w=.42f;x.s.tab[4].h=.08f;x.aim(1,{0,.96f,-1.24f});x.run(.5f);x.log.clear();x.p[1].trig=1;x.run(.05f);x.p[1].trig=0;x.run(.05f);x.check("a short note isn't in the pointer's way",x.log.find("down4")==std::string::npos);
+    x.c.noteOn=true;x.run(.1f);x.log.clear();x.p[1].trig=1;x.run(.05f);x.p[1].trig=0;x.run(.05f);x.want("unless it offers Undo","down4 move4 up4");}
   // the gentler way to keep up
   {auto win=[](Quality&q,int g){bool c=false;for(int i=0;i<Quality::WINDOW;i++)c|=q.sample(i<g);return c;};Quality q;bool ok=!win(q,7)&&win(q,8)&&q.detail()==0&&q.scale()==1;float e[]={.92f,.84f,.76f,.70f};for(float v:e)ok=ok&&win(q,40)&&q.scale()==v;ok=ok&&!win(q,144);printf("%s room detail goes first, then sharpness, no lower than 70%%\n",ok?"ok  ":"BAD ");bad+=!ok;
     int n=0;while(q.level&&n<100){win(q,0);n++;}ok=q.level==0&&n==30;printf("%s with time to spare everything comes back, a step every 12 seconds\n",ok?"ok  ":"BAD ");bad+=!ok;

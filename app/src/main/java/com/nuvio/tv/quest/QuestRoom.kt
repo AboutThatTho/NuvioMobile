@@ -96,6 +96,16 @@ class QuestRoom(private val context: Context) {
     var steady by Kept("steady", 0)
     /** Why the theater last stopped by itself, and when; empty: it never did. */
     val stopped: String get() = prefs.getString("stopped", "").orEmpty()
+    /** The tablet while a film is on: 0 a small one, 1 the whole one. */
+    var filmPanel by Kept("film_panel", 0)
+    /** 0: the tablets put themselves away during a film; 1: they stay. */
+    var stay by Kept("stay", 0)
+    /** The thumbstick doesn't change the seat while a film plays. */
+    var seatLock by Kept("seat_lock", 0)
+    /** How many seconds a film goes back after a break; 0: none. */
+    var replay by Kept("replay", 8)
+    /** Pinned places and saved setups. */
+    val setups = QuestSetups(prefs)
     var lying = false
         private set
 
@@ -126,6 +136,29 @@ class QuestRoom(private val context: Context) {
     }
 
     private fun asset(name: String): ByteArray = context.assets.open("vr/$name").use { it.readBytes() }
+
+    /** How this place is right now, as it would be saved. */
+    fun setup() = QuestSetups.Setup(place.seats[seat].name, glow, lights, crowd, sound, size, curve)
+
+    private fun take(s: QuestSetups.Setup) {
+        prefs.edit().putInt("glow", s.glow).putInt("lights", s.lights).putInt("crowd", s.crowd).putInt("sound", s.sound).putInt("size", s.size).putInt("curve", s.curve).apply()
+        push()
+    }
+
+    fun saveSetup() { setups.save(place.key, setup()); onChange?.invoke() }
+
+    /** Forgets this place's setup: the place's best seat, and everything else as it usually is. */
+    fun resetSetup() {
+        setups.save(place.key, null)
+        take(setups.usual ?: NORMAL)
+        soundChanged()
+        sit(place.best)
+        onChange?.invoke()
+    }
+
+    /** The saved seat isn't there any more: [onMissing] is told its name, and the best seat is taken instead. */
+    var onMissing: ((String) -> Unit)? = null
+
     private fun savedSeat(i: Int): Int = places.getOrNull(i)?.let { prefs.getInt("seat_${it.key}", it.best).takeIf { s -> s in it.seats.indices } ?: it.best } ?: 0
 
     /** The surfaces, the seats, the room to start in, then the small pictures for the tablet. */
@@ -156,8 +189,16 @@ class QuestRoom(private val context: Context) {
 
     fun go(i: Int) {
         if (i == index || i !in places.indices) return
+        val own = setups.saved(place.key) != null
+        if (!own) setups.usual = setup()
         index = i
-        seat = savedSeat(i)
+        before = -1
+        // A place with a setup of its own comes back that way; after it, the other places are as they were.
+        val mine = setups.saved(place.key)
+        val there = mine?.let { m -> place.seats.indexOfFirst { it.name == m.seat } }
+        seat = if (there != null && there >= 0) there else if (mine != null) place.best else savedSeat(i)
+        if (there == -1) mine?.let { onMissing?.invoke(it.seat) }
+        (mine ?: if (own) setups.usual else null)?.let { take(it) }
         prefs.edit().putString("place", place.key).apply()
         val s = seat
         work.execute { if (i == index) { send(i, s); android.os.Handler(context.mainLooper).post { if (i == index) onMoved?.invoke(true) } } }
@@ -167,8 +208,18 @@ class QuestRoom(private val context: Context) {
 
     fun surprise() = go((places.indices - index).random())
 
+    /** The seat to go back to for a few seconds after moving, or -1. Moves that follow each other count as one. */
+    private var before = -1
+    var movedAt = 0L
+        private set
+    val undo: Int? get() = before.takeIf { it in place.seats.indices && it != seat && android.os.SystemClock.uptimeMillis() - movedAt < 5_000 }
+
+    fun undoSeat() { undo?.let { sit(it); before = -1 } }
+
     fun sit(i: Int) {
         if (i == seat || i !in place.seats.indices) return
+        if (undo == null) before = seat
+        movedAt = android.os.SystemClock.uptimeMillis()
         seat = i
         prefs.edit().putInt("seat_${place.key}", i).apply()
         QuestNative.seat(i)
@@ -306,11 +357,13 @@ class QuestRoom(private val context: Context) {
         return ShortArray(n * 2) { i -> ((if (i % 2 == 0) left else right)[i / 2] * 32767 * 0.6f).toInt().coerceIn(-32768, 32767).toShort() }
     }
 
-    private companion object {
-        const val RATE = 24_000
+    companion object {
+        /** A place nobody changed anything in. */
+        val NORMAL = QuestSetups.Setup("", 10, 1, 0, 1, 1, 0)
+        private const val RATE = 24_000
 
         // Leaning back in a theater seat lowers the eyes by 5 to 15 cm and takes them back by 5 to 25.
-        val DOWN = floatArrayOf(0f, -0.07f, -0.14f)
-        val BACK = floatArrayOf(0f, 0.08f, 0.20f)
+        private val DOWN = floatArrayOf(0f, -0.07f, -0.14f)
+        private val BACK = floatArrayOf(0f, 0.08f, 0.20f)
     }
 }
