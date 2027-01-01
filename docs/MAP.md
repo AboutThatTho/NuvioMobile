@@ -641,6 +641,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/quest
 
 - `QuestBass.kt`: QuestBass, QuestBassProcessor
+- `QuestCheck.kt`: QuestCheck
 - `QuestControls.kt`: QuestControls
 - `QuestDialog.kt`: HostDialog(), QuestDialog
 - `QuestMediaKeys.kt`: QuestMediaKeys(), QuestChannelKeys()
@@ -3256,10 +3257,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
-
-## tv/quest
-
-- `QuestCheck.kt`: QuestCheck
 
 ## tv/settings/sharing
 
