@@ -31,6 +31,7 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 import kotlin.math.sin
 
 /** Someone in a seat. Times are uptime ms. */
@@ -369,8 +370,8 @@ object TheaterScene {
         val lean = if (left + right > 0.02f) ((right - left) / (left + right)).coerceIn(-1f, 1f) else 0f
         // 1 next to the screen, 0 at the bottom of the display: the light falls off towards you.
         val depth = 1f - (y / h).coerceIn(0f, 1f)
-        val rim = (l.k / 0.9f * (0.5f + 0.6f * depth)).coerceIn(0f, 1f)
-        val shade = (0.6f - 0.22f * l.k * (0.5f + 0.5f * depth) + 0.12f * (1f - depth)).coerceIn(0.3f, 0.72f)
+        val rim = ((l.k / 0.9f).coerceIn(0f, 1f).pow(0.7f) * (0.7f + 0.4f * depth)).coerceIn(0f, 1f)
+        val shade = (0.55f - 0.2f * l.k * (0.5f + 0.5f * depth) + 0.08f * (1f - depth)).coerceIn(0.25f, 0.6f)
         return SeatLight(color, rim, shade, lean)
     }
 
@@ -383,7 +384,7 @@ object TheaterScene {
         sl: SeatLight, alpha: Float, bounds: Rect, notch: Float = 0f,
         shapes: DrawScope.(Color, BlendMode) -> Unit,
     ) {
-        for ((width, strength) in listOf(16f to 0.4f, 5f to 0.95f)) {
+        for ((width, strength) in listOf(20f to 0.45f, 6f to 1f)) {
             val a = (sl.rim * strength * alpha).coerceIn(0f, 1f)
             if (a < 0.01f) continue
             drawIntoCanvas { it.saveLayer(bounds, Paint().apply { this.alpha = a; blendMode = BlendMode.Screen }) }
@@ -627,7 +628,7 @@ object TheaterScene {
         val sl = if (front) null else seatLight
         if (sl != null) {
             // The back of the shirt faces away from the screen: in shadow, with light along the tops of the shoulders.
-            shadowed(sl.shade * alpha, BODY_BOUNDS) { c, b -> drawPath(SHIRT, c, blendMode = b) }
+            shadowed(sl.shade * 0.85f * alpha, BODY_BOUNDS) { c, b -> drawPath(SHIRT, c, blendMode = b) }
             litEdge(sl, alpha, BODY_BOUNDS) { c, b -> drawPath(SHIRT, c, blendMode = b) }
         } else if (l != null) drawPath(SHIRT, lightOn(61f, 145f, l, 0.72f), alpha = alpha) // shoulders: about 55%
         ellipse(0f, 76f, 43f, 17f, Color(0xFF0E0A23), 0.35f * alpha)
@@ -637,7 +638,8 @@ object TheaterScene {
             drawHead(look, front, if (sl != null) null else l, hair, skin, shirt, style, alpha, shine = sl == null)
             if (sl != null) {
                 // The back of the head in shadow; the film's light along the top of the hair and the rims of the ears.
-                shadowed(sl.shade * alpha, HEAD_BOUNDS) { c, b -> headShapes(style, c, b) }
+                // (The back of the head already darkens towards the neck: a lighter shadow keeps the hair's colour.)
+                shadowed(sl.shade * 0.55f * alpha, HEAD_BOUNDS) { c, b -> headShapes(style, c, b) }
                 litEdge(sl, alpha, HEAD_BOUNDS) { c, b -> headShapes(style, c, b) }
             }
         }
