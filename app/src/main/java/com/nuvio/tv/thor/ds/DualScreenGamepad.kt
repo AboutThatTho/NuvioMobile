@@ -92,6 +92,7 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     val partyRepo = ThorData.deps()?.partyRepository()
     if (party != null && partyRepo != null) {
         add(MoreEntry("Theater", Icons.Rounded.Groups, "${party.members.size} watching") { CinemaView.openTheater() })
+        add(MoreEntry("Theater motion", Icons.Rounded.Groups, com.nuvio.tv.thor.theater.TheaterPrefs.motion.value.label) { com.nuvio.tv.thor.theater.TheaterPrefs.cycleMotion() })
         add(MoreEntry("Party code " + com.nuvio.tv.core.party.formatPartyCode(party.code), Icons.Rounded.Groups) { })
         if (party.isHost) {
             add(MoreEntry("Only I control playback", Icons.Rounded.Lock, if (party.hostOnly) "On" else "Off") { partyRepo.setHostOnly(!party.hostOnly) })

@@ -86,12 +86,16 @@ object TheaterPrefs {
     private val _lighting = MutableStateFlow(true)
     /** Lights up (true): the film's light at full strength. Down: the spill dimmed (x 0.45). */
     val lighting: StateFlow<Boolean> = _lighting.asStateFlow()
+    private val _motion = MutableStateFlow(IdleMotion.Subtle)
+    /** How much the audience moves on its own (Theater motion, under More). */
+    val motion: StateFlow<IdleMotion> = _motion.asStateFlow()
 
     fun init(app: Context) {
         if (context != null) return
         context = app
         val p = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         _lighting.value = p.getBoolean("lighting", true)
+        _motion.value = IdleMotion.entries.firstOrNull { it.name == p.getString("motion", null) } ?: IdleMotion.Subtle
         if (p.contains("skin")) _mine.value = TheaterLook(p.getInt("skin", 0), p.getInt("hair", 0), p.getInt("hair_color", 0), p.getInt("top", 0), p.getInt("eyes", 0))
     }
 
@@ -105,4 +109,10 @@ object TheaterPrefs {
     }
 
     fun setLighting(on: Boolean) { _lighting.value = on; edit { putBoolean("lighting", on) } }
+
+    fun cycleMotion() {
+        val next = IdleMotion.entries[(_motion.value.ordinal + 1) % IdleMotion.entries.size]
+        _motion.value = next
+        edit { putString("motion", next.name) }
+    }
 }

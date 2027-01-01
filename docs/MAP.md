@@ -919,6 +919,7 @@ shared helpers: `docs/HELPERS.md`.
 - `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
 - `LiveShim.kt`: LiveTvClock, LiveGroup, LiveGroupSection, LiveListState, LiveTvViewState, LiveTvRepository, LiveShim
 - `PartyHub.kt`: RecentParties, statusOf(), WatchPartyCard(), WatchPartyCardContent(), JoinPartyPad()
+- `ScreenLight.kt`: ScreenSample, ScreenLight, ScreenCutGate, ScreenLightFilter, linearToColor(), ScreenLightDebug
 - `ThorFx.kt`: ThorFx, CinemaView, CinemaGlow(), ScreenLit, rememberScreenLight(), drawLightSwatches(), drawCast()
 - `ThorGlue.kt`: ThorDsDeps, ThorDsTheme(), ThorData, PlayerBridge, LiveBridge, ThorNav()
 - `V2Style.kt`: V2, px(), pxSp(), v2Glow(), V2Button()
@@ -2118,6 +2119,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/thor/ds
 
+- `ScreenLightTest.kt`: ScreenLightTest
 - `SecondScreenShots.kt`: SecondScreenShots
 
 ## app/src/test/java/com/nuvio/tv/thor/theater
@@ -4323,6 +4325,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SharingTransactions.kt`: SettingsBusyException, SharingTransactions
 - `SharingTransfer.kt`: SharingTransfer
 - `SharingViewModel.kt`: SharingViewModel
+
+## tv/thor/theater
+
+- `TheaterIdle.kt`: IdleMotion, IdlePose, RoomIdle
 
 ## tv/ui/components
 

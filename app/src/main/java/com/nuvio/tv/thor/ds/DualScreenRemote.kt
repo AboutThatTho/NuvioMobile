@@ -1,5 +1,9 @@
 package com.nuvio.tv.thor.ds
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.material.icons.rounded.Fullscreen
 
 import androidx.compose.material.icons.rounded.Close
@@ -170,7 +174,14 @@ internal fun DualScreenRemote(
     var touchExpanded by remember { mutableStateOf(false) }
     var lastPanelTouch by remember { mutableStateOf(0L) }
     var touching by remember { mutableStateOf(false) }
-    val expanded = touchExpanded || pad.menuOpen
+    // Short screens: when even without the hint fewer than two 48 dp rows fit under the big controls, the slim bar
+    // takes their place (play/pause and ±10 s stay in it). Worked out once per screen size, text size and tab.
+    val screenKey = listOf(androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp, DualScreenSettings.uiScale.collectAsState().value, state.skipLabel != null || state.nextEpisodeLabel != null, pad.tab)
+    var forceCompact by remember(screenKey) { mutableStateOf(false) }
+    var wantBig by remember(screenKey) { mutableStateOf(false) }
+    var panelPx by remember { mutableStateOf(0) }
+    var hintPx by remember { mutableStateOf(0) }
+    val expanded = touchExpanded || pad.menuOpen || forceCompact
     val expandedState = androidx.compose.runtime.rememberUpdatedState(expanded)
     LaunchedEffect(touchExpanded, lastPanelTouch, touching) {
         // A finger on the panel (and the fling after it) holds it open; the wait starts when it lifts.
@@ -181,7 +192,35 @@ internal fun DualScreenRemote(
     }
     val collapse = {
         touchExpanded = false
+        if (forceCompact) { forceCompact = false; wantBig = true }
         DualScreenGamepad.closeMenu()
+    }
+
+    // The controls hint: shown for 3 s after the last controller press (and on opening), always in controller menus;
+    // touch hides it. Changes wait for a finger, and the fling after it, to settle.
+    val lastPress by DualScreenGamepad.lastButtonPress.collectAsState()
+    var hintUntil by remember { mutableStateOf(SystemClock.uptimeMillis() + HINT_MS) }
+    var hintOn by remember { mutableStateOf(true) }
+    LaunchedEffect(lastPress) { if (lastPress > 0L) hintUntil = maxOf(hintUntil, lastPress + HINT_MS) }
+    LaunchedEffect(hintUntil, lastPanelTouch) {
+        val now = SystemClock.uptimeMillis()
+        if (now < hintUntil) {
+            while (touching || SystemClock.uptimeMillis() - lastPanelTouch < SETTLE_MS) delay(100)
+            hintOn = true
+            delay((hintUntil - SystemClock.uptimeMillis()).coerceAtLeast(0L))
+        }
+        while (touching || SystemClock.uptimeMillis() - lastPanelTouch < SETTLE_MS) delay(100)
+        hintOn = false
+    }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val twoRows = with(density) { (2 * 48 + 8).dp.roundToPx() }
+    // Fewer than two rows fit with the hint showing: the hint goes first.
+    var hintShown by remember { mutableStateOf(false) }
+    val tight = panelPx > 0 && (if (hintShown) panelPx else panelPx - hintPx) < twoRows
+    val showHint = pad.menuOpen || (hintOn && !touchExpanded && !tight)
+    androidx.compose.runtime.SideEffect { hintShown = showHint }
+    LaunchedEffect(panelPx, showHint, expanded) {
+        if (!expanded && !showHint && !wantBig && panelPx in 1 until twoRows) forceCompact = true
     }
 
     DimmableScreen(
@@ -244,7 +283,7 @@ internal fun DualScreenRemote(
             TransportRow(state = state, accent = accent, actions = actions, tap = tap)
             }
 
-            if (!expanded && (state.skipLabel != null || state.nextEpisodeLabel != null)) {
+            if ((!expanded || (forceCompact && !touchExpanded && !pad.menuOpen)) && (state.skipLabel != null || state.nextEpisodeLabel != null)) {
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     state.skipLabel?.let { label ->
@@ -261,6 +300,7 @@ internal fun DualScreenRemote(
                     state.nextEpisodeLabel?.let { label ->
                         PillButton(
                             label = label,
+                            short = "Next episode",
                             icon = Icons.Rounded.SkipNext,
                             badge = if (state.skipLabel == null) "X" else null,
                             filled = state.skipLabel == null,
@@ -295,6 +335,7 @@ internal fun DualScreenRemote(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
+                    .onSizeChanged { if (!touching) panelPx = it.height }
                     .pointerInput(Unit) {
                         // Any touch or scroll in the panel keeps it open. A tap doesn't open it (that moved the rows
                         // under the finger mid-tap); scrolling does, so a short panel opens up to what you're after.
@@ -404,7 +445,7 @@ internal fun DualScreenRemote(
                 }
             }
             // Touching the open panel: its rows get the hint line's room.
-            if (!touchExpanded || pad.menuOpen) ControlsHint(menuOpen = pad.menuOpen, live = isLive)
+            if (showHint) Box(Modifier.onSizeChanged { hintPx = it.height }) { ControlsHint(menuOpen = pad.menuOpen, live = isLive) }
         }
 
     }
@@ -831,6 +872,9 @@ private fun MoreGrid(
     }
 }
 
+private const val HINT_MS = 3_000L
+private const val SETTLE_MS = 600L
+
 @Composable
 private fun ControlsHint(menuOpen: Boolean, live: Boolean) {
     val text = when {
@@ -858,8 +902,11 @@ private fun PillButton(
     filled: Boolean,
     accent: Color,
     modifier: Modifier = Modifier,
+    /** Shown instead when [label] would be cut off (the full label stays for accessibility). */
+    short: String? = null,
     onClick: () -> Unit,
 ) {
+    var useShort by remember(label) { mutableStateOf(false) }
     val background = if (filled) accent else RemoteSurface
     val content = if (filled) readableOn(accent) else Color.White
     Row(
@@ -871,18 +918,20 @@ private fun PillButton(
             .background(background)
             .border(1.dp, if (filled) Color.Transparent else Color.White.copy(alpha = 0.12f), RoundedCornerShape(23.dp))
             .clickable(onClick = onClick)
+            .semantics(mergeDescendants = true) { contentDescription = label }
             .padding(horizontal = 12.dp),
     ) {
         Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(6.dp))
         Text(
-            text = label,
+            text = if (useShort && short != null) short else label,
             color = content,
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false),
+            onTextLayout = { if (short != null && !useShort && it.hasVisualOverflow) useShort = true },
+            modifier = Modifier.weight(1f, fill = false).clearAndSetSemantics { },
         )
         if (badge != null) {
             Spacer(Modifier.width(6.dp))

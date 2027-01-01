@@ -170,6 +170,8 @@ internal fun TheaterTab(cinema: Boolean = false) {
     val glow by CinemaView.glow.collectAsState()
     val light = rememberFilmLight()
     val clock = rememberClock()
+    // One idle scheduler for the room, whichever view shows it (seeded by the party, so every Thor moves alike).
+    val idle = remember(party?.id) { RoomIdle(party?.id?.hashCode()?.toLong() ?: 0L) }
 
     DisposableEffect(Unit) {
         Ambilight.theaterOpen = true
@@ -332,18 +334,18 @@ internal fun TheaterTab(cinema: Boolean = false) {
         }
         when {
             chatting && repo != null && party != null -> {
-                RoomCanvas(Framing.Theater, guests, light, clock, throws, false, null, false, Modifier.fillMaxSize(), shiftY = -423f) {}
+                RoomCanvas(Framing.Theater, guests, light, clock, throws, false, null, false, Modifier.fillMaxSize(), shiftY = -423f, idle = idle) {}
                 val messages by repo.chat.messages.collectAsState()
                 ChatSheet(px, messages, guests) { repo.chat.send(it) }
             }
             cinema -> {
                 if (glow) com.nuvio.tv.thor.ds.CinemaGlow { CinemaView.showControls() }
-                else RoomCanvas(Framing.Cinema, guests, light, clock, throws, picking, bannerNow, paused, Modifier.fillMaxSize(), pick = friends.getOrNull(pickFocus)?.id, onTap = onGuest)
+                else RoomCanvas(Framing.Cinema, guests, light, clock, throws, picking, bannerNow, paused, Modifier.fillMaxSize(), pick = friends.getOrNull(pickFocus)?.id, idle = idle, onTap = onGuest)
                 CinemaButtons(px, inParty = party != null)
             }
             else -> Column(Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
-                    RoomCanvas(Framing.Theater, guests, light, clock, throws, picking, bannerNow, paused, Modifier.fillMaxSize(), pick = friends.getOrNull(pickFocus)?.id, onTap = onGuest)
+                    RoomCanvas(Framing.Theater, guests, light, clock, throws, picking, bannerNow, paused, Modifier.fillMaxSize(), pick = friends.getOrNull(pickFocus)?.id, idle = idle, onTap = onGuest)
                     // Out of the theater, back to the remote (B on the controller).
                     Box(
                         Modifier.padding(start = px(24f), top = px(24f)).size(px(110f)).clip(CircleShape)
@@ -364,6 +366,7 @@ private data class Banner(val line: String, val paused: Boolean, val at: Long)
 internal fun TheaterStill(
     guests: List<Guest>, light: FilmLight, now: Long, framing: Framing = Framing.Theater, throws: List<Throw> = emptyList(),
     banner: Pair<String, Boolean>? = null, paused: Boolean = false, chat: List<com.nuvio.tv.core.party.PartyChatMessage>? = null,
+    idle: RoomIdle? = null,
 ) {
     val l = remember { mutableStateOf(light) }
     val c = remember { mutableLongStateOf(now) }
@@ -372,13 +375,13 @@ internal fun TheaterStill(
         val px = Px(maxWidth / 1080f, LocalDensity.current)
         when {
             chat != null -> {
-                RoomCanvas(Framing.Theater, guests, l, c, throws, false, null, false, Modifier.fillMaxSize(), shiftY = -423f) {}
+                RoomCanvas(Framing.Theater, guests, l, c, throws, false, null, false, Modifier.fillMaxSize(), shiftY = -423f, idle = idle) {}
                 ChatSheet(px, chat, guests) {}
             }
-            framing == Framing.Cinema -> RoomCanvas(Framing.Cinema, guests, l, c, throws, false, b, paused, Modifier.fillMaxSize()) {}
+            framing == Framing.Cinema -> RoomCanvas(Framing.Cinema, guests, l, c, throws, false, b, paused, Modifier.fillMaxSize(), idle = idle) {}
             else -> Column(Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
-                    RoomCanvas(Framing.Theater, guests, l, c, throws, false, b, paused, Modifier.fillMaxSize()) {}
+                    RoomCanvas(Framing.Theater, guests, l, c, throws, false, b, paused, Modifier.fillMaxSize(), idle = idle) {}
                 }
                 Dock(px, 0, false, -1) {}
             }
@@ -390,9 +393,14 @@ internal fun TheaterStill(
 @Composable
 private fun RoomCanvas(
     framing: Framing, guests: List<Guest>, light: State<FilmLight>, clock: State<Long>, throws: List<Throw>, picking: Boolean,
-    banner: Banner?, paused: Boolean, modifier: Modifier, shiftY: Float = 0f, pick: String? = null, onTap: (Guest?) -> Unit,
+    banner: Banner?, paused: Boolean, modifier: Modifier, shiftY: Float = 0f, pick: String? = null,
+    idle: RoomIdle? = null, onTap: (Guest?) -> Unit,
 ) {
     val text = rememberTextMeasurer()
+    val motion by TheaterPrefs.motion.collectAsState()
+    val context = LocalContext.current
+    // The system's animations off: no body motion (chat, reactions' icons and status still show).
+    val reduced = remember { android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
     val current by rememberUpdatedState(guests)
     val tap by rememberUpdatedState(onTap)
     val raw = com.nuvio.tv.thor.ds.Ambilight.screenLight.collectAsState()
@@ -410,7 +418,8 @@ private fun RoomCanvas(
         // Shorter than the design: the room sits on the bottom (the seats stay whole; the ceiling gives way).
         val dy = min(0f, size.height / s - framing.height)
         withTransform({ scale(s, s, Offset.Zero); translate(0f, shiftY + dy) }) {
-            drawRoom(framing, guests, light.value, now, text, throws, picking, pick)
+            idle?.mode = motion
+            drawRoom(framing, guests, light.value, now, text, throws, picking, pick, idle, com.nuvio.tv.thor.ds.Ambilight.colors.value?.pulse ?: 0f, reduced)
         }
         withTransform({ scale(s, s, Offset.Zero) }) {
             if (banner != null && (now - banner.at < 2_400L || banner.at == 0L)) drawBanner(banner.line, banner.paused, if (banner.at == 0L) 1_000L else now - banner.at, text)
