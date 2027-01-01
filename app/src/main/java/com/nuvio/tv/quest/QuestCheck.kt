@@ -2,7 +2,7 @@ package com.nuvio.tv.quest
 
 /** How the headset is keeping up, as `report` in cpp/vr/xr.cpp tells it once a second: for the Headset test page. */
 class QuestCheck(text: String) {
-    private val parts = text.split('|', limit = 14)
+    private val parts = text.split('|', limit = 18)
     private fun int(i: Int) = parts.getOrNull(i)?.toIntOrNull() ?: 0
     private fun time(i: Int) = parts.getOrNull(i)?.toFloatOrNull()?.takeIf { it > 0f }
 
@@ -16,14 +16,20 @@ class QuestCheck(text: String) {
     /** Frames since the viewer came to this place, and how many of them were late. */
     val frames = int(5)
     val late = int(6)
-    val lost = int(7)
-    val failed = int(8)
+    /** How often the headset lost its place, for how many seconds altogether, and how many seconds it only guessed it. */
+    val placeLost = int(7)
+    val placeSeconds = int(8)
+    val guessedSeconds = int(9)
+    /** The same for which way it looks. */
+    val turnLost = int(10)
+    val turnSeconds = int(11)
+    val failed = int(12)
     /** Milliseconds for the graphics chip and the processor to make a frame; null when the headset doesn't say. */
-    val drawing = time(9)
-    val thinking = time(10)
+    val drawing = time(13)
+    val thinking = time(14)
     /** The original Quest, the only one that can use steady quality. */
-    val first = int(12) == 1
-    val problem = parts.getOrNull(13).orEmpty()
+    val first = int(16) == 1
+    val problem = parts.getOrNull(17).orEmpty()
 
     val lateShare get() = if (frames == 0) 0f else late * 100f / frames
     val verdict get() = when {

@@ -148,7 +148,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             show(menu, open && !typing)
             show(keys, typing)
             show(hint, open && !typing && aimed in room.place.seats.indices)
-            show(note, now() - notedAt < 1_500)
+            show(note, now() - notedAt < notedFor)
             val list = QuestVr.panelOpen?.invoke() == true
             if (list != told || room.ticks != toldTicks) { told = list; toldTicks = room.ticks; QuestNative.pointing(if (n == 1) room.hand else -1, list, room.ticks == 1) }
             all.forEach { if (it.shown && it.stale) it.redraw() }
@@ -287,15 +287,26 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             volume(by)
             return audio.getStreamVolume(AudioManager.STREAM_MUSIC) * 100 / audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
         }
-        override fun note(text: String) { noted = text; notedAt = now(); note.stale = true }
+        override fun note(text: String) { say(text, "", 1_500) }
         override fun lit() { main.stale = true }
     })
 
     /** A few words below the screen, for a moment: the volume, or where the film is after a skip. */
     private var noted = ""
+    private var notedMore = ""
     private var notedAt = -9_000L
+    private var notedFor = 0L
 
-    private fun paintNote(c: Canvas) = text(c, noted, 280f, 55f, 40f, WHITE, true, Paint.Align.CENTER, 520f)
+    private fun say(text: String, more: String, ms: Long) { noted = text; notedMore = more; notedAt = now(); notedFor = ms; note.stale = true }
+
+    /** The headset lost its place, as in a dark room, or found it again somewhere else ([moved]). */
+    fun placeNote(moved: Boolean) = if (moved) say(s(R.string.quest_moved), s(R.string.quest_moved_more), 7_000) else say(s(R.string.quest_dark), s(R.string.quest_dark_more), 7_000)
+
+    private fun paintNote(c: Canvas) {
+        if (notedMore.isEmpty()) return text(c, noted, 280f, 55f, 40f, WHITE, true, Paint.Align.CENTER, 520f)
+        text(c, noted, 280f, 36f, 29f, WHITE, true, Paint.Align.CENTER, 530f)
+        text(c, notedMore, 280f, 76f, 24f, GREY, false, Paint.Align.CENTER, 530f)
+    }
 
     // ---- drawing helpers ----
 
@@ -691,12 +702,13 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             R.string.quest_check_detail to pick(R.string.quest_check_low, R.string.quest_check_normal, R.string.quest_check_high, at = q.detail),
             q.drawing?.let { R.string.quest_check_drawing to s(R.string.quest_check_ms, it) },
             q.thinking?.let { R.string.quest_check_thinking to s(R.string.quest_check_ms, it) },
-            R.string.quest_check_lost to q.lost.toString(),
+            R.string.quest_check_place to s(R.string.quest_check_place_value, q.placeLost, q.placeSeconds, q.guessedSeconds),
+            R.string.quest_check_turn to s(R.string.quest_check_turn_value, q.turnLost, q.turnSeconds),
             R.string.quest_check_failed to if (q.failed == 0) "0" else s(R.string.quest_check_failed_value, q.failed, q.problem),
             R.string.quest_check_headset to q.headset,
         )
         rows.forEachIndexed { i, (name, value) ->
-            val y = 236f + i * 43
+            val y = 230f + i * 40
             text(c, s(name), 44f, y, 25f, GREY, width = 400f)
             text(c, value, 460f, y, 25f, WHITE, true, width = 700f)
         }

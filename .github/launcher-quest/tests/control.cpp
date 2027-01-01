@@ -59,6 +59,11 @@ int main(){
   {auto win=[](Quality&q,int g){bool c=false;for(int i=0;i<Quality::WINDOW;i++)c|=q.sample(i<g);return c;};Quality q;bool ok=!win(q,7)&&win(q,8)&&q.detail()==0&&q.scale()==1;float e[]={.92f,.84f,.76f,.70f};for(float v:e)ok=ok&&win(q,40)&&q.scale()==v;ok=ok&&!win(q,144);printf("%s room detail goes first, then sharpness, no lower than 70%%\n",ok?"ok  ":"BAD ");bad+=!ok;
     int n=0;while(q.level&&n<100){win(q,0);n++;}ok=q.level==0&&n==30;printf("%s with time to spare everything comes back, a step every 12 seconds\n",ok?"ok  ":"BAD ");bad+=!ok;
     int most=0;for(int need=1;need<=5;need++){Quality h;int ch=0;for(long i=0;i<72L*7200;i++)ch+=h.sample(h.level<need&&i%8==0);most=std::max(most,ch);}ok=most<60;printf("%s a room that is a little too heavy: at most %d changes in a two-hour film\n",ok?"ok  ":"BAD ",most);bad+=!ok;}
+  {auto win=[](Quality&q,int g){bool c=false;for(int i=0;i<Quality::WINDOW;i++)c|=q.sample(i<g);return c;};
+    Quality q;for(int k=0;k<72*3600/144;k++)win(q,q.level<2?18:0);bool ok=q.wait>=96;int n=0;while(q.level&&n<500){win(q,0);n++;}ok=ok&&q.level==0&&q.wait<=96&&n<=240;printf("%s an hour too heavy, then light: everything is back after %d seconds\n",ok?"ok  ":"BAD ",n*2);bad+=!ok;
+    int c=0;Quality w;for(int k=0;k<3600;k++)c+=win(w,w.level<(k/30%2?2:0)?18:0);ok=c<200;printf("%s heavy and light by turns, a minute each: %d changes in two hours\n",ok?"ok  ":"BAD ",c);bad+=!ok;
+    Quality o;for(int k=0;k<3600;k++)win(o,18);ok=o.level==5;printf("%s always too heavy: it stays at the lowest step\n",ok?"ok  ":"BAD ");bad+=!ok;
+    Quality p;for(int i=0;i<4;i++)win(p,18);for(int i=0;i<6;i++)win(p,0);int l=p.level;for(int i=0;i<7;i++)win(p,0);p.pause();int h=p.held;ok=l==3&&h<=0;printf("%s an interruption starts the clean count again\n",ok?"ok  ":"BAD ");bad+=!ok;}
   // squeezing the trigger tips the controller: how far the pointer strays on a screen fourteen metres away
   {Try x;x.aim(1,scr);x.run(1);for(int k=1;k<=8;k++){x.p[1].trig=k*.08f;x.aim(1,scr+V3{0,-.04f*k,0});x.run(1/72.f);}x.check("squeezing the trigger hardly moves the pointer",fabsf(x.v-.5f)<.02f);printf("     it strayed %.1f cm; the hand %.1f cm\n",fabsf(x.v-.5f)*900,32.);}
   printf(bad?"%d BAD\n":"all good\n",bad);return bad;

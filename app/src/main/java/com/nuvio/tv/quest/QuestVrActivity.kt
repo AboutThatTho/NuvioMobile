@@ -106,6 +106,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
                 "press" -> { button(on, x.toInt(), true); button(on, x.toInt(), false) }
                 "stick" -> { stick(on, x, y); handler.postDelayed({ stick(on, 0f, 0f) }, 60) }
                 "remote" -> key(on)
+                "place" -> tablets?.placeNote(on == 1)
             }
         }
         handler.postDelayed(::followFile, 100)
@@ -316,6 +317,7 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
             EXITED -> leave()
             READY -> room?.push()
             REPORT -> tablets?.check = QuestCheck(text)
+            PLACE -> tablets?.placeNote(text == "moved")
             FAILED -> {
                 Log.e("NuvioVR", text)
                 room?.keepStop(text)
@@ -340,5 +342,6 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         private const val EXITED = 2
         private const val READY = 4
         private const val REPORT = 5
+        private const val PLACE = 6
     }
 }

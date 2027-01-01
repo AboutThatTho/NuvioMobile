@@ -176,9 +176,16 @@
     <string name="quest_check_drawing" translatable="false">Graphics time per frame</string>
     <string name="quest_check_thinking" translatable="false">Processor time per frame</string>
     <string name="quest_check_ms" translatable="false">%1$.1f ms</string>
-    <string name="quest_check_lost" translatable="false">Times tracking was lost</string>
     <string name="quest_check_failed" translatable="false">Picture or controller faults</string>
     <string name="quest_check_failed_value" translatable="false">%1$d, last: %2$s</string>
     <string name="quest_check_headset" translatable="false">Headset</string>
     <string name="quest_check_stopped" translatable="false">Last stopped: %1$s</string>
+    <string name="quest_check_place" translatable="false">Position lost</string>
+    <string name="quest_check_place_value" translatable="false">%1$d times, %2$d s. Only estimated: %3$d s</string>
+    <string name="quest_check_turn" translatable="false">Direction lost</string>
+    <string name="quest_check_turn_value" translatable="false">%1$d times, %2$d s</string>
+    <string name="quest_dark" translatable="false">The headset can\'t see the room</string>
+    <string name="quest_dark_more" translatable="false">Your movie keeps playing. A little light helps.</string>
+    <string name="quest_moved" translatable="false">You have moved</string>
+    <string name="quest_moved_more" translatable="false">Hold a thumbstick in to face the screen again.</string>
 </resources>

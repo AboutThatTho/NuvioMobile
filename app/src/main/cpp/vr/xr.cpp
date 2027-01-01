@@ -23,6 +23,7 @@
 #include <thread>
 #include "control.h"
 #include "quality.h"
+#include "health.h"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO,"NuvioVR",__VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR,"NuvioVR",__VA_ARGS__)
 
@@ -37,8 +38,10 @@ struct Fns{
 #undef D
 };
 
-struct Eye{XrSwapchain sc=XR_NULL_HANDLE;std::vector<XrSwapchainImageOpenGLESKHR> img;GLuint fbo=0,depth=0;int w=0,h=0;std::vector<char> good;int held=0;uint32_t at=0;}; // held: 1 an image was taken, 2 it is ready to draw in
+struct Eye{XrSwapchain sc=XR_NULL_HANDLE;std::vector<XrSwapchainImageOpenGLESKHR> img;GLuint fbo=0,depth=0;int w=0,h=0;std::vector<char> good;int held=0;uint32_t at=0;bool broken=false;}; // held: 1 an image was taken, 2 it is ready to draw in; broken: nobody knows whose the image is
 struct Hand{XrPath path=0;XrSpace aim=XR_NULL_HANDLE,hold=XR_NULL_HANDLE;};
+
+static double nowS(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec*1e-9;}
 
 struct Vr{
   JavaVM*vm=nullptr;jobject activity=nullptr;jclass cls=nullptr;JNIEnv*env=nullptr;
@@ -54,16 +57,16 @@ struct Vr{
   PFNGLFRAMEBUFFERTEXTURE2DMULTISAMPLEEXTPROC fbMs=nullptr;PFNGLRENDERBUFFERSTORAGEMULTISAMPLEEXTPROC rbMs=nullptr;
   bool fov=false,hadFocus=false,ticks=true;
   Quality steady;bool wantSteady=false,first=false;       // the original Quest only
-  V3 lastHead;bool rough=false;float apart=.064f;                           // where the head was last seen, and how far the eyes are apart
-  struct{int frames=0,late=0,lost=0,failed=0,inRow=0;std::string problem;XrPath gpu=0,cpu=0,drop=0;}log;
+  V3 lastHead;bool rough=false,told=false;float apart=.064f;Patience patience;bool ended=false,gone=false;double mendAt=0,blind=0;std::function<double()> clock=nowS;
+                            // where the head was last seen, and how far the eyes are apart
+  struct{int frames=0,late=0,failed=0;Lapse place,turn,guess;std::string problem;XrPath gpu=0,cpu=0,drop=0;}log;
   void post(std::function<void()> f){std::lock_guard<std::mutex> l(mx);q.push_back(std::move(f));}
   void drain(){std::vector<std::function<void()>> v;{std::lock_guard<std::mutex> l(mx);v.swap(q);}for(auto&f:v)f();}
   void say(int code,const char*t){jstring j=env->NewStringUTF(t);env->CallStaticVoidMethod(cls,mState,code,j);env->DeleteLocalRef(j);if(env->ExceptionCheck())env->ExceptionClear();}
   bool ck(XrResult r,const char*what){if(XR_SUCCEEDED(r))return true;LOGE("%s failed: %d",what,(int)r);return false;}
-  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();bool initActions();void events();void frame();void input(XrTime t,V3 eye,float dt);void wire();void hands(const Pad p[2],V3 eye,float dt);void go(int i,float a,int ms);void rumble(double now);void center(const M4&h,bool lieDown);void release();void trouble(const char*what,int r);bool bindEye(Eye&e);bool openEye(Eye&e);void adapt(bool late,bool drawn);void report();void placeTablets();void posture(V3 p);void picture();void loop();void preview();void shutdown();std::string shots;void applyFoveation();
+  bool openLoader(const char*name);bool createInstance();bool initGl();bool initSession();bool initSwap();bool initActions();void events();void frame();void input(XrTime t,V3 eye,float dt);void wire();void hands(const Pad p[2],V3 eye,float dt);void go(int i,float a,int ms);void rumble(double now);void center(const M4&h,bool lieDown);void release();void trouble(const char*what,int r);bool bindEye(Eye&e);bool openEye(Eye&e);bool closeEye(Eye&e);bool over(XrResult r);void mend();void settle(Frame f);void locate(XrTime t,XrPosef&hp,XrView v[2],bool&turn,bool&known,double dt);void adapt(bool late,bool drawn);void report();void placeTablets();void posture(V3 p);void picture();void loop();void preview();void shutdown();std::string shots;void applyFoveation();
 };
 static Vr*V=nullptr;
-static double nowS(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+t.tv_nsec*1e-9;}
 
 bool Vr::openLoader(const char*name){
   lib=dlopen(name,RTLD_NOW|RTLD_LOCAL);if(!lib){LOGE("no %s: %s",name,dlerror());return false;}
@@ -131,7 +134,7 @@ bool Vr::initSwap(){
     XrSwapchainCreateInfo c{XR_TYPE_SWAPCHAIN_CREATE_INFO};XrSwapchainCreateInfoFoveationFB fc{XR_TYPE_SWAPCHAIN_CREATE_INFO_FOVEATION_FB};fc.flags=XR_SWAPCHAIN_CREATE_FOVEATION_SCALED_BIN_BIT_FB;
     c.usageFlags=XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT|XR_SWAPCHAIN_USAGE_SAMPLED_BIT;c.format=fmt;c.sampleCount=1;c.width=e.w;c.height=e.h;c.faceCount=1;c.arraySize=1;c.mipCount=1;if(fov)c.next=&fc;
     XrResult r=x.CreateSwapchain(ses,&c,&e.sc);if(XR_FAILED(r)&&fov){fov=false;c.next=nullptr;r=x.CreateSwapchain(ses,&c,&e.sc);}if(!ck(r,"swapchain"))return false;
-    x.EnumerateSwapchainImages(e.sc,0,&n,nullptr);e.img.assign(n,{XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_ES_KHR});x.EnumerateSwapchainImages(e.sc,n,&n,(XrSwapchainImageBaseHeader*)e.img.data());if(!n){LOGE("no eye images");return false;}e.good.assign(n,0);
+    x.EnumerateSwapchainImages(e.sc,0,&n,nullptr);e.img.assign(n,{XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_ES_KHR});x.EnumerateSwapchainImages(e.sc,n,&n,(XrSwapchainImageBaseHeader*)e.img.data());if(!n){LOGE("no eye images");return false;}e.good.assign(n,0);e.held=0;e.broken=false;
     glGenFramebuffers(1,&e.fbo);glGenRenderbuffers(1,&e.depth);glBindRenderbuffer(GL_RENDERBUFFER,e.depth);if(rbMs&&fbMs)rbMs(GL_RENDERBUFFER,msaa,GL_DEPTH_COMPONENT24,e.w,e.h);else glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,e.w,e.h);
     glBindFramebuffer(GL_FRAMEBUFFER,e.fbo);glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,e.depth);glBindFramebuffer(GL_FRAMEBUFFER,0);}
   LOGI("eye %dx%d, format %x, foveation %d",eye[0].w,eye[0].h,(int)fmt,fov);applyFoveation();return true;
@@ -208,7 +211,7 @@ void Vr::release(){
 }
 void Vr::input(XrTime t,V3 eye,float dt){
   XrActiveActionSet as{set,XR_NULL_PATH};XrActionsSyncInfo si{XR_TYPE_ACTIONS_SYNC_INFO};si.countActiveActionSets=1;si.activeActionSets=&as;
-  XrResult sr=x.SyncActions(ses,&si);if(!focused||sr!=XR_SUCCESS){if(XR_FAILED(sr))trouble("controllers",sr);release();return;}hadFocus=true;
+  XrResult sr=x.SyncActions(ses,&si);if(!focused||sr!=XR_SUCCESS){if(!over(sr)&&XR_FAILED(sr))trouble("controllers",sr);release();return;}hadFocus=true;
   auto get=[&](XrAction a,Hand&h){XrActionStateGetInfo g{XR_TYPE_ACTION_STATE_GET_INFO};g.action=a;g.subactionPath=h.path;return g;};
   auto fl=[&](XrAction a,Hand&h){auto g=get(a,h);XrActionStateFloat v{XR_TYPE_ACTION_STATE_FLOAT};x.GetActionStateFloat(ses,&g,&v);return v.isActive?v.currentState:0.f;};
   auto bo=[&](XrAction a,Hand&h){auto g=get(a,h);XrActionStateBoolean v{XR_TYPE_ACTION_STATE_BOOLEAN};x.GetActionStateBoolean(ses,&g,&v);return v.isActive&&v.currentState;};
@@ -225,11 +228,35 @@ void Vr::rumble(double now){
 }
 // Something went wrong with a picture or the controllers: counted, and shown on the Headset test page.
 void Vr::trouble(const char*what,int r){log.failed++;char b[96];snprintf(b,sizeof b,"%s (%d)",what,r);if(log.problem!=b){log.problem=b;LOGE("trouble: %s",b);}}
-// Gets an eye's next image. One that was taken but isn't ready yet is asked for again next time: it can't be handed back before.
+// The session is ending or gone: nothing that is tried from here on can work.
+bool Vr::over(XrResult r){
+  if(r==XR_ERROR_SESSION_LOST||r==XR_ERROR_INSTANCE_LOST)ended=gone=true;else if(r==XR_SESSION_LOSS_PENDING)ended=true;
+  return ended;
+}
+// Gets an eye's next image. One that was taken but isn't ready yet is waited for again next time; it can't be handed back before.
+// After any real error nobody can say whose the image is, so the eye is left alone until `mend` has made it anew.
 bool Vr::openEye(Eye&e){
-  if(!e.held){XrResult r=x.AcquireSwapchainImage(e.sc,nullptr,&e.at);if(XR_FAILED(r)){trouble("eye image",r);return false;}e.held=1;}
-  if(e.held==1){XrSwapchainImageWaitInfo w{XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO};w.timeout=100000000;XrResult r=x.WaitSwapchainImage(e.sc,&w);if(r!=XR_SUCCESS){trouble("eye image wait",r);return false;}e.held=2;}
-  return e.at<e.img.size()&&bindEye(e);
+  if(e.broken||ended)return false;
+  if(!e.held){XrResult r=x.AcquireSwapchainImage(e.sc,nullptr,&e.at);over(r);if(XR_FAILED(r)){trouble("eye image",r);e.broken=true;return false;}e.held=1;}
+  if(e.held==1){XrSwapchainImageWaitInfo w{XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO};w.timeout=100000000;XrResult r=x.WaitSwapchainImage(e.sc,&w);over(r);
+    if(r==XR_TIMEOUT_EXPIRED){trouble("eye image not ready",r);return false;}if(XR_FAILED(r)){trouble("eye image wait",r);e.broken=true;return false;}e.held=2;}
+  if(e.at<e.img.size()&&bindEye(e))return true;
+  glBindFramebuffer(GL_FRAMEBUFFER,0);closeEye(e);return false;
+}
+bool Vr::closeEye(Eye&e){
+  XrResult r=x.ReleaseSwapchainImage(e.sc,nullptr);over(r);if(XR_FAILED(r)){trouble("eye image release",r);e.broken=true;return false;}
+  e.held=0;return true;
+}
+// Makes both eyes' images anew after one broke; at most once a second.
+void Vr::mend(){
+  if(ended||!(eye[0].broken||eye[1].broken)||clock()<mendAt)return;mendAt=clock()+1;
+  for(Eye&e:eye){if(e.sc)x.DestroySwapchain(e.sc);if(e.fbo)glDeleteFramebuffers(1,&e.fbo);if(e.depth)glDeleteRenderbuffers(1,&e.depth);e=Eye();e.broken=true;}
+  LOGI("new eye images: %d",initSwap());
+}
+// How one try at a frame ended, once for each: after five seconds of nothing but failures the app says so and stops.
+void Vr::settle(Frame f){
+  if(ended){run=false;say(2,"");return;}
+  if(patience.out(f,clock())){run=false;say(-1,("VR stopped: the headset couldn't show a picture. "+log.problem).c_str());}
 }
 bool Vr::bindEye(Eye&e){
   glBindFramebuffer(GL_FRAMEBUFFER,e.fbo);GLuint t=e.img[e.at].image;
@@ -243,7 +270,7 @@ bool Vr::bindEye(Eye&e){
 }
 // Too many late frames: a little less.
 void Vr::adapt(bool late,bool drawn){
-  if(!drawn||s.fade<=.9f){if(wantSteady)steady.pause();return;}
+  if(!drawn||!focused||s.fade<=.9f){if(wantSteady)steady.pause();return;}
   log.frames++;log.late+=late;
   if(wantSteady){if(steady.sample(late)){int q=s.Q;s.Q=steady.detail();rs=steady.scale();if(q!=s.Q)applyFoveation();LOGI("steady: step %d, detail %d, scale %.2f",steady.level,s.Q,rs);}return;}
   cnt++;if(late)bad++;if(cnt>=216){if(bad>60){if(rs>.86f)rs-=.08f;else if(s.Q>0){s.Q--;applyFoveation();}else if(rs>.7f)rs-=.05f;LOGI("late frames %d: scale %.2f detail %d",bad,rs,s.Q);}cnt=bad=0;}
@@ -251,39 +278,53 @@ void Vr::adapt(bool late,bool drawn){
 // For the Headset test page, once a second.
 void Vr::report(){
   static int n=0;if(++n%72)return;auto ask=[&](XrPath p){if(!p||!x.QueryPerformanceMetricsCounterMETA)return -1.f;XrPerformanceMetricsCounterMETA c{XR_TYPE_PERFORMANCE_METRICS_COUNTER_META};if(XR_FAILED(x.QueryPerformanceMetricsCounterMETA(ses,p,&c)))return -1.f;return c.counterFlags&XR_PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_META?c.floatValue:c.counterFlags&XR_PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_META?(float)c.uintValue:-1.f;};
-  char b[420];snprintf(b,sizeof b,"%s|%d|%d|%d|%d|%d|%d|%d|%d|%.1f|%.1f|%.0f|%d|%s",device.c_str(),eye[0].w,eye[0].h,s.Q,(int)(rs*100+.5f),log.frames,log.late,log.lost,log.failed,ask(log.gpu),ask(log.cpu),ask(log.drop),first,log.problem.c_str());say(5,b);
+  char b[420];snprintf(b,sizeof b,"%s|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%d|%.1f|%.1f|%.0f|%d|%s",device.c_str(),eye[0].w,eye[0].h,s.Q,(int)(rs*100+.5f),log.frames,log.late,log.place.times,(int)log.place.seconds,(int)log.guess.seconds,log.turn.times,(int)log.turn.seconds,log.failed,ask(log.gpu),ask(log.cpu),ask(log.drop),first,log.problem.c_str());say(5,b);
+}
+// Where the head and the eyes are. In a dark room the headset can lose its place while it still knows which way it looks:
+// the film goes on then, seen from where the head was last, instead of going black. [known]: the place is real.
+void Vr::locate(XrTime t,XrPosef&hp,XrView v[2],bool&turn,bool&known,double dt){
+  XrSpaceLocation hl{XR_TYPE_SPACE_LOCATION};XrViewState vs{XR_TYPE_VIEW_STATE};uint32_t n=0;XrViewLocateInfo li{XR_TYPE_VIEW_LOCATE_INFO};li.viewConfigurationType=XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;li.displayTime=t;li.space=local;
+  XrResult hr=x.LocateSpace(head,local,t,&hl),vr=x.LocateViews(ses,&li,&vs,2,&n,v);if(!over(hr)&&XR_FAILED(hr))trouble("head",hr);if(!over(vr)&&XR_FAILED(vr))trouble("views",vr);
+  bool seen=XR_SUCCEEDED(vr)&&n==2;auto hf=XR_SUCCEEDED(hr)?hl.locationFlags:0;auto vf=seen?vs.viewStateFlags:0;
+  turn=(hf&XR_SPACE_LOCATION_ORIENTATION_VALID_BIT)&&(vf&XR_VIEW_STATE_ORIENTATION_VALID_BIT);bool headAt=turn&&(hf&XR_SPACE_LOCATION_POSITION_VALID_BIT),eyesAt=turn&&(vf&XR_VIEW_STATE_POSITION_VALID_BIT);known=headAt||eyesAt;
+  log.turn.step(!turn,dt);if(!turn)return;
+  log.place.step(!headAt||!eyesAt,dt);log.guess.step(known&&(!(hf&XR_SPACE_LOCATION_POSITION_TRACKED_BIT)||!(vf&XR_VIEW_STATE_POSITION_TRACKED_BIT)),dt);
+  hp=hl.pose;V3 was=lastHead;auto at=[](const XrVector3f&p){return V3{p.x,p.y,p.z};};
+  if(eyesAt){V3 a=at(v[0].pose.position),b=at(v[1].pose.position);float d=len(b-a);if(d>.04f&&d<.09f)apart=d;if(!headAt)lastHead=(a+b)*.5f;}
+  if(headAt)lastHead=at(hl.pose.position);
+  hp.position={lastHead.x,lastHead.y,lastHead.z};
+  if(!eyesAt)for(int i=0;i<2;i++){V3 p=lastHead+rot(poseM(hp),{(i?.5f:-.5f)*apart,0,0});v[i].pose.position={p.x,p.y,p.z};}
+  // A few seconds without a place: a word about it. Back again, but somewhere else: how to face the screen.
+  static const double WORD=3;if(!known){blind+=dt;if(blind>=WORD&&!told){told=true;say(6,"dark");}}
+  else{if(blind>0&&centered&&!rough&&len(lastHead-was)>.3f)say(6,"moved");blind=0;told=false;}
 }
 void Vr::frame(){
-  XrFrameWaitInfo wi{XR_TYPE_FRAME_WAIT_INFO};XrFrameState fs{XR_TYPE_FRAME_STATE};if(!ck(x.WaitFrame(ses,&wi,&fs),"wait")){lastT=0;return;}
-  XrFrameBeginInfo bi{XR_TYPE_FRAME_BEGIN_INFO};XrResult br=x.BeginFrame(ses,&bi);if(XR_FAILED(br)){trouble("frame begin",br);lastT=0;drain();picture();return;}
+  XrFrameWaitInfo wi{XR_TYPE_FRAME_WAIT_INFO};XrFrameState fs{XR_TYPE_FRAME_STATE};XrFrameBeginInfo bi{XR_TYPE_FRAME_BEGIN_INFO};
+  XrResult r=x.WaitFrame(ses,&wi,&fs);over(r);const char*what="frame wait";if(XR_SUCCEEDED(r)){r=x.BeginFrame(ses,&bi);over(r);what="frame begin";}
+  if(XR_FAILED(r)){trouble(what,r);lastT=0;steady.pause();drain();picture();settle(Frame::FAILED);if(run)std::this_thread::sleep_for(std::chrono::milliseconds(5));return;}
   double t=fs.predictedDisplayTime*1e-9,per=fs.predictedDisplayPeriod*1e-9;float dt=lastT>0?(float)std::min(.1,std::max(.001,t-lastT)):.014f;bool timed=lastT>0&&per>0,late=timed&&t-lastT>per*1.5;lastT=fs.shouldRender?t:0;
-  XrCompositionLayerProjectionView pv[2];XrCompositionLayerProjection lay{XR_TYPE_COMPOSITION_LAYER_PROJECTION};const XrCompositionLayerBaseHeader*ls[1]={(XrCompositionLayerBaseHeader*)&lay};bool drawn=false;
-  drain();s.bassL=bassL;s.bassR=bassR;picture();
+  XrCompositionLayerProjectionView pv[2];XrCompositionLayerProjection lay{XR_TYPE_COMPOSITION_LAYER_PROJECTION};const XrCompositionLayerBaseHeader*ls[1]={(XrCompositionLayerBaseHeader*)&lay};Frame f=Frame::HIDDEN;
+  drain();s.bassL=bassL;s.bassR=bassR;picture();mend();
   if(fs.shouldRender){
-    XrViewState vs{XR_TYPE_VIEW_STATE};XrView v[2]={{XR_TYPE_VIEW},{XR_TYPE_VIEW}};uint32_t n=0;XrViewLocateInfo li{XR_TYPE_VIEW_LOCATE_INFO};li.viewConfigurationType=XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;li.displayTime=fs.predictedDisplayTime;li.space=local;
-    XrSpaceLocation hl{XR_TYPE_SPACE_LOCATION};bool turn=XR_SUCCEEDED(x.LocateSpace(head,local,fs.predictedDisplayTime,&hl))&&(hl.locationFlags&XR_SPACE_LOCATION_ORIENTATION_VALID_BIT),place=turn&&(hl.locationFlags&XR_SPACE_LOCATION_POSITION_VALID_BIT);
-    XrResult vr=x.LocateViews(ses,&li,&vs,2,&n,v);bool see=XR_SUCCEEDED(vr)&&n==2&&(vs.viewStateFlags&XR_VIEW_STATE_ORIENTATION_VALID_BIT);if(XR_FAILED(vr))trouble("views",vr);
-    if(!turn||!see){log.lost++;release();lastT=0;steady.pause();s.step(dt);}
+    XrView v[2]={{XR_TYPE_VIEW},{XR_TYPE_VIEW}};XrPosef hp;bool turn=false,known=false;locate(fs.predictedDisplayTime,hp,v,turn,known,dt);
+    if(!turn){f=Frame::LOST;release();s.step(dt);}
     else{
-      // In a dark room the headset can lose where it is while it still knows which way it looks. The film goes on then,
-      // seen from where the head was last, instead of going black.
-      if(place){lastHead={hl.pose.position.x,hl.pose.position.y,hl.pose.position.z};}else{log.lost++;hl.pose.position={lastHead.x,lastHead.y,lastHead.z};}
-      if(vs.viewStateFlags&XR_VIEW_STATE_POSITION_VALID_BIT){auto&a=v[0].pose.position,&b=v[1].pose.position;float d=len(V3{b.x-a.x,b.y-a.y,b.z-a.z});if(d>.04f&&d<.09f)apart=d;}
-      else for(int i=0;i<2;i++){V3 p=lastHead+rot(poseM(hl.pose),{(i?.5f:-.5f)*apart,0,0});v[i].pose.position={p.x,p.y,p.z};}
-      bool w=wantCenter.exchange(false);if(!centered||w||(rough&&place)){center(poseM(hl.pose),wantLie);rough=!place;}
-      M4 hm=mul(base,poseM(hl.pose));input(fs.predictedDisplayTime,{hm.m[12],hm.m[13],hm.m[14]},dt);if(focused)rumble(nowS());s.step(dt);
-      drawn=true;
-      for(int i=0;i<2;i++){Eye&e=eye[i];if(!openEye(e)){drawn=false;glBindFramebuffer(GL_FRAMEBUFFER,0);if(e.held==2){x.ReleaseSwapchainImage(e.sc,nullptr);e.held=0;}continue;}
+      bool w=wantCenter.exchange(false);if(!centered||w||(rough&&known)){center(poseM(hp),wantLie);rough=!known;}
+      M4 hm=mul(base,poseM(hp));input(fs.predictedDisplayTime,{hm.m[12],hm.m[13],hm.m[14]},dt);if(focused)rumble(nowS());s.step(dt);
+      f=Frame::SHOWN;
+      for(int i=0;i<2&&f==Frame::SHOWN;i++){Eye&e=eye[i];if(!openEye(e)){f=Frame::FAILED;break;}
         int w=(int)(e.w*rs)&~1,h=(int)(e.h*rs)&~1;
         if(srgbCtl)glDisable(GL_FRAMEBUFFER_SRGB_EXT);glViewport(0,0,w,h);glEnable(GL_SCISSOR_TEST);glScissor(0,0,w,h);glDepthMask(GL_TRUE);glClearColor(0,0,0,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
-        M4 em=mul(base,poseM(v[i].pose));auto&f=v[i].fov;M4 P=perspFov(f.angleLeft,f.angleRight,f.angleUp,f.angleDown,.05f,250);s.view(mul(P,rigidInv(em)),{em.m[12],em.m[13],em.m[14]},i,h*P.m[5]/2);
-        const GLenum dz=GL_DEPTH_ATTACHMENT;glInvalidateFramebuffer(GL_FRAMEBUFFER,1,&dz);glDisable(GL_SCISSOR_TEST);glBindFramebuffer(GL_FRAMEBUFFER,0);XrResult r=x.ReleaseSwapchainImage(e.sc,nullptr);e.held=0;if(XR_FAILED(r)){trouble("eye image release",r);drawn=false;}
+        M4 em=mul(base,poseM(v[i].pose));auto&a=v[i].fov;M4 P=perspFov(a.angleLeft,a.angleRight,a.angleUp,a.angleDown,.05f,250);s.view(mul(P,rigidInv(em)),{em.m[12],em.m[13],em.m[14]},i,h*P.m[5]/2);
+        const GLenum dz=GL_DEPTH_ATTACHMENT;glInvalidateFramebuffer(GL_FRAMEBUFFER,1,&dz);glDisable(GL_SCISSOR_TEST);glBindFramebuffer(GL_FRAMEBUFFER,0);if(!closeEye(e))f=Frame::FAILED;
         pv[i]={XR_TYPE_COMPOSITION_LAYER_PROJECTION_VIEW};pv[i].pose=v[i].pose;pv[i].fov=v[i].fov;pv[i].subImage.swapchain=e.sc;pv[i].subImage.imageRect={{0,0},{w,h}};}
-      lay.space=local;lay.viewCount=2;lay.views=pv;log.inRow=drawn?0:log.inRow+1;}
+      lay.space=local;lay.viewCount=2;lay.views=pv;}
   }
-  XrFrameEndInfo ei{XR_TYPE_FRAME_END_INFO};ei.displayTime=fs.predictedDisplayTime;ei.environmentBlendMode=XR_ENVIRONMENT_BLEND_MODE_OPAQUE;ei.layerCount=drawn?1:0;ei.layers=drawn?ls:nullptr;XrResult er=x.EndFrame(ses,&ei);if(XR_FAILED(er)){trouble("frame end",er);log.inRow++;drawn=false;}
-  if(!drawn){lastT=0;steady.pause();}if(fs.shouldRender&&timed)adapt(late,drawn);report();
-  if(log.inRow>360){run=false;say(-1,("VR stopped: the headset couldn't show a picture. "+log.problem).c_str());}
+  // Every frame that began is ended, unless the session is gone.
+  bool show=f==Frame::SHOWN;XrFrameEndInfo ei{XR_TYPE_FRAME_END_INFO};ei.displayTime=fs.predictedDisplayTime;ei.environmentBlendMode=XR_ENVIRONMENT_BLEND_MODE_OPAQUE;ei.layerCount=show?1:0;ei.layers=show?ls:nullptr;
+  if(!gone){XrResult er=x.EndFrame(ses,&ei);over(er);if(XR_FAILED(er)){trouble("frame end",er);f=Frame::FAILED;}}
+  if(f!=Frame::SHOWN){lastT=0;steady.pause();}else if(timed)adapt(late,true);
+  report();settle(f);
 }
 void Vr::shutdown(){
   if(ses){x.DestroySession(ses);ses=XR_NULL_HANDLE;}if(inst){x.DestroyInstance(inst);inst=XR_NULL_HANDLE;}
