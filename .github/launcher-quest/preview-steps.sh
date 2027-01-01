@@ -55,6 +55,6 @@ tap 0 0.14 0.971; sleep 2; tap 0 0.5 0.893; sleep 14; do_ stick 0 1 0; shot 51-s
 do_ press 1 0; sleep 10; do_ press 1 0; sleep 58; do_ press 1 3; sleep 2; tap 0 0.902 0.733; shot 52-check-done 2; tap 0 0.5 0.893; sleep 1
 # Two profiles: pins and setups apart, also after a restart
 do_ profile 2; tap 0 0.08 0.06; shot 53-second-profile 2; tap 0 0.18 0.06; tap 0 0.596 0.789; sleep 1; tap 0 0.79 0.789; shot 54-second-saved 2
-do_ profile 1; tap 0 0.08 0.06; shot 55-first-again 2; tap 0 0.307 0.2; sleep 9; tap 0 0.113 0.2; sleep 9; tap 0 0.18 0.06; shot 56-first-back 2
+do_ profile 1; tap 0 0.08 0.06; shot 55-first-again 2; tap 0 0.307 0.2; sleep 9; tap 0 0.113 0.2; sleep 9; tap 0 0.18 0.06; shot 56-first-back 2; tap 0 0.5 0.789; sleep 1; shot 56b-elsewhere 2
 adb shell am force-stop com.nuvio.vr; sleep 2; go --ez preview true; sleep 45; look 0 -0.45; tap 0 0.08 0.06; shot 57-restarted 2; tap 0 0.18 0.06; shot 58-restarted-seat 2
 do_ profile 2; shot 59-restarted-second 2; tap 0 0.88 0.789; sleep 1; tap 0 0.5 0.542; shot 60-second-reset 2; do_ profile 1; shot 61-first-unchanged 2

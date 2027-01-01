@@ -80,11 +80,11 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
         QuestNative.start(this, if (preview) getExternalFilesDir(null)?.path else null)
         started = true
         val rooms = QuestRoom(this).also { room = it }
-        lifecycleScope.launch { profileManager.resolvedActiveProfileId.collect { if (it != null) { rooms.profile(it); tablets?.newProfile() } } }
         val friends = QuestParty(this, lifecycleScope, rooms, partyRepository)
         rooms.onMoved = friends::moved
         tablets = QuestTablets(this, rooms, friends)
         friends.start(if (preview) intent?.getStringExtra("party") else null)
+        lifecycleScope.launch { profileManager.resolvedActiveProfileId.collect { if (it != null) { rooms.profile(it); tablets?.newProfile() } } }
         rooms.load()
         followFile()
     }

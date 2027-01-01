@@ -152,10 +152,21 @@ class QuestRoom(private val context: Context) {
         onChange?.invoke()
     }
 
-    /** The launcher's profile, or another one: its own pins and setups from now on. Nobody is moved by it. */
+    /**
+     * The launcher's profile, or another one: its own pins and setups from now on. The first one since the app started
+     * comes into the place as it saved it, whoever was here last; later ones aren't moved.
+     */
     fun profile(id: Int) {
-        if (setups.applied == null) { setups.profile = id; setups.applied = setups.saved(place.key) != null }
+        val first = setups.profile == null
         setups.profile = id
+        if (first) {
+            val own = setups.applied ?: (setups.saved(place.key) != null)
+            if (!own) setups.usual = setup()
+            val was = seat
+            enter(own)
+            soundChanged()
+            if (seat != was) { QuestNative.seat(seat); onMoved?.invoke(false) }
+        }
         onChange?.invoke()
     }
 
@@ -206,19 +217,27 @@ class QuestRoom(private val context: Context) {
         val own = setups.applied == true
         if (!own) setups.usual = setup()
         index = i
-        before = -1
-        // A place with a setup of its own comes back that way; after it, the other places are as they were.
-        val mine = setups.saved(place.key)
-        val there = mine?.let { m -> place.seats.indexOfFirst { it.name == m.seat } }
-        seat = if (there != null && there >= 0) there else if (mine != null) place.best else savedSeat(i)
-        if (there == -1) mine?.let { onMissing?.invoke(it.seat) }
-        (mine ?: if (own) setups.usual else null)?.let { take(it) }
-        setups.applied = mine != null
+        enter(own)
         prefs.edit().putString("place", place.key).apply()
         val s = seat
         work.execute { if (i == index) { send(i, s); android.os.Handler(context.mainLooper).post { if (i == index) onMoved?.invoke(true) } } }
         startSound()
         onChange?.invoke()
+    }
+
+    /**
+     * Takes the seat of the place that was come to. A place with a setup of its own comes back that way; after it, the
+     * other places are as they were. [own]: a setup was in force until now.
+     */
+    private fun enter(own: Boolean) {
+        before = -1
+        val mine = setups.saved(place.key)
+        val there = mine?.let { m -> place.seats.indexOfFirst { it.name == m.seat } }
+        seat = if (there != null && there >= 0) there else if (mine != null) place.best else savedSeat(index)
+        if (there == -1) mine?.let { onMissing?.invoke(it.seat) }
+        (mine ?: if (own) setups.usual else null)?.let { take(it) }
+        setups.applied = mine != null
+        prefs.edit().putInt("seat_${place.key}", seat).apply()
     }
 
     fun surprise() = go((places.indices - index).random())
