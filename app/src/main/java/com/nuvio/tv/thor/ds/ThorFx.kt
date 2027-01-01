@@ -129,20 +129,18 @@ internal fun rememberScreenLight(): androidx.compose.runtime.State<ScreenLit?> {
     val sample by Ambilight.screenLight.collectAsState()
     val latest = androidx.compose.runtime.rememberUpdatedState(sample)
     val out = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<ScreenLit?>(null) }
-    androidx.compose.runtime.LaunchedEffect(Unit) {
-        var filter = ScreenLightFilter()
+    // Runs only while something is being read: no sample, no frame loop (and nothing lit).
+    val reading = sample != null
+    androidx.compose.runtime.LaunchedEffect(reading) {
+        if (!reading) { out.value = null; return@LaunchedEffect }
+        val filter = ScreenLightFilter()
         var last = 0L
         while (true) androidx.compose.runtime.withFrameMillis { t ->
             val dt = if (last == 0L) 16f else (t - last).toFloat().coerceIn(1f, 100f)
             last = t
-            val s = latest.value
-            if (s == null) {
-                if (filter.started) filter = ScreenLightFilter()
-                if (out.value != null) out.value = null
-            } else {
-                filter.step(s, SystemClock.uptimeMillis(), dt)
-                out.value = ScreenLit(filter.zones.copyOf(), filter.left.copyOf(), filter.right.copyOf())
-            }
+            val s = latest.value ?: return@withFrameMillis
+            filter.step(s, SystemClock.uptimeMillis(), dt)
+            out.value = ScreenLit(filter.zones.copyOf(), filter.left.copyOf(), filter.right.copyOf())
         }
     }
     return out

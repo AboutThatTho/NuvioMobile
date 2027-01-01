@@ -133,7 +133,7 @@ class ScreenLightTest {
         var t = 0L
         val ys = mutableListOf<Float>()
         for (step in 0..120) {
-            val v = 235 - step * 2 // fading out over about 5 s
+            val v = (235 - step * 2).coerceAtLeast(0) // fading out over about 5 s
             val c = (v shl 16) or (v shl 8) or v
             t += 40
             filter.step(sample(zonesOf(frame({ _, _ -> c })), t), t, 40f)
