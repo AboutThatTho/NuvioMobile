@@ -185,4 +185,19 @@ class TheaterScreenshots {
     }
     @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
     @Test fun shortSolo() = shoot("v4-short-theater-1") { val g = crowd(1); TheaterStill(g, sunset, now, idle = idleFor(g)) }
+
+    // ---- thor.21: light from the screen on the audience (rim light, shadowed backs, per-seat colour), cup holders.
+    private val brick = lit(listOf(0xFF6B3A2C, 0xFF8A4A35, 0xFFB0644A, 0xFFC27A5A, 0xFFB86A50, 0xFF9A5240, 0xFF7A4030, 0xFF5E3024), 0xFF7A4030, 0xFF6B3A2C)
+    @Test fun soloBrick() = shoot("v5-solo-brick-wall") { TheaterStill(crowd(1), brick, now) }
+    @Test fun soloBrickCinema() = shoot("v5-solo-brick-wall-cinema") { TheaterStill(crowd(1), brick, now, framing = Framing.Cinema) }
+    @Test fun fiveSplit() = shoot("v5-five-red-left-blue-right") {
+        TheaterStill(crowd(5), lit(List(4) { 0xFFE02020 } + List(4) { 0xFF2040E0 }, 0xFFE02020, 0xFF2040E0), now)
+    }
+    @Test fun fiveBrightLeft() = shoot("v5-five-bright-left-dark-right") {
+        TheaterStill(crowd(5), lit(List(3) { 0xFFFFE0B0 } + List(5) { 0xFF000000 }, 0xFFFFE0B0, 0xFF000000), now)
+    }
+    @Test fun fiveDim() = shoot("v5-five-dim-scene") { TheaterStill(crowd(5), lit(List(8) { 0xFF2A2030 }, 0xFF2A2030, 0xFF2A2030), now) }
+    @Test fun fifteenSky() = shoot("v5-fifteen-sky") { TheaterStill(crowd(15), lit(List(8) { 0xFF8EC5FF }, 0xFF8EC5FF, 0xFF8EC5FF), now) }
+    @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
+    @Test fun shortSoloBrick() = shoot("v5-short-solo-brick") { TheaterStill(crowd(1), brick, now) }
 }

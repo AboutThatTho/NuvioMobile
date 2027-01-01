@@ -4,17 +4,21 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -317,15 +321,17 @@ object TheaterScene {
                     val index = row * 5 + col
                     val s = spot(index, framing, guests.size)
                     val g = bySeat[index]
+                    // Where this seat is in the room (after the zoom), for the light reaching it from the screen.
+                    val sl = seatLight(l, W / 2 + (s.x - W / 2) * z, h + (s.y - h) * z, h)
                     withTransform({ translate(s.x, s.y); scale(s.k, s.k, Offset.Zero) }) {
                         var pose = IdlePose.NONE
                         if (g != null) {
                             val m = if (reducedMotion) Motion() else Motion.of(g, now, throwSide[index] ?: 1, duck[index] ?: 0f)
                             pose = if (reducedMotion) IdlePose.NONE else idle?.pose(g, now, m.active) ?: IdlePose.NONE
-                            drawPerson(g, l, m, pose, if (picking && !g.me) (if (g.id == pick) 1f else 0.3f) else 0f)
+                            drawPerson(g, l, sl, m, pose, if (picking && !g.me) (if (g.id == pick) 1f else 0.3f) else 0f)
                         }
                         translate(0f, s.seatDy) {
-                            drawSeat(l, seatAlpha)
+                            drawSeat(l, seatAlpha, sl, occupied = g != null, leftArm = col == 0)
                             if (g != null && g.me && solo) drawProps(l, pose)
                         }
                     }
@@ -339,33 +345,111 @@ object TheaterScene {
         }
     }
 
-    /** A cinema seat: a padded back tinted by the room's light, piping, and cup holders on its seams. */
-    fun DrawScope.drawSeat(l: FilmLight, alpha: Float = 1f) {
+    /**
+     * How the film lights one seat and whoever sits in it: the colour of the picture above the seat, how strongly its
+     * light reaches this far from the screen ([rim]), how dark the sides facing away from the screen are ([shade]),
+     * and which way the light leans (-1 from the left, 1 from the right).
+     */
+    class SeatLight(val color: Color, val rim: Float, val shade: Float, val lean: Float)
+
+    /** The light reaching a seat at ([x], [y]) in the room ([h] tall, the screen above its top edge). */
+    fun seatLight(l: FilmLight, x: Float, y: Float, h: Float): SeatLight {
+        val n = l.edge.size
+        fun at(u: Float): Color {
+            if (n == 0) return l.a
+            val p = (u.coerceIn(0f, 1f) * n - 0.5f).coerceIn(0f, n - 1f)
+            val i = p.toInt()
+            return lerp(l.edge[i], l.edge[min(i + 1, n - 1)], p - i)
+        }
+        val u = x / W
+        // Mostly the stretch of picture right above the seat, a little of the whole.
+        val color = lerp(at(u), l.a, 0.2f)
+        val left = at(u - 0.2f).luminance()
+        val right = at(u + 0.2f).luminance()
+        val lean = if (left + right > 0.02f) ((right - left) / (left + right)).coerceIn(-1f, 1f) else 0f
+        // 1 next to the screen, 0 at the bottom of the display: the light falls off towards you.
+        val depth = 1f - (y / h).coerceIn(0f, 1f)
+        val rim = (l.k / 0.9f * (0.5f + 0.6f * depth)).coerceIn(0f, 1f)
+        val shade = (0.6f - 0.22f * l.k * (0.5f + 0.5f * depth) + 0.12f * (1f - depth)).coerceIn(0.3f, 0.72f)
+        return SeatLight(color, rim, shade, lean)
+    }
+
+    /**
+     * Light from the screen on a shape seen from behind: a crescent along its edges that face the screen (the top,
+     * leaning towards the brighter side), in the colour of the picture above, added like light. Two passes: a soft
+     * wide one and a crisp thin one. [shapes] draws the silhouette in a colour and blend mode.
+     */
+    private fun DrawScope.litEdge(
+        sl: SeatLight, alpha: Float, bounds: Rect, notch: Float = 0f,
+        shapes: DrawScope.(Color, BlendMode) -> Unit,
+    ) {
+        for ((width, strength) in listOf(16f to 0.4f, 5f to 0.95f)) {
+            val a = (sl.rim * strength * alpha).coerceIn(0f, 1f)
+            if (a < 0.01f) continue
+            drawIntoCanvas { it.saveLayer(bounds, Paint().apply { this.alpha = a; blendMode = BlendMode.Screen }) }
+            shapes(sl.color, BlendMode.SrcOver)
+            translate(-sl.lean * width * 0.8f, width) { shapes(Color.Black, BlendMode.DstOut) }
+            // Someone sitting here blocks the light on the middle of the seat's edge.
+            if (notch > 0f) drawRect(
+                Brush.horizontalGradient(0f to Color.Transparent, 0.3f to Color.Black.copy(alpha = notch), 0.7f to Color.Black.copy(alpha = notch), 1f to Color.Transparent, startX = -85f, endX = 85f),
+                Offset(-85f, bounds.top), Size(170f, bounds.height), blendMode = BlendMode.DstOut,
+            )
+            drawIntoCanvas { it.restore() }
+        }
+    }
+
+    /** The sides of a shape facing away from the screen, in shadow: one even darkening over the whole silhouette. */
+    private fun DrawScope.shadowed(shade: Float, bounds: Rect, shapes: DrawScope.(Color, BlendMode) -> Unit) {
+        if (shade < 0.01f) return
+        drawIntoCanvas { it.saveLayer(bounds, Paint().apply { alpha = shade.coerceIn(0f, 1f) }) }
+        shapes(Color(0xFF05040B), BlendMode.SrcOver)
+        drawIntoCanvas { it.restore() }
+    }
+
+    private val SEAT_BOUNDS = Rect(-140f, 90f, 140f, 230f)
+
+    /**
+     * A cinema seat from behind: its back faces away from the screen, so it's mostly in shadow with the light along its
+     * top edge (less in the middle where someone sits); the armrest between seats with its cup holder.
+     */
+    fun DrawScope.drawSeat(l: FilmLight, alpha: Float = 1f, sl: SeatLight? = null, occupied: Boolean = false, leftArm: Boolean = true) {
         // The design's stops: #A13D46 → #140E17 at sunset, #505581 → #090A12 by the ocean: the walls' colour, muted.
         val lit = lerp(lerp(l.b, Color(0xFF7A7484), 0.3f), Color.Black, 0.15f)
-        val top = lerp(Color(0xFF4A2630), lit, (0.35f + 0.65f * l.k).coerceIn(0f, 1f))
+        val top = lerp(Color(0xFF3A1F29), lit, (0.2f + 0.35f * l.k).coerceIn(0f, 1f))
         drawPath(
             SEAT,
-            vertical(106f, 215f, 0f to top, 0.333f to lerp(top, Color(0xFF1C0F22), 0.45f), 0.667f to lerp(top, Color(0xFF120C1A), 0.72f), 1f to lerp(top, Color(0xFF0A0A12), 0.9f)),
+            vertical(106f, 215f, 0f to top, 0.333f to lerp(top, Color(0xFF1C0F22), 0.5f), 0.667f to lerp(top, Color(0xFF120C1A), 0.78f), 1f to lerp(top, Color(0xFF0A0A12), 0.92f)),
             alpha = alpha,
         )
-        drawPath(SEAT, lightOn(106f, 215f, l, 1f), alpha = 0.45f * alpha) // its top edge: about 35%
         line(PIPING, Color(0xFF160D21), 3f, alpha)
-        for (side in listOf(-1f, 1f)) {
-            val cx = 111f * side
-            round(cx - 16f, 154f, 32f, 70f, 13f, Color(0xFF171320), alpha)
-            // The armrest's upper lip catches the light (2 px).
-            round(cx - 13f, 155f, 26f, 2f, 1f, lerp(Color(0xFF6A5F78), l.a, 0.5f), (0.25f + 0.5f * l.k) * alpha)
-            ellipse(cx, 159f, 16f, 10f, Color(0xFF494050), alpha)
-            // The cup holder's inner bevel (2 px), then its dark well.
-            drawOval(Color(0xFF6E6478), Offset(cx - 14f, 152f), Size(28f, 14f), alpha = 0.7f * alpha, style = Stroke(2f))
-            ellipse(cx, 159f, 12f, 7f, INK, alpha)
+        if (sl != null) {
+            shadowed(sl.shade * 0.5f * alpha, SEAT_BOUNDS) { c, b -> drawPath(SEAT, c, blendMode = b) }
+            litEdge(sl, alpha, SEAT_BOUNDS, notch = if (occupied) 0.75f else 0f) { c, b -> drawPath(SEAT, c, blendMode = b) }
         }
+        // Armrests sit in the gaps between seats (236 apart): each seat draws the one on its right, the first also its left.
+        for (side in if (leftArm) listOf(-1f, 1f) else listOf(1f)) drawArmrest(118f * side, l, sl, alpha)
+    }
+
+    /** An armrest between two seats, seen from behind: its end, its top running towards the screen, and a cup holder in it. */
+    private fun DrawScope.drawArmrest(cx: Float, l: FilmLight, sl: SeatLight?, alpha: Float) {
+        val light = sl?.color ?: l.a
+        val rim = sl?.rim ?: (0.3f + 0.5f * l.k)
+        // The top, narrowing as it runs away towards the screen.
+        val topFace = Path().apply { moveTo(cx - 15f, 158f); lineTo(cx + 15f, 158f); lineTo(cx + 11f, 124f); lineTo(cx - 11f, 124f); close() }
+        drawPath(topFace, vertical(124f, 158f, 0f to lerp(Color(0xFF2A2233), light, 0.35f * rim), 1f to Color(0xFF17121E)), alpha = alpha)
+        // Its end, facing you (in shadow).
+        round(cx - 15f, 156f, 30f, 62f, 9f, Color(0xFF110D16), alpha)
+        round(cx - 13f, 157f, 26f, 2f, 1f, lerp(Color(0xFF4A4056), light, 0.5f), (0.2f + 0.5f * rim) * alpha)
+        // The cup holder, set into the top: a rim, the dark hole, and the light on its inside wall facing the screen.
+        ellipse(cx, 133f, 14f, 6f, lerp(Color(0xFF3A3244), light, 0.3f * rim), alpha)
+        ellipse(cx, 133.5f, 10.5f, 4.2f, INK, alpha)
+        drawArc(light, 20f, 140f, false, Offset(cx - 10.5f, 129.3f), Size(21f, 8.4f), alpha = (0.55f * rim * alpha).coerceIn(0f, 1f), style = Stroke(1.6f))
+        drawArc(lerp(Color(0xFF6A5F78), light, 0.5f), 200f, 140f, false, Offset(cx - 14f, 127f), Size(28f, 12f), alpha = (0.3f + 0.5f * rim) * alpha, style = Stroke(1.6f))
     }
 
     // ------------------------------------------------------------------------------------------------ people
 
-    private fun DrawScope.drawPerson(g: Guest, l: FilmLight, a: Motion, pose: IdlePose, outlined: Float) {
+    private fun DrawScope.drawPerson(g: Guest, l: FilmLight, sl: SeatLight, a: Motion, pose: IdlePose, outlined: Float) {
         val alpha = if (g.status == GuestStatus.Away) 0.38f else 1f
         withTransform({
             translate(a.dx + pose.dx, a.dy + pose.dy)
@@ -373,9 +457,9 @@ object TheaterScene {
         }) {
             if (outlined > 0f) drawOval(GOLD, Offset(-88f, -100f), Size(176f, 186f), alpha = outlined, style = Stroke(if (outlined >= 1f) 9f else 5f))
             // A reaction or throw moves the arms; else an idle gesture may (one arm, or both for a stretch).
-            if (a.active) drawAvatar(g.look, front = false, light = l, alpha = alpha, arms = a.arms, armSpread = a.spread, throwSide = a.throwSide, headTilt = pose.tilt)
-            else if (pose.side != 0) drawAvatar(g.look, front = false, light = l, alpha = alpha, armSpread = pose.up, throwSide = pose.side, headTilt = pose.tilt, handWave = pose.wave)
-            else drawAvatar(g.look, front = false, light = l, alpha = alpha, arms = pose.both, armSpread = if (pose.both > 0f) 1f else 0f, headTilt = pose.tilt)
+            if (a.active) drawAvatar(g.look, front = false, light = l, alpha = alpha, arms = a.arms, armSpread = a.spread, throwSide = a.throwSide, headTilt = pose.tilt, seatLight = sl)
+            else if (pose.side != 0) drawAvatar(g.look, front = false, light = l, alpha = alpha, armSpread = pose.up, throwSide = pose.side, headTilt = pose.tilt, handWave = pose.wave, seatLight = sl)
+            else drawAvatar(g.look, front = false, light = l, alpha = alpha, arms = pose.both, armSpread = if (pose.both > 0f) 1f else 0f, headTilt = pose.tilt, seatLight = sl)
         }
     }
 
@@ -504,6 +588,8 @@ object TheaterScene {
         headTilt: Float = 0f,
         /** The raised hand rocking (a wave), degrees. */
         handWave: Float = 0f,
+        /** From behind, in the room: the light reaching this seat (rim light and shadow); null: the design's even light. */
+        seatLight: SeatLight? = null,
     ) {
         val hair = look.hairTint
         val skin = look.skinColor
@@ -512,10 +598,11 @@ object TheaterScene {
         val l = if (front) null else light
 
         // Behind the body: long hair, ponytails, raised arms.
+        val dark = if (!front && seatLight != null) seatLight.shade * alpha else 0f
         withTransform({ rotate(headTilt, Offset(0f, 62f)) }) {
             when (style) {
-                HairStyle.Curls -> ellipse(0f, 8f, 78f, 84f, hair, alpha)
-                HairStyle.Ponytail -> ellipse(50f, 39f, 36f, 78f, hair, alpha)
+                HairStyle.Curls -> { ellipse(0f, 8f, 78f, 84f, hair, alpha); ellipse(0f, 8f, 78f, 84f, Color(0xFF05040B), dark) }
+                HairStyle.Ponytail -> { ellipse(50f, 39f, 36f, 78f, hair, alpha); ellipse(50f, 39f, 36f, 78f, Color(0xFF05040B), dark) }
                 else -> Unit
             }
         }
@@ -537,13 +624,49 @@ object TheaterScene {
         // Shoulders, neck, ears, head.
         drawPath(SHIRT, shirt, alpha = alpha)
         drawPath(SHIRT, cloth(61f, 145f), alpha = alpha)
-        if (l != null) drawPath(SHIRT, lightOn(61f, 145f, l, 0.72f), alpha = alpha) // shoulders: about 55%
+        val sl = if (front) null else seatLight
+        if (sl != null) {
+            // The back of the shirt faces away from the screen: in shadow, with light along the tops of the shoulders.
+            shadowed(sl.shade * alpha, BODY_BOUNDS) { c, b -> drawPath(SHIRT, c, blendMode = b) }
+            litEdge(sl, alpha, BODY_BOUNDS) { c, b -> drawPath(SHIRT, c, blendMode = b) }
+        } else if (l != null) drawPath(SHIRT, lightOn(61f, 145f, l, 0.72f), alpha = alpha) // shoulders: about 55%
         ellipse(0f, 76f, 43f, 17f, Color(0xFF0E0A23), 0.35f * alpha)
         round(-21f, 32f, 42f, 49f, 15f, skin, alpha)
-        withTransform({ rotate(headTilt, Offset(0f, 62f)) }) { drawHead(look, front, l, hair, skin, shirt, style, alpha) }
+        if (sl != null) round(-21f, 32f, 42f, 49f, 15f, Color(0xFF05040B), sl.shade * alpha)
+        withTransform({ rotate(headTilt, Offset(0f, 62f)) }) {
+            drawHead(look, front, if (sl != null) null else l, hair, skin, shirt, style, alpha, shine = sl == null)
+            if (sl != null) {
+                // The back of the head in shadow; the film's light along the top of the hair and the rims of the ears.
+                shadowed(sl.shade * alpha, HEAD_BOUNDS) { c, b -> headShapes(style, c, b) }
+                litEdge(sl, alpha, HEAD_BOUNDS) { c, b -> headShapes(style, c, b) }
+            }
+        }
     }
 
-    private fun DrawScope.drawHead(look: TheaterLook, front: Boolean, l: FilmLight?, hair: Color, skin: Color, shirt: Color, style: HairStyle, alpha: Float) {
+    private val BODY_BOUNDS = Rect(-110f, 40f, 110f, 160f)
+    private val HEAD_BOUNDS = Rect(-110f, -130f, 110f, 120f)
+
+    /** The head from behind as one silhouette (ears, nape, hair), in one colour: for its shadow and its rim light. */
+    private fun DrawScope.headShapes(style: HairStyle, c: Color, b: BlendMode) {
+        fun oval(cx: Float, cy: Float, rx: Float, ry: Float) = drawOval(c, Offset(cx - rx, cy - ry), Size(2 * rx, 2 * ry), blendMode = b)
+        fun rr(x: Float, y: Float, w: Float, h: Float, r: Float) = drawRoundRect(c, Offset(x, y), Size(w, h), CornerRadius(r, r), blendMode = b)
+        fun p(path: Path) = drawPath(path, c, blendMode = b)
+        oval(-63f, 13f, 15f, 20f); oval(63f, 13f, 15f, 20f)
+        rr(-65f, -55f, 130f, 121f, 52f)
+        rr(-67f, -59f, 134f, 112f, 46f)
+        when (style) {
+            HairStyle.Bun -> { oval(0f, -72f, 36f, 33f); rr(-29f, -58f, 58f, 16f, 8f); p(BUN) }
+            HairStyle.Spiky -> p(SPIKY)
+            HairStyle.Curls -> { RING.forEach { oval(it.x, it.y - 13f, 29f, 29f) }; oval(0f, -43f, 51f, 26f) }
+            HairStyle.Beard, HairStyle.Short -> p(SHORT)
+            HairStyle.Coils -> { RING.forEach { oval(it.x, it.y - 25f, 21f, 21f) }; oval(0f, -43f, 51f, 26f) }
+            HairStyle.Ponytail -> { oval(33f, -72f, 36f, 33f); rr(4f, -58f, 58f, 16f, 8f); p(PONY) }
+            HairStyle.Beanie -> { p(BEANIE); rr(-76f, -50f, 152f, 34f, 14f); oval(0f, -84f, 19f, 19f) }
+            HairStyle.TopKnot -> { oval(0f, -72f, 36f, 33f); rr(-29f, -58f, 58f, 16f, 8f); p(KNOT); oval(0f, 46f, 22f, 57f) }
+        }
+    }
+
+    private fun DrawScope.drawHead(look: TheaterLook, front: Boolean, l: FilmLight?, hair: Color, skin: Color, shirt: Color, style: HairStyle, alpha: Float, shine: Boolean = true) {
         for (side in listOf(-1f, 1f)) {
             ellipse(63f * side, 13f, 15f, 20f, skin, alpha)
             ellipse(66f * side, 14f, 6f, 10f, SKIN_INNER, 0.38f * alpha)
@@ -565,7 +688,7 @@ object TheaterScene {
             ellipse(cx, cy, rx, ry, hair, alpha)
             if (l != null) ellipse(cx, cy, rx, ry, lightOn(cy - ry, cy + ry, l, 1f), alpha) else ellipse(cx, cy, rx, ry, cloth(cy - ry, cy + ry), alpha)
         }
-        fun shine() = SHINE.forEach { line(it, Color(0x26F6F8FB), 4f, alpha) }
+        fun shine() { if (shine) SHINE.forEach { line(it, Color(0x26F6F8FB), 4f, alpha) } }
 
         when (style) {
             HairStyle.Bun -> { blob(0f, -72f, 36f, 33f); round(-29f, -58f, 58f, 16f, 8f, shirt, alpha); fill(BUN, -73f, 16f); shine() }

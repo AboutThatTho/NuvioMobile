@@ -74,6 +74,7 @@ internal class DualScreenPresentationController(
         if (cursor == null) cursor = TouchpadCursor(activity)
         cursor?.let { DualScreenInput.attach(activity, it) }
         runCatching { displayManager.registerDisplayListener(this, handler) }
+        com.nuvio.tv.livetv.ui.LiveTvSecondScreen.showGuide = ::liveGuideBelow
         val newScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         scope = newScope
         newScope.launch {
@@ -86,6 +87,7 @@ internal class DualScreenPresentationController(
                         reportedThisVideo = false
                     }
                     playerActive = active
+                    topBars(hidden = active)
                     Ambilight.setVideoActive(active)
                     DualScreenFeatures.refreshAll()
                     refresh()
@@ -93,11 +95,41 @@ internal class DualScreenPresentationController(
         }
     }
 
+    /**
+     * While something plays, the top screen's back / home bar is hidden too (a swipe from the edge brings it back for a
+     * moment), so the picture has the whole screen, in Live TV as well.
+     */
+    private fun topBars(hidden: Boolean) {
+        runCatching {
+            val w = activity.window
+            androidx.core.view.WindowInsetsControllerCompat(w, w.decorView).apply {
+                systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                if (hidden) hide(androidx.core.view.WindowInsetsCompat.Type.navigationBars())
+                else show(androidx.core.view.WindowInsetsCompat.Type.navigationBars())
+            }
+        }
+    }
+
+    /**
+     * Live TV: the guide goes to the bottom screen (its Guide tab) and the picture stays full screen on top. Only while
+     * a channel plays with the remote showing; already on the Guide tab, Back leaves full screen as before.
+     */
+    private fun liveGuideBelow(): Boolean {
+        val s = DualScreenBridge.state.value ?: return false
+        if (s.liveChannelKey == null || presentation == null || !DualScreenGamepad.remoteVisible) return false
+        if (DualScreenGamepad.ui.value.tab == RemoteTab.Guide && !CinemaView.on.value) return false
+        if (CinemaView.on.value) CinemaView.close()
+        DualScreenGamepad.selectTab(RemoteTab.Guide)
+        return true
+    }
+
     fun onStop() {
         if (!started) return
         started = false
         scope?.cancel()
         scope = null
+        com.nuvio.tv.livetv.ui.LiveTvSecondScreen.showGuide = null
+        if (playerActive) topBars(hidden = false)
         runCatching { displayManager.unregisterDisplayListener(this) }
         handler.removeCallbacks(dismissRunnable)
         dismissPresentation()

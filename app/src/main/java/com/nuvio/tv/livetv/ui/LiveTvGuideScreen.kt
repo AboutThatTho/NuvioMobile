@@ -3077,11 +3077,13 @@ private fun LiveTvGuideScreenBody(
                 }
             }
             LiveTvPlayerScreen(
-                onBack = { if (!phoneTurn.waitsToLeave()) leaveFullscreen(stop = false) },
+                // A second screen (the Thor's) takes the guide first: the picture stays full screen; Back again leaves as before.
+                onBack = { if (!phoneTurn.waitsToLeave() && (viewModel.catchup.value?.recordingId != null || !LiveTvSecondScreen.tookGuide())) leaveFullscreen(stop = false) },
                 onStop = { leaveFullscreen(stop = true) },
                 onFindInNuvio = { com.nuvio.tv.livetv.record.RecordingLaunch.clearReturn(); com.nuvio.tv.livetv.sports.SportsLaunch.clearReturn(); fullscreenComing = false; fullscreenShown = false; exitFullscreenTick++; onFindInNuvio() },
                 onOpenNuvioTitle = { t -> com.nuvio.tv.livetv.record.RecordingLaunch.clearReturn(); com.nuvio.tv.livetv.sports.SportsLaunch.clearReturn(); fullscreenComing = false; fullscreenShown = false; exitFullscreenTick++; onOpenNuvioTitle(t) },
-                onOpenGuide = {
+                onOpenGuide = guide@{
+                    if (LiveTvSecondScreen.tookGuide()) return@guide
                     // The TV Guide tile: the guide itself, never back to Sports or Recordings.
                     com.nuvio.tv.livetv.record.RecordingLaunch.clearReturn()
                     com.nuvio.tv.livetv.sports.SportsLaunch.clearReturn()
