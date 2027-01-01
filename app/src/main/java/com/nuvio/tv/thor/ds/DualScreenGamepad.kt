@@ -141,6 +141,15 @@ internal fun moreEntries(state: DualScreenPlayerState): List<MoreEntry> = buildL
     )
     add(
         MoreEntry(
+            "Screen light",
+            Icons.Rounded.LightMode,
+            if (DualScreenSettings.isOn(DualScreenSettings.Feature.ScreenVivid)) "Vivid" else "Natural",
+        ) { DualScreenFeatures.toggle(DualScreenSettings.Feature.ScreenVivid) },
+    )
+    add(MoreEntry("Light test strip", Icons.Rounded.LightMode, if (ScreenLightDebug.on) "On" else "Off") { ScreenLightDebug.on = !ScreenLightDebug.on })
+    if (ScreenLightDebug.on) add(MoreEntry("Copy light log", Icons.Rounded.LightMode) { Ambilight.copyLightLog() })
+    add(
+        MoreEntry(
             "4D lighting",
             Icons.Rounded.Bolt,
             if (DualScreenSettings.isOn(DualScreenSettings.Feature.FourDLighting)) "On" else "Off",

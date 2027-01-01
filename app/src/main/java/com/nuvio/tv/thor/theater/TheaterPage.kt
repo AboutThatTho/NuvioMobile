@@ -82,7 +82,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.core.party.PartyChat
-import com.nuvio.tv.thor.ds.AmbiColors
+import com.nuvio.tv.thor.ds.drawLightSwatches
 import com.nuvio.tv.thor.ds.Ambilight
 import com.nuvio.tv.thor.ds.CinemaView
 import com.nuvio.tv.thor.ds.DualScreenBridge
@@ -395,6 +395,7 @@ private fun RoomCanvas(
     val text = rememberTextMeasurer()
     val current by rememberUpdatedState(guests)
     val tap by rememberUpdatedState(onTap)
+    val raw = com.nuvio.tv.thor.ds.Ambilight.screenLight.collectAsState()
     Canvas(
         modifier.pointerInput(framing, shiftY) {
             detectTapGestures { o ->
@@ -415,6 +416,7 @@ private fun RoomCanvas(
             if (banner != null && (now - banner.at < 2_400L || banner.at == 0L)) drawBanner(banner.line, banner.paused, if (banner.at == 0L) 1_000L else now - banner.at, text)
             else if (paused && shiftY == 0f) drawPausePill()
         }
+        drawLightSwatches(raw.value)
     }
 }
 
@@ -510,71 +512,74 @@ private fun rememberClock(): State<Long> {
 }
 
 /**
- * The film's light for the room, from Ambilight: the middle of the picture's bottom edge lights the heads, its sides the
- * walls; strength is the square root of the picture's brightness. Eased in linear light: 120 ms to rise, 320 ms to fall,
- * and to nothing below 2% brightness. A pause keeps the last frame's light.
+ * The film's light for the room: the shared screen light (the same filtered sample as Glow and the remote, see
+ * ScreenLightFilter), turned into the room's light here without any second smoothing. Lights up / down eases over
+ * 320 ms. Nothing being read: the design's warm room.
  */
 @Composable
 private fun rememberFilmLight(): State<FilmLight> {
-    val colors by Ambilight.colors.collectAsState()
+    val lit = com.nuvio.tv.thor.ds.rememberScreenLight()
     val lighting by TheaterPrefs.lighting.collectAsState()
-    val target by rememberUpdatedState(filmLightOf(colors, lighting))
-    val out = remember { mutableStateOf(target) }
+    val lightsUp by rememberUpdatedState(lighting)
+    val out = remember { mutableStateOf(filmLightOf(lit.value, if (lighting) 1f else 0.45f)) }
     LaunchedEffect(Unit) {
         var last = 0L
-        var a = linear(out.value.a); var b = linear(out.value.b); var k = out.value.k
-        var edge = out.value.edge.map(::linear)
+        var dim = if (lightsUp) 1f else 0.45f
         while (true) withFrameMillis { t ->
             val dt = if (last == 0L) 16f else (t - last).toFloat().coerceIn(1f, 100f)
             last = t
-            val goal = target
-            val rate = 1f - exp(-dt / if (goal.k > k) 120f else 320f)
-            k += (goal.k - k) * rate
-            val c = 1f - exp(-dt / 200f)
-            val ga = linear(goal.a); val gb = linear(goal.b)
-            a = FloatArray(3) { a[it] + (ga[it] - a[it]) * c }
-            b = FloatArray(3) { b[it] + (gb[it] - b[it]) * c }
-            val goalEdge = goal.edge.map(::linear)
-            edge = if (edge.size != goalEdge.size) goalEdge else List(edge.size) { j -> FloatArray(3) { edge[j][it] + (goalEdge[j][it] - edge[j][it]) * c } }
-            out.value = FilmLight(srgb(a), srgb(b), k, edge.map(::srgb))
+            dim += ((if (lightsUp) 1f else 0.45f) - dim) * (1f - exp(-dt / 320f))
+            out.value = filmLightOf(lit.value, dim)
         }
     }
     return out
 }
 
-internal fun filmLightOf(c: AmbiColors?, lightsUp: Boolean): FilmLight {
-    val dim = if (lightsUp) 1f else 0.45f
-    if (c == null) return FilmLight.DEFAULT.copy(k = FilmLight.DEFAULT.k * dim)
-    val edge = c.edge.ifEmpty { listOf(c.left, c.right) }
-    val n = edge.size
-    val middle = if (n >= 4) edge.subList(n / 4, n - n / 4) else edge
-    val lum = edge.map { Color(it).luminance() }.average().toFloat()
-    val u = sqrt(lum.coerceAtLeast(0f))
-    // A bright, pale picture lights the room strongly but keeps its colour: no washing the room out to white.
-    val k = if (lum < 0.02f) 0f else min(0.9f, u * 1.2f)
-    return FilmLight(vivid(average(middle), 0.95f), vivid(average(listOf(c.left, c.right)), 0.8f), k * dim, edge.map { vivid(Color(it), 0.95f) })
-}
-
-private fun average(colors: List<Int>): Color {
-    var r = 0f; var g = 0f; var b = 0f; var w = 0f
-    colors.forEach {
-        val c = Color(it); val weight = 0.2f + c.luminance()
-        r += c.red * weight; g += c.green * weight; b += c.blue * weight; w += weight
+/**
+ * The room's light from the screen light. Intensity comes from the scene's luminance, once: a smooth fade in between
+ * 0.5% and 2.5% (so black leaves only the aisle lights), then the square root, capped at 0.9, times [dim]. Colours are
+ * every zone divided by the brightest channel of any zone: zones keep their energy relative to each other (a black
+ * zone beside an orange one stays black), no colour is pushed (Natural; Vivid is applied once, at the sample), and a
+ * bright, nearly neutral picture is marked [FilmLight.pale] so the room takes a softer spill instead of going grey.
+ */
+internal fun filmLightOf(lit: com.nuvio.tv.thor.ds.ScreenLit?, dim: Float): FilmLight {
+    if (lit == null) return FilmLight.DEFAULT.copy(k = FilmLight.DEFAULT.k * dim)
+    val z = lit.zones
+    val n = lit.count
+    if (n == 0) return FilmLight.DEFAULT.copy(k = 0f)
+    var y = 0f; var top = 0f
+    val mean = FloatArray(3)
+    for (i in 0 until n) {
+        val r = z[i * 3]; val g = z[i * 3 + 1]; val b = z[i * 3 + 2]
+        y += 0.2126f * r + 0.7152f * g + 0.0722f * b
+        top = max(top, max(r, max(g, b)))
+        mean[0] += r; mean[1] += g; mean[2] += b
     }
-    return if (w == 0f) Color.Gray else Color(r / w, g / w, b / w)
+    y /= n
+    for (c in 0 until 3) mean[c] /= n
+    val fade = smoothstep(0.005f, 0.025f, y)
+    val k = min(0.9f, sqrt(y) * 1.2f) * fade * dim
+    if (top < 1e-5f) return FilmLight(Color.Black, Color.Black, 0f, List(n) { Color.Black })
+    fun col(r: Float, g: Float, b: Float, over: Float) = com.nuvio.tv.thor.ds.linearToColor(r / over, g / over, b / over)
+    val edge = List(n) { i -> col(z[i * 3], z[i * 3 + 1], z[i * 3 + 2], top) }
+    val from = if (n >= 4) n / 4 else 0
+    val to = if (n >= 4) n - n / 4 else n
+    val mid = FloatArray(3)
+    for (i in from until to) for (c in 0 until 3) mid[c] += z[i * 3 + c] / (to - from)
+    val wall = FloatArray(3) { (lit.left[it] + lit.right[it]) / 2f }
+    val wallTop = max(top, max(wall[0], max(wall[1], wall[2])))
+    // Bright and nearly neutral (white, a pale sky): above 55% luminance with the colour's channels within 0.10.
+    val shown = com.nuvio.tv.thor.ds.linearToColor(mean[0], mean[1], mean[2])
+    val spread = max(shown.red, max(shown.green, shown.blue)) - min(shown.red, min(shown.green, shown.blue))
+    val pale = smoothstep(0.55f, 0.7f, y) * (1f - smoothstep(0.06f, 0.10f, spread))
+    return FilmLight(col(mid[0], mid[1], mid[2], top), col(wall[0], wall[1], wall[2], wallTop), k, edge, pale)
 }
 
-/** A picture colour as light: full strength (the brightness lives in k) and a little richer. */
-private fun vivid(c: Color, ceiling: Float): Color {
-    val top = max(c.red, max(c.green, c.blue))
-    if (top < 0.02f) return Color(0xFF8A7F99)
-    val grey = (c.red + c.green + c.blue) / 3f
-    fun ch(v: Float) = ((grey + (v - grey) * 1.45f) / top * ceiling).coerceIn(0f, 1f)
-    return Color(ch(c.red), ch(c.green), ch(c.blue))
+private fun smoothstep(a: Float, b: Float, x: Float): Float {
+    val t = ((x - a) / (b - a)).coerceIn(0f, 1f)
+    return t * t * (3f - 2f * t)
 }
 
-private fun linear(c: Color) = floatArrayOf(c.red.pow(2.2f), c.green.pow(2.2f), c.blue.pow(2.2f))
-private fun srgb(v: FloatArray) = Color(v[0].coerceIn(0f, 1f).pow(1 / 2.2f), v[1].coerceIn(0f, 1f).pow(1 / 2.2f), v[2].coerceIn(0f, 1f).pow(1 / 2.2f))
 
 // ------------------------------------------------------------------------------------------------ who sits where
 

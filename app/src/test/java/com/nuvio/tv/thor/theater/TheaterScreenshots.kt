@@ -103,10 +103,14 @@ class TheaterScreenshots {
 
     // ---- The real colour path (filmLightOf), for the pictures Ron saw go wrong.
     private fun lit(edge: List<Long>, left: Long, right: Long) =
-        filmLightOf(com.nuvio.tv.thor.ds.AmbiColors(edge.map { it.toInt() }, left.toInt(), right.toInt()), true)
+        filmLightOf(com.nuvio.tv.thor.ds.ScreenLit.of(List(16) { edge[it * edge.size / 16].toInt() }, left.toInt(), right.toInt()), 1f)
     @Test fun pathWhite() = shoot("v3-path-white") { TheaterStill(party(), lit(List(8) { 0xFFFFFFFF }, 0xFFFFFFFF, 0xFFFFFFFF), now, framing = Framing.Cinema) }
     @Test fun pathSky() = shoot("v3-path-pale-sky") { TheaterStill(party(), lit(List(8) { 0xFFD8E6F7 }, 0xFFE9D9EC, 0xFFD2E2F5), now, framing = Framing.Cinema) }
     @Test fun pathBlack() = shoot("v3-path-black") { TheaterStill(party(), lit(List(8) { 0xFF000000 }, 0xFF000000, 0xFF000000), now, framing = Framing.Cinema) }
+    @Test fun pathBlackOrange() = shoot("v4-path-black-beside-orange") {
+        TheaterStill(party(), lit(List(4) { 0xFF000000 } + List(4) { 0xFFFF8A20 }, 0xFF000000, 0xFFFF8A20), now, framing = Framing.Cinema)
+    }
+    @Test fun pathDim() = shoot("v4-path-dim-grey") { TheaterStill(party(), lit(List(8) { 0xFF202020 }, 0xFF202020, 0xFF202020), now, framing = Framing.Cinema) }
     @Test fun pathRedBlue() = shoot("v3-path-red-left-blue-right") {
         TheaterStill(party(), lit(List(4) { 0xFFE02020 } + List(4) { 0xFF2040E0 }, 0xFFE02020, 0xFF2040E0), now, framing = Framing.Cinema)
     }

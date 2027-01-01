@@ -60,6 +60,11 @@ internal object Ambilight {
     private val mutableEnabled = MutableStateFlow(false)
     val enabled: StateFlow<Boolean> = mutableEnabled.asStateFlow()
 
+    private val mutableScreenLight = MutableStateFlow<ScreenSample?>(null)
+    /** The film's light for the bottom screen (Glow, the theater, the remote): one sample per frame, see ScreenLight. */
+    val screenLight: StateFlow<ScreenSample?> = mutableScreenLight.asStateFlow()
+    private val cutGate = ScreenCutGate()
+
     private val mutableColors = MutableStateFlow<AmbiColors?>(null)
     val colors: StateFlow<AmbiColors?> = mutableColors.asStateFlow()
 
@@ -86,6 +91,16 @@ internal object Ambilight {
     }
 
     fun isSampling(): Boolean = running
+
+    /** Light test strip: the last samples (zone colours, luminance, coverage, source, frame time) to the clipboard. */
+    fun copyLightLog() {
+        val host = activity ?: return
+        runCatching {
+            val clip = host.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            clip.setPrimaryClip(android.content.ClipData.newPlainText("Nuvio Thor light log", ScreenLightDebug.text()))
+            android.widget.Toast.makeText(host, "Light log copied", android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
 
     /** The watch-party theater is on screen: it wants the picture's bottom strip for its projector light. */
     @Volatile var theaterOpen = false
@@ -154,6 +169,7 @@ internal object Ambilight {
             handler.removeCallbacks(sampleRunnable)
             smoothed = null
             mutableColors.value = null
+            mutableScreenLight.value = null
             if (enabled.value) mutableStatus.value = "Waiting for a video"
             if (!RingEffects.running && !RadioRings.running) JoystickLights.restore()
         }
@@ -176,6 +192,7 @@ internal object Ambilight {
     fun clearExternal() {
         if (running) return
         mutableColors.value = null
+        mutableScreenLight.value = null
         mutableAmbientStrip.value = null
         if (!RingEffects.running && !RadioRings.running) JoystickLights.restore()
     }
@@ -341,6 +358,7 @@ internal object Ambilight {
     }
 
     private fun process(frame: Bitmap, source: String, surfaces: Int) {
+        val startedAt = android.os.SystemClock.uptimeMillis()
         val width = frame.width
         val height = frame.height
         val pixels = IntArray(width * height)
@@ -364,9 +382,10 @@ internal object Ambilight {
         val vivid = DualScreenSettings.isOn(DualScreenSettings.Feature.VividColors)
         val raw = FloatArray(weights.size * 3)
         for ((index, w) in weights.withIndex()) AmbilightAnalysis.spot(analysis, w, vivid, raw, index * 3)
+        publishScreenLight(analysis, source, startedAt)
 
         // Ambient mode: the strip of picture under the bottom screen, for its blurred continuation.
-        if (DualScreenSettings.isOn(DualScreenSettings.Feature.AmbientMode) || theaterOpen) {
+        if (DualScreenSettings.isOn(DualScreenSettings.Feature.AmbientMode)) {
             mutableAmbientStrip.value = AmbilightAnalysis.ambientStrip(pixels, width, top, left, columns, rows)
         }
 
@@ -437,6 +456,25 @@ internal object Ambilight {
             }
             mutableStatus.value = "Reading $source$barsNote · #%06X".format(colors.edge[colors.edge.size / 2] and 0xFFFFFF)
         }
+    }
+
+    /**
+     * The screen light from this frame's analysis: the three rows next to the hinge in 16 zones, subtitles and logos
+     * left out, the walls from their own spots. Natural unless Vivid screen light is on (applied here, once).
+     */
+    private fun publishScreenLight(a: AmbilightAnalysis.Frame, source: String, startedAt: Long) {
+        val coverage = FloatArray(ScreenLight.ZONES)
+        val zones = ScreenLight.zones(a.r, a.g, a.b, a.mask, a.columns, a.rows, coverage = coverage)
+        val left = weights.getOrNull(EDGE_COLUMNS)?.let { ScreenLight.side(a.r, a.g, a.b, a.mask, it) } ?: floatArrayOf(0f, 0f, 0f)
+        val right = weights.getOrNull(EDGE_COLUMNS + 1)?.let { ScreenLight.side(a.r, a.g, a.b, a.mask, it) } ?: floatArrayOf(0f, 0f, 0f)
+        if (DualScreenSettings.isOn(DualScreenSettings.Feature.ScreenVivid)) {
+            for (i in 0 until ScreenLight.ZONES) ScreenLight.vivid(zones, i * 3)
+            ScreenLight.vivid(left); ScreenLight.vivid(right)
+        }
+        val now = android.os.SystemClock.uptimeMillis()
+        val sample = ScreenSample(zones, coverage, left, right, now, cutGate.check(zones, a.cut), source, (now - startedAt).toFloat())
+        mutableScreenLight.value = sample
+        ScreenLightDebug.record(sample)
     }
 
     private fun average(pixels: IntArray, width: Int, x0: Int, x1: Int, y0: Int, y1: Int, out: FloatArray, at: Int) {

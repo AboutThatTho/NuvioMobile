@@ -156,11 +156,12 @@ internal fun DualScreenSearchKeyboard(
     }
 
     val glow by Ambilight.colors.collectAsState()
+    val screenLight = rememberScreenLight()
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(DualBackground)
-            .ambilightGlow(glow)
+            .ambilightGlow(glow) { screenLight.value }
             .padding(horizontal = 10.dp, vertical = 10.dp),
     ) {
         Box(

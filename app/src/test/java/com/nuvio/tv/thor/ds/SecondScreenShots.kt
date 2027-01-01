@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -166,25 +167,36 @@ class SecondScreenShots {
     @Test fun cardGuest() = shoot("v2-party-guest", party(me = "m0", host = "m1"))
     @Test fun cardFull() = shoot("v2-party-full", party(me = "m2", host = "m1", count = 8, max = 8))
 
-    // Glow: light cast down from a sky-blue-to-sunset picture's bottom edge (no copy of the picture).
-    @Test fun castGlow() {
-        val edge = listOf(0xFF8EC5FF, 0xFFA9D0FF, 0xFFD7C6F0, 0xFFF2B8C6, 0xFFFFB07A, 0xFFFF8A4C, 0xFFE0603A, 0xFF9A3A2E).map { it.toInt() }
-        val colors = AmbiColors(edge, 0xFF6FA8FF.toInt(), 0xFFB0442E.toInt())
+    private val sunsetEdge = listOf(0xFF8EC5FF, 0xFFA9D0FF, 0xFFD7C6F0, 0xFFF2B8C6, 0xFFFFB07A, 0xFFFF8A4C, 0xFFE0603A, 0xFF9A3A2E).map { it.toInt() }
+    /** The shared screen light, settled: each colour over two of the 16 zones. */
+    private fun litOf(edge: List<Int>, left: Int, right: Int) = ScreenLit.of(List(16) { edge[it * edge.size / 16] }, left, right)
+
+    private fun glowShot(name: String, lit: ScreenLit, swatches: ScreenSample? = null) {
         compose.mainClock.autoAdvance = false
-        compose.setContent { androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(Color.Black).castLight(colors, null)) }
+        compose.setContent {
+            androidx.compose.foundation.layout.Box(
+                Modifier.fillMaxSize().background(Color.Black).drawBehind {
+                    drawCast(lit.edge(), lit.leftColor(), lit.rightColor(), 1f)
+                    drawLightSwatches(swatches)
+                },
+            )
+        }
         compose.mainClock.advanceTimeBy(300)
-        compose.onRoot().captureRoboImage("$out/v2-glow-cast.png")
+        compose.onRoot().captureRoboImage("$out/$name.png")
     }
 
-    // The same light over the remote.
+    // Glow: light cast down from a sky-blue-to-sunset picture's bottom edge (no copy of the picture).
+    @Test fun castGlow() = glowShot("v2-glow-cast", litOf(sunsetEdge, 0xFF6FA8FF.toInt(), 0xFFB0442E.toInt()))
+
+    // The same light over the remote (the 16 zones averaged in pairs: 8).
     @Test fun remoteLit() {
-        val edge = listOf(0xFF8EC5FF, 0xFFA9D0FF, 0xFFD7C6F0, 0xFFF2B8C6, 0xFFFFB07A, 0xFFFF8A4C, 0xFFE0603A, 0xFF9A3A2E).map { it.toInt() }
+        val lit = litOf(sunsetEdge, 0xFF6FA8FF.toInt(), 0xFFB0442E.toInt())
         val h = host()
         DualScreenGamepad.selectTab(RemoteTab.Subtitles)
         compose.mainClock.autoAdvance = false
         compose.setContent {
             ThorDsTheme {
-                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().ambilightGlow(AmbiColors(edge, 0xFF6FA8FF.toInt(), 0xFFB0442E.toInt()))) {
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().ambilightGlow(null) { lit }) {
                     DualScreenRemote(state = lastLight, actions = null, host = h, onHide = {})
                 }
             }
@@ -193,15 +205,35 @@ class SecondScreenShots {
         compose.onRoot().captureRoboImage("$out/v2-remote-lit.png")
     }
 
-    // ---- Glow from a real strip: red on the left of the picture's bottom edge, blue on the right.
-    @Test fun castGlowStrip() {
-        val strip = android.graphics.Bitmap.createBitmap(64, 8, android.graphics.Bitmap.Config.ARGB_8888)
-        for (x in 0 until 64) for (y in 0 until 8) strip.setPixel(x, y, if (x < 32) 0xFFE02020.toInt() else 0xFF2040E0.toInt())
-        val colors = AmbiColors(List(4) { 0xFFE02020.toInt() } + List(4) { 0xFF2040E0.toInt() }, 0xFFE02020.toInt(), 0xFF2040E0.toInt())
-        compose.mainClock.autoAdvance = false
-        compose.setContent { androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(Color.Black).castLight(colors, strip)) }
-        compose.mainClock.advanceTimeBy(300)
-        compose.onRoot().captureRoboImage("$out/v3-glow-red-left-blue-right.png")
+    /** A 64 x 36 picture through the real sample (ScreenLight.zones), as Ambilight reads it. */
+    private fun sampleOf(color: (Int, Int) -> Int, mask: (Int, Int) -> Float = { _, _ -> 1f }): ScreenSample {
+        val w = 64; val h = 36; val n = w * h
+        val r = FloatArray(n); val g = FloatArray(n); val b = FloatArray(n); val m = FloatArray(n)
+        for (y in 0 until h) for (x in 0 until w) {
+            val c = color(x, y); val i = y * w + x
+            r[i] = LinearColor.toLinear[(c shr 16) and 0xFF]; g[i] = LinearColor.toLinear[(c shr 8) and 0xFF]; b[i] = LinearColor.toLinear[c and 0xFF]
+            m[i] = mask(x, y)
+        }
+        val cov = FloatArray(16)
+        val z = ScreenLight.zones(r, g, b, m, w, h, coverage = cov)
+        return ScreenSample(z, cov, floatArrayOf(z[0], z[1], z[2]), floatArrayOf(z[45], z[46], z[47]), 0L, false, "test")
+    }
+    private fun litOf(s: ScreenSample) = ScreenLit(s.zones, s.left, s.right)
+
+    // ---- Glow from a real picture: red on the left of the bottom edge, blue on the right.
+    @Test fun castGlowStrip() = glowShot("v3-glow-red-left-blue-right", litOf(sampleOf({ x, _ -> if (x < 32) 0xE02020 else 0x2040E0 })))
+
+    // ---- With the Light test strip on: the raw zones along the top, then the light they cast.
+    @Test fun castGlowSwatches() {
+        val s = sampleOf({ x, _ -> if (x < 20) 0x000000 else if (x < 44) 0xFF8A20 else 0x1C4FD0 })
+        ScreenLightDebug.on = true
+        try { glowShot("v4-glow-test-strip", litOf(s), s) } finally { ScreenLightDebug.on = false }
+    }
+
+    // ---- White subtitles over navy: the light stays navy.
+    @Test fun castGlowSubtitles() {
+        val sub = { x: Int, y: Int -> y >= 33 && x in 12 until 52 && (x + y) % 3 != 0 }
+        glowShot("v4-glow-subtitles-on-navy", litOf(sampleOf({ x, y -> if (sub(x, y)) 0xFFFFFF else 0x101C5A }, { x, y -> if (sub(x, y)) 0.08f else 1f })))
     }
 
     // ---- The remote at each size, and with the system bar showing, with Skip intro and Next episode up.

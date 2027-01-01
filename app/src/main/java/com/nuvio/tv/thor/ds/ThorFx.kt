@@ -82,67 +82,92 @@ internal object CinemaView {
 /** Cinema view's Glow: nothing on screen but the light of the film, spilling down from the top screen. */
 @androidx.compose.runtime.Composable
 internal fun CinemaGlow(onTap: () -> Unit) {
-    val colors by Ambilight.colors.collectAsState()
-    val strip by Ambilight.ambientStrip.collectAsState()
-    androidx.compose.runtime.DisposableEffect(Unit) {
-        Ambilight.theaterOpen = true
-        onDispose { Ambilight.theaterOpen = false }
-    }
-    // The 16 colours read straight from the strip are eased here, in linear light: up in 120 ms, down in 320.
-    val target = androidx.compose.runtime.rememberUpdatedState(edgeColors(colors, strip))
-    val smoothed = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(target.value) }
-    androidx.compose.runtime.LaunchedEffect(Unit) {
-        var last = 0L
-        var current = smoothed.value.map { linearRgb(it) }
-        while (true) androidx.compose.runtime.withFrameMillis { t ->
-            val dt = if (last == 0L) 16f else (t - last).toFloat().coerceIn(1f, 100f)
-            last = t
-            val goal = target.value.map { linearRgb(it) }
-            current = if (current.size != goal.size) goal else List(goal.size) { i ->
-                val rising = goal[i].sum() > current[i].sum()
-                val k = 1f - kotlin.math.exp(-dt / if (rising) 120f else 320f)
-                FloatArray(3) { c -> current[i][c] + (goal[i][c] - current[i][c]) * k }
-            }
-            smoothed.value = current.map { srgbColor(it) }
-        }
-    }
+    val lit by rememberScreenLight()
+    val raw by Ambilight.screenLight.collectAsState()
     androidx.compose.foundation.layout.Box(
         androidx.compose.ui.Modifier.fillMaxSize()
             .background(androidx.compose.ui.graphics.Color.Black)
-            .drawBehind { drawCast(smoothed.value, colors, 1f) }
+            .drawBehind {
+                lit?.let { drawCast(it.edge(), it.leftColor(), it.rightColor(), 1f) }
+                drawLightSwatches(raw)
+            }
             .pointerInput(Unit) { detectTapGestures { onTap() } },
     )
 }
 
-/** The picture's bottom edge in [count] colours, left to right (from Ambilight's strip: its first row is that edge). */
-internal fun edgeColors(colors: AmbiColors?, strip: android.graphics.Bitmap?, count: Int = 16): List<androidx.compose.ui.graphics.Color> {
-    if (strip != null && strip.width >= count && strip.height >= 2) {
-        val rows = minOf(3, strip.height)
-        return List(count) { i ->
-            val x0 = i * strip.width / count
-            val x1 = ((i + 1) * strip.width / count).coerceAtLeast(x0 + 1)
-            var r = 0f; var g = 0f; var b = 0f; var n = 0
-            for (y in 0 until rows) for (x in x0 until x1) {
-                val p = strip.getPixel(x, y)
-                r += (p shr 16 and 0xFF); g += (p shr 8 and 0xFF); b += (p and 0xFF); n++
+/** The filtered screen light, for drawing: [ScreenLight.ZONES] zones and the two walls, linear. */
+internal class ScreenLit(val zones: FloatArray, val left: FloatArray, val right: FloatArray) {
+    val count: Int get() = zones.size / 3
+    fun zone(i: Int, alpha: Float = 1f) = linearToColor(zones[i * 3], zones[i * 3 + 1], zones[i * 3 + 2], alpha)
+    fun edge(): List<androidx.compose.ui.graphics.Color> = List(count) { zone(it) }
+    /** Adjacent zones averaged in linear light: 8 for the remote. */
+    fun edge8(): List<androidx.compose.ui.graphics.Color> = List(count / 2) { j ->
+        val a = j * 6
+        linearToColor((zones[a] + zones[a + 3]) / 2f, (zones[a + 1] + zones[a + 4]) / 2f, (zones[a + 2] + zones[a + 5]) / 2f)
+    }
+    fun leftColor() = linearToColor(left[0], left[1], left[2])
+    fun rightColor() = linearToColor(right[0], right[1], right[2])
+
+    companion object {
+        /** For tests and previews: sRGB colours as a settled light. */
+        fun of(edge: List<Int>, left: Int, right: Int): ScreenLit {
+            fun lin(c: Int, out: FloatArray, at: Int) {
+                out[at] = LinearColor.toLinear[(c shr 16) and 0xFF]; out[at + 1] = LinearColor.toLinear[(c shr 8) and 0xFF]; out[at + 2] = LinearColor.toLinear[c and 0xFF]
             }
-            androidx.compose.ui.graphics.Color(r / n / 255f, g / n / 255f, b / n / 255f)
+            val z = FloatArray(edge.size * 3).also { edge.forEachIndexed { i, c -> lin(c, it, i * 3) } }
+            return ScreenLit(z, FloatArray(3).also { lin(left, it, 0) }, FloatArray(3).also { lin(right, it, 0) })
         }
     }
-    return colors?.edge?.map { androidx.compose.ui.graphics.Color(it) }.orEmpty()
+}
+
+/**
+ * The one screen-light filter (ScreenLightFilter) run on Ambilight's samples at the frame rate; null while nothing is
+ * being read. Every view that lights the bottom screen reads this, so Glow, the theater and the remote agree.
+ */
+@androidx.compose.runtime.Composable
+internal fun rememberScreenLight(): androidx.compose.runtime.State<ScreenLit?> {
+    val sample by Ambilight.screenLight.collectAsState()
+    val latest = androidx.compose.runtime.rememberUpdatedState(sample)
+    val out = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<ScreenLit?>(null) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        var filter = ScreenLightFilter()
+        var last = 0L
+        while (true) androidx.compose.runtime.withFrameMillis { t ->
+            val dt = if (last == 0L) 16f else (t - last).toFloat().coerceIn(1f, 100f)
+            last = t
+            val s = latest.value
+            if (s == null) {
+                if (filter.started) filter = ScreenLightFilter()
+                if (out.value != null) out.value = null
+            } else {
+                filter.step(s, SystemClock.uptimeMillis(), dt)
+                out.value = ScreenLit(filter.zones.copyOf(), filter.left.copyOf(), filter.right.copyOf())
+            }
+        }
+    }
+    return out
+}
+
+/** Light test strip (under More): the raw zones as opaque swatches along the top, before any blending. */
+internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawLightSwatches(s: ScreenSample?) {
+    if (!ScreenLightDebug.on || s == null) return
+    val w = size.width / s.count
+    val h = 24f * size.width / 1080f
+    for (i in 0 until s.count) {
+        val r = s.zones[i * 3]
+        val c = if (r.isNaN()) androidx.compose.ui.graphics.Color(0xFF444444) else linearToColor(r, s.zones[i * 3 + 1], s.zones[i * 3 + 2])
+        drawRect(c, androidx.compose.ui.geometry.Offset(i * w, 0f), androidx.compose.ui.geometry.Size(w, h))
+    }
 }
 
 /**
  * Light cast down from the top screen: each stretch of the picture's bottom edge shines down from the hinge in its own
  * colour, brightest at the top and fading by two thirds of the way down, the sides of the picture washing the edges.
- * Not a copy of the picture: light from it.
+ * Not a copy of the picture: light from it. At [strength] (over other things, a little less).
  */
-internal fun androidx.compose.ui.Modifier.castLight(colors: AmbiColors?, strip: android.graphics.Bitmap?): androidx.compose.ui.Modifier =
-    drawBehind { drawCast(edgeColors(colors, strip), colors, 1f) }
-
-/** The cast light itself (see [castLight]), at [strength] (over other things, a little less). */
 internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCast(
-    edge: List<androidx.compose.ui.graphics.Color>, colors: AmbiColors?, strength: Float,
+    edge: List<androidx.compose.ui.graphics.Color>,
+    left: androidx.compose.ui.graphics.Color?, right: androidx.compose.ui.graphics.Color?, strength: Float,
 ) {
         if (edge.isEmpty()) return
         val w = size.width; val h = size.height
@@ -163,9 +188,8 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCast(
                 )
             }
         }
-        colors?.let { c ->
-            listOf(0f to c.left, w to c.right).forEach { (x, value) ->
-                val color = androidx.compose.ui.graphics.Color(value)
+        listOf(0f to left, w to right).forEach { (x, value) ->
+            value?.let { color ->
                 val center = androidx.compose.ui.geometry.Offset(x, h * 0.1f)
                 drawCircle(
                     androidx.compose.ui.graphics.Brush.radialGradient(listOf(color.copy(alpha = 0.35f * strength), androidx.compose.ui.graphics.Color.Transparent), center, w * 0.5f),
@@ -179,12 +203,3 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCast(
             size = androidx.compose.ui.geometry.Size(w, 5f * w / 1080f), // 5 px of the design
         )
     }
-
-private fun linearRgb(c: androidx.compose.ui.graphics.Color) =
-    floatArrayOf(Math.pow(c.red.toDouble(), 2.2).toFloat(), Math.pow(c.green.toDouble(), 2.2).toFloat(), Math.pow(c.blue.toDouble(), 2.2).toFloat())
-
-private fun srgbColor(v: FloatArray) = androidx.compose.ui.graphics.Color(
-    Math.pow(v[0].coerceIn(0f, 1f).toDouble(), 1 / 2.2).toFloat(),
-    Math.pow(v[1].coerceIn(0f, 1f).toDouble(), 1 / 2.2).toFloat(),
-    Math.pow(v[2].coerceIn(0f, 1f).toDouble(), 1 / 2.2).toFloat(),
-)

@@ -65,6 +65,8 @@ data class FilmLight(
     val a: Color, val b: Color, val k: Float,
     /** The picture's bottom edge, left to right: each stretch lights the room below it. */
     val edge: List<Color> = emptyList(),
+    /** 0–1: a bright, nearly neutral picture (white, a pale sky): a softer overhead hotspot and spill. */
+    val pale: Float = 0f,
 ) {
     companion object {
         /** No picture yet: a warm room, as in the design's sunset. */
@@ -233,7 +235,7 @@ object TheaterScene {
         drawRect(vertical(0f, h, 0f to l.b.copy(alpha = 0.26f * kw), 0.45f to Color(0xFF1A1322), 1f to Color(0xFF080811)), Offset.Zero, Size(W, h))
         // The light from the screen above: a soft spill, then each stretch of the picture's bottom edge shining down
         // from the hinge in its own colour (tall beams that blend with their neighbours), brightest at the top.
-        glow(540f, -100f, 960f, h * 0.72f, 0.4f * l.k, 0f to l.a, 0.5f to l.b.copy(alpha = 0.3f), 1f to l.b.copy(alpha = 0f))
+        glow(540f, -100f, 960f, h * 0.72f, (0.4f - 0.12f * l.pale) * l.k, 0f to l.a, 0.5f to l.b.copy(alpha = 0.3f), 1f to l.b.copy(alpha = 0f))
         val edge = l.edge.ifEmpty { listOf(l.b, l.a, l.a, l.a, l.b) }
         val n = edge.size
         edge.forEachIndexed { i, c ->
@@ -243,7 +245,7 @@ object TheaterScene {
                 blend = androidx.compose.ui.graphics.BlendMode.Screen,
             )
         }
-        glow(540f, -100f, 710f, 240f, 0.7f * l.k, 0f to l.a.copy(alpha = 0.9f), 1f to l.a.copy(alpha = 0f))
+        glow(540f, -100f, 710f, 240f, (0.7f - 0.3f * l.pale) * l.k, 0f to l.a.copy(alpha = 0.9f), 1f to l.a.copy(alpha = 0f))
         // Curtains and aisle lights down both walls.
         for (side in 0..1) {
             withTransform({ if (side == 1) { translate(W, 0f); scale(-1f, 1f, Offset.Zero) } }) {

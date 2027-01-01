@@ -126,6 +126,7 @@ internal fun DimmableScreen(
     val lastButton by DualScreenGamepad.lastButtonPress.collectAsState()
     val padUi by DualScreenGamepad.ui.collectAsState()
     val ambiColors by Ambilight.colors.collectAsState()
+    val screenLight = rememberScreenLight()
     val nightLook by DualScreenSettings.nightLook.collectAsState()
     val touchLocked by DualScreenSettings.touchLocked.collectAsState()
     val ringSetup by RingSetup.step.collectAsState()
@@ -151,7 +152,7 @@ internal fun DimmableScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(DualBackground)
-            .ambilightGlow(ambiColors)
+            .ambilightGlow(ambiColors) { screenLight.value }
             .pointerInput(Unit) {
                 awaitPointerEventScope {
                     while (true) {

@@ -201,14 +201,19 @@ private fun CircleAction(
  * Light from the main screen spilling onto this one: soft pools of the colors along the main
  * screen's bottom edge, brightest at the hinge and fading down.
  */
-internal fun Modifier.ambilightGlow(colors: AmbiColors?): Modifier =
-    if (colors == null) {
+internal fun Modifier.ambilightGlow(colors: AmbiColors?, screenLight: (() -> ScreenLit?)? = null): Modifier =
+    if (colors == null && screenLight == null) {
         this
     } else {
-        // Light from the top screen down over this one (ThorFx.drawCast), swelling on a 4D hit.
+        // Light from the top screen down over this one (ThorFx.drawCast), swelling on a 4D hit. The screen light (the
+        // same sample as Glow and the theater, in 8 zones) when there is one; else the rings' colours.
         drawWithContent {
             drawContent()
+            // Read here, in the draw phase: the light eases every frame without recomposing the screen.
+            val lit = screenLight?.invoke()
             // Over the controls: beams at about a third (0.6 x 0.57), more on a 4D hit.
-            drawCast(colors.edge.map { Color(it) }, colors, (0.57f * (1f + colors.pulse * 0.6f)).coerceAtMost(1f))
+            val strength = (0.57f * (1f + (colors?.pulse ?: 0f) * 0.6f)).coerceAtMost(1f)
+            if (lit != null) drawCast(lit.edge8(), lit.leftColor(), lit.rightColor(), strength)
+            else if (colors != null) drawCast(colors.edge.map { Color(it) }, Color(colors.left), Color(colors.right), strength)
         }
     }

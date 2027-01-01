@@ -43,6 +43,11 @@ internal object DualScreenSettings {
         Feature.entries.forEach { feature ->
             featureFlows.getValue(feature).value = loaded.getBoolean(feature.key, feature.default)
         }
+        // Someone who chose Vivid colours before the screen light had its own setting keeps it.
+        if (!loaded.contains(Feature.ScreenVivid.key) && loaded.contains(Feature.VividColors.key) && loaded.getBoolean(Feature.VividColors.key, true)) {
+            featureFlows.getValue(Feature.ScreenVivid).value = true
+            loaded.edit().putBoolean(Feature.ScreenVivid.key, true).apply()
+        }
         mutableThunderStrength.value = loaded.getInt("thunder_strength", 2).coerceIn(1, 3)
         publishFeatures()
         mutablePreset.value = loaded.getString(KEY_PRESET, null)?.let { name -> Preset.entries.firstOrNull { it.name == name } }
@@ -67,6 +72,8 @@ internal object DualScreenSettings {
         OnScreenCast("on_screen_cast", "Who's on screen", true),
         AmbientMode("ambient_mode", "Ambient mode", false),
         VividColors("vivid_colors", "Vivid colours", true),
+        // The bottom screen's light (Glow, the theater, the remote): Natural unless chosen; the rings keep Vivid colours.
+        ScreenVivid("screen_light_vivid", "Vivid screen light", false),
         FourDLighting("fourd_lighting", "4D lighting", true),
         AdaptiveRings("adaptive_rings", "Room-aware rings", true),
         // Thor Link 2.0: while Nuvio TV Thor plays, the Thor closes its own player (one player at a time).
