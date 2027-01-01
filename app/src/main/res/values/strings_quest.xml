@@ -164,7 +164,7 @@
     <string name="quest_check_smooth" translatable="false">Smooth here</string>
     <string name="quest_check_uneven" translatable="false">A little uneven here</string>
     <string name="quest_check_heavy" translatable="false">Too heavy here</string>
-    <string name="quest_check_here" translatable="false">%1$s, seat %2$s. Audience: %3$s</string>
+    <string name="quest_check_here" translatable="false">%1$s, %2$s. Audience: %3$s</string>
     <string name="quest_check_late" translatable="false">Late frames in this place</string>
     <string name="quest_check_late_value" translatable="false">%1$d of %2$d (%3$.1f%%)</string>
     <string name="quest_check_sharp" translatable="false">Picture sharpness</string>
