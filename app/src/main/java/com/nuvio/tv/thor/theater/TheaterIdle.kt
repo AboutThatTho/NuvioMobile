@@ -184,9 +184,9 @@ class RoomIdle(private val session: Long, var mode: IdleMotion = IdleMotion.Subt
                 val solo = g.me
                 return when (big) {
                     // Reach down, lift to the mouth, hold, lower.
-                    Big.Eat -> { val e = bell(t / 1_800f, 0.3f, 0.72f); IdlePose(dx, dy + 2f * e, tilt - 2f * v.bigSide * e, v.bigSide, 0.5f * e, prop = if (solo) -1 else 0, propLift = e) }
+                    Big.Eat -> { val e = bell(t / 1_800f, 0.3f, 0.72f); IdlePose(dx, dy + 2f * e, tilt - 2f * v.bigSide * e, v.bigSide, 0.74f * e, prop = if (solo) -1 else 0, propLift = e) }
                     // Lift and tip the drink 12 degrees, back over 2.2 s.
-                    Big.Sip -> { val e = bell(t / 2_200f, 0.3f, 0.7f); IdlePose(dx, dy, tilt, v.bigSide, 0.58f * e, prop = if (solo) 1 else 0, propLift = e, propTilt = 12f * e) }
+                    Big.Sip -> { val e = bell(t / 2_200f, 0.3f, 0.7f); IdlePose(dx, dy, tilt, v.bigSide, 0.78f * e, prop = if (solo) 1 else 0, propLift = e, propTilt = 12f * e) }
                     // Both arms half up for 2.4 s.
                     Big.Stretch -> { val e = bell(t / 2_400f, 0.25f, 0.75f); IdlePose(dx, dy - 2f * e, tilt, both = 0.5f * e) }
                 }
