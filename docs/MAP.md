@@ -769,6 +769,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPip.kt`: LiveTvPip, LiveTvPipEntryPoint, LiveTvPipSession, rememberLiveTvPip(), LiveTvPipPicture()
 - `LiveTvPlayerFrameRate.kt`: MatchFrameRate()
 - `LiveTvPlayerScreenDialogs.kt`: TrackDialog(), BackupChannelsDialog(), ScreenSizeDialog(), formatDuration(), StreamInfoDialog(), streamInfoRows(), sleepLengthLabel(), SleepTimerDialog(), BackupOrderFromPlayer()
+- `LiveTvSecondScreen.kt`: LiveTvSecondScreen
 - `LiveTvViewModelBackupNames.kt`: backupQuality(), backupName(), backupNameNormalizer(), stationNote(), retireGuideSnapshot(), lockStopsPlaying()
 - `LiveTvViewModelBackups.kt`: switchToBackup(), backupsFor(), guideBackupLanguage(), canOfferAsBackup(), watchStationFeeds(), prepareStationFeed()
 - `LiveTvViewModelBuildUi.kt`: sameForLiveTvLists(), buildUi(), GUIDE_SEARCH_SHOWS_AHEAD_MS, GuideLists, prepareGuideLists(), zapTarget(), resolvePreviousChannel(), channelInGroup()
