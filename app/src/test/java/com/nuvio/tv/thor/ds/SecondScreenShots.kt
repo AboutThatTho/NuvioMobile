@@ -165,4 +165,31 @@ class SecondScreenShots {
     @Test fun cardHost() = shoot("v2-party-host", party(me = "m0", host = "m0"))
     @Test fun cardGuest() = shoot("v2-party-guest", party(me = "m0", host = "m1"))
     @Test fun cardFull() = shoot("v2-party-full", party(me = "m2", host = "m1", count = 8, max = 8))
+
+    // Glow: light cast down from a sky-blue-to-sunset picture's bottom edge (no copy of the picture).
+    @Test fun castGlow() {
+        val edge = listOf(0xFF8EC5FF, 0xFFA9D0FF, 0xFFD7C6F0, 0xFFF2B8C6, 0xFFFFB07A, 0xFFFF8A4C, 0xFFE0603A, 0xFF9A3A2E).map { it.toInt() }
+        val colors = AmbiColors(edge, 0xFF6FA8FF.toInt(), 0xFFB0442E.toInt())
+        compose.mainClock.autoAdvance = false
+        compose.setContent { androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(Color.Black).castLight(colors, null)) }
+        compose.mainClock.advanceTimeBy(300)
+        compose.onRoot().captureRoboImage("$out/v2-glow-cast.png")
+    }
+
+    // The same light over the remote.
+    @Test fun remoteLit() {
+        val edge = listOf(0xFF8EC5FF, 0xFFA9D0FF, 0xFFD7C6F0, 0xFFF2B8C6, 0xFFFFB07A, 0xFFFF8A4C, 0xFFE0603A, 0xFF9A3A2E).map { it.toInt() }
+        val h = host()
+        DualScreenGamepad.selectTab(RemoteTab.Subtitles)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            ThorDsTheme {
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().ambilightGlow(AmbiColors(edge, 0xFF6FA8FF.toInt(), 0xFFB0442E.toInt()))) {
+                    DualScreenRemote(state = lastLight, actions = null, host = h, onHide = {})
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(800)
+        compose.onRoot().captureRoboImage("$out/v2-remote-lit.png")
+    }
 }

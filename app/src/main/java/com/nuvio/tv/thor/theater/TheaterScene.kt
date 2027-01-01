@@ -61,7 +61,11 @@ data class Throw(val from: Int, val to: Int, val at: Long)
  * colour (the picture's sides), [k] 0..1 how strong (the square root of the picture's brightness, eased to nothing in
  * dark scenes, x 0.45 with the lights down).
  */
-data class FilmLight(val a: Color, val b: Color, val k: Float) {
+data class FilmLight(
+    val a: Color, val b: Color, val k: Float,
+    /** The picture's bottom edge, left to right: each stretch lights the room below it. */
+    val edge: List<Color> = emptyList(),
+) {
     companion object {
         /** No picture yet: a warm room, as in the design's sunset. */
         val DEFAULT = FilmLight(Color(0xFFFFB458), Color(0xFFC83E56), 0.8f)
@@ -197,10 +201,13 @@ object TheaterScene {
         drawPath(p, color, alpha = alpha.coerceIn(0f, 1f), style = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round))
 
     /** An elliptical radial glow (SVG's radialGradient on an ellipse). */
-    private fun DrawScope.glow(cx: Float, cy: Float, rx: Float, ry: Float, alpha: Float, vararg stops: Pair<Float, Color>) {
+    private fun DrawScope.glow(
+        cx: Float, cy: Float, rx: Float, ry: Float, alpha: Float, vararg stops: Pair<Float, Color>,
+        blend: androidx.compose.ui.graphics.BlendMode = androidx.compose.ui.graphics.BlendMode.SrcOver,
+    ) {
         if (alpha <= 0.003f) return
         withTransform({ translate(cx, cy); scale(1f, ry / rx, Offset.Zero) }) {
-            drawCircle(Brush.radialGradient(colorStops = stops, center = Offset.Zero, radius = rx), rx, Offset.Zero, alpha = alpha.coerceIn(0f, 1f))
+            drawCircle(Brush.radialGradient(colorStops = stops, center = Offset.Zero, radius = rx), rx, Offset.Zero, alpha = alpha.coerceIn(0f, 1f), blendMode = blend)
         }
     }
 
@@ -222,10 +229,20 @@ object TheaterScene {
         val kw = 0.22f + 0.78f * l.k
         // The walls: the picture's sides at the top, falling into the dark.
         drawRect(INK, Offset.Zero, Size(W, h))
-        drawRect(vertical(0f, h, 0f to l.b.copy(alpha = 0.53f * kw), 0.5f to Color(0xFF211729), 1f to Color(0xFF080811)), Offset.Zero, Size(W, h))
-        // The overhead glow from the screen above.
-        glow(540f, -100f, 960f, h * 0.95f, 0.92f * l.k, 0f to l.a, 0.5f to l.b.copy(alpha = 0.42f), 1f to l.b.copy(alpha = 0f))
-        glow(540f, -100f, 710f, 260f, l.k, 0f to l.a.copy(alpha = 0.9f), 1f to l.a.copy(alpha = 0f))
+        drawRect(vertical(0f, h, 0f to l.b.copy(alpha = 0.45f * kw), 0.45f to Color(0xFF1A1322), 1f to Color(0xFF080811)), Offset.Zero, Size(W, h))
+        // The light from the screen above: a soft spill, then each stretch of the picture's bottom edge shining down
+        // from the hinge in its own colour (tall beams that blend with their neighbours), brightest at the top.
+        glow(540f, -100f, 960f, h * 0.72f, 0.5f * l.k, 0f to l.a, 0.5f to l.b.copy(alpha = 0.3f), 1f to l.b.copy(alpha = 0f))
+        val edge = l.edge.ifEmpty { listOf(l.b, l.a, l.a, l.a, l.b) }
+        val n = edge.size
+        edge.forEachIndexed { i, c ->
+            glow(
+                (i + 0.5f) * W / n, -60f, 2.1f * W / n, h * 0.78f, 0.75f * l.k,
+                0f to c, 0.4f to c.copy(alpha = 0.38f), 0.75f to c.copy(alpha = 0.1f), 1f to c.copy(alpha = 0f),
+                blend = androidx.compose.ui.graphics.BlendMode.Screen,
+            )
+        }
+        glow(540f, -100f, 710f, 240f, 0.7f * l.k, 0f to l.a.copy(alpha = 0.9f), 1f to l.a.copy(alpha = 0f))
         // Curtains and aisle lights down both walls.
         for (side in 0..1) {
             withTransform({ if (side == 1) { translate(W, 0f); scale(-1f, 1f, Offset.Zero) } }) {

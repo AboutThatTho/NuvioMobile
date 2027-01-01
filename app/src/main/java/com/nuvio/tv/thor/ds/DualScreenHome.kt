@@ -283,10 +283,12 @@ private fun HomePage(
     val partyRepo = remember { ThorData.deps()?.partyRepository() }
     val inParty = partyRepo?.state?.collectAsState()?.value?.party != null
 
+    // The design's warm corner only while no film lights this screen (its light comes from the top screen then).
+    val filmLight by Ambilight.colors.collectAsState()
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .v2Glow()
+            .then(if (filmLight == null) Modifier.v2Glow() else Modifier)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = px(36f)),
     ) {

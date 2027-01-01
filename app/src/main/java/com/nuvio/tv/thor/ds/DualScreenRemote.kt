@@ -170,6 +170,7 @@ internal fun DualScreenRemote(
     var touchExpanded by remember { mutableStateOf(false) }
     var lastPanelTouch by remember { mutableStateOf(0L) }
     val expanded = touchExpanded || pad.menuOpen
+    val expandedState = androidx.compose.runtime.rememberUpdatedState(expanded)
     LaunchedEffect(touchExpanded, lastPanelTouch) {
         if (touchExpanded) {
             delay(PANEL_IDLE_COLLAPSE_MS)
@@ -220,7 +221,6 @@ internal fun DualScreenRemote(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .v2Glow()
                 .padding(horizontal = px(36f), vertical = px(28f)),
         ) {
             if (expanded) {
@@ -293,12 +293,20 @@ internal fun DualScreenRemote(
                     .weight(1f)
                     .fillMaxWidth()
                     .pointerInput(Unit) {
-                        // Any touch or scroll in the panel keeps it open. It doesn't open the panel by itself: that moved
-                        // the rows under the finger mid-tap, so the tap landed somewhere else.
+                        // Any touch or scroll in the panel keeps it open. A tap doesn't open it (that moved the rows
+                        // under the finger mid-tap); scrolling does, so a short panel opens up to what you're after.
                         awaitPointerEventScope {
+                            var downY = Float.NaN
                             while (true) {
-                                awaitPointerEvent(PointerEventPass.Initial)
+                                val event = awaitPointerEvent(PointerEventPass.Initial)
                                 lastPanelTouch = SystemClock.uptimeMillis()
+                                val change = event.changes.firstOrNull() ?: continue
+                                if (change.pressed && !change.previousPressed) downY = change.position.y
+                                if (!change.pressed) downY = Float.NaN
+                                if (!downY.isNaN() && kotlin.math.abs(change.position.y - downY) > viewConfiguration.touchSlop && !expandedState.value) {
+                                    touchExpanded = true
+                                    downY = Float.NaN
+                                }
                             }
                         }
                     },
@@ -391,7 +399,8 @@ internal fun DualScreenRemote(
                     )
                 }
             }
-            ControlsHint(menuOpen = pad.menuOpen, live = isLive)
+            // Touching the open panel: its rows get the hint line's room.
+            if (!touchExpanded || pad.menuOpen) ControlsHint(menuOpen = pad.menuOpen, live = isLive)
         }
 
     }
@@ -484,9 +493,9 @@ private fun Timeline(
     val shownPositionMs = if (duration > 0L) (shownFraction * duration).toLong() else state.positionMs
     val remainingMs = (duration - shownPositionMs).coerceAtLeast(0L)
     val seek by androidx.compose.runtime.rememberUpdatedState(onSeekTo)
-    Box(modifier = Modifier.fillMaxWidth().height(px(178f))) {
+    Box(modifier = Modifier.fillMaxWidth().height(px(150f))) {
         androidx.compose.foundation.Canvas(
-            Modifier.fillMaxWidth().height(px(130f)).padding(horizontal = px(4f))
+            Modifier.fillMaxWidth().height(px(110f)).padding(horizontal = px(4f))
                 .pointerInput(duration) {
                     if (duration <= 0L) return@pointerInput
                     detectHorizontalDragGestures(
@@ -538,7 +547,7 @@ private fun TransportRow(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
-        modifier = Modifier.fillMaxWidth().height(px(250f)),
+        modifier = Modifier.fillMaxWidth().height(px(212f)),
     ) {
         val liveKey = state.liveChannelKey
         if (liveKey == null && state.hasEpisodes) {
@@ -553,14 +562,14 @@ private fun TransportRow(
         } else {
             TransportButton(Icons.Rounded.Replay10, "Back 10 seconds", "L1") { tap { actions?.seekBy(-10_000L) } }
         }
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(px(232f))) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(px(204f))) {
             if (state.isLoading && !state.isEnded) {
-                CircularProgressIndicator(color = V2.PAPER.copy(alpha = 0.6f), strokeWidth = px(8f), modifier = Modifier.size(px(232f)))
+                CircularProgressIndicator(color = V2.PAPER.copy(alpha = 0.6f), strokeWidth = px(8f), modifier = Modifier.size(px(204f)))
             }
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(px(232f))
+                    .size(px(204f))
                     .clip(CircleShape)
                     .background(V2.GOLD)
                     .clickable { tap { actions?.togglePlayback() } },
@@ -569,7 +578,7 @@ private fun TransportRow(
                     imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                     contentDescription = if (state.isPlaying) "Pause" else "Play",
                     tint = V2.INK,
-                    modifier = Modifier.size(px(120f)),
+                    modifier = Modifier.size(px(108f)),
                 )
             }
             ButtonBadge("A", Modifier.align(Alignment.BottomEnd).padding(end = px(32f), bottom = px(30f)))

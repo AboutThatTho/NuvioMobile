@@ -205,42 +205,9 @@ internal fun Modifier.ambilightGlow(colors: AmbiColors?): Modifier =
     if (colors == null) {
         this
     } else {
+        // Light from the top screen down over this one (ThorFx.drawCast), swelling on a 4D hit.
         drawWithContent {
             drawContent()
-            val count = colors.edge.size.coerceAtLeast(1)
-            // 4D lighting: the glow swells on a hit.
-            val swell = 1f + colors.pulse * 0.7f
-            val reach = size.height * 0.6f * (1f + colors.pulse * 0.25f)
-            colors.edge.forEachIndexed { index, value ->
-                val color = Color(value)
-                if (color == Color.Black) return@forEachIndexed
-                val center = Offset((index + 0.5f) * size.width / count, -reach * 0.2f)
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(color.copy(alpha = (0.6f * swell).coerceAtMost(1f)), color.copy(alpha = 0.18f * swell), Color.Transparent),
-                        center = center,
-                        radius = reach,
-                    ),
-                    radius = reach,
-                    center = center,
-                    blendMode = BlendMode.Screen,
-                )
-            }
-            // A faint wash down the sides from the left and right of the picture.
-            listOf(0f to colors.left, size.width to colors.right).forEach { (x, value) ->
-                val color = Color(value)
-                if (color == Color.Black) return@forEach
-                val center = Offset(x, size.height * 0.15f)
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(color.copy(alpha = 0.3f), Color.Transparent),
-                        center = center,
-                        radius = size.width * 0.45f,
-                    ),
-                    radius = size.width * 0.45f,
-                    center = center,
-                    blendMode = BlendMode.Screen,
-                )
-            }
+            drawCast(colors.edge.map { Color(it) }, colors, (0.7f * (1f + colors.pulse * 0.6f)).coerceAtMost(1f))
         }
     }

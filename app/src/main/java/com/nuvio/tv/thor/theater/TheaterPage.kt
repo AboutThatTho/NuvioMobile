@@ -399,14 +399,19 @@ private fun RoomCanvas(
         modifier.pointerInput(framing, shiftY) {
             detectTapGestures { o ->
                 val s = size.width / TheaterScene.W
-                tap(TheaterScene.guestAt(Offset(o.x / s, o.y / s - shiftY), framing, current))
+                val dy = min(0f, size.height / s - framing.height)
+                tap(TheaterScene.guestAt(Offset(o.x / s, o.y / s - shiftY - dy), framing, current))
             }
         },
     ) {
         val s = size.width / TheaterScene.W
         val now = clock.value
-        withTransform({ scale(s, s, Offset.Zero); translate(0f, shiftY) }) {
+        // Shorter than the design: the room sits on the bottom (the seats stay whole; the ceiling gives way).
+        val dy = min(0f, size.height / s - framing.height)
+        withTransform({ scale(s, s, Offset.Zero); translate(0f, shiftY + dy) }) {
             drawRoom(framing, guests, light.value, now, text, throws, picking, pick)
+        }
+        withTransform({ scale(s, s, Offset.Zero) }) {
             if (banner != null && (now - banner.at < 2_400L || banner.at == 0L)) drawBanner(banner.line, banner.paused, if (banner.at == 0L) 1_000L else now - banner.at, text)
             else if (paused && shiftY == 0f) drawPausePill()
         }
@@ -518,6 +523,7 @@ private fun rememberFilmLight(): State<FilmLight> {
     LaunchedEffect(Unit) {
         var last = 0L
         var a = linear(out.value.a); var b = linear(out.value.b); var k = out.value.k
+        var edge = out.value.edge.map(::linear)
         while (true) withFrameMillis { t ->
             val dt = if (last == 0L) 16f else (t - last).toFloat().coerceIn(1f, 100f)
             last = t
@@ -528,7 +534,9 @@ private fun rememberFilmLight(): State<FilmLight> {
             val ga = linear(goal.a); val gb = linear(goal.b)
             a = FloatArray(3) { a[it] + (ga[it] - a[it]) * c }
             b = FloatArray(3) { b[it] + (gb[it] - b[it]) * c }
-            out.value = FilmLight(srgb(a), srgb(b), k)
+            val goalEdge = goal.edge.map(::linear)
+            edge = if (edge.size != goalEdge.size) goalEdge else List(edge.size) { j -> FloatArray(3) { edge[j][it] + (goalEdge[j][it] - edge[j][it]) * c } }
+            out.value = FilmLight(srgb(a), srgb(b), k, edge.map(::srgb))
         }
     }
     return out
@@ -542,8 +550,9 @@ internal fun filmLightOf(c: AmbiColors?, lightsUp: Boolean): FilmLight {
     val middle = if (n >= 4) edge.subList(n / 4, n - n / 4) else edge
     val lum = edge.map { Color(it).luminance() }.average().toFloat()
     val u = sqrt(lum.coerceAtLeast(0f))
-    val k = if (lum < 0.02f) 0f else min(1f, u * 1.35f)
-    return FilmLight(vivid(average(middle), 1f), vivid(average(listOf(c.left, c.right)), 0.8f), k * dim)
+    // A bright, pale picture lights the room strongly but keeps its colour: no washing the room out to white.
+    val k = if (lum < 0.02f) 0f else min(0.9f, u * 1.2f)
+    return FilmLight(vivid(average(middle), 0.95f), vivid(average(listOf(c.left, c.right)), 0.8f), k * dim, edge.map { vivid(Color(it), 0.95f) })
 }
 
 private fun average(colors: List<Int>): Color {
@@ -560,7 +569,7 @@ private fun vivid(c: Color, ceiling: Float): Color {
     val top = max(c.red, max(c.green, c.blue))
     if (top < 0.02f) return Color(0xFF8A7F99)
     val grey = (c.red + c.green + c.blue) / 3f
-    fun ch(v: Float) = ((grey + (v - grey) * 1.2f) / top * ceiling).coerceIn(0f, 1f)
+    fun ch(v: Float) = ((grey + (v - grey) * 1.45f) / top * ceiling).coerceIn(0f, 1f)
     return Color(ch(c.red), ch(c.green), ch(c.blue))
 }
 

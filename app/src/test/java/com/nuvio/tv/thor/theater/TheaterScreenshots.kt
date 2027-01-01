@@ -94,4 +94,10 @@ class TheaterScreenshots {
         TheaterStill(looks.mapIndexed { i, l -> Guest("$i", if (i == 0) "Ron" else "Guest$i", l, TheaterScene.seatFor(i), me = i == 0) }, ocean, now)
     }
     @Test fun dark() = shoot("v2-10-dark-scene") { TheaterStill(party().take(2), FilmLight(Color(0xFFFFB458), Color(0xFFC83E56), 0f), now) }
+
+    // A pale, bright picture (sky blue to warm): the room takes its colours without washing out, lit from above.
+    @Test fun brightSky() = shoot("v2-14-bright-sky") {
+        val edge = listOf(0xFFBFDFFF, 0xFFD2E4FF, 0xFFE6DCF5, 0xFFF4D2DC, 0xFFFFD0B0, 0xFFFFC090).map { Color(it) }
+        TheaterStill(party().take(1), FilmLight(Color(0xFFE8DDF2), Color(0xFFB6CCF0), 0.85f, edge), now, framing = Framing.Cinema)
+    }
 }

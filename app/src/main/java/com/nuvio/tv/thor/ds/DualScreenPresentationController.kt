@@ -312,6 +312,22 @@ private class RemotePresentation(
             decor.setViewTreeViewModelStoreOwner(activity)
             decor.setViewTreeSavedStateRegistryOwner(activity)
         }
+        hideSystemBars()
+    }
+
+    /** The bottom screen's own back / home bar hidden (a swipe from the edge brings it back for a moment): the whole screen is ours. */
+    private fun hideSystemBars() {
+        val w = window ?: return
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(w, false)
+        androidx.core.view.WindowInsetsControllerCompat(w, w.decorView).apply {
+            hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) hideSystemBars()
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
