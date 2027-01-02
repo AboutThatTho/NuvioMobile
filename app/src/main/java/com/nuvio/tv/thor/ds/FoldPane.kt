@@ -237,7 +237,8 @@ internal class FoldPane(private val activity: ComponentActivity, private val cur
 internal fun foldDensity(wPx: Int, hPx: Int): Density {
     val wide = DualScreenSettings.uiWidthDp()
     val byWidth = wPx / wide
-    val byHeight = hPx / (wide * 0.9f)
+    // A short half (tabletop) shows the player's controls and hides the lists (the slim bar takes over if needed).
+    val byHeight = hPx / (wide * 0.62f)
     return Density(minOf(byWidth, byHeight).coerceAtLeast(1f), 1f)
 }
 

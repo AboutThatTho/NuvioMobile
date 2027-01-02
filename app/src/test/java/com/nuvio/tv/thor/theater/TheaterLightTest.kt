@@ -20,7 +20,7 @@ class TheaterLightTest {
         val f = field(List(16) { white })
         val ys = listOf(0f, 0.25f, 0.5f, 0.75f, 1f).map { f.luminance(0.5f, it) }
         assertTrue(ys.zipWithNext().all { (a, b) -> b < a })
-        assertTrue("about a fifth at the bottom: $ys", ys.last() < ys.first() * 0.3f)
+        assertEquals("nothing at the bottom: $ys", 0f, ys.last(), 1e-6f)
     }
 
     @Test fun movesWithThePicture() {
