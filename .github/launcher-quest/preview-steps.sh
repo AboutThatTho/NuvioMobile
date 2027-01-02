@@ -62,7 +62,7 @@ do_ profile 2; shot 59-restarted-second 2; tap 0 0.88 0.789; sleep 1; tap 0 0.5 
 adb shell am force-stop com.nuvio.vr; sleep 2; go --ez preview true --es party "Maya,Leo,Ana,Christopher,Sam:buffering"; sleep 45; look 0 -0.45
 V stremio://raw.githubusercontent.com/AboutThatTho/NuvioMobile/vr-preview-addon/manifest.json; sleep 9
 V nuvio://movie/tt0088763; sleep 14; tap 10 0.11 0.555; sleep 55; tap 10 0.77 0.885; look 0 0; shot 70-subs-film 2
-do_ press 1 3; sleep 2; look 0 -0.3; shot 71-small 0; tap 0 0.58 0.727; shot 72-captions 2
+do_ press 1 3; sleep 1; tap 0 0.58 0.727; look 0 -0.3; shot 72-captions 2
 tap 0 0.83 0.429; tap 0 0.83 0.593; tap 0 0.83 0.593; look 0 0.02; shot 73-larger 2; sleep 4; shot 74-larger-later 1; look 0 -0.35; tap 0 0.25 0.765; tap 0 0.5 0.893; shot 75-applied 2
 do_ say 1; tap 0 0.08 0.06; shot 76-unread 1; tap 0 0.51 0.06; shot 77-five-friends 2
 tap 0 0.39 0.06; tap 0 0.17 0.765; tap 0 0.83 0.57; shot 78-options 1; do_ say 2; look -1.25 -0.1; shot 79-quiet 3; look 0 -0.35
