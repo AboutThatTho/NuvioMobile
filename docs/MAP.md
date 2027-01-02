@@ -936,7 +936,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/thor/theater
 
-- `TheaterIdle.kt`: IdleMotion, IdlePose, RoomIdle
+- `TheaterIdle.kt`: IdleMotion, IdlePose, FilmCues, RoomIdle
+- `TheaterLight.kt`: LightField, drawLightField()
 - `TheaterLook.kt`: TheaterLook, HairStyle, EyeStyle, TheaterPrefs
 - `TheaterPage.kt`: TheaterUi, TheaterTab(), TheaterStill(), filmLightOf(), LookEditor()
 - `TheaterScene.kt`: Guest, GuestStatus, Throw, FilmLight, Framing, TheaterScene
@@ -2128,6 +2129,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `FilmLightTest.kt`: FilmLightTest
 - `TheaterIdleTest.kt`: TheaterIdleTest
+- `TheaterLightTest.kt`: TheaterLightTest
 - `TheaterScreenshots.kt`: TheaterScreenshots
 
 ## app/src/test/java/com/nuvio/tv/ui/components
