@@ -98,7 +98,8 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sqrt
 
-private val INK = Color(0xFF050607)
+// True black: the Thor's bottom screen is OLED, so black is off.
+private val INK = Color(0xFF000000)
 private val SURFACE = Color(0xFF15181B)
 private val RAISED = Color(0xFF22272C)
 private val GOLD = Color(0xFFFFC94A)

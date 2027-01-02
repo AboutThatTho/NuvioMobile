@@ -2,6 +2,7 @@ package com.nuvio.tv.thor.theater
 
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.exp
 import kotlin.math.sin
 
 /** How much the audience moves on its own: not at all, a little (the default), or more. */
@@ -28,7 +29,50 @@ data class IdlePose(
  * [IdleMotion.bigAtOnce] big gestures at a time; reactions and throws win; nothing while waiting or away (away for 90 s,
  * they nod off). A new arrival waves after their entrance. Read in the draw phase with the room's clock.
  */
+/**
+ * What's happening in the film, read from its light, for the audience to react to: a sudden flash, a cut that throws
+ * the light to the other side, and long dark, quiet stretches (they lean in). Fed once per frame; nothing is sent over
+ * the party channel (every Thor sees the same film, so everyone reacts alike anyway).
+ */
+class FilmCues {
+    var flashAt = Long.MIN_VALUE
+    var cutAt = Long.MIN_VALUE
+    var cutSide = 0f
+    /** 0–1: leaning in during a long dark stretch. */
+    var leanIn = 0f
+    private var fast = -1f
+    private var slow = 0f
+    private var balance = 0f
+    private var darkSince = Long.MIN_VALUE
+    private var last = 0L
+
+    fun observe(l: FilmLight, now: Long) {
+        val n = l.edge.size
+        var left = 0f; var right = 0f
+        l.edge.forEachIndexed { i, c -> val y = c.red * 0.3f + c.green * 0.59f + c.blue * 0.11f; if (i < n / 2) left += y else right += y }
+        val b = if (left + right > 0.05f) ((right - left) / (left + right)).coerceIn(-1f, 1f) else 0f
+        val k = l.k
+        if (fast < 0f || now < last) { fast = k; slow = k; balance = b; last = now; return }
+        val dt = (now - last).coerceIn(1L, 100L).toFloat()
+        last = now
+        fast += (k - fast) * (1f - exp(-dt / 60f))
+        slow += (k - slow) * (1f - exp(-dt / 1_500f))
+        // A flash: suddenly much brighter than the last second and a half.
+        if (fast > slow * 1.6f && fast - slow > 0.25f && (flashAt == Long.MIN_VALUE || now - flashAt > 2_500L)) flashAt = now
+        // A cut that moves the light to the other side of the picture: a glance that way.
+        if (abs(b - balance) > 0.5f && k > 0.1f && (cutAt == Long.MIN_VALUE || now - cutAt > 3_000L)) { cutAt = now; cutSide = if (b > balance) 1f else -1f }
+        balance += (b - balance) * (1f - exp(-dt / 400f))
+        // Dark and quiet for 4 s: leaning in; back when it brightens.
+        if (slow < 0.12f) { if (darkSince == Long.MIN_VALUE) darkSince = now } else if (slow > 0.2f) darkSince = Long.MIN_VALUE
+        val target = if (darkSince != Long.MIN_VALUE && now - darkSince > 4_000L) 1f else 0f
+        leanIn += (target - leanIn) * (1f - exp(-dt / 1_200f))
+    }
+}
+
 class RoomIdle(private val session: Long, var mode: IdleMotion = IdleMotion.Subtle) {
+    /** The film, as the audience reacts to it (see [FilmCues]). */
+    val cues = FilmCues()
+
     private enum class Big(val ms: Long) { Eat(1_800L), Sip(2_200L), Stretch(2_400L) }
 
     private class Viewer(val id: String, seed: Long, now: Long) {
@@ -159,6 +203,20 @@ class RoomIdle(private val session: Long, var mode: IdleMotion = IdleMotion.Subt
         if (reacting || g.status != GuestStatus.Watching) return IdlePose(dy = dy)
         dx += shiftNow(v, now)
         var tilt = 0f
+        // Reacting to the film, each a moment apart (0–220 ms): a flinch at a flash, a glance after a cut, leaning in
+        // during a long dark stretch. More in Expressive.
+        val more = if (mode == IdleMotion.Expressive) 1.5f else 1f
+        val delay = Math.floorMod(v.breathPhase, 221L)
+        val cues = this.cues
+        if (cues.flashAt != Long.MIN_VALUE) {
+            val t = now - cues.flashAt - delay
+            if (t in 0L..700L) { val e = bell(t / 700f, 0.12f, 0.4f); dy += 3.5f * more * e; tilt += 1.5f * more * e * (if (v.headSide > 0) 1f else -1f) }
+        }
+        if (cues.cutAt != Long.MIN_VALUE) {
+            val t = now - cues.cutAt - delay
+            if (t in 0L..1_000L) { val e = bell(t / 1_000f, 0.25f, 0.6f); tilt += 3f * more * cues.cutSide * e; dx += 2f * more * cues.cutSide * e }
+        }
+        dy -= 4f * more * cues.leanIn
         if (v.headAt != Long.MIN_VALUE && now - v.headAt in 0L..1_800L) {
             // 3 degrees over 900 ms, back over 900.
             val t = (now - v.headAt).toFloat()

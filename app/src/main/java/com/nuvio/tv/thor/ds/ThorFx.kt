@@ -1,5 +1,6 @@
 package com.nuvio.tv.thor.ds
 
+import com.nuvio.tv.thor.theater.drawLightField
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.background
@@ -170,22 +171,9 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCast(
         if (edge.isEmpty()) return
         val w = size.width; val h = size.height
         val n = edge.size
-        // Tall, narrow beams (each about two stretches wide) so neighbours blend but the left stays the left.
-        val rx = 2.1f * w / n
-        val ry = h * 0.9f
-        edge.forEachIndexed { i, c ->
-            val cx = (i + 0.5f) * w / n
-            withTransform({ translate(cx, -h * 0.06f); scale(1f, ry / rx, androidx.compose.ui.geometry.Offset.Zero) }) {
-                drawCircle(
-                    androidx.compose.ui.graphics.Brush.radialGradient(
-                        0f to c.copy(alpha = 0.8f), 0.4f to c.copy(alpha = 0.38f), 0.75f to c.copy(alpha = 0.1f), 1f to androidx.compose.ui.graphics.Color.Transparent,
-                        center = androidx.compose.ui.geometry.Offset.Zero, radius = rx,
-                    ),
-                    radius = rx, center = androidx.compose.ui.geometry.Offset.Zero, alpha = 0.6f * strength,
-                    blendMode = androidx.compose.ui.graphics.BlendMode.Screen,
-                )
-            }
-        }
+        // One smooth field of light, not beams: each stretch of the picture's edge shines down in its colour, spreading
+        // and blending with its neighbours, fading with distance from the hinge (the same light as the theater's).
+        drawLightField(com.nuvio.tv.thor.theater.LightField.ofEdge(edge, 1f), w, h, androidx.compose.ui.graphics.BlendMode.Screen, alpha = 0.85f * strength)
         listOf(0f to left, w to right).forEach { (x, value) ->
             value?.let { color ->
                 val center = androidx.compose.ui.geometry.Offset(x, h * 0.1f)

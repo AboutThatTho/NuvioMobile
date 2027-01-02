@@ -200,4 +200,24 @@ class TheaterScreenshots {
     @Test fun fifteenSky() = shoot("v5-fifteen-sky") { TheaterStill(crowd(15), lit(List(8) { 0xFF8EC5FF }, 0xFF8EC5FF, 0xFF8EC5FF), now) }
     @Config(qualifiers = "w400dp-h414dp-port-xxhdpi")
     @Test fun shortSoloBrick() = shoot("v5-short-solo-brick") { TheaterStill(crowd(1), brick, now) }
+
+    // ---- thor.22: OLED black, one blended light that falls off and moves with the picture, reactions to the film.
+    @Test fun blackScene() = shoot("v6-black-scene") { TheaterStill(crowd(5), lit(List(8) { 0xFF000000 }, 0xFF000000, 0xFF000000), now) }
+    @Test fun lightLeft() = shoot("v6-light-on-the-left") {
+        TheaterStill(crowd(5), lit(List(2) { 0xFFFFE6C0 } + List(6) { 0xFF000000 }, 0xFFFFE6C0, 0xFF000000), now)
+    }
+    @Test fun lightRight() = shoot("v6-light-on-the-right") {
+        TheaterStill(crowd(5), lit(List(6) { 0xFF000000 } + List(2) { 0xFFFFE6C0 }, 0xFF000000, 0xFFFFE6C0), now)
+    }
+    @Test fun blueScene() = shoot("v6-blue-scene") { TheaterStill(crowd(5), lit(List(8) { 0xFF4A90E0 }, 0xFF4A90E0, 0xFF4A90E0), now) }
+    @Test fun soloBrick6() = shoot("v6-solo-brick-wall") { TheaterStill(crowd(1), brick, now) }
+    @Test fun soloBrickCinema6() = shoot("v6-solo-brick-wall-cinema") { TheaterStill(crowd(1), brick, now, framing = Framing.Cinema) }
+    @Test fun flashFlinch() = shoot("v6-reaction-flash") {
+        val g = crowd(5); val idle = idleFor(g); idle.cues.flashAt = now - 250L
+        TheaterStill(g, brick, now, idle = idle)
+    }
+    @Test fun leanIn() = shoot("v6-reaction-lean-in-dark") {
+        val g = crowd(1); val idle = idleFor(g); idle.cues.leanIn = 1f
+        TheaterStill(g, lit(List(8) { 0xFF2A2030 }, 0xFF2A2030, 0xFF2A2030), now, idle = idle)
+    }
 }

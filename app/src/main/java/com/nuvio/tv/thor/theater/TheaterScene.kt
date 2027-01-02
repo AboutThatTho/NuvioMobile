@@ -177,7 +177,7 @@ object TheaterScene {
     }
 
     private val SKIN_INNER = Color(0xFF773129)
-    private val INK = Color(0xFF050607)
+    private val INK = Color(0xFF000000) // OLED: black is off
     private val PAPER = Color(0xFFF6F8FB)
     private val GOLD = Color(0xFFFFC94A)
     private val MOUTH = Color(0xFF501E28)
@@ -243,58 +243,48 @@ object TheaterScene {
     ) {
         val h = framing.height
         val l = light
-        val kw = 0.22f + 0.78f * l.k
-        // The walls: the picture's sides at the top, falling into the dark.
-        drawRect(INK, Offset.Zero, Size(W, h))
-        // Walls take about a fifth of the film's colour, so a pale picture doesn't turn them grey.
-        drawRect(vertical(0f, h, 0f to l.b.copy(alpha = 0.26f * kw), 0.45f to Color(0xFF1A1322), 1f to Color(0xFF080811)), Offset.Zero, Size(W, h))
+        // OLED: black is off. The room is drawn in its own colours, then multiplied by the film's light (LightField):
+        // lit near the screen in the picture's colours, blending smoothly, falling off to true black.
+        val field = LightField.of(l)
+        drawRect(Color.Black, Offset.Zero, Size(W, h))
+        drawRect(vertical(0f, h, 0f to Color(0xFF7A6878), 0.45f to Color(0xFF3E3040), 1f to Color(0xFF221A24)), Offset.Zero, Size(W, h))
         drawCarpet(h)
-        // The light from the screen above: a soft spill, then each stretch of the picture's bottom edge shining down
-        // from the hinge in its own colour (tall beams that blend with their neighbours), brightest at the top.
-        glow(540f, -100f, 960f, h * 0.72f, (0.4f - 0.12f * l.pale) * l.k, 0f to l.a, 0.5f to l.b.copy(alpha = 0.3f), 1f to l.b.copy(alpha = 0f))
-        val edge = l.edge.ifEmpty { listOf(l.b, l.a, l.a, l.a, l.b) }
-        val n = edge.size
-        edge.forEachIndexed { i, c ->
-            glow(
-                (i + 0.5f) * W / n, -60f, 2.1f * W / n, h * 0.78f, 0.6f * l.k,
-                0f to c, 0.4f to c.copy(alpha = 0.38f), 0.75f to c.copy(alpha = 0.1f), 1f to c.copy(alpha = 0f),
-                blend = androidx.compose.ui.graphics.BlendMode.Screen,
-            )
-        }
-        glow(540f, -100f, 710f, 240f, (0.7f - 0.3f * l.pale) * l.k, 0f to l.a.copy(alpha = 0.9f), 1f to l.a.copy(alpha = 0f))
-        // Curtains and aisle lights down both walls.
         for (side in 0..1) {
             withTransform({ if (side == 1) { translate(W, 0f); scale(-1f, 1f, Offset.Zero) } }) {
-                val drape = vertical(0f, 550f, 0f to l.b.copy(alpha = 0.25f * kw), 1f to Color(0xFF080610).copy(alpha = 0.8f))
+                val drape = vertical(0f, 550f, 0f to Color(0xFF9A3444), 1f to Color(0xFF3A1222))
                 CURTAIN.forEach { (strip, fold) ->
                     drawPath(strip, drape)
-                    line(fold, Color(0x55050607), 6f)
-                }
-                val aisle = 0.08f + 0.92f * l.k
-                for (i in 0 until 10) {
-                    val x = 133f - 15f * i; val y = 56f + 49f * i
-                    glow(x, y, 65f, 34f, aisle, 0f to l.a, 0.5f to l.b.copy(alpha = 0.42f), 1f to l.b.copy(alpha = 0f))
-                    round(x - 22f, y - 6f, 44f, 12f, 6f, Color(0xFF06050B), alpha = 0.9f) // the lamp sits in a dark slot
-                    round(x - 18f, y - 3f, 36f, 6f, 3f, lerp(Color(0xFFFFB458), l.a, 0.6f), alpha = 0.3f + 0.7f * aisle)
+                    line(fold, Color(0x88050607), 6f)
                 }
             }
         }
-        // A little of it back up off the floor (about 6%).
-        glow(540f, h + 60f, 760f, 240f, 0.06f * l.k, 0f to l.a, 1f to l.a.copy(alpha = 0f))
-        // The projector's beam, and dust drifting in it.
-        drawPath(BEAM, vertical(0f, 770f, 0f to l.a.copy(alpha = (0.22f * l.k).coerceIn(0f, 1f)), 1f to l.b.copy(alpha = 0f)))
+        drawLightMap(field, h)
+        // The aisle lights: small, dim and always on (their own light, not the film's), in dark slots.
+        for (side in 0..1) {
+            withTransform({ if (side == 1) { translate(W, 0f); scale(-1f, 1f, Offset.Zero) } }) {
+                for (i in 0 until 10) {
+                    val x = 133f - 15f * i; val y = 56f + 49f * i
+                    glow(x, y, 46f, 22f, 0.35f, 0f to Color(0xFFFFB458), 1f to Color(0x00FFB458))
+                    round(x - 22f, y - 6f, 44f, 12f, 6f, Color.Black, alpha = 0.9f)
+                    round(x - 18f, y - 3f, 36f, 6f, 3f, Color(0xFFFFB458), alpha = 0.55f)
+                }
+            }
+        }
+        // Dust drifting in the light near the screen (only where there is light).
         if (l.k > 0.02f) {
             val drift = (now % 40_000L) / 40_000f
             DUST.forEachIndexed { i, d ->
                 val y = (d.y + drift * 280f * (0.6f + (i % 5) * 0.1f)) % 280f
-                ellipse(d.x + 6f * sin(now / 2_400f + i), y, 1.7f, 1.7f, PAPER, alpha = 0.35f * l.k)
+                val x = d.x + 6f * sin(now / 2_400f + i)
+                val lit = field.luminance(x / W, y / h)
+                if (lit > 0.01f) ellipse(x, y, 1.7f, 1.7f, PAPER, alpha = (0.5f * lit).coerceIn(0f, 0.4f))
             }
         }
 
         // The audience, far row first.
         val z = zoom(guests.size)
         val bySeat = guests.associateBy { it.seat }
-        if (!reducedMotion) idle?.update(guests, now, pulse)
+        if (!reducedMotion) { idle?.update(guests, now, pulse); idle?.cues?.observe(l, now) }
         // Popcorn: the thrower's arm swings towards the target; the target ducks as the first kernels land.
         val throwSide = HashMap<Int, Int>()
         val duck = HashMap<Int, Float>()
@@ -323,7 +313,7 @@ object TheaterScene {
                     val s = spot(index, framing, guests.size)
                     val g = bySeat[index]
                     // Where this seat is in the room (after the zoom), for the light reaching it from the screen.
-                    val sl = seatLight(l, W / 2 + (s.x - W / 2) * z, h + (s.y - h) * z, h)
+                    val sl = seatLight(field, W / 2 + (s.x - W / 2) * z, h + (s.y - h) * z, h)
                     withTransform({ translate(s.x, s.y); scale(s.k, s.k, Offset.Zero) }) {
                         var pose = IdlePose.NONE
                         if (g != null) {
@@ -353,26 +343,25 @@ object TheaterScene {
      */
     class SeatLight(val color: Color, val rim: Float, val shade: Float, val lean: Float)
 
-    /** The light reaching a seat at ([x], [y]) in the room ([h] tall, the screen above its top edge). */
-    fun seatLight(l: FilmLight, x: Float, y: Float, h: Float): SeatLight {
-        val n = l.edge.size
-        fun at(u: Float): Color {
-            if (n == 0) return l.a
-            val p = (u.coerceIn(0f, 1f) * n - 0.5f).coerceIn(0f, n - 1f)
-            val i = p.toInt()
-            return lerp(l.edge[i], l.edge[min(i + 1, n - 1)], p - i)
-        }
+    /** The light reaching a seat at ([x], [y]) in the room ([h] tall, the screen above its top edge), from the room's light field. */
+    fun seatLight(field: LightField, x: Float, y: Float, h: Float): SeatLight {
         val u = x / W
-        // Mostly the stretch of picture right above the seat, a little of the whole.
-        val color = lerp(at(u), l.a, 0.2f)
-        val left = at(u - 0.2f).luminance()
-        val right = at(u + 0.2f).luminance()
-        val lean = if (left + right > 0.02f) ((right - left) / (left + right)).coerceIn(-1f, 1f) else 0f
-        // 1 next to the screen, 0 at the bottom of the display: the light falls off towards you.
-        val depth = 1f - (y / h).coerceIn(0f, 1f)
-        val rim = ((l.k / 0.9f).coerceIn(0f, 1f).pow(0.7f) * (0.7f + 0.4f * depth)).coerceIn(0f, 1f)
-        val shade = (0.55f - 0.2f * l.k * (0.5f + 0.5f * depth) + 0.08f * (1f - depth)).coerceIn(0.25f, 0.6f)
-        return SeatLight(color, rim, shade, lean)
+        // The head is about a seat's height above the seat's anchor: light it where it is.
+        val v = ((y - 60f) / h).coerceIn(0f, 1f)
+        val lum = field.luminance(u, v)
+        val left = field.luminance(u - 0.15f, v)
+        val right = field.luminance(u + 0.15f, v)
+        val lean = if (left + right > 0.002f) ((right - left) / (left + right)).coerceIn(-1f, 1f) else 0f
+        // The edges facing the screen catch it; the rest is only as light as the room around it (true black when dark).
+        val rim = (kotlin.math.sqrt(lum) * 1.5f).coerceIn(0f, 1f)
+        val shade = (0.92f - kotlin.math.sqrt(lum) * 1.6f).coerceIn(0.2f, 0.92f)
+        return SeatLight(field.hue(u, v), rim, shade, lean)
+    }
+
+    /** The field multiplied over the room (true black where no light reaches), then a faint glow of it in the air. */
+    private fun DrawScope.drawLightMap(field: LightField, h: Float) {
+        drawLightField(field, W, h, BlendMode.Multiply)
+        drawLightField(field, W, h, BlendMode.Screen, alpha = 0.16f)
     }
 
     /**
@@ -424,7 +413,7 @@ object TheaterScene {
         )
         line(PIPING, Color(0xFF160D21), 3f, alpha)
         if (sl != null) {
-            shadowed(sl.shade * 0.5f * alpha, SEAT_BOUNDS) { c, b -> drawPath(SEAT, c, blendMode = b) }
+            shadowed(sl.shade * alpha, SEAT_BOUNDS) { c, b -> drawPath(SEAT, c, blendMode = b) }
             litEdge(sl, alpha, SEAT_BOUNDS, notch = if (occupied) 0.75f else 0f) { c, b -> drawPath(SEAT, c, blendMode = b) }
         }
         // Armrests sit in the gaps between seats (236 apart): each seat draws the one on its right, the first also its left.
@@ -504,7 +493,7 @@ object TheaterScene {
     /** The floor: a dark carpet (#100E19) with a faint staggered dot weave (3 x 2 at 24 x 16, #705169 at 6%), fading out towards the far row. */
     private fun DrawScope.drawCarpet(h: Float) {
         val top = h * 0.3f
-        drawRect(vertical(top, h, 0f to Color(0x00100E19), 0.35f to Color(0xFF100E19), 1f to Color(0xFF100E19)), Offset(0f, top), Size(W, h - top))
+        drawRect(vertical(top, h, 0f to Color(0x00302636), 0.35f to Color(0xFF302636), 1f to Color(0xFF302636)), Offset(0f, top), Size(W, h - top))
         val dots = carpet.getOrPut(h.toInt()) {
             Path().apply {
                 var y = top; var odd = false
@@ -515,7 +504,7 @@ object TheaterScene {
                 }
             }
         }
-        drawPath(dots, vertical(top, h, 0f to Color(0x00705169), 1f to Color(0x0F705169)))
+        drawPath(dots, vertical(top, h, 0f to Color(0x00A07898), 1f to Color(0x40A07898)))
     }
 
     /** What a reaction does to someone's body right now. */
