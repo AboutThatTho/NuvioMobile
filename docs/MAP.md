@@ -913,10 +913,11 @@ shared helpers: `docs/HELPERS.md`.
 - `DualScreenInput.kt`: DualScreenInput
 - `DualScreenKeyboard.kt`: KeyboardUi, DualScreenKeyboard, DualScreenSearchKeyboard()
 - `DualScreenLive.kt`: DualScreenLiveTv, LiveChannelsPanel(), FavoriteChannelsRow()
-- `DualScreenPresentationController.kt`: DualScreenPresentationController
+- `DualScreenPresentationController.kt`: DualScreenPresentationController, SecondScreenContent()
 - `DualScreenRemote.kt`: DualScreenRemote()
 - `DualScreenSupport.kt`: DualScreenSettings, DualScreenHost, ActivityDualScreenHost, TouchpadCursor
 - `EpisodesPanel.kt`: EpisodesPick, EpisodesPanel()
+- `FoldPane.kt`: FoldInfo, FoldMode, Box4, FoldLayout, foldLayout(), FoldPane, foldDensity(), FoldPaneContent(), Gamepads
 - `FourDRumble.kt`: FourDClock, FourDAudioTap, FourDDirector, FourDRenderer
 - `LiveShim.kt`: LiveTvClock, LiveGroup, LiveGroupSection, LiveListState, LiveTvViewState, LiveTvRepository, LiveShim
 - `PartyHub.kt`: RecentParties, statusOf(), WatchPartyCard(), WatchPartyCardContent(), JoinPartyPad()
@@ -2122,6 +2123,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/thor/ds
 
+- `FoldLayoutTest.kt`: FoldLayoutTest
 - `ScreenLightTest.kt`: ScreenLightTest
 - `SecondScreenShots.kt`: SecondScreenShots
 
