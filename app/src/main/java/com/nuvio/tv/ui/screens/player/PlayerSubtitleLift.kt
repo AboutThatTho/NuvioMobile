@@ -244,6 +244,7 @@ internal fun StyledSubtitleOverlayHost(
     liftPx: Float,
     modifier: Modifier = Modifier
 ) {
+    com.nuvio.tv.quest.QuestCaptionSample(viewModel)
     val styledSubtitleCues by viewModel.controller.styledSubtitles.cues.collectAsState()
     StyledSubtitleOverlay(
         cues = styledSubtitleCues,

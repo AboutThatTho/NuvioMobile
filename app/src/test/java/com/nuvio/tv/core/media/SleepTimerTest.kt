@@ -95,4 +95,14 @@ class SleepTimerTest {
         assertEquals(14, SleepTimer.minutesLeft(15 * 60_000L, 60_000L))
         assertEquals(1, SleepTimer.minutesLeft(15 * 60_000L, 15 * 60_000L))
     }
+
+    @Test
+    fun extendingAddsToWhatIsLeft() {
+        SleepTimer.set(context, 15)
+        val first = SleepTimer.running(context).value!!.endsAt
+        SleepTimer.extend(context, 15)
+        assertEquals(first + 15 * 60_000L, SleepTimer.running(context).value!!.endsAt)
+        SleepTimer.set(context, null)
+        assertNull(SleepTimer.running(context).value)
+    }
 }

@@ -112,9 +112,7 @@
     <string name="quest_party_you" translatable="false">You</string>
     <string name="quest_party_react" translatable="false">React</string>
     <string name="quest_party_react_note" translatable="false">Everyone gets these in the party chat.</string>
-    <string name="quest_party_names" translatable="false">Names over seats</string>
-    <string name="quest_party_names_on" translatable="false">Always</string>
-    <string name="quest_party_names_look" translatable="false">When I look</string>
+    <string name="quest_party_names" translatable="false">Friends in the theater</string>
     <string name="quest_party_watch" translatable="false">Watch with them</string>
     <string name="quest_party_in_sync" translatable="false">Watching together</string>
     <string name="quest_party_leave" translatable="false">Leave party</string>
@@ -229,8 +227,6 @@
     <string name="quest_seconds" translatable="false">%1$d seconds</string>
     <string name="quest_tablets_home" translatable="false">Bring tablets back</string>
     <string name="quest_tablets_home_note" translatable="false">Lost one?</string>
-    <string name="quest_movie_more_1" translatable="false">The small tablet has pause, skip, captions and seats. More opens everything.</string>
-    <string name="quest_movie_more_2" translatable="false">A locked seat only stops the thumbstick. The seat map still works.</string>
     <string name="quest_controls_last" translatable="false">%1$s: %2$s</string>
     <string name="quest_unavailable" translatable="false">Unavailable</string>
     <string name="quest_check_size" translatable="false">%1$d × %2$d</string>
@@ -262,4 +258,47 @@
     <string name="quest_run_freezes_value" translatable="false">%1$d, %2$.1f s</string>
     <string name="quest_check_froze" translatable="false">The picture froze for a moment.</string>
     <string name="quest_check_ms" translatable="false">%1$.1f ms</string>
+    <string name="quest_party_full" translatable="false">Names and messages</string>
+    <string name="quest_party_quiet" translatable="false">Names when I look</string>
+    <string name="quest_party_hidden" translatable="false">Nothing</string>
+    <string name="quest_party_tab_unread" translatable="false">Party (%1$d)</string>
+    <string name="quest_party_no_seat" translatable="false">No seat left here</string>
+    <string name="quest_party_leave_title" translatable="false">Leave the party?</string>
+    <string name="quest_party_leave_quietly" translatable="false">Leave quietly</string>
+    <string name="quest_party_leave_what" translatable="false">The others keep watching. Your film goes on here too.</string>
+    <string name="quest_party_end" translatable="false">End it for everyone</string>
+    <string name="quest_party_end_what" translatable="false">You are the host, so you can also end the party for everyone.</string>
+    <string name="quest_sleep_end" translatable="false">End of this video</string>
+    <string name="quest_sleep_off" translatable="false">Turn it off</string>
+    <string name="quest_sleep_what" translatable="false">The film pauses and the theater goes dark.</string>
+    <string name="quest_sleep_what_party" translatable="false">You leave the party first, so your friends keep watching.</string>
+    <string name="quest_sleep_soon" translatable="false">Going to sleep</string>
+    <string name="quest_sleep_soon_in" translatable="false">in %1$d s</string>
+    <string name="quest_sleep_add" translatable="false">Add 15 min</string>
+    <string name="quest_sleep_left" translatable="false">You left the party</string>
+    <string name="quest_sleep_left_more" translatable="false">So your friends could keep watching.</string>
+    <string name="quest_captions_title" translatable="false">Subtitles</string>
+    <string name="quest_captions_none" translatable="false">Play a movie first</string>
+    <string name="quest_captions_note" translatable="false">You see the changes on the screen right away.</string>
+    <string name="quest_captions_pictures" translatable="false">These subtitles are pictures, so their size and place are fixed.</string>
+    <string name="quest_captions_3d" translatable="false">In a 3D movie these subtitles can look split. Ones inside the picture are fine.</string>
+    <string name="quest_captions_list" translatable="false">Choose</string>
+    <string name="quest_captions_list_note" translatable="false">Language and track</string>
+    <string name="quest_captions_timing" translatable="false">Adjust</string>
+    <string name="quest_captions_timing_note" translatable="false">Too early or too late?</string>
+    <string name="quest_captions_size" translatable="false">Size</string>
+    <string name="quest_captions_normal" translatable="false">Normal</string>
+    <string name="quest_captions_large" translatable="false">Large</string>
+    <string name="quest_captions_larger" translatable="false">Extra large</string>
+    <string name="quest_captions_height" translatable="false">Height</string>
+    <string name="quest_captions_lower" translatable="false">Lower</string>
+    <string name="quest_captions_higher" translatable="false">Higher</string>
+    <string name="quest_captions_keep" translatable="false">Apply</string>
+    <string name="quest_captions_keep_note" translatable="false">Use it for every movie</string>
+    <string name="quest_captions_cancel_note" translatable="false">Leave it as it was</string>
+    <string name="quest_captions_sample" translatable="false">This is how subtitles will look.\nEven when two lines are needed.</string>
+    <plurals name="quest_party_unread" translatable="false">
+        <item quantity="one">%1$d new message</item>
+        <item quantity="other">%1$d new messages</item>
+    </plurals>
 </resources>

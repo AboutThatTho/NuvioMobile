@@ -37,4 +37,4 @@ jobs:
 
       - name: The theater's own tests
         if: contains(github.ref_name, 'vr')
-        run: ./gradlew :app:testFullDebugUnitTest --tests "com.nuvio.tv.quest.*" --console=plain
+        run: ./gradlew :app:testFullDebugUnitTest --tests "com.nuvio.tv.quest.*" --tests "com.nuvio.tv.core.media.SleepTimerTest" --console=plain

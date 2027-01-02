@@ -20,6 +20,7 @@ import android.view.Window
 import android.view.WindowManager
 import androidx.lifecycle.lifecycleScope
 import com.nuvio.tv.MainActivity
+import com.nuvio.tv.core.media.SleepTimer
 import kotlinx.coroutines.launch
 
 /**
@@ -91,7 +92,8 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
 
     /**
      * A preview is driven from outside, by lines in the file `do.txt` beside its picture: `tap target x y`,
-     * `hold target x y`, `move target x y`, `press hand button`, `stick hand x y`, `remote code`, `profile id`.
+     * `hold target x y`, `move target x y`, `press hand button`, `stick hand x y`, `remote code`, `profile id`, `say who` (a friend of `--es party`),
+     * `minute 1` (the sleep timer, with a minute left).
      */
     private fun followFile() {
         if (!preview || isDestroyed) return
@@ -109,6 +111,8 @@ class QuestVrActivity : MainActivity(), QuestNative.Listener {
                 "stick" -> { stick(on, x, y); handler.postDelayed({ stick(on, 0f, 0f) }, 60) }
                 "remote" -> key(on)
                 "profile" -> { room?.profile(on); tablets?.newProfile() }
+                "say" -> tablets?.heard(on)
+                "minute" -> { SleepTimer.set(this, 15); SleepTimer.extend(this, on - 15) }
                 "place" -> tablets?.placeNote(on == 1)
             }
         }

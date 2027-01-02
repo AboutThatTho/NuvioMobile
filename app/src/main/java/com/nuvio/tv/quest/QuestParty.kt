@@ -25,6 +25,7 @@ import com.nuvio.tv.ui.screens.party.messageRes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -65,6 +66,18 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
     private val saying = HashMap<String, String>()
     /** The latest of the chat, oldest first: who and what. */
     val lines = ArrayDeque<Pair<String, String>>()
+    /** Messages that came since the party page was last looked at. */
+    var unread = 0
+        private set
+
+    fun read() { unread = 0 }
+
+    /** The viewer wants to see more or less of the others in the theater. */
+    fun showingChanged() {
+        if (room.names != 0) saying.clear()
+        seat()
+    }
+
     private val pictures = HashMap<String, Bitmap>()
     private val asked = HashSet<String>()
     private var told: Job? = null
@@ -90,7 +103,7 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
                     val at = p!!.presence[m.id]
                     Friend(m.id, m.displayName, m.avatarUrl, m.avatarColor, at?.status, at?.behindMs, m.id == p.hostMemberId, m.id == p.memberId)
                 }
-                if (p == null) { seatsInVr.clear(); saying.clear(); lines.clear() }
+                if (p == null) { seatsInVr.clear(); saying.clear(); lines.clear(); earlier.clear(); unread = 0 }
                 seat()
                 if (p != null && friends.map { it.id to it.here } != before) tell(1200)
                 onChange?.invoke()
@@ -131,7 +144,7 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
     /** The viewer moved, or went to another place. */
     fun moved(newPlace: Boolean) {
         if (newPlace) placed.values.forEach { it.seat = -2 }
-        seat()
+        seat(beside = true)
         tell(1200)
     }
 
@@ -143,6 +156,8 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
         scope.launch { if (!repository.sendChat(body)) { note = context.getString(R.string.quest_party_not_sent); onChange?.invoke() } }
     }
 
+    fun pretendSaid(who: Int) { if (pretend) friends.getOrNull(who)?.let { said(it, "Did you see that?") } }
+
     private fun remember(who: String, body: String) {
         note = null
         lines.addLast(who to body)
@@ -151,7 +166,9 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
     }
 
     private fun said(who: Friend, body: String) {
+        if (!who.me) unread++
         remember(who.name, body)
+        if (room.names != 0) return // It waits on the tablet
         saying[who.id] = body
         placed[who.id]?.let { QuestNative.guestSays(it.slot, body == WAVE, if (body in EMOJI) 4.2f else 9f) }
         seat()
@@ -163,32 +180,45 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
 
     // ---- seats ----
 
-    /** Gives everybody a seat: their own if they are in this place too, otherwise the nearest free one beside the viewer. */
-    private fun seat() {
+    /** Where somebody sat, for each place, for when they come back to this party. */
+    private val earlier = HashMap<String, HashMap<String, Int>>()
+
+    /** Here, but the place has no seat for them. */
+    fun standing(f: Friend) = !f.me && f.here && (placed[f.id]?.seat ?: -2) == -2
+
+    /**
+     * Gives everybody a seat: their own if they are in this place too, otherwise the nearest free one beside the viewer.
+     * [beside]: the viewer moved, so those who are now far away come along.
+     */
+    private fun seat(beside: Boolean = false) {
         if (room.places.isEmpty()) return
-        val others = friends.filter { !it.me && it.here }.take(SLOTS)
+        // Places beside the viewer go along with them
+        if (beside) placed.values.forEach { if (it.seat <= -10) it.seat = -2 }
+        val all = friends.filter { !it.me && it.here }
+        val others = (all.filter { it.id in placed } + all.filter { it.id !in placed }).take(SLOTS)
         val gone = placed.keys - others.map { it.id }.toSet()
         gone.forEach { id -> placed.remove(id)?.let { QuestNative.guest(it.slot, false, 0, 0f, 0f, 0f, 0f, 0f, 0f, 0, -1) } }
         val spots = room.place.seats
-        val taken = hashSetOf(room.seat)
-        val given = HashMap<String, Int>()
-        others.forEach { f -> seatsInVr[f.id]?.takeIf { it.place == room.place.key && it.seat !in taken }?.let { given[f.id] = it.seat; taken += it.seat } }
         val me = spots[room.seat]
         val extra = room.place.extra(room.seat)
-        others.filter { it.id !in given }.forEach { f ->
-            val before = placed[f.id]?.seat
-            val best = (if (before != null && before in spots.indices && before !in taken && score(me, spots[before], false) < 3f) before else null)
-                ?: extra.indices.map { -10 - it }.firstOrNull { it !in taken }
-                ?: spots.indices.filter { it !in taken }.minByOrNull { score(me, spots[it], room.place.theater) } ?: return@forEach
-            given[f.id] = best
-            taken += best
-        }
+        val before = earlier.getOrPut(room.place.key) { HashMap() }
+        val given = QuestSeating.seat(
+            people = others.map { it.id },
+            now = placed.mapValues { it.value.seat }.filterValues { it != -2 },
+            before = before,
+            told = seatsInVr.filterValues { it.place == room.place.key }.mapValues { it.value.seat },
+            own = room.seat,
+            stays = { if (it < 0) -10 - it in extra.indices else it in spots.indices && (!beside || score(me, spots[it], false) < 3f) },
+            free = { taken -> extra.indices.map { -10 - it }.firstOrNull { it !in taken } ?: spots.indices.filter { it !in taken }.minByOrNull { score(me, spots[it], room.place.theater) } },
+        )
+        before.putAll(given)
         others.forEach { f ->
             val at = given[f.id]
             val p = placed.getOrPut(f.id) { Place((0 until SLOTS).first { s -> placed.values.none { it.slot == s } }) }
             if (at == null) { if (p.seat != -2) { p.seat = -2; QuestNative.guest(p.slot, false, 0, 0f, 0f, 0f, 0f, 0f, 0f, 0, -1) }; return@forEach }
             if (at != p.seat) {
                 p.seat = at
+                if (room.names == 1) QuestNative.guestSays(p.slot, false, 5f)
                 val s = if (at >= 0) spots[at] else extra[-10 - at]
                 val c = colorOf(f)
                 QuestNative.guest(p.slot, true, if (at >= 0) at else -1, s.x, s.y, s.z, linear(Color.red(c)), linear(Color.green(c)), linear(Color.blue(c)), (f.id.hashCode() ushr 3) and 15, if (at < 0) 1 else -1)
@@ -333,6 +363,17 @@ class QuestParty(private val context: Context, private val scope: CoroutineScope
     }
 
     fun leave() { note = null; repository.leave() }
+    fun end() { note = null; repository.end() }
+
+    /** Leaves and then does [then], so that what it does stays here. A party takes a pause for everybody's. */
+    fun leaveThen(then: () -> Unit) {
+        if (party == null) return then()
+        scope.launch {
+            repository.leave()
+            kotlinx.coroutines.withTimeoutOrNull(5_000) { repository.state.first { it.party == null } }
+            then()
+        }
+    }
 
     companion object {
         const val SLOTS = 9

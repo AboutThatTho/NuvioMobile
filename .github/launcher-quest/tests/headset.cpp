@@ -85,4 +85,14 @@ int main(int,char**arg){
   {fresh();go(2);v->s.fade=1;v->s.playing=true;v->focused=true;news.clear();int f0=v->log.frames;v->trial.start(7,now,v->log.failed);go(72*20);bool mid=news.rfind("7|0|",0)==0;v->s.playing=false;go(720);v->s.playing=true;int k=0;while(v->trial.on&&k++<9999)v->frame();
    ck("through the whole frame loop, with a 10-second pause",mid&&v->trial.done&&news.rfind("7|1|60.0|70.",0)==0&&abs(v->trial.frames-60*72)<4&&!v->trial.freezes);
    v->trial.start(8,now,v->log.failed);go(100);v->trial.cancel(7);ck("taking back an older check leaves this one",v->trial.on);rFw=XR_ERROR_RUNTIME_FAILURE;go(72);rFw=XR_SUCCESS;go(3);ck("a second of failed frames is a freeze with faults",v->trial.freezes==1&&v->trial.failed==72);v->trial.cancel(8);news.clear();go(100);ck("taken back: no more news",news.empty());}
+  puts("-- friends' names and the film");
+  {fresh();go(2);Scene&S=v->s;S.fade=1;std::vector<uint8_t> px(640*240*4,255);V3 me=S.room->seat(S.seat);float w,h,y,z,c;S.screenSize(w,h,y,z,c);
+   auto put=[&](int i,V3 at){S.setGuest(i,true,-1,at,{1,1,1},0,0);S.setTag(i,640,240,px.data());};
+   V3 eye=me+V3{0,1.2f,0},mid{0,y,z};put(0,me+V3{.75f,0,0});put(1,eye+(mid-eye)*.35f-V3{0,1.5f,0});
+   auto settle=[&]{for(int i=0;i<200;i++)S.step(1/72.f);};S.tab[0].show=false;S.names=0;S.playing=true;settle();
+   ck("beside the viewer: the name shows, in front of the film it doesn't",!S.overFilm(S.guest[0])&&S.overFilm(S.guest[1])&&S.guest[0].tagA>.3f&&S.guest[1].tagA<.01f);
+   S.wave(1,false,99);settle();ck("not for a message either",S.guest[1].tagA<.01f);
+   S.playing=false;settle();ck("between films it may",S.guest[1].tagA>.9f);
+   S.names=2;S.wave(0,true,99);settle();ck("nothing means nothing, also for a wave",S.guest[0].tagA<.01f&&S.guest[1].tagA<.01f);
+   S.names=1;S.fwd={0,0,-1};S.guest[0].shownTo=-9;settle();bool away=S.guest[0].tagA<.01f;S.wave(0,false,99);settle();ck("quiet: hidden, until they come or are looked at",away&&S.guest[0].tagA>.9f);}
   printf(bad?"%d BAD\n":"all good\n",bad);return bad;}

@@ -441,7 +441,7 @@ fun PlayerScreen(
         postPlayRecommendationState.blocksNaturalCompletion
     ) {
         val explicitReason = uiState.pendingExitReason
-        val shouldDispatchNatural = uiState.playbackEnded &&
+        val shouldDispatchNatural = uiState.playbackEnded && !com.nuvio.tv.quest.QuestVr.stopHere() &&
             uiState.error == null &&
             uiState.postPlayMode?.blocksNaturalCompletion() != true &&
             !postPlayRecommendationState.blocksNaturalCompletion &&
@@ -1196,7 +1196,7 @@ fun PlayerScreen(
             }
 
             Box(modifier = playerSurfaceModifier) {
-                val renderedSubtitleStyle = uiState.effectiveSubtitleStyle
+                val renderedSubtitleStyle = com.nuvio.tv.quest.QuestVr.tried(uiState.effectiveSubtitleStyle)
                 val subtitleTrackKey = remember(
                     uiState.selectedSubtitleTrackIndex,
                     uiState.selectedAddonSubtitle
@@ -1232,8 +1232,8 @@ fun PlayerScreen(
                         isBuffering = uiState.isBuffering,
                         aspectMode = uiState.aspectMode,
                         videoZoom = uiState.videoZoom,
-                        subtitleStyle = uiState.effectiveSubtitleStyle,
-                        assSubtitleStyle = uiState.effectiveAssSubtitleStyle,
+                        subtitleStyle = renderedSubtitleStyle,
+                        assSubtitleStyle = com.nuvio.tv.quest.QuestVr.tried(uiState.effectiveAssSubtitleStyle),
                         subtitleLiftPx = subtitleLiftPx,
                         subtitleTrackKey = subtitleTrackKey,
                         onSubtitleTextMetricsChanged = { subtitleTextMetrics = it },
@@ -1254,8 +1254,8 @@ fun PlayerScreen(
                             libassRenderMode = uiState.libassRenderMode,
                             libassOverlayHidden = postPlayRecommendationState.isVisible,
                             letterboxMaskEnabled = !(transparentLetterbox && playerSurfaceIsFullscreen),
-                            subtitleStyle = uiState.effectiveSubtitleStyle,
-                            assSubtitleStyle = uiState.effectiveAssSubtitleStyle,
+                            subtitleStyle = renderedSubtitleStyle,
+                            assSubtitleStyle = com.nuvio.tv.quest.QuestVr.tried(uiState.effectiveAssSubtitleStyle),
                             subtitleLiftPx = subtitleLiftPx,
                             onBindSubtitleView = viewModel::bindExoSubtitleView,
                             onSubtitleTextMetricsChanged = { subtitleTextMetrics = it },

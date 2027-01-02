@@ -71,8 +71,17 @@ object SleepTimer {
     fun set(context: Context, minutes: Int?) {
         loaded = true
         if (minutes == null) return clear(context)
-        val timer = Running(minutes, SystemClock.elapsedRealtime() + minutes * 60_000L)
-        prefs(context).edit().putInt(KEY_MINUTES, minutes).putLong(KEY_ENDS_AT, timer.endsAt).apply()
+        start(context, Running(minutes, SystemClock.elapsedRealtime() + minutes * 60_000L))
+    }
+
+    /** [minutes] more than what is left. */
+    fun extend(context: Context, minutes: Int) {
+        val timer = running(context).value ?: return set(context, minutes)
+        start(context, Running(timer.minutes, timer.endsAt + minutes * 60_000L))
+    }
+
+    private fun start(context: Context, timer: Running) {
+        prefs(context).edit().putInt(KEY_MINUTES, timer.minutes).putLong(KEY_ENDS_AT, timer.endsAt).apply()
         _running.value = timer
         val alarms = context.getSystemService(AlarmManager::class.java)
         val pending = alarm(context, PendingIntent.FLAG_UPDATE_CURRENT) ?: return

@@ -342,7 +342,7 @@ internal class PostPlayRecommendationController(
         }
 
         if (state.isTrailerPlaying || state.hasAutoPlayedTrailer || !recommendation.hasTrailer) return
-        if (!autoPlayTrailerEnabled) {
+        if (!autoPlayTrailerEnabled || com.nuvio.tv.quest.QuestVr.run { stopsAtEnd || asleep }) {
             if (state.countdownSeconds != null) {
                 _uiState.update { it.copy(countdownSeconds = null) }
             }

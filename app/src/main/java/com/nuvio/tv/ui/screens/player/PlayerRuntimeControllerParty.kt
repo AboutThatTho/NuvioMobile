@@ -260,6 +260,7 @@ private fun PlayerRuntimeController.clearPartyNudge(playback: PartyPlayback? = p
 
 private fun PlayerRuntimeController.handlePartyMediaChange(media: PartyMedia) {
     if (media.key == partyKey) return
+    if (com.nuvio.tv.quest.QuestVr.stopHere()) return
     val next = _uiState.value.nextEpisode
     if (media.metaId == contentId && next != null && next.hasAired && next.season == media.season && next.episode == media.episode) {
         playNextEpisode(userInitiated = true)

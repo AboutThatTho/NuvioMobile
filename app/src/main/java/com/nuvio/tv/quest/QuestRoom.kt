@@ -77,7 +77,7 @@ class QuestRoom(private val context: Context) {
     var sharp by Kept("sharp", 1)
     var sound by Kept("sound", 1)
     var timing by Kept("timing", 0)
-    /** Friends' names: 0 always, 1 when looked at, 2 never. */
+    /** What shows of friends in the theater: 0 names and messages, 1 names when they come or are looked at, 2 nothing. */
     var names by Kept("names", 0)
     /** How the viewer sits: 0 upright, 1 relaxed, 2 leaning far back. */
     var posture by Kept("posture", 0)

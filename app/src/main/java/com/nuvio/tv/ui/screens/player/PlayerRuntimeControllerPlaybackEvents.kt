@@ -77,7 +77,8 @@ internal fun PlayerRuntimeController.resetPostPlayStateAfterPlaybackEnded() {
     val state = _uiState.value
     val autoPlayEligible = streamAutoPlayNextEpisodeEnabledSetting &&
         state.nextEpisode?.hasAired == true &&
-        nextEpisodeVideo != null
+        nextEpisodeVideo != null &&
+        !com.nuvio.tv.quest.QuestVr.stopsAtEnd
     if (autoPlayEligible && (state.postPlayDismissedForCurrentEpisode || state.postPlayMode == null)) {
         playNextEpisode()
         return

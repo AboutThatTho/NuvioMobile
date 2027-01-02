@@ -644,11 +644,12 @@ shared helpers: `docs/HELPERS.md`.
 - `QuestCheck.kt`: QuestCheck
 - `QuestControls.kt`: QuestControls
 - `QuestDialog.kt`: HostDialog(), QuestDialog
-- `QuestMediaKeys.kt`: QuestMediaKeys(), QuestChannelKeys()
+- `QuestMediaKeys.kt`: QuestMediaKeys(), QuestCaptionSample(), QuestChannelKeys()
 - `QuestNative.kt`: QuestNative
 - `QuestParty.kt`: QuestParty
 - `QuestRoom.kt`: QuestRoom
 - `QuestRuns.kt`: QuestRuns
+- `QuestSeating.kt`: QuestSeating
 - `QuestSetups.kt`: QuestSetups
 - `QuestTablets.kt`: QuestTablets
 - `QuestVr.kt`: QuestVr, QuestScaffold(), TheaterContext
@@ -1420,6 +1421,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/quest
 
 - `QuestKeepsTest.kt`: QuestKeepsTest
+- `QuestSeatingTest.kt`: QuestSeatingTest
 
 ## app/src/test/java/com/nuvio/tv/radio
 

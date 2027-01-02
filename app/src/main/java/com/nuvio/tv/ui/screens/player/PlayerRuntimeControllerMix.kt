@@ -90,7 +90,7 @@ internal fun PlayerRuntimeController.evaluateMixNextCard(positionMs: Long, durat
         }
         return
     }
-    if (mode != null || state.postPlayDismissedForCurrentEpisode || state.playbackEnded || !shouldShow) return
+    if (mode != null || state.postPlayDismissedForCurrentEpisode || state.playbackEnded || !shouldShow || com.nuvio.tv.quest.QuestVr.stopsAtEnd) return
     mixCardPositionMs = positionMs
     val startsByItself = episodeShufflePlayback.mixUpNext(profileId, contentId, currentVideoId)?.startsByItself == true
     if (!startsByItself) {

@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import com.nuvio.tv.DrawerItem
@@ -52,8 +53,52 @@ object QuestVr {
     /** A list or a menu of the player is open over the film: the thumbstick scrolls it and A picks from it. */
     var panelOpen: (() -> Boolean)? = null
 
-    /** Opens the film's subtitles; null when no film is open. */
-    var captions: (() -> Unit)? = null
+    /** The film's subtitles: what shows now, and how large and how high. [pictures]: they come as pictures, which keep their size. */
+    class Captions(val on: Boolean, val name: String, val size: Int, val height: Int, val pictures: Boolean)
+
+    /** A size and height to look at before they are kept. */
+    data class Look(val size: Int, val height: Int)
+
+    /** What the player does with subtitles. */
+    interface CaptionPlayer {
+        fun now(): Captions
+        fun toggle()
+        /** The player's own list of tracks and languages. */
+        fun list()
+        fun timing()
+        fun keep(look: Look)
+    }
+
+    /** Null when no film is open. */
+    var captions: CaptionPlayer? = null
+
+    /** Subtitles are shown like this while the viewer is choosing; null: as they are kept. */
+    var trying by androidx.compose.runtime.mutableStateOf<Look?>(null)
+
+    internal fun tried(style: com.nuvio.tv.data.local.SubtitleStyleSettings) = trying?.takeIf { on }?.let { style.copy(size = it.size, verticalOffset = it.height) } ?: style
+
+    /** The sleep timer waits for the end of what plays: nothing new starts after it. */
+    var stopsAtEnd: Boolean = false
+        private set
+
+    /** The viewer sleeps: nothing may start by itself. */
+    var asleep: Boolean = false
+
+    /** Called when what played is over and [stopsAtEnd] was set. */
+    var onStop: (() -> Unit)? = null
+    /** The player takes back a next episode that is about to start; null when no film is open. */
+    var keepFromNext: (() -> Unit)? = null
+
+    fun stopAtEnd(yes: Boolean) { stopsAtEnd = yes && on; if (stopsAtEnd) keepFromNext?.invoke() }
+
+    /** What plays is over, or the party goes on to the next: true when the viewer wanted to stop here. */
+    fun stopHere(): Boolean {
+        if (!on || !stopsAtEnd) return false
+        stopsAtEnd = false
+        asleep = true
+        onStop?.invoke()
+        return true
+    }
 
     /** The next or the previous channel; null when no channel is on. */
     var channel: ((Int) -> Unit)? = null

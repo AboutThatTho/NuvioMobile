@@ -457,7 +457,7 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
 
     if (!shouldShow) return
 
-    if (_uiState.value.postPlayDismissedForCurrentEpisode) return
+    if (_uiState.value.postPlayDismissedForCurrentEpisode || com.nuvio.tv.quest.QuestVr.stopsAtEnd) return
 
     val shouldEnterStillWatching = shouldEnterStillWatchingPrompt(
         stillWatchingEnabled = stillWatchingEnabledSetting,
