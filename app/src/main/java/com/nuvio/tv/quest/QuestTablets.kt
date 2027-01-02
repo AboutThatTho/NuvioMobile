@@ -166,7 +166,9 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
             val kind = if (sleepSoon > 0) -sleepSoon else if (now() - notedAt < notedFor && (undo == null || notedAt >= room.movedAt)) 1 else if (undo != null) 2 + undo * 1_000 + room.seat else 0
             if (kind != noteKind) { noteKind = kind; note.stale = true; QuestNative.noteButton(kind > 1 || kind < 0) }
             show(note, kind != 0)
-            QuestVr.trying = if (main.shown && page == Page.CAPTIONS && ask == null) look else null
+            // What was just applied stays on the film until the player has it too
+            if (keeping != null && (now() > keepingUntil || QuestVr.captions?.now()?.let { QuestVr.Look(it.size, it.height) } == keeping)) keeping = null
+            QuestVr.trying = if (main.shown && page == Page.CAPTIONS && ask == null) look else keeping
             if (asleep && now() - asleepAt < 3_500) QuestNative.sleepFade(((1f - (now() - asleepAt) / 3_000f) * fadeFrom).coerceIn(0f, 1f))
             val list = QuestVr.panelOpen?.invoke() == true
             if (list != told || room.ticks != toldTicks) { told = list; toldTicks = room.ticks; QuestNative.pointing(if (n == 1) room.hand else -1, list, room.ticks == 1) }
@@ -549,6 +551,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     private fun paintMain(c: Canvas) {
         val t = main
         ask?.let { paintAsk(c, it); return }
+        if (page == Page.PARTY) party.read()
         var x = 28f
         Page.entries.filter { it.tab }.forEach { p ->
             val label = if (p == Page.PARTY && party.unread > 0) s(R.string.quest_party_tab_unread, party.unread) else s(p.title)
@@ -730,8 +733,11 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
     // ---- subtitles ----
 
     /** What the viewer is trying, and what was kept when the page opened. */
-    private var look = QuestVr.Look(120, 5)
-    private var kept = QuestVr.Look(120, 5)
+    private var look = QuestVr.Look(100, 5)
+    private var kept = QuestVr.Look(100, 5)
+
+    private var keeping: QuestVr.Look? = null
+    private var keepingUntil = 0L
 
     private fun openCaptions(now: QuestVr.Captions) {
         kept = QuestVr.Look(now.size, now.height)
@@ -750,7 +756,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         t.button(c, cell(1, 0, 3, 172f, 108f), s(R.string.quest_captions_list), note = s(R.string.quest_captions_list_note)) { page = Page.MOVIE; open = false; player.list() }
         t.button(c, cell(2, 0, 3, 172f, 108f), s(R.string.quest_captions_timing), note = s(R.string.quest_captions_timing_note)) { page = Page.MOVIE; open = false; player.timing() }
         text(c, s(R.string.quest_captions_size), 40f, 318f, 25f, GREY)
-        listOf(R.string.quest_captions_normal to 120, R.string.quest_captions_large to 150, R.string.quest_captions_larger to 180).forEachIndexed { i, (name, size) ->
+        listOf(R.string.quest_captions_normal to 100, R.string.quest_captions_large to 125, R.string.quest_captions_larger to 150).forEachIndexed { i, (name, size) ->
             t.button(c, cell(i, 0, 3, 342f, 88f), s(name), hot = look.size == size) { look = look.copy(size = size) }
         }
         text(c, s(R.string.quest_captions_height), 40f, 466f, 25f, GREY)
@@ -758,7 +764,7 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         cell(1, 0, 3, 490f, 88f).let { r -> text(c, if (look.height == 5) s(R.string.quest_timing_normal) else look.height.toString(), r.centerX(), r.centerY(), 30f, WHITE, true, Paint.Align.CENTER) }
         t.button(c, cell(2, 0, 3, 490f, 88f), s(R.string.quest_captions_higher)) { look = look.copy(height = (look.height + 5).coerceAtMost(50)) }
         val changed = look != kept
-        t.button(c, cell(0, 0, 2, 634f, 110f), s(R.string.quest_captions_keep), hot = changed, note = s(R.string.quest_captions_keep_note)) { player.keep(look); kept = look; page = Page.MOVIE }
+        t.button(c, cell(0, 0, 2, 634f, 110f), s(R.string.quest_captions_keep), hot = changed, note = s(R.string.quest_captions_keep_note)) { player.keep(look); kept = look; keeping = look; keepingUntil = now() + 3_000; page = Page.MOVIE }
         t.button(c, cell(1, 0, 2, 634f, 110f), s(R.string.quest_cancel), note = s(R.string.quest_captions_cancel_note)) { look = kept; page = Page.MOVIE }
     }
 
@@ -840,7 +846,6 @@ class QuestTablets(private val activity: QuestVrActivity, private val room: Ques
         text(c, p?.let { formatPartyCode(it.code) } ?: "ABC 234", 40f, 186f, 56f, WHITE, true)
         text(c, s(R.string.quest_party_code_note), 40f, 232f, 23f, GREY, width = 560f)
         text(c, s(R.string.quest_party_code_note_2), 40f, 262f, 23f, GREY, width = 560f)
-        if (main.shown) party.read()
         // Everybody is in the list, also who found no seat in a small room; many get smaller lines
         val shown = party.friends.take(13)
         val step = ((if (party.lines.isEmpty()) 448f else 330f) / shown.size.coerceAtLeast(1)).coerceIn(34f, 72f)

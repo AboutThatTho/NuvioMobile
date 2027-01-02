@@ -22,6 +22,7 @@ import com.nuvio.tv.ui.screens.player.StyledSubtitleBlock
 import com.nuvio.tv.ui.screens.player.StyledSubtitleCues
 import com.nuvio.tv.ui.screens.player.StyledSubtitleOverlay
 import com.nuvio.tv.ui.screens.player.handleRemoteMediaKey
+import com.nuvio.tv.ui.util.languageCodeToName
 import kotlinx.coroutines.delay
 
 /**
@@ -56,7 +57,7 @@ internal fun QuestMediaKeys(viewModel: PlayerViewModel) {
                 val codec = own?.codec?.lowercase().orEmpty()
                 QuestVr.Captions(
                     on = own != null || selectedAddonSubtitle != null,
-                    name = selectedAddonSubtitle?.getDisplayLanguage() ?: own?.name.orEmpty(),
+                    name = selectedAddonSubtitle?.getDisplayLanguage() ?: own?.run { language?.takeIf { it.isNotBlank() }?.let(::languageCodeToName) ?: name }.orEmpty(),
                     size = editableSubtitleStyle.size,
                     height = editableSubtitleStyle.verticalOffset,
                     pictures = selectedAddonSubtitle == null && listOf("pgs", "hdmv", "vobsub", "dvb", "dvd").any { it in codec },

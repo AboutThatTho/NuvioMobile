@@ -59,13 +59,14 @@ do_ profile 1; tap 0 0.08 0.06; shot 55-first-again 2; tap 0 0.307 0.2; sleep 9;
 adb shell am force-stop com.nuvio.vr; sleep 2; go --ez preview true; sleep 45; look 0 -0.45; tap 0 0.08 0.06; shot 57-restarted 2; tap 0 0.18 0.06; shot 58-restarted-seat 2
 do_ profile 2; shot 59-restarted-second 2; tap 0 0.88 0.789; sleep 1; tap 0 0.5 0.542; shot 60-second-reset 2; do_ profile 1; shot 61-first-unchanged 2
 # A longer film with subtitles, and five friends. Movie options are cells of 3 across: rows at .263 .417 .57; questions with many choices: rows at .455 .58 .704 .83
-adb shell am force-stop com.nuvio.vr; sleep 2; go --ez preview true --es party "Maya,Leo,Ana,Christopher Montgomery,Sam:buffering"; sleep 45; look 0 -0.45
-V nuvio://movie/tt0088763; sleep 14; tap 10 0.11 0.62; sleep 22; look 0 0; shot 70-subs-film 2
-do_ press 1 3; sleep 2; look 0 -0.1; shot 71-small 1; tap 0 0.58 0.727; shot 72-captions 2
-tap 0 0.83 0.429; tap 0 0.83 0.593; tap 0 0.83 0.593; look 0 0.02; shot 73-larger 2; sleep 4; shot 74-larger-later 1; look 0 -0.35; tap 0 0.25 0.765; shot 75-applied 2
+adb shell am force-stop com.nuvio.vr; sleep 2; go --ez preview true --es party "Maya,Leo,Ana,Christopher,Sam:buffering"; sleep 45; look 0 -0.45
+V stremio://raw.githubusercontent.com/AboutThatTho/NuvioMobile/vr-preview-addon/manifest.json; sleep 9
+V nuvio://movie/tt0088763; sleep 14; tap 10 0.11 0.555; sleep 55; tap 10 0.77 0.885; look 0 0; shot 70-subs-film 2
+do_ press 1 3; sleep 2; look 0 -0.3; shot 71-small 0; tap 0 0.58 0.727; shot 72-captions 2
+tap 0 0.83 0.429; tap 0 0.83 0.593; tap 0 0.83 0.593; look 0 0.02; shot 73-larger 2; sleep 4; shot 74-larger-later 1; look 0 -0.35; tap 0 0.25 0.765; tap 0 0.5 0.893; shot 75-applied 2
 do_ say 1; tap 0 0.08 0.06; shot 76-unread 1; tap 0 0.51 0.06; shot 77-five-friends 2
 tap 0 0.39 0.06; tap 0 0.17 0.765; tap 0 0.83 0.57; shot 78-options 1; do_ say 2; look -1.25 -0.1; shot 79-quiet 3; look 0 -0.35
-tap 0 0.08 0.06; do_ move 0 0.693 0.384; tap 0 0.757 0.336; sleep 9; tap 0 0.51 0.06; shot 80-kid-party 2
+tap 0 0.08 0.06; tap 0 0.5 0.204; sleep 9; tap 0 0.51 0.06; shot 80-kid-party 2
 tap 0 0.39 0.06; tap 0 0.25 0.49; shot 81-sleep-ask 2; tap 0 0.17 0.455; sleep 1; shot 82-sleep-set 1; do_ press 1 3
 do_ minute 1; sleep 36; look 0 -0.35; shot 83-soon 1; tap 4 0.55 0.5; sleep 1; do_ press 1 3; sleep 1; tap 0 0.902 0.733; tap 0 0.39 0.06; shot 84-more-time 1
 do_ press 1 3; do_ minute 1; sleep 64; look 0 0; shot 85-dark 1; do_ press 1 0; sleep 1; shot 86-awake 2
