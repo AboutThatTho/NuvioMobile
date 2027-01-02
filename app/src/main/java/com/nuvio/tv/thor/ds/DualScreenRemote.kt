@@ -217,7 +217,8 @@ internal fun DualScreenRemote(
     // Fewer than two rows fit with the hint showing: the hint goes first.
     var hintShown by remember { mutableStateOf(false) }
     val tight = panelPx > 0 && (if (hintShown) panelPx else panelPx - hintPx) < twoRows
-    val showHint = pad.menuOpen || (hintOn && !touchExpanded && !tight)
+    val pads = remember { Gamepads.present() }
+    val showHint = pad.menuOpen || (pads && hintOn && !touchExpanded && !tight)
     androidx.compose.runtime.SideEffect { hintShown = showHint }
     LaunchedEffect(panelPx, showHint, expanded) {
         if (!expanded && !showHint && !wantBig && panelPx in 1 until twoRows) forceCompact = true
@@ -669,6 +670,7 @@ private fun TransportButton(
 
 @Composable
 private fun ButtonBadge(text: String, modifier: Modifier = Modifier) {
+    if (!remember { Gamepads.present() }) return // a phone or Fold without a controller: no button names
     Text(
         text = text,
         color = V2.PAPER,

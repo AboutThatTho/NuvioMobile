@@ -267,4 +267,39 @@ class SecondScreenShots {
     @Test fun remoteShortAudioLater() = remoteAt("v4-remote-short-audio-after-3s", RemoteTab.Audio, ms = 3_800L)
     @Config(qualifiers = "w350dp-h360dp-port-xxhdpi")
     @Test fun remoteTinyCompact() = remoteAt("v4-remote-extra-large-short-compact", RemoteTab.Subtitles, ms = 3_800L)
+
+    // ---- Foldables: the second screen in the other half of a Galaxy Z Fold or Surface Duo, or as a sheet when flat.
+    private val noActions = java.lang.reflect.Proxy.newProxyInstance(
+        DualScreenPlayerActions::class.java.classLoader, arrayOf(DualScreenPlayerActions::class.java),
+    ) { _, m, _ ->
+        when (m.returnType) {
+            java.lang.Boolean.TYPE -> false; Integer.TYPE -> 0; java.lang.Long.TYPE -> 0L; java.lang.Float.TYPE -> 0f; else -> null
+        }
+    } as DualScreenPlayerActions
+
+    private fun foldShot(name: String, mode: FoldMode, open: Boolean = true, playing: Boolean = true) {
+        val h = host()
+        val owner = Any()
+        if (playing) DualScreenBridge.publish(owner, busy, noActions)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { FoldPaneContent(mode, open, h, onOpen = {}, onClose = {}) }
+        compose.mainClock.advanceTimeBy(800)
+        compose.onRoot().captureRoboImage("$out/$name.png")
+        DualScreenBridge.clear(owner)
+    }
+    // Galaxy Z Fold in tabletop (fold across): the lower half, wide and short.
+    @Config(qualifiers = "w829dp-h345dp-land-xxhdpi")
+    @Test fun foldTabletop() = foldShot("fold-z-fold-tabletop-lower-half", FoldMode.Split)
+    // Galaxy Z Fold in book posture (fold down the middle): the right half, tall and narrow.
+    @Config(qualifiers = "w345dp-h829dp-port-xxhdpi")
+    @Test fun foldBook() = foldShot("fold-z-fold-book-right-half", FoldMode.Split)
+    // Surface Duo, hinge across: the lower screen.
+    @Config(qualifiers = "w720dp-h540dp-land-xhdpi")
+    @Test fun duoLower() = foldShot("fold-surface-duo-lower-screen", FoldMode.Split)
+    // Galaxy Z Fold open flat: the remote as a sheet over the lower 60%.
+    @Config(qualifiers = "w690dp-h497dp-land-xxhdpi")
+    @Test fun foldSheet() = foldShot("fold-z-fold-flat-sheet", FoldMode.Sheet)
+    // Nothing playing, half open: Home in the lower half, as on the Thor.
+    @Config(qualifiers = "w829dp-h345dp-land-xxhdpi")
+    @Test fun foldHome() = foldShot("fold-z-fold-tabletop-home", FoldMode.Split, playing = false)
 }

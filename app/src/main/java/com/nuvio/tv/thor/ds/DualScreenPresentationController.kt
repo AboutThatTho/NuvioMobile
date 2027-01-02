@@ -56,6 +56,8 @@ internal class DualScreenPresentationController(
     private var reportedThisVideo = false
     private var cursor: TouchpadCursor? = null
     private val dismissRunnable = Runnable { dismissPresentation() }
+    /** Foldables (no second display): the remote in the other half of the same window, or as a sheet (FoldPane). */
+    private val foldPane = FoldPane(activity) { cursor ?: TouchpadCursor(activity).also { cursor = it } }
 
     fun onStart() {
         if (started) return
@@ -77,6 +79,7 @@ internal class DualScreenPresentationController(
         com.nuvio.tv.livetv.ui.LiveTvSecondScreen.showGuide = ::liveGuideBelow
         val newScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         scope = newScope
+        foldPane.start(newScope)
         newScope.launch {
             DualScreenBridge.state
                 .map { it != null }
@@ -131,6 +134,7 @@ internal class DualScreenPresentationController(
         com.nuvio.tv.livetv.ui.LiveTvSecondScreen.showGuide = null
         if (playerActive) topBars(hidden = false)
         runCatching { displayManager.unregisterDisplayListener(this) }
+        foldPane.stop()
         handler.removeCallbacks(dismissRunnable)
         dismissPresentation()
         Ambilight.setVideoActive(false)
@@ -166,6 +170,8 @@ internal class DualScreenPresentationController(
         }
         handler.removeCallbacks(dismissRunnable)
         val target = findSecondaryDisplay()
+        // No second display: a foldable uses its fold instead (nothing changes on an ordinary phone).
+        foldPane.setEnabled(target == null)
         val current = presentation
         if (current != null && (target == null || current.display.displayId != target.displayId)) {
             dismissPresentation()
@@ -283,46 +289,7 @@ private class RemotePresentation(
                     androidx.compose.ui.unit.Density(metrics.widthPixels / DualScreenSettings.uiWidthDp(), 1f)
                 }
                 androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides density) {
-                ThorDsTheme {
-                    val state by DualScreenBridge.state.collectAsStateWithLifecycle()
-                    val detail by DualScreenDetailBridge.state.collectAsStateWithLifecycle()
-                    val searchQuery by DualScreenSearchBridge.query.collectAsStateWithLifecycle()
-                    val current = state
-                    val currentDetail = detail
-                    val currentQuery = searchQuery
-                    val editing by DualScreenKeyboard.editing.collectAsStateWithLifecycle()
-                    val cinema by CinemaView.on.collectAsStateWithLifecycle()
-                    val currentEditing = editing
-                    val docked by CinemaView.docked.collectAsStateWithLifecycle()
-                    if (cinema) {
-                        com.nuvio.tv.thor.theater.TheaterTab(cinema = !docked)
-                    } else if (currentEditing != null) {
-                        DualScreenSearchKeyboard(
-                            query = currentEditing.text,
-                            placeholder = currentEditing.request.placeholder,
-                            doneLabel = currentEditing.request.doneLabel,
-                            showRecent = false,
-                            onCancel = { DualScreenKeyboard.cancelEditing() },
-                        )
-                    } else if (currentQuery != null && current == null) {
-                        DualScreenSearchKeyboard(query = currentQuery)
-                    } else if (currentDetail != null && current == null) {
-                        DualScreenDetailCard(state = currentDetail, actions = DualScreenDetailBridge.actions)
-                    } else if (current != null) {
-                        DualScreenRemote(
-                            state = current,
-                            actions = DualScreenBridge.actions,
-                            host = host,
-                            onHide = onHide,
-                        )
-                    } else {
-                        DualScreenHome(
-                            host = host,
-                            onHide = onHide,
-                            onBrowse = null,
-                        )
-                    }
-                }
+                    SecondScreenContent(host, onHide)
                 }
             }
         }
@@ -385,5 +352,53 @@ private class RemotePresentation(
         com.nuvio.tv.thor.ThorTriggers.motion(event, activity)
         if (DualScreenInput.onGenericMotion(event)) return true
         return super.dispatchGenericMotionEvent(event)
+    }
+}
+
+/**
+ * What the second screen shows, wherever it is: the Thor's bottom screen, or the other half of a foldable (FoldPane).
+ * The theater, a keyboard, a title's details, the remote while something plays, else Home.
+ */
+@androidx.compose.runtime.Composable
+internal fun SecondScreenContent(host: DualScreenHost, onHide: () -> Unit) {
+    ThorDsTheme {
+        val state by DualScreenBridge.state.collectAsStateWithLifecycle()
+        val detail by DualScreenDetailBridge.state.collectAsStateWithLifecycle()
+        val searchQuery by DualScreenSearchBridge.query.collectAsStateWithLifecycle()
+        val current = state
+        val currentDetail = detail
+        val currentQuery = searchQuery
+        val editing by DualScreenKeyboard.editing.collectAsStateWithLifecycle()
+        val cinema by CinemaView.on.collectAsStateWithLifecycle()
+        val currentEditing = editing
+        val docked by CinemaView.docked.collectAsStateWithLifecycle()
+        if (cinema) {
+            com.nuvio.tv.thor.theater.TheaterTab(cinema = !docked)
+        } else if (currentEditing != null) {
+            DualScreenSearchKeyboard(
+                query = currentEditing.text,
+                placeholder = currentEditing.request.placeholder,
+                doneLabel = currentEditing.request.doneLabel,
+                showRecent = false,
+                onCancel = { DualScreenKeyboard.cancelEditing() },
+            )
+        } else if (currentQuery != null && current == null) {
+            DualScreenSearchKeyboard(query = currentQuery)
+        } else if (currentDetail != null && current == null) {
+            DualScreenDetailCard(state = currentDetail, actions = DualScreenDetailBridge.actions)
+        } else if (current != null) {
+            DualScreenRemote(
+                state = current,
+                actions = DualScreenBridge.actions,
+                host = host,
+                onHide = onHide,
+            )
+        } else {
+            DualScreenHome(
+                host = host,
+                onHide = onHide,
+                onBrowse = null,
+            )
+        }
     }
 }

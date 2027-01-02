@@ -635,6 +635,8 @@ dependencies {
 
     baselineProfile(project(":baselineprofile"))
     implementation(libs.androidx.core.ktx)
+    // Foldables (Galaxy Z Fold, Surface Duo): where the fold is, and how far open (FoldPane).
+    implementation(libs.androidx.window)
     implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("com.airbnb.android:lottie:6.7.1")
     implementation(libs.androidx.appcompat)
