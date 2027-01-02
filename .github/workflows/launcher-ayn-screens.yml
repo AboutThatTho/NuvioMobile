@@ -63,6 +63,14 @@ jobs:
         run: |
           grep -E "^e: |error:|What went wrong|FAILED|Exception|at com.nuvio" -A4 screens.log | head -150 || true
 
+      - name: Keep the pictures with the run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: app/build/thor-screens/*.png
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Publish the pictures
         run: |
           mkdir -p shots
@@ -70,7 +78,8 @@ jobs:
           ls -la shots
           printf 'Nuvio Thor page pictures, built from %s. Not an app release.\n' "$GITHUB_SHA" > notes.md
           if gh release view launcher-ayn-screens >/dev/null 2>&1; then
-            gh release upload launcher-ayn-screens shots/*.png --clobber
+            # One at a time, a second try each: GitHub sometimes answers 500 to one of many uploads.
+            for f in shots/*.png; do gh release upload launcher-ayn-screens "$f" --clobber || { sleep 5; gh release upload launcher-ayn-screens "$f" --clobber; } || true; done
             gh release edit launcher-ayn-screens --notes-file notes.md --prerelease --latest=false
           else
             gh release create launcher-ayn-screens shots/*.png --target "$GITHUB_SHA" --title "Nuvio Thor screens" --notes-file notes.md --prerelease --latest=false
