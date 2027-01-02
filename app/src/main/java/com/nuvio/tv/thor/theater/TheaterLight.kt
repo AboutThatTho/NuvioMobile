@@ -37,8 +37,9 @@ class LightField private constructor(
             total += w
             out[0] += zones[i * 3] * w; out[1] += zones[i * 3 + 1] * w; out[2] += zones[i * 3 + 2] * w
         }
-        // Falling off with distance from the screen: half by 45% of the way down, about a fifth at the bottom.
-        val fall = strength / (1f + (vv / 0.45f) * (vv / 0.45f))
+        // Falling off with distance from the screen: a quarter by halfway down, about 5% (black on the OLED) at the
+        // bottom of the display.
+        val fall = strength * 1.25f * exp(-3f * vv)
         val k = if (total > 1e-6f) fall / total else 0f
         out[0] *= k; out[1] *= k; out[2] *= k
         return out
